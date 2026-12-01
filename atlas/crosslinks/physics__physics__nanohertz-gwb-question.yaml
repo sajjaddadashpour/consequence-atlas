@@ -1,0 +1,36 @@
+id: x.physics.nanohertz-gwb-question
+a:
+  field: physics
+  pattern: "Radio pulsar timing arrays report a common nanohertz signal with Hellings-Downs correlations: NANOGrav 15-yr strain amplitude 2.4 (+0.7 -0.6) x 10^-15 at 1/yr (~3-4 sigma); MeerKAT PTA 4.8 (+0.8 -0.9) x 10^-15 at the predicted spectral index, with a significance that depends on noise assumptions."
+  refs:
+  - x.physics.gwb-rival-smbh-binaries
+  - x.physics.gwb-rival-cosmological
+  - x.physics.gwb-rival-pulsar-noise
+  - x.physics.nanohertz-gwb-other
+b:
+  field: physics
+  pattern: "The Fermi-LAT gamma-ray pulsar timing array (17.6 yr) finds Bayes factors near 1 and sets a 95% upper limit A < 3.72 x 10^-15 at 1/yr (gamma = 13/3): below the MeerKAT amplitude, above the NANOGrav one (Xia et al. 2026)."
+connection: "Open question: how large is the nanohertz gravitational-wave background, and what makes it? The Fermi-LAT limit challenges the MeerKAT amplitude but not NANOGrav's; Xia et al. project that the gamma-ray array reaches the NANOGrav/EPTA/PPTA/CPTA range by mid-2027. Source rivals (siblings): x.physics.gwb-rival-smbh-binaries, x.physics.gwb-rival-cosmological, x.physics.gwb-rival-pulsar-noise. Rival relation: combinable. The background can be a sum of supermassive-black-hole binaries and a cosmological component, and pulsar-noise modelling can inflate or deflate any amplitude estimate; the deciding test measures each share (spectral shape, anisotropy, individual binaries), not a single winner. Catch-all: x.physics.nanohertz-gwb-other is the 'other / not yet proposed' branch of this set (Stanford 2006). Deciding observations: the IPTA combination and the 2027 gamma-ray PTA sensitivity for the amplitude; spectral turnover, anisotropy and resolved individual binaries for the source shares."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "The existence of a nanohertz background at ~2-3 x 10^-15 (MAINSTREAM-HYPOTHESIS, evidence ~3-4 sigma, not 5 sigma) breaks if the gamma-ray PTA reaches below 2 x 10^-15 with no signal, or if the radio PTA correlations fall away under improved noise models. The Fermi-MeerKAT disagreement is resolved if one of them revises its amplitude."
+sources:
+- "agazie2023-nanograv15"
+- "miles2024-meerkat"
+- "xia2026-gpta"
+- "stanford2006"
+status: active
+proposed_by: physicist
+notes: "Open-question parent, drafted 2026-12-01. Rival relation: combinable. The background can be a sum of supermassive-black-hole binaries and a cosmological component, and pulsar-noise modelling can inflate or deflate any amplitude estimate; the deciding test measures each share (spectral shape, anisotropy, individual binaries), not a single winner. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006). No in-house test (scan 2026-12-01 noted the MeerKAT burst-with-memory null 2611.36886, not used here). Philosopher's bar: bears on the galaxies stage (supermassive-black-hole growth and mergers; l.s07g.lambda-galaxies is the nearest atlas link) and on any TOE claim about early-universe phase transitions. Xia et al. is a single arXiv v1 preprint."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.nanohertz-gwb
+rival_role: question
+rivals:
+- x.physics.nanohertz-gwb-question
+- x.physics.gwb-rival-smbh-binaries
+- x.physics.gwb-rival-cosmological
+- x.physics.gwb-rival-pulsar-noise
+- x.physics.nanohertz-gwb-other

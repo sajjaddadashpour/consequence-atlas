@@ -1,0 +1,31 @@
+id: x.physics.dark-energy-other
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: a 2-4 sigma, data-combination-dependent preference for w0 > -1, wa < 0."
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: "An explanation of the DESI dark-energy preference not among constant Lambda, evolving w, low omega_m/systematics, or a negative-minimum scalar field (e.g. modified gravity, interacting dark sector, or an unrecognised BAO/SN effect)."
+connection: "Explicit 'other / not yet proposed' branch of x.physics.dark-energy-question (dark energy). It keeps the residual open: the named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp: past scientists repeatedly failed to conceive the alternatives that later won). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: exclusive."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "Retired only when one named rival is confirmed by its own positive evidence (e.g. a >= 5 sigma, sample-independent w != -1, or the preference vanishing with every systematic pinned); the failure of other rivals never retires it."
+sources:
+- "stanford2006"
+status: contested
+proposed_by: physicist
+notes: "Catch-all card, drafted 2026-12-01 (America/Regina) on the room rule that every rival set, exclusive or combinable, carries an 'other' branch. Test behind it: none; it is retired only as stated in breaks_if. When a new explanation is proposed in the literature it becomes its own sibling card and this branch stays."
+evidence_rung: 0
+model_exists: false
+relation: exclusive
+rival_set: q.physics.dark-energy
+rival_role: other
+rivals:
+- x.physics.dark-energy-question
+- x.physics.de-rival-constant-lambda
+- x.physics.de-rival-evolving-w
+- x.physics.de-rival-low-omegam-systematics
+- x.physics.de-rival-negative-minimum
+- x.physics.dark-energy-other

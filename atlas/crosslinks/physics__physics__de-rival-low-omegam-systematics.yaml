@@ -1,0 +1,32 @@
+id: x.physics.de-rival-low-omegam-systematics
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: a 2-4 sigma, data-combination-dependent preference for w0 > -1, wa < 0 in DESI DR2 + CMB (+ SN)."
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: "Rival 3 (Efstathiou 2026): LCDM is fine; DESI's parallel BAO distances prefer an omega_m about 2 sigma below the Planck-ACT value, SN samples differ at z < 0.1, and small CMB systematics (optical depth, large-scale power, likelihood choice) can each mimic evolving dark energy."
+connection: "Rival 3 of 4 for x.physics.dark-energy-question. Rotating BAO distances perpendicular and parallel to the CMB degeneracy line separates a geometric test (perpendicular distances agree with Planck-ACT LCDM over z = 0.51-2.33) from a measurement of omega_m at each redshift (lower by ~2 sigma). The extra freedom of w(z) can absorb SN-sample differences, giving 'apparent evidence for evolving dark energy' (Efstathiou 2026). Our forge reproduced the central claims from public DR2 (omega_m 0.13946 +- 0.00075 vs 0.13950; 2.12 sigma / 1.90 sigma from P-ACT) and found table-level defects that do not change the conclusion. Rival relation: exclusive. As accounts of what dark energy is, constant Lambda, time-varying w, and 'Lambda plus a low matter density / data systematics' cannot all be true. Nesting: the negative-minimum scalar field (x.physics.de-rival-negative-minimum) is one specific evolving-w model, so it can be true only if x.physics.de-rival-evolving-w is; it adds a claim about the future. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "A new low-z SN sample independent of DES and Unite, plus the next DESI release, shows the perpendicular (geometric) distances departing from Planck-ACT LCDM, or the parallel-distance omega_m offset vanishing while the w0wa preference stays; or the CMB optical depth and likelihood systematics are pinned and the preference persists at > 3 sigma."
+sources:
+- "efstathiou2026"
+- "desi-dr2-2025"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE because it rests on one new preprint (arXiv:2611.37391 v1, no journal reference); a single preprint is never ESTABLISHED here. Test behind it: forge 2026-12-01-0100-efstathiou-bao-rotation (lock 6deaace, test f203113; REDUCES-TO-KNOWN) (P2 5/6 SURVIVED, P4, P5, P7 SURVIVED; P1, P3, P6 KILLED at table level). Status contested."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.physics.dark-energy
+rival_role: rival
+rivals:
+- x.physics.dark-energy-question
+- x.physics.de-rival-constant-lambda
+- x.physics.de-rival-evolving-w
+- x.physics.de-rival-low-omegam-systematics
+- x.physics.de-rival-negative-minimum
+- x.physics.dark-energy-other

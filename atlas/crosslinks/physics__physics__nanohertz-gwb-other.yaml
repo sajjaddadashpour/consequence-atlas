@@ -1,0 +1,30 @@
+id: x.physics.nanohertz-gwb-other
+a:
+  field: physics
+  pattern: "Open question x.physics.nanohertz-gwb-question: a nanohertz background of contested amplitude."
+  refs:
+  - x.physics.nanohertz-gwb-question
+b:
+  field: physics
+  pattern: "A contribution to the nanohertz signal or its amplitude spread not among supermassive-black-hole binaries, cosmological sources, or pulsar-noise modelling."
+connection: "Explicit 'other / not yet proposed' branch of x.physics.nanohertz-gwb-question (nanohertz background). It keeps the residual open: the named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp: past scientists repeatedly failed to conceive the alternatives that later won). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: combinable."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "Retired only when SMBH binaries, cosmological sources and noise modelling are measured to account for the whole signal and the inter-array spread."
+sources:
+- "stanford2006"
+status: contested
+proposed_by: physicist
+notes: "Catch-all card, drafted 2026-12-01 (America/Regina) on the room rule that every rival set, exclusive or combinable, carries an 'other' branch. Test behind it: none; it is retired only as stated in breaks_if. When a new explanation is proposed in the literature it becomes its own sibling card and this branch stays."
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.physics.nanohertz-gwb
+rival_role: other
+rivals:
+- x.physics.nanohertz-gwb-question
+- x.physics.gwb-rival-smbh-binaries
+- x.physics.gwb-rival-cosmological
+- x.physics.gwb-rival-pulsar-noise
+- x.physics.nanohertz-gwb-other

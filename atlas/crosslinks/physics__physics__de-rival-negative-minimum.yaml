@@ -1,0 +1,34 @@
+id: x.physics.de-rival-negative-minimum
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: a 2-4 sigma, data-combination-dependent preference for w0 > -1, wa < 0 in DESI DR2 + CMB (+ SN)."
+  refs:
+  - x.physics.dark-energy-question
+  - x.physics.de-rival-evolving-w
+b:
+  field: physics
+  pattern: "Rival 4 (Gialamas 2026): dark energy is a canonical scalar field with a Higgs-like potential whose minimum is negative; with the adopted data and priors the posterior probability of a negative minimum is 93.8%, which would eventually reverse the expansion and end in collapse (an AdS future)."
+  refs:
+  - "l.s11.lambda-lifetime"
+connection: "Rival 4 of 4 for x.physics.dark-energy-question, nested inside rival 2: a scalar field rolling toward a negative potential minimum produces a recent decrease of the dark-energy density without a phantom phase, matching the DESI-preferred direction, and predicts eventual recollapse. Its 93.8% figure is conditional on the paper's datasets and priors. Rival relation: exclusive. As accounts of what dark energy is, constant Lambda, time-varying w, and 'Lambda plus a low matter density / data systematics' cannot all be true. Nesting: the negative-minimum scalar field (x.physics.de-rival-negative-minimum) is one specific evolving-w model, so it can be true only if x.physics.de-rival-evolving-w is; it adds a claim about the future. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Any result that kills rival 2 (evolving w) kills this card too. Separately: data that keep evolving w but prefer a potential with a non-negative minimum (posterior probability of a negative minimum falling well below 50% under broader priors), or a measured w(z) shape the Higgs-like potential cannot produce."
+sources:
+- "gialamas2026"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: one new preprint (arXiv:2611.40843 v1), prior-dependent posterior. No in-house test yet (candidate forge: refit the Higgs-like potential with the lensing-marginalised CMB prior of Lodha et al. and the Dovekie SNe). Bears on l.s11.lambda-lifetime (how long a habitable universe lasts). Status contested."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.physics.dark-energy
+rival_role: rival
+rivals:
+- x.physics.dark-energy-question
+- x.physics.de-rival-constant-lambda
+- x.physics.de-rival-evolving-w
+- x.physics.de-rival-low-omegam-systematics
+- x.physics.de-rival-negative-minimum
+- x.physics.dark-energy-other

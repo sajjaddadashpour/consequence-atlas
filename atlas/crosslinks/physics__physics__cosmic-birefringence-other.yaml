@@ -1,0 +1,29 @@
+id: x.physics.cosmic-birefringence-other
+a:
+  field: physics
+  pattern: "Open question x.physics.cosmic-birefringence-question: an isotropic CMB polarisation rotation beta ~ 0.2-0.35 deg."
+  refs:
+  - x.physics.cosmic-birefringence-question
+b:
+  field: physics
+  pattern: "An origin of the measured rotation not among an axion-like field or angle miscalibration/foreground assumptions."
+connection: "Explicit 'other / not yet proposed' branch of x.physics.cosmic-birefringence-question (cosmic birefringence). It keeps the residual open: the named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp: past scientists repeatedly failed to conceive the alternatives that later won). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: exclusive."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "Retired only when one named rival is confirmed by its own positive evidence (independent absolute calibration showing beta = 0, or a confirmed non-zero beta with a measured axion-like time dependence)."
+sources:
+- "stanford2006"
+status: contested
+proposed_by: physicist
+notes: "Catch-all card, drafted 2026-12-01 (America/Regina) on the room rule that every rival set, exclusive or combinable, carries an 'other' branch. Test behind it: none; it is retired only as stated in breaks_if. When a new explanation is proposed in the literature it becomes its own sibling card and this branch stays."
+evidence_rung: 0
+model_exists: false
+relation: exclusive
+rival_set: q.physics.cosmic-birefringence
+rival_role: other
+rivals:
+- x.physics.cosmic-birefringence-question
+- x.physics.biref-rival-axion-like-field
+- x.physics.biref-rival-miscalibration
+- x.physics.cosmic-birefringence-other

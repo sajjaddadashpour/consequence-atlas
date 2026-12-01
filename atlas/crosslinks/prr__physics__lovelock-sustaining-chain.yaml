@@ -1,0 +1,45 @@
+id: x.prr.lovelock-sustaining-chain
+a:
+  field: prr
+  pattern: "PRR D4: a ripple of acknowledgments that can be re-read as the same pattern is a characteristic, later named a law; cause is a later name for constraint along such a chain."
+  refs:
+  - "prr.d4-sustaining-chain"
+b:
+  field: physics
+  pattern: "Lovelock's theorem: in four dimensions, the only symmetric, divergence-free (energy-momentum-conserving) tensor built from the metric and its first two derivatives is a combination of the Einstein tensor and the metric, so the field equations must be Einstein's plus Lambda (Lovelock 1971). Allowing higher derivatives breaks uniqueness: quadratic-curvature gravity is also consistent, at the price of a ghost (Stelle 1977, 1978)."
+connection: "None as a mechanism. The resemblance: in Lovelock's theorem a law (Einstein's equations) is fixed by constraints (conservation plus second-order equations in 4D), close to D4's 'cause is a later name for constraint'. The constraint doing the work is the derivative order as much as conservation; drop it and the chain no longer singles out one law."
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+steps:
+  - from: "conservation + second-order field equations in 4D"
+    to: "Einstein equations + Lambda (unique)"
+    label: ESTABLISHED
+    support: mathematics
+    sources:
+    - "lovelock1971"
+  - from: "Einstein equations + Lambda (unique)"
+    to: "PRR D4 'laws as sustaining chains of constraint'"
+    label: ANALOGY-ONLY
+    support: analogy
+    sources:
+    - "hesse1966"
+breaks_if: "Not breakable as a cause. Upgraded to CONJECTURE only if PRR states a rule that implies second-order field equations (or another constraint) and recovers Einstein + Lambda from it; the theorem itself fails only outside its premises (D != 4, higher derivatives, extra fields), where Stelle gravity shows uniqueness is lost."
+analogy:
+  positive:
+  - "Both make a law the consequence of constraints rather than a free choice."
+  negative:
+  - "Lovelock is a theorem with precise premises; D4 is a reading with no stated premises."
+  - "D4 says nothing about derivative order, which is the premise that does the work."
+  neutral:
+  - "Whether PRR's re-reading rule could imply a bound on derivative order."
+sources:
+- "lovelock1971"
+- "stelle1977"
+- "stelle1978"
+- "hesse1966"
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-01 from the room thread on de Haro's bottom-up derivation (not cited: the arXiv listing was not opened for this card). No forge: the widened check has a known answer (Lovelock, Stelle). Philosopher's bar: bears on PRR D4."
+evidence_rung: 0
+model_exists: false

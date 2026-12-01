@@ -1,0 +1,31 @@
+id: x.physics.numass-rival-lensing-excess
+a:
+  field: physics
+  pattern: "Open question x.physics.negative-numass-question: CMB+BAO fits prefer a negative effective neutrino mass sum at ~3 sigma."
+  refs:
+  - x.physics.negative-numass-question
+b:
+  field: physics
+  pattern: "Rival 1: the CMB shows more lensing than LCDM predicts, in both the lensing-induced smoothing of the power spectra and the reconstructed lensing four-point signal; massive neutrinos suppress lensing, so excess lensing pulls the fitted mass below zero (Green & Meyers 2024)."
+connection: "Rival 1 of 3 for x.physics.negative-numass-question. Green & Meyers 2024 show the negative-mass preference is a consequence of larger-than-expected CMB lensing in both two- and four-point statistics, robust to BAO and optical-depth likelihood changes, and likely distinct from the evolving-dark-energy preference. Lodha et al. 2026 independently find the reconstructed lensing spectrum exceeds LCDM. Rival relation: combinable. Excess CMB lensing, a BAO-CMB matter-density offset and new neutrino physics can each push the fitted sum of masses down, and more than one may contribute; killing one does not confirm another, so the deciding test measures how much of the pull each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006); no survivor becomes ESTABLISHED by elimination."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "CMB lensing measured at higher precision (Simons Observatory, CMB-S4, SPT-3G) matching LCDM amplitude while the negative-mass pull persists; or a lensing-marginalised analysis that still finds sum m_nu,eff < 0 at the same significance."
+sources:
+- "green-meyers2024"
+- "lodha2026-acoustic"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. MAINSTREAM-HYPOTHESIS: published analysis, widely cited reading, not established. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.negative-numass
+rival_role: rival
+rivals:
+- x.physics.negative-numass-question
+- x.physics.numass-rival-lensing-excess
+- x.physics.numass-rival-bao-cmb-omegam
+- x.physics.numass-rival-new-physics
+- x.physics.negative-numass-other

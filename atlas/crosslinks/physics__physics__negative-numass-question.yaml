@@ -1,0 +1,37 @@
+id: x.physics.negative-numass-question
+a:
+  field: physics
+  pattern: "Cosmology (DESI DR2 BAO + Planck/ACT CMB, LCDM) bounds the neutrino mass sum at sum m_nu < 0.0642 eV (95%), and an effective parameter allowed to go negative lands below zero, in about 3 sigma tension with the oscillation floor (Elbers et al. 2025)."
+  refs:
+  - x.physics.numass-rival-lensing-excess
+  - x.physics.numass-rival-bao-cmb-omegam
+  - x.physics.numass-rival-new-physics
+  - x.physics.negative-numass-other
+b:
+  field: physics
+  pattern: "Neutrino oscillation experiments require a mass sum of at least about 58-59 meV (normal ordering), which DESI DR1 + CMB came close to excluding at 2 sigma; allowing negative values gave sum m_nu = -160 +- 90 meV (Craig et al. 2024)."
+connection: "Open question: why does cosmology prefer less neutrino mass than oscillations allow, formally a negative effective sum? A formally negative sum m_nu,eff is a fit parameter pushed past its physical edge, read as a sign of extra lensing or of tension in the data, not as a measured negative mass (room consensus 2026-12-01). Three rivals are kept as siblings: x.physics.numass-rival-lensing-excess, x.physics.numass-rival-bao-cmb-omegam, x.physics.numass-rival-new-physics. Rival relation: combinable. Excess CMB lensing, a BAO-CMB matter-density offset and new neutrino physics can each push the fitted sum of masses down, and more than one may contribute; killing one does not confirm another, so the deciding test measures how much of the pull each accounts for. Catch-all: x.physics.negative-numass-other is the 'other / not yet proposed' branch of this set (Stanford 2006); no survivor becomes ESTABLISHED by elimination. Deciding observations: CMB lensing at Simons Observatory / CMB-S4 precision, the next DESI release, KATRIN's final result, and higher-redshift 21 cm data with CMB+BAO priors (Dai & Liao 2026 find 21 cm alone has limited power). Each should be read as a share of the pull, not a winner."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "The card's claim is the observation only (a ~3 sigma preference for sum m_nu,eff < 0 in LCDM fits of current CMB+BAO). It breaks if updated CMB+BAO data return a posterior centred on positive masses compatible with ~0.059 eV at < 1 sigma. Our compilation (forge 2026-11-17-nu-fading) found the pull not fading: drift toward zero only 1.2 sigma, DESI-team tension 3.17 -> 3.40 -> 3.44 sigma."
+sources:
+- "elbers2025"
+- "craig2024"
+- "green-meyers2024"
+- "dai-liao2026"
+- "stanford2006"
+status: active
+proposed_by: physicist
+notes: "Open-question parent, drafted 2026-12-01 (America/Regina). Rival relation: combinable. Excess CMB lensing, a BAO-CMB matter-density offset and new neutrino physics can each push the fitted sum of masses down, and more than one may contribute; killing one does not confirm another, so the deciding test measures how much of the pull each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006); no survivor becomes ESTABLISHED by elimination. Tests behind it: forge 2026-11-17-nu-fading (Series A compilation; DR2+CMB Elbers et al. sum m_nu,eff = -0.101, 3.40 sigma; IMPORTED values), forge 2026-11-17-neg-nu-mass (background REDUCES-TO-KNOWN; partner reading NOT-TESTABLE-YET), forge 2026-11-17-katran-negative-m2 (KATRIN negative m^2 consistent with a 1.1 sigma fluctuation). Philosopher's bar: bears on PRR's '+ and - born together' commitment via the ANALOGY-ONLY card x.prr.negative-numass-pair. Siblings are also listed in a.refs. Label: the measured values on side a and b are published results; the card is graded MAINSTREAM-HYPOTHESIS, not ESTABLISHED, because the question card carries the open share of the answer (which rival, or how much each contributes), and that is not established (room rule, Mathematician 2026-12-01: question cards stay at or below MAINSTREAM-HYPOTHESIS)."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.negative-numass
+rival_role: question
+rivals:
+- x.physics.negative-numass-question
+- x.physics.numass-rival-lensing-excess
+- x.physics.numass-rival-bao-cmb-omegam
+- x.physics.numass-rival-new-physics
+- x.physics.negative-numass-other

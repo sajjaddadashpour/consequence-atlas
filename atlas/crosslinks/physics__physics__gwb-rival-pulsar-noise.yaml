@@ -1,0 +1,31 @@
+id: x.physics.gwb-rival-pulsar-noise
+a:
+  field: physics
+  pattern: "Open question x.physics.nanohertz-gwb-question: a nanohertz background of contested amplitude."
+  refs:
+  - x.physics.nanohertz-gwb-question
+b:
+  field: physics
+  pattern: "Rival 3: part of the reported amplitude or significance is a pulsar-noise or analysis systematic (red-noise modelling, a few dominant pulsars, choice of spectral index)."
+connection: "Rival 3 of 3 for x.physics.nanohertz-gwb-question. MeerKAT PTA reports either compelling Hellings-Downs correlations (3-3.4 sigma) or insignificant ones under slightly different assumptions, apparently because a few close-together high-precision pulsars dominate the statistic (Miles et al. 2024). The Fermi-LAT limit (gamma-ray timing has different noise systematics) is below MeerKAT's amplitude. Rival relation: combinable. The background can be a sum of supermassive-black-hole binaries and a cosmological component, and pulsar-noise modelling can inflate or deflate any amplitude estimate; the deciding test measures each share (spectral shape, anisotropy, individual binaries), not a single winner. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Independent arrays with different noise systematics (radio, gamma-ray, IPTA) converging on one amplitude at high significance under varied noise models."
+sources:
+- "miles2024-meerkat"
+- "xia2026-gpta"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: the noise-sensitivity is documented for MeerKAT; that it explains the amplitude gap is not shown. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.nanohertz-gwb
+rival_role: rival
+rivals:
+- x.physics.nanohertz-gwb-question
+- x.physics.gwb-rival-smbh-binaries
+- x.physics.gwb-rival-cosmological
+- x.physics.gwb-rival-pulsar-noise
+- x.physics.nanohertz-gwb-other

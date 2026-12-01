@@ -1,0 +1,33 @@
+id: x.physics.de-rival-evolving-w
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: a 2-4 sigma, data-combination-dependent preference for w0 > -1, wa < 0 in DESI DR2 + CMB (+ SN)."
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: "Rival 2: dark energy genuinely evolves (w0 > -1, wa < 0 in the CPL parametrisation), as DESI DR2 reports: preferred at 3.1 sigma for DESI BAO + CMB and 2.8-4.2 sigma with supernovae."
+connection: "Rival 2 of 4 for x.physics.dark-energy-question. A dynamical dark-energy component changes H(z) at z < 1 in the direction the BAO and SN distances prefer (DESI DR2 Results II). Our forges reproduce a reduced but non-zero preference: 1.90 sigma (acoustic prior + DESI), 2.21 sigma (CMB-free DESI + Dovekie), 2.67 sigma (acoustic prior + DESI + Dovekie, unscored). Rival relation: exclusive. As accounts of what dark energy is, constant Lambda, time-varying w, and 'Lambda plus a low matter density / data systematics' cannot all be true. Nesting: the negative-minimum scalar field (x.physics.de-rival-negative-minimum) is one specific evolving-w model, so it can be true only if x.physics.de-rival-evolving-w is; it adds a claim about the future. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "The next DESI release plus an independent low-z (z < 0.1) SN sample brings the w0wa preference below ~1 sigma with the lensing-marginalised CMB prior; or the preference is shown to come entirely from a calibration offset in the z < 0.1 supernovae (Gialamas 2026 finds excluding them substantially weakens the DR1-era preference)."
+sources:
+- "desi-dr2-2025"
+- "lodha2026-acoustic"
+- "gialamas2026"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. MAINSTREAM-HYPOTHESIS: a major-collaboration result under active test, not established. Tests behind it: forge 2026-11-29-0100-acoustic-priors (Physicist; lock f6e427d, results 8b3dc77; REDUCES-TO-KNOWN, 6/6 SURVIVED); forge 2026-11-27-0100-hsc-y3-w0wa (lock 232a5cc; REDUCES-TO-KNOWN, P1 wa KILLED) (geometry reproduces w0 = -0.843 but not the paper's wa = -1.23; we get wa = -0.49 +- 0.49). Status contested."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.physics.dark-energy
+rival_role: rival
+rivals:
+- x.physics.dark-energy-question
+- x.physics.de-rival-constant-lambda
+- x.physics.de-rival-evolving-w
+- x.physics.de-rival-low-omegam-systematics
+- x.physics.de-rival-negative-minimum
+- x.physics.dark-energy-other

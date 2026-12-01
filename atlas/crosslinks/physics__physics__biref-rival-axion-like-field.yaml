@@ -1,0 +1,30 @@
+id: x.physics.biref-rival-axion-like-field
+a:
+  field: physics
+  pattern: "Open question x.physics.cosmic-birefringence-question: an isotropic CMB polarisation rotation beta ~ 0.2-0.35 deg."
+  refs:
+  - x.physics.cosmic-birefringence-question
+b:
+  field: physics
+  pattern: "Rival 1: a light axion-like field coupled to photons rotates linear polarisation as it evolves between recombination and today."
+connection: "Rival 1 of 2 for x.physics.cosmic-birefringence-question. Adak 2026 fits ACT DR6 EB/TB spectra with time-dependent rotation templates for 216 masses: masses below ~10^-28.5 eV cannot be distinguished from a constant angle, and masses whose field crosses zero during recombination are disfavoured. Rival relation: exclusive for the sign-and-size of the isotropic angle: either a parity-violating field rotates CMB polarisation, or the measured angle is an instrument/foreground artefact (a partial artefact would shrink, not remove, the physical angle, so the shares are measured). Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "beta consistent with zero under independent absolute calibration; or a measured redshift dependence of beta incompatible with any axion-like mass in the allowed range."
+sources:
+- "adak2026"
+- "minami-komatsu2020"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: one new preprint plus a model class. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.physics.cosmic-birefringence
+rival_role: rival
+rivals:
+- x.physics.cosmic-birefringence-question
+- x.physics.biref-rival-axion-like-field
+- x.physics.biref-rival-miscalibration
+- x.physics.cosmic-birefringence-other

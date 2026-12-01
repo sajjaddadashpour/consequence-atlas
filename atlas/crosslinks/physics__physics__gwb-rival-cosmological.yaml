@@ -1,0 +1,30 @@
+id: x.physics.gwb-rival-cosmological
+a:
+  field: physics
+  pattern: "Open question x.physics.nanohertz-gwb-question: a nanohertz background of contested amplitude."
+  refs:
+  - x.physics.nanohertz-gwb-question
+b:
+  field: physics
+  pattern: "Rival 2: some or all of the background is cosmological (e.g. a first-order phase transition, cosmic strings, or inflation-era sources)."
+connection: "Rival 2 of 3 for x.physics.nanohertz-gwb-question. NANOGrav's new-physics search finds some cosmological models fit as well as or better than SMBH binaries, but states the results strongly depend on SMBH population modelling and should not be regarded as evidence for new physics (Afzal et al. 2023). Rival relation: combinable. The background can be a sum of supermassive-black-hole binaries and a cosmological component, and pulsar-noise modelling can inflate or deflate any amplitude estimate; the deciding test measures each share (spectral shape, anisotropy, individual binaries), not a single winner. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "A measured spectrum and anisotropy matching an SMBH-binary population with no residual; or the specific cosmological model's predicted spectral shape excluded at high significance."
+sources:
+- "afzal2023"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE per the source's own caution. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.nanohertz-gwb
+rival_role: rival
+rivals:
+- x.physics.nanohertz-gwb-question
+- x.physics.gwb-rival-smbh-binaries
+- x.physics.gwb-rival-cosmological
+- x.physics.gwb-rival-pulsar-noise
+- x.physics.nanohertz-gwb-other

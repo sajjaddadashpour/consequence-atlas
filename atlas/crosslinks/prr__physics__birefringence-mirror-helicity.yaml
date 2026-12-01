@@ -1,0 +1,33 @@
+id: x.prr.birefringence-mirror-helicity
+a:
+  field: prr
+  pattern: "PRR D2: registering + co-defines - at the same time; a mirrored pair is the basic unit."
+  refs:
+  - "prr.d2-mirroring"
+b:
+  field: physics
+  pattern: "Cosmic birefringence would mean the two circular helicities of light (a mirrored pair) travel at slightly different phase speeds, rotating linear polarisation by beta ~ 0.2-0.35 deg (hint, 2.4-3.5 sigma)."
+  refs:
+  - x.physics.cosmic-birefringence-question
+connection: "None. PRR gives no mechanism or number for a helicity-dependent phase speed. The resemblance: a non-zero beta would be a parity-odd imbalance inside a mirrored pair. Our forge note (2026-11-25) called this 'a reading only'; graded ANALOGY-ONLY here under the room rule that CONJECTURE needs a mechanism."
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+breaks_if: "Not breakable as a cause. Upgraded to CONJECTURE only if a PRR rule predicts the sign of beta or its redshift dependence; retired if beta is shown to be a calibration artefact."
+analogy:
+  positive:
+  - "Both concern a mirrored pair (left/right helicity; PRR's + and -)."
+  negative:
+  - "Birefringence needs a parity-violating coupling (e.g. axion-photon); PRR names none."
+  - "PRR D2 says the pair is co-defined, not that its members propagate differently."
+  neutral:
+  - "Whether PRR's pairing could carry a small built-in asymmetry with a definite sign."
+sources:
+- "minami-komatsu2020"
+- "adak2026"
+- "hesse1966"
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-01. Test behind it: forge 2026-11-25-0100-birefringence-possum (PRR note there)."
+evidence_rung: 0
+model_exists: false
