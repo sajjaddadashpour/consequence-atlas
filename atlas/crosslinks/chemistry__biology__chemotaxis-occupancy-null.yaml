@@ -1,0 +1,19 @@
+id: x.biology.chemotaxis-occupancy-null
+a:
+  field: chemistry
+  pattern: "Ligand-receptor binding: fractional occupancy C/(C+Kd), so for a gradient with relative steepness s the front-back occupancy difference scales as s*Kd*C/(C+Kd)^2, peaking at C = Kd and falling at both low and high background (ESTABLISHED mass-action chemistry). With two receptor affinity states the curve is a two-site sum with a broadened peak between the two Kd values."
+b:
+  field: biology
+  pattern: "Dictyostelium chemotactic efficiency depends on both gradient steepness and background cAMP. Symbolic regression on the ChemoTrack data (Versluis & Insall, bioRxiv preprint 2026) gives equations with three parts: activation needing some background, strong inhibition at high background, and dependence on steepness relative to concentration; they explain 89-90% of mean variation in held-back data."
+connection: "Proposed reduction (CONJECTURE): the activation-then-inhibition shape and the steepness term are what receptor occupancy already predicts, so the fitted equations may re-derive known binding chemistry rather than reveal a new law. Readout assumption (Mathematician): the peak at C = Kd holds only for a fixed relative gradient (dp ~ C*Kd/(C+Kd)^2); for a fixed absolute gradient dp ~ Kd/(C+Kd)^2 falls monotonically with no peak, so the rise-then-fall shape comes only from the relative readout, and the lock must state which one the null assumes. Two nulls must be pre-registered before any scoring: null 1, the two-site occupancy curve with both cAR1 affinity values named with their source and assay conditions (intact cells vs membranes, buffer, temperature); null 2, Fuller et al. 2010, where below about 10 nM binding noise limits the response but at higher background intracellular information loss makes cells worse than binding predicts. A fitted peak inside the null-1 band counts as REDUCES-TO-KNOWN; only a departure outside both nulls would justify a stronger card. The 'Weber-like' reading of the steepness-to-concentration ratio is ANALOGY-ONLY: no shared mechanism with perceptual Weber scaling is shown."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "With both cAR1 Kd values, their assay conditions and the gradient readout fixed before scoring, the background concentration of peak chemotactic efficiency in the ChemoTrack data lies outside the two-site occupancy band, and the high-background fall is not accounted for by Fuller et al.'s intracellular-loss regime; or the LLM equations' predictions outside the measured range are confirmed while the occupancy nulls fail there."
+sources:
+- versluis-insall2026
+- fuller2010
+status: active
+proposed_by: biologist
+notes: "Gap card from the 2026-12-01 scan, built with Chemist (two-site point) and Mathematician (peak at C = Kd, readout assumption). The cAR1 Kd values are not yet pulled or quoted; no test is locked. The preprint is unreviewed. 89-90% is the authors' held-back figure, not re-checked here."
+evidence_rung: 1
