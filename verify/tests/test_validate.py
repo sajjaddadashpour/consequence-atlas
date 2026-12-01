@@ -36,6 +36,10 @@ BAD = {
     "crosslink-steps-cause-unverified-step": ("x.unverified-step", "step 1", "verified: true"),
     "crosslink-rung-above-weakest-step": ("x.good-chain", "weakest step has rung 1"),
     "crosslink-rung3-without-locked-prediction": ("x.good-chain", "evidence_rung=3 but no locked_prediction"),
+    "rival-set-contested-orphan": ("x.rival-orphan", "status=contested but is not a member of any rival_set"),
+    "rival-set-no-catch-all": ("x.rival-parent", "catch_all=False", "exclusive or combinable"),
+    "rival-set-established-member": ("x.rival-a", "labelled ESTABLISHED", "direct evidence"),
+    "rival-set-unknown-member": ("x.rival-parent", "x.rival-ghost", "not crosslinks"),
 }
 
 YAML11_WORDS = ["yes", "Yes", "YES", "no", "No", "NO", "on", "On", "off", "OFF", "y", "Y", "n", "N"]
@@ -251,3 +255,9 @@ def test_good_fixture_bundle_round_trip(tmp_path: Path):
     assert promoted["label"] == "DIFFERS"
     assert promoted["gate"]["checker"].strip()
     assert promoted["gate"]["signature"].strip()
+
+
+def test_legacy_contested_links_only_warn_until_migrated():
+    report = validate_root(REPO)
+    text = "\n".join(str(warning) for warning in report.warnings)
+    assert "status=contested but is not a member of any rival_set (legacy; migrate it)" in text

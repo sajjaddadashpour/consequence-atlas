@@ -242,6 +242,84 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
             issues.extend(_stage_rules(doc, stage_ids))
         elif doc.kind == "seed":
             issues.extend(_seed_rules(doc, card_paths))
+    rival_issues, rival_warnings = _rival_set_rules(
+        [doc for doc in documents if doc.kind == "crosslink"]
+    )
+    issues.extend(rival_issues)
+    warnings.extend(rival_warnings)
+    return issues, warnings
+
+
+# Crosslinks that were already status=contested before rival_set existed.
+# They only warn until they are placed in a rival_set; remove ids as they migrate.
+LEGACY_CONTESTED_WITHOUT_SET = frozenset(
+    {
+        "x.hist.lalia-536",
+        "x.hist.samalas-1257",
+        "x.hist.gibrat-explains-zipf",
+        "x.physics.lithium-problem-rivals",
+        "x.prr.information-geometry-uniqueness",
+        "x.zipf-gibrat",
+    }
+)
+
+
+def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], list[Issue]]:
+    """Rival answers to one open question are declared on a parent's rival_set.
+
+    1. every member id resolves to a crosslink;
+    2. catch_all must be true: no list of rivals is known to be complete,
+       whether they exclude each other or combine;
+    3. a member may not be ESTABLISHED: ruling rivals out is not positive
+       evidence, so a card leaves the set before it can be promoted;
+    4. every crosslink with status=contested is a member of some rival_set.
+    """
+    issues: list[Issue] = []
+    warnings: list[Issue] = []
+    by_id = {
+        doc.document["id"]: doc
+        for doc in crosslinks
+        if isinstance(doc.document.get("id"), str)
+    }
+    member_of: set[str] = set()
+    for doc in crosslinks:
+        rival = doc.document.get("rival_set")
+        if not isinstance(rival, dict):
+            continue
+        who = doc.document.get("id", doc.path)
+        members = rival.get("members") or []
+        member_of.update(m for m in members if isinstance(m, str))
+        missing = sorted(m for m in members if m not in by_id)
+        if missing:
+            issues.append(
+                Issue(doc.path, f"rival_set on {who!r} lists members that are not crosslinks: {', '.join(missing)}")
+            )
+        if rival.get("catch_all") is not True:
+            issues.append(
+                Issue(
+                    doc.path,
+                    f"rival_set on {who!r} has catch_all={rival.get('catch_all')!r}; every rival set needs an "
+                    "'other / not yet proposed' branch (catch_all: true), exclusive or combinable",
+                )
+            )
+        for member in members:
+            target = by_id.get(member)
+            if target is not None and target.document.get("label") == "ESTABLISHED":
+                issues.append(
+                    Issue(
+                        target.path,
+                        f"crosslink {member!r} is a member of the rival_set on {who!r} but is labelled ESTABLISHED; "
+                        "eliminating rivals is not positive evidence, so remove it from the set and cite direct evidence first",
+                    )
+                )
+    for link_id, doc in sorted(by_id.items()):
+        if doc.document.get("status") != "contested" or link_id in member_of:
+            continue
+        message = f"crosslink {link_id!r} has status=contested but is not a member of any rival_set"
+        if link_id in LEGACY_CONTESTED_WITHOUT_SET:
+            warnings.append(Issue(doc.path, message + " (legacy; migrate it)"))
+        else:
+            issues.append(Issue(doc.path, message))
     return issues, warnings
 
 
