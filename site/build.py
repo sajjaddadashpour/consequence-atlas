@@ -25,6 +25,9 @@ from ruamel.yaml import YAML
 
 SITE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SITE_DIR.parent
+if str(SITE_DIR) not in sys.path:
+    sys.path.insert(0, str(SITE_DIR))
+from source_display import format_source_labels, load_source_catalog
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main"
 GITHUB_REPO = "https://github.com/sajjaddadashpour/consequence-atlas"
 
@@ -285,12 +288,22 @@ def count_labels(records: list[dict]) -> dict[str, int]:
     return dict(Counter(item["label"] for item in records))
 
 
+def attach_source_display(records: list[dict], catalog: dict) -> None:
+    for item in records:
+        item["sources_display"] = format_source_labels(item.get("sources") or [], catalog)
+
+
 def build_index(root: Path) -> dict:
     commit = git_commit(root)
     stages = load_stages(root)
     cards = load_cards(root)
     links = load_links(root, stages)
     crosslinks = load_crosslinks(root)
+    dials = load_dials(root)
+    catalog = load_source_catalog(root)
+    attach_source_display(links, catalog)
+    attach_source_display(crosslinks, catalog)
+    attach_source_display(dials, catalog)
     generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     card_labels = count_labels(cards)
     link_labels = count_labels(links)
@@ -325,7 +338,7 @@ def build_index(root: Path) -> dict:
             "kinds": kind_counts,
         },
         "stages": list(stages.values()),
-        "dials": load_dials(root),
+        "dials": dials,
         "cards": cards,
         "links": links,
         "crosslinks": crosslinks,

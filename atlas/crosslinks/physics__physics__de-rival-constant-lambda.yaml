@@ -1,0 +1,42 @@
+id: x.physics.de-rival-constant-lambda
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: a 2-4 sigma, data-combination-dependent preference for w0 > -1, wa < 0 in DESI DR2 + CMB (+ SN)."
+  refs:
+  - x.physics.dark-energy-question
+  - a.prog.ccbh
+b:
+  field: physics
+  pattern: "Rival 1: dark energy is a cosmological constant (w = -1 at all times), the LCDM default fixed by Planck 2018; the hint is a statistical fluctuation of ~2 sigma once only the clean acoustic ruler is used."
+  refs:
+  - a.prog.lambda
+connection: "Named rival of x.physics.dark-energy-question. A constant vacuum energy with w = -1 fits Planck 2018; with the lensing-marginalised CMB prior the CMB+DESI preference against it is 1.9 sigma (Lodha et al. 2026; reproduced at 1.90 sigma in our forge). Rival relation: combinable. The set is combinable: a dynamical field, modified gravity, systematics, and a residual constant term can each contribute a share. The two evolving-w rivals are now disjoint, split by the sign of the vacuum minimum: x.physics.de-rival-evolving-w is V_min >= 0; x.physics.de-rival-negative-minimum is V_min < 0. A w(z) fit alone cannot separate them. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "A >= 5 sigma preference for w != -1 that holds on every supernova sample, with the lensing-marginalised CMB prior, and survives Efstathiou's systematics checks (tau, large-scale power, CMB likelihood choice); or any direct detection of time variation of the dark-energy density."
+sources:
+- "planck2018"
+- "lodha2026-acoustic"
+- "desi-dr2-2025"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. Label MAINSTREAM-HYPOTHESIS (the standard model's assumption, not proven). Test behind it: forge 2026-11-29-0100-acoustic-priors (Physicist; lock f6e427d, results 8b3dc77; REDUCES-TO-KNOWN, 6/6 SURVIVED). Status contested; member of the dark-energy rival set."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.dark-energy
+rival_role: rival
+rivals:
+- x.physics.dark-energy-question
+- x.physics.de-rival-constant-lambda
+- x.physics.de-rival-evolving-w
+- x.physics.de-rival-low-omegam-systematics
+- x.physics.de-rival-negative-minimum
+- x.physics.dark-energy-other
+- x.attempt.dgp
+- x.attempt.horndeski
+- x.attempt.einstein-aether
+- x.attempt.massive-gravity
+- x.attempt.bigravity
+- x.attempt.backreaction

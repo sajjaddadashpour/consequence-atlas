@@ -1,0 +1,34 @@
+id: x.attempt.bh-information-other
+a:
+  field: physics
+  pattern: 'Open question x.attempt.bh-information-question: Is information lost in black-hole evaporation, and if not, how does it get out?'
+  refs:
+  - x.attempt.bh-information-question
+b:
+  field: physics
+  pattern: An answer not among the named rivals of this set (other / not yet proposed).
+connection: "Explicit 'other / not yet proposed' branch of x.attempt.bh-information-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Nested versions of a member are recorded as related crosslinks, not as set members."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Retired only when one named rival is confirmed by its own positive evidence; the failure of other rivals never retires it. A newly proposed answer becomes its own sibling card and this branch stays.
+sources:
+- stanford2006
+status: contested
+proposed_by: physicist
+notes: 'Catch-all card (attempts register v2, 2026-12-01). INTAKE.md: a newly named answer gets a sibling card the same day.'
+relation: combinable
+rival_set: q.physics.bh-information
+rival_role: other
+rivals:
+- x.attempt.bh-information-question
+- x.attempt.hawking-loss
+- x.attempt.islands
+- x.attempt.firewall
+- x.attempt.fuzzball
+- x.attempt.remnants
+- x.attempt.soft-hair
+- x.attempt.er-epr
+- x.attempt.complementarity
+- x.attempt.gravastar
+- x.attempt.bh-information-other

@@ -1,0 +1,23 @@
+id: x.attempt.noncontextual-hv
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: 'Rival: Noncontextual hidden variables. Measurement outcomes pre-exist independent of context; excluded by the Kochen–Specker theorem and contextuality tests.'
+  refs:
+  - a.prog.noncontextual-hv
+connection: "Killed attempt, no longer a live member of exclusive set q.physics.quantum-measurement. Noncontextual hidden variables (measurement outcomes pre-exist independent of context) are excluded by the Kochen–Specker theorem (Kochen and Specker 1967, J. Math. Mech. 17, 59–87, doi:10.1512/iumj.1968.17.17004, already the checked source of this card, reg.noncontextual-hv). The exclusion is a proof, not an experiment. The card stays in the atlas because killed attempts are mapped, not deleted. Related to x.attempt.quantum-measurement-question. The attempt entry a.prog.noncontextual-hv holds the literature verdict (KILLED)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.noncontextual-hv
+status: killed
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+related:
+- x.attempt.quantum-measurement-question

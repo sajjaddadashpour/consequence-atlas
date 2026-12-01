@@ -1,0 +1,31 @@
+id: x.attempt.su5
+a:
+  field: physics
+  pattern: 'Open question x.attempt.gauge-unification-question: Do the SM gauge forces unify into one group?'
+  refs:
+  - x.attempt.gauge-unification-question
+b:
+  field: physics
+  pattern: 'Rival: the largest unbroken symmetry above the GUT scale is exactly SU(5). The non-supersymmetric minimal Georgi–Glashow model is a related killed refinement; this card is not a verdict on supersymmetric SU(5).'
+connection: "Rival answer to x.attempt.gauge-unification-question. The largest unbroken symmetry above the GUT scale is exactly SU(5). The non-supersymmetric minimal Georgi–Glashow model is a related killed refinement (x.attempt.su5-minimal-nonsusy), excluded by proton-decay searches (Super-Kamiokande, already reg.proton-decay) and by coupling unification failure. This card is not a verdict on supersymmetric SU(5); x.attempt.susy-gut is a separate card and is not this kill. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.gauge-unification-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The excluded non-supersymmetric minimal model and its attempt entry a.prog.su5 are recorded on the related killed refinement x.attempt.su5-minimal-nonsusy."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches."
+sources:
+- reg.su5
+status: contested
+proposed_by: physicist
+notes: "Rival card of the attempts register (Physicist, 2026-12-01 v2). Split 2026-12-01: generic exactly-SU(5) stays contested; non-supersymmetric minimal Georgi–Glashow SU(5) is the related killed refinement x.attempt.su5-minimal-nonsusy. susy-gut is untouched."
+relation: exclusive
+rival_set: q.physics.gauge-unification
+rival_role: rival
+rivals:
+- x.attempt.gauge-unification-question
+- x.attempt.su5
+- x.attempt.so10
+- x.attempt.pati-salam
+- x.attempt.flipped-su5
+- x.attempt.gauge-unification-other
+related:
+- x.attempt.su5-minimal-nonsusy

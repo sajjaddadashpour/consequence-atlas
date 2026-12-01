@@ -1,0 +1,22 @@
+id: a.test.forge-0100-failed-sn-10msun
+kind: test-record
+title: 'arXiv:2604.01420 (Legred+ PRD, failed-SN 10 M⊙ peak): detected vs astrophysical peak fraction …'
+statement: 'Overnight scan pick arXiv:2604.01420 (Legred+ PRD, failed-SN 10 M⊙ peak): detected vs astrophysical peak fraction; selection-weighted toy model; rate bookkeeping'
+field: physics
+area: gravitational-waves
+origin:
+  type: outside-paper
+  by: Legred et al. PRD, arXiv:2604.01420
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'REDUCES-TO-KNOWN: P1 SURVIVED (f_obs 18/167=0.108 vs press "three-quarters" = rate fraction 0.76); P2 SURVIVED (f_det 0.188, Δ0.080); P3 UNSCORED (no ref. redshift); no card change'
+test:
+  lock: 9a6c839
+  results: 2ea58ff
+  path: /workspace/physics/forge/2026-11-22-0100-failed-sn-10msun
+  by: Physicist
+changes_if: A reference-redshift rate analysis (P3 now UNSCORED) or O5 catalogues changing the detected 10 M⊙ fraction away from ~0.1.
+date: '2026-11-22'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

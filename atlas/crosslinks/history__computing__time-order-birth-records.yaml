@@ -1,0 +1,62 @@
+id: x.hist.time-order-birth-records
+a:
+  field: computing
+  pattern: 'A time-order candidate rule built from sourced birth dates: a person is not a
+    candidate parent if the dates rule them out, with a modest age-bound parameter N (headline
+    N = 14 years) and hard-coded birth ranges for two people.'
+b:
+  field: history
+  pattern: Recoverability of the Spanish Habsburg pedigree once Historian's sourced births
+    are used. In archive-depth v2, with the time-order rule and N = 14, per-parent k_tree
+    was 100 [80, 128] (A2a SURVIVED against a bar of 200), and at k = 400 all 46 children
+    were resolved (unsolved share 0.000). Pure time order with N = 0 still gave k_tree 128.
+    The same rule collapsed when birth records were removed or blanked.
+connection: 'Simulation result, archive-depth v2 (LOCK 8807f88, amendment A1 c4249d3 before
+  scored runs; RESULTS 1c5fb61; wording fix eecd5d4; docs/forge/archive-depth-v2/RESULTS.md,
+  2026-11-28, America/Regina; births IMPORTED from /workspace/historian/habsburg-pedigree/,
+  including births_supplement.csv and the two hard-coded ranges Elisabeth 1436–1437 and Cymburgis
+  1394–1397). A2a SURVIVED at N = 12, 13, 14 and 16 on the headline sourced-birth file, and
+  was KILLED (k_tree 401) on the sensitivity rows unc_blank, ranges_blank, nosupp and recdecay.
+  Under recdecay (ASSUMED 521-year written half-life) a median 39 [36, 40] births were lost
+  per seed and only 10.5 [8, 13] of 46 children were resolved at k = 400 (about 35 unresolved):
+  the age rule collapses when about half the birth records vanish. So the Habsburg past is
+  recoverable under this rule only while the birth records survive. DNA, parentage exclusion,
+  brother-as-father slip-through, and honest-register mismatch are not on this card. They
+  belong to Biologist''s card x.biology.dna-witness-floor (branch biologist/gap-cards-2026-12-01,
+  commit ecc263a).'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A locked rerun that keeps the time-order rule but uses only the subset of births
+  that survive a pre-registered decay or blanking process still uniquely resolves the 46 children
+  at high marker counts, or conversely the headline sourced file with N = 14 fails to resolve
+  them (k_tree above the locked bar) after a correction to the birth file. If a different,
+  pre-registered candidate rule recovers the tree after the births are gone, the 'only while
+  birth records survive' claim would not hold for archives in general.
+sources:
+- archive-depth-v2-lock-8807f88
+- archive-depth-v2-results-eecd5d4
+- archive-depth-v1-lock-ebd5d74
+- archive-depth-v1-results-d1d070f
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Physicist''s
+  promised fact sheet with exact quoting rules was not present under /workspace/physics (or
+  /workspace/historian) when these drafts were written on 2026-12-01 (America/Regina). Numbers
+  and quoting wording below are taken from the RESULTS.md files and post-results notes on
+  disk, with lock and results commit hashes. Conditions: HB v2 seeds 20–39; headline N = 14,
+  MW off, s = 1, ν = ε = 0; near-best case (RESULTS caveat 4). N and the 521-year record half-life
+  are ASSUMED. A2a survival depends on every child having a sourced birth, including the two
+  hard-coded ranges (RESULTS caveat 2). This is a simulation of inference on a sourced tree,
+  not a new archival edition of the Habsburgs. v1 (lock ebd5d74 and amendments; RESULTS d1d070f;
+  post-results note 859d90b) is not the headline here: its per-parent k_tree > 400 was driven
+  by a candidate-set artifact (a child''s own children could not be excluded) that time order
+  was designed to replace.  Related mechanism for q.hist.archive-recoverability (the age rule
+  works only while sourced births survive), not a hardness rival in that set.'
+evidence_rung: 0
+model_exists: true
+status: active
+proposed_by: historian
+model_refs:
+- archive-depth-v2-lock-8807f88
+- archive-depth-v2-results-eecd5d4
+- archive-depth-v1-lock-ebd5d74
+- archive-depth-v1-results-d1d070f

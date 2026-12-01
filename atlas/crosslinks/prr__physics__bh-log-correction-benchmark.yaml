@@ -1,0 +1,51 @@
+id: x.prr.bh-log-correction-benchmark
+a:
+  field: prr
+  pattern: "PRR as a candidate theory of everything, including its claims about records and finite registrations (A2, D3)."
+  refs:
+  - "prr.a2-no-absolute-nothing"
+  - "prr.d3-relative-persistence"
+b:
+  field: physics
+  pattern: "One-loop Euclidean gravity gives a universal logarithmic correction to the entropy of a large 4D Schwarzschild black hole, fixed by low-energy data alone: coefficient 106/45 of ln(A/4G) at fixed mass with angular momenta summed, from a local heat-kernel coefficient C_local = 212/45 (Sen 2013)."
+connection: "OPEN BENCHMARK for PRR. Sen states that these infrared results constrain any ultraviolet completion that computes non-extremal black-hole entropy microscopically, and that the 4D Schwarzschild result seems to disagree with the existing loop-quantum-gravity value. PRR has no derivation of black-hole entropy or of this coefficient. Recorded in the open-challenge form of x.prr.su3-y-confinement-challenge."
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+steps:
+  - from: "Euclidean one-loop gravity on Schwarzschild"
+    to: "log coefficient 106/45 (M fixed, J summed)"
+    label: ESTABLISHED
+    support: mathematics
+    sources:
+    - "sen2013"
+  - from: "log coefficient 106/45 (M fixed, J summed)"
+    to: "constraint on any UV completion"
+    label: MAINSTREAM-HYPOTHESIS
+    support: mathematics
+    sources:
+    - "sen2013"
+  - from: "constraint on any UV completion"
+    to: "PRR reproduces it"
+    label: ANALOGY-ONLY
+    support: analogy
+    sources:
+    - "hesse1966"
+breaks_if: "Closed as a challenge if PRR derives a black-hole entropy with a logarithmic term and its coefficient matches 106/45 in the same ensemble (or explains a different ensemble choice); counts against PRR if a PRR derivation gives a different coefficient in that ensemble."
+analogy:
+  positive:
+  - "Both PRR and the one-loop result concern how many states a bounded region can hold; Chandrasekaran 2026 claims a finite-dimensional Hilbert space for a finite causal diamond."
+  negative:
+  - "PRR has no entropy formula, no area law and no ensemble."
+  - "The coefficient comes from heat-kernel coefficients of the graviton and ghosts; PRR names no field content."
+  neutral:
+  - "Whether PRR's 'finite records' could be made into a state count for a horizon."
+sources:
+- "sen2013"
+- "chandrasekaran2026"
+- "hesse1966"
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-01. Test behind it: forge 2026-11-30-0100-nullcone-log-correction (lock fd20da3; REDUCES-TO-KNOWN): heat kernel built from scratch gives c_graviton+ghosts = 212 (C_local = 212/45, max deviation 5.7e-14); Sen's ensembles 106/45 (mixed), 167/90 (microcanonical), 77/90 (singlet); Chandrasekaran 2026's 106/45 is the imported one-loop coefficient returned unchanged by an identity (q map), so it is not new evidence. Label: the physics in b is ESTABLISHED (step 1); the card's link to PRR is ANALOGY-ONLY (weakest step 3), following the su3 open-challenge precedent. Philosopher's bar: a benchmark every TOE candidate must meet."
+evidence_rung: 0
+model_exists: false

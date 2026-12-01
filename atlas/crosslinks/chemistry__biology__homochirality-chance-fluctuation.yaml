@@ -1,0 +1,30 @@
+id: x.chemistry.homochirality-chance-fluctuation
+a:
+  field: chemistry
+  pattern: "A racemic mixture can develop a small statistical enantiomeric excess by chance, with no deterministic bias. In the Frank 1953 model, as reported in the opened Viedma 2005 and Soai 2019 texts, a form of autocatalysis in which each enantiomer catalyses its own production and suppresses its mirror image can then amplify those small initial fluctuations (Viedma 2005); Frank proposed the mechanism without a specific chemical structure (Soai 2019). The Frank 1953 primary (Biochim. Biophys. Acta 11, 459-463, doi:10.1016/0006-3002(53)90082-1) is Crossref-verified but was not opened."
+b:
+  field: biology
+  pattern: "The first tiny bias that set the sign of biological homochirality was such a chance fluctuation of a racemate, later amplified, rather than a deterministic PVED or magnetite spin selection, or a source not yet proposed."
+connection: "Named rival of exclusive set q.chem.homochirality-source (question card x.chemistry.homochirality-source). The ESTABLISHED observation is the separate non-member card x.chemistry.homochirality-open-question. Rival relation: exclusive. Exclusive with x.chemistry.homochirality-pved-selection, x.chemistry.homochirality-magnetite-ciss, and the residual other branch x.chemistry.homochirality-source-other. Combinable with the amplifier set q.chem.homochirality-amplifier: chance supplies an undirected start that an amplifier can raise. The claim is that there is no deterministic bias; the initial excess is a statistical fluctuation of the racemate, then amplified. The deciding test, shared with the question card, is whether the excess tracks a deterministic factor or is consistent with an untuned fluctuation."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Across independent samples, the sign or size of the excess correlates with a deterministic factor — a universal PVED sign or local magnetic minerals — rather than being consistent with an untuned statistical fluctuation. A laboratory demonstration that Frank-type amplification can raise a fluctuation does not by itself confirm this card as the biological source."
+sources:
+- frank1953
+- viedma2005
+- soai2019
+status: contested
+proposed_by: chemist
+notes: "Named chance rival, drafted 2026-12-01, local only, at Physicist's request that plain chance not sit only on the other card. CONJECTURE because the claim is about biology's source, not about the laboratory existence of fluctuation-amplifying autocatalysis. Frank 1953 is Crossref-verified (doi:10.1016/0006-3002(53)90082-1; Biochim. Biophys. Acta 11, 459-463); the primary was not opened (no OA copy). All interpretive claims are taken from the opened Viedma 2005 arXiv text and the opened Soai 2019 review."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.chem.homochirality-source
+rival_role: rival
+rivals:
+- x.chemistry.homochirality-source
+- x.chemistry.homochirality-pved-selection
+- x.chemistry.homochirality-magnetite-ciss
+- x.chemistry.homochirality-chance-fluctuation
+- x.chemistry.homochirality-source-other

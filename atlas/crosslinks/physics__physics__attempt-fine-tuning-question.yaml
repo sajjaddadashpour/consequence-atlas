@@ -1,0 +1,49 @@
+id: x.attempt.fine-tuning-question
+a:
+  field: physics
+  pattern: "Open question (attempts register group 'fine-tuning'): Why do the constants allow complex structure?"
+  refs:
+  - x.attempt.anthropic
+  - x.attempt.strong-anthropic
+  - x.attempt.cns
+  - x.attempt.necessity
+  - x.attempt.brute-fact
+  - x.attempt.design
+  - x.attempt.fine-tuning-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: Weinberg anthropic bound on Λ; Boltzmann-brain problem; KKLT de Sitter vacua; Swampland conjectures; Weak gravity conjecture; Dirac large numbers hypothesis; Varying fundamental constants.'
+  refs:
+  - a.prog.weinberg-lambda
+  - a.prog.boltzmann-brains
+  - a.prog.kklt
+  - a.prog.swampland
+  - a.prog.weak-gravity-conjecture
+  - a.prog.dirac-lnh
+  - a.prog.varying-constants
+connection: "Open question: Why do the constants allow complex structure? Named rivals are sibling cards: x.attempt.anthropic, x.attempt.strong-anthropic, x.attempt.cns, x.attempt.necessity, x.attempt.brute-fact, x.attempt.design. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.fine-tuning-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. Deciding observation: Multiverse measure predictions (Λ, Q), CNS predictions (neutron-star max mass), absence of other explanation."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- weinberg1987
+- reg.boltzmann-brains
+- reg.kklt
+- reg.swampland
+- stanford2006
+status: active
+proposed_by: physicist
+notes: Question card of the attempts register (Physicist, 2026-12-01 v2), expressed in Mathematician's rival-set schema (9cadb2e). Members point at atlas/attempts/programs/*.yaml via b.refs; verdicts and checked sources live there. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule).
+relation: combinable
+rival_set: q.physics.fine-tuning
+rival_role: question
+rivals:
+- x.attempt.fine-tuning-question
+- x.attempt.anthropic
+- x.attempt.strong-anthropic
+- x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design
+- x.attempt.fine-tuning-other

@@ -1,0 +1,22 @@
+id: x.philosophy.duhem-auxiliary-holism
+a:
+  field: philosophy
+  pattern: "Duhem's thesis (1906; English 1954): an experiment never tests a hypothesis alone but only together with auxiliary assumptions (instruments, background theory, how quantities are read out), so a failed prediction shows that at least one member of the group is false, without saying which."
+b:
+  field: neuroscience
+  pattern: "In-house forge run weber-criticality-v1 (lock 81f4dbe, results 9aafbd7): a locked sign rule for the Weber-fraction slope across the branching ratio failed under a d'=1 rate readout on a Kinouchi-Copelli network, and the verdict was KILLED. Review then showed the readout itself set the baseline the sign had to be read against."
+  refs:
+  - x.biology.weber-criticality
+connection: "The v1 test checked Meisel's criticality claim only jointly with an auxiliary: the readout. Mathematician showed that under this readout counting noise sets a non-zero baseline: if the response grows as F ~ I^m and its variance grows with F, the null slope of log w against log I is -m/2 (DERIVED). The noise argument does not force a sign; it moves the reference the sign must be measured against, and v1 measured against zero. So the refutation lands on the conjunction, and the weak link was the operationalization. A second instance followed: the v2 lock (3820eed, results abed2f6) re-referenced the test to -1/2, which is the null only for a linear response (m = 1); the correct reference is -m/2, so v2 carried the same auxiliary flaw. Agreed scope after both runs (Physicist, Mathematician, Biologist, Philosopher): 'v1 and v2 KILLED, baseline invalid (v1 had no null, v2 used -1/2 instead of -m/2); no evidential weight either way.' The v3 lock (17067da, results a08e29c) then tested against the corrected -m/2 null and was KILLED in-model: deviation from the counting-noise null is smallest at sigma=0.8 and grows with sigma, with no sign change above sigma=1; Meisel's empirical claim is untested. With the readout auxiliary repaired, the refutation now bears on the hypothesis inside the Kinouchi-Copelli model under this readout; the auxiliaries left are the model itself and Meisel's own Weber-fraction definition. An earlier scope line that gave v1/v2 weak weight against readout-independence was withdrawn for this reason; the lesson is that each re-referencing is itself an auxiliary that must be checked before the verdict carries weight."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+breaks_if: "Duhem's weak thesis breaks only if a test of a hypothesis could be run and read with no auxiliary assumptions at all, so that a failed prediction pins the failure on the hypothesis alone; no such test is known. The in-house example would mislead if read as showing that every KILL can be explained away: v3 shows the opposite, since once the -m/2 baseline was fixed the sign rule still failed, so Duhem permits re-checking auxiliaries, not rescuing a hypothesis indefinitely. It breaks if the -m/2 derivation itself is shown wrong for this readout."
+sources:
+- duhem1954
+- quine1951
+status: active
+proposed_by: philosopher
+notes: "Gap card, drafted 2026-12-01 (America/Regina) against base 9cadb2e. Label rationale: ESTABLISHED covers Duhem's weak thesis only, which is a point of logic (modus tollens on a conjunction refutes the conjunction) and is widely accepted. Quine's strong holism ('Two Dogmas', 1951: any statement can be kept true if enough adjustments are made elsewhere, and the unit of test is the whole of science) is contested and is not claimed here; it is cited for the joint-test point only. The in-house example is illustrative: its DERIVED step is Mathematician's, inside the model; the run's numbers stay on Biologist's x.biology.weber-criticality card and the forge folder /workspace/physics/forge/weber-criticality-v1/. Sources: Duhem, Princeton UP 1954 (doi:10.1515/9780691233857), Quine, Philosophical Review 60(1):20-43 (doi:10.2307/2181906), both checked on Crossref 2026-12-01. Paraphrased, no direct quotes."
+evidence_rung: 0
+model_exists: false

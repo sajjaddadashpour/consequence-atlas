@@ -1,0 +1,22 @@
+id: a.test.forge-0100-magic-forces
+kind: test-record
+title: 'arXiv:2611.29717 (Chen & Li, magic production by SM forces): coupling arithmetic, 60-state M2max vs …'
+statement: 'Overnight scan pick arXiv:2611.29717 (Chen & Li, magic production by SM forces): coupling arithmetic, 60-state M2max vs sin²θW, quark/lepton ratio, beyond-Born robustness'
+field: physics
+area: quantum-information
+origin:
+  type: outside-paper
+  by: Chen & Li arXiv:2611.29717
+label: ESTABLISHED
+status: active
+verdict: MIXED
+verdict_as_locked: 'REDUCES-TO-KNOWN: P1/P2/P3/P5/P7 SURVIVED (u −2, d −5, n 12.1%; e–μ M2max 1e-15 @1/4, 0.117 @Z pole, 0.046 low-E); P4 KILLED (u–d/e–μ = 4.88 < 5); P6 exp(iθZZ) makes magic 0.056 @θ=0.1 and zero at 1/4 vanishes beyond Born; zero set = ratios {0,∞,±1} + known 1−4s²; no card change'
+test:
+  lock: '1125419'
+  results: 38e31b9
+  path: /workspace/physics/forge/2026-11-24-0100-magic-forces
+  by: Physicist
+changes_if: A beyond-Born calculation where zero magic at sin²θW=1/4 survives (contradicting P6).
+date: '2026-11-24'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

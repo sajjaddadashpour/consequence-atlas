@@ -1,0 +1,32 @@
+id: x.attempt.missing-mass-other
+a:
+  field: physics
+  pattern: 'Open question x.attempt.missing-mass-question: Is the missing-mass effect new matter, modified dynamics, or both?'
+  refs:
+  - x.attempt.missing-mass-question
+b:
+  field: physics
+  pattern: An answer not among the named rivals of this set (other / not yet proposed).
+connection: "Explicit 'other / not yet proposed' branch of x.attempt.missing-mass-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Retired only when one named rival is confirmed by its own positive evidence; the failure of other rivals never retires it. A newly proposed answer becomes its own sibling card and this branch stays.
+sources:
+- stanford2006
+status: contested
+proposed_by: physicist
+notes: 'Catch-all card (attempts register v2, 2026-12-01). INTAKE.md: a newly named answer gets a sibling card the same day.'
+relation: combinable
+rival_set: q.physics.missing-mass
+rival_role: other
+rivals:
+- x.attempt.missing-mass-question
+- x.attempt.mond
+- x.attempt.teves
+- x.attempt.aest
+- x.attempt.mog
+- x.attempt.emergent-gravity-dm
+- x.attempt.superfluid-dm
+- x.attempt.particle-dark-matter
+- x.attempt.missing-mass-other

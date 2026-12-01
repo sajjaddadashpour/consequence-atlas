@@ -1,0 +1,21 @@
+id: a.test.audit-31
+kind: test-record
+title: 'PRR audit: Residual-density floor from incompleteness, with δρ/ρ ~ 1/√N at a Planck cutoff'
+statement: Residual-density floor from incompleteness, with δρ/ρ ~ 1/√N at a Planck cutoff
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: holds (label CONJECTURE + IMPORTED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: The *arithmetic* `N = 100 km / ℓ_P ≈ 6.19×10^{39}`, `1/√N ≈ 1.27×10^{-20}` matches [311] (this pass recomputed it; see `output_linking_energy.txt`). The `1/√N` scaling and the 1:1 map onto `Δh/h` are conjectural. `ℓ_P` is imported ([313]). The number is many orders below GW amplitude precision, so it is not a usable distinctive test after matching `G,c,ħ`.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

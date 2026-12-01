@@ -1,0 +1,26 @@
+id: x.attempt.local-hv
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: 'Rival: Local hidden-variable theories. Local realism (Einstein–Podolsky–Rosen); excluded by loophole-free Bell tests.'
+  refs:
+  - a.prog.local-hv
+connection: "Killed attempt, no longer a live member of exclusive set q.physics.quantum-measurement. Local realism with measurement independence (Einstein–Podolsky–Rosen) is excluded by the loophole-free Bell tests of Hensen et al. 2015 (doi:10.1038/nature15759), Giustina et al. 2015 (doi:10.1103/PhysRevLett.115.250401), and Shalm et al. 2015 (doi:10.1103/PhysRevLett.115.250402). The card stays in the atlas because killed attempts are mapped, not deleted. Superdeterminism, which drops measurement independence, is a related refinement. Related to x.attempt.quantum-measurement-question. The attempt entry a.prog.local-hv holds the literature verdict (KILLED)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.local-hv
+- hensen2015
+- giustina2015
+- shalm2015
+status: killed
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+related:
+- x.attempt.quantum-measurement-question

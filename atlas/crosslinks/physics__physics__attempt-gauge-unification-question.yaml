@@ -1,0 +1,38 @@
+id: x.attempt.gauge-unification-question
+a:
+  field: physics
+  pattern: "Open question (attempts register group 'gut'): Do the SM gauge forces unify into one group?"
+  refs:
+  - x.attempt.su5
+  - x.attempt.so10
+  - x.attempt.pati-salam
+  - x.attempt.flipped-su5
+  - x.attempt.gauge-unification-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: Proton decay; GUT magnetic monopoles.'
+  refs:
+  - a.prog.proton-decay
+  - a.prog.monopoles
+connection: "Open question: Do the SM gauge forces unify into one group? Named rivals are sibling cards: x.attempt.su5, x.attempt.so10, x.attempt.pati-salam, x.attempt.flipped-su5. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.gauge-unification-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. Deciding observation: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- reg.proton-decay
+- reg.monopoles
+- stanford2006
+status: active
+proposed_by: physicist
+notes: Question card of the attempts register (Physicist, 2026-12-01 v2), expressed in Mathematician's rival-set schema (9cadb2e). Members point at atlas/attempts/programs/*.yaml via b.refs; verdicts and checked sources live there. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule).
+relation: exclusive
+rival_set: q.physics.gauge-unification
+rival_role: question
+rivals:
+- x.attempt.gauge-unification-question
+- x.attempt.su5
+- x.attempt.so10
+- x.attempt.pati-salam
+- x.attempt.flipped-su5
+- x.attempt.gauge-unification-other

@@ -1,0 +1,36 @@
+id: x.attempt.objective-collapse
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: 'Rival: objective collapse (generic). The wavefunction undergoes a physical, observer-independent collapse. Specific models (GRW, CSL, Penrose OR / Orch-OR) are recorded as related refinements.'
+connection: "Rival answer to x.attempt.quantum-measurement-question. Objective collapse is the generic claim that the wavefunction undergoes a physical, observer-independent collapse, rather than a merely epistemic update. GRW (with CSL as a refinement of GRW) and Penrose objective reduction (with Orch-OR as a refinement of Penrose OR) are related refinements of this card, not exclusive rivals of one another. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.quantum-measurement-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
+sources:
+- reg.grw
+- penrose1996
+status: contested
+proposed_by: physicist
+notes: "Generic objective-collapse member, added 2026-12-01 (America/Regina) per Philosopher's review of 36674b2. Label CONJECTURE, matching the GRW card. Sources: Ghirardi, Rimini and Weber 1986 (reg.grw) and Penrose 1996 (penrose1996, doi:10.1007/BF02105068, verified on Crossref)."
+relation: exclusive
+rival_set: q.physics.quantum-measurement
+rival_role: rival
+rivals:
+- x.attempt.quantum-measurement-question
+- x.attempt.copenhagen
+- x.attempt.many-worlds
+- x.attempt.bohmian
+- x.attempt.objective-collapse
+- x.attempt.qbism
+- x.attempt.relational-qm
+- x.attempt.nelson-stochastic
+- x.attempt.ensemble
+- x.attempt.consciousness-collapse
+- x.attempt.retrocausality
+- x.attempt.quantum-measurement-other

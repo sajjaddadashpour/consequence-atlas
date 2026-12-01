@@ -1,0 +1,23 @@
+id: a.test.p09-gamma-cosmo
+kind: test-record
+title: Cosmic depolarization from Γ ~ H0 (P2)
+statement: "If PRR's leak runs at Γ≈H0 in cosmic time, photon polarization fades: CMB TE/EE suppressed, FRB polarization capped."
+field: physics
+area: cosmology
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: (A) cosmic time Γ=H0 excluded by the pre-registered S<0.90 CMB cut and FRBs; (B) proper time S=1 untestable; (C1–C3) excluded
+key_numbers:
+- S(1090)=0.386471 at Γ=H0
+- Γ=H0/(2π) still S(1090)=0.8595
+test:
+  lock: LOCKED_GAMMA_COSMO.md 2026-11-10 23:25:23
+  path: /workspace/physics/eval_gamma_cosmo.py
+  by: Physicist
+changes_if: Only the proper-time reading (B) remains; it changes only if a lab test of Γ at the H0 scale becomes possible.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

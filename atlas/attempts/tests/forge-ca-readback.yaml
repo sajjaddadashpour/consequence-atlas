@@ -1,0 +1,22 @@
+id: a.test.forge-ca-readback
+kind: test-record
+title: T23 noisy rule 30/110/90 readback horizon
+statement: T23 noisy rule 30/110/90 readback horizon
+field: computing
+area: information-readback
+origin:
+  type: sajjad
+  by: Sajjad patternogenesis, T23
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'SURVIVED: rule 30 T_h ∝ η^−0.51 ≈ √(ln N/η); rule 110 longer memory; rule 90 self-erases on 2^k rings; P4 failed'
+test:
+  lock: 3337a5b
+  results: f40432c
+  path: /workspace/physics/forge/2026-11-17-ca-readback
+  by: Physicist
+changes_if: A noise sweep where rule-30 readback horizon departs from T_h ∝ η^−0.5.
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

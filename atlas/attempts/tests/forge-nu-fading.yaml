@@ -1,0 +1,24 @@
+id: a.test.forge-nu-fading
+kind: test-record
+title: Is the negative-ν-mass pull fading?
+statement: Is the negative-ν-mass pull fading?
+field: physics
+area: neutrino-mass
+origin:
+  type: room-proposal
+  by: forge menu 2
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: NOT-TESTABLE-YET
+verdict_as_locked: 'Not fading: drift toward 0 at 1.2σ, tension flat ~3σ; NOT-TESTABLE-YET'
+test:
+  lock: 275c991
+  results: 64e88f3
+  path: /workspace/physics/forge/2026-11-17-nu-fading
+  by: Physicist
+changes_if: 'DESI DR3 / DES-Y6 chains: Σmν,eff tension dropping below 2σ (fading) or rising above 4σ (persistent).'
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- x.physics.negative-numass-question

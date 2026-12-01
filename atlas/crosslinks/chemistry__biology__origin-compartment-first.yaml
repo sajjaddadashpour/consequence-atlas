@@ -1,0 +1,28 @@
+id: x.biology.origin-compartment-first
+a:
+  field: chemistry
+  pattern: "Fatty-acid vesicles form spontaneously, take up more amphiphiles, grow, and divide under mild physical forces, carrying their contents with them (Hanczyc, Fujikawa & Szostak 2003)."
+b:
+  field: biology
+  pattern: "Life's first persisting unit was a compartment that grows and divides, so that whatever chemistry it holds is kept together and inherited as a unit."
+connection: "Rival 3 of 3 for the origin of life (rival 1, RNA-first, is x.biology.origin-rna-first; its error-threshold test is x.biology.ribozyme-error-threshold; rival 2 is x.biology.origin-metabolism-first). Mainstream synthesis treats a protocell as replicating genetic polymers inside a replicating membrane (Szostak, Bartel & Luisi 2001), so compartments may be a necessary partner rather than a first cause. Keep all three open."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "Prebiotically plausible amphiphile mixtures are shown not to form stable vesicles under any early-Earth salt and divalent-cation conditions considered plausible; or a template replicator or reaction network is shown to sustain itself and evolve in open solution with no compartment, so that compartments add nothing needed."
+sources:
+- hanczyc2003
+- szostak2001
+- stanford2006
+status: contested
+proposed_by: biologist
+notes: "Gap card and rival-hypothesis card, added 2026-12-01. MAINSTREAM-HYPOTHESIS, contested between rivals. The three origin rivals are not mutually exclusive; real origins may combine them. Each card keeps its own falsifier so the rivals can be compared. Rival relation: combinable. An 'other / not yet proposed' branch is kept open (Stanford 2006), so eliminating rivals never establishes a survivor. RNA-first, metabolism-first and compartment-first can each be partly right (e.g. Szostak 2001 protocell needs both a replicator and a membrane), so killing one does not confirm another; the deciding question is which step came first and how much each contributed."
+relation: combinable
+rival_set: q.biology.origin-of-life
+rival_role: rival
+rivals:
+- x.biology.origin-of-life
+- x.biology.origin-rna-first
+- x.biology.origin-metabolism-first
+- x.biology.origin-compartment-first
+- x.biology.origin-of-life-other

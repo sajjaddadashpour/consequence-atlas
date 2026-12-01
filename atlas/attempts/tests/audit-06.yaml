@@ -1,0 +1,21 @@
+id: a.test.audit-06
+kind: test-record
+title: 'PRR audit: Persistence exists only relative to a further reading that takes the pair as the same'
+statement: Persistence exists only relative to a further reading that takes the pair as the same
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: holds (label ASSUMED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Sajjad’s best constructive sentence ([124]). A definition of “still is,” not a dynamical law. Faces the usual composition problem (how readings compose; what makes two readings “the same”).'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

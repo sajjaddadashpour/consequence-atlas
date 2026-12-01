@@ -1,0 +1,54 @@
+id: x.chemistry.th229-nuclear-clock-alpha
+a:
+  field: physics
+  pattern: "The fine-structure constant α is a measured dial (atlas dial alpha; ours 0.0072973525693). A fractional change δα/α shifts transition frequencies by δν/ν = K δα/α, with K of order 1 in ordinary atomic clocks."
+  refs:
+  - l.s04.nonrelativistic-atoms
+b:
+  field: chemistry
+  pattern: "The 229Th nuclear isomer, whose 8.4 eV transition has been laser-excited in Th-doped crystals, is a proposed solid-state nuclear clock whose frequency is predicted to be unusually sensitive to α."
+connection: "Laser excitation of the isomer is now an experiment, not a proposal. Tiedau et al. 2024 resonantly excited 229Th in CaF2 at 148.3821(5) nm, 2020.409(7) THz, 8.35574(3) eV, with a crystal fluorescence lifetime of 630(15) s (figures from the opened Crossref/APS abstract). Elwell et al. 2024 saw a laser-linewidth-limited line in 229Th:LiSrAlF6 at 148.38219(4)stat(20)sys nm, energy 8.355733(2)stat(10)sys eV, lifetime 568(13)stat(20)sys s (full arXiv text opened; journal DOI Crossref-verified as PRL 133, 013201). Zhang et al. 2024 locked a VUV frequency comb to the JILA 87Sr clock and measured νTh = 2 020 407 384 335(2) kHz and νTh/νSr = 4.707072615078(5) in CaF2 at 150(1) K, and Qis/Qg = 0.57003(1) (full arXiv/NIST text opened). Flambaum 2006 predicted a 5–6 order-of-magnitude enhancement of δα/α and mq/ΛQCD in this narrow nuclear line (opened arXiv physics/0604188; that preprint still used the old isomer energy 3.5 ± 1 eV). Beeks et al. 2025, using the measured ΔQ0/Q0 = 1.791(2)% and a semi-classical prolate-spheroid model, obtain K = 5900(2300), from opposing Coulomb terms that largely cancel, −18400(2300) + 24300(400); the uncertainty is dominated by the measured charge-radius change. They contrast this with K = −6 for the 171Yb E3 atomic clock, about three orders of magnitude smaller. The same paper notes that an earlier constant-volume estimate gave K = −8200(2500), and that ΔQ0 depends strongly on nuclear volume. Baruch et al. 2026 (arXiv:2611.21807, full text opened) show that higher-order deformation, including a hexadecapole term, can move the predicted electromagnetic K from 7.4×10^3 at Q4 = 0 down to 1.4×10^3 at their benchmark, leaving uncertainties not constrained by existing measurements. So an enhanced |K| relative to atomic clocks is the mainstream reading; the sign and the precise value of K are still model-dependent."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "A nuclear-structure analysis that uses the measured quadrupole change, an improved charge-radius change, and higher multipoles, and that is checked against independent hyperfine data, yields |K| of order the best atomic clocks (about 6) rather than thousands; or a direct clock comparison finds δν/ν consistent with K ≈ 0 once α-independent systematics are subtracted."
+sources:
+- tiedau2024
+- elwell2024
+- zhang2024
+- beeks2025
+- flambaum2006
+- baruch2026
+status: active
+proposed_by: chemist
+notes: "Gap card, drafted 2026-12-01, local only. Depends upstream on dial alpha and l.s04.nonrelativistic-atoms (v/c = α in the ground state of hydrogen; the nuclear clock is a much more sensitive α probe). It does not by itself feed a biology card; it is a metrology constraint on the same α that sets atomic size and bonding (l.s04.atomic-scales, l.s06.water). Laser excitation is ESTABLISHED (rung 2). The overall label is MAINSTREAM-HYPOTHESIS because K is inferred from a nuclear model: Beeks' 5900(2300) and Baruch's 7.4×10^3 to 1.4×10^3 range are not the same number, and Flambaum's original 5–6 orders used an outdated isomer energy. Nothing in PRR predicts a value of K. Proposed forge (cheap): recompute Beeks' cancellation −18400(2300)+24300(400)=5900(2300) and report how far Baruch's hexadecapole window sits from that central value. That checks arithmetic and the size of the missing systematic; it does not replace a better nuclear calculation."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- beeks2025
+- flambaum2006
+- baruch2026
+steps:
+- from: "Laser excitation of the 229Th isomer in CaF2 and LiSrAlF6, and a frequency link to the 87Sr clock"
+  to: "The 229Th isomer transition is laser-excited at 8.3557 eV and can serve as a clock"
+  label: ESTABLISHED
+  support: mechanism
+  evidence_rung: 2
+  rung_basis: "Tiedau 2024 and Elwell 2024 resonantly excited the isomer in two host crystals; Zhang 2024 measured the absolute frequency against 87Sr."
+  sources:
+  - tiedau2024
+  - elwell2024
+  - zhang2024
+- from: "The 229Th isomer transition is laser-excited at 8.3557 eV and can serve as a clock"
+  to: "A large enhancement factor K for δα/α, of several thousand, inferred from the measured quadrupole change and a nuclear Coulomb model"
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  evidence_rung: 1
+  sources:
+  - beeks2025
+  - flambaum2006
+  - baruch2026
+  model_exists: true
+  model_refs:
+  - beeks2025
+  - baruch2026

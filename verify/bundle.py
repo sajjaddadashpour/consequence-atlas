@@ -21,6 +21,7 @@ BUCKET_KEYS = {
     "dials": "dials",
     "links": "links",
     "crosslinks": "crosslinks",
+    "attempts": "attempts",
     "stages": "stages",
     "backward": "backward",
     "seeds": "seeds",

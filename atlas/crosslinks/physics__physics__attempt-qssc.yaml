@@ -1,0 +1,24 @@
+id: x.attempt.qssc
+a:
+  field: physics
+  pattern: "Open question x.attempt.cosmic-origin-question: Why is there a universe / what came 'before' the big bang?"
+  refs:
+  - x.attempt.cosmic-origin-question
+b:
+  field: physics
+  pattern: 'Rival: Quasi-steady-state cosmology. Oscillating steady state with mini-creation events (Hoyle–Burbidge–Narlikar).'
+  refs:
+  - a.prog.qssc
+connection: "Refinement of x.attempt.steady-state, related to x.attempt.cosmic-origin-question. Oscillating steady state with mini-creation events (Hoyle–Burbidge–Narlikar). KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Nesting: this is a specific version of x.attempt.steady-state, so it can be true only if x.attempt.steady-state is. It is kept as a crosslink, related to x.attempt.steady-state and to x.attempt.cosmic-origin-question, and is not a member of the exclusive set. The attempt entry a.prog.qssc holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.qssc
+status: killed
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED. Fringe proposal (not peer-reviewed or rejected by mainstream review); listed so the atlas is complete.'
+related:
+- x.attempt.steady-state
+- x.attempt.cosmic-origin-question

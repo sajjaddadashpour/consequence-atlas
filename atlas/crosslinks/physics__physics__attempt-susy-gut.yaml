@@ -1,0 +1,25 @@
+id: x.attempt.susy-gut
+a:
+  field: physics
+  pattern: 'Open question x.attempt.gauge-unification-question: Do the SM gauge forces unify into one group?'
+  refs:
+  - x.attempt.gauge-unification-question
+b:
+  field: physics
+  pattern: 'Rival: Supersymmetric GUT. With SUSY, the three couplings meet at ~2e16 GeV.'
+  refs:
+  - a.prog.susy-gut
+connection: "Standalone combinable card, related to x.attempt.su5 and x.attempt.so10. SUSY runs across the choice of GUT group: with SUSY, the three couplings meet at ~2e16 GeV, whether the largest unbroken symmetry above the GUT scale is SU(5) or SO(10). It is not a member of the exclusive set q.physics.gauge-unification, and it is not a child of SU(5) alone. The attempt entry a.prog.susy-gut holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches.'
+sources:
+- reg.susy-gut
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+related:
+- x.attempt.su5
+- x.attempt.so10
+- x.attempt.gauge-unification-question

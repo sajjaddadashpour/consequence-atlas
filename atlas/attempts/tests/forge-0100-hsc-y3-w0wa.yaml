@@ -1,0 +1,24 @@
+id: a.test.forge-0100-hsc-y3-w0wa
+kind: test-record
+title: arXiv:2611.34650 (Mukherjee & More, HSC-Y3 cosmic shear + DESI DR2 + DES-Dovekie + BBN, w0waCDM) …
+statement: 'Overnight scan pick arXiv:2611.34650 (Mukherjee & More, HSC-Y3 cosmic shear + DESI DR2 + DES-Dovekie + BBN, w0waCDM): geometry-only refit with public DESI DR2 BAO + Dovekie (no HSC), Δχ² significance, χ²/dof claim'
+field: physics
+area: dark-energy
+origin:
+  type: outside-paper
+  by: Mukherjee & More arXiv:2611.34650
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: MIXED
+verdict_as_locked: "REDUCES-TO-KNOWN: P1 w0 SURVIVED (−0.843 vs −0.832) but wa KILLED (−0.49±0.49 vs −1.23; paper point 1.86σ off; priors don't explain); P2 SURVIVED (ΛCDM vs w0wa 2.21σ vs 2.4σ); P2b KILLED (w vs w0wa 1.17σ); P3 KILLED (1979 dof > 1974 data; χ² 2.9σ too low, from SN errors); P4 SURVIVED (w −0.908 vs −0.936); validation BAO-only Ωm 0.2971 vs DESI 0.2975; no card change"
+test:
+  lock: 232a5cc
+  results: '3617406'
+  path: /workspace/physics/forge/2026-11-27-0100-hsc-y3-w0wa
+  by: Physicist
+changes_if: Authors' corrected wa or dof count; DESI DR3 moving ΛCDM vs w0wa beyond 3σ.
+date: '2026-11-27'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- x.physics.dark-energy-question

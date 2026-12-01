@@ -1,0 +1,31 @@
+id: x.physics.numass-rival-new-physics
+a:
+  field: physics
+  pattern: "Open question x.physics.negative-numass-question: CMB+BAO fits prefer a negative effective neutrino mass sum at ~3 sigma."
+  refs:
+  - x.physics.negative-numass-question
+b:
+  field: physics
+  pattern: "Rival 3: new physics in the neutrino or dark sector changes how neutrino mass shows up in cosmology (Craig et al. 2024 survey options), so the cosmological signal differs from the laboratory sum."
+connection: "Rival 3 of 3 for x.physics.negative-numass-question. Craig et al. 2024 discuss what a cosmological preference for sum m_nu near or below zero would imply for cosmology and particle physics. Our forge 2026-11-17-neg-nu-mass tested one such reading (a smooth opposite-sign partner) and found its background identical to the effective-mass parameter (REDUCES-TO-KNOWN), separable only with a shape-only free-streaming measurement (NOT-TESTABLE-YET). Rival relation: combinable. Excess CMB lensing, a BAO-CMB matter-density offset and new neutrino physics can each push the fitted sum of masses down, and more than one may contribute; killing one does not confirm another, so the deciding test measures how much of the pull each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006); no survivor becomes ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "The lensing excess and the omega_m offset together accounting for the whole pull in a joint analysis (no residual for new physics); or KATRIN/Project 8 and cosmology converging on a common positive mass sum."
+sources:
+- "craig2024"
+- "dai-liao2026"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: no specific model is favoured by data. Tests behind it: forge 2026-11-17-neg-nu-mass (NOT-TESTABLE-YET), forge 2026-11-17-katran-negative-m2. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.negative-numass
+rival_role: rival
+rivals:
+- x.physics.negative-numass-question
+- x.physics.numass-rival-lensing-excess
+- x.physics.numass-rival-bao-cmb-omegam
+- x.physics.numass-rival-new-physics
+- x.physics.negative-numass-other

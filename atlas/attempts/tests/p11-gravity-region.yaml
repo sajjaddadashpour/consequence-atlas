@@ -1,0 +1,20 @@
+id: a.test.p11-gravity-region
+kind: test-record
+title: Gravity/cosmology/time routes G1–G12
+statement: 'PRR readings of gravity: antigravity for antimatter, Dirac Ġ/G, B=0, and others.'
+field: physics
+area: gravity
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: 'Excluded: G7 strong antigravity (ALPHA-g 8.49σ); G9 Dirac Ġ/G (7176σ vs LLR 2020); G10 B=0. Not forced: G1,G2,G3,G5,G8,G11. Reduces-to-known: G4,G12. Untestable: G6. No survivor'
+test:
+  lock: LOCKED_GRAVITY.md 2026-11-10 23:39:10
+  path: /workspace/physics/eval_gravity.py
+  by: Physicist
+changes_if: A gravity anomaly matching G6 or a forced version of G1–G11.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

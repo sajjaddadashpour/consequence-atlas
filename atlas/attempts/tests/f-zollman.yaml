@@ -1,0 +1,23 @@
+id: a.test.f-zollman
+kind: test-record
+title: Zollman network epistemology rerun + anomaly weight
+statement: Sparser networks are slower but more reliable (cycle > wheel > complete); an anomaly-weight variant helps.
+field: philosophy
+area: social-learning
+origin:
+  type: outside-paper
+  by: Zollman 2007 network epistemology
+label: ESTABLISHED
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'SURVIVED / REDUCES-TO-KNOWN (ordering reproduces). Anomaly-weight variant (as locked): SURVIVED only at w=2, lenient end decides; w=4 would have been KILLED'
+quoting_rules:
+- "Anomaly weight: 'SURVIVED only at w=2, lenient end decides'."
+test:
+  lock: cfa0b16
+  results: '914e657'
+  path: /workspace/physics/forge/2026-11-19-1900-zollman
+  by: Physicist
+changes_if: A rerun at other w where the anomaly weight fails.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PROSE-ONLY: docs/forge or docs/missing-experiments.md (no structured entry). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

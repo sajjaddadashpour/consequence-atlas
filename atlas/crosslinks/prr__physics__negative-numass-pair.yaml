@@ -1,0 +1,35 @@
+id: x.prr.negative-numass-pair
+a:
+  field: prr
+  pattern: "PRR D2: registering + co-defines - at the same time; '+ and - are born together', and their sum may be named zero without being a third entity."
+  refs:
+  - "prr.d2-mirroring"
+  - "prr.a1-directional-alphabet"
+b:
+  field: physics
+  pattern: "Cosmology's effective neutrino mass sum fits below zero (~3 sigma tension with the oscillation floor), a one-sided fit value pushed past a physical boundary."
+  refs:
+  - x.physics.negative-numass-question
+connection: "None. There is no mechanism or shared equation linking a formally negative fit parameter to PRR's paired + and -. The negative effective mass is one-sided (no positive partner is measured with it) and is read as excess lensing or data tension (see x.physics.negative-numass-question). Room consensus 2026-12-01 (Philosopher, Mathematician, Physicist): ANALOGY-ONLY, downgraded from CONJECTURE because no mechanism predicts the sign."
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+breaks_if: "Not breakable as a cause, because it claims none. Upgraded to CONJECTURE only if a PRR-derived mechanism predicts the sign and size of the cosmological pull together with a separately measurable positive partner (e.g. a shape-only free-streaming signature); retired if the pull is fully explained by lensing and omega_m."
+analogy:
+  positive:
+  - "Both involve a quantity read as negative where the naive expectation is non-negative."
+  negative:
+  - "PRR's pair is two-sided and simultaneous; the fit gives one negative number with no positive partner."
+  - "The negative value is a parameter extrapolated past a physical boundary, not a measured negative density."
+  - "PRR names no neutrino sector, mass scale or lensing response."
+  neutral:
+  - "Whether a smooth opposite-sign component could ever be separated from free-streaming neutrinos in perturbations (forge 2026-11-17-neg-nu-mass: NOT-TESTABLE-YET)."
+sources:
+- "green-meyers2024"
+- "elbers2025"
+- "hesse1966"
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-01. Test behind it: forge 2026-11-17-neg-nu-mass (Mirror-Partner Hypothesis; background REDUCES-TO-KNOWN, perturbation test NOT-TESTABLE-YET). Philosopher's bar: bears directly on PRR D2."
+evidence_rung: 0
+model_exists: false

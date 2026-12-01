@@ -1,0 +1,51 @@
+id: x.hist.chuanshandong-unresolved-homo
+a:
+  field: biology
+  pattern: 'A competing reading of the same southern-Chinese fossil set: not every East Asian
+    Middle to Late Pleistocene archaic Homo need be Denisovan. Chuanshandong, a second Guangxi
+    cave in Xing et al. 2026, yields teeth that lack the Denisovan-associated AMBN 273V variant.'
+b:
+  field: history
+  pattern: Chuanshandong teeth dated to more than 100.8 thousand years ago carry an ancestral
+    variant AMELY 179M (shared with Homo antecessor and great apes) and AMBN 253G (reported
+    as diagnostic of East Asian Middle Pleistocene Homo erectus). The authors call this an
+    unresolved archaic Homo, possibly a primitive lineage that survived in a southern refugium,
+    and they treat admixture or gene flow from H. erectus as plausible alternatives.
+  refs:
+  - x.hist.longchuandong-denisovan-affinity
+connection: 'This is a separate hypothesis from the Longchuandong Denisovan-affinity assignment,
+  in the same paper (Xing et al. 2026, DOI 10.1038/s41586-026-11341-6). Phylogenetic analysis
+  in the paper places Chuanshandong as sister to the common ancestors of Neanderthals, Denisovans
+  and H. sapiens (posterior probability 100%). Dental morphology is described as a mosaic
+  of plesiomorphic and derived traits with no clear Denisovan affinity. The authors themselves
+  leave the lineage unresolved; they do not name a new species. Member of rival set q.hist.southern-china-archaic-homo
+  (relation: combinable; open question x.hist.southern-china-archaic-homo; other branch x.hist.southern-china-archaic-homo-other).'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Further peptides, ancient DNA, or new fossils from Chuanshandong recover Denisovan-diagnostic
+  variants (including AMBN 273V) or otherwise place the specimen inside the Denisovan or sapiens
+  clade. AMELY 179M or AMBN 253G are shown to be damaged, contaminated, or non-diagnostic.
+  The >100.8 ka minimum age is overturned.
+sources:
+- xing2026-southern-china-denisovans
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Same paper verification
+  as x.hist.longchuandong-denisovan-affinity. Date range of this claim: more than 100.8 thousand
+  years ago. Label CONJECTURE because the authors call the taxon unresolved, the sample is
+  small (isolated teeth from one cave), and they list more than one biological explanation
+  (distinct lineage, admixture, gene flow from H. erectus). Those sub-explanations are not
+  given separate cards until more evidence arrives. Updated 2026-12-01 (America/Regina) with
+  the agreed rival-set fields (relation, rival_set, rival_role, rivals) and a link to the
+  explicit other branch. Eliminating siblings never promotes this card to ESTABLISHED by elimination.'
+evidence_rung: 1
+model_exists: false
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.southern-china-archaic-homo
+rival_role: rival
+rivals:
+- x.hist.southern-china-archaic-homo
+- x.hist.longchuandong-denisovan-affinity
+- x.hist.chuanshandong-unresolved-homo
+- x.hist.southern-china-archaic-homo-other

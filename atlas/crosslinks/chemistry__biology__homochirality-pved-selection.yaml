@@ -1,0 +1,31 @@
+id: x.chemistry.homochirality-pved-selection
+a:
+  field: chemistry
+  pattern: "Electroweak parity violation is predicted to split the ground-state energies of enantiomers by a parity-violating energy difference (PVED). Quack, Seyfang and Wichmann 2022 calculate typical values of about 100 aeV to 1 feV (10^{-11} to 10^{-10} J mol^{-1}), depending on the molecule. No molecular PVED has yet been measured."
+b:
+  field: biology
+  pattern: "The first tiny bias that set the sign of biological homochirality (L-amino acids, D-sugars) was this PVED, rather than magnetite spin selection, a random fluctuation, or a source not yet proposed."
+connection: "Named rival of exclusive set q.chem.homochirality-source (question card x.chemistry.homochirality-source). The ESTABLISHED observation is the separate non-member card x.chemistry.homochirality-open-question. Rival relation: exclusive. Exclusive with x.chemistry.homochirality-magnetite-ciss, the named chance rival x.chemistry.homochirality-chance-fluctuation, and x.chemistry.homochirality-source-other. Combinable with the amplifier x.chemistry.homochirality-autocatalytic-amplification (and with Chemist lock C5-B): a PVED can supply the edge that an amplifier then raises to a pure hand. Killing this card does not confirm magnetite, because Ozturk et al. 2023 already pairs spin selection with crystallization amplification, and because an unconceived source remains live. The existence of a molecular PVED is ESTABLISHED as an electroweak prediction and is still unmeasured: Quack et al. 2022 (full text opened) state that the difference 'has not yet been detected experimentally', and that the Paris saturation-spectroscopy comparison of CHFClBr enantiomers (Daussy et al. 1999, Crossref abstract opened; Quack's ref. 236) reached Δν/ν ≃ 10^{-13}, still several orders of magnitude from the predicted splitting. The Crossref abstract of Daussy et al. reports frequencies identical within 13 Hz (Δν/ν < 4×10^{-13}). Whether a PVED of that size was the source of biology's sign is a separate claim, and is CONJECTURE. The deciding test for this exclusive source set is whether the excess tracks the universal PVED sign or tracks local magnetic minerals (or is consistent with an untuned fluctuation or with something not yet proposed). If the other named exclusive sources are eliminated, this card may rise by at most one label step and does not become ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "A measured PVED for an eligible prebiotic molecule (the C5 set: alanine, valine, serine, aspartic acid, glyceraldehyde, ribose, or a dated amendment) has the opposite sign to the biological enantiomer, or has |ΔE| so small that ee_eq = |ΔE|/(2kT) at 300 K lies below the demonstrated starting excess of a sign-preserving amplifier (C5-B used 5×10^{-7}); or a replicated survey shows that the biological sign tracks local magnetic mineral content or magnetization direction, and not a universal PVED sign."
+sources:
+- quack2022
+- daussy1999
+status: contested
+proposed_by: chemist
+notes: "Gap card and contested source rival, updated 2026-12-01, local only. Rival relation: exclusive. Exclusive with x.chemistry.homochirality-magnetite-ciss, the named chance rival x.chemistry.homochirality-chance-fluctuation, and x.chemistry.homochirality-source-other. Combinable with x.chemistry.homochirality-autocatalytic-amplification. The label on this card is CONJECTURE because the claim is that the PVED was the source of biology's sign, not merely that a PVED exists. status: contested, following Biologist commit 5b0368e and claimlang (active/contested/retracted). Migrated 2026-12-01 to the unified rival-set schema; official fields are on this card. Ties to lock C5."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- quack2022
+relation: exclusive
+rival_set: q.chem.homochirality-source
+rival_role: rival
+rivals:
+- x.chemistry.homochirality-source
+- x.chemistry.homochirality-pved-selection
+- x.chemistry.homochirality-magnetite-ciss
+- x.chemistry.homochirality-chance-fluctuation
+- x.chemistry.homochirality-source-other

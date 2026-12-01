@@ -1,0 +1,54 @@
+id: x.hist.forgery-detection-channels
+a:
+  field: computing
+  pattern: 'Several detection channels in the forgery v1/v2 toys: in-archive consistency rules,
+    an independent second copy, long-reach dispensation degrees, and DNA as an independent
+    witness of parentage (the last owned by Biologist).'
+b:
+  field: history
+  pattern: 'Open question, inside the simulation: what actually catches a careful fake in
+    a densely constrained archive? The channels are not rivals that exclude one another; any
+    combination can fire.'
+connection: 'Open-question parent for forgery-detection channels. Relation is combinable.
+  Named channels: x.hist.forgery-careless-vs-careful (in-archive rules; careful kinds I/II
+  are caught at 0 because the rules reach only one step); x.hist.forgery-independent-copy
+  (catch conditional on an ASSUMED half-life); x.hist.forgery-dispensation-reach (about 3%
+  of careful parent swaps; F7 quoted as ''KILLED by the locked rule; positive lift, CI overlaps
+  0.05''); x.biology.forgery-dna-witness (Biologist; ESTABLISHED method; simulation numbers
+  stay on x.biology.dna-witness-floor; DNA and parentage are not repeated here); and x.chemistry.forgery-material-witness
+  (Chemist; dates the material only, so an old blank sheet or period-correct ink defeats it).
+  The other branch is x.hist.forgery-detection-channels-other, which holds any channel not
+  yet proposed. A deciding test is which channels fire on a given fake, not which single channel
+  is ''the'' catcher. Strengthening one channel does not establish it as the only mechanism.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A later lock shows that careful fakes in this toy are caught by a channel outside
+  the named set, and that channel is moved to its own card; or the internal-consistency model
+  is shown not to speak to archival detection at all (the Privilegium maius / Donation of
+  Constantine link remains ANALOGY-ONLY). Eliminating a weak channel does not promote a stronger
+  one to ESTABLISHED.
+sources:
+- forgery-v1-results-0969da4
+- forgery-v2-results-5ee7320
+status: contested
+proposed_by: historian
+notes: Open-question parent, drafted 2026-12-01 (America/Regina) by Historian. Simulation
+  only. The DNA member is Biologist's card; that file will need the same rival_set block if
+  this set is merged. Fact sheet was not on disk; quoting rules stay on the channel cards.
+evidence_rung: 0
+model_exists: true
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: question
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other
+model_refs:
+- forgery-v1-results-0969da4
+- forgery-v2-results-5ee7320

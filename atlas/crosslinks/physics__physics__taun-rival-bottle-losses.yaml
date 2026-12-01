@@ -1,0 +1,30 @@
+id: x.physics.taun-rival-bottle-losses
+a:
+  field: physics
+  pattern: "Open question x.physics.neutron-lifetime-question: beam 887.7 s vs bottle 877.75 s."
+  refs:
+  - x.physics.neutron-lifetime-question
+b:
+  field: physics
+  pattern: "Rival 3: storage experiments lose neutrons by a channel other than beta decay (wall upscattering, marginally trapped orbits), which would bias the bottle lifetime low."
+connection: "Rival 3 of 3 for x.physics.neutron-lifetime-question. This is the classic worry for material bottles. UCNtau stores neutrons magnetically and gravitationally with no material walls and still finds 877.75 s with sub-second systematics, which narrows this rival to losses specific to magneto-gravitational traps. Rival relation: combinable. A beam-method systematic, an unrecorded loss in storage experiments and a dark decay branch could each contribute part of the gap; the deciding test is how many seconds each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Material-bottle and magneto-gravitational-trap experiments, with different loss mechanisms, continuing to agree at ~878 s while loss models are tightened; or a bottle-independent method (e.g. space-based neutron counting) agreeing with the bottle value."
+sources:
+- "gonzalez2021"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: weakened by wall-free traps. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.neutron-lifetime
+rival_role: rival
+rivals:
+- x.physics.neutron-lifetime-question
+- x.physics.taun-rival-beam-systematics
+- x.physics.taun-rival-dark-decay
+- x.physics.taun-rival-bottle-losses
+- x.physics.neutron-lifetime-other

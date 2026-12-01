@@ -1,0 +1,25 @@
+id: x.attempt.dgp-self-accelerating
+a:
+  field: physics
+  pattern: 'Open question x.physics.dark-energy-question: What drives the late-time acceleration?'
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: 'Rival: Self-accelerating DGP branch. Gravity leaks into a 5th dimension at large scales; this branch has ghosts and fails data.'
+  refs:
+  - a.prog.dgp
+connection: "Refinement of x.attempt.dgp, related to x.physics.dark-energy-question. The self-accelerating DGP branch has ghosts (Gorbunov, Koyama and Sibiryakov, Phys. Rev. D 73, 044016, 2006, doi:10.1103/PhysRevD.73.044016) and fails data. KILLED in the literature; kept in the atlas as a killed attempt, not as a live combinable member. The generic DGP parent stays contested, because the normal branch is not excluded by the same arguments. The attempt entry a.prog.dgp holds the proposal source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- gorbunov2006
+- reg.dgp
+status: killed
+proposed_by: physicist
+notes: 'Killed refinement of x.attempt.dgp, added 2026-12-01 (America/Regina) in the killed-status review. Self-accelerating branch only.'
+related:
+- x.attempt.dgp
+- x.physics.dark-energy-question

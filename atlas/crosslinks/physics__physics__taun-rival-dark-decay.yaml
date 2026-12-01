@@ -1,0 +1,31 @@
+id: x.physics.taun-rival-dark-decay
+a:
+  field: physics
+  pattern: "Open question x.physics.neutron-lifetime-question: beam 887.7 s vs bottle 877.75 s."
+  refs:
+  - x.physics.neutron-lifetime-question
+b:
+  field: physics
+  pattern: "Rival 2: about 1% of neutrons decay into dark-sector particles without a proton, so bottles (which count surviving neutrons) see a shorter lifetime than beams (which count protons) (Fornal & Grinstein 2018)."
+connection: "Rival 2 of 3 for x.physics.neutron-lifetime-question. The dark-decay channel explains the sign of the gap by construction. The specific mode n -> chi + gamma was searched for and a branch large enough to explain the gap was excluded at > 4 sigma over the allowed photon energies (Tang et al. 2018); other dark final states remain constrained but not all excluded. Rival relation: combinable. A beam-method systematic, an unrecorded loss in storage experiments and a dark decay branch could each contribute part of the gap; the deciding test is how many seconds each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Beam and bottle converging (no gap to explain); or searches excluding every kinematically allowed dark final state at the ~1% branching level."
+sources:
+- "fornal-grinstein2018"
+- "tang2018"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: one mode already excluded. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.neutron-lifetime
+rival_role: rival
+rivals:
+- x.physics.neutron-lifetime-question
+- x.physics.taun-rival-beam-systematics
+- x.physics.taun-rival-dark-decay
+- x.physics.taun-rival-bottle-losses
+- x.physics.neutron-lifetime-other

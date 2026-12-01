@@ -1,0 +1,24 @@
+id: x.attempt.superdeterminism
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: "Rival: Superdeterminism. Measurement settings are correlated with hidden variables, evading Bell's theorem."
+  refs:
+  - a.prog.superdeterminism
+connection: "Refinement of x.attempt.local-hv, related to x.attempt.quantum-measurement-question. Superdeterminism is the loophole route for local hidden variables: it drops measurement independence rather than locality. It can be true only together with a local-hidden-variable account, so it is not an exclusive rival of x.attempt.local-hv. 't Hooft's cellular-automaton model remains a refinement of this card. It is kept as a crosslink, related to x.attempt.local-hv and to x.attempt.quantum-measurement-question, and is not a member of the exclusive set. The attempt entry a.prog.superdeterminism holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
+sources:
+- reg.superdeterminism
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+related:
+- x.attempt.local-hv
+- x.attempt.quantum-measurement-question

@@ -1,0 +1,30 @@
+id: x.chemistry.homochirality-magnetite-ciss
+a:
+  field: chemistry
+  pattern: "Chiral-induced spin selectivity (CISS) makes a magnetized surface enantioselective. Ozturk, Liu, Sutherland and Sasselov 2023 crystallized racemic ribo-aminooxazoline (RAO), an RNA precursor, on magnetite (Fe3O4) and reported a cumulative enantiomeric excess of about 60% after recrystallization, then homochiral (100% ee) crystals after a subsequent crystallization. A non-magnetic silicon surface in the same work did not give that surface-wide excess."
+b:
+  field: biology
+  pattern: "The first tiny bias that set the sign of biological homochirality, at least for the RNA lineage, was spin-selective crystallization of an RNA precursor on sedimentary magnetite, rather than a PVED, a random fluctuation, or a source not yet proposed."
+connection: "Named rival of exclusive set q.chem.homochirality-source (question card x.chemistry.homochirality-source). The ESTABLISHED observation is the separate non-member card x.chemistry.homochirality-open-question. Rival relation: exclusive. Exclusive with x.chemistry.homochirality-pved-selection, the named chance rival x.chemistry.homochirality-chance-fluctuation, and x.chemistry.homochirality-source-other. Combinable with the amplifier x.chemistry.homochirality-autocatalytic-amplification. Ozturk et al. 2023 (full arXiv text opened; journal DOI Crossref-verified, Science Advances 9, eadg8274) already uses both stages: a magnetization-directed start, then a subsequent crystallization that takes the cumulative ee from about 60% to 100%. So this card is a claim about the source of the first bias, not a claim that no amplifier was needed, and killing PVED would not confirm it. The sign of the RAO excess follows the magnetization direction (D-RAO vs L-RAO for parallel vs anti-parallel), on a non-magnetic silicon control the surface-wide excess is absent, and the authors place the process in a shallow-lake setting with authigenic magnetite. Because the substrate is an RNA precursor, this card links to the RNA-first origin rival x.biology.ribozyme-error-threshold. The deciding test for the exclusive source set is whether the excess tracks local magnetic minerals and magnetization direction, or tracks a universal PVED sign (or is consistent with an untuned fluctuation or with something not yet proposed). If the other named exclusive sources are eliminated, this card may rise by at most one label step and does not become ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "An independent repetition of RAO crystallization on magnetite, under the paper's magnetization protocol, finds no magnetization-directed ee at a level comparable to the reported 60%, or finds a similar ee on a non-magnetic control; or a survey of meteoritic or sedimentary organics finds that enantiomeric excess does not track magnetic mineral content or magnetization direction where the scenario requires it to, and instead tracks a universal PVED sign."
+sources:
+- ozturk2023
+status: contested
+proposed_by: chemist
+notes: "Gap card and contested source rival, updated 2026-12-01, local only. Rival relation: exclusive. Exclusive with x.chemistry.homochirality-pved-selection, the named chance rival x.chemistry.homochirality-chance-fluctuation, and x.chemistry.homochirality-source-other. Combinable with x.chemistry.homochirality-autocatalytic-amplification. The flask result (ee directed by magnetization) would be a rung-2 laboratory claim if this card stopped there; the label is CONJECTURE because the claim is that this process was the source of biology's sign. status: contested, following Biologist commit 5b0368e and claimlang. Migrated 2026-12-01 to the unified rival-set schema; official fields are on this card. Figures are from the opened arXiv 2303.01394 text."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- ozturk2023
+relation: exclusive
+rival_set: q.chem.homochirality-source
+rival_role: rival
+rivals:
+- x.chemistry.homochirality-source
+- x.chemistry.homochirality-pved-selection
+- x.chemistry.homochirality-magnetite-ciss
+- x.chemistry.homochirality-chance-fluctuation
+- x.chemistry.homochirality-source-other

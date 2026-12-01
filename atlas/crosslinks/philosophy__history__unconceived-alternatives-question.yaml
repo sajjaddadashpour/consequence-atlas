@@ -1,0 +1,32 @@
+id: x.philosophy.unconceived-alternatives-question
+a:
+  field: philosophy
+  pattern: "Open question in philosophy of science: does the historical record of scientists failing to conceive the alternatives that later replaced their theories undermine confidence in the unobservable claims of our current best theories?"
+  refs:
+  - x.philosophy.unconceived-alternatives
+  - x.philosophy.selective-realism
+  - x.philosophy.unconceived-alternatives-other
+b:
+  field: history
+  pattern: "History of science records repeated cases where every theory on the table was later replaced by one nobody had proposed at the time; Stanford's main case is the nineteenth-century theories of heredity (Darwin, Galton, Weismann)."
+connection: "Open question with two named answers kept as sibling cards: x.philosophy.unconceived-alternatives (Stanford's 'new induction': yes, the record gives reason to expect unconceived rivals to our current theories too) and x.philosophy.selective-realism (no, not for the parts of past theories that did the predictive work, which were retained). Rival relation: exclusive, as verdicts on whether the record undermines realism about current theories; in practice the positions overlap on which parts of theories survive. Catch-all: x.philosophy.unconceived-alternatives-other. The question itself is the source of the atlas rule that every rival set carries an 'other / not yet proposed' branch."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "The card claims only that this is a live, published dispute. It breaks if the philosophy-of-science literature reaches a settled consensus for one answer; it is retired, not broken, when one answer wins on its own arguments."
+sources:
+- stanford2006
+- psillos1999
+status: active
+proposed_by: philosopher
+notes: "Open-question parent, drafted 2026-12-01 (America/Regina) against base 9cadb2e. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule, Mathematician 2026-12-01). Set built so the Stanford card can carry status: contested, which the 9cadb2e checker requires to sit in a rival set."
+evidence_rung: 0
+model_exists: false
+relation: exclusive
+rival_set: q.philosophy.unconceived-alternatives
+rival_role: question
+rivals:
+- x.philosophy.unconceived-alternatives-question
+- x.philosophy.unconceived-alternatives
+- x.philosophy.selective-realism
+- x.philosophy.unconceived-alternatives-other

@@ -1,0 +1,24 @@
+id: x.attempt.new-inflation
+a:
+  field: physics
+  pattern: 'Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?'
+  refs:
+  - x.attempt.initial-conditions-question
+b:
+  field: physics
+  pattern: 'Rival: New inflation (slow roll). Slow-roll down a flat potential with graceful exit.'
+  refs:
+  - a.prog.new-inflation
+connection: "Refinement of x.attempt.inflation, related to x.attempt.initial-conditions-question. Slow-roll down a flat potential with graceful exit. Open: no decisive test yet. It is kept as a crosslink, related to x.attempt.inflation and to x.attempt.initial-conditions-question, and is not a member of an exclusive set. The attempt entry a.prog.new-inflation holds the checked source and the literature verdict."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Tensor-to-scalar ratio r and n_s (BICEP/Keck, LiteBIRD, CMB-S4); non-Gaussianity f_NL; blue vs red tensor tilt; bounce-specific features.'
+sources:
+- reg.new-inflation
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+related:
+- x.attempt.inflation
+- x.attempt.initial-conditions-question

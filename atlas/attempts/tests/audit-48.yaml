@@ -1,0 +1,21 @@
+id: a.test.audit-48
+kind: test-record
+title: 'PRR audit: Topological linking correction δE_top = ħ_top² L² / (2 μ R²) ~ keV for L=1, R~1 fm; “absent in …'
+statement: Topological linking correction δE_top = ħ_top² L² / (2 μ R²) ~ keV for L=1, R~1 fm; “absent in standard QM or GR”
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label IMPORTED + CONJECTURE; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Formula is the ordinary Schrödinger centrifugal / rigid-rotor term after identifying linking with angular momentum `Lħ` (IMPORTED `ħ` and the phase–action dictionary). Locked evaluation (this pass, definitions frozen first in `LOCKED_DEFINITIONS.md`): two-nucleon `μ`, `R=1 fm`, `L=1` gives **41.47 MeV = 4.15×10⁴ keV**, not keV (factor ~4×10⁴). Same formula at the Bohr radius with the h'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

@@ -1,0 +1,24 @@
+id: a.test.forge-0100-willow-contextuality
+kind: test-record
+title: 'Overnight scan pick: Google Willow contextuality (Science 19 Nov 2026, arXiv:2512.02284): 8/9 & χ≤4 …'
+statement: 'Overnight scan pick: Google Willow contextuality (Science 19 Nov 2026, arXiv:2512.02284): 8/9 & χ≤4 enumeration, PM χ=6, significance, readout-only ceiling'
+field: physics
+area: qm-foundations
+origin:
+  type: outside-paper
+  by: Google Willow contextuality, Science 19 Nov 2026, arXiv:2512.02284
+label: ESTABLISHED
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'REDUCES-TO-KNOWN: all paper bounds verified (z 284 / 324); P4 SURVIVED: ceiling 0.9816 at ε=7e-3 < measured 0.9830 → MS readout ≤ 6.5e-3/bit; PRR link is a re-reading of KS, no number; no card change'
+test:
+  lock: 2561dcb
+  results: 8a07daf
+  path: /workspace/physics/forge/2026-11-21-0100-willow-contextuality
+  by: Physicist
+changes_if: A readout-error model above 6.5e-3/bit that still explains 0.9830 (would make the result readout-limited).
+date: '2026-11-21'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- a.prog.noncontextual-hv

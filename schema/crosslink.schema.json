@@ -144,7 +144,8 @@
       "enum": [
         "active",
         "contested",
-        "retracted"
+        "retracted",
+        "killed"
       ]
     },
     "proposed_by": {
@@ -280,6 +281,44 @@
         }
       },
       "description": "Required for rung 3: the source that made the prediction before the data, and the source that confirmed it."
+    },
+    "relation": {
+      "enum": [
+        "exclusive",
+        "combinable"
+      ],
+      "description": "Required when rival_set is set. exclusive: the named rivals cannot all be true. combinable: they can act together or each be partly right. Killing one never confirms another, and never promotes a survivor to ESTABLISHED by elimination."
+    },
+    "rival_set": {
+      "type": "string",
+      "pattern": "^q\\.[a-z0-9][a-z0-9._-]{2,78}$",
+      "description": "Id of the open question that groups this rival set (q.*)."
+    },
+    "rival_role": {
+      "enum": [
+        "question",
+        "rival",
+        "other"
+      ],
+      "description": "question: the open-question parent. rival: a named explanation. other: the explicit 'other / not yet proposed' branch, required in every set."
+    },
+    "rivals": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^x\\.[a-z0-9][a-z0-9._-]{2,78}$"
+      },
+      "description": "All crosslink ids in the set, including the question card and the other branch. Identical on every member."
+    },
+    "related": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Optional atlas ids this card is linked to without being a rival-set member (for example a nested version, linked to its parent member and to the question card)."
     }
   },
   "allOf": [
@@ -369,6 +408,40 @@
             "minItems": 1
           }
         }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "relation"
+            ]
+          },
+          {
+            "required": [
+              "rival_set"
+            ]
+          },
+          {
+            "required": [
+              "rival_role"
+            ]
+          },
+          {
+            "required": [
+              "rivals"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "relation",
+          "rival_set",
+          "rival_role",
+          "rivals"
+        ]
       }
     }
   ]

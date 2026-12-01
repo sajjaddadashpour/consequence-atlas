@@ -1,0 +1,25 @@
+id: a.test.forge-0100-lithium-relics
+kind: test-record
+title: 'arXiv:2611.26691 (Ovchynnikov, hour-lifetime relics vs 7Li): cascade-threshold time, neutron D …'
+statement: 'Overnight scan pick arXiv:2611.26691 (Ovchynnikov, hour-lifetime relics vs 7Li): cascade-threshold time, neutron D cost, Table I claims'
+field: physics
+area: bbn
+origin:
+  type: outside-paper
+  by: Ovchynnikov arXiv:2611.26691
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'REDUCES-TO-KNOWN: P1 SURVIVED (tD 4.64e4 s vs 5e4); P2 SURVIVED (≥30% D excess must be cancelled by cascades; paper: ~60% for Q-ball pop 3); P3a KILLED wording (5.53/1.45=3.81 not "about 3"); P3b 2/4 Q-ball rows ≤1.95; P3c ΔNeff 0.106=2.36σ_SO SURVIVED; P4 τ 2.3–3.4 h; no card change'
+test:
+  lock: 55b1252
+  results: f099ddf
+  path: /workspace/physics/forge/2026-11-23-0100-lithium-relics
+  by: Physicist
+changes_if: Primordial D/H precision showing the ≥30% excess is not cancelled, or a ΔN_eff measurement excluding 0.106.
+related:
+- x.physics.lithium-problem-rivals
+- a.prog.lithium-problem
+date: '2026-11-23'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PARTIAL: related card x.physics.lithium-problem-rivals (no test-record). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

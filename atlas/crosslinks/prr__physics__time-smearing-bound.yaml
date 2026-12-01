@@ -1,0 +1,54 @@
+id: x.prr.time-smearing-bound
+a:
+  field: prr
+  pattern: "PRR D3: a pair 'still is' only relative to a further registration; being-thus is being-thus-for-a-reading (readings take place over a process, not at an instant)."
+  refs:
+  - "prr.d3-relative-persistence"
+b:
+  field: physics
+  pattern: "Quantum energy inequalities: in quantum field theory the energy density at a sharp instant is unbounded below, but averaged against a smooth time-sampling function it is bounded below by a negative constant that grows as the sampling time shrinks (Ford & Roman 1995; Fewster & Eveson 1998; reviewed in Fewster 2012)."
+connection: "None as a mechanism. The resemblance: a sharp-time reading is not a well-defined bounded quantity, a time-smeared reading is. Silva 2026 extends the idea to gravity, finding that a causal-diamond 'clock' built from null focusing becomes a self-adjoint operator bounded below only after time-averaging its vertex (single preprint, CONJECTURE-level)."
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+steps:
+  - from: "sharp-time energy density in QFT"
+    to: "time-smeared density bounded below (QEI)"
+    label: ESTABLISHED
+    support: mathematics
+    sources:
+    - "ford-roman1995"
+    - "fewster-eveson1998"
+    - "fewster2012"
+  - from: "time-smeared density bounded below (QEI)"
+    to: "time-sampled gravitational focusing clock bounded below"
+    label: CONJECTURE
+    support: mathematics
+    sources:
+    - "silva2026"
+  - from: "time-sampled gravitational focusing clock bounded below"
+    to: "PRR D3 'readings exist only over a process'"
+    label: ANALOGY-ONLY
+    support: analogy
+    sources:
+    - "hesse1966"
+breaks_if: "Not breakable as a cause. Upgraded to CONJECTURE only if a PRR rule predicts a minimum sampling time or the form of the bound. The physics step breaks only if a QFT state violating the sampled bound is found (none known for free fields); the gravity step if Silva's bound fails under independent derivation."
+analogy:
+  positive:
+  - "Both deny meaning to an instantaneous value and assign it to a reading over a window."
+  negative:
+  - "QEIs bound energy density with a definite sampling-time scaling; D3 has no quantity and no scaling."
+  - "QEIs are theorems of QFT; D3 has no quantitative content."
+  neutral:
+  - "Whether PRR's re-reading interval could be identified with a sampling function."
+sources:
+- "ford-roman1995"
+- "fewster-eveson1998"
+- "fewster2012"
+- "silva2026"
+- "hesse1966"
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-01 on the room's request (topic 10). The QEI physics (step 1) is ESTABLISHED; the gravity example is one arXiv v1 preprint (2611.36695, shortlisted in the 2026-12-01 morning scan, not forged); the PRR link is ANALOGY-ONLY. Test behind it: none in-house. Philosopher's bar: bears on PRR D3 and on the null-cone / causal-diamond line of x.prr.bh-log-correction-benchmark."
+evidence_rung: 0
+model_exists: false

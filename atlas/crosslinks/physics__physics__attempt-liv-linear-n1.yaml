@@ -1,0 +1,24 @@
+id: x.attempt.liv-linear-n1
+a:
+  field: physics
+  pattern: 'Open question x.attempt.qg-fingerprint-question: Does quantum gravity leave a low-energy fingerprint?'
+  refs:
+  - x.attempt.qg-fingerprint-question
+b:
+  field: physics
+  pattern: 'Rival: Linear (n=1) Planck-scale Lorentz-invariance violation. Linear-in-E photon dispersion; Fermi GRB 090510 excludes E_QG < 1.2 E_Planck.'
+  refs:
+  - a.prog.liv
+connection: "Refinement of x.attempt.liv, related to x.attempt.qg-fingerprint-question. Linear (n=1) Planck-scale LIV (linear-in-E photon dispersion) is excluded by Fermi GRB 090510 (Abdo et al., Nature 462, 331–334, 2009, doi:10.1038/nature08574; the same paper is already registered as arxiv:0908.1832, reg.liv). KILLED in the literature; kept in the atlas as a killed attempt, not as a live combinable member. The generic LIV parent stays contested, because higher-order (n>1) forms are not excluded by the same bound. The attempt entry a.prog.liv holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.liv
+status: killed
+proposed_by: physicist
+notes: 'Killed refinement of x.attempt.liv, added 2026-12-01 (America/Regina) in the killed-status review. Linear (n=1) Planck-scale LIV only.'
+related:
+- x.attempt.liv
+- x.attempt.qg-fingerprint-question

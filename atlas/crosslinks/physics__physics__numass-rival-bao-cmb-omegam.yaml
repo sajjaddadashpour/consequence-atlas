@@ -1,0 +1,32 @@
+id: x.physics.numass-rival-bao-cmb-omegam
+a:
+  field: physics
+  pattern: "Open question x.physics.negative-numass-question: CMB+BAO fits prefer a negative effective neutrino mass sum at ~3 sigma."
+  refs:
+  - x.physics.negative-numass-question
+b:
+  field: physics
+  pattern: "Rival 2: a BAO-CMB matter-density offset. DESI BAO prefer a lower omega_m than the CMB LCDM value by ~2 sigma (Efstathiou 2026); in LCDM a lower late-time matter density can be absorbed by a smaller (formally negative) neutrino mass, so part of the pull may be expansion-history tension or systematics rather than neutrino physics."
+connection: "Rival 2 of 3 for x.physics.negative-numass-question. Neutrino mass enters BAO through the late-time matter density; an omega_m offset between DESI and the CMB therefore maps onto the mass parameter. Efstathiou 2026 reports the ~2 sigma omega_m offset (reproduced in our forge: 2.12 sigma / 1.90 sigma). Green & Meyers argue the lensing excess is not easily explained by changes to the expansion history, so this rival may carry only part of the pull. Rival relation: combinable. Excess CMB lensing, a BAO-CMB matter-density offset and new neutrino physics can each push the fitted sum of masses down, and more than one may contribute; killing one does not confirm another, so the deciding test measures how much of the pull each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006); no survivor becomes ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "The omega_m offset between DESI and the CMB disappearing in the next DESI release while the negative-mass preference stays at ~3 sigma; or an analysis that fixes the expansion history to the CMB-preferred one and still finds the full pull."
+sources:
+- "efstathiou2026"
+- "desi-dr2-2025"
+- "green-meyers2024"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: the omega_m offset is ~2 sigma and its share of the neutrino pull has not been measured. Test behind it: forge 2026-12-01-0100-efstathiou-bao-rotation (lock 6deaace, test f203113; REDUCES-TO-KNOWN). Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.negative-numass
+rival_role: rival
+rivals:
+- x.physics.negative-numass-question
+- x.physics.numass-rival-lensing-excess
+- x.physics.numass-rival-bao-cmb-omegam
+- x.physics.numass-rival-new-physics
+- x.physics.negative-numass-other

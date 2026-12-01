@@ -1,0 +1,24 @@
+id: x.attempt.grw
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: 'Rival: GRW spontaneous localization. Wavefunctions randomly localize at rate λ ~ 1e-16 /s per particle; modifies Schrödinger dynamics.'
+  refs:
+  - a.prog.grw
+connection: "Refinement of x.attempt.objective-collapse, related to x.attempt.quantum-measurement-question. GRW is a specific objective-collapse dynamics (spontaneous localization). CSL remains a refinement of this card.attempt.quantum-measurement-question. Wavefunctions randomly localize at rate λ ~ 1e-16 /s per particle; modifies Schrödinger dynamics. Open: no decisive test yet. The attempt entry a.prog.grw holds the checked source and the literature verdict. It is kept as a crosslink, related to x.attempt.objective-collapse and to x.attempt.quantum-measurement-question, and is not a member of the exclusive set."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
+sources:
+- reg.grw
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+related:
+- x.attempt.objective-collapse
+- x.attempt.quantum-measurement-question

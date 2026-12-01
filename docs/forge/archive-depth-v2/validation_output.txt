@@ -1,0 +1,22 @@
+V1 conservative interval rule: PASS 11 cases
+V2 seed 100 soundness (true parent never cut, N=16): PASS cut 0
+V2 seed 100 own children excluded when both dated (N=12): PASS kept 0 of 582
+V2 seed 100 blank never excludes: PASS 
+V2 seed 101 soundness (true parent never cut, N=16): PASS cut 0
+V2 seed 101 own children excluded when both dated (N=12): PASS kept 0 of 591
+V2 seed 101 blank never excludes: PASS 
+V2 seed 102 soundness (true parent never cut, N=16): PASS cut 0
+V2 seed 102 own children excluded when both dated (N=12): PASS kept 0 of 596
+V2 seed 102 blank never excludes: PASS 
+V3a OpenWorld with m -> 0 reproduces the closed genotypes: PASS 
+V3b soundness asserts passed (true parent never excluded, eps = 0, s = 1): PASS 
+V3c open arm: kinship at depth 0 lower than closed: PASS 0.0090 vs 0.1311
+V3d founders-of-depth-24 children: kinship 0 in both: PASS 
+V3e immigrant share ~ m: PASS 0.195
+V4 full-sib per-marker exclusion (outbred, p = 0.5): PASS exact 0.06250 (DERIVED), MC 0.06174 +- 0.00038; unrelated exact 0.12500
+V5 k0 pairs at 251 false (26 all wholly-wrong, 42 all half-right): PASS 
+V5b single-parent k0 at 42 false = 51: PASS 
+V6 birth modes (intervals, contested, uncertain, blank): PASS 
+V7 Habsburg loader carried over: F(Charles II) = 0.236597: PASS 
+V8 blank births after supplement = 1 (Afonso): PASS 1
+VALIDATION: ALL PASS

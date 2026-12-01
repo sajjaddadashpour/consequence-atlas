@@ -1,0 +1,20 @@
+id: a.test.pnp-v4
+kind: test-record
+title: Truth matrix v4 (loopiness)
+statement: Loopy (high-treewidth) records make deduction fail and cost explode.
+field: computing
+area: complexity-of-the-past
+origin:
+  type: sajjad
+  by: Sajjad
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Arm A: L1 SURVIVED, L2 KILLED, L3 MIXED, L4 NOT-TESTABLE; Arm B (headline): L1 KILLED, L2 MIXED (letter), L3 KILLED, L4 KILLED (letter)'
+test:
+  lock: f8d9fc9
+  path: /workspace/physics/pnp/truth-matrix-v4
+  by: Physicist
+changes_if: A partial-coverage arm where failures track treewidth.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

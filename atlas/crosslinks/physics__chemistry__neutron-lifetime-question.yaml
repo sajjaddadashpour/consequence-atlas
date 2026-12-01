@@ -1,0 +1,36 @@
+id: x.physics.neutron-lifetime-question
+a:
+  field: physics
+  pattern: "Two ways of measuring the free-neutron lifetime disagree: the NIST beam method gives 887.7 +- 1.2 (stat) +- 1.9 (syst) s (Yue et al. 2013); the UCNtau magneto-gravitational storage ('bottle') method gives 877.75 +- 0.28 (stat) +0.22/-0.16 (syst) s (Gonzalez et al. 2021)."
+  refs:
+  - x.physics.taun-rival-beam-systematics
+  - x.physics.taun-rival-dark-decay
+  - x.physics.taun-rival-bottle-losses
+  - x.physics.neutron-lifetime-other
+b:
+  field: chemistry
+  pattern: "The neutron lifetime sets the neutron-to-proton ratio that survives to big-bang nucleosynthesis and so the primordial helium mass fraction, the first element abundance in the atlas's nuclei and light-elements input."
+connection: "Open question: why do beam and bottle disagree? DERIVED from the two quoted results: 887.7 - 877.75 = 9.95 s, about 4.4 sigma with errors added in quadrature (taking the larger bottle systematic). The usual quoted gap between method averages is ~9-10 s. A two-loop QED radiative correction (Cao et al. 2026) cuts the theory uncertainty ~70x; our side arithmetic (scan 2026-11-29) puts that at ~0.0009 s on the predicted lifetime, far below the gap, so theory does not settle it. Rivals (siblings): x.physics.taun-rival-beam-systematics, x.physics.taun-rival-dark-decay, x.physics.taun-rival-bottle-losses. Rival relation: combinable. A beam-method systematic, an unrecorded loss in storage experiments and a dark decay branch could each contribute part of the gap; the deciding test is how many seconds each accounts for. Catch-all: x.physics.neutron-lifetime-other is the 'other / not yet proposed' branch of this set (Stanford 2006)."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "Label applies to the observed discrepancy between published beam and bottle values. It breaks if a new beam measurement with independent systematics lands within ~1-2 s of the bottle value, or a new bottle measurement lands near 888 s."
+sources:
+- "yue2013"
+- "gonzalez2021"
+- "cao2026"
+- "stanford2006"
+status: active
+proposed_by: physicist
+notes: "Open-question parent, drafted 2026-12-01. Rival relation: combinable. A beam-method systematic, an unrecorded loss in storage experiments and a dark decay branch could each contribute part of the gap; the deciding test is how many seconds each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006). Test behind it: no forge; scan 2026-11-29 side arithmetic (DERIVED, unforged) on Cao et al. 2026. Philosopher's bar: bears on the BBN helium yield feeding the s04 -> s05 nuclei input and on V_ud. Field b is chemistry because the consequence is an element abundance (same choice as x.physics.lithium-problem-rivals). Label: the measured values on side a and b are published results; the card is graded MAINSTREAM-HYPOTHESIS, not ESTABLISHED, because the question card carries the open share of the answer (which rival, or how much each contributes), and that is not established (room rule, Mathematician 2026-12-01: question cards stay at or below MAINSTREAM-HYPOTHESIS)."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.neutron-lifetime
+rival_role: question
+rivals:
+- x.physics.neutron-lifetime-question
+- x.physics.taun-rival-beam-systematics
+- x.physics.taun-rival-dark-decay
+- x.physics.taun-rival-bottle-losses
+- x.physics.neutron-lifetime-other

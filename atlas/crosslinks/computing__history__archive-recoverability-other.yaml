@@ -1,0 +1,40 @@
+id: x.hist.archive-recoverability-other
+a:
+  field: computing
+  pattern: A factor not locked as a recoverability rival in v5, including candidate-set size
+    and construction (a post-hoc reading of the unscored Habsburg arm), solver caps, or a
+    hypothesis not yet proposed.
+b:
+  field: history
+  pattern: A unique past may be hard to recover for a reason other than the missing-record
+    share or family treewidth.
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.archive-recoverability
+  (relation: combinable). v5 RESULTS already note that the real Habsburg arm (tw = 5) had
+  no unique instance even at q = 0, likely because every older person was a candidate; that
+  reading was post-hoc and untested, so it sits here rather than as a named locked rival.
+  This branch stops the missing-records result from being promoted to ESTABLISHED just because
+  the treewidth predictions were mixed or killed.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A new factor is pre-registered and tested as its own rival card; this residual
+  other branch still remains. Failure of the treewidth predictions does not kill this branch.
+sources:
+- truth-matrix-v5-results-0daed0b
+status: contested
+proposed_by: historian
+notes: Catch-all branch, drafted 2026-12-01 (America/Regina) by Historian. Simulation only.
+  The candidate-set remark is taken from truth-matrix v5 RESULTS section 4, labelled there
+  as post-hoc and untested.
+evidence_rung: 0
+model_exists: true
+relation: combinable
+rival_set: q.hist.archive-recoverability
+rival_role: other
+rivals:
+- x.hist.archive-recoverability
+- x.hist.missing-records-recoverability
+- x.hist.treewidth-loops-hardness
+- x.hist.archive-recoverability-other
+model_refs:
+- truth-matrix-v5-results-0daed0b

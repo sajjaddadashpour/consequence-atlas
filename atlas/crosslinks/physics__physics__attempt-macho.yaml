@@ -1,0 +1,43 @@
+id: x.attempt.macho
+a:
+  field: physics
+  pattern: 'Open question x.attempt.dark-matter-composition-question: What is dark matter made of?'
+  refs:
+  - x.attempt.dark-matter-composition-question
+b:
+  field: physics
+  pattern: 'Rival: MACHOs as dominant baryonic halo dark matter. Microlensing surveys excluded compact baryonic objects as all of the halo DM across a range of masses.'
+  refs:
+  - a.prog.macho
+connection: "Rival answer to x.attempt.dark-matter-composition-question. MACHOs as dominant baryonic halo dark matter are excluded by microlensing surveys (Alcock et al. 2000, already reg.macho) across a range of masses. This card is that excluded claim, not compact objects in general; primordial black holes in some mass windows remain a separate contested card (x.attempt.pbh-dm). KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.dark-matter-composition-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.macho holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.macho
+status: killed
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED. Narrowed 2026-12-01 to MACHOs as dominant baryonic halo dark matter; pbh-dm is not this kill.'
+relation: combinable
+rival_set: q.physics.dark-matter-composition
+rival_role: rival
+rivals:
+- x.attempt.dark-matter-composition-question
+- x.attempt.wimp
+- x.attempt.axion-dm
+- x.attempt.sterile-nu-dm
+- x.attempt.pbh-dm
+- x.attempt.fuzzy-dm
+- x.attempt.sidm
+- x.attempt.asymmetric-dm
+- x.attempt.dark-photon
+- x.attempt.freeze-in
+- x.attempt.macho
+- x.attempt.quark-nuggets
+- x.attempt.kk-dm
+- x.attempt.hot-dm
+- x.attempt.warm-dm
+- x.attempt.atomic-dm
+- x.attempt.dynamical-dm
+- x.attempt.dark-matter-composition-other

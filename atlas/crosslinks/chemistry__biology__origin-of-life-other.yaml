@@ -1,0 +1,26 @@
+id: x.biology.origin-of-life-other
+a:
+  field: chemistry
+  pattern: "Any prebiotic route, ingredient or ordering not yet proposed or not yet carded in this set."
+b:
+  field: biology
+  pattern: "The first persisting, evolving unit arose by a route none of the named rivals describes, or by a combination whose order none of them predicts."
+connection: "Explicit 'other / not yet proposed' branch of the origin-of-life rival set. History of science shows the eventual answer is often an alternative nobody had yet conceived (Stanford 2006, using 19th-century heredity theories as the main case). Rival relation: combinable. Ruling out RNA-first, metabolism-first and compartment-first would raise this branch, not confirm any survivor."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "One of the named rivals, or a named combination of them, is demonstrated end to end in plausible prebiotic conditions and accounts for the origin without any further ingredient."
+sources:
+- stanford2006
+status: contested
+proposed_by: biologist
+notes: "Catch-all card added 2026-12-01, required by rule 4 of the merged rival-set checker. When a new origin route is proposed with a real source, it should get its own rival card and be listed in rivals, not folded in here."
+relation: combinable
+rival_set: q.biology.origin-of-life
+rival_role: other
+rivals:
+- x.biology.origin-of-life
+- x.biology.origin-rna-first
+- x.biology.origin-metabolism-first
+- x.biology.origin-compartment-first
+- x.biology.origin-of-life-other

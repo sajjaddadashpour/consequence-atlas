@@ -1,0 +1,24 @@
+id: x.attempt.higgs-inflation
+a:
+  field: physics
+  pattern: 'Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?'
+  refs:
+  - x.attempt.initial-conditions-question
+b:
+  field: physics
+  pattern: 'Rival: Higgs inflation. The SM Higgs with non-minimal coupling ξ ~ 1e4 is the inflaton.'
+  refs:
+  - a.prog.higgs-inflation
+connection: "Refinement of x.attempt.inflation, related to x.attempt.initial-conditions-question. The SM Higgs with non-minimal coupling ξ ~ 1e4 is the inflaton. Open: no decisive test yet. Nesting: this is a specific version of x.attempt.inflation, so it can be true only if x.attempt.inflation is. It is kept as a crosslink, related to x.attempt.inflation and to x.attempt.initial-conditions-question, and is not a member of the exclusive set. The attempt entry a.prog.higgs-inflation holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Tensor-to-scalar ratio r and n_s (BICEP/Keck, LiteBIRD, CMB-S4); non-Gaussianity f_NL; blue vs red tensor tilt; bounce-specific features.'
+sources:
+- reg.higgs-inflation
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+related:
+- x.attempt.inflation
+- x.attempt.initial-conditions-question

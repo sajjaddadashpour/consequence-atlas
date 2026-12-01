@@ -1,0 +1,32 @@
+id: x.chemistry.homochirality-source
+a:
+  field: chemistry
+  pattern: "The first tiny enantiomeric excess could come from a parity-violating energy difference, from spin-selective crystallization on magnetite, from a random fluctuation, or from a source not yet proposed."
+b:
+  field: biology
+  pattern: "Open question: where did the first tiny bias that set the sign of biological homochirality come from? The observation that life is one-handed is the separate ESTABLISHED card x.chemistry.homochirality-open-question."
+connection: "Question card of exclusive set q.chem.homochirality-source. Named exclusive rivals: x.chemistry.homochirality-pved-selection, x.chemistry.homochirality-magnetite-ciss, and x.chemistry.homochirality-chance-fluctuation. The other branch is x.chemistry.homochirality-source-other, which covers only sources not yet proposed (Stanford 2006, Exceeding Our Grasp, doi:10.1093/0195174089.001.0001; Crossref abstract opened). The deciding test is whether the excess tracks the universal PVED sign, tracks local magnetic minerals, is consistent with an untuned fluctuation, or matches something not yet proposed. If data eliminate all but one named source, that survivor may rise by at most one label step and never becomes ESTABLISHED by elimination, because the other branch remains. This source question is exclusive; it is combinable with the amplifier question q.chem.homochirality-amplifier. Ozturk et al. 2023 already pairs a spin-selected start with crystallization amplification, so killing PVED would not confirm magnetite."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "The source question is closed by positive evidence for one named source, not by eliminating the other named exclusive rivals, because x.chemistry.homochirality-source-other remains. Closing it also requires the biological sign to be shown to track that source's predicted pattern (universal PVED sign, local magnetic minerals, an untuned chance fluctuation, or a documented unconceived alternative)."
+sources:
+- quack2022
+- stanford2006
+- frank1953
+- viedma2005
+- soai2019
+status: contested
+proposed_by: chemist
+notes: "Question card for q.chem.homochirality-source, drafted 2026-12-01, local only. CONJECTURE because the source is open; status contested because it is a set member. Links the ESTABLISHED observation x.chemistry.homochirality-open-question, which is not a member."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.chem.homochirality-source
+rival_role: question
+rivals:
+- x.chemistry.homochirality-source
+- x.chemistry.homochirality-pved-selection
+- x.chemistry.homochirality-magnetite-ciss
+- x.chemistry.homochirality-chance-fluctuation
+- x.chemistry.homochirality-source-other

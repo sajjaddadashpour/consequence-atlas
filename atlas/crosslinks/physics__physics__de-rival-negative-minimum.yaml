@@ -1,0 +1,40 @@
+id: x.physics.de-rival-negative-minimum
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: a 2-4 sigma, data-combination-dependent preference for w0 > -1, wa < 0 in DESI DR2 + CMB (+ SN)."
+  refs:
+  - x.physics.dark-energy-question
+  - x.physics.de-rival-evolving-w
+b:
+  field: physics
+  pattern: "Rival 4 (Gialamas 2026): dark energy is a canonical scalar field with a Higgs-like potential whose minimum is negative; with the adopted data and priors the posterior probability of a negative minimum is 93.8%, which would eventually reverse the expansion and end in collapse (an AdS future)."
+  refs:
+  - "l.s11.lambda-lifetime"
+connection: "Named rival of x.physics.dark-energy-question, disjoint from x.physics.de-rival-evolving-w (evolving w with V_min >= 0), split by the sign of the vacuum minimum: a scalar field rolling toward a negative potential minimum produces a recent decrease of the dark-energy density without a phantom phase, matching the DESI-preferred direction, and predicts eventual recollapse. A w(z) fit alone cannot separate them. Its 93.8% figure is conditional on the paper's datasets and priors. Rival relation: combinable. The set is combinable: a dynamical field, modified gravity, systematics, and a residual constant term can each contribute a share. The two evolving-w rivals are now disjoint, split by the sign of the vacuum minimum: x.physics.de-rival-evolving-w is V_min >= 0; x.physics.de-rival-negative-minimum is V_min < 0. A w(z) fit alone cannot separate them. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "The two rivals are now disjoint, split by the sign of the vacuum minimum, and a w(z) fit alone cannot separate them. Separately: data that prefer a potential with a non-negative minimum (posterior probability of a negative minimum falling well below 50% under broader priors), or a measured w(z) shape the Higgs-like potential cannot produce."
+sources:
+- "gialamas2026"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: one new preprint (arXiv:2611.40843 v1), prior-dependent posterior. No in-house test yet (candidate forge: refit the Higgs-like potential with the lensing-marginalised CMB prior of Lodha et al. and the Dovekie SNe). Bears on l.s11.lambda-lifetime (how long a habitable universe lasts). Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.dark-energy
+rival_role: rival
+rivals:
+- x.physics.dark-energy-question
+- x.physics.de-rival-constant-lambda
+- x.physics.de-rival-evolving-w
+- x.physics.de-rival-low-omegam-systematics
+- x.physics.de-rival-negative-minimum
+- x.physics.dark-energy-other
+- x.attempt.dgp
+- x.attempt.horndeski
+- x.attempt.einstein-aether
+- x.attempt.massive-gravity
+- x.attempt.bigravity
+- x.attempt.backreaction

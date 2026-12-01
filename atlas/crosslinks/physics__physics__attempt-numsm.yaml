@@ -1,0 +1,35 @@
+id: x.attempt.numsm
+a:
+  field: physics
+  pattern: 'Open question x.attempt.neutrino-mass-origin-question: Where do neutrino masses come from?'
+  refs:
+  - x.attempt.neutrino-mass-origin-question
+b:
+  field: physics
+  pattern: 'Rival: νMSM (Asaka–Shaposhnikov). Three right-handed neutrinos below the EW scale explain ν masses, DM and baryogenesis together.'
+  refs:
+  - a.prog.numsm
+connection: "Rival answer to x.attempt.neutrino-mass-origin-question. Three right-handed neutrinos below the EW scale explain ν masses, DM and baryogenesis together. Open: no decisive test yet. Nesting: this is a specific version of x.attempt.seesaw-1, so it can be true only if x.attempt.seesaw-1 is. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.neutrino-mass-origin-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.numsm holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Combinable: several mechanisms can contribute. 0νββ decay (Majorana vs Dirac), Σm_ν from cosmology vs KATRIN m_β, charged-lepton-flavour violation and collider seesaw partners measure each contribution.'
+sources:
+- reg.numsm
+status: contested
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+relation: combinable
+rival_set: q.physics.neutrino-mass-origin
+rival_role: rival
+rivals:
+- x.attempt.neutrino-mass-origin-question
+- x.attempt.seesaw-1
+- x.attempt.seesaw-2
+- x.attempt.seesaw-3
+- x.attempt.inverse-seesaw
+- x.attempt.zee
+- x.attempt.scotogenic
+- x.attempt.numsm
+- x.attempt.dirac-neutrinos
+- x.attempt.neutrino-mass-origin-other

@@ -1,0 +1,30 @@
+id: x.physics.negative-numass-other
+a:
+  field: physics
+  pattern: "Open question x.physics.negative-numass-question: CMB+BAO fits prefer a negative effective neutrino mass sum at ~3 sigma."
+  refs:
+  - x.physics.negative-numass-question
+b:
+  field: physics
+  pattern: "A contribution to the low or negative cosmological neutrino mass not among excess CMB lensing, a BAO-CMB omega_m offset, or new neutrino/dark-sector physics."
+connection: "Explicit 'other / not yet proposed' branch of x.physics.negative-numass-question (negative effective neutrino mass). It keeps the residual open: the named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp: past scientists repeatedly failed to conceive the alternatives that later won). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: combinable."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "Retired only when the named contributions are measured to account for the whole pull within errors (combinable set: shares sum to the effect)."
+sources:
+- "stanford2006"
+status: contested
+proposed_by: physicist
+notes: "Catch-all card, drafted 2026-12-01 (America/Regina) on the room rule that every rival set, exclusive or combinable, carries an 'other' branch. Test behind it: none; it is retired only as stated in breaks_if. When a new explanation is proposed in the literature it becomes its own sibling card and this branch stays."
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.physics.negative-numass
+rival_role: other
+rivals:
+- x.physics.negative-numass-question
+- x.physics.numass-rival-lensing-excess
+- x.physics.numass-rival-bao-cmb-omegam
+- x.physics.numass-rival-new-physics
+- x.physics.negative-numass-other

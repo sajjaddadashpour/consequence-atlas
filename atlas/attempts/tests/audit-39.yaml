@@ -1,0 +1,21 @@
+id: a.test.audit-39
+kind: test-record
+title: 'PRR audit: Lowest odd modes → spin-½ fermions; even zero-winding → gauge bosons; gap fluctuation → graviton'
+statement: Lowest odd modes → spin-½ fermions; even zero-winding → gauge bosons; gap fluctuation → graviton
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label ASSUMED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Correspondence table ([355], [357] item 5), not output. Naming is not derivation.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

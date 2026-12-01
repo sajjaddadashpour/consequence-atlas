@@ -1,0 +1,73 @@
+id: x.hist.missing-records-recoverability
+a:
+  field: computing
+  pattern: In a locked toy constraint-satisfaction model of pedigrees (Planetary Truth Matrix
+    v5), a deduction rule D* (pair-domain singleton consistency with unit propagation, no
+    search) is run on synthetic families while a share q of records is missing.
+b:
+  field: history
+  pattern: Whether a unique past can be recovered from an archive. In the v5 synthetic grid,
+    the per-seed unsolved share (D* fails to pin the unique past) was 0 at q = 0 (172/172
+    complete-record cases solved), 0.040 [0.000–0.043] at q = 0.1, 0.191 [0.150–0.233] at
+    q = 0.25, and 1.000 [1.000–1.000] at q = 0.5 (only 8 scored instances at q = 0.5). Across
+    treewidth bins the unsolved share only drifted from about 0.09 to about 0.14–0.21.
+connection: 'Simulation result, not a measurement on a real archive. Truth-matrix v5 (lock
+  ee62729; RESULTS 0daed0b; wording fix 97f21cf; docs/forge/truth-matrix-v5/RESULTS.md, 2026-11-26,
+  America/Regina) finds that missing records, not treewidth, drive D* failure: unsolved share
+  0 → 0.04 → 0.19 → 1.00 as q goes 0 → 0.1 → 0.25 → 0.5. Complete records factorise and are
+  easy; missing records couple the puzzles. The real Spanish Habsburg arm (Historian''s sourced
+  tree, 68 persons, tw = 5, F(Charles II) = 0.236597) produced no unique instance in 200 H
+  or 200 H− runs, even at q = 0, so M4/M6 were NOT-TESTABLE; that arm does not confirm or
+  refute the q-series. DNA, parentage exclusion, brother-as-father slip-through, and honest-register
+  mismatch are not on this card. They belong to Biologist''s card x.biology.dna-witness-floor
+  (branch biologist/gap-cards-2026-12-01, commit ecc263a). Member of rival set q.hist.archive-recoverability
+  (relation: combinable; open question x.hist.archive-recoverability; other branch x.hist.archive-recoverability-other).'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A locked rerun of the same toy, or a later lock with better sampling at high q,
+  finds that unsolved share no longer tracks q once treewidth is held fixed, or that complete-record
+  cases are not routinely unique and solvable. A Habsburg arm with a pre-registered candidate
+  rule yields unique pasts whose unsolved share is driven by treewidth rather than by missing
+  records.
+sources:
+- truth-matrix-v5-lock-ee62729
+- truth-matrix-v5-results-0daed0b
+- sat-scale-v1-lock-09af8ad
+- sat-scale-v1-results-a3da701
+- sat-scale-v1-note-e2cf48a
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Physicist''s
+  promised fact sheet with exact quoting rules was not present under /workspace/physics (or
+  /workspace/historian) when these drafts were written on 2026-12-01 (America/Regina). Numbers
+  and quoting wording below are taken from the RESULTS.md files and post-results notes on
+  disk, with lock and results commit hashes. Conditions: toy, G = 4, N ≤ 20, L = 16, ρ ≤ 2,
+  8 seeds; 1,920/1,920 synthetic tasks, no budget cut; 324 exact-solver caps at q ≥ 0.5 were
+  excluded as locked, so the q = 0.5 cell is under-sampled (8 scored instances). q = 0.75
+  had no unique cell. Label CONJECTURE: simulation of a model, not a recovered historical
+  past. Competing hypothesis (loops/treewidth drive hardness) is a separate card. Related
+  but distinct sat-scale-v1 toy (lock 09af8ad, RESULTS a3da701; quoting rules e2cf48a, docs/forge/sat-scale-v1/RESULTS.md):
+  P4 (''true-answer fixes beat satisfiable random fixes'') is quoted as ''KILLED by the locked
+  rule; 2/18 cells, underpowered'', never as a refutation; the standing side result is that
+  above n = 50, >99% of random-value fixes left no solution, while true-value fixes always
+  kept one. The link from that SAT toy to historical archives is ANALOGY-ONLY and is not this
+  card''s claim. Updated 2026-12-01 (America/Regina) with the agreed rival-set fields (relation,
+  rival_set, rival_role, rivals) and a link to the explicit other branch. Eliminating siblings
+  never promotes this card to ESTABLISHED by elimination.'
+evidence_rung: 0
+model_exists: true
+model_refs:
+- truth-matrix-v5-lock-ee62729
+- truth-matrix-v5-results-0daed0b
+- sat-scale-v1-lock-09af8ad
+- sat-scale-v1-results-a3da701
+- sat-scale-v1-note-e2cf48a
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.archive-recoverability
+rival_role: rival
+rivals:
+- x.hist.archive-recoverability
+- x.hist.missing-records-recoverability
+- x.hist.treewidth-loops-hardness
+- x.hist.archive-recoverability-other

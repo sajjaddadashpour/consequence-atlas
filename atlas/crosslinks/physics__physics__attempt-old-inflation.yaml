@@ -1,0 +1,25 @@
+id: x.attempt.old-inflation
+a:
+  field: physics
+  pattern: 'Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?'
+  refs:
+  - x.attempt.initial-conditions-question
+b:
+  field: physics
+  pattern: 'Rival: Old inflation (Guth). False-vacuum exponential expansion solves horizon/flatness; graceful-exit problem kills original.'
+  refs:
+  - a.prog.old-inflation
+connection: "Refinement of x.attempt.inflation, related to x.attempt.initial-conditions-question. False-vacuum (old) inflation: exponential expansion in a false vacuum solves the horizon and flatness problems, but it fails on graceful exit (Guth 1981, doi:10.1103/PhysRevD.23.347, already the checked source of this card; Guth and Weinberg 1983, doi:10.1016/0550-3213(83)90307-3). KILLED in the literature; kept in the atlas as a killed attempt, not as a live exclusive member. It is kept as a crosslink, related to x.attempt.inflation and to x.attempt.initial-conditions-question. The attempt entry a.prog.old-inflation holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.old-inflation
+- guth-weinberg1983
+status: killed
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+related:
+- x.attempt.inflation
+- x.attempt.initial-conditions-question

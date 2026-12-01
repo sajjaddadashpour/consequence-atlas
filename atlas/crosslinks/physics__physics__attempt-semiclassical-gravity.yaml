@@ -1,0 +1,31 @@
+id: x.attempt.semiclassical-gravity
+a:
+  field: physics
+  pattern: 'Open question x.attempt.is-gravity-quantum-question: Is gravity a quantum field at all?'
+  refs:
+  - x.attempt.is-gravity-quantum-question
+b:
+  field: physics
+  pattern: 'Rival: Semiclassical (Møller–Rosenfeld) gravity as fundamental. Gravity stays classical, sourced by ⟨T_μν⟩. The naive version was disfavoured by Page & Geilker 1981, a single experiment; the theory remains debated.'
+  refs:
+  - a.prog.semiclassical-gravity
+connection: "Rival answer to x.attempt.is-gravity-quantum-question. Gravity stays classical, sourced by ⟨T_μν⟩. Page & Geilker 1981 (doi:10.1103/PhysRevLett.47.979, already reg.semiclassical-gravity) disfavoured the naive Møller–Rosenfeld version in a single experiment; the theory remains debated, so this card is contested rather than killed. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.is-gravity-quantum-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.semiclassical-gravity holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Gravitationally induced entanglement (GIE) of two mesoscopic masses: entanglement observed ⇒ gravity carries quantum information; decoherence-diffusion trade-off bounds test classical-gravity models."
+sources:
+- reg.semiclassical-gravity
+status: contested
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Status set to contested 2026-12-01: Page & Geilker 1981 is a single experiment and the theory remains debated.'
+relation: exclusive
+rival_set: q.physics.is-gravity-quantum
+rival_role: rival
+rivals:
+- x.attempt.is-gravity-quantum-question
+- x.attempt.semiclassical-gravity
+- x.attempt.postquantum-gravity
+- x.attempt.diosi-penrose
+- x.attempt.gravity-is-quantum
+- x.attempt.is-gravity-quantum-other

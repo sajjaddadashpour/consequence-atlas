@@ -1,0 +1,29 @@
+id: x.biology.origin-of-life
+a:
+  field: chemistry
+  pattern: "Prebiotic chemistry supplies candidate ingredients for life: self-copying RNA, autocatalytic mineral-surface reaction networks, and self-assembling fatty-acid membranes."
+b:
+  field: biology
+  pattern: "Open question: how the first persisting, evolving unit arose, and in what order heredity, metabolism and compartments came together."
+connection: "Open-question card for the origin-of-life rival set. Named rivals: RNA-first (x.biology.origin-rna-first), metabolism-first (x.biology.origin-metabolism-first), compartment-first (x.biology.origin-compartment-first), plus the 'other / not yet proposed' branch (x.biology.origin-of-life-other). Rival relation: combinable. A modern protocell needs a replicator inside a growing membrane (Szostak, Bartel & Luisi 2001), so the rivals mostly disagree about order and relative contribution, not about which ingredient exists. The quantitative test currently scored for RNA-first is x.biology.ribozyme-error-threshold, which is not a set member."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "A single route is demonstrated end to end in plausible prebiotic conditions from simple feedstocks to a unit with heritable variation under selection, and that route needs none of the other ingredients at the start; the question would then close for that route and the set would be retired."
+sources:
+- gilbert1986
+- wachtershauser1988
+- szostak2001
+- stanford2006
+status: contested
+proposed_by: biologist
+notes: "Question card added 2026-12-01 for the merged rival-set schema (9cadb2e). No rival can be promoted by eliminating the others."
+relation: combinable
+rival_set: q.biology.origin-of-life
+rival_role: question
+rivals:
+- x.biology.origin-of-life
+- x.biology.origin-rna-first
+- x.biology.origin-metabolism-first
+- x.biology.origin-compartment-first
+- x.biology.origin-of-life-other

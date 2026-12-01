@@ -1,0 +1,21 @@
+id: a.test.maze-r11
+kind: test-record
+title: 'Maze R11: Residual potential is never used up ⇒ no complete resolution'
+statement: Residual potential is never used up ⇒ no complete resolution
+field: prr
+area: prr-routes
+origin:
+  type: prr
+  by: PRR rebuild route R11
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: dead as physics; “no exact eigenvalues” was the weaker target; stronger “finite readings leave other cuts open” not reopened (reduces to complementarity)
+test:
+  lock: MAZE.md route table (2026-11-10; status judged, no numeric lock)
+  path: /workspace/physics/MAZE.md
+  by: Physicist
+changes_if: 'Would-be prediction: No measurement with zero leftover; or no final “resolved” cosmos'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

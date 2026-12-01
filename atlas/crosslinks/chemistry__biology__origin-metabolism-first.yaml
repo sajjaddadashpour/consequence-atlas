@@ -1,0 +1,28 @@
+id: x.biology.origin-metabolism-first
+a:
+  field: chemistry
+  pattern: "Surface metabolism: an autocatalytic carbon-fixing cycle on iron-sulfur mineral surfaces runs and grows before any genetic template exists (Wächtershäuser 1988)."
+b:
+  field: biology
+  pattern: "Life's first persisting unit was a self-sustaining reaction network, with heredity added later, rather than a self-copying RNA."
+connection: "Rival 2 of 3 for the origin of life (rival 1, RNA-first, is x.biology.origin-rna-first; its error-threshold test is x.biology.ribozyme-error-threshold; rival 3 is x.biology.origin-compartment-first). Keep all three open; none is favoured by this card. The main published objection: simulated autocatalytic networks lack evolvability, because their compositional states are few and selection on them barely accumulates (Vasas, Szathmáry & Santos 2010)."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "A reaction network with no template is shown, experimentally or in a model that includes realistic side reactions, to be unable to show heritable variation that selection can act on, across all tested conditions; or a ribozyme replicase copying its own full sequence below the error threshold is demonstrated in plausible prebiotic conditions, removing the need for a pre-genetic stage."
+sources:
+- wachtershauser1988
+- vasas2010
+- stanford2006
+status: contested
+proposed_by: biologist
+notes: "Gap card and rival-hypothesis card, added 2026-12-01 per Sajjad's rule that multiple rival solutions should each get a card. MAINSTREAM-HYPOTHESIS and contested: a live research programme, not a result. Rival relation: combinable. An 'other / not yet proposed' branch is kept open (Stanford 2006), so eliminating rivals never establishes a survivor. RNA-first, metabolism-first and compartment-first can each be partly right (e.g. Szostak 2001 protocell needs both a replicator and a membrane), so killing one does not confirm another; the deciding question is which step came first and how much each contributed."
+relation: combinable
+rival_set: q.biology.origin-of-life
+rival_role: rival
+rivals:
+- x.biology.origin-of-life
+- x.biology.origin-rna-first
+- x.biology.origin-metabolism-first
+- x.biology.origin-compartment-first
+- x.biology.origin-of-life-other

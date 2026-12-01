@@ -1,0 +1,25 @@
+id: x.philosophy.independent-witnesses
+a:
+  field: philosophy
+  pattern: "Epistemology of testimony: agreement between witnesses raises the probability of what they report only to the extent that they are independent given the facts; a report copied from, or editable by the same hand as, another report adds little or no confirmation (Bayesian witness models, Bovens and Hartmann 2003). Checking a source's reliability only against that source's own outputs is epistemically circular (Alston 1986)."
+b:
+  field: history
+  pattern: "By definition, a careful forger keeps a record internally consistent, so consistency rules that check an archive only against itself cannot catch such a forgery; only a channel outside the forger's reach (an independent copy, descendants' DNA, the physical material) can. The room's simulation runs on the Habsburg register illustrate this (CONJECTURE, on the linked cards) but are not what the claim rests on."
+  refs:
+  - x.hist.forgery-detection-channels
+  - x.hist.forgery-independent-copy
+  - x.biology.forgery-dna-witness
+  - x.chemistry.forgery-material-witness
+connection: "The forgery set's result has the structure the testimony literature predicts: internal rules are the archive testifying about itself, so they are circular in Alston's sense and their agreement says little about whether the archive is true; a channel the forger cannot edit is a second witness whose errors are independent of the forgery, so its agreement or disagreement carries evidence. This card supplies the reason; the numbers stay on the linked cards (x.hist.forgery-independent-copy, x.biology.forgery-dna-witness, x.chemistry.forgery-material-witness) and are not repeated here. Note for readers: the independent-copy catch rate on x.hist.forgery-independent-copy depends on an ASSUMED decay half-life, and the forgery results are simulation-only, on one archive."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+breaks_if: "The independence point breaks if, in a probabilistic model of witnesses, a report fully dependent on another (a copy of it, or produced by the same forger) were shown to add the same confirmation as an independent report of equal reliability; it cannot, given the model, so in practice the card fails only if it is misapplied, i.e. if one of the linked 'independent' channels turns out to be editable or derivable by the forger, in which case that channel loses its witness status."
+sources:
+- bovens-hartmann2003
+- alston1986
+status: active
+proposed_by: philosopher
+notes: "Gap card, drafted 2026-12-01 (America/Regina) against base 9cadb2e; reworked on Historian's request so it is the philosophy-of-testimony card and does not duplicate x.hist.forgery-independent-copy. Not a member of q.hist.forgery-detection-channels (it explains why the set's channels differ, rather than being a channel). Label rationale: ESTABLISHED for the Bayesian independence point, which follows from probability theory given the model of witnesses; Bovens and Hartmann also show that agreement does not always raise confidence when reliability is uncertain, so the card claims only the dependence point. Alston's own conclusion (whether circular support can still justify belief) is debated and is not relied on; he is cited for the definition of epistemic circularity. Side b is stated by definition (per Mathematician's weakest-link pass, 2026-12-01), so the ESTABLISHED label does not lean on the forgery runs; those are cited only as an illustration and stay CONJECTURE on their own cards. Illustrative echo, ANALOGY-ONLY and not cited as evidence: historians' source criticism works the same way, e.g. Lorenzo Valla's exposure of the Donation of Constantine by checking its language against independent evidence of fourth-century Latin, a channel the forger could not edit. Sources: Alston, Philosophy and Phenomenological Research 47(1), 1986 (doi:10.2307/2107722); Bovens and Hartmann, Bayesian Epistemology, OUP 2003 (doi:10.1093/0199269750.001.0001); both checked on Crossref 2026-12-01. Paraphrased, no direct quotes."
+evidence_rung: 0
+model_exists: false

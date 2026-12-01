@@ -1,0 +1,30 @@
+id: x.physics.taun-rival-beam-systematics
+a:
+  field: physics
+  pattern: "Open question x.physics.neutron-lifetime-question: beam 887.7 s vs bottle 877.75 s."
+  refs:
+  - x.physics.neutron-lifetime-question
+b:
+  field: physics
+  pattern: "Rival 1: the beam method carries an unrecognised systematic (absolute neutron-flux or proton-counting efficiency) that biases its lifetime high."
+connection: "Rival 1 of 3 for x.physics.neutron-lifetime-question. The beam lifetime depends on the absolute neutron flux; Yue et al. 2013 remeasured the neutron-monitor detection efficiency directly with a totally absorbing detector (the dominant 2005 uncertainty) and the result moved from 886.3 s to 887.7 s, still far from the bottle value; the known flux systematic was tested, but not every possible one. Rival relation: combinable. A beam-method systematic, an unrecorded loss in storage experiments and a dark decay branch could each contribute part of the gap; the deciding test is how many seconds each accounts for. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "A new beam experiment with an independent proton detector and flux calibration reproducing ~888 s with smaller errors."
+sources:
+- "yue2013"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. CONJECTURE: no specific systematic has been identified. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.neutron-lifetime
+rival_role: rival
+rivals:
+- x.physics.neutron-lifetime-question
+- x.physics.taun-rival-beam-systematics
+- x.physics.taun-rival-dark-decay
+- x.physics.taun-rival-bottle-losses
+- x.physics.neutron-lifetime-other

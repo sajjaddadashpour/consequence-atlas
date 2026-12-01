@@ -1,0 +1,31 @@
+id: x.physics.gwb-rival-smbh-binaries
+a:
+  field: physics
+  pattern: "Open question x.physics.nanohertz-gwb-question: a nanohertz background of contested amplitude."
+  refs:
+  - x.physics.nanohertz-gwb-question
+b:
+  field: physics
+  pattern: "Rival 1: the background is the summed signal of inspiralling supermassive-black-hole binaries (characteristic strain spectrum f^-2/3, gamma = 13/3)."
+connection: "Rival 1 of 3 for x.physics.nanohertz-gwb-question. NANOGrav's astrophysical-interpretation paper finds the signal consistent with SMBH binaries, but the implied amplitude needs either many population parameters at the edges of expected values or a few notably non-standard ones; the origin is not yet established (Agazie et al. 2023, ApJL 952 L37). Rival relation: combinable. The background can be a sum of supermassive-black-hole binaries and a cosmological component, and pulsar-noise modelling can inflate or deflate any amplitude estimate; the deciding test measures each share (spectral shape, anisotropy, individual binaries), not a single winner. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006)."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "A spectrum clearly inconsistent with f^-2/3 at low frequency that binary-environment effects cannot produce, absence of the expected anisotropy and individually resolvable binaries as sensitivity grows, or a true amplitude far above what any plausible SMBH population can give."
+sources:
+- "agazie2023-smbhb"
+- "agazie2023-nanograv15"
+status: contested
+proposed_by: physicist
+notes: "Rival card, drafted 2026-12-01. Status contested."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.physics.nanohertz-gwb
+rival_role: rival
+rivals:
+- x.physics.nanohertz-gwb-question
+- x.physics.gwb-rival-smbh-binaries
+- x.physics.gwb-rival-cosmological
+- x.physics.gwb-rival-pulsar-noise
+- x.physics.nanohertz-gwb-other

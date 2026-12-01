@@ -1,0 +1,72 @@
+id: x.hist.forgery-careless-vs-careful
+a:
+  field: computing
+  pattern: 'Internal consistency rules on a toy 72-person archive, applied to random or shallow
+    forgeries versus a forger who checks every constraint within radius r (careful: r = 1).'
+b:
+  field: history
+  pattern: 'Whether an archive catches its own lies. In forgery v1, random invented marriages
+    were caught almost always (kind IIa 0.981 [0.971, 0.990]; kind IIb 0.948 [0.931, 0.961];
+    the 95–98% range in the RESULTS plain-language summary). A forger who checks one step
+    around the record was never caught by the in-archive rules for re-dated births or invented
+    marriages (kinds I, IIa, IIb at r ≥ 1: catch 0.000).'
+connection: 'Simulation, forgery v1 (LOCK 888e41e; RESULTS 0969da4; quoting rules 8994b97;
+  docs/forge/forgery-v1/RESULTS.md, 2026-11-28, America/Regina; seeds 40–59). The zero catch
+  for careful kinds I and II at r ≥ 1 is DERIVED from the rule set: all birth and marriage
+  constraints lie within one step, so quote it as ''our rules reach only one step'', not as
+  an empirical fact about archives (post-results note, 8994b97). True-record control: 0 false
+  alarms on 9,666 re-inserted true records. The link to how the Privilegium maius and the
+  Donation of Constantine were actually caught is ANALOGY-ONLY (styles, hands, anachronisms
+  and provenance are not in the model). Independent-copy and dispensation channels are separate
+  cards. DNA, parentage exclusion, brother-as-father slip-through, and honest-register mismatch
+  are not on this card. They belong to Biologist''s card x.biology.dna-witness-floor (branch
+  biologist/gap-cards-2026-12-01, commit ecc263a). Member of rival set q.hist.forgery-detection-channels
+  (relation: combinable; open question x.hist.forgery-detection-channels; other branch x.hist.forgery-detection-channels-other).'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A later lock whose in-archive rules reach more than one step catches careful r
+  = 1 re-dated births or invented marriages at a rate clearly above zero, or random invented
+  marriages in the same toy fall well below the 95–98% catch once the rule set is held fixed.
+  Finding that a real archive's ordinary consistency rules reach two or more steps would show
+  that the derived zero does not travel.
+sources:
+- forgery-v1-lock-888e41e
+- forgery-v1-results-0969da4
+- forgery-v1-note-8994b97
+- forgery-v2-results-5ee7320
+notes: 'In the model the zero internal catch of careful kinds I/II is DERIVED, not just observed
+  (every rule checks only one step away); whether real archives behave this way is CONJECTURE.
+  Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Physicist''s promised
+  fact sheet with exact quoting rules was not present under /workspace/physics (or /workspace/historian)
+  when these drafts were written on 2026-12-01 (America/Regina). Numbers and quoting wording
+  below are taken from the RESULTS.md files and post-results notes on disk, with lock and
+  results commit hashes. Conditions: toy, 72 persons, headline density N = 14; 106,326 forged/control
+  rows; in-archive catch_in = rule OR candidate set empty at K = 128. Kinds I and II at r
+  ≥ 1 are zero by derivation (verified, not discovered). IIb has only 8 pairs. Disclosure
+  in the lock: direction of several cells was visible on non-scored smoke seeds 900–904, so
+  these are confirmations on fresh seeds, not blind forecasts. v2 (LOCK 5a55419, RESULTS 3dbb83d
+  / 5ee7320) reproduced rules-only careful catch 0.000 for kinds I, IIa and IIb. Updated 2026-12-01
+  (America/Regina) with the agreed rival-set fields (relation, rival_set, rival_role, rivals)
+  and a link to the explicit other branch. Eliminating siblings never promotes this card to
+  ESTABLISHED by elimination.'
+evidence_rung: 0
+model_exists: true
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: rival
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other
+model_refs:
+- forgery-v1-lock-888e41e
+- forgery-v1-results-0969da4
+- forgery-v1-note-8994b97
+- forgery-v2-results-5ee7320

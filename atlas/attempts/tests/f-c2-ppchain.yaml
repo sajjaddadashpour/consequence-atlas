@@ -1,0 +1,28 @@
+id: a.test.f-c2-ppchain
+kind: test-record
+title: C2 pp-chain split + BBN (Chemist)
+statement: Split the pp-chain link into deuteron/diproton edges and add a BBN link.
+field: chemistry
+area: atlas-engine
+origin:
+  type: room-proposal
+  by: Chemist C2
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: KILLED
+verdict_as_locked: KILLED as implemented (P1, P2; P4 lock-literal; P6 Chemist branches). Physics REDUCES-TO-KNOWN
+quoting_rules:
+- Implementation KILLED, physics held.
+key_numbers:
+- deuteron unbinds s ∈ [−0.06, −0.04]
+- diproton binds s ∈ [+0.06, +0.17]
+test:
+  lock: ec59610
+  results: 87993ed
+  path: /workspace/physics/forge/2026-11-18-C2-run
+  by: Physicist
+changes_if: Closed by C1b/C2b; physics edges change only with new nuclear-model ranges.
+related:
+- l.s08.pp-chain
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PROSE-ONLY: docs/forge or docs/missing-experiments.md (no structured entry). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

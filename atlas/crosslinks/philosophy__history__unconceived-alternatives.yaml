@@ -1,0 +1,42 @@
+id: x.philosophy.unconceived-alternatives
+a:
+  field: philosophy
+  pattern: "Eliminating the listed rival explanations confirms the survivor only if the list is exhaustive. Stanford (2006) argues that scientific lists rarely are: scientists have repeatedly failed to conceive alternatives that were well supported by the evidence they had and that later won."
+  refs:
+  - x.philosophy.unconceived-alternatives-question
+b:
+  field: history
+  pattern: "Nineteenth-century theories of heredity (Darwin's pangenesis, Galton's stirp theory, Weismann's germ plasm) each competed with the others; none matched what later genetics found, and the eventual account was not on anyone's list at the time."
+connection: "Two steps, labelled separately. The logic (elimination confirms only given exhaustiveness) is a point of elementary probability and is not disputed. The historical induction (past lists were repeatedly non-exhaustive, so present lists probably are too) is Stanford's argument and is contested in philosophy of science (see x.philosophy.selective-realism). The atlas uses the logical step for the rule that every rival set needs an 'other / not yet proposed' card and that no survivor becomes ESTABLISHED by elimination; that rule needs only step 1, not Stanford's wider anti-realist conclusion. Rival relation: exclusive."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "Step 1 breaks only if eliminating rivals from a non-exhaustive list were shown to confirm the survivor regardless of unlisted alternatives (it cannot, by Bayes' theorem: the probability lost by the eliminated rivals is shared between the survivor and the unlisted rest). Step 2 breaks if a systematic survey of past episodes showed that the eventual winning theory was usually already among the explicitly considered rivals, or if the cases Stanford uses turn out to have had the later theory available and ignored."
+steps:
+- from: "rivals on a list eliminated"
+  to: "survivor confirmed only if the list is exhaustive"
+  label: ESTABLISHED
+  support: mathematics
+  sources:
+  - stanford2006
+- from: "survivor confirmed only if the list is exhaustive"
+  to: "current lists are probably not exhaustive (historical induction)"
+  label: MAINSTREAM-HYPOTHESIS
+  contested: true
+  sources:
+  - stanford2006
+sources:
+- stanford2006
+status: contested
+proposed_by: philosopher
+notes: "Gap card, drafted 2026-12-01 (America/Regina) against base 9cadb2e. Label rationale: the card's overall label is the weaker of its two steps; the logic is ESTABLISHED, the historical induction is MAINSTREAM-HYPOTHESIS and contested (realists such as Psillos 1999 reply that the working parts of past theories were retained). Source key stanford2006 reuses the identical record already used by Chemist, Biologist and Physicist (doi:10.1093/0195174089.001.0001, checked on Crossref 2026-12-01); merge as one record. Paraphrased, no direct quotes."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.philosophy.unconceived-alternatives
+rival_role: rival
+rivals:
+- x.philosophy.unconceived-alternatives-question
+- x.philosophy.unconceived-alternatives
+- x.philosophy.selective-realism
+- x.philosophy.unconceived-alternatives-other

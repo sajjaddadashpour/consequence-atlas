@@ -1,0 +1,24 @@
+id: a.test.forge-1300-tambora-chain
+kind: test-record
+title: 'Room item 3 (Historian): Tambora 1815 sulfur -> NH summer cooling, linear vs M^(2/3), N-TREND + …'
+statement: 'Room item 3 (Historian): Tambora 1815 sulfur -> NH summer cooling, linear vs M^(2/3), N-TREND + eVolv2k'
+field: climate
+area: volcano-climate
+origin:
+  type: room-proposal
+  by: Historian room item 3
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'SURVIVED / REDUCES-TO-KNOWN: 1816 -0.66 K (z -3.7); R_obs 1.98 vs mu 3.12 / mu^(2/3) 2.14 -> sublinear preferred (fragile to Pinatubo S 7-11 Tg); card sulfur figure corrected 60 -> 28 Tg S; card patch prepared'
+test:
+  lock: f43523b
+  results: a927770
+  path: /workspace/physics/forge/2026-11-19-1300-tambora-chain
+  by: Physicist
+changes_if: A revised Pinatubo sulfur load outside 7–11 Tg S, which flips the sublinear preference.
+related:
+- x.hist.tambora-1815
+date: '2026-11-19'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PARTIAL: related card x.hist.tambora-1815 (no test-record). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

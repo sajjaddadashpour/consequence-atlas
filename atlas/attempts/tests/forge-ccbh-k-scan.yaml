@@ -1,0 +1,25 @@
+id: a.test.forge-ccbh-k-scan
+kind: test-record
+title: Weaker black-hole coupling (CCBH k < 3), alone or with Λ
+statement: Weaker black-hole coupling (CCBH k < 3), alone or with Λ
+field: physics
+area: dark-energy
+origin:
+  type: outside-paper
+  by: CCBH (cosmologically coupled black holes, Farrah et al. 2023) with k<3
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 5A KILLED k ≤ 2.5; 5B fits like CPL (Δχ² ≈ −5.8) but needs ~10⁴× too much BH mass → KILLED as astrophysics; shape 'dark partner born with the stars' survives
+test:
+  lock: d54c33f
+  results: 342f3a9
+  path: /workspace/physics/forge/2026-11-17-ccbh-k-scan
+  by: Physicist
+changes_if: A non-black-hole source born with the stars at the required ~10⁴× BH-mass level, or BH mass growth with redshift measured at k≈3 in clean samples.
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- a.prog.ccbh
+- x.physics.dark-energy-question

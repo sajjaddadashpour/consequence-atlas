@@ -1,0 +1,20 @@
+id: a.test.align-v2
+kind: test-record
+title: Alignment checker v2 (full-copy R3, holdout R4)
+statement: Full-copy and holdout checkers stop noise/conflict leaks.
+field: computing
+area: ai-alignment
+origin:
+  type: sajjad
+  by: Sajjad
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: Q1 KILLED; Q2 KILLED (ρ_noise −0.20); Q3 KILLED
+test:
+  lock: dfce1e9
+  path: /workspace/physics/alignment-checker-v2
+  by: Physicist
+changes_if: A copy-noise sweep where leaks rise with σ_copy.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

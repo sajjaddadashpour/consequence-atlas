@@ -1,0 +1,24 @@
+id: a.test.forge-0100-cut-sets
+kind: test-record
+title: 'type (b) engine hunt: s13 fail sets / pair knockouts / "clean" (no CONTESTED) verdict, 2M …'
+statement: 'type (b) engine hunt: s13 fail sets / pair knockouts / "clean" (no CONTESTED) verdict, 2M log-uniform + 1M narrow'
+field: physics
+area: atlas-engine
+origin:
+  type: room-proposal
+  by: 'engine hunt type (b): which links decide s13'
+label: ESTABLISHED
+status: active
+verdict: MIXED
+verdict_as_locked: "REDUCES-TO-KNOWN (engine); CS3 KILLED: only 5 links ever decide s13 alone (not A1's 8: star-mass, gravity-orbits, nonrel pre-empted); deaths over-determined (2.5% single-cause); clean verdict is Hoyle-only (1/20,513 clean log-uniform; 1.7% narrow vs 88% w/o Hoyle); docs patch s13-cut-orders"
+test:
+  lock: e495af4
+  results: 8badf4c
+  path: /workspace/physics/forge/2026-11-18-0100-cut-sets
+  by: Physicist
+changes_if: A change to any of the 5 deciding links or the Hoyle window bounds; or a new prior that changes the clean-verdict fraction.
+related:
+- l.s08.hoyle-window
+date: '2026-11-18'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

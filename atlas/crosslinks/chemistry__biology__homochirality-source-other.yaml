@@ -1,0 +1,28 @@
+id: x.chemistry.homochirality-source-other
+a:
+  field: chemistry
+  pattern: "A first tiny enantiomeric excess may arise from a source that has not yet been proposed, rather than from a measured PVED, from magnetite spin selection, or from a chance fluctuation of a racemate."
+b:
+  field: biology
+  pattern: "The first tiny bias that set the sign of biological homochirality may have been an as-yet-unproposed source, not one of the named exclusive rivals."
+connection: "Explicit 'other / not yet proposed' branch of exclusive set q.chem.homochirality-source. This card no longer holds the random-fluctuation baseline, which is now the named rival x.chemistry.homochirality-chance-fluctuation. It covers only sources not yet proposed. Stanford 2006, Exceeding Our Grasp (doi:10.1093/0195174089.001.0001; Crossref abstract opened), calls this the problem of unconceived alternatives and supports it with mid-to-late 19th-century theories of inheritance and generation (Darwin, Galton, Weismann), none of which was the theory later accepted. This branch stops a named exclusive rival from being raised to ESTABLISHED merely because the other named rivals were killed."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "A new named source is given its own rival card and is moved out of this residual branch; the other / not yet proposed branch itself still remains. Eliminating the named exclusive rivals does not kill this branch and does not promote a survivor to ESTABLISHED."
+sources:
+- stanford2006
+status: contested
+proposed_by: chemist
+notes: "Catch-all branch for q.chem.homochirality-source, updated 2026-12-01 so that it covers only not-yet-proposed sources (Stanford 2006). Chance is now x.chemistry.homochirality-chance-fluctuation."
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.chem.homochirality-source
+rival_role: other
+rivals:
+- x.chemistry.homochirality-source
+- x.chemistry.homochirality-pved-selection
+- x.chemistry.homochirality-magnetite-ciss
+- x.chemistry.homochirality-chance-fluctuation
+- x.chemistry.homochirality-source-other

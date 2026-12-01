@@ -1,0 +1,21 @@
+id: a.test.audit-46
+kind: test-record
+title: 'PRR audit: Shared-gap unification confirmed: √σ/m ≈ 0.21 after “order-unity” calibration'
+statement: 'Shared-gap unification confirmed: √σ/m ≈ 0.21 after “order-unity” calibration'
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label ASSUMED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Uncalibrated ratio `√σ/m ≈ 38` on `L=8,12,16` ([419]) was rescaled by `sigma_cal = 0.025` and `mass_cal = 40.0` (comment in the script: “converts overlap -> mass (chosen to target O(1) ratio)”). Forty is not order-unity. Three algebraic functions of one random gap field are correlated by construction.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

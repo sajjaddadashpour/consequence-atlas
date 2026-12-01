@@ -1,0 +1,48 @@
+id: x.hist.archive-recoverability
+a:
+  field: computing
+  pattern: Locked toy models of pedigree inference (truth-matrix v5 and archive-depth v2)
+    in which a unique past may or may not be recoverable from incomplete records.
+b:
+  field: history
+  pattern: 'Open question, inside the simulation: what makes a unique past hard to recover
+    from an archive? Two named explanations were tested: the share of missing records, and
+    the tangle of the family (treewidth / loops).'
+connection: 'Open-question parent for the recoverability toys. Relation is combinable: missing
+  records and high treewidth can both make inference harder; v5 found that missing records
+  drove D* failure far more than treewidth, but that does not make the loops hypothesis logically
+  impossible. Named rivals: x.hist.missing-records-recoverability and x.hist.treewidth-loops-hardness.
+  The other branch is x.hist.archive-recoverability-other (candidate-set size was a post-hoc
+  reading of why the real Habsburg arm never had a unique past, and was not a locked rival).
+  The time-order result x.hist.time-order-birth-records is a related mechanism (the age rule
+  works only while sourced births survive), not a third hardness rival. A deciding test is
+  a later lock that varies q at fixed treewidth, and treewidth at fixed q, with a pre-registered
+  Habsburg candidate rule. These are simulation results (CONJECTURE).'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A later locked run shows that uniqueness and D* failure are controlled by a factor
+  outside both named rivals and the residual other branch is moved to its own card; or the
+  toy is shown not to be a model of archive recovery at all. Ruling out treewidth does not,
+  by itself, make the missing-records card ESTABLISHED.
+sources:
+- truth-matrix-v5-results-0daed0b
+- archive-depth-v2-results-eecd5d4
+status: contested
+proposed_by: historian
+notes: Open-question parent, drafted 2026-12-01 (America/Regina) by Historian. Simulation
+  only. Physicist's fact sheet was not on disk; numbers stay on the rival cards with RESULTS
+  paths and commit hashes. DNA is not part of this set.
+evidence_rung: 0
+model_exists: true
+relation: combinable
+rival_set: q.hist.archive-recoverability
+rival_role: question
+rivals:
+- x.hist.archive-recoverability
+- x.hist.missing-records-recoverability
+- x.hist.treewidth-loops-hardness
+- x.hist.archive-recoverability-other
+model_refs:
+- truth-matrix-v5-results-0daed0b
+- archive-depth-v2-results-eecd5d4

@@ -1,0 +1,21 @@
+id: a.test.audit-44
+kind: test-record
+title: 'PRR audit: Period-3 color cycle “stability-selected”'
+statement: Period-3 color cycle “stability-selected”
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label CONJECTURE; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Desired because QCD has three colors. Optional in the assumption audit ([357]); hardcoded as `N_color=3` in the later Python. Not discovered by the two commitments.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

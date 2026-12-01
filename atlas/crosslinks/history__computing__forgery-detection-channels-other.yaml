@@ -1,0 +1,44 @@
+id: x.hist.forgery-detection-channels-other
+a:
+  field: computing
+  pattern: A detection channel not among the named in-archive rules, independent copy, dispensation
+    degrees, DNA, or material analysis (x.chemistry.forgery-material-witness), i.e. a channel
+    not yet proposed.
+b:
+  field: history
+  pattern: A careful fake may be caught by something other than the named channels — for example
+    style, hand, anachronism, or provenance, which were deliberately left out of the toy (ANALOGY-ONLY
+    to how some famous forgeries were actually caught).
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.forgery-detection-channels
+  (relation: combinable). Material analysis is now its own member (Chemist). This branch stops
+  copy or DNA from being promoted to ESTABLISHED just because rules and dispensations are
+  weak.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A new channel is pre-registered and measured as its own rival card; this residual
+  other branch still remains. Weak performance of the named in-archive rules does not kill
+  this branch.
+sources:
+- forgery-v1-results-0969da4
+- forgery-v2-results-5ee7320
+status: contested
+proposed_by: historian
+notes: Catch-all branch, drafted 2026-12-01 (America/Regina) by Historian. Simulation only.
+  Material layer moved to x.chemistry.forgery-material-witness on 2026-12-01.
+evidence_rung: 0
+model_exists: true
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: other
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other
+model_refs:
+- forgery-v1-results-0969da4
+- forgery-v2-results-5ee7320

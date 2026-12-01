@@ -1,0 +1,29 @@
+id: a.test.slatec
+kind: test-record
+title: 'Test slate C: PRR rules (pair-born, reader-relative persistence)'
+statement: 'C1: every charge is pair-born; C2: persistence is reader-relative with a PRR timescale.'
+field: physics
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Verdict: PRR REDUCES to standard QM for persistence (no timescale in the axioms) and to standard conservation for pair birth. It survives only with the B−L amendment. Strict pair-born on B FAILS (η = 6.12e-10); C2-a FAILED as locked'
+parts:
+- claim: C1 strict pair-born on baryon number
+  verdict: FAILS (η = 6.12e-10 ± 0.04)
+- claim: 'C1 amended: pair-born only for exactly conserved charges incl. B−L (Dirac leptogenesis)'
+  verdict: survives; post-hoc, not unique to PRR; falsifier any confirmed 0νββ
+- claim: C2 reader-relative persistence (Itano 1990 fit)
+  verdict: REDUCES (QM short-time law relabelled); C2-a FAILED; universal monotone PRR law falsified by Fischer 2001
+test:
+  lock: swarm/build/slateC/LOCK_SLATE_C.md 7874356 (2026-11-16 23:12:04)
+  path: /workspace/physics/swarm/build/slateC
+  by: Physicist
+changes_if: Any confirmed neutrinoless double-beta decay kills the B−L amendment.
+related:
+- prr.d2-mirroring
+- prr.d3-relative-persistence
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

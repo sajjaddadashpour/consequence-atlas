@@ -1,0 +1,29 @@
+id: x.biology.forgery-dna-witness
+a:
+  field: history
+  pattern: "A genealogy or dynastic register asserts who fathered or mothered whom; forgery or error can alter those links while keeping the written record internally consistent."
+b:
+  field: biology
+  pattern: "Genotyping parents and offspring at independent marker loci excludes a claimed parent when alleles cannot be inherited (Mendelian exclusion), or ranks candidates by likelihood ratio when genotyping error is modelled (Jones & Ardren 2003)."
+connection: "DNA is a witness independent of the text and of the material: it checks biological parentage directly. Limits stated: (1) it tests biological, not legal, parentage, so it also flags genuine extra-pair paternity (about 1% per generation in historical Western Europe, Larmuseau et al. 2019) and a mismatch is not by itself evidence of forgery; (2) close relatives of the true parent (a husband's brother) are excluded less often at few markers; (3) it needs genotyped remains or descendants, which most historical cases lack. The room's quantitative floor for these limits is the separate CONJECTURE card x.biology.dna-witness-floor. Rival relation: combinable."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+breaks_if: "Mendelian inheritance at autosomal or Y/mtDNA marker loci is shown not to hold well enough for parentage exclusion in routine use, i.e. standard trio exclusion fails validation in published parentage studies."
+sources:
+- jones-ardren2003
+- larmuseau2019
+status: contested
+proposed_by: biologist
+notes: "Gap card, added 2026-12-01. Combinable member of Historian's q.hist.forgery-detection-channels (alongside consistency rules, independent copy, dispensations and Chemist's x.chemistry.forgery-material-witness). ESTABLISHED as a method, per Physicist's narrowed rule 3 (members of combinable sets may be ESTABLISHED; the open contribution question sits on the parent). The model-dependent numbers stay on x.biology.dna-witness-floor, which is not a set member. Rival-set tags follow the merged schema (9cadb2e)."
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: rival
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other

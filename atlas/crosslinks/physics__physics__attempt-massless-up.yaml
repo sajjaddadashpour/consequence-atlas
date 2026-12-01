@@ -1,0 +1,30 @@
+id: x.attempt.massless-up
+a:
+  field: physics
+  pattern: 'Open question x.attempt.strong-cp-question: Why is the QCD θ angle < 1e-10?'
+  refs:
+  - x.attempt.strong-cp-question
+b:
+  field: physics
+  pattern: 'Rival: Massless up quark. m_u = 0 makes θ unphysical; killed by lattice m_u ≈ 2.2 MeV.'
+  refs:
+  - a.prog.massless-up
+connection: "Rival answer to x.attempt.strong-cp-question. m_u = 0 makes θ unphysical; killed by lattice m_u ≈ 2.2 MeV. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.strong-cp-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.massless-up holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.massless-up
+status: killed
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: combinable
+rival_set: q.physics.strong-cp
+rival_role: rival
+rivals:
+- x.attempt.strong-cp-question
+- x.attempt.pq-axion
+- x.attempt.nelson-barr
+- x.attempt.massless-up
+- x.attempt.strong-cp-other
