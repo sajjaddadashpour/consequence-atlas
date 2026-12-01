@@ -38,7 +38,7 @@ BAD = {
     "crosslink-rung3-without-locked-prediction": ("x.good-chain", "evidence_rung=3 but no locked_prediction"),
     "rival-set-contested-orphan": ("x.li-orphan", "status=contested but is not a member of any rival_set"),
     "rival-set-no-other": ("q.lithium", "no rival_role=other", "exclusive or combinable"),
-    "rival-set-established-member": ("x.li-a", "labelled ESTABLISHED", "direct evidence"),
+    "rival-set-established-member": ("x.li-a", "exclusive rival_set", "labelled ESTABLISHED", "direct evidence"),
     "rival-set-unknown-member": ("x.li-ghost", "not a crosslink"),
     "rival-set-mismatch": ("x.li-a", "disagrees", "q.lithium"),
     "rival-set-two-questions": ("q.lithium", "2 rival_role=question", "exactly one"),

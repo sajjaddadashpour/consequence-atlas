@@ -272,8 +272,10 @@ def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], lis
     2. every id in rivals is a crosslink carrying the same rival_set;
     3. a set has exactly one rival_role=question and at least one rival_role=other
        (the 'other / not yet proposed' branch), exclusive or combinable;
-    4. no member is ESTABLISHED: ruling rivals out is not positive evidence, so a
-       card leaves the set and cites its own evidence before it can be promoted;
+    4. in an exclusive set no member is ESTABLISHED: ruling rivals out is not
+       positive evidence, so a card leaves the set and cites its own evidence first.
+       In a combinable set a member may be ESTABLISHED as a mechanism; the open
+       question (how much each contributes) lives on the question card;
     5. every crosslink with status=contested belongs to a rival set.
     """
     issues: list[Issue] = []
@@ -318,11 +320,11 @@ def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], lis
                 )
             )
         for doc in docs:
-            if doc.document.get("label") == "ESTABLISHED":
+            if first.get("relation") == "exclusive" and doc.document.get("label") == "ESTABLISHED":
                 issues.append(
                     Issue(
                         doc.path,
-                        f"crosslink {doc.document.get('id')!r} is a member of rival_set {q!r} but is labelled ESTABLISHED; "
+                        f"crosslink {doc.document.get('id')!r} is a member of exclusive rival_set {q!r} but is labelled ESTABLISHED; "
                         "eliminating rivals is not positive evidence, so take it out of the set and cite direct evidence first",
                     )
                 )
