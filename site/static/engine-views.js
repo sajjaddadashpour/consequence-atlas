@@ -72,7 +72,7 @@ function paintMap(body, grid, readout) {
     rect.setAttribute("height", ch + 0.4);
     rect.setAttribute("fill", COL[cell.region] || "#333");
     rect.setAttribute("fill-opacity", "0.88");
-    const sources = (cell.governing && cell.governing.sources) || [];
+    const sources = (cell.governing && (cell.governing.sources_display || cell.governing.sources)) || [];
     rect.setAttribute("data-i", String(cell.i));
     rect.setAttribute("data-j", String(cell.j));
     const title = svgEl("title");
@@ -111,7 +111,7 @@ function paintMap(body, grid, readout) {
     const j = ny - 1 - Math.floor((py - pad * 0.4) / ch);
     const cell = grid.cells.find((item) => item.i === i && item.j === j);
     if (!cell) return;
-    const sources = (cell.governing && cell.governing.sources) || [];
+    const sources = (cell.governing && (cell.governing.sources_display || cell.governing.sources)) || [];
     const link = cell.governing ? cell.governing.id : "";
     read.textContent = (cell.label || "no label") +
       (link ? " · " + link : "") +
@@ -187,7 +187,7 @@ function paintLambda(body, line) {
     li.innerHTML = '<span class="pill pill-' + String(tick.label || "").toLowerCase() + '">' +
       escapeHtml(tick.label || "") + "</span> <code>" + escapeHtml(tick.link || "") + "</code> · " +
       escapeHtml(tick.kind || "") + " = " + escapeHtml(tick.x) +
-      (tick.sources && tick.sources.length ? " · " + escapeHtml(tick.sources.join(", ")) : "");
+      (tick.sources_display && tick.sources_display.length ? " · " + escapeHtml(tick.sources_display.join(", ")) : tick.sources && tick.sources.length ? " · " + escapeHtml(tick.sources.join(", ")) : "");
     list.appendChild(li);
   });
   body.appendChild(list);
@@ -256,7 +256,7 @@ function paintDimensions(body, panel) {
     ];
     const parts = bits.map(([name, link]) => {
       if (!link) return "";
-      const sources = (link.sources || []).join(", ");
+      const sources = (link.sources_display || link.sources || []).join(", ");
       return name + " " + link.status + " (" + link.label + (sources ? "; " + sources : "") + ")";
     }).filter(Boolean);
     li.innerHTML = "<strong>n=" + escapeHtml(row.n) + "</strong> · stage " +
@@ -277,7 +277,7 @@ function paintStages(body, stages) {
     const honesty = (stage.honesty || []).map((label) =>
       '<span class="pill pill-' + String(label).toLowerCase() + '">' + escapeHtml(label) + "</span>"
     ).join(" ");
-    const sources = (stage.sources || []).join(", ");
+    const sources = (stage.sources_display || stage.sources || []).join(", ");
     li.innerHTML = '<p class="pg-stage-kicker">' + escapeHtml(stage.status) + "</p>" +
       "<h4>" + escapeHtml(stage.name) + "</h4>" +
       "<p>" + honesty + "</p>" +

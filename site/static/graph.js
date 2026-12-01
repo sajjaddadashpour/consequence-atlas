@@ -271,7 +271,7 @@ function renderPanel(item) {
         ["ours", esc(item.ours)],
         ["range", esc((item.range || []).join(" … "))],
         ["scale", esc(item.scale)],
-        ["sources", escList(item.sources)],
+        ["sources", escList(item.sources_display || item.sources)],
       );
     }
     rows.push(["path", item.github ? `<a href="${esc(item.github)}">${esc(item.path)}</a>` : esc(item.path)]);
@@ -297,7 +297,7 @@ function renderPanel(item) {
       <dt>condition</dt><dd><code>${esc(item.condition)}</code></dd>
       <dt>assumptions</dt><dd>${escList(item.assumptions)}</dd>
       <dt>window</dt><dd>${windowText}</dd>
-      <dt>sources</dt><dd>${escList(item.sources)}</dd>
+      <dt>sources</dt><dd>${escList(item.sources_display || item.sources)}</dd>
       <dt>sources_count</dt><dd>${esc(item.sources_count)}</dd>
       <dt>notes</dt><dd>${esc(item.notes)}</dd>
       <dt>path</dt><dd>${item.github ? `<a href="${esc(item.github)}">${esc(item.path)}</a>` : esc(item.path)}</dd>

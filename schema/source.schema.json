@@ -6,8 +6,6 @@
   "required": [
     "id",
     "title",
-    "year",
-    "identifier",
     "verified"
   ],
   "additionalProperties": false,
@@ -23,17 +21,21 @@
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Author names when known. Use an empty array for a pending placeholder; do not name an agent as if they were the author of a citation."
     },
     "year": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Publication year when known. Omitted for a pending placeholder, which is not a dated citation."
     },
     "identifier": {
       "type": "string",
-      "pattern": "^(doi:|arxiv:|isbn:|url:).+"
+      "pattern": "^(doi:|arxiv:|isbn:|url:).+",
+      "description": "A doi:, arxiv:, isbn:, or url: identifier when one exists. Omitted for a pending placeholder; do not invent a dead URL."
     },
     "verified": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "When false, the site displays the source as 'source pending' rather than as a bibliographic citation."
     }
   }
 }

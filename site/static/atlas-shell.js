@@ -466,8 +466,11 @@ function linkBlock(link, index) {
     assume = "<p class=\"quiet\">Assumptions stored on this link:</p><ul class=\"assume\">" +
       assumptions.map((line) => "<li>" + escapeHtml(line) + "</li>").join("") + "</ul>";
   }
-  const sources = (link.sources || []).length
-    ? "<p class=\"mono quiet\">" + escapeHtml(link.sources.join(", ")) + "</p>"
+  const sourceLabels = (link.sources_display && link.sources_display.length)
+    ? link.sources_display
+    : (link.sources || []);
+  const sources = sourceLabels.length
+    ? "<p class=\"mono quiet\">" + escapeHtml(sourceLabels.join(", ")) + "</p>"
     : "";
   const status = link.was
     ? "<p class=\"mono\">" + escapeHtml(link.was) + " → " + escapeHtml(link.now || "") + "</p>"
