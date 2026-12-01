@@ -1,0 +1,30 @@
+id: x.hist.forgery-case-privilegium-maius
+a:
+  field: history
+  pattern: "A documented exposure of a forged medieval privilege: Petrarch, writing from Milan and dating the letter 21 March (Wattenbach 1852 preferred the year 1360; later editions of Seniles 16.5 assign 1361), judged the letters attributed to Julius Caesar and Nero in the Austrian Privilegium maius / Freiheitsbriefe complex (produced at Rudolf IV's court in 1358 or 1359) a bungled fraud, on internal anachronism of style and titles. Wilhelm Wattenbach's 1852 study treated the whole series as a forgery of that date."
+b:
+  field: philosophy
+  pattern: "Philological source criticism: a text claimed for an earlier age is tested against the language, style and titulature actually used in that age, a standard the forger did not get to rewrite."
+connection: "Case finding only; not a member of q.hist.forgery-detection-channels. Label ESTABLISHED covers the documented exposure facts, not any general claim that internal-anachronism checks catch forgeries. After Duke Albrecht II died on 20 July 1358, a cluster of Austrian 'Freiheitsbriefe' was produced at the court of Rudolf IV in 1358 or 1359 (Wattenbach 1852, opened). The series includes a purported confirmation by King Henry IV dated 4 October 1058, into which letters attributed to Julius Caesar and Nero are inserted (Wattenbach, pp. 82-83). A Melk privilege of 18 June 1359 already uses a title and seal that cite the Privilegium maius, so that text existed by then (Wattenbach, pp. 95-96). Charles IV asked Petrarch for an opinion on the Caesar and Nero inserts; Charles's letter is lost and is known from Petrarch's reply (Wattenbach, p. 96). Petrarch's reply is dated from Milan, 21 March. Wattenbach, quoting it from the Epistolae de rebus senilibus (old numbering, book XV), thought the year was probably 1360 and described the letter as showing the deceit and clumsiness of the concoction. Later editions identify the letter as Seniles 16.5 and assign 1361 (Schlotheuber 2004, opened, citing Widmer 2001, pp. 508-518; Widmer itself was not opened). Schlotheuber, from that edition, reports that Petrarch compared the inserts' style and titulature with genuine Caesar letters and called Julius Caesar's use of the title Augustus false and ridiculous, because that title was introduced by his successor. Wattenbach, 'Die österreichischen Freiheitsbriefe. Prüfung ihrer Echtheit und Forschungen über ihre Entstehung,' Archiv für Kunde österreichischer Geschichts-Quellen 8 (1852), pp. 77-119 (volume opened from the Internet Archive copy of the 1852 Akademie printing), then examined the whole series and treated it as a forgery complex of 1358 or 1359 under Rudolf IV. Lhotsky, Privilegium maius: die Geschichte einer Urkunde (Wien, Verlag für Geschichte und Politik, 1957), is the standard later monograph (HathiTrust and library catalogs checked; text not opened, no pages cited). The 2018 Böhlau volume Privilegium maius: Autopsie, Kontext und Karriere der Fälschungen Rudolfs IV. von Österreich (Crossref doi:10.7767/9783205200512) treats the documents as Rudolf IV's forgeries in its title; Klecker's chapter (doi:10.7767/9783205200512.193, Crossref-verified, text not opened) is a specialist study of Petrarch, Sen. 16.5, on the pseudo-antique inserts in the Heinricianum. The channel used in 1360/61 was an internal-consistency check against period style and titles. A more careful forger who avoided those anachronisms would not have been caught by this channel (a limit of the channel, not a general law; see x.hist.forgery-careless-vs-careful, CONJECTURE, simulation only). This card does not claim that the Habsburg toy runs are confirmed by the case; that link remains ANALOGY-ONLY on the careless-vs-careful card. x.chemistry.vinland-map-anatase is a parallel case that uses a material, not a linguistic, anachronism."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+breaks_if: "A genuine original of the Caesar and Nero inserts, or of the expanded 1156 Privilegium maius, is shown to predate Rudolf IV's court; or Petrarch's letter is shown not to be his, or not to judge those inserts a fraud."
+sources:
+- wattenbach1852-freiheitsbriefe
+- schlotheuber2004-petrarca-karl
+- widmer2001-petrarca-briefe
+- lhotsky1957-privilegium-maius
+- klecker2018-petrarca-heinricianum
+- just2018-privilegium-maius
+status: active
+proposed_by: historian
+notes: "Case card, drafted 2026-12-01 (America/Regina) by Historian; local only, no commit, push or PR. Sits beside q.hist.forgery-detection-channels, not in it. ESTABLISHED is limited to the documented exposure: Petrarch's judgment of the Caesar/Nero inserts, and Wattenbach's 1852 demonstration that the series is a 1358/59 forgery under Rudolf IV. Petrarch is not claimed to have exposed every charter in the later-named Privilegium maius complex; he was asked about the inserted letters. Year of the letter: dated Milan, 21 March; Wattenbach preferred 1360, modern editions of Sen. 16.5 assign 1361 (Widmer 2001 not opened; year taken from Schlotheuber's citation of it). Lhotsky 1957 and Klecker 2018 were not opened; they are cited only from checked bibliographic records (and, for the 2018 book, its Crossref title). No general catch-rate claim."
+evidence_rung: 1
+model_exists: false
+related:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-independent-copy
+- x.hist.forgery-careless-vs-careful
+- x.philosophy.independent-witnesses
+- x.chemistry.vinland-map-anatase
