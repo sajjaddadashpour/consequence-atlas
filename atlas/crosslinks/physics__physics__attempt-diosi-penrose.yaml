@@ -6,19 +6,17 @@ a:
   - x.attempt.is-gravity-quantum-question
 b:
   field: physics
-  pattern: 'Rival: Diósi–Penrose gravity-induced collapse. Superpositions of different mass distributions decay at rate ~ E_G/ħ; parameter-free version excluded by Gran Sasso heating test.'
-  refs:
-  - a.prog.diosi-penrose
-connection: "Rival answer to x.attempt.is-gravity-quantum-question. Superpositions of different mass distributions decay at rate ~ E_G/ħ; parameter-free version excluded by Gran Sasso heating test. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.is-gravity-quantum-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.diosi-penrose holds the checked source and the literature verdict."
+  pattern: 'Rival: Diósi–Penrose gravity-induced collapse. Superpositions of different mass distributions decay at a gravity-related rate. The parameter-free E_G/ħ form is a related killed refinement; versions with a free parameter are not excluded by the Gran Sasso test.'
+connection: "Rival answer to x.attempt.is-gravity-quantum-question. Superpositions of different mass distributions decay at a gravity-related rate. The parameter-free E_G/ħ form is a related killed refinement (x.attempt.diosi-penrose-parameter-free), excluded by the Gran Sasso heating test (Donadi et al., Nat. Phys. 17, 74–78, 2021, doi:10.1038/s41567-020-1008-4; Crossref issued year 2020, already reg.diosi-penrose). Versions with a free parameter are not excluded by that test. Penrose OR and Orch-OR use the same mechanism and are related; they inherit this split. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.is-gravity-quantum-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The excluded parameter-free form and its attempt entry a.prog.diosi-penrose are recorded on the related killed refinement x.attempt.diosi-penrose-parameter-free."
 label: CONJECTURE
 support: mechanism
 claim: cause
-breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Gravitationally induced entanglement (GIE) of two mesoscopic masses: entanglement observed ⇒ gravity carries quantum information; decoherence-diffusion trade-off bounds test classical-gravity models."
 sources:
 - reg.diosi-penrose
-status: killed
+status: contested
 proposed_by: physicist
-notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Split 2026-12-01: generic Diósi–Penrose stays contested; the parameter-free E_G/ħ form is the related killed refinement x.attempt.diosi-penrose-parameter-free.'
 relation: exclusive
 rival_set: q.physics.is-gravity-quantum
 rival_role: rival
@@ -29,3 +27,7 @@ rivals:
 - x.attempt.diosi-penrose
 - x.attempt.gravity-is-quantum
 - x.attempt.is-gravity-quantum-other
+related:
+- x.attempt.diosi-penrose-parameter-free
+- x.attempt.penrose-or
+- x.attempt.orch-or

@@ -1,0 +1,25 @@
+id: x.attempt.technicolor-qcd-like
+a:
+  field: physics
+  pattern: 'Open question x.attempt.hierarchy-question: Why is the Higgs mass so far below the Planck scale?'
+  refs:
+  - x.attempt.hierarchy-question
+b:
+  field: physics
+  pattern: 'Rival: QCD-like / classic technicolor. Electroweak symmetry broken by a new strong force with QCD-like dynamics and no elementary Higgs; excluded by the light Higgs and precision electroweak constraints.'
+  refs:
+  - a.prog.technicolor
+connection: "Refinement of x.attempt.technicolor, related to x.attempt.hierarchy-question. QCD-like / classic technicolor is excluded by the light Higgs (Aad et al. / ATLAS, Phys. Lett. B 716, 1–29, 2012, doi:10.1016/j.physletb.2012.08.020) and by precision electroweak constraints (Hill and Simmons 2002, already reg.technicolor). KILLED in the literature; kept in the atlas as a killed attempt, not as a live combinable member. The generic technicolor parent stays contested: walking or near-conformal technicolor with a light composite scalar is not cleanly killed. The attempt entry a.prog.technicolor holds a checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- aad2012
+- reg.technicolor
+status: killed
+proposed_by: physicist
+notes: 'Killed refinement of x.attempt.technicolor, added 2026-12-01 (America/Regina) in the killed-status review. QCD-like / classic technicolor only.'
+related:
+- x.attempt.technicolor
+- x.attempt.hierarchy-question

@@ -6,19 +6,17 @@ a:
   - x.attempt.hierarchy-question
 b:
   field: physics
-  pattern: 'Rival: Technicolor. EW symmetry broken by a new strong force (no elementary Higgs); classic versions killed by the light Higgs and precision EW.'
-  refs:
-  - a.prog.technicolor
-connection: "Rival answer to x.attempt.hierarchy-question. EW symmetry broken by a new strong force (no elementary Higgs); classic versions killed by the light Higgs and precision EW. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.hierarchy-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.technicolor holds the checked source and the literature verdict."
+  pattern: 'Rival: Technicolor. Electroweak symmetry broken by a new strong force, including walking or near-conformal variants with a light composite scalar. QCD-like / classic technicolor is a related killed refinement.'
+connection: "Rival answer to x.attempt.hierarchy-question. Electroweak symmetry broken by a new strong force, including walking or near-conformal variants with a light composite scalar, which are not cleanly killed. QCD-like / classic technicolor is a related killed refinement (x.attempt.technicolor-qcd-like), excluded by the light Higgs (Aad et al. / ATLAS, Phys. Lett. B 716, 1–29, 2012, doi:10.1016/j.physletb.2012.08.020) and by precision electroweak constraints (Hill and Simmons 2002, already reg.technicolor). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.hierarchy-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The excluded QCD-like form and its attempt entry a.prog.technicolor are recorded on the related killed refinement x.attempt.technicolor-qcd-like."
 label: CONJECTURE
 support: mechanism
 claim: cause
-breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Combinable in part. LHC/HL-LHC/FCC searches for top partners, superpartners, KK modes, Higgs coupling deviations; null results push each to fine-tuning."
 sources:
 - reg.technicolor
-status: killed
+status: contested
 proposed_by: physicist
-notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Split 2026-12-01: generic technicolor stays contested (walking / near-conformal not cleanly killed); QCD-like / classic technicolor is the related killed refinement x.attempt.technicolor-qcd-like.'
 relation: combinable
 rival_set: q.physics.hierarchy
 rival_role: rival
@@ -37,3 +35,5 @@ rivals:
 - x.attempt.twin-higgs
 - x.attempt.higgsless
 - x.attempt.hierarchy-other
+related:
+- x.attempt.technicolor-qcd-like

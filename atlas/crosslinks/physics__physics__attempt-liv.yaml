@@ -6,19 +6,17 @@ a:
   - x.attempt.qg-fingerprint-question
 b:
   field: physics
-  pattern: 'Rival: Lorentz-invariance violation at the Planck scale. Linear-in-E photon dispersion; Fermi GRB 090510 excludes E_QG < 1.2 E_Planck.'
-  refs:
-  - a.prog.liv
-connection: "Rival answer to x.attempt.qg-fingerprint-question. Linear-in-E photon dispersion; Fermi GRB 090510 excludes E_QG < 1.2 E_Planck. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.qg-fingerprint-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.liv holds the checked source and the literature verdict."
+  pattern: 'Rival: Lorentz-invariance violation at or near the Planck scale, including higher-order (n>1) dispersion.'
+connection: "Rival answer to x.attempt.qg-fingerprint-question. Generic Planck-scale Lorentz-invariance violation, including higher-order dispersion. The linear (n=1) Planck-scale form is a related killed refinement (x.attempt.liv-linear-n1), excluded by Fermi GRB 090510 (Abdo et al., Nature 462, 331–334, 2009, doi:10.1038/nature08574; arxiv:0908.1832 is already reg.liv). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.qg-fingerprint-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The excluded linear form and its attempt entry a.prog.liv are recorded on the related killed refinement x.attempt.liv-linear-n1."
 label: CONJECTURE
 support: mechanism
 claim: cause
-breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: GRB time-of-flight dispersion, UHE cosmic-ray thresholds, vacuum birefringence, interferometer holographic noise."
 sources:
 - reg.liv
-status: killed
+status: contested
 proposed_by: physicist
-notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Split 2026-12-01: generic LIV stays contested; linear (n=1) Planck-scale LIV is the related killed refinement x.attempt.liv-linear-n1.'
 relation: combinable
 rival_set: q.physics.qg-fingerprint
 rival_role: rival
@@ -30,3 +28,5 @@ rivals:
 - x.attempt.rainbow-gravity
 - x.attempt.area-quantization
 - x.attempt.qg-fingerprint-other
+related:
+- x.attempt.liv-linear-n1
