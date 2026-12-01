@@ -5,8 +5,8 @@ a:
 b:
   field: biology
   pattern: "Natural proteins fold in microseconds to seconds because evolution retained sequences whose energy landscapes are funnels biased toward one native state; most random sequences do not fold well (Bryngelson et al. 1995)."
-connection: "The fast solving is a property of the instances, not of the solver. Selection filters which problems a cell ever has to solve, so biology sidesteps worst-case hardness instead of beating it. Consistent with the room's sat-scale-v1 run (planted, structured instances gentle for annealing; random hard ones not). Says nothing about P vs NP."
-label: ESTABLISHED
+connection: "The fast solving is a property of the instances, not of the solver: selection filters which problems a cell ever has to solve, so biology sidesteps worst-case hardness instead of beating it. Step 1 (worst-case hardness of lattice folding) is ESTABLISHED; step 2 (evolution retained funnelled sequences) is MAINSTREAM-HYPOTHESIS, so the card is MAINSTREAM-HYPOTHESIS. Related room result, sat-scale-v1: P3 'planted, structured instances gentle for annealing' SURVIVED (fragile, 34% bootstrap support), annealing only (under CDCL planted instances stayed exponential, dAIC +14.7); side result: above n = 50, >99% of random-value fixes left no solution while true-value fixes always kept one. Says nothing about P vs NP."
+label: MAINSTREAM-HYPOTHESIS
 support: mechanism
 claim: pattern
 breaks_if: "A natural protein family is shown to fold reliably on a landscape with no funnel bias (glassy, many competing minima of similar depth), or random unselected sequences are shown to fold to unique native states at rates comparable to natural proteins."
