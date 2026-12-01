@@ -265,14 +265,16 @@ LEGACY_CONTESTED_WITHOUT_SET = frozenset(
 
 
 def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], list[Issue]]:
-    """Rival answers to one open question are declared on a parent's rival_set.
+    """Rival answers to one open question share rival_set/rival_role/rivals/relation.
 
-    1. every member id resolves to a crosslink;
-    2. catch_all must be true: no list of rivals is known to be complete,
-       whether they exclude each other or combine;
-    3. a member may not be ESTABLISHED: ruling rivals out is not positive
-       evidence, so a card leaves the set before it can be promoted;
-    4. every crosslink with status=contested is a member of some rival_set.
+    The schema makes the four fields all-or-none. This pass adds:
+    1. every member of a set lists itself, and all members agree on relation and rivals;
+    2. every id in rivals is a crosslink carrying the same rival_set;
+    3. a set has exactly one rival_role=question and at least one rival_role=other
+       (the 'other / not yet proposed' branch), exclusive or combinable;
+    4. no member is ESTABLISHED: ruling rivals out is not positive evidence, so a
+       card leaves the set and cites its own evidence before it can be promoted;
+    5. every crosslink with status=contested belongs to a rival set.
     """
     issues: list[Issue] = []
     warnings: list[Issue] = []
@@ -281,39 +283,51 @@ def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], lis
         for doc in crosslinks
         if isinstance(doc.document.get("id"), str)
     }
-    member_of: set[str] = set()
+    sets: dict[str, list[LoadedDocument]] = {}
     for doc in crosslinks:
-        rival = doc.document.get("rival_set")
-        if not isinstance(rival, dict):
-            continue
-        who = doc.document.get("id", doc.path)
-        members = rival.get("members") or []
-        member_of.update(m for m in members if isinstance(m, str))
-        missing = sorted(m for m in members if m not in by_id)
-        if missing:
-            issues.append(
-                Issue(doc.path, f"rival_set on {who!r} lists members that are not crosslinks: {', '.join(missing)}")
-            )
-        if rival.get("catch_all") is not True:
+        q = doc.document.get("rival_set")
+        if isinstance(q, str):
+            sets.setdefault(q, []).append(doc)
+    for q, docs in sorted(sets.items()):
+        first = docs[0].document
+        listed = first.get("rivals") or []
+        for doc in docs:
+            d = doc.document
+            who = d.get("id", doc.path)
+            if who not in (d.get("rivals") or []):
+                issues.append(Issue(doc.path, f"crosslink {who!r} is in rival_set {q!r} but does not list itself in rivals"))
+            if sorted(d.get("rivals") or []) != sorted(listed) or d.get("relation") != first.get("relation"):
+                issues.append(
+                    Issue(doc.path, f"crosslink {who!r} disagrees with {first.get('id')!r} on rivals or relation for rival_set {q!r}")
+                )
+        for member in listed:
+            target = by_id.get(member)
+            if target is None:
+                issues.append(Issue(docs[0].path, f"rival_set {q!r} lists {member!r}, which is not a crosslink"))
+            elif target.document.get("rival_set") != q:
+                issues.append(Issue(target.path, f"crosslink {member!r} is listed in rival_set {q!r} but does not carry rival_set {q!r}"))
+        roles = [doc.document.get("rival_role") for doc in docs]
+        if roles.count("question") != 1:
+            issues.append(Issue(docs[0].path, f"rival_set {q!r} has {roles.count('question')} rival_role=question cards; it needs exactly one"))
+        if roles.count("other") < 1:
             issues.append(
                 Issue(
-                    doc.path,
-                    f"rival_set on {who!r} has catch_all={rival.get('catch_all')!r}; every rival set needs an "
-                    "'other / not yet proposed' branch (catch_all: true), exclusive or combinable",
+                    docs[0].path,
+                    f"rival_set {q!r} has no rival_role=other card; every rival set needs an "
+                    "'other / not yet proposed' branch, exclusive or combinable",
                 )
             )
-        for member in members:
-            target = by_id.get(member)
-            if target is not None and target.document.get("label") == "ESTABLISHED":
+        for doc in docs:
+            if doc.document.get("label") == "ESTABLISHED":
                 issues.append(
                     Issue(
-                        target.path,
-                        f"crosslink {member!r} is a member of the rival_set on {who!r} but is labelled ESTABLISHED; "
-                        "eliminating rivals is not positive evidence, so remove it from the set and cite direct evidence first",
+                        doc.path,
+                        f"crosslink {doc.document.get('id')!r} is a member of rival_set {q!r} but is labelled ESTABLISHED; "
+                        "eliminating rivals is not positive evidence, so take it out of the set and cite direct evidence first",
                     )
                 )
     for link_id, doc in sorted(by_id.items()):
-        if doc.document.get("status") != "contested" or link_id in member_of:
+        if doc.document.get("status") != "contested" or isinstance(doc.document.get("rival_set"), str):
             continue
         message = f"crosslink {link_id!r} has status=contested but is not a member of any rival_set"
         if link_id in LEGACY_CONTESTED_WITHOUT_SET:
