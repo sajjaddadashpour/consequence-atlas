@@ -1,0 +1,42 @@
+== A. real-archive equivalence with archive-depth v2 (seed 900)
+PASS A1 S1 sets identical to armhb2.life_sets2 for all 46 children [headline]
+PASS A2 baseline archive has 0 violated constraints [headline]
+PASS A3 outcome counts (T/W/N/E at K=51,128,400) identical to armhb2.evaluate2 [headline] | {51: {'T': 40, 'N': 6}, 128: {'T': 46}, 400: {'T': 46}}
+PASS A1 S1 sets identical to armhb2.life_sets2 for all 46 children [nosupp]
+PASS A2 baseline archive has 0 violated constraints [nosupp]
+PASS A3 outcome counts (T/W/N/E at K=51,128,400) identical to armhb2.evaluate2 [nosupp] | {51: {'T': 29, 'N': 17}, 128: {'T': 37, 'N': 9}, 400: {'T': 37, 'N': 9}}
+PASS A1 S1 sets identical to armhb2.life_sets2 for all 46 children [recdecay]
+PASS A2 baseline archive has 0 violated constraints [recdecay]
+PASS A3 outcome counts (T/W/N/E at K=51,128,400) identical to armhb2.evaluate2 [recdecay] | {51: {'N': 40, 'T': 6}, 128: {'N': 38, 'T': 8}, 400: {'N': 37, 'T': 9}}
+PASS A5 target counts [headline, seed 900] | {'I': 34, 'IIa': 0, 'IIb': 8, 'IIIn': 51, 'IIIl': 2}
+PASS A5 target counts [nosupp, seed 900] | {'I': 31, 'IIa': 0, 'IIb': 8, 'IIIn': 51, 'IIIl': 2}
+PASS A5 target counts [recdecay, seed 900] | {'I': 13, 'IIa': 0, 'IIb': 8, 'IIIn': 51, 'IIIl': 2}
+PASS A4 constraint inventory (rules are active, not vacuous) | 99 link constraints, 72 own-record constraints, 25 marriage rows with both spouses, 21 dated
+
+== B. synthetic toy archive with known answers
+PASS B1 toy baseline: 0 violated constraints | 0
+PASS B2 toy baseline: >= 95% of children uniquely and correctly resolved at K=400 | 1.0
+PASS B3 true-record control: 0 false alarms on every layer | 1320 controls
+PASS B4 random (R) invented marriage caught in-archive >= 80% | 0.89
+PASS B5 careful (r=1) I: n=210>0 and in-archive catch exactly 0 (rule, empty400, SC)
+PASS B5 careful (r=1) IIa: n=200>0 and in-archive catch exactly 0 (rule, empty400, SC)
+PASS B5 careful (r=1) IIb: n=25>0 and in-archive catch exactly 0 (rule, empty400, SC)
+PASS B6 radius-0 forger leaves rule-visible traces beyond his sight (I or IIa: catch_in(r=0) > 0) | (0.415, 0.186)
+PASS B7 max scope radius of any new violated constraint <= 1
+PASS B8 omitted ancestor (IIIn), scrubbed (r=1): caught by markers at K=400 in >= 90%, by rules 0 | (1.0, 0.0)
+PASS B9 omitted ancestor, unscrubbed (R): caught by integrity rule 100%
+PASS B10 omitted leaf, scrubbed (r=1): in-archive catch exactly 0 (structurally uncatchable)
+PASS B11 copy channel: p=1 -> catch 1.0 for every forgery kind (careful r=1); p=0 -> 0.0
+PASS B12 careful omission with marker access (K=400): forger only keeps targets whose omission leaves no empty set
+PASS B13 nested acceptance: proposals tried non-decreasing in r | 435 jobs
+PASS B14 determinism: identical rows on re-run
+
+== C. bootstrap sanity
+PASS C1 cluster-bootstrap 95% CI covers the true rate 0.3 in >= 17/20 synthetic replicates | 19/20, mean pt 0.302
+PASS C2 floor logic: 29 forgeries -> NOT-TESTABLE, 30 forgeries / 8 targets -> testable
+
+== D. real-data checks (seed 900)
+PASS D1 marker_ok shortcut (no new L/I1 violation => no new empty set) agrees with full inference | 360/360
+PASS D2 real-data determinism (identical rows on re-run) | 1837
+
+VALIDATION ALL PASS

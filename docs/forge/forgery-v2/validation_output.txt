@@ -1,0 +1,105 @@
+== A. synthetic toy archive
+PASS A1 toy truth: 0 violations in every layer | {}
+PASS A2 canonical degree: S1-T2 first cousins = 2 via A/B
+PASS A3 canonical degree: Q1-S2 uncle-niece = 2 (1 step / 2 steps)
+PASS A4 V1-V2 unrelated in tree -> explicit 3rd degree row open-world, no violation
+PASS A5 WITNESS: swapping T2 mother to unrelated Y1 (complete slots) violates first-cousin row | {'dispB|WITNESS|TM9': ('A', 'B', 'C', 'Dd', 'E', 'Fw', 'P1', 'Q2', 'R1', 'S1', 'T2', 'X1', 'X2', 'Y1')}
+PASS A6 that scope reaches >= 2 steps (invisible to an r = 1 forger) | 3
+PASS A7 the swap breaks no base rule
+PASS A8 CLOSE: making T2 a half-sister of S1 (degree 1 < 2) violates | {'dispB|CLOSE|TM9': ('P1', 'S1', 'T2')}
+PASS A9 open world: WITNESS needs complete slots (S2 grandparents via Y1 = X1, X2 present -> complete -> violates) | {'dispB|WITNESS|TM10': ('A', 'B', 'C', 'Dd', 'P1', 'Q1', 'S2', 'X1', 'X2', 'Y1')}
+PASS A10 open world: same swap with Y1 parentless -> slots incomplete -> no violation
+PASS A11 explicit degree CLOSE (half-siblings vs stated 3rd degree)
+PASS A12 chain: truth (1440 vs 1400, L=2) ok
+PASS A13 chain: blank parent, grandchild 25 y after grandparent -> violated; base rules silent
+PASS A14 chain: parent interval width 4 (1412-1416), child 1426 passes L (14) but violates chain (26 < 28)
+PASS A15 DERIVED transitivity: with exact-year intermediates a chain violation implies a link violation (all 200 values)
+PASS A16 toy run produced rows for every kind | {('I', 0): 240, ('I', 1): 240, ('I', 2): 240, ('I', 3): 240, ('I', 'R'): 240, ('I', 'CTRL'): 240, ('IIa', 0): 480, ('IIa', 1): 479, ('IIa', 2): 479, ('IIa', 3): 479, ('IIa', 'R'): 480, ('IIa', 'CTRL'): 480, ('IIb', 0): 60, ('IIb', 1): 60, ('IIb', 2): 60, ('IIb', 3): 60, ('IIb', 'R'): 60, ('IIb', 'CTRL'): 60, ('IIIn', 0): 180, ('IIIn', 1): 180, ('IIIn', 2): 180, ('IIIn', 3): 180, ('IIIn', 'R'): 180, ('IIIn', 'CTRL'): 180, ('V', 0): 504, ('V', 1): 504, ('V', 2): 504, ('V', 3): 504, ('V', 'R'): 504, ('V', 'CTRL'): 504}
+PASS A17 DERIVED: kind V careful (r>=1) never breaks a base rule | 0
+PASS A18 toy: r = 1 kind-V fakes are caught by the long-reach dispensation layer at a rate > 0 (designed toy) | 0.103 of 504
+PASS A19 toy: random kind V caught by DNA-register at K=128 (unrelated parent swap) > 0.9 | 1.0
+PASS A20 DERIVED: dispensation layer never fires for kinds I/IIa/IIb/IIIn | 0
+PASS A21 true-record control: 0 flags
+PASS A22 nested acceptance: proposals tried non-decreasing with r
+PASS A23 determinism (same seed -> identical rows)
+
+-- genotype layer vs analytic outbred rates
+PASS A24 DERIVED exact outbred per-marker exclusion (p = 1/2): trio unrelated 3/16, trio full brother 3/32, single 1/8 and 1/16 | (Fraction(3, 16), Fraction(3, 32), Fraction(1, 8), Fraction(1, 16))
+PASS A25 simulated per-marker rate ('brother', 'founder'): trio 0.0931 (exact 0.0938), single 0.0625 (exact 0.0625)
+PASS A25 simulated per-marker rate ('brother', 'intree'): trio 0.0933 (exact 0.0938), single 0.0625 (exact 0.0625)
+PASS A25 simulated per-marker rate ('unrelated', 'founder'): trio 0.1875 (exact 0.1875), single 0.1257 (exact 0.1250)
+PASS A25 simulated per-marker rate ('unrelated', 'intree'): trio 0.1883 (exact 0.1875), single 0.1259 (exact 0.1250)
+PASS A26 error-free true record: no trio inconsistency anywhere
+
+-- dna_core on a toy with 46 independent child trios (outbred)
+PASS A27 honest arm on toy: share of trees with >= 1 discrepancy at K=128 0.371 vs outbred theory 0.370 (2000 trees, |diff| < 0.04)
+PASS A28 kind IV toy K=16: unrelated 0.967 (theory 0.964), brother 0.786 (theory 0.793)
+PASS A28 kind IV toy K=20: unrelated 0.985 (theory 0.984), brother 0.854 (theory 0.860)
+PASS A28 kind IV toy K=32: unrelated 1.000 (theory 0.999), brother 0.955 (theory 0.957)
+PASS A29 genotyping error produces true false alarms per child that rise with eps (toy, K=16): eps 0.01 0.183, eps 0.05 0.626
+PASS A30 kind IV flags only the target trio
+PASS A31 analysis runs end-to-end on synthetic rows and returns F6-F9 verdicts | {'F6': 'MIXED', 'F7': 'SURVIVED', 'F8': 'KILLED', 'F9': 'SURVIVED'}
+
+== B. bootstrap coverage on synthetic Bernoulli rows (true p = 0.3)
+PASS B1 95% cluster-bootstrap coverage >= 17/20 | 20/20
+PASS B2 floor logic
+
+== C. real Habsburg archive: non-rate checks (no forgery scored)
+PASS C1 sha256 dispensations_supplement.csv
+PASS C1 sha256 dispensations_supplement_notes.md
+PASS C1 sha256 births_supplement.csv
+PASS C1 sha256 births_supplement_notes.md
+PASS C1 sha256 life_days.csv
+PASS C1 sha256 check_constraints.py
+PASS C1 sha256 marriages.csv
+PASS C1 sha256 pedigree.csv
+PASS C1 sha256 parent_links.csv
+PASS C2 true record: 0 violations in every layer (base, dispA, dispB, chain) [headline, seed 900]
+PASS C3 true record: 0 violations with the ALT m019 coding [headline]
+PASS C2 true record: 0 violations in every layer (base, dispA, dispB, chain) [nosupp, seed 900]
+PASS C3 true record: 0 violations with the ALT m019 coding [nosupp]
+PASS C2 true record: 0 violations in every layer (base, dispA, dispB, chain) [recdecay, seed 900]
+PASS C3 true record: 0 violations with the ALT m019 coding [recdecay]
+PASS C4 v2 genotype layer identical to archive-depth Markers.genotypes(nu=0) [seed 900]
+PASS C5 true record + error-free markers: 0 DNA-register inconsistencies at K=128
+-- C6 dispensation rows on the TRUE pedigree (definition sanity check; disclosed in LOCK):
+   m001_philip_iv_mariana                         dispB stated (1, 2) | tree degree (2, 1, 2) via margaret_of_austria_queen | witness slots complete h/w True/True
+   m007_philip_ii_anna_austria                    dispB stated (1, 2) | tree degree (2, 1, 2) via charles_v_hre | witness slots complete h/w True/True
+   m008_philip_ii_mary_portugal                   dispB stated (2, 2) | tree degree (2, 2, 2) via joanna_of_castile | witness slots complete h/w True/True
+   m011_charles_ii_inner_austria_maria_anna_1551  dispB stated (1, 2) | tree degree (2, 1, 2) via anna_bohemia_hungary | witness slots complete h/w True/True
+   m012_ferdinand_ii_maria_anna_1574              dispB stated (2, 2) | tree degree (2, 2, 2) via albert_v_bavaria | witness slots complete h/w True/False
+   m019_manuel_i_maria_aragon                     dispB stated (2, 3) | tree degree (3, 2, 3) via john_constable_portugal | witness slots complete h/w False/False
+   m025_ferdinand_aragon_isabella_castile         dispA stated 3 | tree degree None via - | witness slots complete h/w False/False
+   m032_albert_ii_elisabeth_luxembourg            dispA stated 4 | tree degree None via - | witness slots complete h/w False/False
+-- C7 impediment audit (descriptive, true record): tree canonical degree of every in-tree marriage vs Historian status
+   m001_philip_iv_mariana                         tree degree 2  status sourced_dispensation             precision relationship_term_only
+   m003_philip_iii_margaret                       tree degree 3  status dispensation_mentioned_partial   precision none
+   m004_ferdinand_iii_maria_anna_spain            tree degree 2  status sourced_dispensation             precision none
+   m007_philip_ii_anna_austria                    tree degree 2  status sourced_dispensation             precision relationship_term_only
+   m008_philip_ii_mary_portugal                   tree degree 2  status dispensation_mentioned_partial   precision relationship_term_only
+   m011_charles_ii_inner_austria_maria_anna_1551  tree degree 2  status dispensation_mentioned_partial   precision relationship_term_only
+   m012_ferdinand_ii_maria_anna_1574              tree degree 2  status none_found                       precision relationship_term_only
+   m014_charles_v_isabella_portugal               tree degree 2  status sourced_dispensation             precision none
+   m015_maximilian_ii_maria_spain                 tree degree 2  status sourced_dispensation             precision none
+   m016_ferdinand_i_anna_bohemia                  tree degree -  status not_applicable_no_known_kinship  precision none
+   m017_albert_v_anna_austria                     tree degree 4  status sourced_dispensation             precision none
+   m018_philip_i_joanna                           tree degree 4  status sourced_dispensation             precision none
+   m019_manuel_i_maria_aragon                     tree degree 3  status dispensation_mentioned_partial   precision relationship_term_only
+   m022_william_iv_marie_jakobaea                 tree degree 4  status not_applicable_no_known_kinship  precision none  <-- tree implies <= 4th degree, no dispensation or kinship found
+   m023_maximilian_i_mary_burgundy                tree degree -  status not_applicable_no_known_kinship  precision none
+   m025_ferdinand_aragon_isabella_castile         tree degree -  status sourced_dispensation             precision explicit_canonical_degree
+   m027_albert_iv_kunigunde                       tree degree -  status not_applicable_no_known_kinship  precision none
+   m028_philip_i_baden_elisabeth                  tree degree -  status not_applicable_no_known_kinship  precision none
+   m029_frederick_iii_eleanor_portugal            tree degree -  status not_applicable_no_known_kinship  precision none
+   m030_christoph_i_ottilie                       tree degree -  status not_applicable_no_known_kinship  precision none
+   m031_charles_i_baden_katharina                 tree degree -  status not_applicable_no_known_kinship  precision none
+   m032_albert_ii_elisabeth_luxembourg            tree degree -  status sourced_dispensation             precision explicit_canonical_degree
+   m033_john_iii_catherine_austria                tree degree 2  status dispensation_mentioned_partial   precision none
+   m036_casimir_iv_elisabeth_habsburg             tree degree -  status not_applicable_no_known_kinship  precision none
+   m037_john_ii_castile_isabella_portugal         tree degree -  status sourced_dispensation             precision none
+PASS C8 target counts (headline) | {'I': 34, 'IIa': 0, 'IIb': 8, 'IIIn': 51, 'V': 92}
+PASS C9 structural reach: kind-V targets whose child is a dispensation spouse or an ancestor within (degree-1) steps of one | 58 of 92 targets (29 children)
+PASS C10 rows no kind-V swap can touch (neither spouse nor any ancestor has two recorded parents) | ['m032_albert_ii_elisabeth_luxembourg']
+PASS C11 F8 necessary condition (structural): kind-I targets with a blank or interval-valued parent or child | 14 of 34
+
+ALL PASS

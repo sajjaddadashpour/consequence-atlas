@@ -1,0 +1,418 @@
+{
+ "V1 decay functions == decay_channels.py": {
+  "ok": true,
+  "detail": {
+   "points": 7018,
+   "max_abs_diff": 1.249000902703301e-16
+  }
+ },
+ "V2 DERIVED code checks (crossings, P3 order, P5 probabilities)": {
+  "ok": true,
+  "detail": [
+   {
+    "check": "P1 DNA521 q=.25",
+    "value": 8.6494,
+    "expected": 8.649,
+    "ok": true
+   },
+   {
+    "check": "P1 DNA521 q=.50",
+    "value": 20.84,
+    "expected": 20.84,
+    "ok": true
+   },
+   {
+    "check": "nuc260.5 q=.25",
+    "value": 4.3247,
+    "expected": 4.325,
+    "ok": true
+   },
+   {
+    "check": "nuc260.5 q=.50",
+    "value": 10.42,
+    "expected": 10.42,
+    "ok": true
+   },
+   {
+    "check": "P2 W100 q=.25",
+    "value": 10.608,
+    "expected": 10.608,
+    "ok": true
+   },
+   {
+    "check": "P2 W100 q=.50",
+    "value": 21.5809,
+    "expected": 21.581,
+    "ok": true
+   },
+   {
+    "check": "P2 W200 q=.25",
+    "value": 13.5232,
+    "expected": 13.523,
+    "ok": true
+   },
+   {
+    "check": "P2 W200 q=.50",
+    "value": 25.006,
+    "expected": 25.006,
+    "ok": true
+   },
+   {
+    "check": "P2 W500 q=.25",
+    "value": 20.4173,
+    "expected": 20.417,
+    "ok": true
+   },
+   {
+    "check": "P2 W500 q=.50",
+    "value": 36.1731,
+    "expected": 36.173,
+    "ok": true
+   },
+   {
+    "check": "P2 W1000 q=.25",
+    "value": 29.4833,
+    "expected": 29.483,
+    "ok": true
+   },
+   {
+    "check": "P2 W1000 q=.50",
+    "value": 53.2443,
+    "expected": 53.244,
+    "ok": true
+   },
+   {
+    "check": "P2 W2000 q=.25",
+    "value": 44.9148,
+    "expected": 44.915,
+    "ok": true
+   },
+   {
+    "check": "P2 W2000 q=.50",
+    "value": 86.9776,
+    "expected": 86.978,
+    "ok": true
+   },
+   {
+    "check": "P2 W521 q=.25 (>=20.840; K2 code clause >=16)",
+    "value": 20.84,
+    "expected": 20.84,
+    "ok": true
+   },
+   {
+    "check": "oral75 q=.25",
+    "value": 9.8263,
+    "expected": 9.826,
+    "ok": true
+   },
+   {
+    "check": "oral75 q=.50",
+    "value": 21.0736,
+    "expected": 21.074,
+    "ok": true
+   },
+   {
+    "check": "DNA+W521+oral75 q=.25",
+    "value": 20.9595,
+    "expected": 20.959,
+    "ok": true
+   },
+   {
+    "check": "P3 W(inf,tau500) q=.25",
+    "value": 17.1352,
+    "expected": 17.135,
+    "ok": true
+   },
+   {
+    "check": "P3 W(521,tau500) q=.25",
+    "value": 13.7412,
+    "expected": 13.741,
+    "ok": true
+   },
+   {
+    "check": "P3 two subch independent q=.25",
+    "value": 17.0995,
+    "expected": 17.099,
+    "ok": true
+   },
+   {
+    "check": "P3 two subch shared q=.25",
+    "value": 15.6154,
+    "expected": 15.615,
+    "ok": true
+   },
+   {
+    "check": "P3 order independent > shared (1=true)",
+    "value": 1.0,
+    "expected": 1.0,
+    "ok": true
+   },
+   {
+    "check": "K3 order lam0 > tau500 > DNA-only (1=true)",
+    "value": 1.0,
+    "expected": 1.0,
+    "ok": true
+   },
+   {
+    "check": "P5 P(true excl) k51 eps.01 g1",
+    "value": 0.3879,
+    "expected": 0.388,
+    "ok": true
+   },
+   {
+    "check": "P5 P(true excl) k51 eps.01 g9",
+    "value": 0.2973,
+    "expected": 0.297,
+    "ok": true
+   },
+   {
+    "check": "P5 P(true excl) k51 eps.01 g21",
+    "value": 0.1995,
+    "expected": 0.199,
+    "ok": true
+   },
+   {
+    "check": "P1n q at g=5",
+    "value": 0.2829,
+    "expected": 0.283,
+    "ok": true
+   },
+   {
+    "check": "P1n q at g=11",
+    "value": 0.5189,
+    "expected": 0.519,
+    "ok": true
+   }
+  ]
+ },
+ "V3 monotonicity (Arm K channel chain)": {
+  "ok": true,
+  "detail": {
+   "set_growth": 0,
+   "unpinned": 0
+  }
+ },
+ "V4 soundness (eps=nu=om=0: no UBW, no EMPTY)": {
+  "ok": true,
+  "detail": {
+   "rows_checked": 2050,
+   "violations": 0
+  }
+ },
+ "V5 (as locked) per-SNP exclusion within 3 SE of mean 2p^2q^2": {
+  "ok": false,
+  "detail": [
+   {
+    "seed": 100,
+    "slot": 0,
+    "sim": 0.12517,
+    "hwe_2p2q2": 0.12357,
+    "z_locked": 2.08,
+    "exact": 0.12497,
+    "z_exact": 0.52
+   },
+   {
+    "seed": 100,
+    "slot": 1,
+    "sim": 0.12535,
+    "hwe_2p2q2": 0.12357,
+    "z_locked": 2.34,
+    "exact": 0.12536,
+    "z_exact": -0.0
+   },
+   {
+    "seed": 101,
+    "slot": 0,
+    "sim": 0.12438,
+    "hwe_2p2q2": 0.12362,
+    "z_locked": 1.05,
+    "exact": 0.12442,
+    "z_exact": -0.1
+   },
+   {
+    "seed": 101,
+    "slot": 1,
+    "sim": 0.12581,
+    "hwe_2p2q2": 0.12362,
+    "z_locked": 2.86,
+    "exact": 0.12577,
+    "z_exact": 0.13
+   },
+   {
+    "seed": 102,
+    "slot": 0,
+    "sim": 0.12662,
+    "hwe_2p2q2": 0.12353,
+    "z_locked": 4.03,
+    "exact": 0.12631,
+    "z_exact": 0.83
+   },
+   {
+    "seed": 102,
+    "slot": 1,
+    "sim": 0.12483,
+    "hwe_2p2q2": 0.12353,
+    "z_locked": 1.85,
+    "exact": 0.12469,
+    "z_exact": 0.38
+   },
+   {
+    "seed": 103,
+    "slot": 0,
+    "sim": 0.12563,
+    "hwe_2p2q2": 0.12354,
+    "z_locked": 2.77,
+    "exact": 0.12539,
+    "z_exact": 0.62
+   },
+   {
+    "seed": 103,
+    "slot": 1,
+    "sim": 0.12536,
+    "hwe_2p2q2": 0.12354,
+    "z_locked": 2.49,
+    "exact": 0.12497,
+    "z_exact": 1.01
+   },
+   {
+    "seed": 104,
+    "slot": 0,
+    "sim": 0.1241,
+    "hwe_2p2q2": 0.12349,
+    "z_locked": 0.86,
+    "exact": 0.1241,
+    "z_exact": 0.01
+   },
+   {
+    "seed": 104,
+    "slot": 1,
+    "sim": 0.12483,
+    "hwe_2p2q2": 0.12349,
+    "z_locked": 1.75,
+    "exact": 0.12459,
+    "z_exact": 0.63
+   }
+  ]
+ },
+ "V5-exact (Amendment A2) per-SNP exclusion within 3 SE of exact Mendelian expectation": {
+  "ok": true,
+  "detail": [
+   {
+    "seed": 100,
+    "slot": 0,
+    "z_exact": 0.52
+   },
+   {
+    "seed": 100,
+    "slot": 1,
+    "z_exact": -0.0
+   },
+   {
+    "seed": 101,
+    "slot": 0,
+    "z_exact": -0.1
+   },
+   {
+    "seed": 101,
+    "slot": 1,
+    "z_exact": 0.13
+   },
+   {
+    "seed": 102,
+    "slot": 0,
+    "z_exact": 0.83
+   },
+   {
+    "seed": 102,
+    "slot": 1,
+    "z_exact": 0.38
+   },
+   {
+    "seed": 103,
+    "slot": 0,
+    "z_exact": 0.62
+   },
+   {
+    "seed": 103,
+    "slot": 1,
+    "z_exact": 1.01
+   },
+   {
+    "seed": 104,
+    "slot": 0,
+    "z_exact": 0.01
+   },
+   {
+    "seed": 104,
+    "slot": 1,
+    "z_exact": 0.63
+   }
+  ]
+ },
+ "V6 v5 engine identity (N=8,D=1,rho=1,q in {.1,.25}, seeds 0..4)": {
+  "ok": true,
+  "detail": {
+   "n": 10,
+   "mismatches": []
+  }
+ },
+ "V8 copies model MC vs analytic P_lost": {
+  "ok": true,
+  "detail": [
+   {
+    "n_sites": 1,
+    "g": 4,
+    "mc": 0.28604,
+    "analytic": 0.28725,
+    "se": 0.00101
+   },
+   {
+    "n_sites": 1,
+    "g": 10,
+    "mc": 0.57213,
+    "analytic": 0.57112,
+    "se": 0.00111
+   },
+   {
+    "n_sites": 1,
+    "g": 20,
+    "mc": 0.81551,
+    "analytic": 0.81606,
+    "se": 0.00087
+   },
+   {
+    "n_sites": 2,
+    "g": 4,
+    "mc": 0.08228,
+    "analytic": 0.08251,
+    "se": 0.00062
+   },
+   {
+    "n_sites": 2,
+    "g": 10,
+    "mc": 0.3263,
+    "analytic": 0.32618,
+    "se": 0.00105
+   },
+   {
+    "n_sites": 2,
+    "g": 20,
+    "mc": 0.66488,
+    "analytic": 0.66595,
+    "se": 0.00105
+   }
+  ]
+ },
+ "_meta": {
+  "when": "2026-11-27 08:35:20 CST",
+  "seconds": 2.4,
+  "which": [
+   "V1",
+   "V2",
+   "V3V4",
+   "V5",
+   "V6",
+   "V8"
+  ]
+ }
+}

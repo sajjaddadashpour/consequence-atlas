@@ -1,0 +1,87 @@
+[
+ {
+  "name": "hashes frozen (incl. life_days.csv, married_off script)",
+  "ok": true,
+  "detail": {
+   "parent_links.csv": "e587ba5ede678531",
+   "marriages.csv": "371bb268947b1914",
+   "life_windows.csv": "90cb12b9d11cf9b8",
+   "pedigree.csv": "ce7d794b4cfe42e7",
+   "check_constraints.py": "f8126b2c8d8cd3bf",
+   "life_days.csv": "88509b91122e91a366f76dfe409b6544986f570c44c75fdc9f4ea68f85e9ad32",
+   "check_constraints_married_off.py": "c90e192f1328f65f33472186a39df8a885fbcdd228624fb2ee531626342873b5"
+  }
+ },
+ {
+  "name": "V7a F(Charles II) = 0.236597 +- 1e-4",
+  "ok": true,
+  "detail": 0.236597
+ },
+ {
+  "name": "V7b compat mode reproduces n_life/n_marriage/n_both for 46 children",
+  "ok": true,
+  "detail": {
+   "mismatches": []
+  }
+ },
+ {
+  "name": "V7c imported married-off rule reproduces his n_marriage",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "name": "V4-HB soundness at eps=nu=0, monotone modes (MW off, married-off) (no UBW/EMPTY/conflict, true pair never cut)",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "name": "MW=on (descriptive) true pairs cut by the closed-world switch",
+  "ok": true,
+  "detail": [
+   [
+    100,
+    "on_yes",
+    [
+     "anna_bohemia_hungary",
+     "catherine_of_austria",
+     "charles_v_hre",
+     "don_carlos",
+     "elisabeth_habsburg",
+     "ferdinand_i_hre",
+     "katharina_austria_baden",
+     "kunigunde_of_austria",
+     "marie_jakobaea_baden",
+     "mary_of_portugal"
+    ]
+   ],
+   [
+    100,
+    "on_yp",
+    [
+     "anna_bohemia_hungary",
+     "charles_the_bold",
+     "don_carlos",
+     "eleanor_portugal_empress",
+     "ferdinand_ii_aragon",
+     "ferdinand_viseu",
+     "frederick_iii_hre",
+     "isabella_i_castile",
+     "isabella_portugal_castile",
+     "katharina_austria_baden",
+     "manuel_i_portugal",
+     "mary_of_burgundy"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "V3-HB monotone UT in nested k (monotone modes)",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "name": "HB timing per seed (all configs), s",
+  "ok": true,
+  "detail": 0.9
+ }
+]
