@@ -1,9 +1,12 @@
-"""How unverified source records are shown on the site.
+"""How source records are shown on the site.
 
-A ``verified: false`` record is displayed as ``source pending``, not as a
-bibliographic citation. If the record has a title that is not already a
-pending notice, the title is kept after the label so the reader can still
-see which document was cited (for example an in-repo lock file).
+Display follows the optional ``kind`` field (default ``bibliographic``):
+
+- ``placeholder`` is shown as ``source pending``.
+- ``internal-record`` is an in-repo lock or results note, shown as
+  ``internal forge record (not peer-reviewed): <title>``. Recorders are
+  kept on the record and shown as such, not as a bibliographic citation.
+- ``bibliographic`` (the default) is shown by source id, as before.
 """
 
 from __future__ import annotations
@@ -12,15 +15,28 @@ import json
 from pathlib import Path
 
 PENDING_LABEL = "source pending"
+INTERNAL_LABEL = "internal forge record (not peer-reviewed)"
+
+
+def source_kind(record: dict | None) -> str:
+    if not isinstance(record, dict):
+        return "bibliographic"
+    kind = record.get("kind") or "bibliographic"
+    return kind if kind in {"bibliographic", "internal-record", "placeholder"} else "bibliographic"
 
 
 def format_source_label(record: dict | None, source_id: str) -> str:
     """Return the visible label for one cited source id."""
-    if isinstance(record, dict) and record.get("verified") is False:
-        title = record.get("title") or ""
-        if title and not str(title).lower().startswith(PENDING_LABEL):
-            return f"{PENDING_LABEL}: {title}"
+    kind = source_kind(record)
+    if kind == "placeholder":
         return PENDING_LABEL
+    if kind == "internal-record":
+        title = (record or {}).get("title") or source_id
+        authors = [name for name in ((record or {}).get("authors") or []) if name]
+        label = f"{INTERNAL_LABEL}: {title}"
+        if authors:
+            label += f" (recorded by {', '.join(authors)})"
+        return label
     return source_id
 
 

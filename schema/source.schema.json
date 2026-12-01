@@ -22,7 +22,7 @@
       "items": {
         "type": "string"
       },
-      "description": "Author names when known. Use an empty array for a pending placeholder; do not name an agent as if they were the author of a citation."
+      "description": "Author names when known. Use an empty array for a pending placeholder. For an internal-record, keep the real recorders; the site shows them as recorders, not as a bibliographic citation."
     },
     "year": {
       "type": "integer",
@@ -35,7 +35,17 @@
     },
     "verified": {
       "type": "boolean",
-      "description": "When false, the site displays the source as 'source pending' rather than as a bibliographic citation."
+      "description": "Whether a bibliographic record has been checked. Display follows kind: placeholder is shown as 'source pending'; internal-record is shown as an internal forge record, not as a peer-reviewed citation."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "bibliographic",
+        "internal-record",
+        "placeholder"
+      ],
+      "default": "bibliographic",
+      "description": "bibliographic is a published citation and the default when the field is omitted. internal-record is an in-repo lock, results note, or similar, shown as an internal forge record, not as a peer-reviewed citation. placeholder is a source still to be supplied, shown as 'source pending'."
     }
   }
 }
