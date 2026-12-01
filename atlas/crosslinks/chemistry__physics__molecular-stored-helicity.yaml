@@ -1,0 +1,21 @@
+id: x.chemistry.molecular-stored-helicity
+a:
+  field: chemistry
+  pattern: "Stationary chiral molecules can store electromagnetic helicity in magnetization density and/or transverse current density. Ilieva, Holzer, Rebholz, Rockstuhl and Fernandez-Corbaton (arXiv:2611.38149, opened) compute that stored helicity for two examples treated with non-collinear spin-density functional theory: closed-shell BINOL in an external magnetic field, and an open-shell europium single-molecule magnet [Eu(tfc)3(OPH3)2]."
+b:
+  field: physics
+  pattern: "The helicity of material systems is treated as the same fundamental quantity as the helicity of light. For a static chiral molecule, non-zero stored helicity requires a chiral magnetization or current configuration; the paper extends the sources of static stored helicity beyond twisted magnetization alone."
+connection: "Ilieva et al., 'Helicity of Stationary Chiral Molecules' (arXiv:2611.38149, dated 27 November 2026; full PDF opened). Authors, title and examples confirmed from the opened preprint and its arXiv abstract. For the open-shell europium SMM, helicity is stored in both magnetization and current densities; the total is 1.427×10^{-9} ħ, with the mixed current–magnetization term Λ_JM = 1.712×10^{-9} ħ the largest contribution, and 99% of the Λ_JM integrand value reached within 0.1 nm of the Eu core. For closed-shell BINOL, the magnetization density is identically zero, so the helicity comes only from the stationary current density. That current, and therefore the helicity, is field-induced: 'Without a field, the (closed-shell) molecule carries no current.' They keep the field in the diamagnetic closed-shell singlet range (open-shell triplet, reported for 10000 T and above, is not explored). The stored helicity of S-BINOL 'grows quadratically with the strength of the external magnetic field,' from 3.673×10^{-12} ħ at |B_ext| = 250 T to 4.672×10^{-9} ħ at |B_ext| = 9000 T; a power-law fit yields a power of 1.994, and fields of equal magnitude and opposite direction give practically identical helicity. Their explanation is not an orientation average: they align B_ext with BINOL's C2 z-axis and do not report a rotational average. They argue that J is odd under time reversal, J(-B_ext) = -J(B_ext), so a series for J(B_ext) about B_ext = 0 contains only odd powers, with a linear leading term at the field strengths used, while the helicity term Λ_J is quadratic in the current density, 'accounting for the overall observed dependence' on B_ext, including the opposite-field points. R-BINOL yields, within noise, the same magnitudes with a minus sign, 'perfectly representing the pseudoscalar nature of the helicity.'"
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "A peer-reviewed measurement or a published correction shows that closed-shell BINOL stores no current-density helicity in an external field, or that the stored helicity does not follow the reported even, approximately quadratic dependence on B_ext under the paper's aligned-field protocol. Promotion to ESTABLISHED requires peer-reviewed publication, not this preprint alone."
+sources:
+- ilieva2026
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-01 (America/Regina), local only; no PR or push. single preprint, not peer-reviewed. Label is MAINSTREAM-HYPOTHESIS, below ESTABLISHED, for that reason. All numerical claims are taken from the opened arXiv:2611.38149 PDF. The paper does not state that an orientation-averaged linear-in-B term vanishes by symmetry; the B^2 dependence is derived from Λ_J ~ J^2 with J leading-linear and odd in B_ext, at fixed alignment along the C2 axis."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- ilieva2026

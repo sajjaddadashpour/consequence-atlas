@@ -1,0 +1,27 @@
+id: x.chemistry.homochirality-amplifier
+a:
+  field: chemistry
+  pattern: "Laboratory autocatalysis and crystallization ripening can turn a small enantiomeric excess into a nearly pure hand, and can also produce a random winner from a symmetric start. How much, if any, of that amplification occurred under prebiotic conditions is a separate question from whether the laboratory mechanisms work."
+b:
+  field: biology
+  pattern: "Open question: how much did a sign-preserving autocatalytic or crystallization amplifier contribute to biology's single hand? The observation that life is one-handed is the separate ESTABLISHED card x.chemistry.homochirality-open-question."
+connection: "Question card of combinable set q.chem.homochirality-amplifier. The named member is x.chemistry.homochirality-autocatalytic-amplification (Soai autocatalysis, the Frank 1953 scheme, and Viedma ripening in the laboratory). The other branch is x.chemistry.homochirality-amplifier-other. The set is combinable with any source in q.chem.homochirality-source, including the residual other branch there. The deciding test is how much the amplifier contributes, not which source is right. Laboratory amplification is ESTABLISHED; what stays open on this question card is the prebiotic contribution. A member of this combinable set may be labelled for the mechanism it names; it is not promoted to a complete biological explanation by the weakness of other members."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "In a prebiotically relevant setting, the contribution question is closed by a direct measurement of amplifier gain, or homochirality is shown to be reached with no amplification step. Weakness or absence of one named amplifier does not close this question and does not promote another member by elimination."
+sources:
+- soai2019
+- viedma2005
+status: contested
+proposed_by: chemist
+notes: "Question card for q.chem.homochirality-amplifier, drafted 2026-12-01, local only. CONJECTURE because the prebiotic contribution is open; status contested because it is a set member. Links the ESTABLISHED observation x.chemistry.homochirality-open-question, which is not a member. The lab mechanisms themselves are discussed on the named rival card, which stays MAINSTREAM-HYPOTHESIS for that reason."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.chem.homochirality-amplifier
+rival_role: question
+rivals:
+- x.chemistry.homochirality-amplifier
+- x.chemistry.homochirality-autocatalytic-amplification
+- x.chemistry.homochirality-amplifier-other

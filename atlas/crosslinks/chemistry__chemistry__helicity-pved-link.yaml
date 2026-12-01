@@ -1,0 +1,30 @@
+id: x.chemistry.helicity-pved-link
+a:
+  field: chemistry
+  pattern: "Electromagnetic helicity stored in a stationary chiral molecule, as computed in x.chemistry.molecular-stored-helicity (Ilieva et al., arXiv:2611.38149, opened). It is a pseudoscalar of electromagnetic origin and, in closed-shell BINOL, is field-induced."
+b:
+  field: chemistry
+  pattern: "The parity-violating energy difference ΔE_PV between enantiomers, the exclusive source rival on x.chemistry.homochirality-pved-selection. It is a pseudoscalar of weak-interaction origin."
+connection: "ANALOGY-ONLY. Stored electromagnetic helicity and ΔE_PV are distinct pseudoscalars — electromagnetic versus weak — and any predictive link between them is untested. Sign agreement between the two is not evidence: both flip sign between enantiomers, so sign agreement follows from symmetry alone (as Physicist noted). Aucar, Stroppa and Aucar, 'On a Relationship Between the Molecular Parity-Violation Energy and the Electronic Chirality Measure' (arXiv:2603.01885v1, 2 March 2026; full PDF opened), do report a correlation, but it is between ΔE_PV and an electronic chirality measure (ECM) built from the electronic charge density, not between ΔE_PV and stored EM helicity. Their abstract calls it 'a novel, strong and positive correlation between ΔE_PV and ECM' for a representative set (alanine, glyceraldehyde, and chiral organic ligands used in hybrid perovskites, including heavier-atom substitutions). In the body they also describe a logarithmic correlation of E_PV with ECM, with figure fits of exponential form and reported R values around 0.98–1.00; the conclusions again call it a linear correlation. That ECM–ΔE_PV result is not a test of stored helicity. A genuine test, as Physicist has proposed to lock, would compare magnitudes only and use a partial Spearman correlation after controlling for the heaviest atom's Z."
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+breaks_if: "Physicist's planned lock — partial Spearman of |stored helicity| against |ΔE_PV|, controlling for the heaviest atom's Z, magnitudes only, on the frozen published set from arXiv:2603.01885 — shows no advantage: helicity's partial |ρ| does not beat the electronic chirality measure's by at least 0.1, or its bootstrap 95% interval does not exclude zero, or the comparison is a tie. A later, locked positive result of that form would also retire the ANALOGY-ONLY label in favour of a tested claim."
+analogy:
+  positive:
+  - "Both stored electromagnetic helicity and ΔE_PV are pseudoscalars that flip sign between enantiomers (Ilieva et al. report this explicitly for R- vs S-BINOL helicity; ΔE_PV is defined as the enantiomer energy difference)."
+  negative:
+  - "The two quantities have different physical origins: electromagnetic (magnetization and/or current densities, field-induced for closed-shell BINOL) versus the weak interaction."
+  - "No opened source reports a correlation of stored EM helicity with ΔE_PV. Aucar et al. 2026 correlate ΔE_PV with an electronic charge-density chirality measure (ECM), a different descriptor."
+  - "Sign agreement is guaranteed for any two such pseudoscalars and cannot test a mechanism; magnitudes and a Z-controlled partial correlation have not been computed."
+  neutral:
+  - "Aucar et al. suggest that a large ECM may mark molecules of interest for parity-violation experiments; that is a claim about ECM, not about stored EM helicity."
+sources:
+- ilieva2026
+- aucar2026
+- hesse1966
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-01 (America/Regina), local only; no PR or push. Both source preprints were opened in full. arXiv:2603.01885 is cited because it does report a ΔE_PV–ECM correlation, which is the electronic-chirality baseline in Physicist's planned lock, not because it already tests stored helicity. The helicity formalism itself lives on x.chemistry.molecular-stored-helicity (single preprint, not peer-reviewed)."
+evidence_rung: 0
+model_exists: false

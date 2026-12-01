@@ -1,0 +1,52 @@
+id: x.chemistry.relativistic-she-bonding
+a:
+  field: physics
+  pattern: "In heavy atoms the valence electrons move at an appreciable fraction of c. Relativistic corrections to orbital energies and sizes grow rapidly with Z, schematically as powers of Zα, and become chemically large in the 6d/7s row."
+  refs:
+  - l.s04.nonrelativistic-atoms
+  - l.s05.table-length
+b:
+  field: chemistry
+  pattern: "Measured first-bond dissociation energy of seaborgium hexacarbonyl, Sg(CO)6, compared with the lighter group-6 hexacarbonyls, and the older qualitative examples of gold's colour and mercury's cohesion."
+connection: "Yakushev et al. 2026 (full Nature text opened) determined the first bond dissociation energy of Sg(CO)6 from the measured formation yields of Sg(CO)6 and W(CO)6. FBDE(Sg(CO)6) = 188(9) kJ mol−1, which is 4(2) kJ mol−1 lower than FBDE(W(CO)6), using the experimental W value 192(8) kJ mol−1. That reverses the group-6 trend of increasing FBDE from Cr to Mo to W. The result agrees in sign with relativistic calculations by Iliaš and Pershina 2017, which (as quoted in the opened Yakushev text; the 2017 primary was Crossref-verified but not opened) predict a decrease of about 10 kJ mol−1 (ADF-SO and DC-DFT) or 15 kJ mol−1 from W to Sg, attributed to relativistic destabilization of the Sg 6d orbitals, weakening both CO→metal σ donation and metal→CO π back-donation. An earlier RECP calculation (Nash and Bursten 1999, figures only as quoted by Yakushev) had predicted a small increase, from 46(2) to 47(2) kcal mol−1. Yakushev et al. also report an adsorption enthalpy of Sg(CO)6 on gold of 45+4/−6 kJ mol−1. As earlier qualitative context, not as additional Sg evidence: Pyykkö and Desclaux 1979 (full text opened) attribute the yellow colour of gold to relativistic 5d→(6s+6p) interband absorption setting in around 2.3 eV, and they estimate that relativistic 6s contraction makes the Hg···Hg potential only about 45% of the non-relativistic one, while stating that a definitive account of why Hg is a liquid at room temperature would still need detailed calculations. The Sg experiment is the first bond-strength measurement on a superheavy carbonyl that tests this α·Z chemistry directly."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "A repeated gas-chromatography yield measurement, or an independent thermochemical method, finds FBDE(Sg(CO)6) greater than or equal to FBDE(W(CO)6) outside the present 4(2) kJ mol−1 decline; or a relativistic calculation that reproduces the Mo and W experimental FBDEs predicts an increase from W to Sg, contradicting the measured sign."
+sources:
+- yakushev2026
+- ilias-pershina2017
+- nash-bursten1999
+- pyykko-desclaux1979
+status: active
+proposed_by: chemist
+notes: "Gap card, drafted 2026-12-01, local only. The Chemist's earlier mention of a '2025' Sg(CO)6 Nature paper was off by a year: the Crossref-verified article is Yakushev et al. 2026, doi:10.1038/s41586-026-11105-2. Upstream: dial alpha and l.s04.nonrelativistic-atoms (the usual α window is about atoms remaining non-relativistic at small Z; this card is what happens at large Zα), and l.s05.table-length (the table's high-Z end). It does not directly feed a biology card. The measured W-to-Sg FBDE reversal is ESTABLISHED (step 1, rung 2). The overall label is MAINSTREAM-HYPOTHESIS because the causal attribution to 6d relativistic destabilization agrees with current calculations but is not a direct experimental on/off of relativity. Iliaš and Pershina and Nash and Bursten were not opened as primary PDFs; their numerical predictions are taken only as quoted by Yakushev 2026. Gold colour in Pyykkö and Desclaux 1979 is offered as a 'probably' relativistic 2.3 eV interband onset, and mercury liquidity is explicitly not settled in that paper; those examples sit in the connection as context, not as steps, so they do not weaken the Sg label. Proposed forge: none that is cheap and new. Reproducing the 188(9) = 192(8) − 4(2) arithmetic is trivial. A real test would need either a new yield run or an opened, locked rerun of a relativistic FBDE calculation."
+evidence_rung: 2
+rung_basis: "Yakushev et al. 2026 measured formation yields of Sg(CO)6 versus W(CO)6 in a gas-chromatography experiment and extracted a lower FBDE for Sg, reversing the Cr–Mo–W trend, in the same direction as relativistic (and not the older non-normalized RECP) calculations."
+model_exists: true
+model_refs:
+- ilias-pershina2017
+- nash-bursten1999
+- pyykko-desclaux1979
+steps:
+- from: "Measured Sg(CO)6 and W(CO)6 formation yields"
+  to: "FBDE(Sg(CO)6) = 188(9) kJ mol−1, 4(2) kJ mol−1 below W(CO)6, reversing the group-6 trend"
+  label: ESTABLISHED
+  support: mechanism
+  evidence_rung: 2
+  rung_basis: "Gas-chromatography yield experiment of Yakushev et al. 2026, tied to the published experimental FBDE of W(CO)6."
+  sources:
+  - yakushev2026
+- from: "FBDE(Sg(CO)6) = 188(9) kJ mol−1, 4(2) kJ mol−1 below W(CO)6, reversing the group-6 trend"
+  to: "The decrease is attributed to relativistic destabilization of the Sg 6d orbitals, which weakens both σ donation and π back-donation"
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  evidence_rung: 2
+  rung_basis: "The measured sign matches Iliaš and Pershina's relativistic decrease and disagrees with the earlier RECP increase quoted from Nash and Bursten, as reported in the opened Yakushev text."
+  sources:
+  - yakushev2026
+  - ilias-pershina2017
+  - nash-bursten1999
+  model_exists: true
+  model_refs:
+  - ilias-pershina2017

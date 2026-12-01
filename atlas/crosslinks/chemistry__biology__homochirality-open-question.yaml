@@ -1,0 +1,19 @@
+id: x.chemistry.homochirality-open-question
+a:
+  field: chemistry
+  pattern: "Chiral molecules exist as enantiomers, which are non-superimposable mirror images. Nothing in the chemistry of ordinary molecular forces requires life to use only one of those hands."
+b:
+  field: biology
+  pattern: "Extant life uses one hand of its core building blocks: L-amino acids in proteins and D-sugars in DNA and RNA, not the mirror set (Quack, Seyfang and Wichmann 2022)."
+connection: "ESTABLISHED observation only, not a member of either rival set (each card can carry only one rival_set, and an ESTABLISHED card cannot sit in an exclusive set). The explanation splits into two questions that must not be collapsed: x.chemistry.homochirality-source (question card of exclusive set q.chem.homochirality-source) and x.chemistry.homochirality-amplifier (question card of combinable set q.chem.homochirality-amplifier). Both question cards link here. This card does not endorse any rival."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+breaks_if: "A replicated survey finds that core biopolymers in independent lineages are not uniformly L-amino-acid and D-sugar."
+sources:
+- quack2022
+status: active
+proposed_by: chemist
+notes: "Observation card, migrated 2026-12-01 to the rival-set schema, local only. Label ESTABLISHED applies only to the observation that extant life is homochiral (Quack 2022). status stays active; no rival_set fields. The two sub-questions, the exclusive source rivals, the combinable amplifier, the random-fluctuation baseline, and the Stanford 2006 catch-all now live on the question and other cards of the two sets."
+evidence_rung: 1
+model_exists: false

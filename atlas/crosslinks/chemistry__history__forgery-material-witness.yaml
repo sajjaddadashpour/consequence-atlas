@@ -1,0 +1,31 @@
+id: x.chemistry.forgery-material-witness
+a:
+  field: chemistry
+  pattern: "Physical-material analysis (elemental mapping and molecular spectroscopy of inks and pigments) can show that a material on an object is anachronistic for the period the object is claimed to come from. A forger can make text and genealogy internally consistent, but cannot make an anachronistic material contemporaneous with that period."
+b:
+  field: history
+  pattern: "Independent forgery-detection channel, combinable with Historian's other channels: consistency rules, an independent copy, dispensation reach, and DNA as a parentage witness (x.biology.dna-witness-floor). The worked example is x.chemistry.vinland-map-anatase."
+connection: "Combinable member of Historian's forgery-detection set, whose open-question parent is x.hist.forgery-detection-channels (set q.hist.forgery-detection-channels). Rival relation: combinable. Label ESTABLISHED applies to the method: anachronistic-material detection is a standard, independent channel. It is not a claim about how often the channel fires, or how much it contributes relative to the other members; that open contribution question stays on the parent. This card names the physical-material channel; it does not replace the catch-all x.hist.forgery-detection-channels-other, which still holds any channel not yet proposed. It is independent of, and combinable with, x.biology.dna-witness-floor: DNA witnesses parentage, this channel witnesses the object's materials. Killing one channel does not confirm another, and the deciding test is which channels fire on a given fake. The example is x.chemistry.vinland-map-anatase (ESTABLISHED, status active, not a member of this set): Brown and Clark 2002 and the 2021 Yale announcement show anatase titanium dioxide, a pigment form manufactured from the 1920s, localized in the Vinland Map's ink lines."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+breaks_if: "The channel is shown not to be independent of text or genealogy (for example, the material test only restates a palaeographic or archival consistency argument). The method dates only the material it analyses: an old blank sheet, or genuinely old period-correct ink, defeats it as a catcher of a text-only or genealogy-only fake. That limit is illustrated by x.chemistry.vinland-map-anatase, whose parchment is treated as likely medieval while the ink is modern."
+sources:
+- brown-clark2002
+- yale-news2021
+status: contested
+proposed_by: chemist
+notes: "Drafted 2026-12-01 (America/Regina), local only; no PR or push. Split from the earlier single card so the Vinland case finding can stay ESTABLISHED and outside the set. This card is the combinable method member. Physicist's narrowed rule 3 (no ESTABLISHED member in an exclusive set) does not bar ESTABLISHED here, because the set is combinable; status is contested only because the card is a member of that open set, not because the method is in doubt. Migrated 2026-12-01 to the unified rival-set schema (per-card fields match Historian's set exactly). The worked example and its dispute history live on x.chemistry.vinland-map-anatase, which stays outside the set."
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: rival
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other
