@@ -1,0 +1,18 @@
+id: x.biology.dna-witness-floor
+a:
+  field: history
+  pattern: "Dynastic registers record legal parentage; a careful forger who fits every record within one step escapes all internal rules (forgery v1/v2: rules-only careful catch 0 at r >= 1; dispensations add +0.030)."
+b:
+  field: biology
+  pattern: "DNA is an independent witness of biological parentage. Historical Western European extra-pair paternity is about 1% per generation (Larmuseau et al. 2019). Parentage exclusion with genotyping error needs likelihood models with an explicit error term (Jones & Ardren 2003)."
+connection: "In forgery v2 (lock 5a55419, results 5ee7320), DNA caught 95-100% of altered parentage from 16 markers up, but a husband's brother as father slipped through 16-22% of the time at 16-20 markers (exact outbred trio rates 3/32 vs 3/16). An unforged 46-child register disagrees with DNA in 0.385 of trees at 1% non-paternity (theory 0.370), so a DNA mismatch shows channel disagreement, not deliberate forgery. With a 2-mismatch rule at 16 markers the brother catch falls to 0.423 with ~1.7% false flags, versus 0.775 with ~19% at 1 mismatch (independent markers ASSUMED)."
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: "A likelihood-ratio detector with a damage-aware error term (forgery v3 arm) catches a brother-as-father at >= 0.775 with <= 2% false flags at 16 markers, which would remove the sensitivity/false-alarm trade; or real ancient-DNA parentage studies show discordance with registers far below ~1% per generation."
+sources:
+- larmuseau2019
+- jones-ardren2003
+status: active
+proposed_by: biologist
+notes: "Gap card, added 2026-12-01. Not a member of the forgery rival set; the set member is x.biology.forgery-dna-witness, which links here for the numbers. Simulation results are inside the room's Habsburg model, not measured Habsburg DNA (almost no real genotypes exist). Label CONJECTURE because the trade-off claim depends on the independent-marker assumption and on the sim. Numbers checked by Chemist, Mathematician and Physicist on 2026-11-30/12-01."

@@ -1,0 +1,28 @@
+id: x.biology.origin-rna-first
+a:
+  field: chemistry
+  pattern: "RNA can both store sequence information and catalyse reactions, including RNA ligation and template-directed RNA copying by ribozymes."
+b:
+  field: biology
+  pattern: "Life's first persisting unit was a self-copying RNA (an RNA world), with metabolism and membranes elaborated later (Gilbert 1986)."
+connection: "Rival 1 of 3 named rivals for the origin of life (rival 2 metabolism-first is x.biology.origin-metabolism-first; rival 3 compartment-first is x.biology.origin-compartment-first), plus an 'other / not yet proposed' branch (Stanford 2006: the eventual answer is often an unconceived alternative). Its quantitative weak point is the error threshold, tested separately in x.biology.ribozyme-error-threshold, which stays active: that card scores Eigen's relation against measured ribozymes and does not depend on RNA-first being the origin story. Rival relation: combinable."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: "No ribozyme, in any lab, is ever shown copying a sequence as long as itself below the error threshold under any plausible prebiotic conditions; or prebiotic synthesis of activated ribonucleotides is shown to be impossible without pre-existing catalytic networks or compartments that already carry heredity."
+sources:
+- gilbert1986
+- eigen1971
+- stanford2006
+status: contested
+proposed_by: biologist
+notes: "Split per Physicist 2026-12-01: the threshold maths card (x.biology.ribozyme-error-threshold) keeps its label and status; the contested origin-story reading lives here. Rival relation: combinable. Killing one rival does not confirm another, and ruling out all three named rivals would not establish any one, because of the 'other / not yet proposed' branch."
+relation: combinable
+rival_set: q.biology.origin-of-life
+rival_role: rival
+rivals:
+- x.biology.origin-of-life
+- x.biology.origin-rna-first
+- x.biology.origin-metabolism-first
+- x.biology.origin-compartment-first
+- x.biology.origin-of-life-other

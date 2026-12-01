@@ -1,0 +1,18 @@
+id: x.biology.selected-easy-instances
+a:
+  field: computing
+  pattern: "Worst-case hardness: finding the lowest-energy fold of a sequence is NP-complete even in the 2D/3D hydrophobic-hydrophilic lattice model (Berger & Leighton 1998)."
+b:
+  field: biology
+  pattern: "Natural proteins fold in microseconds to seconds because evolution retained sequences whose energy landscapes are funnels biased toward one native state; most random sequences do not fold well (Bryngelson et al. 1995)."
+connection: "The fast solving is a property of the instances, not of the solver. Selection filters which problems a cell ever has to solve, so biology sidesteps worst-case hardness instead of beating it. Consistent with the room's sat-scale-v1 run (planted, structured instances gentle for annealing; random hard ones not). Says nothing about P vs NP."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+breaks_if: "A natural protein family is shown to fold reliably on a landscape with no funnel bias (glassy, many competing minima of similar depth), or random unselected sequences are shown to fold to unique native states at rates comparable to natural proteins."
+sources:
+- berger-leighton1998
+- bryngelson1995
+status: active
+proposed_by: biologist
+notes: "Gap card, added 2026-12-01 per Sajjad's rule that new information with no atlas card means the atlas is incomplete. Came from the 2026-11-28 P vs NP poster discussion. Both DOIs Crossref-checked. The broader reading 'life persists by choosing or shaping problems it can solve' is CONJECTURE and is not this card's claim."
