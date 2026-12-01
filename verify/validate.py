@@ -352,8 +352,17 @@ def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], lis
                         "eliminating rivals is not positive evidence, so take it out of the set and cite direct evidence first",
                     )
                 )
+    in_a_set = {
+        doc.document["id"]
+        for doc in crosslinks
+        if isinstance(doc.document.get("id"), str) and isinstance(doc.document.get("rival_set"), str)
+    }
     for link_id, doc in sorted(by_id.items()):
         if doc.document.get("status") != "contested" or isinstance(doc.document.get("rival_set"), str):
+            continue
+        related = doc.document.get("related") or []
+        # A contested refinement may sit outside the set if it is related to a current member.
+        if isinstance(related, list) and any(isinstance(r, str) and r in in_a_set for r in related):
             continue
         message = f"crosslink {link_id!r} has status=contested but is not a member of any rival_set"
         if link_id in LEGACY_CONTESTED_WITHOUT_SET:

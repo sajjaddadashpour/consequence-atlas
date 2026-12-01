@@ -1,0 +1,37 @@
+id: x.attempt.gravity-emergence-question
+a:
+  field: physics
+  pattern: "Open question (attempts register, split from q.physics.quantum-gravity-uv): Does spacetime or the Einstein equation emerge from thermodynamics, entanglement, or induced gravity, rather than as a UV completion?"
+  refs:
+  - x.attempt.entropic-gravity
+  - x.attempt.jacobson-thermo
+  - x.attempt.induced-gravity
+  - x.attempt.entanglement-spacetime
+  - x.attempt.gravity-emergence-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: the Einstein equation recovered as an equation of state; entanglement first laws; induced-gravity low-energy limits; and whether the programme also claims a UV completion (those claims stay on q.physics.quantum-gravity-uv).'
+connection: "Open question: do entropic gravity, Jacobson's thermodynamic gravity, induced gravity, or entanglement-builds-spacetime explain the emergence of spacetime or the Einstein equation? Named rivals are sibling cards: x.attempt.entropic-gravity, x.attempt.jacobson-thermo, x.attempt.induced-gravity, x.attempt.entanglement-spacetime. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.gravity-emergence-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. These programmes are not UV completions and were moved out of q.physics.quantum-gravity-uv (Mathematician's re-check of a39fe26)."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- reg.jacobson-thermo
+- reg.entropic-gravity
+- reg.induced-gravity
+- reg.entanglement-spacetime
+- stanford2006
+status: active
+proposed_by: physicist
+notes: "Question card added 2026-12-01 (America/Regina) per Mathematician's re-check of a39fe26. Combinable set q.physics.gravity-emergence, split from the exclusive UV-completion set. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule)."
+relation: combinable
+rival_set: q.physics.gravity-emergence
+rival_role: question
+rivals:
+- x.attempt.gravity-emergence-question
+- x.attempt.entropic-gravity
+- x.attempt.jacobson-thermo
+- x.attempt.induced-gravity
+- x.attempt.entanglement-spacetime
+- x.attempt.gravity-emergence-other
