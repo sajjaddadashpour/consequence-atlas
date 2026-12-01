@@ -217,6 +217,10 @@
     return row(label, escapeHtml(String(value)));
   }
 
+  function sourcesRow(item) {
+    return textRow("Sources", item.sources_display || item.sources);
+  }
+
   function linkToItem(type, id) {
     const prefix = type === "link" ? "link/" : type === "crosslink" ? "crosslink/" : "card/";
     const href = "#" + prefix + encodeURIComponent(id);
@@ -312,7 +316,7 @@
       row("To", escapeHtml(item.to_name || item.to) + " (<code>" + escapeHtml(item.to) + "</code>)") +
       textRow("Condition", item.condition) +
       textRow("Status", item.status) +
-      textRow("Sources", item.sources) +
+      sourcesRow(item) +
       textRow("Window", item.window) +
       "</tbody></table>" +
       (assumptions ? '<h4>Assumptions</h4><ul class="assumptions">' + assumptions + "</ul>" : "") +
@@ -338,7 +342,7 @@
       textRow("Breaks if", item.breaks_if) +
       textRow("Evidence rung", item.evidence_rung) +
       textRow("Status", item.status) +
-      textRow("Sources", item.sources) +
+      sourcesRow(item) +
       textRow("Proposed by", item.proposed_by) +
       textRow("Model exists", item.model_exists === true ? "yes" : item.model_exists === false ? "no" : "") +
       textRow("Model refs", item.model_refs) +
