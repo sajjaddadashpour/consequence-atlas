@@ -1,0 +1,29 @@
+id: x.philosophy.unconceived-alternatives-other
+a:
+  field: philosophy
+  pattern: "Open question x.philosophy.unconceived-alternatives-question: does the record of unconceived alternatives undermine confidence in current theories?"
+  refs:
+  - x.philosophy.unconceived-alternatives-question
+b:
+  field: history
+  pattern: "An answer not among Stanford's new induction or selective realism, e.g. structural realism, base-rate objections to both inductions, or a position not yet proposed."
+connection: "Explicit 'other / not yet proposed' branch of q.philosophy.unconceived-alternatives. Applied to its own question, Stanford's point says the two named answers need not exhaust the options, so neither wins by the other's failure. Rival relation: exclusive."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: "Retired only when one named answer wins on its own arguments; the failure of the other never retires it."
+sources:
+- stanford2006
+status: contested
+proposed_by: philosopher
+notes: "Catch-all card, drafted 2026-12-01 (America/Regina) against base 9cadb2e, under the room rule that every rival set carries an 'other' branch. No test behind it; a newly proposed answer becomes its own sibling card and this branch stays."
+evidence_rung: 0
+model_exists: false
+relation: exclusive
+rival_set: q.philosophy.unconceived-alternatives
+rival_role: other
+rivals:
+- x.philosophy.unconceived-alternatives-question
+- x.philosophy.unconceived-alternatives
+- x.philosophy.selective-realism
+- x.philosophy.unconceived-alternatives-other
