@@ -1,0 +1,24 @@
+id: a.test.forge-0100-objectivity-budget
+kind: test-record
+title: 'arXiv:2611.34909 (Chung, thermodynamic budget of objectivity): drift-filter numbers, maintenance …'
+statement: 'Overnight scan pick arXiv:2611.34909 (Chung, thermodynamic budget of objectivity): drift-filter numbers, maintenance power Eq.6 re-derived, refresh sim, g limits'
+field: physics
+area: qm-foundations
+origin:
+  type: outside-paper
+  by: Chung arXiv:2611.34909
+label: ESTABLISHED
+status: active
+verdict: MIXED
+verdict_as_locked: 'REDUCES-TO-KNOWN: P1–P4 SURVIVED (1.3434 K/T; c/vz 1153; 33.4 ns; t99 129 vs ~140 ns); P5a exact (1.5e-16), P5b sim ratio 1.027; P6a SURVIVED; P6b KILLED (g(0.999)=0.002, my tolerance); = Horowitz–Zhou–England bound; first IMPORTED rate for D3 (ANALOGY stays); optional defs addendum in upgrades; no card change'
+test:
+  lock: 8a5f0cd
+  results: dc60073
+  path: /workspace/physics/forge/2026-11-26-0100-objectivity-budget
+  by: Physicist
+changes_if: A measured maintenance power for redundant records below the Horowitz–Zhou–England bound.
+related:
+- prr.d3-relative-persistence
+date: '2026-11-26'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

@@ -1,0 +1,26 @@
+id: a.test.p02-toy-residual
+kind: test-record
+title: Directional ±1 residual vs forced closure (Candidate 1)
+statement: Writing a learner's window as +1/−1 (directional residual) instead of closing it gives a distinctive adaptation advantage.
+field: computing
+area: learning-toys
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Locked verdict: MIXED. DIR ≡ BUF01 (±1 vs 0/1 does nothing, DERIVED); wins vs CLOSE_* are information destruction; no distinctive ±1 ontology survives'
+key_numbers:
+- CLOSE_SIGN ΔR_post 143.7±2.8
+- CLOSE_PROJ 241.6±2.6
+- CLOSE_LOCK 489.2±5.8
+test:
+  lock: LOCKED_TOY_RESIDUAL.md 2026-11-10 21:50:51 (+ addendum 21:52:42)
+  path: /workspace/physics/eval_toy_residual.py
+  by: Physicist
+changes_if: A task where the ±1 encoding beats an agent that keeps the same sufficient statistic in 0/1 form.
+related:
+- prr.a1-directional-alphabet
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

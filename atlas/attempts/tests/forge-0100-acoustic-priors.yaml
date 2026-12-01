@@ -1,0 +1,26 @@
+id: a.test.forge-0100-acoustic-priors
+kind: test-record
+title: arXiv:2611.33334 (Lodha, Jiang, Mukherjee, Shafieloo, CMB acoustic prior PR4+ACT DR6+SPT-3G D1) …
+statement: 'Overnight scan pick arXiv:2611.33334 (Lodha, Jiang, Mukherjee, Shafieloo, CMB acoustic prior PR4+ACT DR6+SPT-3G D1): own background code from 3-number prior + DESI DR2 BAO: MEDI, Fig.7 tensions, BAO predictions, w0wa Δχ², Table I σ'
+field: physics
+area: dark-energy
+origin:
+  type: outside-paper
+  by: Lodha, Jiang, Mukherjee, Shafieloo arXiv:2611.33334
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'REDUCES-TO-KNOWN: V0 PASS (Planck18 100θ* 1.041189, rd 147.063); P1 SURVIVED (MEDI 55.242±0.110 vs 55.232±0.106); P2 SURVIVED (1.324/2.091); P3 SURVIVED (Lyα DM/rd 39.082±0.27% vs DESI 38.989, top pulls DH 0.706 −1.96, 0.51 −1.79; χ² 12.89/13); P4 SURVIVED (Δχ² 5.71 → 1.90σ vs 5.6/1.88σ); P5 SURVIVED; unscored: PR4-only 1.94σ, +DES-Dovekie 2.67σ; no card change'
+test:
+  lock: f6e427d
+  results: 26f2ee9
+  path: /workspace/physics/forge/2026-11-29-0100-acoustic-priors
+  by: Physicist
+changes_if: DESI DR3 BAO with the same prior shifting w0wa significance above 3σ or below 1σ.
+related_pending:
+- 'backfill: evolving dark energy card'
+date: '2026-11-29'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- x.physics.dark-energy-question

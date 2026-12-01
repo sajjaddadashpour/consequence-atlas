@@ -1,0 +1,35 @@
+id: x.attempt.zee
+a:
+  field: physics
+  pattern: 'Open question x.attempt.neutrino-mass-origin-question: Where do neutrino masses come from?'
+  refs:
+  - x.attempt.neutrino-mass-origin-question
+b:
+  field: physics
+  pattern: 'Rival: Zee radiative neutrino mass. One-loop neutrino masses from extra scalars; minimal Zee model excluded by oscillation data.'
+  refs:
+  - a.prog.zee
+connection: "Rival answer to x.attempt.neutrino-mass-origin-question. One-loop neutrino masses from extra scalars; minimal Zee model excluded by oscillation data. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.neutrino-mass-origin-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.zee holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.zee
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: combinable
+rival_set: q.physics.neutrino-mass-origin
+rival_role: rival
+rivals:
+- x.attempt.neutrino-mass-origin-question
+- x.attempt.seesaw-1
+- x.attempt.seesaw-2
+- x.attempt.seesaw-3
+- x.attempt.inverse-seesaw
+- x.attempt.zee
+- x.attempt.scotogenic
+- x.attempt.numsm
+- x.attempt.dirac-neutrinos
+- x.attempt.neutrino-mass-origin-other

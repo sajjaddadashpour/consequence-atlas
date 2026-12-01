@@ -1,0 +1,20 @@
+id: a.test.p13-attention-coupling
+kind: test-record
+title: 'R-ATTN: attention as a physical coupling'
+statement: Attention couples to quantum systems (visibility drop or phase shift at an interferometer).
+field: physics
+area: qm-foundations
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: '(b) dies (ΔP_B=ε → superluminal signalling); (a),(c),(d) pass no-signalling and Sorkin; survivor: attention-gated visibility drop/phase shift, allowed |ΔV| ≲ ~1e-4'
+test:
+  lock: LOCKED_MAZE_ATTN.md 2026-11-11 00:27:33
+  path: /workspace/physics/eval_maze_attn.py
+  by: Physicist
+changes_if: A blinded interferometer experiment with attention vs camera-only vs sham arms measuring |ΔV| below 1e-4 (kills) or above (revives).
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

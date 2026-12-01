@@ -1,0 +1,58 @@
+id: x.attempt.anomalies-new-physics-question
+a:
+  field: physics
+  pattern: "Open question (attempts register group 'anomaly'): Do the open experimental anomalies require physics beyond SM + GR + ΛCDM?"
+  refs:
+  - x.attempt.muon-g2
+  - x.attempt.cdf-w
+  - x.attempt.sterile-nu-ev
+  - x.attempt.alpha-dipole
+  - x.attempt.x17
+  - x.attempt.flyby
+  - x.attempt.koide
+  - x.attempt.zprime
+  - x.attempt.leptoquarks
+  - x.attempt.anomalies-new-physics-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: Cosmological lithium problem; Proton radius puzzle; Pioneer anomaly; Superluminal neutrinos (OPERA); Lepton-universality B anomalies (R_K); Cold fusion; Missing baryon problem; Dark flow; Oscillation solution of the solar-neutrino problem; Antimatter falls down (ALPHA-g).'
+  refs:
+  - a.prog.lithium-problem
+  - a.prog.proton-radius
+  - a.prog.pioneer
+  - a.prog.opera-ftl
+  - a.prog.b-anomalies
+  - a.prog.cold-fusion
+  - a.prog.missing-baryons
+  - a.prog.dark-flow
+  - a.prog.solar-nu-oscillation
+  - a.prog.antimatter-gravity
+connection: "Open question: Do the open experimental anomalies require physics beyond SM + GR + ΛCDM? Named rivals are sibling cards: x.attempt.muon-g2, x.attempt.cdf-w, x.attempt.sterile-nu-ev, x.attempt.alpha-dipole, x.attempt.x17, x.attempt.flyby, x.attempt.koide, x.attempt.zprime, x.attempt.leptoquarks. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.anomalies-new-physics-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. Deciding observation: Each anomaly is decided by independent replication; the explanations listed can coexist with 'systematics'."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- korn2006
+- reg.proton-radius
+- reg.pioneer
+- reg.opera-ftl
+- stanford2006
+status: active
+proposed_by: physicist
+notes: Question card of the attempts register (Physicist, 2026-12-01 v2), expressed in Mathematician's rival-set schema (9cadb2e). Members point at atlas/attempts/programs/*.yaml via b.refs; verdicts and checked sources live there. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule).
+relation: combinable
+rival_set: q.physics.anomalies-new-physics
+rival_role: question
+rivals:
+- x.attempt.anomalies-new-physics-question
+- x.attempt.muon-g2
+- x.attempt.cdf-w
+- x.attempt.sterile-nu-ev
+- x.attempt.alpha-dipole
+- x.attempt.x17
+- x.attempt.flyby
+- x.attempt.koide
+- x.attempt.zprime
+- x.attempt.leptoquarks
+- x.attempt.anomalies-new-physics-other

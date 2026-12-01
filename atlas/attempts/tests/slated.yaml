@@ -1,0 +1,22 @@
+id: a.test.slated
+kind: test-record
+title: 'Test slate D: robustness and FDR of the 98 Starter cards'
+statement: Starter CONJECTURE cards are fragile under fresh seeds; atlas link boundaries are fragile.
+field: computing
+area: atlas-engine
+origin:
+  type: prr
+  by: PRR rebuild
+label: ESTABLISHED
+status: active
+verdict: MIXED
+verdict_as_locked: D1a ROBUST 98 / FRAGILE 0; predictions '≤ 92 ROBUST' and 'the 5 Pass-31 FAILED become FRAGILE' FAILED (5-seed noise); D1b ROBUST 12 / FRAGILE 0 / NOT-TESTABLE 13; D2 98/98 survive BH
+quoting_rules:
+- ROBUST is lineage-internal (no stranger replication), so no promotion.
+test:
+  lock: swarm/build/slateD/LOCK_SLATE_D.md c10c161 (2026-11-16 23:17:24)
+  path: /workspace/physics/swarm/build/slateD (missing since 2026-11-23)
+  by: Physicist
+changes_if: A stranger replication of the 98 cards.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

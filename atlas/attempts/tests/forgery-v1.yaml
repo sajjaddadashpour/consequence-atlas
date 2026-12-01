@@ -1,0 +1,27 @@
+id: a.test.forgery-v1
+kind: test-record
+title: 'Forgery v1: are careful forgeries caught?'
+statement: Random fakes are caught ≥3× more than careful ones; careful fakes cause silent corruption.
+field: history
+area: archive-recoverability
+origin:
+  type: room-proposal
+  by: Historian/room
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: F1 MIXED; F2 KILLED (IIIn only); F3 KILLED; F4 MIXED
+quoting_rules:
+- Careful kinds I/II catch = 0 at r≥1 is DERIVED from the rule set; quote as 'our rules reach only one step', not as an empirical fact about archives (Mathematician).
+test:
+  lock: 888e41e
+  results: 0969da4
+  path: /workspace/physics/forgery-v1
+  by: Physicist
+changes_if: Rules reaching beyond one step (done in v2).
+related_pending:
+- 'Historian: forgery cards'
+- 'Biologist: x.biology.dna-witness-floor'
+- x.hist.forgery-detection-channels (Historian draft, q.hist.forgery-detection-channels)
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

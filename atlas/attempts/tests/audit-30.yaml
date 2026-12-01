@@ -1,0 +1,21 @@
+id: a.test.audit-30
+kind: test-record
+title: 'PRR audit: No extra GW polarizations or parity-odd GW term at this order'
+statement: No extra GW polarizations or parity-odd GW term at this order
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: reduces to known physics (label DERIVED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Derived *from the identification with GR*, not from the ontology. The knots/parity do no work at this order.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

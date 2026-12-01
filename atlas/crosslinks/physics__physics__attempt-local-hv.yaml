@@ -1,0 +1,47 @@
+id: x.attempt.local-hv
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: 'Rival: Local hidden-variable theories. Local realism (Einstein–Podolsky–Rosen); excluded by loophole-free Bell tests.'
+  refs:
+  - a.prog.local-hv
+connection: "Rival answer to x.attempt.quantum-measurement-question. Local realism (Einstein–Podolsky–Rosen); excluded by loophole-free Bell tests. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.quantum-measurement-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.local-hv holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.local-hv
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: exclusive
+rival_set: q.physics.quantum-measurement
+rival_role: rival
+rivals:
+- x.attempt.quantum-measurement-question
+- x.attempt.copenhagen
+- x.attempt.many-worlds
+- x.attempt.many-minds
+- x.attempt.bohmian
+- x.attempt.grw
+- x.attempt.csl
+- x.attempt.qbism
+- x.attempt.relational-qm
+- x.attempt.consistent-histories
+- x.attempt.transactional
+- x.attempt.superdeterminism
+- x.attempt.thooft-ca
+- x.attempt.nelson-stochastic
+- x.attempt.quantum-darwinism
+- x.attempt.ensemble
+- x.attempt.consciousness-collapse
+- x.attempt.orch-or
+- x.attempt.retrocausality
+- x.attempt.local-hv
+- x.attempt.noncontextual-hv
+- x.attempt.quantum-measurement-other

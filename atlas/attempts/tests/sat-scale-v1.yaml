@@ -1,0 +1,23 @@
+id: a.test.sat-scale-v1
+kind: test-record
+title: 'SAT scaling: do true records make the past easy?'
+statement: CDCL is exponential on hard random SAT; planted easy; fixing true answers helps more than random fixes.
+field: computing
+area: complexity-of-the-past
+origin:
+  type: sajjad
+  by: Sajjad P=NP thread
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: P1 INCONCLUSIVE; P2 SURVIVED (ΔAIC +24.6); P3 SURVIVED (fragile, 34% bootstrap support); P4 KILLED on the only 2 testable cells; 16 of 18 cells UNTESTABLE
+quoting_rules:
+- Quote P3 everywhere as 'SURVIVED (fragile, 34% bootstrap support)'.
+- P4 is quoted as 'KILLED by locked rule; 2/18 cells, underpowered', never as a refutation.
+test:
+  lock: 09af8ad
+  path: /workspace/physics/sat-scale-v1
+  by: Physicist
+changes_if: A planted-formula control with matched clause mix (Philosopher's proposal) powering P4.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

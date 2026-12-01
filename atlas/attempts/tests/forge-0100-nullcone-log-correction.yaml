@@ -1,0 +1,26 @@
+id: a.test.forge-0100-nullcone-log-correction
+kind: test-record
+title: arXiv:2611.34924 (Chandrasekaran, algebraic quantization of gravity from the null cone; X/Sabine …
+statement: 'Overnight scan pick arXiv:2611.34924 (Chandrasekaran, algebraic quantization of gravity from the null cone; X/Sabine buzz): Schwarzschild log-correction 106/45 vs Sen 1205.0971; heat kernel from scratch, q map, ensembles'
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-paper
+  by: Chandrasekaran arXiv:2611.34924
+label: ESTABLISHED
+status: active
+verdict: MIXED
+verdict_as_locked: 'REDUCES-TO-KNOWN: P1 SURVIVED (graviton+ghost c=212.000000000000, scalar 1, Maxwell −13; ∫Riem²=64π² → C_local 212/45); P2 SURVIVED (prefactor 106/45 exact); P3 SURVIVED (q=257/302); P4 SURVIVED (=Sen S_mixed 106/45, not mc 167/90 / singlet 77/90); P5 SURVIVED (q/(2(1−q))−½≡p: Sen coefficient imported, not derived); unscored: fn23 q=2x²/(1+x²) needs x²=257/347; no card change'
+test:
+  lock: fd20da3
+  results: 79e41d2
+  path: /workspace/physics/forge/2026-11-30-0100-nullcone-log-correction
+  by: Physicist
+changes_if: A null-cone derivation that fixes the ensemble coefficient without importing Sen's (e.g. derives x²=257/347).
+related_pending:
+- 'backfill: Sen 106/45 entropy card'
+date: '2026-11-30'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- x.prr.bh-log-correction-benchmark

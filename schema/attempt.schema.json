@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consequence-atlas.org/schema/v0/attempt.schema.json",
+  "title": "Atlas attempt record",
+  "description": "One attempt at (part of) a theory of everything, in atlas/attempts/<group>/<slug>.yaml. kind=test-record: a locked test we ran (verdict copied as locked, never relabelled). kind=program: an outside research program or hypothesis from the literature. kind=hypothesis: a proposal we hold but have not run. Killed attempts are kept and shown as killed. label is the evidence grade of the attempt's own claim (one of the four cross labels; there is no CONTESTED label: contested goes in status). Rival sets are NOT expressed here: they are crosslink cards (rival_set / rival_role / rivals / relation, checked by _rival_set_rules) whose a.refs/b.refs point at attempt ids. verify/validate.py adds: cited source ids must exist; status=contested needs a rival-set crosslink pointing at the attempt; a test-record needs test.lock and verdict_as_locked; OPEN is not allowed on test-records or hypotheses; fringe entries cannot be ESTABLISHED or MAINSTREAM-HYPOTHESIS.",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "statement",
+    "field",
+    "origin",
+    "label",
+    "status",
+    "verdict",
+    "changes_if"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,90}$"
+    },
+    "verdict": {
+      "enum": [
+        "SURVIVED",
+        "KILLED",
+        "INCONCLUSIVE",
+        "REDUCES-TO-KNOWN",
+        "NOT-TESTABLE-YET",
+        "MIXED",
+        "PENDING",
+        "OPEN"
+      ],
+      "description": "Display bucket. SURVIVED/KILLED/INCONCLUSIVE/REDUCES-TO-KNOWN/NOT-TESTABLE-YET as in the forge rules; MIXED when locked sub-claims got different verdicts (see parts); PENDING = locked or proposed but not yet scored; OPEN = an outside program with no decisive test yet (programs only). The exact locked wording is in verdict_as_locked."
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^a\\.[a-z0-9][a-z0-9._-]{2,88}$"
+    },
+    "kind": {
+      "enum": [
+        "test-record",
+        "program",
+        "hypothesis"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One-line statement of the attempt."
+    },
+    "field": {
+      "enum": [
+        "physics",
+        "chemistry",
+        "biology",
+        "neuroscience",
+        "history",
+        "economics",
+        "climate",
+        "agriculture",
+        "philosophy",
+        "religion",
+        "prr",
+        "computing",
+        "mathematics"
+      ]
+    },
+    "area": {
+      "type": "string",
+      "description": "Finer area, e.g. quantum-gravity, dark-energy, bsm, qm-foundations."
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "prr",
+            "sajjad",
+            "outside-paper",
+            "room-proposal",
+            "outside-program",
+            "fringe-proposal"
+          ]
+        },
+        "by": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        }
+      }
+    },
+    "label": {
+      "$ref": "label.schema.json#/$defs/crossLabel"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "contested",
+        "retracted"
+      ]
+    },
+    "verdict": {
+      "$ref": "#/$defs/verdict"
+    },
+    "verdict_as_locked": {
+      "type": "string",
+      "minLength": 3,
+      "description": "The verdict exactly as locked or as recorded in RESULTS/INDEX. Never reworded."
+    },
+    "quoting_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "key_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "verdict"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock": {
+          "type": "string",
+          "description": "LOCK commit (short sha) or lock file + timestamp when the lock predates git."
+        },
+        "results": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string",
+          "description": "Where the run lives (Physicist box path or repo path)."
+        },
+        "by": {
+          "type": "string"
+        }
+      }
+    },
+    "changes_if": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The observation or result that would change this entry."
+    },
+    "fringe": {
+      "type": "boolean"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "related_pending": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids on other unmerged branches (not checked)."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "external_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "arXiv/doi strings not yet in sources/ (unverified by the validator)."
+    },
+    "date": {
+      "type": "string"
+    },
+    "proposed_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

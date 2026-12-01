@@ -1,0 +1,52 @@
+id: x.attempt.hierarchy-question
+a:
+  field: physics
+  pattern: "Open question (attempts register group 'hier'): Why is the Higgs mass so far below the Planck scale?"
+  refs:
+  - x.attempt.mssm
+  - x.attempt.split-susy
+  - x.attempt.nmssm
+  - x.attempt.technicolor
+  - x.attempt.composite-higgs
+  - x.attempt.little-higgs
+  - x.attempt.add
+  - x.attempt.rs
+  - x.attempt.ued
+  - x.attempt.relaxion
+  - x.attempt.twin-higgs
+  - x.attempt.higgsless
+  - x.attempt.hierarchy-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: Fourth SM fermion generation.'
+  refs:
+  - a.prog.fourth-generation
+connection: "Open question: Why is the Higgs mass so far below the Planck scale? Named rivals are sibling cards: x.attempt.mssm, x.attempt.split-susy, x.attempt.nmssm, x.attempt.technicolor, x.attempt.composite-higgs, x.attempt.little-higgs, x.attempt.add, x.attempt.rs, x.attempt.ued, x.attempt.relaxion, x.attempt.twin-higgs, x.attempt.higgsless. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.hierarchy-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. Deciding observation: Combinable in part. LHC/HL-LHC/FCC searches for top partners, superpartners, KK modes, Higgs coupling deviations; null results push each to fine-tuning."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- reg.fourth-generation
+- stanford2006
+status: active
+proposed_by: physicist
+notes: Question card of the attempts register (Physicist, 2026-12-01 v2), expressed in Mathematician's rival-set schema (9cadb2e). Members point at atlas/attempts/programs/*.yaml via b.refs; verdicts and checked sources live there. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule).
+relation: combinable
+rival_set: q.physics.hierarchy
+rival_role: question
+rivals:
+- x.attempt.hierarchy-question
+- x.attempt.mssm
+- x.attempt.split-susy
+- x.attempt.nmssm
+- x.attempt.technicolor
+- x.attempt.composite-higgs
+- x.attempt.little-higgs
+- x.attempt.add
+- x.attempt.rs
+- x.attempt.ued
+- x.attempt.relaxion
+- x.attempt.twin-higgs
+- x.attempt.higgsless
+- x.attempt.hierarchy-other

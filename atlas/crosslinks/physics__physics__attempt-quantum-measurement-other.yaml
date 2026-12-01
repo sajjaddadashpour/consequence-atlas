@@ -1,0 +1,45 @@
+id: x.attempt.quantum-measurement-other
+a:
+  field: physics
+  pattern: 'Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?'
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: An answer not among the named rivals of this set (other / not yet proposed).
+connection: "Explicit 'other / not yet proposed' branch of x.attempt.quantum-measurement-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Retired only when one named rival is confirmed by its own positive evidence; the failure of other rivals never retires it. A newly proposed answer becomes its own sibling card and this branch stays.
+sources:
+- stanford2006
+status: contested
+proposed_by: physicist
+notes: 'Catch-all card (attempts register v2, 2026-12-01). INTAKE.md: a newly named answer gets a sibling card the same day.'
+relation: exclusive
+rival_set: q.physics.quantum-measurement
+rival_role: other
+rivals:
+- x.attempt.quantum-measurement-question
+- x.attempt.copenhagen
+- x.attempt.many-worlds
+- x.attempt.many-minds
+- x.attempt.bohmian
+- x.attempt.grw
+- x.attempt.csl
+- x.attempt.qbism
+- x.attempt.relational-qm
+- x.attempt.consistent-histories
+- x.attempt.transactional
+- x.attempt.superdeterminism
+- x.attempt.thooft-ca
+- x.attempt.nelson-stochastic
+- x.attempt.quantum-darwinism
+- x.attempt.ensemble
+- x.attempt.consciousness-collapse
+- x.attempt.orch-or
+- x.attempt.retrocausality
+- x.attempt.local-hv
+- x.attempt.noncontextual-hv
+- x.attempt.quantum-measurement-other

@@ -1,0 +1,26 @@
+id: a.test.forge-0100-birefringence-possum
+kind: test-record
+title: 'arXiv:2611.31411 (Brüggen+ POSSUM two-population birefringence): Table 3 combinations, RG weight in …'
+statement: "Overnight scan pick arXiv:2611.31411 (Brüggen+ POSSUM two-population birefringence): Table 3 combinations, RG weight in the 5σ, Fisher/mock σ_β, 'halves variance'"
+field: physics
+area: birefringence
+origin:
+  type: outside-paper
+  by: Brüggen et al. POSSUM arXiv:2611.31411
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: MIXED
+verdict_as_locked: 'REDUCES-TO-KNOWN: P1 SURVIVED (Table 3 to 0.0005°, sigs 3.13/4.71/4.09/5.02); P2 SURVIVED (RG weight 2.6%, gain +0.16σ over CMB-alone 4.86σ; +syst 4.95σ); P3 RG alone 1.37σ (1.04σ w/ cal); P4 SURVIVED (Fisher 0.334° vs paper 0.32°, ratio 0.96); P5a var ratio 0.496 SURVIVED; P5b wording 0.61 KILLED; P6 mocks sd 0.353° (1.06× Fisher); P7 NOT-TESTABLE-YET; no card change'
+test:
+  lock: 28610cf
+  results: d4a0659
+  path: /workspace/physics/forge/2026-11-25-0100-birefringence-possum
+  by: Physicist
+changes_if: Radio-galaxy-only birefringence significance rising above ~3σ independent of the CMB, or a CMB calibration systematic removing the ACT×Planck 4.86σ.
+related_pending:
+- 'backfill: cosmic birefringence card'
+date: '2026-11-25'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- x.physics.cosmic-birefringence-question

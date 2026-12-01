@@ -1,0 +1,24 @@
+id: a.test.p01-linking-energy
+kind: test-record
+title: PRR keV linking-energy formula
+statement: The conversation's 'linking energy' E=(ħc)²L²/(2μc²R²) gives a distinctive keV-scale nuclear shift.
+field: physics
+area: nuclear
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: keV figure classified 'narrated, not computed'; formula reduces to known QM (centrifugal term) once ħ imported
+key_numbers:
+- E = 41.471056 MeV at R = 1 fm, L = 1 (4.15e4 × 1 keV)
+- hydrogen at Bohr radius 13.613102 eV
+- 1 keV needs μc² ≈ 1.947e7 MeV
+test:
+  lock: LOCKED_DEFINITIONS.md (2026-11-10, pre-run)
+  path: /workspace/physics/eval_linking_energy.py
+  by: Physicist
+changes_if: An independent definition of 'linking' (not orbital L) that predicts a keV shift and survives spectroscopy bounds.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

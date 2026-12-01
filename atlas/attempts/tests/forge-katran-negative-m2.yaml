@@ -1,0 +1,24 @@
+id: a.test.forge-katran-negative-m2
+kind: test-record
+title: "\"−1 reading rule\" on KATRIN's negative m²"
+statement: "\"−1 reading rule\" on KATRIN's negative m²"
+field: physics
+area: neutrino-mass
+origin:
+  type: prr
+  by: PRR '−1 reading rule' applied to KATRIN
+label: CONJECTURE
+status: active
+verdict: NOT-TESTABLE-YET
+verdict_as_locked: Consistent with fluctuation (1.1σ, p = 0.14); partner reading NOT-TESTABLE-YET (final 2027 separates at 2.3σ)
+test:
+  lock: 06091f7
+  results: 7e43a69
+  path: /workspace/physics/forge/2026-11-17-katran-negative-m2
+  by: Physicist
+changes_if: 'KATRIN final 1000-day result (aimed 2027): m² ≤ −0.10 eV² persistent negative revives the partner reading; ≥ −0.05 eV² settles it as fluctuation.'
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- x.physics.negative-numass-question

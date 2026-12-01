@@ -1,0 +1,23 @@
+id: a.test.f-c3-oklo
+kind: test-record
+title: C3 Oklo bound inside the settling-law family (Chemist)
+statement: Oklo's |Δα/α| < 1.1e-8 at z=0.14 cuts the settling family.
+field: chemistry
+area: varying-constants
+origin:
+  type: room-proposal
+  by: Chemist C3
+label: ESTABLISHED
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: SURVIVED, REDUCES-TO-KNOWN (Damour–Polyakov class). Oklo kills 0 of 447,877 members (clocks already bind); α–μ unification NOT-TESTABLE-YET
+test:
+  lock: d1e41cc
+  results: 71060c4
+  path: /workspace/physics/forge/2026-11-18-C3-run
+  by: Physicist
+changes_if: A specified R_q^α that makes α–μ unification testable.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PROSE-ONLY: docs/forge or docs/missing-experiments.md (no structured entry). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- a.prog.varying-constants

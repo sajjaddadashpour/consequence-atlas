@@ -1,0 +1,21 @@
+id: a.test.audit-33
+kind: test-record
+title: 'PRR audit: Gap-balanced cutoff p_site ~ κ p_site / ℓ² ⇒ ℓ ~ √κ'
+statement: Gap-balanced cutoff p_site ~ κ p_site / ℓ² ⇒ ℓ ~ √κ
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label ASSUMED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Fixed-point *ansatz*, not forced ([317]). `p_site` cancels, so the “balance” does not use the residual at all; it only restates `ℓ² = κ`.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

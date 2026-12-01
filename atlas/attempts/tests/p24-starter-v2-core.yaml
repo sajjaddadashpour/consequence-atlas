@@ -1,0 +1,20 @@
+id: a.test.p24-starter-v2-core
+kind: test-record
+title: 'Universe Starter v2: PRR core vs baseline (V11)'
+statement: The PRR core differs measurably from a non-PRR baseline in the v2 engine.
+field: computing
+area: toy-universes
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'V11 PRR core vs baseline: no measure differs (slope Δ −0.051 ± 0.172)'
+test:
+  lock: LOCKED_UNIVERSE_STARTER_V2.md 2026-11-13 11:36:14
+  path: /workspace/physics/universe_starter_v2/
+  by: Physicist
+changes_if: Any measure differing at >3σ between PRR core and baseline.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

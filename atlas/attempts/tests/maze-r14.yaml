@@ -1,0 +1,21 @@
+id: a.test.maze-r14
+kind: test-record
+title: 'Maze R14: Same leakage, but the diagnostic is Z–wait–X–Z (R7’s hole) with an explicit decay envelope'
+statement: Same leakage, but the diagnostic is Z–wait–X–Z (R7’s hole) with an explicit decay envelope
+field: prr
+area: prr-routes
+origin:
+  type: prr
+  by: PRR rebuild route R14
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'reduces-to-known (pursued with R13: projective X still gives 0.5; wait and weak-X strength are degenerate)'
+test:
+  lock: LOCKED_MAZE_R13.md 2026-11-10 23:10:44
+  path: /workspace/physics/MAZE.md
+  by: Physicist
+changes_if: 'Would-be prediction: A number (or a curve vs wait) strictly between classical 1 and a bare Lüders 0.5, or a wait-dependence QM-without-environment does not have'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

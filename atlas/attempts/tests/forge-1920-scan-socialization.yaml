@@ -1,0 +1,24 @@
+id: a.test.forge-1920-scan-socialization
+kind: test-record
+title: 'Scan pick Brennan–Lo–Zhao arXiv:2611.18531: Table 1 recompute + depth-proportional reversal in …'
+statement: 'Scan pick Brennan–Lo–Zhao arXiv:2611.18531: Table 1 recompute + depth-proportional reversal in Zollman engine + is w forgetting?'
+field: economics
+area: social-learning
+origin:
+  type: outside-paper
+  by: Brennan, Lo & Zhao arXiv:2611.18531
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: SURVIVED
+verdict_as_locked: SURVIVED/RTK (Table 1 exact); SURVIVED (slope 0.87); w not forgetting (slope 0.90, ratio 0.52); greedy trap 55–62% never reverse
+test:
+  lock: dc9bc25
+  results: a9b4607
+  path: /workspace/physics/forge/2026-11-19-1920-scan-socialization
+  by: Physicist
+changes_if: A rerun of the Zollman engine where reversal is not depth-proportional (slope far from 1).
+related:
+- x.brakes-backfire
+date: '2026-11-19'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PARTIAL: related card x.brakes-backfire (no test-record). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

@@ -1,0 +1,24 @@
+id: a.test.forge-1945-tb3-landauer-cells
+kind: test-record
+title: 'T-B3 (Biologist): does any cell process dissipate within 10× of kT ln2 per bit, on real cells or …'
+statement: 'T-B3 (Biologist): does any cell process dissipate within 10× of kT ln2 per bit, on real cells or purified biomolecules?'
+field: biology
+area: thermodynamics-of-computation
+origin:
+  type: room-proposal
+  by: Biologist T-B3
+label: ESTABLISHED
+status: active
+verdict: KILLED
+verdict_as_locked: 'KILLED for "cells work near the bound": 3 qualifying processes (Laughlin 1998 blowfly photoreceptor, LMC, synapse), R = 2.52e8, 3.25e7–1.08e8, 7.21e5–2.16e6; named candidates otherwise UNSCORED'
+test:
+  lock: e0cabec
+  results: 4c63540
+  path: /workspace/physics/forge/2026-11-19-1945-TB3-landauer-cells
+  by: Physicist
+changes_if: Any measured cell process dissipating within 10× of kT ln2 per bit (currently best R ≈ 7e5).
+related:
+- x.landauer-erasure
+date: '2026-11-19'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PARTIAL: related card x.landauer-erasure (no test-record). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

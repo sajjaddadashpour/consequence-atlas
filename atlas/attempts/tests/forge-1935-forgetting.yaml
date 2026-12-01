@@ -1,0 +1,22 @@
+id: a.test.forge-1935-forgetting
+kind: test-record
+title: Forgetting rate λ vs depth-proportional reversal (Brennan–Lo–Zhao Eq 17 transfer to Zollman engine)
+statement: Forgetting rate λ vs depth-proportional reversal (Brennan–Lo–Zhao Eq 17 transfer to Zollman engine)
+field: economics
+area: social-learning
+origin:
+  type: outside-paper
+  by: Brennan–Lo–Zhao Eq 17 transferred to Zollman engine
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'SURVIVED: λ=0 slopes 0.89/1.00; plateau slopes <0.3; c=1.013, all plateau medians within 2× of c/λ; never-reverse 49–64% (w=1)'
+test:
+  lock: b3f0efc
+  results: 737e9e9
+  path: /workspace/physics/forge/2026-11-19-1935-forgetting
+  by: Physicist
+changes_if: Plateau medians outside 2× of c/λ, or positive-λ plateaus with slope ≥0.3.
+date: '2026-11-19'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PROSE-ONLY: docs/forge or docs/missing-experiments.md (no structured entry). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

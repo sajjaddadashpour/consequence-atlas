@@ -1,0 +1,31 @@
+id: x.attempt.diosi-penrose
+a:
+  field: physics
+  pattern: 'Open question x.attempt.is-gravity-quantum-question: Is gravity a quantum field at all?'
+  refs:
+  - x.attempt.is-gravity-quantum-question
+b:
+  field: physics
+  pattern: 'Rival: Diósi–Penrose gravity-induced collapse. Superpositions of different mass distributions decay at rate ~ E_G/ħ; parameter-free version excluded by Gran Sasso heating test.'
+  refs:
+  - a.prog.diosi-penrose
+connection: "Rival answer to x.attempt.is-gravity-quantum-question. Superpositions of different mass distributions decay at rate ~ E_G/ħ; parameter-free version excluded by Gran Sasso heating test. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.is-gravity-quantum-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.diosi-penrose holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.diosi-penrose
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: exclusive
+rival_set: q.physics.is-gravity-quantum
+rival_role: rival
+rivals:
+- x.attempt.is-gravity-quantum-question
+- x.attempt.semiclassical-gravity
+- x.attempt.postquantum-gravity
+- x.attempt.diosi-penrose
+- x.attempt.gravity-is-quantum
+- x.attempt.is-gravity-quantum-other

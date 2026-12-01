@@ -1,0 +1,37 @@
+id: x.attempt.initial-conditions-other
+a:
+  field: physics
+  pattern: 'Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?'
+  refs:
+  - x.attempt.initial-conditions-question
+b:
+  field: physics
+  pattern: An answer not among the named rivals of this set (other / not yet proposed).
+connection: "Explicit 'other / not yet proposed' branch of x.attempt.initial-conditions-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Retired only when one named rival is confirmed by its own positive evidence; the failure of other rivals never retires it. A newly proposed answer becomes its own sibling card and this branch stays.
+sources:
+- stanford2006
+status: contested
+proposed_by: physicist
+notes: 'Catch-all card (attempts register v2, 2026-12-01). INTAKE.md: a newly named answer gets a sibling card the same day.'
+relation: exclusive
+rival_set: q.physics.initial-conditions
+rival_role: other
+rivals:
+- x.attempt.initial-conditions-question
+- x.attempt.old-inflation
+- x.attempt.new-inflation
+- x.attempt.chaotic-phi2
+- x.attempt.starobinsky
+- x.attempt.higgs-inflation
+- x.attempt.natural-inflation
+- x.attempt.hybrid-inflation
+- x.attempt.ekpyrotic
+- x.attempt.string-gas
+- x.attempt.pre-big-bang
+- x.attempt.matter-bounce
+- x.attempt.vsl
+- x.attempt.initial-conditions-other

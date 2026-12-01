@@ -1,0 +1,33 @@
+id: x.attempt.e8-lisi
+a:
+  field: physics
+  pattern: 'Open question x.attempt.unified-theory-question: What is the single unified theory of everything?'
+  refs:
+  - x.attempt.unified-theory-question
+b:
+  field: physics
+  pattern: "Rival: E8 'exceptionally simple' TOE (Lisi). All SM fields + gravity in one E8 connection; Distler–Garibaldi show E8 cannot hold 3 chiral generations."
+  refs:
+  - a.prog.e8-lisi
+connection: "Rival answer to x.attempt.unified-theory-question. All SM fields + gravity in one E8 connection; Distler–Garibaldi show E8 cannot hold 3 chiral generations. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.unified-theory-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.e8-lisi holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.e8-lisi
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED. Fringe proposal (not peer-reviewed or rejected by mainstream review); listed so the atlas is complete.'
+relation: exclusive
+rival_set: q.physics.unified-theory
+rival_role: rival
+rivals:
+- x.attempt.unified-theory-question
+- x.attempt.e8-lisi
+- x.attempt.wolfram
+- x.attempt.geometric-unity
+- x.attempt.heim
+- x.attempt.cfs
+- x.attempt.cellular-automaton-universe
+- x.attempt.unified-theory-other

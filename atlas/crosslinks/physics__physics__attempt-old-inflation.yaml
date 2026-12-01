@@ -1,0 +1,39 @@
+id: x.attempt.old-inflation
+a:
+  field: physics
+  pattern: 'Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?'
+  refs:
+  - x.attempt.initial-conditions-question
+b:
+  field: physics
+  pattern: 'Rival: Old inflation (Guth). False-vacuum exponential expansion solves horizon/flatness; graceful-exit problem kills original.'
+  refs:
+  - a.prog.old-inflation
+connection: "Rival answer to x.attempt.initial-conditions-question. False-vacuum exponential expansion solves horizon/flatness; graceful-exit problem kills original. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.initial-conditions-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.old-inflation holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.old-inflation
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: exclusive
+rival_set: q.physics.initial-conditions
+rival_role: rival
+rivals:
+- x.attempt.initial-conditions-question
+- x.attempt.old-inflation
+- x.attempt.new-inflation
+- x.attempt.chaotic-phi2
+- x.attempt.starobinsky
+- x.attempt.higgs-inflation
+- x.attempt.natural-inflation
+- x.attempt.hybrid-inflation
+- x.attempt.ekpyrotic
+- x.attempt.string-gas
+- x.attempt.pre-big-bang
+- x.attempt.matter-bounce
+- x.attempt.vsl
+- x.attempt.initial-conditions-other

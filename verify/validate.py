@@ -187,6 +187,7 @@ def load_validators(schema_dir: Path) -> dict[str, Draft202012Validator]:
         "backward": "backward.schema.json",
         "seed": "seed.schema.json",
         "crosslink": "crosslink.schema.json",
+        "attempt": "attempt.schema.json",
     }
     return {
         kind: Draft202012Validator(schemas[filename], registry=registry, format_checker=checker)
@@ -247,6 +248,29 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
     )
     issues.extend(rival_issues)
     warnings.extend(rival_warnings)
+    known_atlas_ids = {
+        doc.document["id"]
+        for doc in documents
+        if isinstance(doc.document, dict) and isinstance(doc.document.get("id"), str)
+    } | known_ids
+    attempts = [doc for doc in documents if doc.kind == "attempt"]
+    in_rival_set: set[str] = set()
+    for doc in documents:
+        if doc.kind == "crosslink" and isinstance(doc.document.get("rival_set"), str):
+            for side in ("a", "b"):
+                part = doc.document.get(side)
+                if isinstance(part, dict):
+                    in_rival_set.update(r for r in part.get("refs") or [] if isinstance(r, str))
+    seen_attempts: dict[str, str] = {}
+    for doc in attempts:
+        aid = doc.document.get("id")
+        if isinstance(aid, str):
+            if aid in seen_attempts:
+                issues.append(Issue(doc.path, f"attempt id {aid!r} also used by {seen_attempts[aid]}"))
+            seen_attempts[aid] = doc.path
+        a_issues, a_warnings = _attempt_rules(doc, source_ids, known_atlas_ids, in_rival_set)
+        issues.extend(a_issues)
+        warnings.extend(a_warnings)
     return issues, warnings
 
 
@@ -336,6 +360,48 @@ def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], lis
             warnings.append(Issue(doc.path, message + " (legacy; migrate it)"))
         else:
             issues.append(Issue(doc.path, message))
+    return issues, warnings
+
+
+def _attempt_rules(
+    doc: LoadedDocument, source_ids: set[str], known_ids: set[str], in_rival_set: set[str]
+) -> tuple[list[Issue], list[Issue]]:
+    """Rules for atlas/attempts/ that a schema cannot express.
+
+    - cited source ids must exist in sources/;
+    - rival sets are not expressed here: they live on crosslinks (rival_set / rival_role /
+      rivals / relation, checked by _rival_set_rules). An attempt with status=contested
+      must be pointed at (a.refs or b.refs) by a crosslink that sits in a rival_set;
+    - a test-record needs test.lock and verdict_as_locked (the locked wording, never relabelled);
+    - fringe entries cannot be graded above CONJECTURE;
+    - related ids that are not in this tree are warnings (they may live on another branch).
+    """
+    data = doc.document
+    who = data.get("id") if isinstance(data.get("id"), str) else doc.path
+    issues: list[Issue] = []
+    warnings: list[Issue] = []
+    for item in data.get("sources") or []:
+        if isinstance(item, str) and item not in source_ids:
+            issues.append(Issue(doc.path, f"attempt {who!r} cites source id {item!r} that is not in sources/"))
+    status = data.get("status")
+    label = data.get("label")
+    if status == "contested" and who not in in_rival_set:
+        issues.append(
+            Issue(doc.path, f"attempt {who!r} has status=contested but no rival-set crosslink points to it")
+        )
+    if data.get("kind") == "test-record":
+        test = data.get("test") if isinstance(data.get("test"), dict) else {}
+        if not test.get("lock"):
+            issues.append(Issue(doc.path, f"test-record {who!r} needs test.lock"))
+        if not data.get("verdict_as_locked"):
+            issues.append(Issue(doc.path, f"test-record {who!r} needs verdict_as_locked"))
+    if data.get("fringe") is True and label in {"ESTABLISHED", "MAINSTREAM-HYPOTHESIS"}:
+        issues.append(Issue(doc.path, f"attempt {who!r} is fringe, so it cannot be {label}"))
+    if data.get("verdict") == "OPEN" and data.get("kind") in {"test-record", "hypothesis"}:
+        issues.append(Issue(doc.path, f"attempt {who!r}: OPEN is for programs; use PENDING"))
+    for ref in data.get("related") or []:
+        if isinstance(ref, str) and ref not in known_ids:
+            warnings.append(Issue(doc.path, f"attempt {who!r} relates to {ref!r}, which is not in this tree"))
     return issues, warnings
 
 
@@ -478,6 +544,8 @@ def _validate_file(
         parts = Path(rel).parts
         if "crosslinks" in parts:
             kind = "crosslink"
+        elif "attempts" in parts:
+            kind = "attempt"
         elif "stages" in parts:
             kind = "stage"
         elif "backward" in parts:
@@ -540,6 +608,8 @@ def _bucket(path: str, kind: str) -> str:
         return "links"
     if kind == "crosslink":
         return "crosslinks"
+    if kind == "attempt":
+        return "attempts"
     return "atlas"
 
 

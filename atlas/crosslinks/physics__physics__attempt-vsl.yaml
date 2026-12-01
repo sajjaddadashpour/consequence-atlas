@@ -1,0 +1,39 @@
+id: x.attempt.vsl
+a:
+  field: physics
+  pattern: 'Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?'
+  refs:
+  - x.attempt.initial-conditions-question
+b:
+  field: physics
+  pattern: 'Rival: Varying speed of light cosmology. A higher early c solves horizon/flatness without inflation.'
+  refs:
+  - a.prog.vsl
+connection: "Rival answer to x.attempt.initial-conditions-question. A higher early c solves horizon/flatness without inflation. Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.initial-conditions-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.vsl holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Tensor-to-scalar ratio r and n_s (BICEP/Keck, LiteBIRD, CMB-S4); non-Gaussianity f_NL; blue vs red tensor tilt; bounce-specific features.'
+sources:
+- reg.vsl
+status: contested
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+relation: exclusive
+rival_set: q.physics.initial-conditions
+rival_role: rival
+rivals:
+- x.attempt.initial-conditions-question
+- x.attempt.old-inflation
+- x.attempt.new-inflation
+- x.attempt.chaotic-phi2
+- x.attempt.starobinsky
+- x.attempt.higgs-inflation
+- x.attempt.natural-inflation
+- x.attempt.hybrid-inflation
+- x.attempt.ekpyrotic
+- x.attempt.string-gas
+- x.attempt.pre-big-bang
+- x.attempt.matter-bounce
+- x.attempt.vsl
+- x.attempt.initial-conditions-other

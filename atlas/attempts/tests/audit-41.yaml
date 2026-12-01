@@ -1,0 +1,21 @@
+id: a.test.audit-41
+kind: test-record
+title: 'PRR audit: Lightest-fermion overlap mass m ~ 10^{17}–10^{18} GeV'
+statement: Lightest-fermion overlap mass m ~ 10^{17}–10^{18} GeV
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label CONJECTURE; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Simplest gap-overlap assignment is Planckian ([361]). Does not produce the electron. Suppression mechanisms are permitted but not selected ([366]–[367]). The intermediate algebra `m = 1/ℓ² · ℓ³ = ℓ` is a unit sketch, not a controlled calculation.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

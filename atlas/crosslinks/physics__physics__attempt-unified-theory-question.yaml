@@ -1,0 +1,42 @@
+id: x.attempt.unified-theory-question
+a:
+  field: physics
+  pattern: "Open question (attempts register group 'toe'): What is the single unified theory of everything?"
+  refs:
+  - x.attempt.e8-lisi
+  - x.attempt.wolfram
+  - x.attempt.geometric-unity
+  - x.attempt.heim
+  - x.attempt.cfs
+  - x.attempt.cellular-automaton-universe
+  - x.attempt.unified-theory-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: Mathematical universe hypothesis; Preon / rishon models.'
+  refs:
+  - a.prog.muh
+  - a.prog.preons
+connection: "Open question: What is the single unified theory of everything? Named rivals are sibling cards: x.attempt.e8-lisi, x.attempt.wolfram, x.attempt.geometric-unity, x.attempt.heim, x.attempt.cfs, x.attempt.cellular-automaton-universe. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.unified-theory-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. Deciding observation: Must reproduce the SM + GR and predict something new and checkable; most wholesale proposals currently fail reproduction or make no novel prediction."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- reg.muh
+- harari1979
+- stanford2006
+status: active
+proposed_by: physicist
+notes: Question card of the attempts register (Physicist, 2026-12-01 v2), expressed in Mathematician's rival-set schema (9cadb2e). Members point at atlas/attempts/programs/*.yaml via b.refs; verdicts and checked sources live there. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule).
+relation: exclusive
+rival_set: q.physics.unified-theory
+rival_role: question
+rivals:
+- x.attempt.unified-theory-question
+- x.attempt.e8-lisi
+- x.attempt.wolfram
+- x.attempt.geometric-unity
+- x.attempt.heim
+- x.attempt.cfs
+- x.attempt.cellular-automaton-universe
+- x.attempt.unified-theory-other

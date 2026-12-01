@@ -1,0 +1,25 @@
+id: a.test.p08-gamma-derivation
+kind: test-record
+title: Derive the PRR leak rate Γ without fitting
+statement: A forced combination of G, c, ħ, H0 and masses fixes PRR's persistence leak rate Γ at a testable value.
+field: physics
+area: qm-foundations
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: 'Survives forced+testable: none. Forced+untestable: P2, P9 (both extra dictionaries). Γ stays a free parameter bounded by Wang et al. 2021'
+key_numbers:
+- 34 combinations spanning 182.79 decades
+- Γ ≤ 8.40e-5 s⁻¹ (Wang et al. 2021, T1 = 11900 s)
+test:
+  lock: LOCKED_GAMMA.md 2026-11-10 23:21:16
+  path: /workspace/physics/eval_gamma.py
+  by: Physicist
+changes_if: A derivation of Γ from the two commitments alone that lands inside a testable window.
+related:
+- prr.d3-relative-persistence
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

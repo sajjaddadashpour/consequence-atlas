@@ -1,0 +1,21 @@
+id: a.test.audit-38
+kind: test-record
+title: 'PRR audit: Odd joint-reversal parity → fermions, even → bosons'
+statement: Odd joint-reversal parity → fermions, even → bosons
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label CONJECTURE; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Slogan-level cousin of the spin-statistics theorem, not the theorem. Real spin-statistics uses Lorentz representations, locality, and positivity of energy in 3+1 dimensions, not a `Z₂` parity on a 2-torus.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

@@ -1,0 +1,23 @@
+id: a.test.f-chem-g1-water
+kind: test-record
+title: G1 water H-bond ratio through α (Chemist chain)
+statement: P1 reproduces the l.s06.water benchmark; P2 H-bond/O–H ratio holds through α ≤ 10×.
+field: chemistry
+area: fine-tuning
+origin:
+  type: room-proposal
+  by: Chemist G1
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: MIXED
+verdict_as_locked: P1 SURVIVED (Adams/King −7 reproduced within 1%); P2 NOT-TESTABLE-YET (compute budget)
+test:
+  lock: c4bd833 (copy of 97c6394 CHEM_CAUSAL_CHAIN.md)
+  results: 8d40dfd
+  path: /workspace/physics/forge/2026-11-19-1930-chem-g1
+  by: Physicist
+changes_if: A rerun with enough compute for P2.
+related:
+- l.s06.water
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: PROSE-ONLY: docs/forge or docs/missing-experiments.md (no structured entry). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

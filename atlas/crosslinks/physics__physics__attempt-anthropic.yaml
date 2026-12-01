@@ -1,0 +1,31 @@
+id: x.attempt.anthropic
+a:
+  field: physics
+  pattern: 'Open question x.attempt.fine-tuning-question: Why do the constants allow complex structure?'
+  refs:
+  - x.attempt.fine-tuning-question
+b:
+  field: physics
+  pattern: 'Rival: Anthropic principle (Carter). Observed constants are conditioned on observers existing (weak) or required to permit them (strong).'
+  refs:
+  - a.prog.anthropic
+connection: "Rival answer to x.attempt.fine-tuning-question. Observed constants are conditioned on observers existing (weak) or required to permit them (strong). Not testable yet. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.fine-tuning-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.anthropic holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Multiverse measure predictions (Λ, Q), CNS predictions (neutron-star max mass), absence of other explanation.'
+sources:
+- carter1983
+status: contested
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: NOT-TESTABLE-YET.'
+relation: exclusive
+rival_set: q.physics.fine-tuning
+rival_role: rival
+rivals:
+- x.attempt.fine-tuning-question
+- x.attempt.landscape
+- x.attempt.bousso-polchinski
+- x.attempt.anthropic
+- x.attempt.cns
+- x.attempt.fine-tuning-other

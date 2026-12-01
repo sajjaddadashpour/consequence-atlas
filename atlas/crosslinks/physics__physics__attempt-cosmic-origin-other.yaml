@@ -1,0 +1,39 @@
+id: x.attempt.cosmic-origin-other
+a:
+  field: physics
+  pattern: "Open question x.attempt.cosmic-origin-question: Why is there a universe / what came 'before' the big bang?"
+  refs:
+  - x.attempt.cosmic-origin-question
+b:
+  field: physics
+  pattern: An answer not among the named rivals of this set (other / not yet proposed).
+connection: "Explicit 'other / not yet proposed' branch of x.attempt.cosmic-origin-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Retired only when one named rival is confirmed by its own positive evidence; the failure of other rivals never retires it. A newly proposed answer becomes its own sibling card and this branch stays.
+sources:
+- stanford2006
+status: contested
+proposed_by: physicist
+notes: 'Catch-all card (attempts register v2, 2026-12-01). INTAKE.md: a newly named answer gets a sibling card the same day.'
+relation: exclusive
+rival_set: q.physics.cosmic-origin
+rival_role: other
+rivals:
+- x.attempt.cosmic-origin-question
+- x.attempt.hartle-hawking
+- x.attempt.vilenkin-tunneling
+- x.attempt.tryon
+- x.attempt.lqc-bounce
+- x.attempt.cyclic
+- x.attempt.emergent-universe
+- x.attempt.ccc
+- x.attempt.cpt-universe
+- x.attempt.steady-state
+- x.attempt.qssc
+- x.attempt.tired-light
+- x.attempt.plasma-cosmology
+- x.attempt.electric-universe
+- x.attempt.milne
+- x.attempt.cosmic-origin-other

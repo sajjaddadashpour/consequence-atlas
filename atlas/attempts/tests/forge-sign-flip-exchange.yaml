@@ -1,0 +1,22 @@
+id: a.test.forge-sign-flip-exchange
+kind: test-record
+title: 'Sign-flip exchange: partner filled early (DM→DE), pays back late (DE→DM)'
+statement: 'Sign-flip exchange: partner filled early (DM→DE), pays back late (DE→DM)'
+field: physics
+area: dark-energy
+origin:
+  type: room-proposal
+  by: forge follow-up of creation-partner; Li et al. arXiv:2501.07361
+label: CONJECTURE
+status: active
+verdict: NOT-TESTABLE-YET
+verdict_as_locked: "NOT-TESTABLE-YET / REDUCES-TO-KNOWN (Li et al. 2501.07361): best fit in Sajjad's quadrant (Δχ² −5.8 vs ΛCDM, ΔAIC −1.8), flip not required (Δχ²_flip 0.67), z_s unconstrained; ΔΣmν,eff > 0 (wrong way)"
+test:
+  lock: 0abc155
+  results: a8e13a7
+  path: /workspace/physics/forge/2026-11-17-sign-flip-exchange
+  by: Physicist
+changes_if: DESI DR2 full-shape fσ8 (or full CMB ω_bc prior) requiring the sign flip at >3σ would lift it; ΔΣmν,eff staying >0 keeps it the wrong way for the ν pull.
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

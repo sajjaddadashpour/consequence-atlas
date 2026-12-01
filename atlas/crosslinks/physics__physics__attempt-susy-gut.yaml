@@ -1,0 +1,33 @@
+id: x.attempt.susy-gut
+a:
+  field: physics
+  pattern: 'Open question x.attempt.gauge-unification-question: Do the SM gauge forces unify into one group?'
+  refs:
+  - x.attempt.gauge-unification-question
+b:
+  field: physics
+  pattern: 'Rival: Supersymmetric GUT. With SUSY, the three couplings meet at ~2e16 GeV.'
+  refs:
+  - a.prog.susy-gut
+connection: "Rival answer to x.attempt.gauge-unification-question. With SUSY, the three couplings meet at ~2e16 GeV. Open: no decisive test yet. Nesting: this is a specific version of x.attempt.su5, so it can be true only if x.attempt.su5 is. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.gauge-unification-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.susy-gut holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches.'
+sources:
+- reg.susy-gut
+status: contested
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+relation: exclusive
+rival_set: q.physics.gauge-unification
+rival_role: rival
+rivals:
+- x.attempt.gauge-unification-question
+- x.attempt.su5
+- x.attempt.so10
+- x.attempt.pati-salam
+- x.attempt.flipped-su5
+- x.attempt.susy-gut
+- x.attempt.f-theory-gut
+- x.attempt.gauge-unification-other

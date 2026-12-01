@@ -1,0 +1,25 @@
+id: a.test.archive-depth-v2
+kind: test-record
+title: Archive depth v2 (time-order rule, open population)
+statement: Sourced birth order + open population rescue recoverability; relatives cost markers.
+field: history
+area: archive-recoverability
+origin:
+  type: room-proposal
+  by: room
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: A2a SURVIVED (fragile to record gaps); A2b SURVIVED; B1 KILLED (razor-thin, 1.191 < 1.2); B1′ SURVIVED; A1a-open SURVIVED; P1-emp SURVIVED by the locked rule — read the caveat; P1n SURVIVED by the locked rule — same caveat
+quoting_rules:
+- "P1-emp/P1n: 'SURVIVED by the locked rule — but read the caveat' (scored-only sensitivity KILLED)."
+test:
+  lock: 8807f88 (A1 c4249d3)
+  path: /workspace/physics/archive-depth-v2
+  by: Physicist
+changes_if: Record-gap rows (unc_blank, ranges_blank, nosupp, recdecay) filled from sources.
+related_pending:
+- 'Historian: Habsburg archive-depth cards'
+- x.hist.archive-recoverability (Historian draft, q.hist.archive-recoverability)
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

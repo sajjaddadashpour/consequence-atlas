@@ -1,0 +1,20 @@
+id: a.test.p17-seeds
+kind: test-record
+title: 'R-SEEDS: earlier PRR constant formulas'
+statement: The earlier Memrit seeds derive m_p/m_e and α.
+field: physics
+area: constants
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: m_p/m_e and α formulas are fits (|r| solves the formula; S_3D reverse-engineered); only out-of-sample number (axion) excluded
+test:
+  lock: LOCKED (seeds) 2026-11-11 01:05
+  path: /workspace/physics/misc/eval_seeds.py
+  by: Physicist
+changes_if: A seed formula that predicts a constant it was not tuned to.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

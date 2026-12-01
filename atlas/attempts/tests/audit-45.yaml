@@ -1,0 +1,21 @@
+id: a.test.audit-45
+kind: test-record
+title: 'PRR audit: Area-law confinement / string tension from gap variance'
+statement: Area-law confinement / string tension from gap variance
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label IMPORTED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Standard lattice-QCD story rewritten in scaffold words. In the code, “string tension” became `var(gap)`, not an area-law fit. Measured Wilson loops on 12×12 ([415]) were noise around zero: `W11 ≈ 0.014±0.16`, `W22 ≈ 0.014±0.16`, `W33 ≈ −0.017±0.14`.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

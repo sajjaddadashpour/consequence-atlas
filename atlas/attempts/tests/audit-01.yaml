@@ -1,0 +1,21 @@
+id: a.test.audit-01
+kind: test-record
+title: 'PRR audit: Directional difference is real: the primitive pair is +1/−1, not presence vs absence (0/1)'
+statement: 'Directional difference is real: the primitive pair is +1/−1, not presence vs absence (0/1)'
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: holds (label ASSUMED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Starting commitment (Sajjad, [30], [98]–[111]). Philosophically arguable; not empirically forced. Compatible with spin/polarization as *illustration*, not proof.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

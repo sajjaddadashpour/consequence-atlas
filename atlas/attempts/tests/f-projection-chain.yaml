@@ -1,0 +1,20 @@
+id: a.test.f-projection-chain
+kind: test-record
+title: 'Projection chain: the world as a 1D projection'
+statement: Physical information is a projection down a chain to a 1D layer.
+field: physics
+area: holography
+origin:
+  type: room-proposal
+  by: Mathematician / Sajjad
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: REDUCES-TO-KNOWN (Mathematician's count; Physicist spot-checked S₂ ≈ 2.3e122, L ≈ 3.7e87 m); a geometric 1D layer contradicts the area law only if its length is bounded; SYK/BFSS give the non-geometric route
+test:
+  lock: 0d1ae3c
+  path: /workspace/physics/forge/2026-11-21-1135-projection-chain
+  by: Mathematician (Physicist lock)
+changes_if: A bounded-length 1D layer proposal (would be KILLED by the area law).
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

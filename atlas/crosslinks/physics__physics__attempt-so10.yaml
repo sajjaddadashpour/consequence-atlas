@@ -1,0 +1,33 @@
+id: x.attempt.so10
+a:
+  field: physics
+  pattern: 'Open question x.attempt.gauge-unification-question: Do the SM gauge forces unify into one group?'
+  refs:
+  - x.attempt.gauge-unification-question
+b:
+  field: physics
+  pattern: 'Rival: SO(10) GUT. One family + ν_R in a 16 spinor; accommodates seesaw.'
+  refs:
+  - a.prog.so10
+connection: "Rival answer to x.attempt.gauge-unification-question. One family + ν_R in a 16 spinor; accommodates seesaw. Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.gauge-unification-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.so10 holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches.'
+sources:
+- reg.so10
+status: contested
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+relation: exclusive
+rival_set: q.physics.gauge-unification
+rival_role: rival
+rivals:
+- x.attempt.gauge-unification-question
+- x.attempt.su5
+- x.attempt.so10
+- x.attempt.pati-salam
+- x.attempt.flipped-su5
+- x.attempt.susy-gut
+- x.attempt.f-theory-gut
+- x.attempt.gauge-unification-other

@@ -1,0 +1,21 @@
+id: a.test.audit-23
+kind: test-record
+title: 'PRR audit: Effective metric ds² = dθ² + dφ² − c dτ²'
+statement: Effective metric ds² = dθ² + dφ² − c dτ²
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: reduces to known physics (label IMPORTED; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Flat line element in angular coordinates on a torus, after choosing a two-index carrier and reading the (miswritten) dispersion as a null condition.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

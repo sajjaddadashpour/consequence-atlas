@@ -1,0 +1,33 @@
+id: x.attempt.su5
+a:
+  field: physics
+  pattern: 'Open question x.attempt.gauge-unification-question: Do the SM gauge forces unify into one group?'
+  refs:
+  - x.attempt.gauge-unification-question
+b:
+  field: physics
+  pattern: 'Rival: Minimal SU(5) GUT (Georgi–Glashow). SM forces unify in SU(5); predicted proton lifetime ~1e30 yr, excluded; couplings fail to meet.'
+  refs:
+  - a.prog.su5
+connection: "Rival answer to x.attempt.gauge-unification-question. SM forces unify in SU(5); predicted proton lifetime ~1e30 yr, excluded; couplings fail to meet. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.gauge-unification-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.su5 holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.su5
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: exclusive
+rival_set: q.physics.gauge-unification
+rival_role: rival
+rivals:
+- x.attempt.gauge-unification-question
+- x.attempt.su5
+- x.attempt.so10
+- x.attempt.pati-salam
+- x.attempt.flipped-su5
+- x.attempt.susy-gut
+- x.attempt.f-theory-gut
+- x.attempt.gauge-unification-other

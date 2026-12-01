@@ -1,0 +1,21 @@
+id: a.test.audit-47
+kind: test-record
+title: 'PRR audit: A3/(√σ m) of order 10 on L=8,12,16 (values 20, 9.5, 12) as evidence of an O(1) coupling'
+statement: A3/(√σ m) of order 10 on L=8,12,16 (values 20, 9.5, 12) as evidence of an O(1) coupling
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label CONJECTURE; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Moves by a factor of two across three small volumes after the mass and tension have already been hand-rescaled. Does not test an interaction.'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

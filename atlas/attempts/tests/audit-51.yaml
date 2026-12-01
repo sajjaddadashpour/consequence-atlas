@@ -1,0 +1,21 @@
+id: a.test.audit-51
+kind: test-record
+title: 'PRR audit: Einstein equation “derived”; “topological ħ”; period-3 “stability-selected”; lattice “numerically …'
+statement: Einstein equation “derived”; “topological ħ”; period-3 “stability-selected”; lattice “numerically confirmed” ([429], [431])
+field: prr
+area: prr-scaffold-audit
+origin:
+  type: prr
+  by: grokshare conv.md scaffold
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: fails (label CONJECTURE; Pass-1 audit, not a locked numeric test)
+test:
+  lock: baseline.md §1 audit, 2026-11-10 (no numeric lock)
+  path: /workspace/physics/baseline.md
+  by: Physicist
+changes_if: 'Audit note: Each item fails or reduces as above. Remaining issues are not merely “selection and engineering inside existing rules.”'
+date: '2026-11-10'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

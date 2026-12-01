@@ -1,0 +1,22 @@
+id: a.test.p16-helicity-axion
+kind: test-record
+title: R-HELICITY and R-AXION gap routes
+statement: PRR fixes helicity (strong reading) and predicts an axion near 10 µeV, g ≈ 5e-12 GeV⁻¹.
+field: physics
+area: axions
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: R-HELICITY strong reading excluded (massive fermions), weak = Wigner; R-AXION excluded by RBF 1989 (~1.45e-13 at 10 µeV) unless in a mode-crossing hole
+test:
+  lock: LOCKED (gaps) 2026-11-11 00:58
+  path: /workspace/physics/misc/eval_gaps.py
+  by: Physicist
+changes_if: An axion signal at ~10 µeV in a haloscope mode-crossing hole.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- a.prog.pq-axion

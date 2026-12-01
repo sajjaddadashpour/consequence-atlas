@@ -1,0 +1,38 @@
+id: x.attempt.yilmaz
+a:
+  field: physics
+  pattern: 'Open question x.attempt.classical-gravity-unification-question: Which classical (pre-quantum-gravity) theory of gravity, or gravity–EM unification, is right?'
+  refs:
+  - x.attempt.classical-gravity-unification-question
+b:
+  field: physics
+  pattern: 'Rival: Yilmaz theory of gravitation. Alternative field equations with no black holes; shown not to reproduce Newtonian N-body limit.'
+  refs:
+  - a.prog.yilmaz
+connection: "Rival answer to x.attempt.classical-gravity-unification-question. Alternative field equations with no black holes; shown not to reproduce Newtonian N-body limit. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.classical-gravity-unification-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.yilmaz holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.yilmaz
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED. Fringe proposal (not peer-reviewed or rejected by mainstream review); listed so the atlas is complete.'
+relation: exclusive
+rival_set: q.physics.classical-gravity-unification
+rival_role: rival
+rivals:
+- x.attempt.classical-gravity-unification-question
+- x.attempt.kaluza-klein
+- x.attempt.einstein-uft
+- x.attempt.weyl-1918
+- x.attempt.eddington
+- x.attempt.ngt
+- x.attempt.whitehead
+- x.attempt.yilmaz
+- x.attempt.nordstrom
+- x.attempt.le-sage
+- x.attempt.einstein-cartan
+- x.attempt.teleparallel
+- x.attempt.classical-gravity-unification-other

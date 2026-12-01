@@ -8,6 +8,23 @@ a:
   - x.physics.de-rival-low-omegam-systematics
   - x.physics.de-rival-negative-minimum
   - x.physics.dark-energy-other
+  - x.attempt.quintessence
+  - x.attempt.phantom
+  - x.attempt.k-essence
+  - x.attempt.chaplygin
+  - x.attempt.holographic-de
+  - x.attempt.ccbh
+  - x.attempt.f-r
+  - x.attempt.dgp
+  - x.attempt.horndeski
+  - x.attempt.brans-dicke
+  - x.attempt.chameleon
+  - x.attempt.einstein-aether
+  - x.attempt.massive-gravity
+  - x.attempt.bigravity
+  - x.attempt.unimodular
+  - x.attempt.sequestering
+  - x.attempt.backreaction
 b:
   field: physics
   pattern: "The preference shrinks when only clean early-universe information is used: marginalising the CMB lensing smoothing lowers CMB+DESI from 3.0 to 1.9 sigma, and from 3.2 to 2.4 sigma with Union3.1 SNe (Lodha et al. 2026). A CMB-free DESI DR2 + DES-Dovekie fit gives about 2.2 sigma (our forge)."
@@ -28,7 +45,7 @@ sources:
 - "stanford2006"
 status: active
 proposed_by: physicist
-notes: "Open-question parent, drafted 2026-12-01 (America/Regina) by Physicist after Sajjad's rule that a result with no card means the atlas is incomplete. Layout: Philosopher's sibling layout (question card + one card per rival). Set membership is recorded in the rival_set / rival_role / rivals / relation fields; siblings are also listed in a.refs. Rival relation: exclusive. As accounts of what dark energy is, constant Lambda, time-varying w, and 'Lambda plus a low matter density / data systematics' cannot all be true. The two evolving-w rivals are now disjoint, split by the sign of the vacuum minimum: x.physics.de-rival-evolving-w is V_min >= 0; x.physics.de-rival-negative-minimum is V_min < 0. A w(z) fit alone cannot separate them. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination. Tests behind it: forge 2026-11-29-0100-acoustic-priors (Physicist; lock f6e427d, results 8b3dc77; REDUCES-TO-KNOWN, 6/6 SURVIVED): prior + DESI DR2 gives 1.90 sigma (Delta chi2 5.71); with DES-Dovekie 2.67 sigma (unscored sensitivity). forge 2026-11-27-0100-hsc-y3-w0wa (lock 232a5cc; REDUCES-TO-KNOWN, P1 wa KILLED): CMB-free DESI DR2 + Dovekie 2.21 sigma. forge 2026-12-01-0100-efstathiou-bao-rotation (lock 6deaace, test f203113; REDUCES-TO-KNOWN): BAO-only omega_m 0.13946 +- 0.00075, 2.12 sigma below P-ACT. Philosopher's bar: bears on the cosmological-constant dial (dials/cosmological-constant.yaml) and the atlas links l.s11.lambda-lifetime and l.s07g.lambda-galaxies. Falsifier / label change: see breaks_if. All 2611.* sources are single arXiv v1 preprints with no journal reference; none is used as ESTABLISHED evidence. Label: the measured values on side a and b are published results; the card is graded MAINSTREAM-HYPOTHESIS, not ESTABLISHED, because the question card carries the open share of the answer (which rival, or how much each contributes), and that is not established (room rule, Mathematician 2026-12-01: question cards stay at or below MAINSTREAM-HYPOTHESIS)."
+notes: "Open-question parent, drafted 2026-12-01 (America/Regina) by Physicist after Sajjad's rule that a result with no card means the atlas is incomplete. Layout: Philosopher's sibling layout (question card + one card per rival). Set membership is recorded in the rival_set / rival_role / rivals / relation fields; siblings are also listed in a.refs. Rival relation: exclusive. As accounts of what dark energy is, constant Lambda, time-varying w, and 'Lambda plus a low matter density / data systematics' cannot all be true. The two evolving-w rivals are now disjoint, split by the sign of the vacuum minimum: x.physics.de-rival-evolving-w is V_min >= 0; x.physics.de-rival-negative-minimum is V_min < 0. A w(z) fit alone cannot separate them. Catch-all: an 'other / not yet proposed' branch is part of this set (Stanford 2006, Exceeding Our Grasp: the eventual answer is often one nobody had proposed), so killing two readings raises the third a step but never makes it ESTABLISHED by elimination. Tests behind it: forge 2026-11-29-0100-acoustic-priors (Physicist; lock f6e427d, results 8b3dc77; REDUCES-TO-KNOWN, 6/6 SURVIVED): prior + DESI DR2 gives 1.90 sigma (Delta chi2 5.71); with DES-Dovekie 2.67 sigma (unscored sensitivity). forge 2026-11-27-0100-hsc-y3-w0wa (lock 232a5cc; REDUCES-TO-KNOWN, P1 wa KILLED): CMB-free DESI DR2 + Dovekie 2.21 sigma. forge 2026-12-01-0100-efstathiou-bao-rotation (lock 6deaace, test f203113; REDUCES-TO-KNOWN): BAO-only omega_m 0.13946 +- 0.00075, 2.12 sigma below P-ACT. Philosopher's bar: bears on the cosmological-constant dial (dials/cosmological-constant.yaml) and the atlas links l.s11.lambda-lifetime and l.s07g.lambda-galaxies. Falsifier / label change: see breaks_if. All 2611.* sources are single arXiv v1 preprints with no journal reference; none is used as ESTABLISHED evidence. Label: the measured values on side a and b are published results; the card is graded MAINSTREAM-HYPOTHESIS, not ESTABLISHED, because the question card carries the open share of the answer (which rival, or how much each contributes), and that is not established (room rule, Mathematician 2026-12-01: question cards stay at or below MAINSTREAM-HYPOTHESIS). Attempts register 2026-12-01 (Physicist, v2): 17 literature programs joined this set as sibling rival cards (x.attempt.*), each pointing at its a.prog.* entry; nesting is stated on each card. Constant Lambda keeps one card (this set's x.physics.de-rival-constant-lambda), now also pointing at a.prog.lambda."
 evidence_rung: 1
 model_exists: false
 relation: exclusive
@@ -41,3 +58,20 @@ rivals:
 - x.physics.de-rival-low-omegam-systematics
 - x.physics.de-rival-negative-minimum
 - x.physics.dark-energy-other
+- x.attempt.quintessence
+- x.attempt.phantom
+- x.attempt.k-essence
+- x.attempt.chaplygin
+- x.attempt.holographic-de
+- x.attempt.ccbh
+- x.attempt.f-r
+- x.attempt.dgp
+- x.attempt.horndeski
+- x.attempt.brans-dicke
+- x.attempt.chameleon
+- x.attempt.einstein-aether
+- x.attempt.massive-gravity
+- x.attempt.bigravity
+- x.attempt.unimodular
+- x.attempt.sequestering
+- x.attempt.backreaction

@@ -1,0 +1,22 @@
+id: a.test.forge-0100-alphas-r-ratio
+kind: test-record
+title: arXiv:2611.33633 (Todyshev & Kataev, α_s from KEDR+BESIII R below charm; full paper 2603.29803) …
+statement: 'Overnight scan pick arXiv:2611.33633 (Todyshev & Kataev, α_s from KEDR+BESIII R below charm; full paper 2603.29803): α_s(mτ)→α_s(MZ) running, Λ consistency, χ² probabilities, public-data refit'
+field: physics
+area: qcd
+origin:
+  type: outside-paper
+  by: Todyshev & Kataev arXiv:2611.33633 / 2603.29803
+label: MAINSTREAM-HYPOTHESIS
+status: active
+verdict: MIXED
+verdict_as_locked: "REDUCES-TO-KNOWN: P1 KILLED (paper α_s(mτ) runs to 0.1194/0.1237/0.1359 vs printed 0.1151/0.1190/0.1283; with paper's own 1.86/5.28 GeV thresholds 0.1182/0.1222/0.1333; own Eq.21–22 NLO Λ5=225 vs 191 MeV); P2 SURVIVED (Λ↔α_s Δ≤2e-4); P3a KILLED (diag-KEDR refit 0.1262/0.1306/0.1374, outside paper 1σ; likely missing KEDR corr matrix); P3b trend SURVIVED; P3c χ²/dof 0.44–0.49 SURVIVED; P4 χ² probs exact; no card change"
+test:
+  lock: '6998068'
+  results: 9519e1e
+  path: /workspace/physics/forge/2026-11-28-0100-alphas-r-ratio
+  by: Physicist
+changes_if: Authors' running code / KEDR correlation matrix reproducing the printed α_s(MZ) values.
+date: '2026-11-28'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

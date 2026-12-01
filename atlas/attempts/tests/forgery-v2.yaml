@@ -1,0 +1,30 @@
+id: a.test.forgery-v2
+kind: test-record
+title: 'Forgery v2: long-reach rules and DNA vs register'
+statement: Long-reach rules catch careful fakes; DNA catches wrong fathers; honest registers disagree with DNA ≥30%.
+field: history
+area: archive-recoverability
+origin:
+  type: room-proposal
+  by: room
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: F6 MIXED (K=32 fails); F7 KILLED; F8 KILLED; F9 SURVIVED (0.385)
+quoting_rules:
+- Quote F7 on any card as 'KILLED by the locked rule; positive lift, CI overlaps 0.05', never as 'proven below 5%'.
+key_numbers:
+- brother drop 0.188 (K=16), 0.149 (K=20), 0.041 (K=32)
+- F9 0.385 [0.360, 0.411] (theory 0.370)
+test:
+  lock: 5a55419
+  results: 5ee7320
+  path: /workspace/physics/forgery-v2
+  by: Physicist
+changes_if: Real parish/DNA pairs (Larmuseau-type) replacing simulated trees.
+related_pending:
+- 'Biologist: x.biology.dna-witness-floor'
+- 'Historian: forgery cards'
+- x.hist.forgery-detection-channels (Historian draft, q.hist.forgery-detection-channels)
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

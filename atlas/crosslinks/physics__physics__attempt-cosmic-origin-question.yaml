@@ -1,0 +1,63 @@
+id: x.attempt.cosmic-origin-question
+a:
+  field: physics
+  pattern: "Open question (attempts register group 'origin'): Why is there a universe / what came 'before' the big bang?"
+  refs:
+  - x.attempt.hartle-hawking
+  - x.attempt.vilenkin-tunneling
+  - x.attempt.tryon
+  - x.attempt.lqc-bounce
+  - x.attempt.cyclic
+  - x.attempt.emergent-universe
+  - x.attempt.ccc
+  - x.attempt.cpt-universe
+  - x.attempt.steady-state
+  - x.attempt.qssc
+  - x.attempt.tired-light
+  - x.attempt.plasma-cosmology
+  - x.attempt.electric-universe
+  - x.attempt.milne
+  - x.attempt.cosmic-origin-other
+b:
+  field: physics
+  pattern: 'Evidence and constraints any answer must meet: Past hypothesis (low-entropy initial state); Carroll–Chen spontaneous-inflation arrow of time; Weyl curvature hypothesis (Penrose); Simulation hypothesis; It from bit / participatory universe (Wheeler).'
+  refs:
+  - a.prog.past-hypothesis
+  - a.prog.arrow-of-time
+  - a.prog.weyl-curvature
+  - a.prog.simulation
+  - a.prog.it-from-bit
+connection: "Open question: Why is there a universe / what came 'before' the big bang? Named rivals are sibling cards: x.attempt.hartle-hawking, x.attempt.vilenkin-tunneling, x.attempt.tryon, x.attempt.lqc-bounce, x.attempt.cyclic, x.attempt.emergent-universe, x.attempt.ccc, x.attempt.cpt-universe, x.attempt.steady-state, x.attempt.qssc, x.attempt.tired-light, x.attempt.plasma-cosmology, x.attempt.electric-universe, x.attempt.milne. Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.cosmic-origin-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. Deciding observation: Mostly NOT-TESTABLE-YET; partial discriminators: CMB low-ℓ anomalies, circles in the CMB (CCC), primordial GW spectrum, spatial curvature sign."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: The card claims only that the question is open and that the named rivals are live or recorded answers. It is retired, not broken, when one rival reaches decisive evidence on its own positive data; it breaks if the question is shown to be ill-posed (the phenomenon it asks about is an artefact).
+sources:
+- reg.past-hypothesis
+- reg.past-hypothesis
+- reg.weyl-curvature
+- reg.simulation
+- stanford2006
+status: active
+proposed_by: physicist
+notes: Question card of the attempts register (Physicist, 2026-12-01 v2), expressed in Mathematician's rival-set schema (9cadb2e). Members point at atlas/attempts/programs/*.yaml via b.refs; verdicts and checked sources live there. Question cards stay at or below MAINSTREAM-HYPOTHESIS (room rule).
+relation: exclusive
+rival_set: q.physics.cosmic-origin
+rival_role: question
+rivals:
+- x.attempt.cosmic-origin-question
+- x.attempt.hartle-hawking
+- x.attempt.vilenkin-tunneling
+- x.attempt.tryon
+- x.attempt.lqc-bounce
+- x.attempt.cyclic
+- x.attempt.emergent-universe
+- x.attempt.ccc
+- x.attempt.cpt-universe
+- x.attempt.steady-state
+- x.attempt.qssc
+- x.attempt.tired-light
+- x.attempt.plasma-cosmology
+- x.attempt.electric-universe
+- x.attempt.milne
+- x.attempt.cosmic-origin-other

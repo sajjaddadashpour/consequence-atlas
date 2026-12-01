@@ -1,0 +1,23 @@
+id: a.test.p10-photon-region
+kind: test-record
+title: Photon/light routes L1–L12
+statement: PRR's alphabet and mirroring constrain photons (1 bit/photon, opposite-only pairs, one-sided hops, ...).
+field: physics
+area: photons
+origin:
+  type: prr
+  by: PRR rebuild
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: 'Excluded: L1 strong, L9b, L6 strong. Reduces-to-known: L1 weak, L3, L4, L6, L7, L12. Untestable: L2, L8, L9a, L10/L11. Not forced: L5, L9c. No survivor'
+key_numbers:
+- 2.05 bits/photon measured (OAM d=7, Mirhosseini 2015) vs 1-bit cap
+- GRB 090510 attenuation e^(−1.94e25) under L9b
+test:
+  lock: LOCKED_PHOTON.md 2026-11-10 23:36:38
+  path: /workspace/physics/eval_photon.py
+  by: Physicist
+changes_if: A photon-level measurement violating standard QED that matches an untestable route (L2, L8, L9a, L10/L11).
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."

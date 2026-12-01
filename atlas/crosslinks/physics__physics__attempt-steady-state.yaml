@@ -1,0 +1,41 @@
+id: x.attempt.steady-state
+a:
+  field: physics
+  pattern: "Open question x.attempt.cosmic-origin-question: Why is there a universe / what came 'before' the big bang?"
+  refs:
+  - x.attempt.cosmic-origin-question
+b:
+  field: physics
+  pattern: 'Rival: Steady-state cosmology. Continuous creation keeps density constant; killed by the CMB and source evolution.'
+  refs:
+  - a.prog.steady-state
+connection: "Rival answer to x.attempt.cosmic-origin-question. Continuous creation keeps density constant; killed by the CMB and source evolution. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.cosmic-origin-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.steady-state holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: A replicated result reversing the evidence named in b.pattern would reopen it (never straight to ESTABLISHED).
+sources:
+- reg.steady-state
+status: active
+proposed_by: physicist
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: KILLED.'
+relation: exclusive
+rival_set: q.physics.cosmic-origin
+rival_role: rival
+rivals:
+- x.attempt.cosmic-origin-question
+- x.attempt.hartle-hawking
+- x.attempt.vilenkin-tunneling
+- x.attempt.tryon
+- x.attempt.lqc-bounce
+- x.attempt.cyclic
+- x.attempt.emergent-universe
+- x.attempt.ccc
+- x.attempt.cpt-universe
+- x.attempt.steady-state
+- x.attempt.qssc
+- x.attempt.tired-light
+- x.attempt.plasma-cosmology
+- x.attempt.electric-universe
+- x.attempt.milne
+- x.attempt.cosmic-origin-other

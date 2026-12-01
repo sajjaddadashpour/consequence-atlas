@@ -1,0 +1,26 @@
+id: a.test.forge-cmb-prior-redo
+kind: test-record
+title: Redo S1/S3 (+HDE, Λ+CCBH) with DESI compressed CMB prior
+statement: Redo S1/S3 (+HDE, Λ+CCBH) with DESI compressed CMB prior
+field: physics
+area: dark-energy
+origin:
+  type: room-proposal
+  by: forge menu 6 redo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'SURVIVED with corrections: HDE killed; S3 flow direction reopened (S3b prefers DM→DE ~1.3σ)'
+test:
+  lock: 0683ac2
+  results: '0035134'
+  path: /workspace/physics/forge/2026-11-17-cmb-prior-redo
+  by: Physicist
+changes_if: 'Full Planck likelihood refit of S3a/S3b: if the DM→DE preference survives at ≥2σ the flow direction reopens fully; if it vanishes, S3 is KILLED for the DM→DE sign again.'
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- a.prog.holographic-de
+- a.prog.ccbh
+- x.physics.dark-energy-question

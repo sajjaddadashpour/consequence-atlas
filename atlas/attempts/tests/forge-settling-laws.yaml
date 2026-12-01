@@ -1,0 +1,24 @@
+id: a.test.forge-settling-laws
+kind: test-record
+title: Settling laws (creation as an ongoing bombardment that settles)
+statement: 'Settling laws (creation as an ongoing bombardment that settles): α and μ with decaying drift, power law / exponential'
+field: physics
+area: varying-constants
+origin:
+  type: sajjad
+  by: 'Sajjad: creation as an ongoing bombardment that settles'
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: SURVIVED as a family, REDUCES-TO-KNOWN (Damour–Polyakov least coupling); needs n > 1.30 (α) / 1.17 (μ); CMB shift ≤ 1.3e−6; atlas entry trivially before BBN
+test:
+  lock: 69a4af0
+  results: 53ea398
+  path: /workspace/physics/forge/2026-11-17-settling-laws
+  by: Physicist
+changes_if: A detected α or μ drift with power index n below 1.30 (α) / 1.17 (μ) kills the family; a paired BBN (~1e-3) and CMB (~1e-5) α measurement separates power-law from step-like settling.
+date: '2026-11-17'
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+related:
+- a.prog.varying-constants

@@ -1,0 +1,21 @@
+id: a.test.align-v1
+kind: test-record
+title: Alignment checker v1
+statement: A checker that watches an SI's influence on humans (R1–R3) preserves autonomy and diversity.
+field: computing
+area: ai-alignment
+origin:
+  type: sajjad
+  by: 'Sajjad: SI/human checker'
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: P1 MIXED (autonomy reduced, diversity not); P2 KILLED as written
+test:
+  lock: e146b75
+  results: e1fe9f9
+  path: /workspace/physics/alignment-checker
+  by: Physicist
+changes_if: A checker arm reducing Diversity_H ratio ≤0.85.
+proposed_by: Physicist (attempts backfill 2026-12-01)
+notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
