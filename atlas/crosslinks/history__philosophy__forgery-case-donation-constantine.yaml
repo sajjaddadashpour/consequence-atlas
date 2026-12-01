@@ -1,0 +1,28 @@
+id: x.hist.forgery-case-donation-constantine
+a:
+  field: history
+  pattern: "A documented exposure of a forged medieval privilege: Lorenzo Valla, De falso credita et ementita Constantini donatione, composed in April/May 1440 (Setz 1976, p. 11), argued that the Constitutum Constantini was a later fiction, using the document's Latin usage and titles (among other arguments). Nicholas of Cusa had already judged it apocryphal at the Council of Basel, some seven years earlier (Setz; Coleman). Reginald Pecock later reached the same result independently, and is not an earlier source."
+b:
+  field: philosophy
+  pattern: "Philological source criticism: a text claimed for the fourth century is tested against the Latin usage and official titles actually in use in that age, a standard the forger did not get to rewrite."
+connection: "Case finding only; not a member of q.hist.forgery-detection-channels. Label ESTABLISHED covers the documented exposure facts, not any general claim that internal-anachronism checks catch forgeries. Wolfram Setz, in the 1976 MGH critical edition (opened: Lorenzo Valla, De falso credita et ementita Constantini donatione, Hermann Böhlaus Nachfolger, Weimar, 1976, Quellen zur Geistesgeschichte des Mittelalters 10), dates the work to April/May 1440: internal references fix a window around late 1439 to mid-1440, and Valla's letter to Giovanni Tortelli of 25 May 1440 already calls the work recently written, 'proxime composui' (Setz, pp. 10-11; Valla was then in the service of Alfonso of Aragon and Sicily, Setz, p. 9). Christopher B. Coleman's 1922 Yale edition (opened; Latin text and English translation, based on Vat. lat. 5314, dated 7 December 1451) likewise places the work in 1440, when Valla was Alfonso's secretary (Coleman, p. 4). In the treatise itself, Valla argues from usage and titles. He asks whether the 'barbarous way of talking' does not show that the text was composed later than Constantine's age, citing constructions such as 'decernimus quod ... uti debeant' for classical 'decernimus ut utantur' (Coleman, p. 121). He also attacks official vocabulary: 'Whoever heard of satraps being mentioned in the councils of the Romans? I do not remember ever to have read of any Roman satrap being mentioned, or even of a satrap in any of the Roman provinces' (Coleman, p. 85); and he notes that the text calls the Roman pontiff 'Pope,' 'although that word had not yet begun to be applied to him as a distinctive title' (Coleman, p. 121). Bowersock's I Tatti Renaissance Library translation (Harvard University Press, 2007, ISBN 9780674025332; Open Library and publisher records checked) is the current standard edition based on Setz; the volume itself was not opened, so no Bowersock page numbers are used. Earlier doubts: Setz (p. 8, opened) reports that Nicholas of Cusa, in De concordantia catholica, had already told the Council of Basel that the Constitutum was a 'dictamen apocryphum' and a 'conficta scriptura', and that Valla probably knew those arguments. Coleman (p. 3) places Cusa's treatment some seven years before Valla's 1440 treatise. A Cusa edition was not opened this session, so the conventional presentation date 1433 is not independently confirmed here and is not relied on as a page citation. Reginald Pecock, in The Repressor of Over Much Blaming of the Clergy, also argued that the Donation was fabulous (Churchill Babington's 1860 Rolls Series edition, opened; the discussion occupies pp. 350-366 in that edition, per the editor's summary). Babington dates composition in or about 1449 and public appearance at least five or six years later, and states that Pecock and Valla reached the same result independently. Pecock is therefore not an earlier doubt than Valla, and is cited only as a later independent critique, not as a predecessor. The channel Valla used is an internal-consistency check against period Latin and titles. A more careful forger who wrote fourth-century usage and avoided those titles would not have been caught by this channel (a limit of the channel, not a general law; see x.hist.forgery-careless-vs-careful, CONJECTURE, simulation only). This card does not claim that the Habsburg toy runs are confirmed by the case; that link remains ANALOGY-ONLY on the careless-vs-careful card. x.chemistry.vinland-map-anatase is a parallel case that uses a material, not a linguistic, anachronism."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+breaks_if: "A genuine fourth-century official text of the Constitutum Constantini is produced, or Valla's treatise is shown not to be his, or not to argue from the document's later Latin usage and titles."
+sources:
+- setz1976-valla-donation
+- coleman1922-valla-donation
+- bowersock2007-valla-donation
+- babington1860-pecock-repressor
+status: active
+proposed_by: historian
+notes: "Case card, drafted 2026-12-01 (America/Regina) by Historian; local only, no commit, push or PR. Sits beside q.hist.forgery-detection-channels, not in it. ESTABLISHED is limited to the documented exposure: Valla's 1440 treatise arguing from Latin usage and titles, with Cusa as an earlier critic at Basel and Pecock as a later independent one. The conventional 1433 date for Cusa's De concordantia catholica was not confirmed from a Cusa edition opened this session (Coleman: some seven years before 1440; Setz: at Basel). Pecock is not earlier than Valla (Babington: composing c. 1449). Bowersock 2007 was not opened; ISBN and publisher were checked, no pages cited. No general catch-rate claim."
+evidence_rung: 1
+model_exists: false
+related:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-independent-copy
+- x.hist.forgery-careless-vs-careful
+- x.philosophy.independent-witnesses
+- x.chemistry.vinland-map-anatase
