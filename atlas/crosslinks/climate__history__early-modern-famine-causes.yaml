@@ -1,0 +1,52 @@
+id: x.hist.early-modern-famine-causes
+a:
+  field: climate
+  pattern: Several climate and environmental forcings have been proposed as causes of subsistence
+    crises in early modern Europe (circa 1500–1800), including El Niño / ENSO teleconnections
+    and volcanic sulfate cooling.
+b:
+  field: history
+  pattern: Early modern Europe saw repeated famines. The open question is which forcings,
+    and which social conditions, caused onset and duration, and how much each contributed.
+    The named climate rivals can act in the same century and are not mutually exclusive.
+connection: 'Open-question parent for the causes of early-modern European famine. Rival explanations
+  are kept side by side; relation is combinable. Named rivals: x.hist.enso-central-europe-onset
+  (ENSO / El Niño, Esmaili et al. 2026); and the atlas''s existing volcano-to-famine cards
+  x.hist.tambora-1815, x.hist.samalas-1257, and x.hist.lalia-536. A duration-and-markets pathway
+  under ENSO is a separate card, x.hist.enso-famine-duration-markets, not a rival cause. Warfare
+  and other social causes are named by Esmaili et al. as able to explain some famines; those
+  supporting works were not opened for this draft, so they are not given their own sourced
+  cards and remain under the other branch until they are. The other branch is x.hist.early-modern-famine-causes-other.
+  A deciding test would ask how much of a given crisis is accounted for by ENSO, by volcanic
+  forcing, and by social conditions together, not which single cause is ''the'' cause. Killing
+  one rival does not confirm another, and does not promote a survivor to ESTABLISHED by elimination.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: An independent synthesis shows that early-modern European famines have a single
+  cause whose rivals' breaks_if tests all succeed and whose own confirmation does not depend
+  on eliminating alternatives; or the documentary famine record for 1500–1800 is shown to
+  be too sparse or circular for any causal attribution. Closing the question by ruling out
+  named rivals alone is not allowed while the other branch remains.
+sources:
+- esmaili2026-enso-famine
+status: contested
+proposed_by: historian
+notes: Open-question parent, drafted 2026-12-01 (America/Regina) by Historian, then updated
+  the same day to the agreed rival-set fields (relation, rival_set, rival_role, rivals) and
+  an explicit other branch. Label MAINSTREAM-HYPOTHESIS applies to the claim that famines
+  occurred in this period and that multiple causes are live in the literature; it does not
+  endorse a cause. Existing volcano cards are listed as members; they will need the same rival_set
+  block added if this set is merged. Schema extension in schema-extension/.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.early-modern-famine-causes
+rival_role: question
+rivals:
+- x.hist.early-modern-famine-causes
+- x.hist.enso-central-europe-onset
+- x.hist.tambora-1815
+- x.hist.samalas-1257
+- x.hist.lalia-536
+- x.hist.early-modern-famine-causes-other

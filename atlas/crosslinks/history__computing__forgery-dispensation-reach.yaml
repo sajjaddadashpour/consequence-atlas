@@ -1,0 +1,75 @@
+id: x.hist.forgery-dispensation-reach
+a:
+  field: computing
+  pattern: 'Long-reach consistency rules added in forgery v2: dispensation kinship degrees
+    (dispA / dispB / dispC) and a two-generation age chain, on top of v1''s one-step rules.'
+b:
+  field: history
+  pattern: Canonical-degree dispensations in the Habsburg marriage file, used as constraints
+    that can reach one step further than local birth and marriage rules. In forgery v2, dispensations
+    caught a share 0.030 [0.004, 0.066] of careful (r = 1) parent swaps (kind V) that every
+    local rule missed, always through a constraint at radius exactly 2 (53 of 53 long-reach
+    catches). A forger who checks two steps out evaded them completely (catch 0.000 at r ≥
+    2 for every kind).
+  refs:
+  - x.hist.forgery-careless-vs-careful
+  - x.biology.forgery-dna-witness
+connection: 'Simulation, forgery v2 (LOCK 5a55419; RESULTS 5ee7320; F7 quoting rule 3dbb83d;
+  docs/forge/forgery-v2/RESULTS.md, scored 2026-11-29, F7 quoting note 2026-11-30, America/Regina;
+  seeds 60–79). Prediction F7 (dispC raises r = 1 rules-only catch of topological fakes by
+  at least 0.05, with lower bound above 0; kind I stays 0) is quoted exactly as required:
+  ''KILLED by the locked rule; positive lift, CI overlaps 0.05''. Never quote it as ''proven
+  below 5%''. Kind I and invented marriages stay at 0 (DERIVED: dispensations do not touch
+  date fakes or invented marriages). The age chain caught no careful re-dating (F8 KILLED,
+  0.000 on 680 kind-I fakes). Sparse constraints: 8 dispensation rows, of which 4 have fully
+  recorded ancestor slots; m032 is unreachable. DNA, parentage exclusion, brother-as-father
+  slip-through, and honest-register mismatch are not on this card. They belong to Biologist''s
+  card x.biology.dna-witness-floor (branch biologist/gap-cards-2026-12-01, commit ecc263a).
+  Member of rival set q.hist.forgery-detection-channels (relation: combinable; open question
+  x.hist.forgery-detection-channels; other branch x.hist.forgery-detection-channels-other).'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A later lock with a denser, pre-registered dispensation or long-reach age layer
+  catches careful parent swaps at a rate whose confidence interval lies entirely above the
+  locked 0.05 bar, or catches careful date fakes that v2's chain missed. If every long-reach
+  catch in a rerun sits at radius 1 or at radius greater than 2, the 'exactly one extra step'
+  reading would not hold.
+sources:
+- forgery-v2-lock-5a55419
+- forgery-v2-results-5ee7320
+- forgery-v2-note-3dbb83d
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Physicist''s
+  promised fact sheet with exact quoting rules was not present under /workspace/physics (or
+  /workspace/historian) when these drafts were written on 2026-12-01 (America/Regina). Numbers
+  and quoting wording below are taken from the RESULTS.md files and post-results notes on
+  disk, with lock and results commit hashes. Conditions: toy, 72 persons, N = 14, 94,906 rows;
+  kind V r = 1 had 1,780 forgeries / 89 targets. F7 increment 0.030 [0.004, 0.066] is real
+  and above zero, but below the locked 0.05 threshold; CI overlaps 0.05 (Mathematician, RESULTS
+  post-note, 3dbb83d). dispA (2 rows) and dispB (6 rows) were locked as descriptive only and
+  are underpowered. Historian leads recorded in RESULTS, not findings: m019 notes had glossed
+  ''children of sisters'' as first cousins (tree and source: first cousins once removed);
+  m022 is 4th-degree kin in the tree but was stored as not_applicable_no_known_kinship. Dispensation
+  rows themselves live in /workspace/historian/habsburg-pedigree/dispensations_supplement.csv
+  and dispensations_supplement_notes.md. Updated 2026-12-01 (America/Regina) with the agreed
+  rival-set fields (relation, rival_set, rival_role, rivals) and a link to the explicit other
+  branch. Eliminating siblings never promotes this card to ESTABLISHED by elimination.'
+evidence_rung: 0
+model_exists: true
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: rival
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other
+model_refs:
+- forgery-v2-lock-5a55419
+- forgery-v2-results-5ee7320
+- forgery-v2-note-3dbb83d

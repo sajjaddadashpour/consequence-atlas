@@ -1,0 +1,39 @@
+id: x.hist.enso-famine-duration-markets
+a:
+  field: climate
+  pattern: Positive ENSO anomalies that are statistically associated with famine onset mainly
+    in central Europe, not in every European region in Esmaili et al. 2026's nine-region panel.
+b:
+  field: history
+  pattern: El Niño events reduced the likelihood of an ongoing famine ending by 24% in all
+    nine European regions with data (Esmaili et al. 2026). Grain prices also rose after positive
+    ENSO anomalies in regions without a clear teleconnection or harvest deficit.
+  refs:
+  - x.hist.enso-central-europe-onset
+connection: 'A separate hypothesis from the central-European onset pathway. Esmaili et al.
+  2026 posit that duration effects outside the teleconnected core reflect early modern grain-market
+  integration: a central European deficit could restrict ordinary exports, create reverse
+  demand, and encourage hoarding or speculation. They support this with price co-movements,
+  not with observed inter-regional trade volumes, which they say are not available for the
+  period. This card is that market-transmission hypothesis, not the onset result.'
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: The 24% reduction in the chance that an ongoing famine ends is not recovered in
+  an independent duration model, or is confined to the teleconnected central-European region.
+  Price rises after ENSO shocks disappear once local harvests, war, or volcanic forcing are
+  controlled, or trade-volume evidence shows no movement of grain from or toward central Europe
+  in those years.
+sources:
+- esmaili2026-enso-famine
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Split from the
+  onset card because the authors themselves distinguish a direct teleconnection pathway (onset
+  in central Europe) from a hypothesized market-mediated pathway (duration and prices more
+  widely). Label CONJECTURE: the duration statistic is from one paper, and the trade interpretation
+  is explicitly not observed in flows. Same source verification as x.hist.enso-central-europe-onset.  Related
+  to q.hist.early-modern-famine-causes as an ENSO duration pathway, not as a rival cause.
+  Not a member of that rival set.'
+evidence_rung: 1
+model_exists: false
+status: active
+proposed_by: historian

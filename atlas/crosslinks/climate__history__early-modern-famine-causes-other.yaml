@@ -1,0 +1,42 @@
+id: x.hist.early-modern-famine-causes-other
+a:
+  field: climate
+  pattern: Forcings and social mechanisms not yet given their own sourced cards in this set,
+    including causes not yet proposed and causes named in the literature but not opened for
+    this draft (for example warfare, as mentioned by Esmaili et al. 2026).
+b:
+  field: history
+  pattern: An early-modern European famine, or the period's famine pattern, may be explained
+    by something other than the named rivals (ENSO; Tambora 1815; Samalas 1257; the Late Antique
+    Little Ice Age cluster).
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.early-modern-famine-causes
+  (relation: combinable). This branch is required so that eliminating the named climate rivals
+  cannot promote a survivor to ESTABLISHED by elimination. It also holds explanations that
+  are already named in passing but were not independently sourced here.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced explanation is written up as its own rival card with
+  sources and a breaks_if test; this residual other branch still remains for whatever has
+  not yet been proposed. Failure of the named rivals does not kill this branch.
+sources:
+- esmaili2026-enso-famine
+status: contested
+proposed_by: historian
+notes: Catch-all branch, drafted 2026-12-01 (America/Regina) by Historian, following the agreed
+  rule that every rival set carries an 'other / not yet proposed' member. No new historical
+  claim is made here. esmaili2026-enso-famine is cited only for the warfare example the paper
+  mentions in passing, which is held on this residual branch rather than opened as its own
+  rival.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.early-modern-famine-causes
+rival_role: other
+rivals:
+- x.hist.early-modern-famine-causes
+- x.hist.enso-central-europe-onset
+- x.hist.tambora-1815
+- x.hist.samalas-1257
+- x.hist.lalia-536
+- x.hist.early-modern-famine-causes-other

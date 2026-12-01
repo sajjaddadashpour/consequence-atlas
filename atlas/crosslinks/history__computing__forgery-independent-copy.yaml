@@ -1,0 +1,63 @@
+id: x.hist.forgery-independent-copy
+a:
+  field: computing
+  pattern: An independent second copy of the archive, whose survival is set by an ASSUMED
+    half-life, used as a detection channel outside the archive's own consistency rules.
+b:
+  field: history
+  pattern: 'The channel that still catches a careful (r = 1) fake of kinds I and II in forgery
+    v1, once in-archive rules give catch 0. Headline catch including the copy, at r = 1: kind
+    I 0.537 [0.500, 0.572]; IIa 0.733 [0.702, 0.763]; IIb 0.687 [0.626, 0.744]. For kind I
+    the copy-only rate runs 0.27–0.73 across T = 260–1042.'
+  refs:
+  - x.hist.forgery-careless-vs-careful
+connection: 'Simulation, same forgery v1 run (LOCK 888e41e; RESULTS 0969da4; quoting rules
+  8994b97; docs/forge/forgery-v1/RESULTS.md). Observed copy-channel catch agreed with the
+  analytic probability (e.g. kind I T = 521: 0.537 observed / 0.516 analytic). Quoting rule
+  from the post-results note (Philosopher, commit 8994b97): copy-layer catch rates are conditional
+  on the ASSUMED half-life and independence of the copy; quote as ''if an independent copy
+  survives, careful fakes are caught at about this rate''. The copy layer was not re-run in
+  v2 (v1 numbers stand). DNA, parentage exclusion, brother-as-father slip-through, and honest-register
+  mismatch are not on this card. They belong to Biologist''s card x.biology.dna-witness-floor
+  (branch biologist/gap-cards-2026-12-01, commit ecc263a). Member of rival set q.hist.forgery-detection-channels
+  (relation: combinable; open question x.hist.forgery-detection-channels; other branch x.hist.forgery-detection-channels-other).'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A locked rerun in which the second copy is not independent of the forged archive,
+  or in which the half-life is replaced by a measured survival function, drives careful catch
+  to near zero even when a copy exists, or shows that no independent copy channel is available
+  for the record class being tested.
+sources:
+- forgery-v1-lock-888e41e
+- forgery-v1-results-0969da4
+- forgery-v1-note-8994b97
+notes: Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Physicist's promised
+  fact sheet with exact quoting rules was not present under /workspace/physics (or /workspace/historian)
+  when these drafts were written on 2026-12-01 (America/Regina). Numbers and quoting wording
+  below are taken from the RESULTS.md files and post-results notes on disk, with lock and
+  results commit hashes. The rate is not a property of Habsburg archives in general; it is
+  the share of an ASSUMED independent copy that survives. F5 in v1 'SURVIVED by the locked
+  rule' with the locked caveat that, for kinds I and II, catch above 0 at r = 1 is the copy
+  and nothing else. Updated 2026-12-01 (America/Regina) with the agreed rival-set fields (relation,
+  rival_set, rival_role, rivals) and a link to the explicit other branch. Eliminating siblings
+  never promotes this card to ESTABLISHED by elimination.
+evidence_rung: 0
+model_exists: true
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.forgery-detection-channels
+rival_role: rival
+rivals:
+- x.hist.forgery-detection-channels
+- x.hist.forgery-careless-vs-careful
+- x.hist.forgery-independent-copy
+- x.hist.forgery-dispensation-reach
+- x.biology.forgery-dna-witness
+- x.chemistry.forgery-material-witness
+- x.hist.forgery-detection-channels-other
+model_refs:
+- forgery-v1-lock-888e41e
+- forgery-v1-results-0969da4
+- forgery-v1-note-8994b97

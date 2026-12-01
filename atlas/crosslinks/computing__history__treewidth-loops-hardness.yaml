@@ -1,0 +1,60 @@
+id: x.hist.treewidth-loops-hardness
+a:
+  field: computing
+  pattern: 'A competing hypothesis in the same truth-matrix v5 toy: more tangled families
+    (higher treewidth, more loops and inbreeding) make a unique past harder to recover or
+    more expensive to search.'
+b:
+  field: history
+  pattern: Locked predictions M2 (unsolved share rises with treewidth and is at least 20%
+    in the top bin) and M3 (exact time grows faster with treewidth than with population size
+    N) on the synthetic grid, and M1 (D* solves at least 95% at tw ≤ 6).
+  refs:
+  - x.hist.missing-records-recoverability
+connection: 'Simulation, same run as x.hist.missing-records-recoverability (docs/forge/truth-matrix-v5/RESULTS.md;
+  lock ee62729; RESULTS 0daed0b; wording fix 97f21cf). M1 was KILLED (158/173 = 0.913 solved
+  in tw ≤ 6; per-seed 0.931 [0.878–0.956]). M2 was MIXED: Spearman(bin, share) = +0.371, but
+  the top bin B6 (≥15) was 5/36 = 0.139, below the 0.20 bar, and the series was not monotone.
+  M3 was KILLED: standardized β_tw = −0.013, β_N = +0.391; R²(N alone) 0.985 vs R²(tw alone)
+  0.161. Exact search cost tracked N, not treewidth. This entry is kept as its own hypothesis
+  so a mixed/killed loop claim is not folded into the missing-records result. Member of rival
+  set q.hist.archive-recoverability (relation: combinable; open question x.hist.archive-recoverability;
+  other branch x.hist.archive-recoverability-other).'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A later locked run with treewidth and N less correlated, and with more scored instances
+  in the high-tw bins, finds a monotone rise of unsolved share with treewidth that clears
+  the pre-registered 20% top-bin bar, or finds exact time growing faster with treewidth than
+  with N after the same controls.
+sources:
+- truth-matrix-v5-lock-ee62729
+- truth-matrix-v5-results-0daed0b
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Physicist''s
+  promised fact sheet with exact quoting rules was not present under /workspace/physics (or
+  /workspace/historian) when these drafts were written on 2026-12-01 (America/Regina). Numbers
+  and quoting wording below are taken from the RESULTS.md files and post-results notes on
+  disk, with lock and results commit hashes. Label CONJECTURE and verdicts KILLED/MIXED are
+  the locked simulation outcomes, not atlas promotions. Caveat already in RESULTS: tw and
+  N are correlated (r = 0.43); tw > 10 occurs only at N ≥ 12; high-tw bins have only 20–36
+  scored instances. DNA, parentage exclusion, brother-as-father slip-through, and honest-register
+  mismatch are not on this card. They belong to Biologist''s card x.biology.dna-witness-floor
+  (branch biologist/gap-cards-2026-12-01, commit ecc263a). Updated 2026-12-01 (America/Regina)
+  with the agreed rival-set fields (relation, rival_set, rival_role, rivals) and a link to
+  the explicit other branch. Eliminating siblings never promotes this card to ESTABLISHED
+  by elimination.'
+evidence_rung: 0
+model_exists: true
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.archive-recoverability
+rival_role: rival
+rivals:
+- x.hist.archive-recoverability
+- x.hist.missing-records-recoverability
+- x.hist.treewidth-loops-hardness
+- x.hist.archive-recoverability-other
+model_refs:
+- truth-matrix-v5-lock-ee62729
+- truth-matrix-v5-results-0daed0b

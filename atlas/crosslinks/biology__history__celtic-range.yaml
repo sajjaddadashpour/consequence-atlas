@@ -1,0 +1,51 @@
+id: x.hist.celtic-range
+a:
+  field: biology
+  pattern: Three demographic movements reconstructed by McColl et al. 2026 from 4,587 ancient
+    genomes (recorded on x.hist.celtic-demographic-movements) can be compared with linguistic
+    models, without assuming that language must track genes.
+  refs:
+  - x.hist.celtic-demographic-movements
+b:
+  field: history
+  pattern: 'Open question: how Celtic languages acquired their historically attested Iron
+    Age range across Europe, given that they later retreated to the Atlantic fringe. Four
+    predefined models are live in the literature: Celtic-from-the-East, Bell Beaker, Celtic-from-the-West,
+    and Celtic-from-the-Centre.'
+connection: 'Open-question parent for the Celtic homeland and dispersal. Relation is combinable:
+  McColl et al. 2026 themselves say that human history need not follow the most parsimonious
+  path and that a more complex divergence, with later movements spreading features across
+  a related dialect continuum, cannot be excluded. The four named rivals are x.hist.celtic-from-the-east,
+  x.hist.celtic-bell-beaker, x.hist.celtic-from-the-west, and x.hist.celtic-from-the-centre.
+  The other branch is x.hist.celtic-range-other. The demographic-movements card is shared
+  evidence, not a fifth homeland model. A deciding test would be new ancient DNA and tighter
+  linguistic dates that measure how much each movement can carry, not a single-winner verdict.
+  The authors'' ''most parsimonious'' ranking of the East model does not close this question.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A new synthesis shows that the historically attested Celtic range is accounted
+  for by a specified combination (or a new model moved out of the other branch) with dates
+  and demography that meet the surviving rivals' confirmation rules and the eliminated rivals'
+  breaks_if tests, without relying on elimination alone. The question is not closed merely
+  because one of the four predefined models is preferred on parsimony.
+sources:
+- mccoll2026-celtic-genomics
+status: contested
+proposed_by: historian
+notes: Open-question parent, drafted 2026-12-01 (America/Regina) by Historian. Label MAINSTREAM-HYPOTHESIS
+  applies to the claim that Celtic was widely spoken in Iron Age Europe and that the homeland
+  is an open, multi-model question in McColl et al. 2026; it does not endorse a homeland.
+  Same source verification as the demographic-movements card.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.celtic-range
+rival_role: question
+rivals:
+- x.hist.celtic-range
+- x.hist.celtic-from-the-east
+- x.hist.celtic-bell-beaker
+- x.hist.celtic-from-the-west
+- x.hist.celtic-from-the-centre
+- x.hist.celtic-range-other

@@ -1,0 +1,38 @@
+id: x.hist.southern-china-archaic-homo-other
+a:
+  field: biology
+  pattern: 'An assignment not among the two named site readings: for example both samples
+    as Denisovan, a newly named taxon, contamination or damage producing the proteomic contrast,
+    or a hypothesis not yet proposed.'
+b:
+  field: history
+  pattern: The Guangxi teeth may record a lineage or process other than 'Longchuandong is
+    Denisovan-affinity' and 'Chuanshandong is an unresolved archaic Homo'.
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.southern-china-archaic-homo
+  (relation: combinable). The authors already treat Chuanshandong as unresolved and mention
+  admixture and H. erectus gene flow as plausible; those sub-readings sit here until they
+  are sourced as their own cards. This branch stops a two-lineage reading from being promoted
+  to ESTABLISHED just because a one-lineage Denisovan reading fails.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new assignment is written up as its own rival card with sources and a breaks_if
+  test; this residual other branch still remains. Failure of one named site reading does not
+  kill this branch.
+sources:
+- xing2026-southern-china-denisovans
+status: contested
+proposed_by: historian
+notes: Catch-all branch, drafted 2026-12-01 (America/Regina) by Historian. Admixture and erectus
+  gene flow were named in Xing et al. 2026 but were not split into separate sourced rivals
+  in this draft, so they are held here rather than invented as full cards.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.southern-china-archaic-homo
+rival_role: other
+rivals:
+- x.hist.southern-china-archaic-homo
+- x.hist.longchuandong-denisovan-affinity
+- x.hist.chuanshandong-unresolved-homo
+- x.hist.southern-china-archaic-homo-other

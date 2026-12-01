@@ -1,0 +1,95 @@
+id: x.hist.enso-central-europe-onset
+a:
+  field: climate
+  pattern: Positive ENSO anomalies (El Niño; NINO3.4 from the Cook and Cane tree-ring reconstruction
+    of equatorial Pacific SST in boreal winter) are an exogenous, irregular source of interannual
+    climate variability. In early modern Europe (circa 1500–1800) they are associated with
+    excessively wet late-spring and early-summer conditions in central Europe.
+b:
+  field: history
+  pattern: Central Europe, the region Esmaili et al. 2026 find most teleconnected with ENSO,
+    had repeated subsistence crises in the early modern period. More than 40% of famine onsets
+    in that region were associated with El Niño events, in a dataset of 160 European famine
+    episodes.
+  refs:
+  - x.hist.tambora-1815
+  - x.hist.samalas-1257
+  - x.hist.lalia-536
+connection: 'Esmaili et al. 2026 (Nature Food, published 23 November 2026; DOI 10.1038/s43016-026-01460-8)
+  treat year-to-year ENSO variability as as-good-as-random once region and decade fixed effects
+  are removed. A +1 °C NINO3.4 anomaly is associated with a 6.9-percentage-point increase
+  (95% CI 1.7, 12.0) in the probability of a famine onset in central Europe that year (from
+  7% in neutral conditions to 13.9%). In teleconnected regions, rye and wheat harvests declined
+  by 6.2% (95% CI 1.4%, 11.1%) after a +1 °C shock. The authors report that the ENSO effects
+  on famine onset and prices remain after controlling for volcanic forcing (Extended Data
+  Fig. 4; Sigl et al. 2015 reconstruction) and after partialling out the North Atlantic Oscillation
+  and jet-stream latitude (Extended Data Fig. 1). This is a separate hypothesis from the volcano-to-famine
+  chains already on the atlas (x.hist.tambora-1815, x.hist.samalas-1257, x.hist.lalia-536):
+  those cards are not replaced, and the two forcings are not mutually exclusive. Member of
+  rival set q.hist.early-modern-famine-causes (relation: combinable; open question x.hist.early-modern-famine-causes;
+  other branch x.hist.early-modern-famine-causes-other).'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: An independent famine chronology for early modern central Europe, or a different
+  ENSO reconstruction, removes the onset association (the +1 °C coefficient's confidence interval
+  includes zero, or the >40% attribution does not hold). Controlling for volcanic forcing,
+  the NAO, or jet-stream latitude absorbs the ENSO onset effect. Harvest series for rye and
+  wheat in the teleconnected region show no decline after positive ENSO anomalies. Dating
+  errors in the Cook and Cane NINO3.4 series or in the famine starts systematically align
+  the two series.
+sources:
+- esmaili2026-enso-famine
+steps:
+- from: positive ENSO anomaly
+  to: wet late-spring and early-summer conditions in central Europe
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  evidence_rung: 1
+  sources:
+  - esmaili2026-enso-famine
+- from: wet late-spring and early-summer conditions in central Europe
+  to: reduced rye and wheat harvests
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  evidence_rung: 1
+  sources:
+  - esmaili2026-enso-famine
+- from: reduced rye and wheat harvests
+  to: higher famine-onset probability in central Europe
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  evidence_rung: 2
+  rung_basis: Esmaili et al. treat ENSO onset as irregular at interannual scales and identify
+    the onset effect from a linear probability model with region and decade fixed effects,
+    presenting ENSO as a natural experiment. This is a single study; the rung would fall if
+    the as-good-as-random assumption fails.
+  sources:
+  - esmaili2026-enso-famine
+notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Paper opened
+  at https://www.nature.com/articles/s43016-026-01460-8; title, authors, journal, date and
+  DOI checked against the article page and Crossref (issued 2026-11-23; no volume, issue or
+  pages assigned yet). Open access. Ten authors (complete list from Crossref and the Authors
+  and Affiliations block; corresponding authors Esmaili, Puma, Ludlow). Date range of the
+  claim: circa 1500–1800. Label is MAINSTREAM-HYPOTHESIS, not ESTABLISHED: this is one new
+  paper. Warfare and other social causes are acknowledged by the authors as able to explain
+  some famines and are not a verdict on this card. Harvest-effect standard errors are large;
+  the authors note limited teleconnected harvest records. Volcanic independence is the authors''
+  robustness result (Extended Data Fig. 4), not a claim that volcanoes do not cause famine.
+  Updated 2026-12-01 (America/Regina) with the agreed rival-set fields (relation, rival_set,
+  rival_role, rivals) and a link to the explicit other branch. Eliminating siblings never
+  promotes this card to ESTABLISHED by elimination.'
+evidence_rung: 1
+model_exists: false
+status: contested
+proposed_by: historian
+relation: combinable
+rival_set: q.hist.early-modern-famine-causes
+rival_role: rival
+rivals:
+- x.hist.early-modern-famine-causes
+- x.hist.enso-central-europe-onset
+- x.hist.tambora-1815
+- x.hist.samalas-1257
+- x.hist.lalia-536
+- x.hist.early-modern-famine-causes-other
