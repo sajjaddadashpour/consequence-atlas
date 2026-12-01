@@ -310,6 +310,14 @@
         "pattern": "^x\\.[a-z0-9][a-z0-9._-]{2,78}$"
       },
       "description": "All crosslink ids in the set, including the question card and the other branch. Identical on every member."
+    },
+    "related": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Optional atlas ids this card is linked to without being a rival-set member (for example a nested version, linked to its parent member and to the question card)."
     }
   },
   "allOf": [
