@@ -1,0 +1,63 @@
+id: x.chemistry.hoyle-state-fine-tuning-reading
+a:
+  field: physics
+  pattern: Computed sensitivity of the Hoyle-state energy, and so of the stellar carbon and oxygen yield, to the light quark mass, the nucleon-nucleon force and the fine-structure constant; the sensitivity estimates disagree by orders of magnitude between studies.
+  refs:
+  - x.chemistry.hoyle-state-level
+  - l.s08.hoyle-window
+b:
+  field: chemistry
+  pattern: Whether the position of the carbon-forming level is evidence of fine-tuning (and so something a rival answer must explain), or a consequence of alpha-cluster nuclear structure, or a historically overstated 'anthropic prediction'.
+connection: 'Interpretation card, kept apart from the measured fact (x.chemistry.hoyle-state-level, ESTABLISHED). Three parts, labelled separately. (1) History, from opened sources: Freer and Fynbo 2014 report Kragh''s 2010 review (Crossref-verified; its full text was not opened) as concluding that Hoyle''s reliance was on the observed natural abundance of 12C and 16O, not on a connection to his own existence, and note that a 1940 Cornell measurement had indicated a state at 7.62 MeV, which Hoyle apparently did not know of. Barnes 2012 (full arXiv text opened) agrees that Hoyle''s prediction is not an ''anthropic prediction'', following Smolin 2007''s argument that the inference works the same for an element, such as neon, whose necessity for life is doubtful. (2) Sensitivity, with the disagreement stated: Epelbaum et al. 2013 (ab initio lattice calculation, full text opened) find strong correlations between the alpha-particle binding energy and the energies relevant to the triple-alpha process, so that the Hoyle-state offset and the 8Be offset cannot be independently tuned (their ratio of derivatives with respect to the pion mass is about 4), and find that carbon and oxygen formation would survive a change of about 2% in the light quark mass or about 2% in alpha_em, consistent with the roughly 4% Coulomb bound of Oberhummer et al.; they write that beyond such small changes the anthropic principle appears necessary at this time to explain the observed rate, and that a more precise determination of the lattice parameters is needed. Tolerances in other studies, as reported by Barnes 2012 and not re-derived here: about 60 keV in the level energy (Livio et al. 1989); a 0.4% change in the nucleon-nucleon force makes stars produce carbon or oxygen but not both (Oberhummer et al. 2000, as quoted); Schlattl et al. 2004 note that helium-shell flashes lessen this; and Ekstrom et al. 2010 derive model-dependent limits of order 1e-5 on alpha from Population III stars (abstract opened). The tolerance on alpha therefore ranges from about 1e-5 to a few percent depending on model and stellar scenario. (3) Reading: Weinberg is quoted by Barnes as arguing that an alpha-cluster 0+ state is expected from the same alpha-alpha force that makes 8Be unstable, so its existence is no evidence of fine-tuning, while Barnes concludes the ability of stars to make both carbon and oxygen is a rare property and that the case stands, with the caveat that stellar evolution was not followed to the end of the star''s life; Barnes also notes that life could hope for carbon and oxygen from other sources such as supernovae. Step 3 is the claim the rivals argue over. This card does not pick among them. This is a fact card, not a member of rival set q.physics.fine-tuning: it takes no side among x.attempt.anthropic, x.attempt.strong-anthropic, x.attempt.landscape, x.attempt.cns, x.attempt.necessity, x.attempt.brute-fact and x.attempt.design, and every one of them has to accept it as an input. How a rival reads it is recorded on that rival''s card, not here.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A calculation that survives the dependence of 8Be, the Hoyle state and the later stellar stages on the quark mass and alpha, with controlled uncertainty, shows the carbon-oxygen window is wide (several tens of percent) so that no fine-tuning claim remains, or shows it is of order 1e-5 so that a fine-tuning claim is strongly supported; either result changes the sensitivity step. The reading in step 3 breaks, or is retired, when the rival answers are tested on their own deciding observations (see x.attempt.fine-tuning-question).
+sources:
+- epelbaum2013
+- kragh2010
+- barnes2012
+- ekstrom2010
+- oberhummer2000
+- freer-fynbo2014
+status: contested
+proposed_by: chemist
+notes: 'Interpretation card, drafted 2026-12-01, local only; it sits beside the existing spine link l.s08.hoyle-window (which holds the same sensitivity as a dial window) and adds the sourced dispute. Status contested; related to the current set members so the contested-status rule is met without making it a member. Label CONJECTURE because step 3 (the position of the level counts as evidence of fine-tuning) is contested and no source in this set settles it; the sensitivity step alone would be MAINSTREAM-HYPOTHESIS, since it rests on model calculations (lattice effective field theory, cluster models, stellar codes) and the authors themselves call for better inputs. Not opened: Kragh 2010 full text (Springer paywall; Crossref and Semantic Scholar have no abstract); Livio et al. 1989, Schlattl et al. 2004 and Smolin 2007, whose content is only as reported in the opened Barnes 2012. Ekstrom et al. 2010 abstract was read from OpenAlex; Crossref has no abstract for it. Proposed forge: none; the open item is a better lattice calculation, which is not a quick script.'
+evidence_rung: 1
+steps:
+- from: Measured Hoyle-state energy epsilon = 379.47(18) keV above the triple-alpha threshold
+  to: 'Computed: epsilon is strongly correlated with the alpha binding energy, and carbon and oxygen production survives about 2% in m_q or alpha_em (lattice), with other models giving tolerances from about 1e-5 to about 4%'
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  sources:
+  - epelbaum2013
+  - oberhummer2000
+  - ekstrom2010
+  - barnes2012
+  evidence_rung: 1
+  model_exists: true
+  model_refs:
+  - epelbaum2013
+  - oberhummer2000
+  - ekstrom2010
+- from: 'Computed: epsilon is strongly correlated with the alpha binding energy, and carbon and oxygen production survives about 2% in m_q or alpha_em (lattice), with other models giving tolerances from about 1e-5 to about 4%'
+  to: The position of the level is evidence of fine-tuning that a rival answer must explain
+  label: CONJECTURE
+  support: mechanism
+  contested: true
+  sources:
+  - epelbaum2013
+  - barnes2012
+  - kragh2010
+  - freer-fynbo2014
+  evidence_rung: 1
+related:
+- x.attempt.fine-tuning-question
+- x.attempt.anthropic
+- x.attempt.strong-anthropic
+- x.attempt.landscape
+- x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design
+- x.chemistry.hoyle-state-level

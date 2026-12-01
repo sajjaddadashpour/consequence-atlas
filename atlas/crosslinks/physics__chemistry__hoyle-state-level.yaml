@@ -1,0 +1,48 @@
+id: x.chemistry.hoyle-state-level
+a:
+  field: physics
+  pattern: The second excited state of carbon-12 (the Hoyle state) is a Jpi = 0+ level at 7.65 MeV excitation, just above the 8Be + alpha decay threshold at 7.367 MeV; measured energy 379.47(18) keV above the triple-alpha threshold, total width 8.3(1.0) eV, radiative width 3.7(5) meV (as quoted by Epelbaum et al. 2013).
+  refs:
+  - l.s08.hoyle-window
+b:
+  field: chemistry
+  pattern: Carbon (and oxygen, by alpha capture on carbon-12) is made in helium-burning red giants through the triple-alpha process; the Hoyle level resonantly boosts the capture of an alpha particle by 8Be, by a factor close to 10 to 100 million according to Freer and Fynbo 2014.
+connection: 'Measured fact and standard mechanism, separate from any reading of it as fine-tuning (that reading is on x.chemistry.hoyle-state-fine-tuning-reading). Freer and Fynbo 2014, a review of theory and experiment (accepted manuscript opened), identify the 7.65 MeV, Jpi = 0+ second excited state of 12C as the Hoyle state and say the gateway through which carbon synthesis proceeds is dominated by it: two alpha particles fuse to 8Be, which is unstable and sits in equilibrium concentration; capture of a third alpha on 8Be forms 12C at an excitation near 7.5 MeV, followed by electromagnetic decay to the ground state; for s-wave capture the centrifugal barrier vanishes. Hoyle predicted a state at 7.68 MeV, the Caltech group found one at 7.68 MeV in 14N(d,alpha)12C, and subsequent measurements refined the energy to 7.653 +/- 0.008 MeV and indicated 0+ (as stated in the review; the 1957 Phys. Rev. 107, 508 primary was not opened). Epelbaum et al. 2013 (full arXiv text opened) quote the measured energy of the second 0+ state as epsilon = 379.47(18) keV above the triple-alpha threshold, Gamma_tot = 8.3(1.0) eV and Gamma_gamma = 3.7(5) meV, and give the approximate resonant rate r_3alpha proportional to Gamma_gamma (N_alpha / k_B T)^3 exp(-epsilon / k_B T), so that epsilon is the dominant control parameter. Scope: this card states the level, its measured properties and its role in the stellar rate. It does not state that the level''s position is improbable, nor that the values of the constants are tuned, nor what the rival fine-tuning answers say about it. This is a fact card, not a member of rival set q.physics.fine-tuning: it takes no side among x.attempt.anthropic, x.attempt.strong-anthropic, x.attempt.landscape, x.attempt.cns, x.attempt.necessity, x.attempt.brute-fact and x.attempt.design, and every one of them has to accept it as an input. How a rival reads it is recorded on that rival''s card, not here.'
+label: ESTABLISHED
+support: mechanism
+claim: cause
+breaks_if: A new measurement or reanalysis shows the second 0+ state of 12C is not at 7.65 MeV (outside the quoted uncertainties) or is not a resonance of the 8Be + alpha system, or stellar models with the measured level fail to produce observed 12C by the triple-alpha route (so that another dominant production channel is required).
+sources:
+- freer-fynbo2014
+- epelbaum2013
+status: active
+proposed_by: chemist
+notes: 'Fact card, drafted 2026-12-01, local only. Existing atlas coverage: l.s08.hoyle-window (spine link, IMPORTED, status contested) already holds the dial window for the strong coupling and alpha, citing oberhummer2000, epelbaum2013, adams2019 and kragh2010, but no card states the measured level itself. No fix needed to that link''s numbers: its alpha +/-2% window agrees with the roughly 2% in alpha_em in Epelbaum et al. 2013 (their text gives about 2.5% for a 100 keV tolerance and 2% in the conclusion) and its 2 to 4% contested band agrees with the about 4% Coulomb window of Oberhummer et al. as quoted by Epelbaum. One suggested addition to that link''s notes: Ekstrom et al. 2010 (see x.chemistry.hoyle-state-fine-tuning-reading) report a model-dependent limit of order 1e-5 on alpha, far tighter, which the link does not mention. 7.65 MeV and 7.367 MeV are from the opened Freer and Fynbo text; the 3alpha threshold energy in MeV is not quoted here because no opened source gave it, only epsilon. Proposed forge: none.'
+evidence_rung: 1
+steps:
+- from: Laboratory measurements of the second excited 0+ state of 12C
+  to: Level at 7.65 MeV, Jpi = 0+, epsilon = 379.47(18) keV above the triple-alpha threshold
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - freer-fynbo2014
+  - epelbaum2013
+  evidence_rung: 2
+  rung_basis: Reaction experiments on 14N(d,alpha)12C and later measurements fix the energy, spin and parity of the level, as summarised by Freer and Fynbo 2014 and quoted by Epelbaum et al. 2013.
+- from: Level at 7.65 MeV, Jpi = 0+, epsilon = 379.47(18) keV above the triple-alpha threshold
+  to: Resonant capture of alpha on 8Be dominates the triple-alpha rate, r proportional to Gamma_gamma exp(-epsilon/kT), enhancing it by about 1e7 to 1e8, so stars can make 12C and 16O
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - freer-fynbo2014
+  - epelbaum2013
+  evidence_rung: 1
+related:
+- x.attempt.fine-tuning-question
+- x.attempt.anthropic
+- x.attempt.strong-anthropic
+- x.attempt.landscape
+- x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design

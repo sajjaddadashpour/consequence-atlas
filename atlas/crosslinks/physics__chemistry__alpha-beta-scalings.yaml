@@ -1,0 +1,35 @@
+id: x.chemistry.alpha-beta-scalings
+a:
+  field: physics
+  pattern: 'Two dimensionless dials: the fine-structure constant alpha, and beta = m_e/m_p (electron to proton mass ratio, about 1/1836). With the proton mass fixed, atomic length goes as 1/(alpha beta), the Rydberg energy as alpha^2 beta, the electron speed in an atom of nuclear charge Z as v/c about Z alpha, and nuclear zero-point amplitude over bond length as beta^(1/4).'
+  refs:
+  - l.s04.atomic-scales
+  - l.s04.nonrelativistic-atoms
+  - l.s06.nuclei-still
+b:
+  field: chemistry
+  pattern: 'Chemistry has a strict hierarchy of energy scales in electronic : vibrational : rotational of about 1 : beta^(1/2) : beta, which is why nuclei can be treated as nearly still in molecules (Born-Oppenheimer), and relativistic corrections to orbitals, bond energies and colour grow roughly as (Z alpha)^2, small for light atoms and large for the 6th and 7th rows.'
+connection: 'Scaling facts, not habitability thresholds. (1) Born-Oppenheimer: the 1927 paper (English translation opened) shows that the electronic, nuclear-vibration and rotation terms of a molecule correspond systematically to a power series in the fourth root of the ratio of electron mass to nuclear mass, with vibration at second order and rotation at fourth order. In energy: electronic about E_h, vibrational about E_h (m_e/M)^(1/2), rotational about E_h (m_e/M); zero-point amplitude over electronic length about (m_e/M)^(1/4). Check (code, this session, values reproducible in make_checks.py): for H2 with m_e/m_p = 1/1836.153, kappa = (m_e/m_p)^(1/4) = 0.1528; kappa^2 E_h = 5122 cm^-1 against the measured omega_e = 4401.21 cm^-1 (ratio 0.86), and kappa^4 E_h = 119.5 cm^-1 against the measured B_e = 60.853 cm^-1 (ratio 0.51), constants from the NIST Chemistry WebBook diatomic table (Huber and Herzberg compilation), so the scaling holds to a factor of about 2, as an order-of-magnitude law should. Barnes 2012 (opened) cites Barrow and Tipler 1986 for the statement that unless beta^(1/4) << 1 atoms stray too easily from their lattice positions and ordered molecular structures melt, and uses beta^(1/4) < 1/3 as the bound; that bound is a habitability claim and stays on the spine link l.s06.nuclei-still, not here. (2) Relativistic scale: Pyykko and Desclaux 1979 (full text opened) give the average radial 1s electron speed as roughly Z alpha c, so for mercury (Z = 80) v/c is of order 80/137 = 0.58, the relativistic mass of a 1s electron is about 1.2 m_0, and the average 1s radius is about 20% smaller than the non-relativistic one. Check (code): gamma = 1/sqrt(1-(Z alpha)^2) = 1.232 for Hg, so 1/gamma = 0.81, agreeing with the quoted figures; (Z alpha)^2 is 0.0001 for H, 0.0019 for C, 0.036 for Fe, 0.33 for Au, 0.34 for Hg, 0.60 for Sg. These are order-of-magnitude scalings for the 1s shell; the actual size of the chemical effect of valence shells needs full relativistic calculation (see x.chemistry.relativistic-she-bonding for a measured case). (3) Atomic scale: with m_p fixed, a_0 = hbar/(m_e c alpha) = 1/(alpha beta) in units of hbar/(m_p c), and Ry = (1/2) m_e c^2 alpha^2 = (1/2) m_p c^2 alpha^2 beta; this is already on the spine as l.s04.atomic-scales (DERIVED). Habitability thresholds are labelled CONJECTURE or IMPORTED elsewhere: alpha < 0.2 (l.s04.nonrelativistic-atoms), beta^(1/4) < 1/3 (l.s06.nuclei-still), Barrow and Tipler 1986 and Barnes 2012 are cited only as reviews. This card claims no threshold. This is a fact card, not a member of rival set q.physics.fine-tuning: it takes no side among x.attempt.anthropic, x.attempt.strong-anthropic, x.attempt.landscape, x.attempt.cns, x.attempt.necessity, x.attempt.brute-fact and x.attempt.design, and every one of them has to accept it as an input. How a rival reads it is recorded on that rival''s card, not here.'
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+breaks_if: A molecule or atom family is found whose measured vibrational or rotational scales, or whose relativistic orbital contraction, depart from the beta^(1/2), beta, and (Z alpha)^2 orderings by a large factor where the assumptions hold (a stiff, non-anharmonic electronic well for the Born-Oppenheimer ordering; a heavy atom whose 1s average speed is of order Z alpha c); or a rigorous treatment shows the Born-Oppenheimer expansion parameter is not the fourth root of the mass ratio.
+sources:
+- born-oppenheimer1927
+- nist-h2-diatomic
+- pyykko-desclaux1979
+- barnes2012
+- barrow-tipler1986
+status: active
+proposed_by: chemist
+notes: 'Fact card, drafted 2026-12-01, local only. Existing atlas coverage: l.s04.atomic-scales (DERIVED, atom size and Rydberg scale, same as item 3 here), l.s04.nonrelativistic-atoms (v/c = alpha, alpha < 0.2, IMPORTED), l.s06.nuclei-still (beta^(1/4) < 1/3, IMPORTED, cites tegmark1998, barnes2012, adams2019) and x.chemistry.relativistic-she-bonding (powers of Z alpha, Sg measurement). What was missing is a sourced fact card that states the Born-Oppenheimer ordering and the (Z alpha)^2 scale with a numerical check, separate from the thresholds. Overlap with those four is deliberate and small; they should be linked as related if the batch owner wants no duplication, and no fix to them is needed. The vibrational and rotational exponents (1/2 and 1) follow from the Born-Oppenheimer ordering (1927 translation: fourth root, vibration second order, rotation fourth order) and a harmonic-oscillator estimate; the 1927 translation was opened, the Berkeley lecture notes that state the same ordering were seen but are not cited. Not opened: Pyykko 1988 (Chem. Rev. 88, 563), Barrow and Tipler 1986 (a book; cited via Barnes 2012 only). The NIST WebBook H2 values (omega_e 4401.21, B_e 60.853) were read from the page this session; the H2 check is one molecule, so it supports the ordering and does not prove it for all molecules. Proposed forge: a short script with the H2, HD, and D2 constants from NIST would test the beta^(1/2) isotope scaling directly (not run).'
+evidence_rung: 1
+related:
+- x.attempt.fine-tuning-question
+- x.attempt.anthropic
+- x.attempt.strong-anthropic
+- x.attempt.landscape
+- x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design
