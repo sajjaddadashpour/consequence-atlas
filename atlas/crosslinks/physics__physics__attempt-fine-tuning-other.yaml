@@ -7,7 +7,7 @@ a:
 b:
   field: physics
   pattern: An answer not among the named rivals of this set (other / not yet proposed).
-connection: "Explicit 'other / not yet proposed' branch of x.attempt.fine-tuning-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members."
+connection: "Explicit 'other / not yet proposed' branch of x.attempt.fine-tuning-question. The named rivals are not known to exhaust the possibilities (Stanford 2006, Exceeding Our Grasp). This card stops any named rival from being promoted to ESTABLISHED because the others failed. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Nested versions of a member are recorded as related crosslinks, not as set members."
 label: CONJECTURE
 support: mechanism
 claim: pattern
@@ -17,11 +17,15 @@ sources:
 status: contested
 proposed_by: physicist
 notes: 'Catch-all card (attempts register v2, 2026-12-01). INTAKE.md: a newly named answer gets a sibling card the same day.'
-relation: exclusive
+relation: combinable
 rival_set: q.physics.fine-tuning
 rival_role: other
 rivals:
 - x.attempt.fine-tuning-question
 - x.attempt.anthropic
+- x.attempt.strong-anthropic
 - x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design
 - x.attempt.fine-tuning-other

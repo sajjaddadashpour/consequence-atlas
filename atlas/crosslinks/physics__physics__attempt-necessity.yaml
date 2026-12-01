@@ -1,0 +1,31 @@
+id: x.attempt.necessity
+a:
+  field: physics
+  pattern: 'Open question x.attempt.fine-tuning-question: Why do the constants allow complex structure?'
+  refs:
+  - x.attempt.fine-tuning-question
+b:
+  field: physics
+  pattern: "Rival: Necessity. A unique final theory fixes the constants; there is no ensemble and no further explanation is needed."
+connection: "Rival answer to x.attempt.fine-tuning-question. Necessity is the claim that a unique final theory fixes the constants, so there is no ensemble and no residual fine-tuning to explain. Weinberg 1987 (doi:10.1103/PhysRevLett.59.2607) is cited as the contrast paper that argues Lambda is not so fixed and uses an anthropic bound instead; this card records the rival stance, not Weinberg's conclusion. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.fine-tuning-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: A unique, observer-independent derivation of the constants (necessity) or a decisive test of an ensemble mechanism would shrink or close the question; the card breaks if the constants are shown not to admit an alternative-value space.'
+sources:
+- weinberg1987
+status: contested
+proposed_by: physicist
+notes: "Necessity rival, added 2026-12-01 (America/Regina) per Philosopher's review of 36674b2 and Sajjad's three-rivals rule. Label CONJECTURE. weinberg1987 is the contrast source already in the registry, not a proof of necessity."
+relation: combinable
+rival_set: q.physics.fine-tuning
+rival_role: rival
+rivals:
+- x.attempt.fine-tuning-question
+- x.attempt.anthropic
+- x.attempt.strong-anthropic
+- x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design
+- x.attempt.fine-tuning-other

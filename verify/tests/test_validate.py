@@ -67,6 +67,33 @@ def test_repository_is_valid():
     assert kinds["examples/cards/starter/attract/c.example-0001/card.json"] == "card"
 
 
+def test_killed_is_a_crosslink_status():
+    schema = json.loads((REPO / "schema/crosslink.schema.json").read_text(encoding="utf-8"))
+    assert "killed" in schema["properties"]["status"]["enum"]
+
+
+def test_killed_program_does_not_need_a_rival_set(tmp_path: Path):
+    """status=killed is a closed literature verdict, not contested membership."""
+    folder = tmp_path / "atlas" / "attempts" / "programs"
+    folder.mkdir(parents=True)
+    (folder / "demo.yaml").write_text(
+        "id: a.prog.demo\n"
+        "kind: program\n"
+        "title: Demo program\n"
+        "statement: A demo program.\n"
+        "field: physics\n"
+        "origin:\n"
+        "  type: outside-program\n"
+        "label: CONJECTURE\n"
+        "status: killed\n"
+        "verdict: KILLED\n"
+        "changes_if: Something observable.\n",
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], "\n".join(str(issue) for issue in report.issues)
+
+
 def test_checked_in_examples_keep_their_labels():
     link = json.loads((REPO / "examples/atlas/link.json").read_text(encoding="utf-8"))
     assert link["id"] == "l.hydrogen-stable"

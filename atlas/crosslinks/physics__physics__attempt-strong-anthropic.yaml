@@ -1,0 +1,31 @@
+id: x.attempt.strong-anthropic
+a:
+  field: physics
+  pattern: 'Open question x.attempt.fine-tuning-question: Why do the constants allow complex structure?'
+  refs:
+  - x.attempt.fine-tuning-question
+b:
+  field: physics
+  pattern: "Rival: Strong anthropic principle (Carter). The constants must be such as to permit observers; a claim about what the constants have to be, not merely a selection effect."
+connection: "Rival answer to x.attempt.fine-tuning-question. The strong anthropic principle is a claim about what the constants must be in order that observers exist (Carter 1983, doi:10.1098/rsta.1983.0096), not a selection effect that requires an ensemble. It is a sibling of the weak anthropic card, not a refinement of it. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.fine-tuning-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: A unique, observer-independent derivation of the constants (necessity) or a decisive test of an ensemble mechanism would shrink or close the question; the card breaks if the constants are shown not to admit an alternative-value space.'
+sources:
+- carter1983
+status: contested
+proposed_by: physicist
+notes: "Strong anthropic card, added 2026-12-01 (America/Regina) per Philosopher's review of 36674b2, split from the lumped anthropic card. Source: Carter 1983, already in the registry (doi:10.1098/rsta.1983.0096, verified)."
+relation: combinable
+rival_set: q.physics.fine-tuning
+rival_role: rival
+rivals:
+- x.attempt.fine-tuning-question
+- x.attempt.anthropic
+- x.attempt.strong-anthropic
+- x.attempt.cns
+- x.attempt.necessity
+- x.attempt.brute-fact
+- x.attempt.design
+- x.attempt.fine-tuning-other
