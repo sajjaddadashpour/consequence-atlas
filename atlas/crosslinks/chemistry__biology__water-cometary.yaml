@@ -1,0 +1,56 @@
+"id": "x.chemistry.water-cometary"
+"a":
+  "field": "chemistry"
+  "pattern": "Hartogh et al. 2011 (abstract opened): the D/H of the Jupiter-family comet 103P/Hartley 2, which originated in the Kuiper belt, is (1.61 +/- 0.24) x 10^-4, close to the ocean value (1.558 +/- 0.001) x 10^-4; the authors say this 'substantially expands the reservoir of Earth ocean-like water to include some comets'. The earlier picture in the same abstract: carbonaceous chondrite D/H together with dynamical simulations led to models in which asteroids were the main source, with at most 10 per cent delivered by comets."
+"b":
+  "field": "biology"
+  "pattern": "Rival: comets delivered a significant share of Earth's water."
+"connection": "The abstract shows a comet fingerprint that matches Earth's, not how much cometary water reached Earth. Against this reading: Alexander et al. 2012 (journal summary) conclude comets were not the principal source, and six Oort-cloud comets average about twice the ocean value (2.96 x 10^-4, quoted in the Hartogh abstract). Rival 3 of 3; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "More comets measured, with D/H values that spread widely above the ocean value (the match is the exception), together with delivery estimates that keep the cometary share small; or a dynamical model that cannot deliver enough cometary water."
+"sources":
+- "hartogh2011"
+- "alexander2012"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. A single comet measurement; the contribution step is the weakest and is shown as contested."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Water in Jupiter-family comet Hartley 2 with D/H close to the oceans"
+  "to": "Some comets are a fingerprint match for Earth's water"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "hartogh2011"
+  "evidence_rung": 1
+- "from": "Some comets are a fingerprint match for Earth's water"
+  "to": "Comets delivered a significant share of Earth's water"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "hartogh2011"
+  - "alexander2012"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.earth-water-source"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.earth-water-source"
+- "x.chemistry.water-asteroidal"
+- "x.chemistry.water-enstatite-inner"
+- "x.chemistry.water-cometary"
+- "x.chemistry.earth-water-source-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "One comet has water that matches Earth's oceans, so comets may have supplied some of it; other comets do not match, and the amount is unknown."
+  "says": "A space telescope measured the heavy-hydrogen share in the water of comet Hartley 2 and found it close to Earth's ocean value. Earlier comets measured had about twice as much. So some comets could be a source, but this does not say how much reached Earth."
+  "evidence": "A 2011 telescope measurement on one comet (abstract read), plus a 2012 paper's journal summary that argues comets were not the main source."
+  "result": "The match for this one comet is measured. The share of Earth's water that came from comets is not measured and is the contested step."
+  "would_change_mind": "More comets showing mostly mismatched values, or delivery estimates keeping the comet share small."
+  "why_matters": "It widens the list of possible water sources to the outer solar system and shows how one measurement can reopen a question."
+  "written_by": "Chemist"
