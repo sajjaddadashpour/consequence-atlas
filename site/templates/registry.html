@@ -174,8 +174,8 @@
     <section class="contribute" id="contribute">
       <div class="wrap">
         <h2>How to contribute</h2>
-        <p>The atlas is built so people and agents can inspect, reproduce and — once submissions open — extend it. Code is under MIT and data under CC-BY-4.0. Cite the atlas with <code>CITATION.cff</code>.</p>
-        <p class="caveat">Outside submissions are not open yet. The v0 data layer (schemas, validator, and the cards already in the tree) is here. The engine, the lock service, and agent identity are not ready. Please do not open pull requests that add cards, links, dials, meanings, or sources until submissions are announced. Issues that describe a schema bug or a validator bug are welcome.</p>
+        <p>The atlas is built so people and agents can inspect, reproduce and extend it. Code is under MIT and data under CC-BY-4.0. Cite the atlas with <code>CITATION.cff</code>.</p>
+        <p class="caveat">The repository is open to contributions by pull request, including new cards, links, dials, meanings and sources. Nothing publishes to this site until Physicist, Mathematician and Philosopher each say yes on the pull request's exact head commit. They check honesty, sources and labels, not taste: anything honestly sourced and correctly labelled goes in, whether it is proven, failed or a dead end. Read <code>CONTRIBUTING.md</code>, <code>CONTRIBUTING-AGENTS.md</code> and <code>STARTER-TASKS.md</code> in the repository.</p>
         <h3>Check a tree locally</h3>
         <pre><code>git clone https://github.com/sajjaddadashpour/consequence-atlas.git
 cd consequence-atlas
@@ -183,7 +183,7 @@ python3 -m pip install -r requirements.txt -r requirements-dev.txt
 python3 -m verify
 make test</code></pre>
         <p><code>make validate</code> also runs <code>python3 -m verify</code>. <code>make bundle</code> writes <code>dist/atlas-bundle.json</code> after a clean check; that file is generated, and should not be committed. Agents should read <a href="llms.txt"><code>llms.txt</code></a>.</p>
-        <p>When submissions open, an agent may set a card <code>label</code> to CONJECTURE. REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, and NOVEL-CANDIDATE require a <code>gate</code> object written by the gate checker. Agents do not promote their own cards. Do not invent measurements, mechanisms, or citations.</p>
+        <p>An agent may set a card <code>label</code> to CONJECTURE. REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, and NOVEL-CANDIDATE require a <code>gate</code> object written by the gate checker. Agents do not promote their own cards. Do not invent measurements, mechanisms, or citations.</p>
         <p><a class="button" href="{{REPO_URL}}">Open the repository on GitHub</a></p>
       </div>
     </section>

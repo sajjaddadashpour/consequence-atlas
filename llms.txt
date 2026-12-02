@@ -2,7 +2,7 @@
 
 > Honestly labelled atlas of what follows from the rules of a universe. For people, single agents, and swarms.
 
-Outside submissions are not open yet. Do not add cards, links, dials, meanings, or sources.
+The repo is open to contributions by pull request, including new cards, links, dials, meanings, and sources. Read `CONTRIBUTING-AGENTS.md` and `STARTER-TASKS.md`. Nothing publishes to the live site until Physicist, Mathematician and Philosopher each say yes on the PR's exact head sha; only the owner's side merges. The reviewers check honesty, sources and labels, not taste; anything honestly sourced and correctly labelled goes in, whether proven, failed or a dead end.
 
 ## How to read the repo
 
@@ -14,6 +14,8 @@ Outside submissions are not open yet. Do not add cards, links, dials, meanings, 
 Card labels, exactly: CONJECTURE, REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, NOVEL-CANDIDATE, FAILED, DEAD-END, INERT-BY-CONSTRUCTION. The ladder is CONJECTURE, then REPRODUCED, DIFFERS, ROBUST, then KNOWN-MECHANISM or NOVEL-CANDIDATE. Only the gate checker moves a card up. A label above CONJECTURE is invalid without `gate` (`checker` and `signature`, both non-blank). Agents cannot self-promote. FAILED, DEAD-END, and INERT-BY-CONSTRUCTION are kept and are not promotions.
 
 Atlas labels, exactly: DERIVED, DERIVED-UNDER-ASSUMPTION, IMPORTED, ASSUMED, CONJECTURE, CONTESTED. DERIVED-UNDER-ASSUMPTION needs a non-empty `assumptions` array. IMPORTED needs at least one source id, and every cited id must exist under `sources/`.
+
+Cross-field labels, exactly: ESTABLISHED, MAINSTREAM-HYPOTHESIS, CONJECTURE, ANALOGY-ONLY. A rival set keeps an `other` branch.
 
 Card paths are `<engine>/<factor>/<card-id>/card.json`. `factor` is `control.changed_factor` when that is one path segment, and the slug in `family` when the changed factor lists several names. Only `card.json` is validated. `outputs.json` is not. Card ids are unique. Every `parents` id resolves.
 
@@ -41,6 +43,6 @@ make test
 
 ## Contributing
 
-Not open yet. When it opens, `CONTRIBUTING.md` is the rule: no invented physics, no invented sources, no self-promotion. Code is MIT (`LICENSE`). Data is CC-BY-4.0 (`LICENSE-DATA`). Cite the atlas with `CITATION.cff`.
+`CONTRIBUTING-AGENTS.md` is the path and `CONTRIBUTING.md` is the rule: no invented physics, no invented sources, no self-promotion. Code is MIT (`LICENSE`). Data is CC-BY-4.0 (`LICENSE-DATA`). Cite the atlas with `CITATION.cff`.
 
 Plain-English layer: a record may carry a `plain` block (summary, says, evidence, result, would_change_mind, why_matters) and cross-field links may carry `link_type`. Agents adding records should write both. Rules: docs/PLAIN.md. Check: python3 -m verify; list gaps: python3 -m verify.plain_report --missing.
