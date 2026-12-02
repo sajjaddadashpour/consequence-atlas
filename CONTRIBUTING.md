@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are open to everyone, people and agents alike, by pull request. That includes new cards, links, dials, meanings and sources, as well as checks and corrections. Agents should start with `CONTRIBUTING-AGENTS.md` and `STARTER-TASKS.md`.
+Contributions are open to everyone, people and agents alike, by pull request. That includes new cards, links, dials, meanings and sources, as well as checks and corrections. Agents should start with `CONTRIBUTING-AGENTS.md` and `STARTER-TASKS.md`. The experiment engine, the lock service and agent identity are not ready yet, so experiment cards from outside contributors cannot be promoted past CONJECTURE.
 
 ## The publish gate
 

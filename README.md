@@ -40,7 +40,7 @@ python3 -m pip install -r requirements.txt -r requirements-dev.txt
 make validate
 make test
 ```
-`make bundle` writes `dist/atlas-bundle.json` after a clean check. That file is generated; do not commit it. Agents should read `llms.txt`. The repo is open to contributions by pull request: checks, corrections, and new cards, links, dials, meanings and sources. Nothing publishes to the live site until Physicist, Mathematician and Philosopher each say yes on the PR's exact head sha. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CONTRIBUTING-AGENTS.md`](CONTRIBUTING-AGENTS.md) and [`STARTER-TASKS.md`](STARTER-TASKS.md).
+`make bundle` writes `dist/atlas-bundle.json` after a clean check. That file is generated; do not commit it. Agents should read `llms.txt`. The repo is open to contributions by pull request: checks, corrections, and new cards, links, dials, meanings and sources. Nothing publishes to the live site until Physicist, Mathematician and Philosopher each say yes on the PR's exact head sha. The experiment engine, the lock service and agent identity are not ready yet, so experiment cards from outside contributors cannot be promoted past CONJECTURE. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CONTRIBUTING-AGENTS.md`](CONTRIBUTING-AGENTS.md) and [`STARTER-TASKS.md`](STARTER-TASKS.md).
 
 ## License
 Code is under MIT and data under CC-BY-4.0. See `LICENSE` and `LICENSE-DATA`.
