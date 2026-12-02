@@ -1,0 +1,49 @@
+"id": "x.chemistry.rna-cleavage-window"
+"a":
+  "field": "chemistry"
+  "pattern": "Li and Breaker 1999 (abstract opened): at neutral or alkaline pH the dominant pathway of RNA degradation is an internal phosphoester transfer promoted by specific base catalysis; scission accelerates with more hydroxide ion, more divalent magnesium and higher temperature; the kinetic parameters 'provide theoretical limits for the stability of RNA polymers'."
+"b":
+  "field": "biology"
+  "pattern": "Hypothesis: a self-copying RNA can persist only where copying outpaces backbone cleavage, so cleavage kinetics against pH, magnesium and temperature define a conditions window for the first replicator, a third constraint beside the copying-fidelity threshold and the ATP lability ceiling."
+"connection": "Speculative missing node. Existing atlas constraints on RNA-first: the copying-fidelity threshold (x.biology.ribozyme-error-threshold) and, for ATP, the lability ceiling at high temperature (x.chemistry.atp-hydrolysis-ceiling). Nothing scores backbone cleavage against copying speed. Experimental polymerase-ribozyme work already in sources/ (Johnston 2001, RNA-catalysed RNA polymerisation; Attwater 2013, in-ice evolution of RNA polymerase ribozyme activity) gives conditions to compare with. Chemist's reasoning, not Li and Breaker's: persistence requires the net of copying minus cleavage to be positive."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Cheap test, window fixed before computing: using the Li and Breaker kinetic parameters, compute the backbone-cleavage half-life of an RNA of the length made in the published polymerase-ribozyme experiments across pH 6 to 9, 0 to 50 C and 1 to 50 mM Mg2+ (Chemist's chosen window), and compare with the copying time in those experiments. The node is killed if cleavage half-life is more than 100 times the copying time everywhere in that window (cleavage never binds), leaving the node only as a statement about hotter or more alkaline settings. Not run here: the kinetic parameters are in the paper body, which was not opened."
+"sources":
+- "li-breaker1999"
+- "johnston2001"
+- "attwater2013"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Speculative node. Li and Breaker read as abstract only; johnston2001 and attwater2013 are existing verified sources in sources/, cited by title only on this card."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Specific-base-catalysed 2'-OH transesterification (measured kinetics)"
+  "to": "RNA scission rate rises with hydroxide, Mg2+ and temperature"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "li-breaker1999"
+  "evidence_rung": 1
+- "from": "RNA scission rate rises with hydroxide, Mg2+ and temperature"
+  "to": "A conditions window exists in which copying outpaces cleavage, bounding the first replicator"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "li-breaker1999"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.biology.ribozyme-error-threshold"
+- "x.chemistry.atp-hydrolysis-ceiling"
+- "x.biology.origin-rna-first"
+"plain":
+  "summary": "A guess that RNA breaks down too fast in some conditions for a self-copying RNA to get ahead, which would limit where an 'RNA world' could start."
+  "says": "RNA chains snap on their own, faster when the water is more alkaline, contains more magnesium or is warmer. A self-copying RNA only survives if it copies faster than its chains break. This card asks whether that gives a limited set of conditions where an RNA world could work, which nobody has scored."
+  "evidence": "One 1999 study of how fast RNA breaks (abstract read) and existing lab studies of RNA copying, cited by title. No calculation has been done."
+  "result": "Nothing tested. The check is arithmetic on published numbers."
+  "would_change_mind": "A calculation showing RNA breakage is far slower than copying across all the plausible conditions, so it never limits anything."
+  "why_matters": "It would add a third test for the RNA-first idea beside the copying-accuracy limit and the ATP limit, using only existing data."
+  "written_by": "Chemist"
