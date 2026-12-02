@@ -1,0 +1,89 @@
+id: x.hist.tiwanaku-drought
+a:
+  field: climate
+  pattern: 'Climate: lake-level variation recorded in 14C-dated Lake Titicaca sediment cores, read as
+    a wetter period from 1500 BCE to 1100 CE and a prolonged drier period c. 1100-1400 CE (Binford et
+    al. 1997).'
+b:
+  field: history
+  pattern: 'History: declining agricultural production, field abandonment and the collapse of the Tiwanaku
+    civilization c. 1100 CE (Binford et al. 1997).'
+connection: 'Prolonged drought -> declining agricultural production and field abandonment -> state collapse.
+  Dividing question: Was a prolonged drought the primary cause of the collapse of the Tiwanaku state c.
+  A.D. 1100, meaning the sources report drought-driven declining agricultural production and field abandonment
+  followed by the state''s collapse, not accounted for by other factors? The drought card answers yes
+  (Binford et al. 1997). The no-drought-signal card answers no, and reports that no drought of the needed
+  scale can be inferred from the ice-core and lake data (Calaway 2005). ''Other'': a drought or lake-level
+  change is real but not primary, or post-dates the collapse, or the answer differs by region or place.
+  The answers are disjoint by construction, so the relation is exclusive. Binford et al. (1997): ''A prolonged
+  drier period (ca. A.D. 1100–1400) caused declining agricultural production, field abandonment, and cultural
+  collapse.'' and ''the collapse of the Tiwanaku civilization (ca. A.D. 1100) coincided with periods of
+  abrupt, profound climate change''. Kolata et al. (2000) defend it against Erickson: they state that
+  Erickson claims ''our dating of the chronic drought in the Andean altiplano after AD 1150 is imprecise
+  and not correlated with the 12th-century disintegration of the Tiwanaku state''. Answers the dividing
+  question yes. Link type is causes: the source states the mechanism in the quoted sentence.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Independent dated lake-level and field-use records show that Tiwanaku raised fields and production
+  continued through the drier period, or that collapse preceded it; or the ice-core and lake dating are
+  shown not to match the 12th-century disintegration.
+sources:
+- binford1997-tiwanaku-climate
+- kolata2000-erickson-response
+status: contested
+proposed_by: historian
+steps:
+- from: lake-level variation in 14C-dated Lake Titicaca sediment cores
+  to: a prolonged drier period c. 1100-1400 CE
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - binford1997-tiwanaku-climate
+- from: a prolonged drier period c. 1100-1400 CE
+  to: declining agricultural production and field abandonment
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - binford1997-tiwanaku-climate
+- from: declining agricultural production and field abandonment
+  to: the collapse of the Tiwanaku state c. 1100 CE
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - binford1997-tiwanaku-climate
+  - kolata2000-erickson-response
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Binford et al. 1997 was opened in
+  full from the author-hosted PDF; the Kolata et al. 2000 response was read from the Cambridge page (extract)
+  with some word runs in the text. Erickson's critique is known here only through Kolata's response and
+  Bruno et al. 2021, not from the Erickson paper. Calaway 2005 and Bruno et al. 2021 challenge the dating
+  and interpretation of the proxies (see the other two cards). The collapse date in Binford (c. 1100)
+  differs from the drought onset Bruno et al. support (c. 1200).
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.hist.tiwanaku-collapse-causes
+rival_role: rival
+rivals:
+- x.hist.tiwanaku-collapse-causes
+- x.hist.tiwanaku-drought
+- x.hist.tiwanaku-no-drought-signal
+- x.hist.tiwanaku-collapse-causes-other
+plain:
+  summary: A 1997 study says a long dry spell after about 1100 CE shrank farming and ended the Tiwanaku
+    civilization. Others dispute the dating and say the state survived earlier droughts.
+  says: Binford and colleagues read lake sediments and archaeology as showing a wet period that let Tiwanaku
+    farming grow, then a dry period c. 1100-1400 CE that cut production, led to abandoned fields and ended
+    the state. This card answers the dividing question yes.
+  evidence: The evidence is the opened text of Binford and colleagues 1997 and the Cambridge page of the
+    2000 reply by Kolata and colleagues. Erickson's critique was read second-hand.
+  result: The lake-level and field-use records are reported by the authors. The causal reading is contested
+    and the card stays contested.
+  would_change_mind: Dated records showing production continued through the dry period, or collapse before
+    it, or dating that does not match the 12th-century disintegration.
+  why_matters: It is the 'yes' answer in the exclusive Tiwanaku set.
+  written_by: Historian

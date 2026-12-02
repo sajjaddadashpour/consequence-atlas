@@ -1,0 +1,81 @@
+id: x.hist.ancestral-pueblo-social-response
+a:
+  field: climate
+  pattern: 'Climate: maize-niche size in six subregions of the central Mesa Verde region, A.D. 600-1280,
+    reconstructed from climate-driven changes in agricultural potential; productive conditions declined
+    in the A.D. 1200s (Schwindt et al. 2016).'
+b:
+  field: history
+  pattern: 'History: imbalances between maize niche and population in two subregions A.D. 1140-1180 and
+    A.D. 1225-1260; violence and social collapse across the society; depopulation set in before A.D. 1260
+    and the region was empty within a few years of A.D. 1280 (Schwindt et al. 2016).'
+connection: 'Climate changed agricultural potential -> some subregions had populations out of balance
+  with the maize niche -> their responses spread violence and social collapse. Schwindt et al. (2016):
+  ''We propose that human responses in those subregions, beginning by the mid-A.D. 1200s, contributed
+  to violence and social collapse across the entire society.'' and ''Late thirteenth-century climate deterioration,
+  by itself, cannot explain the demise of Mesa Verde society'' and ''the final depopulation must have
+  set in prior to A.D. 1260, more than 15 years before the onset of the great drought''. Link type is
+  constrains: the climate sets the maize niche (a bound on population) and the authors state a mechanism
+  by which the response contributed to collapse; they say ''We propose''.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Dated population and maize-niche reconstructions for the other subregions show no imbalance
+  in the two named periods; or evidence of violence is shown to precede or be unrelated to the imbalance;
+  or the depopulation dating is revised to follow the great drought.
+sources:
+- schwindt2016-mesa-verde
+- varien2007-mesa-verde-ecology
+status: contested
+proposed_by: historian
+steps:
+- from: tree-ring-based climate reconstructions and maize-niche models for six subregions
+  to: climate-driven changes in agricultural potential and in maize-niche size, A.D. 600-1280
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - schwindt2016-mesa-verde
+- from: climate-driven changes in agricultural potential and in maize-niche size, A.D. 600-1280
+  to: imbalances in two subregions A.D. 1140-1180 and A.D. 1225-1260
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - schwindt2016-mesa-verde
+- from: imbalances in two subregions A.D. 1140-1180 and A.D. 1225-1260
+  to: violence and social collapse across the society, with depopulation before A.D. 1260
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - schwindt2016-mesa-verde
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Schwindt et al. 2016 was read in
+  full from PMC. Varien et al. 2007 was read at Crossref abstract level. Link type is constrains: climate
+  sets a bound (maize-niche size) and the authors propose a mechanism for the social response. The dates
+  for the two imbalance periods are given as in the abstract (A.D. 1140-1180 and 1225-1260).'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.ancestral-pueblo-depopulation-causes
+rival_role: rival
+rivals:
+- x.hist.ancestral-pueblo-depopulation-causes
+- x.hist.ancestral-pueblo-megadrought
+- x.hist.ancestral-pueblo-social-response
+- x.hist.ancestral-pueblo-depopulation-causes-other
+plain:
+  summary: A 2016 study says in the Mesa Verde region climate changed how much maize could be grown, and
+    that human responses to the changes helped bring on violence and collapse before the great late-1200s
+    drought.
+  says: Schwindt and colleagues find that bigger maize niches meant bigger populations, but births stayed
+    high as conditions worsened in the 1200s. They propose that human responses in two subregions helped
+    set off violence and collapse, and that depopulation began before the great drought.
+  evidence: The evidence is the full text of Schwindt and colleagues 2016 and the abstract of Varien and
+    colleagues 2007. The study covers one region, the central Mesa Verde.
+  result: The maize and population figures are reconstructions by the authors. The causal reading is proposed,
+    and the card stays contested.
+  would_change_mind: Reconstructions showing no imbalance in the named periods, evidence of violence unrelated
+    to the imbalance, or dating that puts depopulation after the great drought.
+  why_matters: It is the climate-mediated social rival in the Pueblo set and shows that climate and society
+    can be combined without making climate the sole cause.
+  written_by: Historian

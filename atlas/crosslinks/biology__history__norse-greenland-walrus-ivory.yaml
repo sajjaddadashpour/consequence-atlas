@@ -1,0 +1,90 @@
+id: x.hist.norse-greenland-walrus-ivory
+a:
+  field: biology
+  pattern: 'Biology: ancient DNA shows two mitochondrial clades of Atlantic walrus, one of them accessible
+    only to Greenlanders; 23 medieval European specimens (most dated 900-1400 CE) shift from an early,
+    mostly eastern source to near-exclusive Greenland ivory (Star et al. 2018). A review of walrus skull
+    fragments finds that almost all medieval European finds likely came from Greenland and that later
+    finds come from smaller, often female, walruses (Barrett et al. 2020).'
+b:
+  field: history
+  pattern: 'History: Norse Greenland supplied ivory to a pan-European trade network c. 900-1400 CE, and
+    its end falls in the 14th-15th centuries; the importance of the trade for the colonisation, peak and
+    collapse has been extensively debated (Star et al. 2018).'
+connection: 'Greenland ivory gained a place in a European trade network -> that integration brought both
+  resilience and vulnerability -> pressure on the settlement as the resource was depleted or the trade
+  shifted. Star et al. (2018) conclude ''contributing to both the resilience and vulnerability of Norse
+  Greenland society'' and note ''The importance of the Atlantic walrus ivory trade for the colonization,
+  peak, and collapse of the medieval Norse colonies on Greenland has been extensively debated.''. Barrett
+  et al. (2020) write ''Our results suggest that more and smaller animals were targeted at increasingly
+  untenable distances, which reflects a classic pattern of resource depletion.'' and aim to ''evaluate
+  the extent to which emergent globalisation and the "resource curse" contributed to the abandonment of
+  Norse Greenland''. Dugmore et al. (2012) add that walrus voyages depended on safe sailing. No link type:
+  the sources evaluate the extent of the effect and give no bound or mechanism that settles it.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A dated series of Greenland ivory arrivals in Europe shows no fall before the settlement's
+  end, or the end of the ivory trade is shown to post-date abandonment; or ancient-DNA sampling of more
+  finds shows that the shift to Greenland ivory and the depletion pattern do not hold.
+sources:
+- star2018-walrus-ivory-dna
+- barrett2020-walrus-rostra
+- dugmore2012-norse-greenland
+status: contested
+proposed_by: historian
+steps:
+- from: ancient mitogenomes of medieval ivory and modern walrus samples
+  to: medieval European ivory shifts from an eastern source to near-exclusive Greenland ivory
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - star2018-walrus-ivory-dna
+- from: medieval European ivory shifts from an eastern source to near-exclusive Greenland ivory
+  to: a resource-depletion pattern in the walrus ivory trade
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - barrett2020-walrus-rostra
+  - star2018-walrus-ivory-dna
+- from: a resource-depletion pattern in the walrus ivory trade
+  to: a contribution to the settlement's vulnerability and abandonment
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - star2018-walrus-ivory-dna
+  - barrett2020-walrus-rostra
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Star et al. 2018 abstract and open-access
+  text were read (Crossref, Europe PMC); Barrett et al. 2020 abstract came from the OpenAlex record (the
+  publisher page blocked the fetch). Link type is omitted: Barrett et al. say they evaluate the extent
+  of the effect, which is not a stated mechanism or bound. Combinable with the cooling card.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.norse-greenland-end-causes
+rival_role: rival
+rivals:
+- x.hist.norse-greenland-end-causes
+- x.hist.norse-greenland-cooling
+- x.hist.norse-greenland-walrus-ivory
+- x.hist.norse-greenland-compounding-vulnerabilities
+- x.hist.norse-greenland-end-causes-other
+plain:
+  summary: Ancient DNA shows Greenland became Europe's main source of walrus ivory. The authors say this
+    brought both strength and weakness to the Norse settlers, and ask how far losing the trade helped
+    end the colony.
+  says: Walrus DNA from medieval ivory shows a shift from an early eastern source to nearly all Greenland
+    ivory, and later tusks came from smaller animals taken at greater distances, a classic pattern of
+    resource depletion. Star and colleagues say the trade added to both the resilience and vulnerability
+    of Norse Greenland. Barrett and colleagues weigh how much it contributed to abandonment.
+  evidence: The card rests on the abstract and open text of Star and colleagues 2018 and the abstract
+    of Barrett and colleagues 2020. Barrett's abstract came from a metadata record rather than the publisher
+    page.
+  result: The shift to Greenland ivory is a measured result. How much the trade's weakening contributed
+    to the end of the settlement is evaluated, not settled, and the card stays contested.
+  would_change_mind: A dated series of Greenland ivory arrivals showing no fall before the settlement's
+    end, or more DNA sampling that does not show the shift and the depletion pattern.
+  why_matters: It is the trade rival in the Norse set and a place where biology (ancient DNA) bears on
+    a history question.
+  written_by: Historian

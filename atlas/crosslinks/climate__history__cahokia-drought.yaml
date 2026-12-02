@@ -1,0 +1,90 @@
+id: x.hist.cahokia-drought
+a:
+  field: climate
+  pattern: 'Climate: tree-ring records point to persistent droughts in the Cahokian area during the 150
+    years after the wet 1050-1100 CE period, including a severe 15-year drought around 1150 CE (Benson
+    et al. 2009); an oxygen-isotope record from Horseshoe Lake, Illinois shows strongly evaporative conditions
+    c. 1200-1400 CE (Pompeani et al. 2021).'
+b:
+  field: history
+  pattern: 'History: by 1150 CE the Richland farming complex was mostly abandoned and a 20,000-log palisade
+    was erected; the population fell by about 50 percent by 1200 CE; Cahokia was abandoned by 1350 CE
+    (Benson et al. 2009).'
+connection: 'Drought -> loss of the Richland farming complex, an integral part of Cahokia''s agricultural
+  base, and social unrest -> population loss and abandonment. Benson et al. (2009): ''a series of persistent
+  droughts occurred in the Cahokian area which may be related to the eventual abandonment of the American
+  Bottom'' and ''By A.D. 1150, in the latter part of a severe 15-year drought, the Richland farming complex
+  was mostly abandoned, eliminating an integral part of Cahokia''s agricultural base''. Pompeani et al.
+  (2021): ''These results support the hypothesis that climate, and drought specifically, strongly impacted
+  agriculturally based pre-Columbian Native American cultures in the midcontinental US''. Link type is
+  omitted: Benson et al. hedge the abandonment link with ''may be related'', which is not a stated mechanism
+  or bound, and Emerson and Hedman find environmental explanations ''wanting''. Combinable: floods and
+  factionalism cards can also hold.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Independent, dated hydroclimate records for the American Bottom show no drought during c. 1150-1350
+  CE; or the abandonment of the Richland complex and the population fall are dated before the drought;
+  or Mississippi flood records show the same decline without drought.
+sources:
+- benson2009-cahokia-climate
+- pompeani2021-cahokia-drought
+- emerson-hedman2015-cahokia-diversity
+status: contested
+proposed_by: historian
+steps:
+- from: tree-ring reconstructions and the Horseshoe Lake oxygen-isotope record
+  to: persistent drought and strongly evaporative conditions in the Cahokian area c. 1150-1400 CE
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - benson2009-cahokia-climate
+  - pompeani2021-cahokia-drought
+- from: persistent drought and strongly evaporative conditions in the Cahokian area c. 1150-1400 CE
+  to: loss of the Richland farming complex and of part of Cahokia's agricultural base
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - benson2009-cahokia-climate
+- from: loss of the Richland farming complex and of part of Cahokia's agricultural base
+  to: population decline and abandonment by c. 1350 CE
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - benson2009-cahokia-climate
+  - emerson-hedman2015-cahokia-diversity
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Benson et al. 2009 was read as a
+  Crossref abstract (the full-text page blocked the fetch); Pompeani et al. 2021 was read in Europe PMC
+  (abstract and full text). Link type is omitted, not constrains or causes: Benson et al. write ''may
+  be related'', which does not state a mechanism or bound, and Emerson and Hedman call the evidence for
+  environmental collapse ''found wanting''. The drought quotes are kept. Munoz et al. 2015 report that
+  large floods returned after c. 1200 CE with waning aridity, which sits in tension with persistent drought
+  in the same centuries (see the floods card); that disagreement is unresolved.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.cahokia-decline-causes
+rival_role: rival
+rivals:
+- x.hist.cahokia-decline-causes
+- x.hist.cahokia-drought
+- x.hist.cahokia-mississippi-floods
+- x.hist.cahokia-social-factionalism
+- x.hist.cahokia-decline-causes-other
+plain:
+  summary: Tree-ring and lake records show drought in the Cahokia area in the 1100s to 1300s. Authors
+    link it to the loss of a key farming area and to abandonment, with hedged wording.
+  says: Benson and colleagues find persistent droughts after the wet half-century c. 1050-1100 CE, a farming
+    complex mostly abandoned by 1150, and rising unrest. Pompeani and colleagues find strongly evaporative
+    conditions c. 1200-1400 CE. They say drought may be related to abandonment. Emerson and Hedman think
+    environmental explanations are wanting.
+  evidence: The evidence is the abstract of Benson and colleagues 2009 and the abstract and full text
+    of Pompeani and colleagues 2021. The drought link is hedged by the authors.
+  result: The drought records are measured. Whether drought drove the decline is not shown, and the card
+    stays contested.
+  would_change_mind: Dated hydroclimate records showing no drought in c. 1150-1350, or abandonment dated
+    before the drought, or a flood record explaining the decline without drought.
+  why_matters: It is the drought rival in the Cahokia set and one of three climate-or-society readings.
+  written_by: Historian

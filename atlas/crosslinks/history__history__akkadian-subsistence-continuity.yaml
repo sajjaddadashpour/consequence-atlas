@@ -1,0 +1,87 @@
+id: x.hist.akkadian-subsistence-continuity
+a:
+  field: history
+  pattern: 'History: local climatic deterioration during the 4.2 kya event not contested (Soltysiak and
+    Fernandes 2021), but its size and regional reach are; Bini et al. (2019) describe regional heterogeneity
+    in the Mediterranean and Levant evidence.'
+b:
+  field: history
+  pattern: 'History: carbon and nitrogen isotopes in human teeth and bone from three Syrian sites before,
+    during and after the presumed megadrought (c. 2200 BCE, 4.2 ka) show continuity in subsistence, with
+    no sign of disruption (Soltysiak and Fernandes 2021); across more than 20 sites in northern Mesopotamia
+    no population discontinuity is found (reported by the same authors).'
+connection: 'The reading that the northern plains did not collapse in subsistence terms. Soltysiak and
+  Fernandes (2021): ''Despite the proximity of the sites, isotopic differences between them are more significant
+  than diachronic change.'' and ''with no indication of disruption associated with the 4.2 kya event''.
+  They also write ''Although some local climatic deterioration during the 4.2 kya event is not contested''
+  and, citing earlier work, ''At more than 20 archaeological sites in northern Mesopotamia, however, there
+  is no evidence for such population discontinuity''. Jaffe et al. (2019) make the general point that
+  ''resilience, rather than wholesale collapse, is often the observed outcome''. This card is combinable
+  with the drought card because three sites do not show what happened at Tell Leilan; the two cannot both
+  hold for the same site and period. No link type: the card reports an absence of disruption, not a mechanism
+  or bound.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Isotope or other subsistence series from the same three sites, or from more sites with the
+  same dating, show a break in diet or herding that matches the 4.2 ka interval; or independent surveys
+  show regional abandonment across the northern plains that the 20-site claim missed.
+sources:
+- soltysiak2021-much-ado
+- jaffe2019-integration-comment
+- bini2019-4-2ka-mediterranean
+status: contested
+proposed_by: historian
+steps:
+- from: carbon and nitrogen isotopes in human teeth and bone, three Syrian sites
+  to: isotopic differences between sites larger than differences over time
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - soltysiak2021-much-ado
+- from: isotopic differences between sites larger than differences over time
+  to: continuity of subsistence practice at these three sites
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - soltysiak2021-much-ado
+- from: continuity of subsistence practice at these three sites
+  to: no drought-driven collapse across northern Mesopotamia
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - soltysiak2021-much-ado
+  - jaffe2019-integration-comment
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Abstract of Soltysiak and Fernandes
+  2021 and their Cambridge page text were read. The 20-site figure is the authors'' report of earlier
+  work (Kolinski 2011 as cited there) and was not checked at source. Link type is omitted: a null result
+  for subsistence at three sites is not a mechanism or bound.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.akkadian-collapse-causes
+rival_role: rival
+rivals:
+- x.hist.akkadian-collapse-causes
+- x.hist.akkadian-4-2ka-aridity
+- x.hist.akkadian-subsistence-continuity
+- x.hist.akkadian-collapse-causes-other
+plain:
+  summary: Bone and tooth chemistry from three Syrian sites shows the same way of getting food before,
+    during and after the dry spell. The authors read this as no disruption, though it does not speak for
+    Tell Leilan.
+  says: Soltysiak and Fernandes measured carbon and nitrogen in human teeth and bone at three Syrian sites.
+    Differences between the sites were larger than changes over time, and they found no sign of disruption
+    tied to the 4.2 ka event. They add that some local climatic deterioration is not contested and that
+    other northern sites show no population break.
+  evidence: The evidence is one isotope study, read at abstract level and in the journal page text, plus
+    the authors' report of earlier survey work that was not checked at source. Jaffe and colleagues 2019
+    give the general point that resilience is often seen rather than wholesale collapse.
+  result: Subsistence at these three sites looks continuous. This does not rule out a drought effect at
+    other sites, and the card stays contested.
+  would_change_mind: A break in diet or herding at the same sites that matches the dry interval, or surveys
+    showing regional abandonment across the northern plains.
+  why_matters: It is the 'no disruption' rival in the Akkadian set and shows why a regional drought record
+    cannot be read straight into every site.
+  written_by: Historian

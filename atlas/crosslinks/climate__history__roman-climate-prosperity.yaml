@@ -1,0 +1,70 @@
+id: x.hist.roman-climate-prosperity
+a:
+  field: climate
+  pattern: 'Climate: tree-ring reconstructions of central European summer rainfall and temperature over
+    2500 years (Buntgen et al. 2011); a multiproxy synthesis for c. 100 BCE-800 CE (McCormick et al. 2012);
+    Mediterranean sea-surface warming from 1 CE to 500 CE (Margaritelli et al. 2020); regional speleothem
+    and pollen records that differ by place (Bini et al. 2020; Bernard et al. 2023).'
+b:
+  field: history
+  pattern: 'History: the rise and prosperity of the Roman Empire, c. 100 BCE-200 CE (McCormick et al.
+    2012), and Rome''s expansion in Italy c. 400-29 BCE (Bernard et al. 2023). Did a favourable climate,
+    the ''Roman Climate Optimum'' or ''Roman Warm Period'', help it?'
+connection: 'Open-question parent: how far did a favourable climate contribute to Roman prosperity and
+  expansion? Rival readings sit side by side and the relation is combinable. Members: x.hist.roman-climate-optimum-favourable,
+  x.hist.roman-climate-optimum-regional-doubt, and the catch-all x.hist.roman-climate-prosperity-other.
+  Bernard et al. (2023) describe the state of the debate: ''The rwp has thus come to be understood as
+  an ingredient in Rome''s early imperial success.'' but also ''There has also been little explicit consideration
+  of exactly how the rwp supported Roman imperialism.''. Bini et al. (2020) note ''Although the Roman
+  age is traditionally considered a period with a favourable climate, recent studies have revealed considerable
+  complexity in terms of regional climate variations.''. Bini et al. also say ''The role of climate in
+  the environment and in social development is rarely simple or direct'' (citing Harper 2017, a book not
+  opened here). Killing one member does not confirm another and never promotes a survivor to ESTABLISHED
+  by elimination.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A set of dated, regional climate series that can be matched to dated Roman agricultural, demographic
+  or fiscal series settles whether favourable conditions preceded and accompanied growth in each region;
+  the question is closed only for the regions covered.
+sources:
+- mccormick2012-roman-climate
+- buntgen2011-2500-years
+- bernard2023-roman-expansion-italy
+- bini2020-tuscany-roman-climate
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Open-question parent. Link type is
+  omitted because this card does not assert a link. Abstracts of McCormick 2012 and Buntgen 2011 (Crossref,
+  PubMed), Bini 2020 (opened PDF), and the JIH page of Bernard 2023 were read. Harper 2017 (The Fate of
+  Rome) was not opened; it appears here only as cited by Bini et al. 2020. The McCormick 2012 and Buntgen
+  2011 papers were not read beyond their abstracts.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.roman-climate-prosperity
+rival_role: question
+rivals:
+- x.hist.roman-climate-prosperity
+- x.hist.roman-climate-optimum-favourable
+- x.hist.roman-climate-optimum-regional-doubt
+- x.hist.roman-climate-prosperity-other
+plain:
+  summary: Some scholars say a warm, wet, stable climate helped Rome rise. Others say the climate evidence
+    differs too much from place to place to speak of one 'optimum', and that the link to prosperity is
+    untested.
+  says: 'The ''Roman Climate Optimum'' or ''Roman Warm Period'' is often described as a favourable stretch
+    of weather that helped Rome grow. This card does not pick a side. It holds the question open and lists
+    the main readings: climate and prosperity went together, climate evidence is regional and uneven,
+    and anything else.'
+  evidence: The card uses the abstracts of McCormick and colleagues 2012 and Buntgen and colleagues 2011,
+    the opened text of Bini and colleagues 2020, and the JIH page of Bernard and colleagues 2023. Harper's
+    2017 book was not opened; his view is known only second-hand.
+  result: No answer is chosen here. Bernard and colleagues say there has been little explicit consideration
+    of exactly how the warm period supported Roman expansion.
+  would_change_mind: A matched, dated, regional comparison of climate and Roman farming, population or
+    tax series that settles the order in each region. Ruling out one reading would not close the question
+    while the leftover branch remains.
+  why_matters: It is the parent for the Roman cluster and keeps 'climate made Rome' from becoming a default
+    story.
+  written_by: Historian

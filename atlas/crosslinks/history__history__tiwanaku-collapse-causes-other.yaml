@@ -1,0 +1,57 @@
+id: x.hist.tiwanaku-collapse-causes-other
+a:
+  field: history
+  pattern: 'Readings of Tiwanaku''s collapse that are not the drought or no-drought-signal cards: drought
+    or lake-level change that is real but not primary, post-dates the collapse, or differs by place; political
+    and social factors; and readings nobody has proposed yet.'
+b:
+  field: history
+  pattern: 'Other: drought or lake-level change real but not primary, or the answer differs by place.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.tiwanaku-collapse-causes (relation:
+  exclusive). ''Other'': drought or lake-level change real but not primary, post-dating the collapse,
+  or varying by place. The three answers are disjoint by construction. Bruno et al. (2021) report ''the
+  Tiwanaku state successfully persisted during long intervals of drier climate (moderate drought), lending
+  credence to arguments that political and social factors, not only climate factors, played a substantive
+  role in the polity''s ultimate demise'' and also ''support the presence of major prolonged drought beginning
+  around 1200 CE, which may have contributed to social disruption, instability, and warfare within the
+  Pacajes polities, after Tiwanaku had lost its religious and political potency''. Eliminating the two
+  named rivals would not make this branch ESTABLISHED.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own rival card with sources and
+  a breaks_if test; this residual branch remains for whatever has not yet been proposed.
+sources:
+- bruno2021-winaymarka
+- kolata2000-erickson-response
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Catch-all branch of an exclusive
+  set. Link type is omitted because this card makes no link claim. Bruno et al. 2021 is a paleoenvironmental
+  and archaeological synthesis of the Taraco Peninsula (southern Lake Titicaca) and its own authors describe
+  the lake-level data as variable. Erickson's view that fluctuations were unlikely to be the only cause
+  is known here only from Bruno et al. and Kolata et al. 2000.
+evidence_rung: 0
+model_exists: false
+relation: exclusive
+rival_set: q.hist.tiwanaku-collapse-causes
+rival_role: other
+rivals:
+- x.hist.tiwanaku-collapse-causes
+- x.hist.tiwanaku-drought
+- x.hist.tiwanaku-no-drought-signal
+- x.hist.tiwanaku-collapse-causes-other
+plain:
+  summary: A placeholder for answers in which a Tiwanaku drought or lake-level change was real but not
+    the main cause, came after the collapse, or differed by place, plus social and political factors.
+  says: Bruno and colleagues find that the Tiwanaku state persisted through long moderate droughts, so
+    political and social factors also mattered. They also support a major prolonged drought from around
+    1200, after Tiwanaku had lost its potency. This branch holds those readings and any new one.
+  evidence: The card uses the opened text of Bruno and colleagues 2021 and the Cambridge page of Kolata
+    and colleagues 2000. Erickson's own paper was not opened.
+  result: Nothing is tested. Eliminating the two named rivals would not make this branch a settled answer.
+  would_change_mind: A new or unsourced reading written up as its own card with sources and a test that
+    would break it. This branch would remain for whatever has not yet been proposed.
+  why_matters: In an exclusive set, this branch holds the not-primary and regional readings so they do
+    not overlap the other two.
+  written_by: Historian

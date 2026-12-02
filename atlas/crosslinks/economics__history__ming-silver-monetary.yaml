@@ -1,0 +1,89 @@
+id: x.hist.ming-silver-monetary
+a:
+  field: economics
+  pattern: 'Economics: a fall in silver imports into China in the late 1630s and early 1640s (Atwell 2005),
+    disputed by later studies showing silver imports rising (Atwell''s account of the challenge) and by
+    an argument that Chinese silver demand followed long-term domestic demand for money (Von Glahn 1996).'
+b:
+  field: history
+  pattern: 'History: the fall of the Ming dynasty in 1644 (Atwell 2005; Von Glahn 1996).'
+connection: 'Silver imports fell -> monetary and fiscal strain -> a contribution to the Ming collapse;
+  or silver demand was driven by domestic money demand, so the imports story is unfounded. Atwell (2005)
+  writes of his earlier work: ''a decline in silver imports into China during the late 1630s and early
+  1640s was one of the factors (though not the only one) that contributed to the fall of the Ming dynasty
+  in 1644'', and of its critics ''Much of the evidence behind this new research, however, is questionable.''.
+  Von Glahn (1996) writes: ''This hypothesis rests on dubious theoretical and empirical grounds.'' and
+  ''The demand for silver in China was determined by long-term changes in indigenous demand for money
+  rather than short-term fluctuations in the flow of silver imports.''. Fan (2023) reports of Von Glahn:
+  ''Von Glahn emphasized that Atwell''s argument is still persuasive'', citing a 2016 book that was not
+  opened here. No link type: the sources disagree on whether the mechanism holds, and no bound is established.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Customs, ship or mint records for the late 1630s and 1640s settle the direction and size of
+  the change in silver inflow; a quantified link from that change to prices, taxes or military pay then
+  supports or refutes the monetary reading.
+sources:
+- atwell2005-silver-imports
+- vonglahn1996-monetary-crisis
+- fan2023-lia-ming-review
+status: contested
+proposed_by: historian
+steps:
+- from: silver inflow records for the late 1630s and 1640s
+  to: the direction and size of the change in silver imports
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - atwell2005-silver-imports
+  - vonglahn1996-monetary-crisis
+- from: the direction and size of the change in silver imports
+  to: monetary and fiscal strain in Ming China
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - atwell2005-silver-imports
+  - vonglahn1996-monetary-crisis
+- from: monetary and fiscal strain in Ming China
+  to: a contribution to the fall of the Ming in 1644
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - atwell2005-silver-imports
+  - fan2023-lia-ming-review
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Atwell 2005 and Von Glahn 1996 were
+  read at Crossref abstract level only; the full papers were not opened. The Von Glahn 2016 book and its
+  'still persuasive' remark are known only from Fan 2023's text and the book was not opened. The two cited
+  Von Glahn works (1996 paper, 2016 book) may differ in position, so no claim is made about his current
+  view beyond what Fan reports. Link type is omitted.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.ming-collapse-causes
+rival_role: rival
+rivals:
+- x.hist.ming-collapse-causes
+- x.hist.ming-climate-stress
+- x.hist.ming-silver-monetary
+- x.hist.ming-collapse-causes-other
+related:
+- x.hist.general-crisis-little-ice-age
+- x.hist.general-crisis-17c-causes
+plain:
+  summary: Some historians say a drop in silver reaching China in the 1630s and 1640s helped bring down
+    the Ming. Others say the evidence is weak and that Chinese silver demand followed local money needs.
+  says: Atwell argued that falling silver imports were one factor, not the only one, in the Ming fall.
+    Critics found silver imports rising, and Von Glahn called the old hypothesis dubious. Atwell replies
+    that the new research is either incorrect or greatly overstated. A 2023 review says Von Glahn later
+    called Atwell's argument still persuasive; that was not checked in the book.
+  evidence: The card rests on the abstracts of Atwell 2005 and Von Glahn 1996 and on the text of Fan 2023.
+    The papers themselves and the 2016 book were not opened.
+  result: The sources disagree and the card records the disagreement. No mechanism is shown to hold.
+  would_change_mind: Customs, ship or mint records fixing the direction and size of silver inflow in the
+    late 1630s and 1640s, plus a measured link to prices, taxes or military pay.
+  why_matters: It is the monetary rival in the Ming set and shows that a climate story competes with an
+    economic one.
+  written_by: Historian

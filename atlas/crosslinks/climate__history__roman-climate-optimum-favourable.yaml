@@ -1,0 +1,86 @@
+id: x.hist.roman-climate-optimum-favourable
+a:
+  field: climate
+  pattern: 'Climate: tree-ring reconstructions show wet and warm summers in central Europe in periods
+    of Roman prosperity (Buntgen et al. 2011); a multiproxy synthesis finds stable and favourable conditions
+    c. 100 BCE onward (McCormick et al. 2012); Mediterranean sea-surface temperatures warm from 1 CE to
+    500 CE (Margaritelli et al. 2020).'
+b:
+  field: history
+  pattern: 'History: the Roman Empire rose, and the economy and population were prosperous, c. 100 BCE-200
+    CE (McCormick et al. 2012).'
+connection: 'Favourable, stable climate and Roman prosperity coincide in time in several records. McCormick
+  et al. (2012) conclude that the evidence ''confirms that the Roman Empire rose during a period of stable
+  and favorable climatic conditions, which deteriorated during the Empire''s third-century crisis''. Buntgen
+  et al. (2011): ''Wet and warm summers occurred during periods of Roman and medieval prosperity.''. Margaritelli
+  et al. (2020) connect the warming with ''This climate phase corresponds to the so-called "Roman Climatic
+  Optimum" characterized by prosperity and expansion of the empire.'' while cautioning ''Nevertheless,
+  the expansion of the Roman Empire did not occur synchronously throughout the Mediterranean area''. No
+  mechanism is shown: Bernard et al. (2023) say possible mechanisms such as higher returns on labour,
+  more cultivation or safer sea trade ''these and other historical models remain untested''. Link type
+  is co-occurs.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: co-occurs
+breaks_if: Regional climate series matched to dated Roman agricultural, demographic or fiscal series show
+  growth in dry or unstable periods as often as in favourable ones; or the dating of the 'optimum' is
+  shown to shift so that it does not overlap the period of prosperity (Bernard et al. note onset dates
+  ranging from 550 to 200 BCE and even 1 BCE).
+sources:
+- mccormick2012-roman-climate
+- buntgen2011-2500-years
+- margaritelli2020-roman-sst
+- bernard2023-roman-expansion-italy
+- bini2020-tuscany-roman-climate
+status: contested
+proposed_by: historian
+steps:
+- from: tree-ring and sea-surface temperature records
+  to: wet and warm or stable conditions c. 100 BCE-200 CE in these records
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - buntgen2011-2500-years
+  - margaritelli2020-roman-sst
+  - mccormick2012-roman-climate
+- from: wet and warm or stable conditions c. 100 BCE-200 CE in these records
+  to: a period that coincides with Roman prosperity and expansion
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - mccormick2012-roman-climate
+  - buntgen2011-2500-years
+  - margaritelli2020-roman-sst
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Abstracts of McCormick 2012 and
+  Buntgen 2011 (Crossref, PubMed) and the open-access text of Margaritelli 2020 (Europe PMC) were read.
+  Harper 2017 was not opened and is not listed as a source, so no link type rests on it. Link type is
+  co-occurs: the sources show favourable conditions lining up in time with prosperity and give no mechanism
+  or bound. Combinable with the regional-doubt card; both can hold if the optimum was real in some regions.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.roman-climate-prosperity
+rival_role: rival
+rivals:
+- x.hist.roman-climate-prosperity
+- x.hist.roman-climate-optimum-favourable
+- x.hist.roman-climate-optimum-regional-doubt
+- x.hist.roman-climate-prosperity-other
+plain:
+  summary: Several climate records show warm, wet or stable conditions during the period of Roman growth.
+    The sources report that the two lined up in time and do not show a mechanism.
+  says: Tree rings, a multiproxy review and Mediterranean sea-surface temperatures point to favourable
+    conditions in the centuries when Rome rose. McCormick and colleagues say the empire rose during a
+    period of stable and favourable conditions. They do not show how the climate helped; Bernard and colleagues
+    say such mechanisms remain untested.
+  evidence: The evidence is abstracts of McCormick and colleagues 2012 and Buntgen and colleagues 2011,
+    and the open text of Margaritelli and colleagues 2020. Harper's 2017 book was not opened.
+  result: The favourable conditions are measured in these records. Whether they helped cause the rise
+    is not shown, and the card stays contested.
+  would_change_mind: Matched regional records showing growth in dry or unstable periods as often as in
+    favourable ones, or a re-dating of the warm period so that it misses the prosperity.
+  why_matters: It is the 'climate and prosperity went together' reading in the Roman set, kept at pattern
+    strength.
+  written_by: Historian

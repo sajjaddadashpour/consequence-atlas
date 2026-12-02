@@ -1,0 +1,50 @@
+id: x.hist.cahokia-decline-causes-other
+a:
+  field: history
+  pattern: 'Readings of the Cahokia decline that are not the drought, flood or social-factionalism cards:
+    famine, disease, nutritional stress, environmental degradation, warfare, and readings nobody has proposed
+    yet.'
+b:
+  field: history
+  pattern: 'Other causes, 11th to 14th centuries CE: those listed in the literature, such as famine, disease,
+    nutritional stress, environmental degradation and warfare.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.cahokia-decline-causes (relation:
+  combinable). Emerson and Hedman (2015) list ''famine, disease, nutritional stress, climate change, environmental
+  degradation, social unrest, and warfare'' as past explanations. None has its own sourced card here.
+  Failure of the named rivals would not promote this branch.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own rival card with sources and
+  a breaks_if test; this residual branch remains for whatever has not yet been proposed.
+sources:
+- emerson-hedman2015-cahokia-diversity
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Catch-all branch. Link type is omitted
+  because the card makes no link claim. Only the abstract of the Emerson and Hedman chapter was read,
+  and it is cited only to list the explanations in the literature.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.cahokia-decline-causes
+rival_role: other
+rivals:
+- x.hist.cahokia-decline-causes
+- x.hist.cahokia-drought
+- x.hist.cahokia-mississippi-floods
+- x.hist.cahokia-social-factionalism
+- x.hist.cahokia-decline-causes-other
+plain:
+  summary: A placeholder for explanations of Cahokia's decline other than drought, floods or social divisions,
+    such as famine, disease, nutritional stress and warfare, plus any new reading.
+  says: 'Emerson and Hedman list past explanations: famine, disease, nutritional stress, climate change,
+    environmental degradation, social unrest and warfare. This branch holds those without their own card
+    and any reading not yet proposed.'
+  evidence: No new claim is made. The list comes from the abstract of the Emerson and Hedman chapter,
+    the only text read for this card.
+  result: Nothing is tested. Eliminating the named rivals would not make this branch a settled answer.
+  would_change_mind: A new or unsourced reading written up as its own card with sources and a test that
+    would break it. This branch would remain for whatever has not yet been proposed.
+  why_matters: It keeps the Cahokia set open to readings no one has written up yet.
+  written_by: Historian

@@ -1,0 +1,91 @@
+id: x.hist.ming-climate-stress
+a:
+  field: climate
+  pattern: 'Climate: reconstructed temperature and precipitation, plus recorded extreme climate events,
+    show cooling and aridification in the late Ming, with severe drought in 1627-1643 (Zheng et al. 2014);
+    the Little Ice Age runs from the late 16th century to the end of the 17th by high-resolution reconstructions
+    (Fan 2023).'
+b:
+  field: history
+  pattern: 'History: military expenditure rose from 64% of government expenditure in 1548-1569 to 76%
+    in 1570-1589, a national fiscal crisis followed, and the peasant uprisings and the fall of the Ming
+    in 1644 came after (Zheng et al. 2014).'
+connection: 'Cooling and aridification -> the military farm system (the frontier troops'' supply system)
+  collapsed and costs rose; frost and drought cut grain per head; severe drought triggered the uprising.
+  Zheng et al. (2014): ''cooling, aridification, and desertification during a cold period destroyed the
+  military farm system''; ''climate deterioration (e.g., cooling, aridification, and an increase in the
+  frequencies of frost- and drought-related disasters, etc.) led to a 20–50 % reduction in the per capita
+  production of raw grain in most areas of China''; and ''the severe droughts occurring in 1627–1643 were
+  a key trigger to the peasantry uprising''. They frame it as ''three principal ways in which climate
+  change contributed to the collapse in the Ming dynasty'', not the sole cause; Fan (2023) cautions against
+  ''scholars must exercise caution when assuming that adverse climatic conditions uniformly impacted the
+  Ming empire during the Little Ice Age''. Link type is constrains: mechanisms are stated, but the authors
+  say ''contributed'', and the review doubts uniform impact.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Regional grain, tax and military-farm records show no decline matching the cold and dry periods;
+  or the 1627-1643 drought is shown to be absent or much weaker in the regions where the uprisings began;
+  or peasant uprisings are shown to have begun and spread on a schedule independent of drought.
+sources:
+- zheng2014-ming-climate
+- fan2023-lia-ming-review
+status: contested
+proposed_by: historian
+steps:
+- from: temperature and precipitation reconstructions, extreme-event records and historical fiscal and
+    grain records
+  to: cooling, aridification and drought in the late Ming, with severe drought 1627-1643
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - zheng2014-ming-climate
+- from: cooling, aridification and drought in the late Ming, with severe drought 1627-1643
+  to: a broken military farm system, higher military costs and a 20-50% fall in grain per head
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - zheng2014-ming-climate
+- from: a broken military farm system, higher military costs and a 20-50% fall in grain per head
+  to: peasant uprising and the fall of the Ming dynasty in 1644
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - zheng2014-ming-climate
+  - fan2023-lia-ming-review
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Zheng 2014 was read as an abstract
+  only (WebFetch of the Springer page; full text paywalled), so its supporting reconstructions were not
+  examined; Fan 2023 was read in full. Link type is constrains, not causes: Zheng et al. state mechanisms
+  but present them as ways climate ''contributed'', and Fan warns against uniform-impact and causal-determination
+  models. Related to the global x.hist.general-crisis-little-ice-age and x.hist.general-crisis-17c-causes.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.ming-collapse-causes
+rival_role: rival
+rivals:
+- x.hist.ming-collapse-causes
+- x.hist.ming-climate-stress
+- x.hist.ming-silver-monetary
+- x.hist.ming-collapse-causes-other
+related:
+- x.hist.general-crisis-little-ice-age
+- x.hist.general-crisis-17c-causes
+plain:
+  summary: 'A 2014 study says cold and dry weather weakened the Ming dynasty in three ways: it broke its
+    frontier food supply, cut grain output and triggered peasant uprisings. Climate contributed.'
+  says: Zheng and colleagues link cooling and aridification to a broken military farm system, rising military
+    costs, a 20-50% fall in grain per head and severe drought in 1627-1643 that triggered rebellion. A
+    2023 review warns that the Little Ice Age did not hit the empire evenly and that simple causal models
+    can ignore historical facts.
+  evidence: The evidence is the abstract of Zheng and colleagues 2014 and the full text of Fan 2023. Zheng's
+    reconstructions and records were not checked here because the full paper is paywalled.
+  result: The climate and fiscal figures are reported by the authors. The causal reading stays contested.
+  would_change_mind: Regional records showing no grain or tax fall matching the cold and dry periods,
+    or drought absent where uprisings began, or uprisings running on a schedule unrelated to drought.
+  why_matters: It is the climate rival in the Ming set and a regional test of the wider 17th-century crisis
+    story.
+  written_by: Historian
