@@ -1,0 +1,52 @@
+"id": "x.chemistry.silicon-backbone-in-water"
+"a":
+  "field": "chemistry"
+  "pattern": "Petkowski, Bains & Seager 2020 (abstract and full text opened) assess silicon biochemistry from a review of what is known and modelled, including speculative work: 'in a water-rich environment silicon's chemical capacity is highly limited due to ubiquitous silica formation; silicon can likely only be used as a rare and specialized heteroatom'. Cryosolvents such as liquid N2 give extremely low solubility of all molecules, and sulfuric acid 'appears to be able to support a much larger diversity of organosilicon chemistry than water'. Their conclusion: 'In no environment is a life based primarily around silicon chemistry a plausible option.'"
+"b":
+  "field": "biology"
+  "pattern": "Hypothesis: in water-rich environments a silicon-backbone life is not plausible, with silicon at most a rare, specialised heteroatom; the authors extend this to the other solvents they examined."
+"connection": "An assessment from a literature review and models, not an observation of life or an experiment on a silicon biochemistry. The bond energies and reactivity behind it are on x.chemistry.carbon-silicon-bond-facts (ESTABLISHED); the step from that chemistry to what life could be built from is the hypothesis. Kan et al. 2016 (abstract opened) report that enzymes catalysing carbon-silicon bond formation are unknown in nature and that heme proteins can be evolved to make organosilicon compounds under physiological conditions, in vitro and in vivo; that shows organosilicon synthesis is chemically possible in a water-based cell, not that a silicon backbone could carry life, and it is not used as evidence on either side here. Pace 2001 (on the existing solvent card) argues carbon over silicon on similar grounds; Bains 2004 (existing card, CONJECTURE) argues other chemistries are possible; W. Bains is an author of both Bains 2004 and Petkowski et al. 2020. This card is not a member of the solvent rival set; it refines one reading of it. Typed constrains: the stated limit is silica formation in water-rich solvents, which follows from Si-O versus Si-Si bond strengths. A limit, not a cause."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "pattern"
+"link_type": "constrains"
+"breaks_if": "A silicon-containing polymer shown experimentally to be stable, information-carrying and catalytic in water or another candidate solvent; or life found whose backbone is silicon; or a quantitative reassessment in which silica formation does not limit silicon chemistry in water."
+"sources":
+- "petkowski2020"
+- "kan2016"
+- "pace2001"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). Implication card: chemistry facts on the sibling card; the life-elsewhere step is MAINSTREAM-HYPOTHESIS because it is a review's assessment, not a measurement. The sulfuric-acid result is quoted from the abstract and is not part of the chain: it is the review's own statement, not tested here. Contested because Bains 2004 and this review do not read the same way."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Si-Si and Si-H bonds weaker than C-C and C-H, Si-O much stronger (listed bond energies)"
+  "to": "In water-rich settings silicon ends up as silica and silicon's chemical capacity is limited"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "petkowski2020"
+  "evidence_rung": 1
+- "from": "In water-rich settings silicon ends up as silica and silicon's chemical capacity is limited"
+  "to": "A life based primarily on silicon chemistry is not plausible in water, and silicon is at most a rare heteroatom"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "petkowski2020"
+  - "pace2001"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.chemistry.life-solvent-and-backbone"
+- "x.chemistry.solvent-water-carbon-privileged"
+- "x.chemistry.solvent-alternatives-possible"
+- "x.chemistry.carbon-silicon-bond-facts"
+"plain":
+  "summary": "A 2020 review concludes that in water silicon can be at most a minor ingredient of life, because it keeps turning into silica; this is a reasoned assessment, not a test."
+  "says": "Because silicon-silicon bonds are weak and silicon-oxygen bonds strong, silicon in water tends to end up as silica. The authors conclude a life built mainly on silicon is not plausible in water, and not in the other liquids they examined, though sulfuric acid looked more promising than water."
+  "evidence": "A literature review with models, read in full (Petkowski, Bains and Seager 2020), plus a lab paper on enzymes that make carbon-silicon bonds (Kan and colleagues 2016, abstract read). No silicon-based life has been seen."
+  "result": "A reasoned limit, not a measurement of any living system. Lab enzymes can make organosilicon molecules, which shows chemistry is possible but not that life could run on it."
+  "would_change_mind": "A stable, information-carrying silicon polymer shown to work in water or another liquid, or a silicon-based life found."
+  "why_matters": "It gives the atlas's carbon-and-water card a concrete chemistry reason and keeps the stronger claim, that only carbon could ever work, out of the record."
+  "written_by": "Chemist"

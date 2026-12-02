@@ -1,0 +1,27 @@
+"id": "x.chemistry.carbon-silicon-bond-facts"
+"a":
+  "field": "chemistry"
+  "pattern": "Bond energies of biologically important bonds and their silicon equivalents, as tabulated in Petkowski, Bains & Seager 2020 (full text opened, Table 1, compiled by the authors from textbook sources): C-C 346 kJ/mol and Si-Si 222; C-O 358 and Si-O 452; C-N 305 and Si-N 355; C-S 272 and Si-S 293; C-H 411 and Si-H 318; C-Si 318."
+"b":
+  "field": "chemistry"
+  "pattern": "Consequences stated in the same paper: Si-Si chains (silanes) are much more reactive than C-C chains, especially in water; disilane (Si2H6) combusts spontaneously in air at 0 C while ethane can be mixed with oxygen at 200 C without reacting; silanes are very sensitive to water in the presence of trace alkali, unlike alkanes; and the most common stable silicon polymers are built from Si-O chains because the Si-O bond is disproportionately stronger than any other Si-containing bond."
+"connection": "Established chemistry, scoped to the numbers and reactivity statements listed here; it says nothing about life. The life-elsewhere implication is on x.chemistry.silicon-backbone-in-water, where it is a hypothesis. Caveats from the source: the exact bond energy depends on the substituents on C or Si, and silanes 'are stable as pure chemicals for many years', so the statement is about reactivity toward water and oxygen, not instability in isolation. Source caveat for the label: the bond-energy values come from textbook references cited by Petkowski et al. that were not opened for this card; the review's Table 1 and text were. No cross-field link is claimed, so the link is left untyped."
+"label": "ESTABLISHED"
+"support": "mechanism"
+"claim": "pattern"
+"breaks_if": "A measured bond energy or reactivity in the list found to be wrong by more than the substituent dependence the source already notes; or stable, water-tolerant Si-Si catenated chains shown to be comparable to C-C chains in water and oxygen."
+"sources":
+- "petkowski2020"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). Chemistry-to-chemistry card; ESTABLISHED applies only to the listed bond energies and reactivity statements as reported in an opened review, not to any life implication. A reviewer may prefer a primary thermochemistry source for the numbers; none was opened."
+"evidence_rung": 1
+"model_exists": false
+"plain":
+  "summary": "Silicon-silicon bonds are much weaker than carbon-carbon bonds and react far more readily with water and oxygen, while the silicon-oxygen bond is very strong."
+  "says": "Carbon chains are sturdy. Silicon chains of the same kind are weaker (about 222 against 346 kilojoules per mole) and react with water or air, which is why the common stable silicon materials are built on silicon-oxygen chains instead. These are textbook numbers and behaviours, not a claim about life."
+  "evidence": "A 2020 review (Petkowski, Bains and Seager), read in full, which tabulates the values from textbook sources. The underlying textbook references were not opened."
+  "result": "The listed values and reactivity differences are stated as plain facts in the review. Real values shift with the atoms attached to carbon or silicon."
+  "would_change_mind": "A listed number found wrong by more than the substituent effect the paper notes, or stable silicon chains shown to match carbon chains in water and air."
+  "why_matters": "It is the chemistry floor under the carbon-versus-silicon question; the life implication is kept on its own card as a hypothesis."
+  "written_by": "Chemist"
