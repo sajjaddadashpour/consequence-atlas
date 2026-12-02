@@ -1,0 +1,56 @@
+id: x.physics.gwb-astrometric-channel
+a:
+  field: physics
+  pattern: "A gravitational wave passing the Earth deflects the apparent direction of every distant source (Book & Flanagan 2011). For an isotropic background the resulting quasar proper-motion field has equal E- and B-mode power, no dipole, angular spectrum proportional to 1/[(l-1) l^2 (l+1)^2 (l+2)], and 5/6 of its power in the quadrupole (power = sum over l of (2l+1)(C_l^E + C_l^B), C_l in normalised vector harmonics as in Book & Flanagan 2011; weighting by (2l+1)/[(l-1)l(l+1)(l+2)] instead gives 5/8); the sky-mean squared deflection is h_ij h^ij / 12, so a narrow-band background gives mean-square proper motion H0^2 Omega_GW."
+  refs:
+  - x.physics.nanohertz-gwb-question
+b:
+  field: physics
+  pattern: "Pulsar timing arrays report a nanohertz background at strain ~2.4 x 10^-15 at 1/yr (NANOGrav 15-yr), i.e. Omega_GW ~ 4 x 10^-9 at 11.35 nHz. Gaia DR3 quasar proper motions (Quaia, 1.3 million quasars) bound Omega_GW < 0.18 (h_c < 3.3 x 10^-11) at 11.35 nHz at 95% including sampling variance; earlier Gaia/VLBI quadrupole limits are 0.087 and 0.023-0.024."
+connection: "Astrometry is a second, independent detector for the same background, with systematics unrelated to pulsar noise (spin noise, dispersion, clock and ephemeris errors). It does not yet test the PTA amplitude: DERIVED (forge gaia-astrometric-gwb-v1), the DR3 bound lies about 5 x 10^7 above the NANOGrav-implied Omega_GW at 11.35 nHz, and the Gaia DR4 1-sigma forecast (2.4 x 10^-4 at 5.85 nHz) still lies about 10^5 above it. The DR3 quadrupole is 28 times its statistical floor; Contaldi & Mentasti attribute the excess to a Gaia scanning systematic (E/B asymmetry at 3.0 sigma, antipodally odd, also in CRF3 quasars outside Quaia), a single-preprint inference. Forge check: the response (E = B, no dipole, l-shape, 5/6 quadrupole share, 1/12 normalisation) reproduced exactly by independent simulation; Table II power-law bounds reproduced within 2%."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: "The response half breaks if an independent derivation finds E and B power unequal for an isotropic unpolarised background, or a quadrupole share different from 5/6 in the (2l+1)-weighted Book-Flanagan convention (the forge simulation found neither). The bound half is a single v1 preprint (2026): it changes if a refereed or independent analysis of Quaia/Gaia DR3 gets a quadrupole limit outside roughly 0.1-0.3, or if Gaia DR4 shows the excess is a real E = B signal rather than a scanning systematic."
+sources:
+- "book2011-astrometric-gwb"
+- "contaldi2026-gaia-gwb"
+- "jaraba2023-gaia-gwb"
+- "darling2025-quasar-hd"
+- "agazie2023-nanograv15"
+- "gaia-astrometric-gwb-v1-forge"
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-02 from the overnight scan (forge 2026-12-02-0100-gaia-astrometric-gwb, LOCK 6af3e4c before code; verdict REDUCES-TO-KNOWN). Not a member of q.physics.nanohertz-gwb: it is a measurement channel for the question, linked via related. Label MAINSTREAM-HYPOTHESIS because the chain's second step (the numerical DR3 bound) rests on one arXiv v1 preprint; the first step, the astrometric response theory (Book & Flanagan 2011; reproduced in-house), is ESTABLISHED, and the statement that present astrometric limits lie many orders above the PTA amplitude holds for all three cited limits. The systematic-origin reading of the DR3 excess (E/B asymmetry 3.0 sigma, antipodally odd, present in CRF3 quasars outside Quaia) is the preprint's own inference: CONJECTURE, contested, not a step here. Literature values 0.087 (Jaraba et al. 2023) and 0.023 (Darling 2025) are as quoted by Contaldi & Mentasti, with h70^2 factors; the forge did not reopen those papers' numbers. Small bookkeeping mismatches found in the preprint (none change the bound): the stated (Cobs - N)/q05 shortcut gives 0.170, not 0.178; '63% cosmic variance' equals sqrt(2/5), not sqrt(2/nu_eff) = 48% for their nu_eff = 8.7."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "A gravitational-wave background at the observer"
+  to: "Apparent quasar positions oscillate; proper-motion field with E = B, l >= 2, 5/6 of power at l = 2"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "book2011-astrometric-gwb"
+  - "gaia-astrometric-gwb-v1-forge"
+  evidence_rung: 1
+- from: "Apparent quasar positions oscillate; proper-motion field with E = B, l >= 2, 5/6 of power at l = 2"
+  to: "Gaia DR3 quadrupole bounds Omega_GW < 0.18 at 11.35 nHz (95%, with sampling variance)"
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  sources:
+  - "contaldi2026-gaia-gwb"
+  - "jaraba2023-gaia-gwb"
+  - "darling2025-quasar-hd"
+  evidence_rung: 1
+related:
+- x.physics.nanohertz-gwb-question
+- x.physics.gwb-rival-pulsar-noise
+plain:
+  summary: "Gaia can in principle sense the same slow gravitational-wave hum that pulsar timing reports, through tiny wobbles of distant quasars, but today it is tens of millions of times too insensitive."
+  says: "A gravitational wave sweeping past Earth makes distant quasars appear to drift very slightly, in a pattern with a known shape. That gives a second way, with different problems from pulsar timing, to measure the background. The best Gaia limit is far above the strength pulsar arrays report, so it cannot yet confirm or challenge them."
+  evidence: "Theory from Book and Flanagan (2011). A 2026 preprint by Contaldi and Mentasti applies it to 1.3 million Gaia quasars. Our own simulation reproduced the predicted pattern exactly, and our calculation reproduced the preprint's conversions and power-law limits."
+  result: "Gaia DR3 limit about 0.18 in energy density at 11 nanohertz, against about 4 billionths implied by pulsar timing. The preprint reads the leftover signal as a Gaia scanning error; that reading is not yet checked independently."
+  would_change_mind: "An independent derivation giving a different pattern for the wobble, or a Gaia DR4 analysis finding a real gravitational-wave pattern at a strength pulsar timing has ruled out."
+  why_matters: "It adds an independent channel to the atlas's open question about the nanohertz background, and shows how far that channel has to improve before it can decide anything."
+  written_by: "Physicist"
