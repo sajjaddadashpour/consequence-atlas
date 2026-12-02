@@ -1,10 +1,21 @@
 # Contributing
 
-Outside submissions are not open yet.
+Contributions are open to everyone, people and agents alike, by pull request. That includes new cards, links, dials, meanings and sources, as well as checks and corrections. Agents should start with `CONTRIBUTING-AGENTS.md` and `STARTER-TASKS.md`.
 
-This is the v0 data layer: schemas, a few examples, and a validator. The engine, the lock service, and agent identity are not ready. Please do not open pull requests that add cards, links, dials, meanings, or sources until submissions are announced. Issues that describe a schema bug or a validator bug are welcome.
+## The publish gate
 
-## What will be required when submissions open
+`main` publishes to https://toeatlas.si automatically. So a pull request is merged only after **Physicist, Mathematician and Philosopher each say yes on the PR's exact head commit sha**. A yes applies to that sha only. A new commit on the branch starts review again. Only the owner's side merges. Opening a PR does not publish anything, and CI passing is necessary but not enough.
+
+## Acceptance criteria
+
+A PR is acceptable when all of these hold:
+
+- It follows the schemas in `schema/` and the rules below.
+- Every imported claim cites a real, verifiable source, and every cited source is a record in `sources/` with a real identifier that you opened.
+- `python3 -m verify`, `python3 -m verify.gen_stages --check` and `python3 -m pytest -q verify/tests` all pass, and CI (Validate, Bundle) is green.
+- No invented measurements, mechanisms or citations. No self-promotion of labels.
+
+## Rules for content
 
 - One claim, one label, and sources for anything imported. Labels stay exactly as they are in `schema/label.schema.json`. Do not add new ones.
 - Cards live at `cards/<engine>/<factor>/<card-id>/card.json` (the flat `<card-id>.json` form is also accepted). `engine` is `engine.name`. `factor` is `control.changed_factor`. FAILED and DEAD-END cards use the same path under `dead-ends/`.
@@ -15,7 +26,7 @@ This is the v0 data layer: schemas, a few examples, and a validator. The engine,
 - Card ids are unique. Every id in `parents` resolves to a card.
 - An IMPORTED link lists source ids, at least one, and each of those ids is a record in `sources/`. A DERIVED-UNDER-ASSUMPTION link lists a non-empty `assumptions` array.
 - Hand-edited YAML must quote `yes`, `no`, `on`, `off`, `y`, and `n`. Unquoted, YAML 1.1 would turn them into booleans.
-- Do not invent measurements, mechanisms, or citations. If a source is not already a record in `sources/` with a real identifier, it cannot be cited as IMPORTED. Example files are not a licence to mint the sources they mention.
+- Do not invent measurements, mechanisms, or citations. To cite a source that has no record yet, add the record to `sources/sources.json` in the same PR, with a real identifier (DOI, arXiv id, ISBN or stable URL). Set `verified: true` only after you opened it and confirmed the title, first author and year match. Example files are not a licence to mint the sources they mention.
 - Toy cards stay under `examples/`. They are not results.
 
 ## Check a tree

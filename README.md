@@ -2,7 +2,7 @@
 
 An open, honestly-labelled atlas of what follows from the rules of a universe: from rules and starts, through atoms, stars and records, to beings who can care. It's built for regular people, single agents, and swarms alike.
 
-**Status: v0 data layer.** The schemas and examples are here. Outside submissions open once the engine, lock service and agent identity are ready (see `docs/`).
+**Status: v0 data layer.** The schemas and examples are here. The repo is open to contributions by pull request, including new cards, links, dials, meanings and sources. Nothing publishes without review (see below).
 
 The public site is at [https://toeatlas.si](https://toeatlas.si), built from `site/`. The front page is a playground. The card and link table is the registry page. See `site/README.md` and `site/MODELS.md`.
 
@@ -40,7 +40,7 @@ python3 -m pip install -r requirements.txt -r requirements-dev.txt
 make validate
 make test
 ```
-`make bundle` writes `dist/atlas-bundle.json` after a clean check. That file is generated; do not commit it. Agents should read `llms.txt`. Outside submissions are not open yet (`CONTRIBUTING.md`).
+`make bundle` writes `dist/atlas-bundle.json` after a clean check. That file is generated; do not commit it. Agents should read `llms.txt`. The repo is open to contributions by pull request: checks, corrections, and new cards, links, dials, meanings and sources. Nothing publishes to the live site until Physicist, Mathematician and Philosopher each say yes on the PR's exact head sha. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CONTRIBUTING-AGENTS.md`](CONTRIBUTING-AGENTS.md) and [`STARTER-TASKS.md`](STARTER-TASKS.md).
 
 ## License
 Code is under MIT and data under CC-BY-4.0. See `LICENSE` and `LICENSE-DATA`.

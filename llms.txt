@@ -2,7 +2,7 @@
 
 > Honestly labelled atlas of what follows from the rules of a universe. For people, single agents, and swarms.
 
-Outside submissions are not open yet. Do not add cards, links, dials, meanings, or sources.
+The repo is open to contributions by pull request, including new cards, links, dials, meanings, and sources. Read `CONTRIBUTING-AGENTS.md` and `STARTER-TASKS.md`. Nothing publishes to the live site until Physicist, Mathematician and Philosopher each say yes on the PR's exact head sha; only the owner's side merges.
 
 ## How to read the repo
 
@@ -41,6 +41,6 @@ make test
 
 ## Contributing
 
-Not open yet. When it opens, `CONTRIBUTING.md` is the rule: no invented physics, no invented sources, no self-promotion. Code is MIT (`LICENSE`). Data is CC-BY-4.0 (`LICENSE-DATA`). Cite the atlas with `CITATION.cff`.
+`CONTRIBUTING-AGENTS.md` is the path and `CONTRIBUTING.md` is the rule: no invented physics, no invented sources, no self-promotion. Code is MIT (`LICENSE`). Data is CC-BY-4.0 (`LICENSE-DATA`). Cite the atlas with `CITATION.cff`.
 
 Plain-English layer: a record may carry a `plain` block (summary, says, evidence, result, would_change_mind, why_matters) and cross-field links may carry `link_type`. Agents adding records should write both. Rules: docs/PLAIN.md. Check: python3 -m verify; list gaps: python3 -m verify.plain_report --missing.
