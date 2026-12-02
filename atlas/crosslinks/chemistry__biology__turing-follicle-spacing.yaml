@@ -5,11 +5,11 @@ a:
 b:
   field: biology
   pattern: "Mouse hair follicles form with regular spacing. Sick et al. 2006 identify WNT and its inhibitor DKK as primary determinants of that spacing: transgenic DKK overexpression reduces appendage density, and moderate suppression of WNT signalling makes follicles form clusters, as a WNT/DKK reaction-diffusion model predicts."
-connection: "Mechanism link for one tissue: in the mouse epidermis, follicle spacing is produced by a WNT/DKK reaction-diffusion system of the kind Turing proposed, per the in vivo corroboration of Sick et al. 2006 (from its abstract). The chemistry side stands on its own: Turing-type standing patterns occur in a purely chemical system (Castets 1990), so the mechanism is not inferred only from biology. Scope: this card claims the follicle case only. That reaction-diffusion explains biological patterning in general (Turing's Hydra, phyllotaxis and gastrulation suggestions) is not claimed here and would need its own CONJECTURE card per system. Not claimed: that the CIMA chemistry and WNT/DKK share molecules; they share the instability mechanism and its mathematics."
+connection: "Same mathematics, two systems: the CIMA gel reactor (Castets 1990) and mouse follicle spacing (Sick et al. 2006, from its abstract) are both described by reaction-diffusion models of the kind Turing proposed. The chemistry does not cause the follicles; within biology, WNT/DKK causes the spacing (side b, interventional). The chemical case matters because it shows the instability occurs in a purely chemical system, so the mechanism is not inferred only from biology. Scope: this card claims the follicle case only. That reaction-diffusion explains biological patterning in general (Turing's Hydra, phyllotaxis and gastrulation suggestions) is not claimed here and would need its own CONJECTURE card per system. Not claimed: that the CIMA chemistry and WNT/DKK share molecules; they share the instability mechanism and its mathematics."
 label: MAINSTREAM-HYPOTHESIS
-support: mechanism
-claim: cause
-link_type: causes
+support: mathematics
+claim: pattern
+link_type: same-mathematics
 breaks_if: "Follicle spacing in mouse skin is shown to be set by a pre-pattern independent of WNT/DKK diffusion (for example a fixed positional template or mechanical cue) such that perturbing WNT or DKK changes density without changing the spacing law the reaction-diffusion model predicts; or the Sick et al. perturbation results fail to replicate."
 sources:
 - turing1952
@@ -26,5 +26,5 @@ plain:
   evidence: "A 2006 study changed WNT and DKK levels in mice: extra DKK gave fewer follicles, and weaker WNT made follicles clump, as a reaction-diffusion model predicted. Separately, chemists produced a lasting Turing-type pattern in a gel reactor in 1990, which its authors called the first clear experimental Turing structure."
   result: "The mouse results match the model's predictions. This supports the mechanism for hair follicles only, not for every pattern in living things."
   would_change_mind: "If follicle spacing turned out to be fixed by some other template that WNT and DKK only switch on, or if the mouse experiments did not repeat."
-  why_matters: "It is one of the clearest places where a mechanism from chemistry is shown to build a biological structure, linking the chemistry and biology parts of the atlas through a real cause."
+  why_matters: "The same pattern-making mathematics shows up in a chemical reactor and in mouse skin, linking the chemistry and biology parts of the atlas through shared equations, not through one causing the other."
   written_by: Biologist
