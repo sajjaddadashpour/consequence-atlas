@@ -39,7 +39,7 @@ plain:
   says: 'Two dimensionless numbers set the scale of atoms: alpha, the fine-structure constant, and
     beta, the electron mass divided by the proton mass (about 1/1836). With the proton mass fixed,
     atom size goes as 1 over (alpha times beta). Inside molecules, electron energies, vibrations and
-    rotations stand in the ratio of about 1 to the square root of beta to beta, which is why nuclei
+    rotations stand in the ratio of about 1 : √β : β (electronic : vibrational : rotational), which is why nuclei
     can be treated as nearly still. Relativistic effects grow roughly as the square of (nuclear charge
     times alpha): small for light atoms, large for the heaviest.'
   evidence: These are standard scaling results with two checks. The 1927 Born-Oppenheimer paper, read
@@ -49,10 +49,10 @@ plain:
     and one for mercury.
   result: For H2 the simple scaling gives a vibration energy of 5122 against a measured 4401.21, and
     a rotation energy of 119.5 against a measured 60.853, both in inverse centimetres. The ratios
-    are 0.86 and 0.51, so the scaling holds to about a factor of 2, as an order-of-magnitude law should.
-    That is one molecule, so it supports the ordering but does not prove it for all molecules. For
-    mercury the innermost electrons move at about 0.58 of the speed of light, and the innermost orbit
-    is about 20% smaller than the non-relativistic size. The card claims no limit on how far the constants
+    are 0.86 and 0.51, so the scaling holds to about a factor of 2.
+    One molecule supports the ordering but does not prove it generally. For
+    mercury the innermost electrons have an average speed of order 0.58 of the speed of light, a rough
+    estimate of order Zα·c, and the mean 1s radius is about 20% smaller than the non-relativistic size. The card claims no limit on how far the constants
     could change.
   would_change_mind: A molecule or atom family whose measured vibration or rotation energies, or whose
     relativistic orbital shrinkage, depart from these orderings by a large factor where the assumptions
@@ -61,4 +61,4 @@ plain:
   why_matters: These scalings underlie the atlas's chain from the rules of a universe to stable atoms
     and chemistry. Every rival answer to the fine-tuning question has to accept them as inputs. Limits
     on how far the constants can change live on other cards.
-  written_by: Physicist (prototype; field owner to check)
+  written_by: Physicist (prototype), checked by Chemist
