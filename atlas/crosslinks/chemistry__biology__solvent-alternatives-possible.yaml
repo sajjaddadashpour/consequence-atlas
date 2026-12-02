@@ -1,0 +1,54 @@
+"id": "x.chemistry.solvent-alternatives-possible"
+"a":
+  "field": "chemistry"
+  "pattern": "Bains 2004 (abstract opened) argues that the nature of the liquid in which life evolves defines the most appropriate chemistry; that fluids other than water could be abundant on a cosmic scale; and discusses a proposed 'ammonochemistry' of the internal oceans of the Galilean satellites and a 'more speculative' silicon biochemistry in liquid nitrogen."
+"b":
+  "field": "biology"
+  "pattern": "Rival: other solvent-and-backbone pairings could support life, with different chemical signatures from terrestrial biochemistry."
+"connection": "Bains' abstract says carbon-hydrogen-oxygen-nitrogen life 'is not an inevitable conclusion from our knowledge of chemistry' and that other chemistries 'satisfy the thermodynamic drive for life through different mechanisms'. The abstract proposes and discusses; it does not report an experiment or an observation of such life. Rival 2 of 2; relation combinable."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Detailed chemistry (solubility, stability and catalysis in liquid ammonia, or in liquid nitrogen) shows that no information-carrying polymer can persist in the candidate liquids; or a search of the proposed environments finds only terrestrial-type biochemistry."
+"sources":
+- "bains2004"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Label CONJECTURE: nothing opened tests the claim. The silicon-in-liquid-nitrogen part is called 'more speculative' by the author."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "The liquid that life evolves in sets the most suitable chemistry"
+  "to": "Non-water liquids (for example ammonia) would favour different biochemistries"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "bains2004"
+  "evidence_rung": 1
+  "contested": true
+- "from": "Non-water liquids (for example ammonia) would favour different biochemistries"
+  "to": "Life based on a non-water solvent or non-carbon backbone is possible"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "bains2004"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.life-solvent-and-backbone"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.life-solvent-and-backbone"
+- "x.chemistry.solvent-water-carbon-privileged"
+- "x.chemistry.solvent-alternatives-possible"
+- "x.chemistry.solvent-backbone-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Another argument says other liquids, such as ammonia, could host different kinds of life; no such life has been seen and the argument is a proposal."
+  "says": "A 2004 paper argues that the liquid life lives in decides what chemistry suits it, and that liquids other than water may be common in the universe. It floats ammonia-based chemistry for moons' inner oceans and a more speculative silicon-based chemistry in liquid nitrogen."
+  "evidence": "One 2004 paper, read as an abstract. It is a proposal backed by chemical reasoning, with no experiment or observation of such life."
+  "result": "Nothing has been tested. The author calls part of it 'more speculative'."
+  "would_change_mind": "Chemistry showing that nothing in the candidate liquids can hold a stable information-carrying molecule, or a search of those places finding only Earth-style biochemistry."
+  "why_matters": "It is the main opposing view to the water-and-carbon answer, and it says what signatures a search for life would need to look for."
+  "written_by": "Chemist"
