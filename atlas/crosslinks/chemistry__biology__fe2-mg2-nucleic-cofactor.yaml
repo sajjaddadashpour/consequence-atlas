@@ -1,0 +1,50 @@
+"id": "x.chemistry.fe2-mg2-nucleic-cofactor"
+"a":
+  "field": "chemistry"
+  "pattern": "Okafor et al. 2017 (abstract opened): they hypothesise that on early Earth Fe2+ was a ubiquitous cofactor for nucleic acids, with roles in RNA folding and catalysis and in processing by protein enzymes, and that Mg2+ replaced Fe2+ as primary cofactor in parallel with known metal substitutions in metalloproteins, driven by the Great Oxidation Event. They test whether a DNA polymerase, an RNA polymerase and a DNA ligase can use Fe2+ in place of Mg2+ and report that 'Fe2+ can indeed substitute for Mg2+' in their catalytic function; calculations are used to explain why Fe2+ can be a more potent cofactor."
+"b":
+  "field": "biology"
+  "pattern": "Hypothesis (one research group's): the Mg2+ dependence of modern nucleic-acid chemistry is a later substitution; the first nucleic-acid chemistry used Fe2+ in an anoxic, iron-rich world."
+"connection": "The experiments show that substitution is possible in vitro for three enzymes; they do not show what early life used. The history (an anoxic, Fe2+-rich early Earth and replacement at the Great Oxidation Event) is the authors' model. Mulkidjanian et al. 2012 (abstract opened) argue differently, from ubiquitous proteins: protocells needed K+, Zn2+, Mn2+ and phosphate; the opened abstracts do not reconcile the two. Dupont et al. 2010 (abstract opened) describe the eschewal of Fe for Zn and Ca as a defining feature of eukaryotic proteomes. Mg2+ also speeds RNA backbone cleavage (existing card x.chemistry.rna-cleavage-window, from Li and Breaker 1999), a cost of Mg2+ the atlas already tracks. Mg2+ is not argued here to be the ancestral cofactor: no opened source argues that. Link left untyped."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "pattern"
+"breaks_if": "A geochemical or phylogenomic result showing that Mg2+ was the primary nucleic-acid cofactor from the start; or Fe2+-dependent nucleic-acid chemistry shown to fail under early-Earth conditions (for example through damage by Fe2+-driven reactions) in a way that rules it out as a primary cofactor."
+"sources":
+- "okafor2017"
+- "dupont2010"
+- "mulkidjanian2012"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). CONJECTURE because the history rests on one group's hypothesis and in-vitro tests of modern enzymes, not on any record of ancient metal use. Abstracts only. The 'Mg2+ as ancestral inheritance' reading the brief asked about is not supported by any source opened here; the sources point to Mg2+ as a replacement, so the card says that."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Three nucleic-acid enzymes tested in vitro with Fe2+ in place of Mg2+"
+  "to": "Fe2+ can act as a cofactor for nucleic-acid catalysis in these enzymes"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "okafor2017"
+  "evidence_rung": 1
+- "from": "Fe2+ can act as a cofactor for nucleic-acid catalysis in these enzymes"
+  "to": "Early nucleic-acid chemistry used Fe2+ and Mg2+ replaced it as oxygen rose"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "okafor2017"
+  - "dupont2010"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.chemistry.fes-cofactor-inheritance"
+- "x.chemistry.rna-cleavage-window"
+- "x.biology.origin-rna-first"
+"plain":
+  "summary": "One research group proposes that the first RNA and DNA chemistry ran on iron (Fe2+), with magnesium taking over after oxygen rose; enzymes tested in the lab do work with iron, but the history is a guess."
+  "says": "Modern cells use magnesium to run DNA and RNA enzymes. Authors argue the young Earth, with little oxygen and plenty of dissolved iron, used Fe2+ instead, and that magnesium replaced it when oxygen arrived. In the lab, three enzymes tested can work with iron in place of magnesium."
+  "evidence": "A lab-and-calculation paper (Okafor and colleagues 2017), read as an abstract, with two other papers (Dupont 2010, Mulkidjanian 2012) used for contrast."
+  "result": "Iron can substitute for magnesium in three tested enzymes. What early life actually used is not shown; this is one group's hypothesis."
+  "would_change_mind": "Evidence that magnesium was the main cofactor from the start, or that iron-based nucleic-acid chemistry cannot work in early-Earth conditions."
+  "why_matters": "If it holds, part of life's chemistry carries a memory of an oxygen-free world; it also warns against assuming modern cofactors are the original ones."
+  "written_by": "Chemist"
