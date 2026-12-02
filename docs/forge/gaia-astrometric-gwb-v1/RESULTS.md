@@ -68,3 +68,7 @@ systematic, not a wave.
 ## Atlas
 Existing set q.physics.nanohertz-gwb (x.physics.nanohertz-gwb-question + 3 rivals + other) covers PTAs only; no card
 covers the astrometric channel → new card x.physics.gwb-astrometric-channel (related to the question card, not a rival).
+
+## Timing note
+The LOCK header says "01:40 CST"; that was a guess written before committing. True LOCK commit time per git is
+01:12:53 CST (6af3e4c), before test.py existed. LOCK.md left unedited.
