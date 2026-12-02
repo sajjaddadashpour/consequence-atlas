@@ -1,0 +1,59 @@
+"id": "x.chemistry.fes-cofactor-inheritance"
+"a":
+  "field": "chemistry"
+  "pattern": "Beinert, Holm & Münck 1997 (abstract opened): iron-sulfur proteins are found in all life forms, most often with Fe2S2, Fe3S4 and Fe4S4 clusters, which act in electron transfer, as catalytic centres and as sensors of iron and oxygen. Weiss et al. 2016 (abstract opened): the reconstructed last universal common ancestor's biochemistry was 'replete with FeS clusters'. Bonfio et al. 2017 (abstract opened): UV light drives the synthesis of [2Fe-2S] and [4Fe-4S] clusters from ferrous ions and organic thiols; cysteine-containing peptides stabilise them, and assembly can take place within model protocells."
+"b":
+  "field": "biology"
+  "pattern": "Hypothesis: iron-sulfur cofactors are a chemical inheritance from the iron- and sulfur-rich geochemistry in which life began: they were taken up from the early environment, not invented late for their function."
+"connection": "Universality of Fe-S clusters is a measured fact (Beinert et al.). That they could form on a prebiotic Earth is the laboratory suggestion of Bonfio et al.: 'our experiments suggest' they 'may have formed easily', under UV with thiols. That they were inherited from early geochemistry rather than adopted later for their function is the open step. Dupont et al. 2010 (abstract opened) find that metal-specific protein structures 'predominantly bound metals abundant in the Archean ocean' and that environmental availability influenced element selection, but also that early life lacked metal-binding proteins that catalyse electron transport and redox transformations; so what may be inherited is the choice of element (iron), not necessarily cofactor-protein structures from the first cells. Wächtershäuser's iron-sulfur surface metabolism is a related proposal (existing card x.biology.origin-metabolism-first); its 1988 text has no abstract in PMC or Europe PMC and was not opened for this card, so it is not cited here. Link left untyped: no opened source demonstrates the inheritance."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "pattern"
+"breaks_if": "A phylogenomic or geochemical result placing the adoption of Fe-S cofactors well after the earliest life, for example on a timeline in which iron-sulfur redox proteins appear only with later electron-transport systems and not from environmental iron and sulfide; or experiments showing the prebiotic cluster syntheses fail under realistic Hadean light, thiol and iron conditions."
+"sources":
+- "beinert1997"
+- "weiss2016"
+- "bonfio2017"
+- "dupont2010"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). Single card, not a rival set: the opened sources disagree on timing only in part, and no opened source argues the opposite (that Fe-S is a late invention). All four read as abstracts. Wächtershäuser 1988 deliberately not cited (not opened)."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Fe-S clusters found in all life forms and in the reconstructed common ancestor"
+  "to": "Fe-S clusters are an old cofactor class"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "beinert1997"
+  - "weiss2016"
+  "evidence_rung": 1
+- "from": "Fe-S clusters are an old cofactor class"
+  "to": "Fe-S clusters can form from ferrous iron and thiols under UV in the laboratory"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "bonfio2017"
+  "evidence_rung": 1
+- "from": "Fe-S clusters can form from ferrous iron and thiols under UV in the laboratory"
+  "to": "Modern Fe-S cofactors are a chemical inheritance from early iron-sulfur geochemistry"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "dupont2010"
+  - "bonfio2017"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.biology.origin-metabolism-first"
+- "x.chemistry.origin-setting-vent"
+- "x.chemistry.fe2-mg2-nucleic-cofactor"
+"plain":
+  "summary": "Iron-sulfur clusters are in every form of life and can form from iron and sulfur-bearing molecules in the lab; whether they are a leftover of early geochemistry is a hypothesis."
+  "says": "Tiny iron-sulfur clusters carry electrons and speed up reactions in every kind of life. Experiments show UV light can make them from iron and sulfur-containing molecules. The idea is that life simply inherited them from the iron- and sulfur-rich chemistry of the young Earth. Another study says the earliest life lacked metal-binding proteins for moving electrons."
+  "evidence": "A review (Beinert 1997), a gene-based reconstruction of the common ancestor of all cells (Weiss 2016), a lab study (Bonfio 2017) and a protein-structure study (Dupont 2010), all read as abstracts."
+  "result": "Fe-S clusters being universal is a fact. That they were inherited from early geochemistry is a hypothesis; what may be inherited is the choice of iron, not necessarily the exact cofactors."
+  "would_change_mind": "A timeline showing Fe-S cofactors were adopted well after the earliest life, or lab results showing the cluster chemistry fails under realistic early-Earth conditions."
+  "why_matters": "It links chemistry to biology through a concrete molecule and ties to the vent and metabolism-first cards, without claiming the link is proven."
+  "written_by": "Chemist"

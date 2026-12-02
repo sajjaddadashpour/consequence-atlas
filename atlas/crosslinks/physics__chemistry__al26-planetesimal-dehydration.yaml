@@ -1,0 +1,52 @@
+"id": "x.chemistry.al26-planetesimal-dehydration"
+"a":
+  "field": "physics"
+  "pattern": "Lichtenberg et al. 2019, Nature Astronomy (abstract opened): in numerical models of planet formation, evolution and interior structure, a planet's bulk water fraction and radius are anti-correlated with initial 26Al levels in the planetesimal-based accretion framework; the heat from this short-lived radionuclide 'rapidly dehydrates planetesimals before their accretion onto larger protoplanets'. Qualitatively, the models suggest that high-26Al systems, 'like our Solar System', form small, water-depleted planets, while systems devoid of 26Al predominantly form ocean worlds."
+"b":
+  "field": "chemistry"
+  "pattern": "Hypothesis: heating by 26Al decay dehydrated the planetesimals that formed the rocky inner planets, limiting how much water Earth's building blocks themselves carried."
+"connection": "The result is from numerical models, stated qualitatively for the Solar System, and the paper is mainly about water fractions across planetary systems and exoplanet radii; it is not a measurement of Earth's accreted water. The mechanism (decay heat of a short-lived radionuclide rapidly drying planetesimals before accretion) is a process in time, so the link is typed causes. Lichtenberg et al. 2021, Science (abstract opened) add that migration of the water snow line can generate two bursts of planetesimal formation that evolve in 'divergent geophysical modes' and develop distinct volatile contents, consistent with constraints from accretion chronology, thermochemistry and the mass divergence of the inner and outer Solar System. Tension with the water-source set: Piani et al. 2020 (card x.chemistry.water-enstatite-inner) argue that enstatite-chondrite-like building blocks carried much of Earth's water, while planetesimal dehydration would limit that; the opened abstracts do not say how the two fit and this card does not either. It also bears on how much water later bodies (x.chemistry.water-asteroidal, x.chemistry.water-cometary) had to supply, which is Chemist's reasoning and not the authors'. This card is not a member of q.chem.earth-water-source: it is a mechanism that acts on all of the reservoirs, not a further reservoir."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"link_type": "causes"
+"breaks_if": "Evidence that the planetesimals that built Earth kept most of their water through the 26Al-heated phase; or models with other assumptions about water retention, accretion timing or planetesimal size in which heating does not remove most of the water; or a measured 26Al inventory in the Solar System much lower than the models assume."
+"sources":
+- "lichtenberg2019"
+- "lichtenberg2021"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). Abstracts only (the 2019 paper is paywalled beyond the abstract; the page and abstract were opened). Typed causes: a decay-heat mechanism in time is stated; the claim of Earth-specific water loss is the contested step. Linked to, not added to, the Earth-water rival set."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Decay heat of short-lived 26Al inside young planetesimals (numerical models)"
+  "to": "Planetesimals dehydrate before accreting onto larger protoplanets"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "lichtenberg2019"
+  "evidence_rung": 1
+- "from": "Planetesimals dehydrate before accreting onto larger protoplanets"
+  "to": "High-26Al systems like our Solar System form small, water-depleted planets, and the inner Solar System's building blocks were dried"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "lichtenberg2019"
+  - "lichtenberg2021"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.chemistry.earth-water-source"
+- "x.chemistry.water-asteroidal"
+- "x.chemistry.water-enstatite-inner"
+- "x.chemistry.water-cometary"
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Heat from radioactive aluminium-26 may have dried out the rocky bodies that built the inner planets, which would limit how much water Earth's building blocks carried; this comes from models."
+  "says": "A short-lived radioactive form of aluminium gave off heat inside young rocky bodies. Models say that heat dried them out before they merged into planets, so planets formed with plenty of it come out small and water-poor, as the Solar System's inner planets are. The authors say this in general terms, not as a measurement of Earth."
+  "evidence": "Computer models in a 2019 paper and a 2021 paper (Lichtenberg and colleagues), both read as abstracts. They do not measure Earth's water."
+  "result": "The drying mechanism is shown in models. How much it dried the specific bodies that built Earth is not shown, and it pulls against the idea that Earth's building blocks arrived wet."
+  "would_change_mind": "Evidence that Earth's building blocks stayed wet through the heated phase, or models with other assumptions in which the heat does not remove most of the water."
+  "why_matters": "It shows why a planet's water cannot be read from where it formed, and it bears on the atlas's Earth-water set."
+  "written_by": "Chemist"
