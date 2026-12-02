@@ -248,6 +248,7 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
     )
     issues.extend(rival_issues)
     warnings.extend(rival_warnings)
+    warnings.extend(_plain_warnings(documents))
     known_atlas_ids = {
         doc.document["id"]
         for doc in documents
@@ -286,6 +287,55 @@ LEGACY_CONTESTED_WITHOUT_SET = frozenset(
         "x.zipf-gibrat",
     }
 )
+
+
+def _plain_warnings(documents: list[LoadedDocument]) -> list[Issue]:
+    """Plain-English layer: one summary warning per kind for missing blocks, plus wording lints."""
+    from .plain import PLAIN_KINDS, check_block, link_type_warnings
+
+    warnings: list[Issue] = []
+    counts: dict[str, list[int]] = {}
+    for doc in documents:
+        if doc.kind not in PLAIN_KINDS or doc.path.startswith("examples/"):
+            continue
+        has = isinstance(doc.document.get("plain"), dict)
+        total_missing = counts.setdefault(doc.kind, [0, 0])
+        total_missing[0] += 1
+        if not has:
+            total_missing[1] += 1
+            continue
+        who = doc.document.get("id") if isinstance(doc.document.get("id"), str) else doc.path
+        for message in check_block(doc.document):
+            warnings.append(Issue(doc.path, f"plain block of {who!r}: {message}"))
+    untagged = 0
+    crosslinks = [d for d in documents if d.kind == "crosslink" and not d.path.startswith("examples/")]
+    for doc in crosslinks:
+        if doc.document.get("link_type") is None:
+            untagged += 1
+            continue
+        who = doc.document.get("id") if isinstance(doc.document.get("id"), str) else doc.path
+        for message in link_type_warnings(doc.document):
+            warnings.append(Issue(doc.path, f"crosslink {who!r}: {message}"))
+    if untagged:
+        warnings.append(
+            Issue(
+                "link_type",
+                f"{untagged} of {len(crosslinks)} cross-field links have no link_type yet "
+                "(optional for now: causes, constrains, entails, same-mathematics, analogy-only; "
+                "count them with: python3 -m verify.plain_report --pairs)",
+            )
+        )
+    names = {"crosslink": "cross-field links", "card": "experiment cards and dead-ends", "link": "atlas links"}
+    for kind, (total, missing) in counts.items():
+        if missing:
+            warnings.append(
+                Issue(
+                    "plain",
+                    f"{missing} of {total} {names[kind]} have no plain-English block yet "
+                    "(optional for now; list them with: python3 -m verify.plain_report --missing)",
+                )
+            )
+    return warnings
 
 
 def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], list[Issue]]:

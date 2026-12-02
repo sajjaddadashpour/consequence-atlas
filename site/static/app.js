@@ -92,7 +92,9 @@
     const topic = $("topic").value;
     const stage = $("stage").value;
     const engine = $("engine").value;
+    const plain = $("plain") ? $("plain").value : "";
     const sort = $("sort").value;
+    if (plain) params.set("plain", plain);
     if (q) params.set("q", q);
     if (kind) params.set("kind", kind);
     if (label) params.set("label", label);
@@ -110,12 +112,15 @@
     if (params.get("topic")) $("topic").value = params.get("topic");
     if ($("stage")) $("stage").value = params.get("stage") || "";
     if ($("engine")) $("engine").value = params.get("engine") || "";
+    if ($("plain")) $("plain").value = params.get("plain") || "";
     $("sort").value = params.get("sort") || "id";
     syncLabelChips();
   }
 
-  function matches(item, q, kind, label, topic, stage, engine) {
+  function matches(item, q, kind, label, topic, stage, engine, plain) {
     if (kind && item.kind !== kind) return false;
+    if (plain === "has" && !item.plain) return false;
+    if (plain === "missing" && item.plain) return false;
     if (label && item.label !== label) return false;
     if (topic && topicOf(item) !== topic) return false;
     if (stage) {
@@ -136,8 +141,15 @@
       item.status, item.dead_end_reason, (item.sources || []).join(" "),
       (item.assumptions || []).join(" "), (item.parents || []).join(" "),
       (item.model_refs || []).join(" "),
+      item.summary, item.display_name, plainText(item),
     ].join(" ").toLowerCase();
     return hay.includes(q);
+  }
+
+  function plainText(item) {
+    const p = item.plain;
+    if (!p) return "";
+    return [p.summary, p.says, p.evidence, p.result, p.would_change_mind, p.why_matters].join(" ");
   }
 
   function sortItems(items, sort) {
@@ -168,13 +180,16 @@
     const topic = $("topic").value;
     const stage = $("stage") ? $("stage").value : "";
     const engine = $("engine") ? $("engine").value : "";
+    const plain = $("plain") ? $("plain").value : "";
     const sort = $("sort").value;
     const filtered = sortItems(
-      state.items.filter(function (item) { return matches(item, q, kind, label, topic, stage, engine); }),
+      state.items.filter(function (item) { return matches(item, q, kind, label, topic, stage, engine, plain); }),
       sort
     );
     const status = $("status");
-    status.textContent = filtered.length + " of " + state.items.length + " records";
+    const withPlain = state.items.filter(function (item) { return item.plain; }).length;
+    status.textContent = filtered.length + " of " + state.items.length + " records. " +
+      withPlain + " have a plain-English summary so far; the rest show only their technical record.";
     const frag = document.createDocumentFragment();
     filtered.forEach(function (item) {
       const li = document.createElement("li");
@@ -186,10 +201,12 @@
       if (state.selected && state.selected.id === item.id && state.selected.type === item.type) {
         btn.setAttribute("aria-current", "true");
       }
+      const rowTitle = item.summary || item.display_name || topicOf(item) || titleOf(item);
       btn.innerHTML =
         '<span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span>" +
-        '<span><span class="id">' + escapeHtml(shortId(item.id)) + "</span>" +
-        '<span class="topic"> · ' + escapeHtml(topicOf(item) || titleOf(item)) + "</span></span>" +
+        '<span class="rowtext"><span class="summary' + (item.summary ? "" : " summary-none") + '">' + escapeHtml(rowTitle) + "</span>" +
+        (item.summary ? "" : '<span class="nosummary">Plain-English summary not written yet</span>') +
+        '<span class="id">' + escapeHtml(shortId(item.id)) + "</span></span>" +
         '<span class="kind">' + escapeHtml(item.kind) + (item.legacy ? " · legacy" : "") + "</span>";
       btn.addEventListener("click", function () {
         writeHash(recordView(item), item.id, filterParams());
@@ -339,6 +356,7 @@
       textRow("Connection", item.connection) +
       textRow("Support", item.support) +
       textRow("Claim", item.claim) +
+      textRow("Link type", item.link_type) +
       textRow("Breaks if", item.breaks_if) +
       textRow("Evidence rung", item.evidence_rung) +
       textRow("Status", item.status) +
@@ -351,6 +369,69 @@
     );
   }
 
+  const PLAIN_SECTIONS = [
+    ["says", "What it says"],
+    ["evidence", "How it was tested, or what the evidence is"],
+    ["result", "What came out"],
+    ["would_change_mind", "What would change our mind"],
+    ["why_matters", "Why it matters to the whole picture"],
+  ];
+
+  function kindText(item) {
+    if (item.type === "crosslink") return "Cross-field link" + (item.a_field && item.b_field ? ": " + item.a_field + " and " + item.b_field : "");
+    if (item.type === "link") return "Link between two stages of the atlas";
+    return item.kind === "dead-end" ? "Experiment card (dead-end), toy simulation" : "Experiment card, toy simulation";
+  }
+
+  function recordTitle(item) {
+    if (item.summary) return item.summary;
+    if (item.display_name) return item.display_name;
+    if (item.type === "link") return (item.from_name || item.from) + " \u2192 " + (item.to_name || item.to);
+    if (item.type === "crosslink") return "Cross-field link: " + topicOf(item);
+    return item.id;
+  }
+
+  function anyLink(id) {
+    const hit = state.items.find(function (item) { return item.id === id; });
+    return hit ? linkToItem(hit.type, id) : "<code>" + escapeHtml(id) + "</code>";
+  }
+
+  function humanTop(item) {
+    const sentences = (item.status_sentences || []).map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
+    let body;
+    if (item.plain) {
+      body = PLAIN_SECTIONS.map(function (pair) {
+        const text = item.plain[pair[0]];
+        return text ? "<h4>" + escapeHtml(pair[1]) + "</h4><p>" + escapeHtml(text) + "</p>" : "";
+      }).join("") +
+        '<p class="plain-note">Written in plain words from this record and its cited sources' +
+        (item.plain.written_by ? " by " + escapeHtml(item.plain.written_by) : "") +
+        ". If this text and the technical record below ever disagree, the technical record is right.</p>";
+    } else {
+      body = '<p class="plain-missing">There is no plain-English summary for this record yet, so only its technical record is shown below. ' +
+        "We are writing these, a few at a time.</p>";
+    }
+    return '<div class="human">' +
+      '<p class="human-kind"><span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span> " + escapeHtml(kindText(item)) + "</p>" +
+      '<h3 class="plain-title">' + escapeHtml(recordTitle(item)) + "</h3>" +
+      '<div class="status-box status-' + escapeHtml(String(item.label || "").toLowerCase()) + '">' + sentences + "</div>" +
+      body + "</div>";
+  }
+
+  function relatedBlock(item) {
+    const bits = [];
+    if (item.rival_set) bits.push("<p><strong>Open question it belongs to:</strong> " + anyLink(item.rival_set) + (item.rival_role ? " (role: " + escapeHtml(item.rival_role) + (item.relation ? ", " + escapeHtml(item.relation) : "") + ")" : "") + "</p>");
+    if (item.related && item.related.length) bits.push("<p><strong>Linked records:</strong> " + item.related.map(anyLink).join(", ") + "</p>");
+    return bits.join("");
+  }
+
+  function renderRecord(item) {
+    const tech = item.type === "link" ? renderLink(item) : item.type === "crosslink" ? renderCrosslink(item) : renderCard(item);
+    return humanTop(item) +
+      '<details class="tech"' + (item.plain ? "" : " open") + "><summary>Technical record: id, fields, sources, links, notes</summary>" +
+      tech + relatedBlock(item) + "</details>";
+  }
+
   function showDetail(item) {
     const el = $("detail");
     state.selected = item;
@@ -359,7 +440,7 @@
       el.innerHTML = '<p class="quiet">Select a card, link or cross-field record to read its fields, label and source path.</p>';
       return;
     }
-    el.innerHTML = item.type === "link" ? renderLink(item) : item.type === "crosslink" ? renderCrosslink(item) : renderCard(item);
+    el.innerHTML = renderRecord(item);
     el.scrollTop = 0;
     if (window.matchMedia("(max-width: 900px)").matches) {
       el.scrollIntoView({ block: "start" });
@@ -465,7 +546,7 @@
   }
 
   function bindFilters() {
-    ["q", "kind", "label", "topic", "stage", "engine", "sort"].forEach(function (id) {
+    ["q", "kind", "label", "topic", "stage", "engine", "plain", "sort"].forEach(function (id) {
       const node = $(id);
       if (!node) return;
       const ev = id === "q" ? "input" : "change";

@@ -1066,3 +1066,32 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
 .dial-dock .sens-host { margin-top: 0.04rem; }
 .dial-dock .sens-bar { height: 0.32rem; }
 #pg-models .pg-model { padding: 0.18rem 0.45rem; font-size: 0.82rem; }
+
+/* Plain-English layer. Human text first; machine fields live in .tech. */
+.row .rowtext { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.row .summary { font-family: var(--serif); font-size: 1.02rem; line-height: 1.35; color: var(--ink); }
+.row .summary-none { color: var(--muted); }
+.row .nosummary { font-size: 0.75rem; color: var(--faint); font-style: italic; }
+.row .id { color: var(--faint); font-size: 0.72rem; }
+.detail .human { margin-bottom: 1rem; }
+.human-kind { margin: 0 0 0.4rem; color: var(--muted); font-size: 0.9rem; }
+.detail h3.plain-title { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; font-weight: 500; margin: 0.2rem 0 0.8rem; word-break: normal; }
+.status-box { border-left: 4px solid var(--accent); background: var(--bg-soft); border-radius: 0 8px 8px 0; padding: 0.6rem 0.85rem; margin: 0 0 1rem; }
+.status-box p { margin: 0.25rem 0; font-size: 1rem; }
+.status-box p:first-child { font-weight: 600; }
+.status-established, .status-derived, .status-robust { border-left-color: var(--established); }
+.status-mainstream-hypothesis, .status-imported, .status-differs { border-left-color: var(--mainstream-hypothesis); }
+.status-conjecture, .status-assumed { border-left-color: var(--conjecture); }
+.status-analogy-only, .status-inert-by-construction { border-left-color: var(--analogy-only); }
+.status-failed { border-left-color: var(--failed); }
+.status-dead-end { border-left-color: var(--dead-end); }
+.status-contested { border-left-color: var(--contested); }
+.status-reproduced { border-left-color: var(--reproduced); }
+.human h4 { margin: 1rem 0 0.2rem; font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); font-weight: 600; }
+.human h4 + p { margin: 0; font-size: 1.04rem; line-height: 1.6; }
+.plain-note, .plain-missing { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
+.plain-missing { padding: 0.6rem 0.8rem; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.95rem; }
+details.tech { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 1rem; }
+details.tech > summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+details.tech[open] > summary { margin-bottom: 0.6rem; }
+.row .pill { align-self: start; height: fit-content; white-space: nowrap; }

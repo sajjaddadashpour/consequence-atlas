@@ -106,7 +106,7 @@
         <form class="filters" id="filters" role="search">
           <label class="search">
             <span>Search</span>
-            <input type="search" id="q" placeholder="id, factor, notes, stage…" autocomplete="off">
+            <input type="search" id="q" placeholder="a word, a topic, an id…" autocomplete="off">
           </label>
           <label>
             <span>Kind</span>
@@ -140,6 +140,14 @@
             <span>Engine</span>
             <select id="engine">
               <option value="">All engines</option>
+            </select>
+          </label>
+          <label>
+            <span>Plain English</span>
+            <select id="plain">
+              <option value="">All records</option>
+              <option value="has">Has a plain summary</option>
+              <option value="missing">Still needs one</option>
             </select>
           </label>
           <label>
