@@ -1,0 +1,58 @@
+"id": "x.chemistry.redox-neutral-outgassing"
+"a":
+  "field": "chemistry"
+  "pattern": "Trail, Watson & Tailby 2011 (abstract opened) calibrate cerium incorporated into zircon as an oxygen-fugacity gauge and apply it to Hadean zircons, the only samples from before 3,850 Myr, with ages approaching about 4,400 Myr. They find the melts have average oxygen fugacities consistent with the fayalite-magnetite-quartz buffer, similar to present-day conditions, and selected zircons from mantle-derived melts suggest oxygen fugacities similar to Archaean and present-day mantle-derived lavas as early as about 4,350 Myr before present."
+"b":
+  "field": "biology"
+  "pattern": "Rival: outgassing from the Hadean mantle gave mainly H2O, CO2, SO2 and N2, so volcanoes did not supply a strongly reducing atmosphere."
+"connection": "The abstract states the inference: 'outgassing of Earth's interior later than ~200 Myr into the history of Solar System formation would not have resulted in a reducing atmosphere'. It bears on outgassing from the mantle only; it does not address gases delivered by impacting bodies (x.chemistry.redox-impact-transient). The abstract notes that the rock record before 3,850 Myr is sparse or absent, so the oxidation state rests on detrital zircons and a calibration. Typed constrains: the stated bound is that the melts sit near the FMQ buffer rather than near the iron-wüstite buffer, which limits outgassed species to the H2O, CO2, SO2, N2 set (per the same abstract). It is a limit, not a cause. Rival 2 of 3; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "pattern"
+"link_type": "constrains"
+"breaks_if": "A different calibration or a re-reading of the Hadean zircon cerium data that puts the melts near the iron-wüstite buffer; or evidence that the zircons sampled are not representative of Hadean mantle melts; or evidence that most early volatiles came from sources other than mantle outgassing."
+"sources":
+- "trail2011"
+- "zahnle2010"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). Trail et al. read as abstract only. Typed constrains because the abstract states a bound (FMQ-like rather than iron-wüstite-like oxygen fugacity); not typed causes because nothing here is a process in time."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Cerium in Hadean zircons, read with a laboratory oxygen-fugacity calibration"
+  "to": "Hadean melts had oxygen fugacities near the FMQ buffer, as in present-day conditions"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "trail2011"
+  "evidence_rung": 1
+- "from": "Hadean melts had oxygen fugacities near the FMQ buffer, as in present-day conditions"
+  "to": "Outgassing from the Hadean mantle gave H2O, CO2, SO2 and N2 and not a reducing atmosphere"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "trail2011"
+  - "zahnle2010"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.early-earth-redox"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.early-earth-redox"
+- "x.chemistry.redox-reducing-atmosphere"
+- "x.chemistry.redox-neutral-outgassing"
+- "x.chemistry.redox-impact-transient"
+- "x.chemistry.early-earth-redox-other"
+"related":
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Crystals from the earliest known rocks suggest Earth's mantle was as oxidised as today's by about 4,350 million years ago, so volcanic gases would have been mostly water, carbon dioxide and nitrogen."
+  "says": "Tiny zircon crystals from the Hadean eon carry a record of how oxygen-rich the molten rock was when they formed. The authors read it as close to today's, which would mean volcanoes did not pump out hydrogen and methane. That limits what the early air could have been made of by volcanic gas alone."
+  "evidence": "A laboratory calibration of cerium in zircon, applied to ancient crystals (Trail and colleagues 2011, abstract read). The rock record this old is sparse."
+  "result": "The crystals point to oxidised melts. That makes a strongly reducing air from volcanoes unlikely, but says nothing about gases brought by impacts."
+  "would_change_mind": "A different reading of the same crystals putting the melts in the reduced range, or evidence the crystals are not typical of the mantle at that time."
+  "why_matters": "It tests the hydrogen-rich-air idea that spark chemistry needs, and shows how a few crystals can limit a whole planet's early air."
+  "written_by": "Chemist"

@@ -1,0 +1,41 @@
+"id": "x.chemistry.redox-reducing-atmosphere"
+"a":
+  "field": "chemistry"
+  "pattern": "Miller 1953 (title only; no abstract could be opened) is titled 'A Production of Amino Acids Under Possible Primitive Earth Conditions'; Johnson et al. 2008 (abstract opened) describe Miller's 1950s experiments as spark-flask apparatus, one version with a hot water mist simulating a volcanic eruption. Johnson et al. write that release of reduced gases in volcanic eruptions accompanied by lightning 'could have been common on the early Earth'. Tian et al. 2005 (abstract opened): hydrogen escape from the early atmosphere likely occurred at rates slower by two orders of magnitude than previously thought, so the balance between slow escape and volcanic outgassing 'could have maintained a hydrogen mixing ratio of more than 30%'; they say prebiotic organic production in such an atmosphere would have been more efficient than exogenous delivery or synthesis in hydrothermal systems."
+"b":
+  "field": "biology"
+  "pattern": "Rival: Earth's early atmosphere was strongly reducing (hydrogen-rich), which made atmospheric synthesis of organic molecules an efficient supply of building blocks."
+"connection": "Tian et al. give a modelled balance between hydrogen escape and outgassing, not a measurement of the Hadean atmosphere. Their abstract does not say which volcanic gas composition it assumed, so this card does not claim that Trail et al. 2011 refutes it (see x.chemistry.redox-neutral-outgassing). 'More efficient' is a model statement about organic production, not an experiment. The link is left untyped. Rival 1 of 3; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "pattern"
+"breaks_if": "A Hadean hydrogen budget (escape rate and outgassing composition) giving mixing ratios far below 30% for most of the first few hundred million years; or direct evidence that outgassing was oxidised and that no other large reducing source existed."
+"sources":
+- "tian2005"
+- "johnson2008"
+- "miller1953"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/gaps-2026-12-02 from main 7c36837 (includes batch 25dc5f5). Miller 1953 cited by title only; Johnson 2008 and Tian 2005 read as abstracts. Untyped link: the atmosphere-to-yield step is modelled, not tested."
+"evidence_rung": 1
+"model_exists": false
+"relation": "combinable"
+"rival_set": "q.chem.early-earth-redox"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.early-earth-redox"
+- "x.chemistry.redox-reducing-atmosphere"
+- "x.chemistry.redox-neutral-outgassing"
+- "x.chemistry.redox-impact-transient"
+- "x.chemistry.early-earth-redox-other"
+"related":
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "One model finds that slow hydrogen escape could have kept early Earth's air more than 30% hydrogen, which would have made organic molecules easily; this is a model result, not a measurement."
+  "says": "Hydrogen is light and leaks to space. A 2005 model found it leaked about a hundred times more slowly than thought, so volcanoes could have kept the air hydrogen-rich. In hydrogen-rich air, lightning-type chemistry makes amino acids and other building blocks more efficiently than other supplies, according to the authors."
+  "evidence": "A computer model (Tian and colleagues 2005, abstract read) and a re-analysis of old spark experiments (Johnson and colleagues 2008, abstract read). The 1953 original was cited by title only."
+  "result": "A model gives a hydrogen share above 30 percent. Nobody has measured the early atmosphere, and the spark experiments show only what a reduced gas can make."
+  "would_change_mind": "Evidence that the hydrogen share stayed far below 30 percent, or that volcanic gases were oxidised with no other big source of hydrogen."
+  "why_matters": "If the air was hydrogen-rich, the spark route to life's building blocks gets much stronger; if not, other routes carry more weight."
+  "written_by": "Chemist"
