@@ -75,7 +75,7 @@
             <li><span class="pill pill-analogy-only"><span class="pill-n">13</span> ANALOGY-ONLY</span></li>
           </ul>
         </div>
-        <p class="meta">Built from commit <a href="https://github.com/sajjaddadashpour/consequence-atlas/tree/a2bce5cd54a18acb149b465d20d0e8f3ad816dc4"><code>a2bce5c</code></a> at 2026-12-01T18:51:12Z. Examples are excluded. The repository files are the source of record.</p>
+        <p class="meta">Built from commit <a href="https://github.com/sajjaddadashpour/consequence-atlas/tree/9d90ec194c3202ac8e6a540bfcd7d39172550ccb"><code>9d90ec1</code></a> at 2026-12-02T01:35:22Z. Examples are excluded. The repository files are the source of record.</p>
       </div>
     </section>
 
@@ -152,7 +152,7 @@
         <form class="filters" id="filters" role="search">
           <label class="search">
             <span>Search</span>
-            <input type="search" id="q" placeholder="id, factor, notes, stage…" autocomplete="off">
+            <input type="search" id="q" placeholder="a word, a topic, an id…" autocomplete="off">
           </label>
           <label>
             <span>Kind</span>
@@ -186,6 +186,14 @@
             <span>Engine</span>
             <select id="engine">
               <option value="">All engines</option>
+            </select>
+          </label>
+          <label>
+            <span>Plain English</span>
+            <select id="plain">
+              <option value="">All records</option>
+              <option value="has">Has a plain summary</option>
+              <option value="missing">Still needs one</option>
             </select>
           </label>
           <label>
@@ -230,11 +238,11 @@ make test</code></pre>
   <footer class="site-footer">
     <div class="wrap">
       <p>TOE Consequences Atlas · <a href="https://github.com/sajjaddadashpour/consequence-atlas">sajjaddadashpour/consequence-atlas</a> · <a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a></p>
-      <p class="quiet">Code MIT · data CC-BY-4.0. Snapshot generated 2026-12-01T18:51:12Z from <code>a2bce5c</code>. This page is the stored record. Live verdicts on the atlas never promote these labels. A DIFFERS line in a card note is an unsigned prototype check, not a label.</p>
+      <p class="quiet">Code MIT · data CC-BY-4.0. Snapshot generated 2026-12-02T01:35:22Z from <code>9d90ec1</code>. This page is the stored record. Live verdicts on the atlas never promote these labels. A DIFFERS line in a card note is an unsigned prototype check, not a label.</p>
     </div>
   </footer>
 
-  <script type="application/json" id="boot">{"generated_at":"2026-12-01T18:51:12Z","source_commit":"a2bce5cd54a18acb149b465d20d0e8f3ad816dc4","counts":{"cards":139,"dead_ends":259,"cards_and_dead_ends":398,"links":25,"crosslinks":365,"legacy":70,"with_gate":0,"card_labels":{"CONJECTURE":98,"REPRODUCED":41,"DEAD-END":4,"FAILED":208,"INERT-BY-CONSTRUCTION":47},"link_labels":{"IMPORTED":12,"DERIVED":5,"DERIVED-UNDER-ASSUMPTION":4,"CONTESTED":1,"CONJECTURE":3},"crosslink_labels":{"MAINSTREAM-HYPOTHESIS":81,"CONJECTURE":257,"ESTABLISHED":14,"ANALOGY-ONLY":13},"kinds":{"card":139,"dead-end":259}},"repository":"https://github.com/sajjaddadashpour/consequence-atlas"}</script>
+  <script type="application/json" id="boot">{"generated_at":"2026-12-02T01:35:22Z","source_commit":"9d90ec194c3202ac8e6a540bfcd7d39172550ccb","counts":{"cards":139,"dead_ends":259,"cards_and_dead_ends":398,"links":25,"crosslinks":365,"legacy":70,"with_gate":0,"card_labels":{"CONJECTURE":98,"REPRODUCED":41,"DEAD-END":4,"FAILED":208,"INERT-BY-CONSTRUCTION":47},"link_labels":{"IMPORTED":12,"DERIVED":5,"DERIVED-UNDER-ASSUMPTION":4,"CONTESTED":1,"CONJECTURE":3},"crosslink_labels":{"MAINSTREAM-HYPOTHESIS":81,"CONJECTURE":257,"ESTABLISHED":14,"ANALOGY-ONLY":13},"kinds":{"card":139,"dead-end":259},"plain":{"cards_and_dead_ends":{"total":398,"with_plain":2},"links":{"total":25,"with_plain":1},"crosslinks":{"total":365,"with_plain":9}}},"repository":"https://github.com/sajjaddadashpour/consequence-atlas"}</script>
   <script src="app.js" defer></script>
 </body>
 </html>
