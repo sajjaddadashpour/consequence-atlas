@@ -1,0 +1,55 @@
+"id": "x.chemistry.phosphorus-schreibersite"
+"a":
+  "field": "chemistry"
+  "pattern": "Pasek and Lauretta 2005 (abstract opened): corrosion of Fe-phosphide in water under early-Earth-relevant conditions gives mixed-valence phosphorus ions including pyrophosphate and triphosphate, and phosphonate is a major corrosion product in all experiments. Gull et al. 2015 (abstract opened): synthetic analogs of the meteoritic mineral schreibersite, (Fe,Ni)3P, phosphorylate adenosine and uridine in simple heated aqueous mixtures at pH about 9."
+"b":
+  "field": "biology"
+  "pattern": "Rival: phosphide minerals delivered by iron meteorites were an important source of reactive phosphorus for the first biomolecules."
+"connection": "Pasek and Lauretta say their results 'strongly suggest' iron meteorites were an important source of reactive P and that they were an abundant source of phosphide minerals early in Earth history; Gull et al. say their results 'suggest a potential role' for meteoritic phosphorus. The abstracts report laboratory corrosion and synthetic mineral analogs, not natural meteorites on the early Earth, so the supply step stays a hypothesis. Rival 1 of 2; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Estimates of early meteorite flux and phosphide content showing the delivered reactive phosphorus was negligible against other sources; or showing the products (phosphonate, pyrophosphate) cannot persist or cannot phosphorylate organics at plausible concentrations."
+"sources":
+- "pasek-lauretta2005"
+- "gull2015"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Both steps rest on one paper each (abstracts opened), so neither step is labelled ESTABLISHED."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Aqueous corrosion of Fe-phosphide (laboratory)"
+  "to": "Reactive phosphorus species (pyrophosphate, triphosphate, phosphonate); nucleoside phosphorylation by schreibersite analogs"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "pasek-lauretta2005"
+  - "gull2015"
+  "evidence_rung": 1
+- "from": "Reactive phosphorus species (pyrophosphate, triphosphate, phosphonate); nucleoside phosphorylation by schreibersite analogs"
+  "to": "Meteoritic phosphide as an important early source of prebiotic phosphorus"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "pasek-lauretta2005"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-phosphorus"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.prebiotic-phosphorus"
+- "x.chemistry.phosphorus-schreibersite"
+- "x.chemistry.phosphorus-carbonate-lakes"
+- "x.chemistry.prebiotic-phosphorus-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Phosphide minerals from iron meteorites release reactive phosphorus in water and can attach it to RNA-type molecules in the lab; whether this was the main supply is a hypothesis."
+  "says": "Iron meteorites contain phosphorus-rich minerals. In experiments, these corrode in water into reactive forms of phosphorus, and a synthetic version of one such mineral attached phosphate to two RNA-type molecules. The idea is that meteorites supplied early life's phosphorus."
+  "evidence": "Two laboratory studies (2005, 2015) read as abstracts. They use lab corrosion and synthetic stand-ins, not early-Earth rocks."
+  "result": "The reactive-phosphorus chemistry is reported in the lab. How much meteorite phosphorus the early Earth received is a hypothesis the authors call a possibility."
+  "would_change_mind": "Meteorite-flux estimates showing too little phosphorus arrived, or showing the products cannot survive or work at realistic concentrations."
+  "why_matters": "It gives the atlas a link from a space rock to the phosphate backbone of RNA and to ATP."
+  "written_by": "Chemist"

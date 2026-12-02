@@ -1,0 +1,53 @@
+"id": "x.chemistry.phosphorus-carbonate-lakes"
+"a":
+  "field": "chemistry"
+  "pattern": "Toner and Catling 2020 (abstract opened): in principle, modern carbonate-rich lakes could accumulate up to about 0.1 molal phosphate at steady state because calcium is sequestered in carbonate minerals, and more than 1 molal on evaporation without inflows; prevailing CO2 conditions would have buffered such brines to pH 6.5 to 9."
+"b":
+  "field": "biology"
+  "pattern": "Rival: evaporating carbonate-rich lakes concentrated phosphate on the early Earth to the molar levels used in prebiotic experiments."
+"connection": "The authors write that on the prebiotic Earth such lakes 'were likely abundant and phosphate-rich relative to the present day' because of the lack of microbial phosphate sinks and enhanced weathering. The 0.1 and 1 molal figures are the authors' modelled limits for modern lakes ('in principle'); the early-Earth abundance of such lakes is the authors' judgement ('likely'), not a measurement. Rival 2 of 2; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Evidence that carbonate-rich lakes were rare or absent on the early Earth, or that phosphate in such lakes stays below levels useful for the experiments; or that high pH or carbonate blocks the organic reactions that need the phosphate."
+"sources":
+- "toner-catling2020"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Single opened source; both steps rest on the one paper."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Evaporation and stream inflow with calcium sequestered into carbonate minerals (model)"
+  "to": "Phosphate accumulating to about 0.1 molal, and above 1 molal on evaporation, in carbonate-rich lakes"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "toner-catling2020"
+  "evidence_rung": 1
+- "from": "Phosphate accumulating to about 0.1 molal, and above 1 molal on evaporation, in carbonate-rich lakes"
+  "to": "Such lakes abundant and phosphate-rich on the prebiotic Earth"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "toner-catling2020"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-phosphorus"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.prebiotic-phosphorus"
+- "x.chemistry.phosphorus-schreibersite"
+- "x.chemistry.phosphorus-carbonate-lakes"
+- "x.chemistry.prebiotic-phosphorus-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Carbonate-rich lakes that dry out could have piled up phosphate to levels that prebiotic experiments need; whether such lakes were common then is the authors' judgement."
+  "says": "In most water, calcium traps phosphate in minerals. In lakes rich in carbonate, calcium is removed first, so phosphate can build up, and more so as the lake dries. The authors argue such lakes were probably common on the early Earth and so offer a place where life's chemistry could get phosphate."
+  "evidence": "A model calculation in one 2020 paper, read as an abstract. It is not a measurement of any early lake."
+  "result": "The modelled phosphate levels are the authors' limits for modern lakes. Their claim that early lakes were abundant is worded as 'likely'."
+  "would_change_mind": "Evidence that such lakes were rare then, or that their phosphate level stays too low, or that the water chemistry blocks the reactions that need phosphate."
+  "why_matters": "It tackles the phosphorus supply problem with ordinary geochemistry, and sits beside the meteorite rival."
+  "written_by": "Chemist"
