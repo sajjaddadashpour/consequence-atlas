@@ -1,0 +1,52 @@
+id: x.hist.maya-decline-other
+a:
+  field: climate
+  pattern: Causes not yet given their own sourced card in this set, including ones nobody has proposed
+    yet.
+b:
+  field: history
+  pattern: 'The Classic Maya decline, or the fate of one city, may be explained by something other than
+    drought: for example internal politics, warfare, resource use or disease. None of these is sourced
+    here.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.maya-terminal-classic-decline (relation:
+  combinable). Required so that eliminating drought cannot promote a survivor by elimination. Warfare
+  appears in Kennett et al. (2012) as a consequence of drying, not as an independent cause; that reading
+  is kept on the drought card.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced explanation is written up as its own rival card with sources
+  and a breaks_if test; this residual branch still remains for whatever has not yet been proposed. Failure
+  of the drought card does not kill this branch.
+sources:
+- kennett2012-maya-yok-balum
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Catch-all branch. Link type is omitted
+  because this card makes no link claim. No new historical claim is made. Kennett et al. 2012 is cited
+  only because warfare appears there as a consequence of drying, not as an independent cause.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.maya-terminal-classic-decline
+rival_role: other
+rivals:
+- x.hist.maya-terminal-classic-decline
+- x.hist.maya-drought-political-collapse
+- x.hist.maya-decline-other
+plain:
+  summary: A placeholder for explanations of the Classic Maya decline that do not rest on drought, or
+    that have not been proposed yet.
+  says: The Classic Maya decline, or the fate of one city, may be explained by something other than drought,
+    for example internal politics, warfare, resource use or disease. None of those is sourced as its own
+    card here.
+  evidence: No new historical claim is made. Kennett et al. 2012, whose abstract was read, treat warfare
+    as a consequence of drying rather than as an independent cause; that reading stays on the drought
+    card.
+  result: Nothing is tested. The branch exists so that eliminating the drought reading cannot close the
+    question or promote a survivor.
+  would_change_mind: A new or previously unsourced explanation being written up as its own rival card,
+    with sources and a test that would break it. Failure of the drought card does not kill this branch.
+  why_matters: It keeps non-climate explanations of the Maya decline from being forgotten while only the
+    drought paper has been opened.
+  written_by: Historian

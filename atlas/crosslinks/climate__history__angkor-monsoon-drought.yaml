@@ -1,0 +1,93 @@
+id: x.hist.angkor-monsoon-drought
+a:
+  field: climate
+  pattern: 'Climate: a 750-year hydroclimate reconstruction from tropical southern Vietnamese tree rings
+    shows decades-long drought interspersed with intense monsoons in the 14th and 15th centuries; drought
+    there is strongly and inversely correlated with tropical Pacific sea surface temperature, so El Nino
+    events induce drought (Buckley et al. 2010).'
+b:
+  field: history
+  pattern: 'History: Angkor''s ''hydraulic city'' water system. The authors say the droughts were of a
+    duration and severity that would have affected the city''s water supply and agricultural productivity,
+    and high-magnitude monsoon years damaged its water-control infrastructure (14th-15th centuries).'
+connection: 'Multi-decade drought and intense monsoons -> strain on water supply and farming, and damage
+  to canals and embankments -> weaker state capacity, which, ''in combination with other factors'', contributed
+  to Angkor''s demise (Buckley et al. 2010). The tree-ring site is in southern Vietnam, not at Angkor.
+  The authors call climate a contributing factor, not the cause. Bound named: Buckley et al. 2010 say
+  the droughts were of a duration and severity that would have impacted the city''s water supply and agricultural
+  productivity, and that high-magnitude monsoon years damaged its water-control infrastructure. That is
+  a hydrological and agricultural limit, not a claim that climate was the whole cause.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: A hydroclimate record from the Angkor basin itself fails to show the drought-and-flood sequence;
+  or the damage to the water infrastructure is dated before or after the intense monsoons; or the decline
+  of land use at Angkor is shown to precede the droughts (as Penny et al. 2019 date it from the early
+  14th century).
+sources:
+- buckley2010-angkor-climate
+- day2012-west-baray
+- penny2019-angkor-gradual-decline
+status: contested
+proposed_by: historian
+steps:
+- from: southern Vietnamese tree-ring hydroclimate record
+  to: decades-long drought and intense monsoons in the 14th-15th centuries
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - buckley2010-angkor-climate
+- from: decades-long drought and intense monsoons in the 14th-15th centuries
+  to: stress on water supply, farming and water-control infrastructure
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - buckley2010-angkor-climate
+  - day2012-west-baray
+- from: stress on water supply, farming and water-control infrastructure
+  to: contribution to Angkor's demise
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - buckley2010-angkor-climate
+  - penny2019-angkor-gradual-decline
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Only the abstract of Buckley et al.
+  2010 was read, with Day 2012 and Penny 2019 as supporting context. Link type is constrains because the
+  authors call climate a contributing factor, not the cause, and they state a hydrological and agricultural
+  bound. Related to x.hist.enso-central-europe-onset.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.angkor-decline
+rival_role: rival
+rivals:
+- x.hist.angkor-decline-causes
+- x.hist.angkor-monsoon-drought
+- x.hist.angkor-water-management-decline
+- x.hist.angkor-gradual-shift
+- x.hist.angkor-decline-causes-other
+related:
+- x.hist.enso-central-europe-onset
+plain:
+  summary: Tree rings from Vietnam show long droughts and then violent monsoons while Angkor was declining;
+    the authors say this would have hurt its farming and canals, and helped along with other factors.
+  says: A 750-year climate reconstruction from tree rings in southern Vietnam shows decades-long droughts
+    mixed with intense monsoons in the 14th and 15th centuries. Buckley and colleagues say those droughts
+    were severe enough, and long enough, to have affected Angkor's water supply and farming, and that
+    intense monsoon years damaged its water-control works. They also report that El Nino events bring
+    drought in this region. They call climate a contributing factor, not the whole cause. The tree-ring
+    site is in southern Vietnam, not at Angkor itself.
+  evidence: The card uses the abstract of Buckley et al. 2010. Day et al. 2012 and Penny et al. 2019,
+    also opened at abstract level, supply context on timing and on a gradual rather than sudden decline.
+  result: The tree-ring record shows a drought-and-flood sequence in the centuries of Angkor's decline.
+    The authors argue that this would have stressed water supply, farming and canals. How much that stress
+    contributed to the demise remains disputed.
+  would_change_mind: A climate record from the Angkor basin itself failing to show the drought-and-flood
+    sequence; or damage to the water works being dated before or after the intense monsoons; or the decline
+    of land use at Angkor being shown to precede the droughts, as Penny and colleagues date it from the
+    early 14th century.
+  why_matters: It is the climate-stress rival in the Angkor set, and it is linked to the existing El Nino
+    famine card because both involve an El Nino drought pathway.
+  written_by: Historian

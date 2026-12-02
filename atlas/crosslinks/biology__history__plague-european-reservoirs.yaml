@@ -1,0 +1,76 @@
+id: x.hist.plague-european-reservoirs
+a:
+  field: biology
+  pattern: 'Biology (ancient DNA): 34 ancient Yersinia pestis genomes from ten European archaeological
+    sites, 14th-18th centuries CE. They show an initial entry through eastern Europe, little diversity
+    during the Black Death, and post-Black Death diversification of one lineage into several genetically
+    distinct clades (Spyrou et al. 2019).'
+b:
+  field: history
+  pattern: 'History: recurring plague in Europe, 14th-18th centuries. The authors say the clades ''may
+    have given rise to more than one disease reservoir in, or close to, Europe''.'
+connection: One lineage splits into several clades after the Black Death -> the clades may reflect separate
+  disease reservoirs in or near Europe -> repeated outbreaks that were not all fresh imports (Spyrou et
+  al. 2019, hedged with 'may'). This cuts against the 'no permanent reservoirs in Europe' result of Schmid
+  et al. (2015), but the genomes alone do not locate a reservoir. Labelled CONJECTURE for the reservoir
+  step because the authors themselves hedge it.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Genome sets from other European outbreaks place the post-1350 clades inside one Asian-derived
+  lineage with no sign of local divergence; or a dated survey of present-day and historical rodent reservoirs
+  finds no plague focus in or near Europe that matches the clades.
+sources:
+- spyrou2019-plague-phylogeography
+- schmid2015-plague-climate
+status: contested
+proposed_by: historian
+steps:
+- from: 34 ancient Y. pestis genomes from ten European sites
+  to: post-Black Death diversification into several clades
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - spyrou2019-plague-phylogeography
+- from: post-Black Death diversification into several clades
+  to: one or more reservoirs in or close to Europe
+  label: CONJECTURE
+  evidence_rung: 1
+  contested: true
+  sources:
+  - spyrou2019-plague-phylogeography
+  - schmid2015-plague-climate
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. Only the abstract of Spyrou et al.
+  2019 was read. Link type is omitted and the claim is pattern, not cause: the authors hedge the reservoir
+  inference with ''may'', and no mechanism or bound is stated. A phylogeny can show how lineages are related;
+  it cannot by itself show where outbreaks started.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.plague-recurrence-source
+rival_role: rival
+rivals:
+- x.hist.plague-recurrence-source
+- x.hist.plague-asian-reintroduction
+- x.hist.plague-european-reservoirs
+- x.hist.plague-recurrence-source-other
+plain:
+  summary: DNA from plague victims at ten European sites shows the germ split into several family lines
+    after the Black Death; the authors say this may mean plague had living reservoirs in or near Europe.
+  says: Spyrou and colleagues reconstructed 34 ancient plague genomes from ten European archaeological
+    sites, from the 14th to the 18th centuries. The genomes show an initial entry through eastern Europe,
+    little diversity during the Black Death, and later splitting of one lineage into several distinct
+    family lines. The authors say those lines may have given rise to more than one disease reservoir in
+    or close to Europe. That wording is cautious, and the genomes alone do not locate a reservoir.
+  evidence: The card uses the abstract of Spyrou et al. 2019. Schmid et al. 2015, also opened at abstract
+    level, found no support for permanent plague reservoirs in medieval Europe, so the two papers are
+    in tension. The reservoir step is a guess because the authors themselves hedge it.
+  result: The splitting of the lineage after the Black Death is a genomic result. Whether that splitting
+    means there were living reservoirs in or near Europe, and whether those reservoirs fed later outbreaks,
+    is not settled by the genomes alone.
+  would_change_mind: Further genomes from other European outbreaks placing the post-1350 family lines
+    inside one Asia-derived lineage with no sign of local splitting; or a dated survey of rodent reservoirs
+    finding no plague focus in or near Europe that matches those lines.
+  why_matters: It is the biological counter-reading to the climate-driven reintroduction card, and it
+    should claim only what a family tree of genomes can show.
+  written_by: Historian

@@ -1,0 +1,88 @@
+id: x.hist.general-crisis-little-ice-age
+a:
+  field: climate
+  pattern: 'Climate: cooling c. 1560-1660 in Europe (Zhang et al. 2011); the Little Ice Age''s nadir in
+    the 17th century, with longer winters and cooler, wetter summers in the 1640s and 1650s (Parker 2013,
+    publisher''s description).'
+b:
+  field: history
+  pattern: 'History: harvest failure, hunger, disease and fewer births, followed by revolts, wars and
+    state crises c. 1618-1680s across Eurasia and beyond (Parker 2013). Zhang et al. report that, in 14
+    agro-ecological, socioeconomic and demographic variables for Europe 1500-1800, cooling 1560-1660 preceded
+    successive catastrophes leading to the General Crisis.'
+connection: Cooling and shortened growing seasons -> harvest failure, food-price rises, famine, demographic
+  crisis -> fiscal crisis, revolt and war, with war then worsening famine in a negative feedback loop
+  (McNeill's summary of Parker's argument). Parker treats climate as the underlying stress and, per Coen's
+  review, calls the political decisions the 'tipping point'; Zhang et al. (2011) go further and call climate
+  change the ultimate cause and the climate-driven economic downturn the direct cause. McNeill notes the
+  frustrating gap that it is not known how important bad weather was. The typed causal claim is Zhang
+  et al. 2011, whose opened abstract states that 'cooling from A.D. 1560-1660 caused successive agro-ecological,
+  socioeconomic, and demographic catastrophes, leading to the General Crisis of the Seventeenth Century,'
+  that they 'identified a set of causal linkages between climate change and human crisis,' and that 'climate
+  change was the ultimate cause, and climate-driven economic downturn was the direct cause, of large-scale
+  human crises in preindustrial Europe and the Northern Hemisphere.' Parker's 2013 book was not opened
+  and is not the source of the link type.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Regions with the same cooling but no crisis are shown to be as common as regions with both;
+  or crisis onset (revolt, fiscal collapse) is shown to precede the harvest failures it is supposed to
+  follow; or the Zhang et al. lag structure disappears under a different temperature reconstruction.
+sources:
+- parker2013-global-crisis
+- zhang2011-climate-crisis
+- mcneill2013-parker-review
+status: contested
+proposed_by: historian
+steps:
+- from: cooling c. 1560-1660
+  to: harvest failure, famine and demographic stress
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - zhang2011-climate-crisis
+  - parker2013-global-crisis
+- from: harvest failure, famine and demographic stress
+  to: revolts, fiscal crises and wars (the General Crisis)
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - parker2013-global-crisis
+  - zhang2011-climate-crisis
+  - mcneill2013-parker-review
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only; link type retagged the same day after
+  Mathematician's review. The abstract of Zhang et al. 2011 was re-read (doi:10.1073/pnas.1104268108).
+  Link type is causes, and the causal source is Zhang et al. 2011. Parker's 2013 book was not opened;
+  reviews of Parker (McNeill 2013; Coen excerpts) are not the source of the link type.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.general-crisis-17th-century
+rival_role: rival
+rivals:
+- x.hist.general-crisis-17c-causes
+- x.hist.general-crisis-little-ice-age
+- x.hist.general-crisis-17c-other
+plain:
+  summary: Zhang and colleagues argue that cooling from 1560 to 1660 caused the seventeenth-century General
+    Crisis; that causal claim is theirs. Parker's book was not opened.
+  says: The opened abstract of Zhang et al. 2011 says that cooling from 1560 to 1660 caused successive
+    agricultural, social and population disasters, leading to the General Crisis of the Seventeenth Century;
+    that climate change was the ultimate cause; and that a climate-driven economic downturn was the direct
+    cause of large-scale crises in preindustrial Europe and the Northern Hemisphere. That causal claim
+    is Zhang's. Parker's 2013 book was not opened for this card.
+  evidence: The link type and the causal claim rest on the opened abstract of Zhang et al. 2011. Parker's
+    book was not opened. McNeill's 2013 review and excerpts from Coen's review of Parker are cited only
+    as later commentary, not as the source of the causes tag.
+  result: Zhang and colleagues conclude that climate change was the ultimate cause, and the climate-driven
+    economic downturn the direct cause, of large-scale crises in preindustrial Europe and the Northern
+    Hemisphere. How that finding relates to Parker's unread book remains open.
+  would_change_mind: Regions with the same cooling but no crisis turning out to be as common as regions
+    with both; or crisis onset, such as revolt or fiscal collapse, preceding the harvest failures it is
+    supposed to follow; or Zhang and colleagues' lag structure disappearing under a different temperature
+    reconstruction.
+  why_matters: It is the climate-cause rival in the 17th-century crisis set, citing Zhang et al. 2011,
+    and should be read with the early-modern famine cards. Parker's book has not been opened.
+  written_by: Historian

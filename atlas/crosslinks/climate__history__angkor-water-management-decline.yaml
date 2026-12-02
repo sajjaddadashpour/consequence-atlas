@@ -1,0 +1,76 @@
+id: x.hist.angkor-water-management-decline
+a:
+  field: climate
+  pattern: 'Climate and sediment: a 1,000-year, radiocarbon-dated sediment core from the West Baray, Angkor''s
+    largest reservoir. In the 14th century sedimentation rates fell by an order of magnitude, a condensed
+    section that correlates in time with regional monsoon failure in the late 14th and early 15th century
+    seen in Vietnamese tree rings (Day et al. 2012).'
+b:
+  field: history
+  pattern: 'History: the West Baray was used and managed from its construction in the early 11th century
+    through the 13th century. The authors say changes in the water-management system were associated with
+    the decline of the Angkorian kingdom (14th-15th centuries).'
+connection: Regional climate change and shifts in Khmer water management -> the reservoir ceases to be
+  actively managed and its sedimentation changes (Day et al. 2012) -> association with the decline of
+  the kingdom. The authors attribute the ecological and sedimentary changes to shifts in regional-scale
+  water management, land use and climate. The result is a temporal association from one core, not a demonstrated
+  cause of the decline.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: co-occurs
+breaks_if: Cores from other barays and moats show no matching change in the 14th century; or the West
+  Baray record is re-dated so the sedimentation drop falls well before or after the proposed monsoon failures.
+sources:
+- day2012-west-baray
+- buckley2010-angkor-climate
+status: contested
+proposed_by: historian
+steps:
+- from: West Baray sediment core
+  to: sedimentation rate drop by an order of magnitude in the 14th century
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - day2012-west-baray
+- from: sedimentation rate drop by an order of magnitude in the 14th century
+  to: changed water management associated with the kingdom's decline
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - day2012-west-baray
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. Only the abstract of Day et al.
+  2012 was read. Link type is co-occurs, and the claim is pattern not cause: the authors report a temporal
+  association from one reservoir core, not a demonstrated cause of the decline.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.angkor-decline
+rival_role: rival
+rivals:
+- x.hist.angkor-decline-causes
+- x.hist.angkor-monsoon-drought
+- x.hist.angkor-water-management-decline
+- x.hist.angkor-gradual-shift
+- x.hist.angkor-decline-causes-other
+plain:
+  summary: Mud in Angkor's biggest reservoir stopped piling up as it had in the 1300s, around the same
+    time monsoons failed, a change the authors associate with the kingdom's decline.
+  says: A 1000-year, radiocarbon-dated sediment core from the West Baray, Angkor's largest reservoir,
+    shows that in the 14th century the rate at which mud piled up fell by an order of magnitude. Day and
+    colleagues say this condensed layer lines up in time with regional monsoon failure in the late 14th
+    and early 15th century, seen in Vietnamese tree rings. They say the reservoir was used and managed
+    from its construction in the early 11th century through the 13th century, and that changes in the
+    water-management system were associated with the decline of the kingdom.
+  evidence: The card uses the abstract of Day et al. 2012, with Buckley et al. 2010 for the tree-ring
+    climate context. The result is a timed association from one core, not a test that the water-system
+    change caused the decline.
+  result: The sedimentation drop in the 14th century is a measured change in this core, and it lines up
+    in time with monsoon failure and with the kingdom's decline. That is a coincidence in the record,
+    not a completed causal story.
+  would_change_mind: Cores from other reservoirs and moats showing no matching change in the 14th century;
+    or the West Baray record being re-dated so the sedimentation drop falls well before or after the proposed
+    monsoon failures.
+  why_matters: It records what happened to Angkor's largest reservoir, which any climate or water-system
+    explanation has to fit.
+  written_by: Historian

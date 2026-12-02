@@ -1,0 +1,52 @@
+id: x.hist.maya-drought-proxy-records
+a:
+  field: climate
+  pattern: 'Climate (measurement): the Cariaco Basin sediment titanium record shows the Maya Terminal
+    Classic fell within an extended regional dry period, with multiyear droughts centred near 810, 860
+    and 910 CE (Haug et al. 2003). The Yok Balum Cave (Belize) record shows high rainfall c. 440-660 CE,
+    a drying trend c. 660-1000 CE and an extended drought c. 1020-1100 CE (Kennett et al. 2012).'
+b:
+  field: history
+  pattern: 'History (context only): the Terminal Classic Maya period, c. 750-1000 CE, and the dated stone
+    monuments used by Kennett et al. as the history record (c. 300-1000 CE).'
+connection: Each paper reports a dated rainfall proxy and its own reading of it. This card records only
+  the two proxy records and the dates they give, not the causal story built on them. The records come
+  from different places and use different proxies (sediment titanium, cave carbonate), so they are two
+  measurements, not one.
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+link_type: co-occurs
+breaks_if: A re-measurement or a re-dating of either record shows the dry intervals fall in different
+  centuries, or that the proxy does not track rainfall at that site.
+sources:
+- haug2003-maya-cariaco
+- kennett2012-maya-yok-balum
+status: active
+proposed_by: historian
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. Measurement card. Link type is co-occurs:
+  the two proxy records line up in time with the Terminal Classic, and this card does not argue a mechanism
+  or a bound. Abstracts of both papers were read.'
+evidence_rung: 1
+model_exists: false
+related:
+- x.hist.maya-terminal-classic-decline
+- x.hist.maya-drought-political-collapse
+plain:
+  summary: Two climate records, one from sea-floor mud and one from a cave in Belize, both show a dry
+    stretch around the time the Classic Maya cities failed.
+  says: This card holds only what was measured. The Cariaco Basin sea-floor record shows the Maya Terminal
+    Classic falling within an extended regional dry period, with sharper droughts centred near 810, 860
+    and 910 CE. The Yok Balum Cave record in Belize shows high rainfall around 440 to 660 CE, a drying
+    trend around 660 to 1000 CE, and an extended drought around 1020 to 1100 CE. It does not say the drought
+    caused the fall; that reading is on a separate card.
+  evidence: The card uses the abstracts of Haug et al. 2003 and Kennett et al. 2012. The records come
+    from different places and use different proxies (titanium in sea-floor mud, and cave carbonate), so
+    they are two measurements, not one.
+  result: Both records show dry conditions in the centuries when Classic Maya political centres were failing.
+    That is a timed coincidence in the record, not a demonstrated cause.
+  would_change_mind: A re-measurement or a re-dating of either record showing the dry intervals in different
+    centuries, or showing that the proxy does not track rainfall at that site.
+  why_matters: It keeps the measured climate facts separate from the causal reading, so a dry spell in
+    the record is not automatically counted as a cause of collapse.
+  written_by: Historian

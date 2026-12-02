@@ -1,0 +1,86 @@
+id: x.hist.justinianic-plague-maximalist
+a:
+  field: climate
+  pattern: 'Climate and disease: the Late Antique Little Ice Age cooling, c. 536 to about 660 CE (Buntgen
+    et al. 2016), and recurrent outbreaks of Yersinia pestis from 541 CE (Wagner et al. 2014).'
+b:
+  field: history
+  pattern: 'History: Harper (2017) argues that the Roman state, resilient to earlier stress, could not
+    withstand the combined challenges of a ''little ice age'' and recurrent bubonic plague, so that by
+    the 7th century Rome was politically fragmented and materially depleted. Mordechai et al. (2019) describe
+    the ''maximalist'' paradigm as estimates of tens of millions of deaths that helped end antiquity.'
+connection: Cooling, rodent-borne spillover and Roman trade networks -> recurrent plague outbreaks over
+  about two centuries -> mass mortality -> fiscal, military and political depletion -> transformation
+  of the late Roman world. Buntgen et al. (2016) themselves call the cooling an additional factor in the
+  Justinian plague rather than the cause. Mordechai et al. (2019) test this reading against written sources,
+  legislation, coinage, papyri, inscriptions, pollen, ancient DNA and mortuary archaeology and argue none
+  gives a clear independent link to the plague. Untyped until Harper is opened and a page cited; opened
+  source shows neither mechanism nor bound.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Independent demographic series (coin hoards, papyri, pollen, cemetery counts) for several regions
+  show no break at the plague dates beyond the normal run of the preceding century; or datable mass-burial
+  evidence with Y. pestis DNA is shown to be too sparse to support large-scale mortality.
+sources:
+- harper2017-fate-of-rome
+- buentgen2016
+- wagner2014-justinianic-ypestis
+- mordechai2019-justinianic-inconsequential
+status: contested
+proposed_by: historian
+steps:
+- from: Y. pestis in the Mediterranean world from c. 541 CE
+  to: recurrent plague outbreaks over about two centuries
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - wagner2014-justinianic-ypestis
+  - harper2017-fate-of-rome
+- from: recurrent plague outbreaks over about two centuries
+  to: mass mortality and material depletion
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - harper2017-fate-of-rome
+  - mordechai2019-justinianic-inconsequential
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. The publisher's description of Harper
+  2017 was read; the book itself was not opened. Abstracts of Wagner 2014 and Mordechai 2019 were read.
+  The figure 'tens of millions' is Mordechai et al.'s description of older estimates, not a figure from
+  Harper. Untyped until Harper is opened and a page cited; opened source shows neither mechanism nor bound.
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.hist.justinianic-plague-impact
+rival_role: rival
+rivals:
+- x.hist.justinianic-plague-impact
+- x.hist.justinianic-plague-maximalist
+- x.hist.justinianic-plague-limited
+- x.hist.justinianic-plague-impact-other
+related:
+- x.hist.lalia-536
+plain:
+  summary: One view is that a cold snap and a plague together wore down the Roman world in the 6th and
+    7th centuries; another recent study says the evidence does not show mass deaths or a clear break.
+  says: Harper argues that the Roman state, after withstanding earlier stresses, could no longer withstand
+    the combined challenges of a little ice age and recurrent bubonic plague, and that by the 7th century
+    Rome was politically fragmented and materially depleted. Mordechai and colleagues describe the older
+    'maximalist' view as estimates of tens of millions of deaths that helped end antiquity. Buntgen and
+    colleagues, on the related cooling card, call the cooling an additional factor in the Justinian plague
+    rather than the cause.
+  evidence: Harper's wording is taken from the publisher's description of The Fate of Rome (2017); the
+    book itself was not opened. The abstracts of Wagner et al. 2014 and Mordechai et al. 2019 were read.
+    Mordechai and colleagues test the large-effect reading against written sources, legislation, coinage,
+    papyri, inscriptions, pollen, ancient DNA and graves, and argue that none gives a clear independent
+    link to the plague. Untyped until Harper is opened and a page cited; opened source shows neither mechanism
+    nor bound.
+  result: This card records the large-effect reading as a live hypothesis, not as a measured outcome.
+    The size of the mortality remains disputed.
+  would_change_mind: Independent population series, such as coin hoards, papyri, pollen or cemetery counts,
+    for several regions showing no break at the plague dates beyond the normal run of the preceding century;
+    or dated mass burials with plague DNA turning out too sparse to support large-scale mortality.
+  why_matters: It is the large-effect rival in the Justinianic set, and it should be read with the Late
+    Antique Little Ice Age card rather than as a stand-alone climate cause.
+  written_by: Historian

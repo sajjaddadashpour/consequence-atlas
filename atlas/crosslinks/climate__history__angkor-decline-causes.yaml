@@ -1,0 +1,59 @@
+id: x.hist.angkor-decline-causes
+a:
+  field: climate
+  pattern: 'Climate: droughts and intense monsoons in the 14th and 15th centuries, recorded in southern
+    Vietnamese tree rings (Buckley et al. 2010) and as monsoon failure in the late 14th and early 15th
+    century (Day et al. 2012).'
+b:
+  field: history
+  pattern: 'History: Angkor was the seat of the Khmer Empire from the 9th to the 15th century CE (Day
+    et al. 2012). Its decline is dated differently by different studies, from the early 14th century (Penny
+    et al. 2019) to the 15th-century abandonment.'
+connection: 'Open-question parent for why Angkor declined, 14th-15th centuries CE. Named rivals: x.hist.angkor-monsoon-drought
+  (Buckley et al. 2010), x.hist.angkor-water-management-decline (Day et al. 2012) and x.hist.angkor-gradual-shift
+  (Penny et al. 2019). Relation is combinable: climate, infrastructure and politics can all have acted.
+  The traditional explanation of foreign invasion (Ayutthaya) is held by the other branch, x.hist.angkor-decline-causes-other.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A dated, site-level record shows the decline of Angkor's core began and ended on a timetable
+  unrelated to the 14th-15th century hydroclimate record and the water-system changes. Closing the question
+  by ruling out one rival is not allowed while the other branch remains.
+sources:
+- buckley2010-angkor-climate
+- day2012-west-baray
+- penny2019-angkor-gradual-decline
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Open-question parent. Link type is
+  omitted because this card does not assert a link. Abstracts of Buckley et al. 2010, Day et al. 2012
+  and Penny et al. 2019 were read. The traditional invasion explanation sits on the leftover branch.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.angkor-decline
+rival_role: question
+rivals:
+- x.hist.angkor-decline-causes
+- x.hist.angkor-monsoon-drought
+- x.hist.angkor-water-management-decline
+- x.hist.angkor-gradual-shift
+- x.hist.angkor-decline-causes-other
+plain:
+  summary: Angkor, the great Khmer capital, faded in the 1300s and 1400s. Droughts, trouble with its water
+    system, and slow political change have each been proposed, and they can all be partly right.
+  says: Angkor was the seat of the Khmer Empire from the 9th to the 15th century CE. Its decline is dated
+    differently by different studies, from the early 14th century to the 15th-century abandonment. This
+    card does not pick a cause. Climate, infrastructure and politics can all have acted.
+  evidence: The card uses the abstracts of Buckley et al. 2010, Day et al. 2012 and Penny et al. 2019.
+    The leftover branch holds the traditional explanation of a foreign invasion, which Penny and colleagues
+    mention and which has no card of its own here.
+  result: No cause is chosen here. The named rivals are monsoon drought, a change in water management,
+    and a gradual shift of power away from the urban core, plus a leftover branch.
+  would_change_mind: A dated, site-level record showing that the decline of Angkor's core began and ended
+    on a timetable unrelated to the 14th- and 15th-century climate record and the water-system changes.
+    Closing the question by ruling out one rival is not allowed while the leftover branch remains.
+  why_matters: It is the parent for a missing Angkor climate-and-water cluster, and the drought card is
+    also linked to the existing El Nino famine card because Buckley and colleagues tie the drought to
+    El Nino.
+  written_by: Historian

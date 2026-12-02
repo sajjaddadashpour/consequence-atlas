@@ -1,0 +1,52 @@
+id: x.hist.plague-recurrence-source-other
+a:
+  field: climate
+  pattern: Explanations of where recurring European plague came from that are not yet given their own
+    sourced card, including ones nobody has proposed yet.
+b:
+  field: history
+  pattern: Recurring plague in Europe, 14th-18th centuries, may have an origin pattern other than Asian
+    reintroduction or European reservoirs, or a mixture that does not fit either card.
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.plague-recurrence-source (relation:
+  combinable). It is about where outbreaks started. How plague then spread within towns (for example by
+  human ectoparasites rather than rats, Dean et al. 2018) is a different question and is not an alternative
+  source; it is noted here only so that it is not lost.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced origin explanation is written up as its own rival card with sources
+  and a breaks_if test; this residual branch remains for whatever has not yet been proposed. Failure of
+  the two named rivals does not kill this branch.
+sources:
+- dean2018-human-ectoparasites
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Catch-all branch. Link type is omitted
+  because this card makes no link claim. Dean et al. 2018 is cited only for a separate question about
+  how plague spread within towns, which is not an alternative origin; its abstract was read.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.plague-recurrence-source
+rival_role: other
+rivals:
+- x.hist.plague-recurrence-source
+- x.hist.plague-asian-reintroduction
+- x.hist.plague-european-reservoirs
+- x.hist.plague-recurrence-source-other
+plain:
+  summary: A placeholder for other explanations of where each later plague wave in Europe started.
+  says: Recurring plague in Europe from the 14th to the 18th centuries may have an origin pattern other
+    than reintroduction from Asia or reservoirs in or near Europe, or a mixture that does not fit either
+    card. How plague then spread within towns, for example by human parasites rather than rats, is a different
+    question and is not an alternative source.
+  evidence: No new origin claim is made. Dean et al. 2018, whose abstract was read, is cited only for
+    that separate transmission question, so the point is not lost.
+  result: Nothing is tested. The branch exists so that eliminating the two named origin readings cannot
+    close the question or promote a survivor.
+  would_change_mind: A new or previously unsourced origin explanation being written up as its own rival
+    card, with sources and a test that would break it. Failure of the two named rivals does not kill this
+    branch.
+  why_matters: It keeps the origin question from being treated as a two-way choice, and it flags transmission
+    inside towns as a different problem.
+  written_by: Historian

@@ -1,0 +1,60 @@
+id: x.hist.justinianic-plague-limited
+a:
+  field: biology
+  pattern: 'Evidence base: Mordechai et al. (2019) examine written sources, legislation, coinage, papyri,
+    inscriptions, pollen, ancient DNA and mortuary archaeology for the period c. 541-750 CE.'
+b:
+  field: history
+  pattern: 'History: Mordechai et al. conclude that the datasets suggest continuity across the plague
+    period, with demographic, economic and political change continuing between the 6th and 8th centuries
+    but no support for the plague being a primary causal factor.'
+connection: 'Test: if the plague caused large-scale disruptive mortality, independent datasets should
+  show a break at the outbreak dates. Mordechai et al. report that none has a clear independent link to
+  plague outbreaks and none supports maximalist reconstructions. This card does not deny that plague occurred
+  or that people died (see x.hist.justinianic-plague-pathogen); it denies that the evidence shows a primary
+  role in the changes. It is an argument from absence of evidence in these datasets, which does not by
+  itself prove small mortality.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Any of the datasets Mordechai et al. rely on is re-dated or re-read so that it shows a clear
+  break at the outbreak dates; or large plague cemeteries with Y. pestis DNA are found that imply regional
+  population loss of the size they exclude.
+sources:
+- mordechai2019-justinianic-inconsequential
+- wagner2014-justinianic-ypestis
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Only the abstract of Mordechai et
+  al. 2019 was read. Link type is omitted because this card argues against a causes link; absence of a
+  break in these datasets is not by itself a demonstration of small mortality.
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.hist.justinianic-plague-impact
+rival_role: rival
+rivals:
+- x.hist.justinianic-plague-impact
+- x.hist.justinianic-plague-maximalist
+- x.hist.justinianic-plague-limited
+- x.hist.justinianic-plague-impact-other
+plain:
+  summary: A 2019 study of coins, laws, papyri, pollen, DNA and graves found no clear sign of a population
+    crash from the Justinianic plague, and argues the period changed but not mainly because of plague.
+  says: Mordechai and colleagues look at written sources, legislation, coinage, papyri, inscriptions,
+    pollen, ancient DNA and graves for about 541 to 750 CE. They conclude that, taken together, the datasets
+    suggest continuity across the plague period. Change continued between the 6th and 8th centuries, but
+    they find no support for the plague being a primary cause of those changes. This card does not deny
+    that plague occurred or that people died; that is on the pathogen card.
+  evidence: The card uses the abstract of Mordechai et al. 2019, and points at Wagner et al. 2014 for
+    the presence of the plague bacterium. The argument is from the absence of a clear break in these datasets,
+    which does not by itself show that mortality was small.
+  result: In the datasets these authors examine, they report no clear independent link to plague outbreaks
+    and no support for the large-effect reconstructions. That is a report about those datasets, not a
+    measured death toll.
+  would_change_mind: Any of the datasets they rely on being re-dated or re-read so that it shows a clear
+    break at the outbreak dates; or large plague cemeteries with plague DNA being found that imply regional
+    population loss of the size they exclude.
+  why_matters: It is the limited-effect rival in an exclusive set, so it has to stand on what these datasets
+    show, not on the failure of the large-effect card.
+  written_by: Historian

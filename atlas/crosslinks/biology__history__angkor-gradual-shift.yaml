@@ -1,0 +1,81 @@
+id: x.hist.angkor-gradual-shift
+a:
+  field: biology
+  pattern: 'Palaeoecology: pollen, charcoal and stratigraphy from radiometrically dated sediment cores
+    at Angkor Thom. Indicators of burning, forest disturbance and soil erosion decline from the first
+    decades of the 14th century (a modelled age of 1316 CE) and the moat was no longer being maintained
+    by the end of the 14th century (Penny et al. 2019).'
+b:
+  field: history
+  pattern: 'History: Penny et al. argue for a protracted decline in occupation of Angkor''s economic and
+    administrative core, starting more than a century before the Ayutthayan invasion that conventionally
+    marks the end of the Angkor Period, with power shifting to centres outside the capital.'
+connection: 'Declining land-use intensity in the urban core from the early 14th century -> gradual shift
+  of power and population to other centres, not an abrupt demographic collapse (Penny et al. 2019). This
+  re-times the outcome, and so constrains any cause: a cause for Angkor''s decline must act from the early
+  14th century, not only in the 15th. The authors say the hydroclimate variability and water-network fragmentation
+  occurred ''in this changing administrative and political context'', so this card and the climate cards
+  are combinable.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: co-occurs
+breaks_if: Cores from other parts of the city show land-use intensity holding steady until the 15th century;
+  or the early-14th-century decline in the Angkor Thom cores is shown to be a local change (for example
+  a change of use of that area) rather than a city-wide trend.
+sources:
+- penny2019-angkor-gradual-decline
+- day2012-west-baray
+status: contested
+proposed_by: historian
+steps:
+- from: Angkor Thom sediment cores (pollen, charcoal, stratigraphy)
+  to: land-use indicators decline from the early 14th century; moat unmaintained by end of 14th century
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - penny2019-angkor-gradual-decline
+- from: land-use indicators decline from the early 14th century; moat unmaintained by end of 14th century
+  to: protracted decline of the urban core and shift of power to other centres
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - penny2019-angkor-gradual-decline
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. The abstract and significance statement
+  of Penny et al. 2019, plus excerpts from its results, were read. Link type is co-occurs: land-use indicators
+  decline from the early 14th century, more than a century before the conventional end date. The card
+  re-times the decline; it does not argue a cause.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.angkor-decline
+rival_role: rival
+rivals:
+- x.hist.angkor-decline-causes
+- x.hist.angkor-monsoon-drought
+- x.hist.angkor-water-management-decline
+- x.hist.angkor-gradual-shift
+- x.hist.angkor-decline-causes-other
+plain:
+  summary: Mud cores from the heart of Angkor show people were using the land less from about 1316, a
+    century before the traditional end date, which points to a slow fade rather than a sudden fall.
+  says: Penny and colleagues use pollen, charcoal and soil layers from dated sediment cores at Angkor
+    Thom. Signs of burning, forest disturbance and soil erosion decline from the first decades of the
+    14th century, with a modelled age of 1316 CE, and the moat was no longer being maintained by the end
+    of the 14th century. They argue for a long decline in occupation of the city's economic and administrative
+    core, starting more than a century before the Ayutthayan invasion that is usually taken to mark the
+    end of the Angkor period, with power shifting to centres outside the capital.
+  evidence: The card uses the abstract and significance statement of Penny et al. 2019, plus excerpts
+    from its results. Day et al. 2012 is cited for the related reservoir record. The authors say the climate
+    swings and the fracturing of the water network occurred in this changing political context, so this
+    card and the climate cards can all be partly right.
+  result: The early-14th-century decline in land-use signs is a measured change in these cores. The reading
+    that power and population were already shifting away from the core is the authors' interpretation
+    of that change. It re-times the outcome, which any cause has to fit.
+  would_change_mind: Cores from other parts of the city showing land-use intensity holding steady until
+    the 15th century; or the early-14th-century decline in the Angkor Thom cores being shown to be a local
+    change of use, not a city-wide trend.
+  why_matters: By moving the start of decline into the early 14th century, it limits what any cause —
+    drought, water failure or invasion — has to explain.
+  written_by: Historian

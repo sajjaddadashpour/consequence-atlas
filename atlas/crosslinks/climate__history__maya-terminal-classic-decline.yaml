@@ -1,0 +1,59 @@
+id: x.hist.maya-terminal-classic-decline
+a:
+  field: climate
+  pattern: 'Climate: two independently dated proxy records, Cariaco Basin titanium (Haug et al. 2003)
+    and the Yok Balum Cave speleothem in Belize (Kennett et al. 2012), both show dry conditions in the
+    Terminal Classic.'
+b:
+  field: history
+  pattern: 'History: the Classic Maya (300-1000 CE) saw political fragmentation, warfare and population
+    loss, c. 660-1100 CE. Kennett et al. say the role of climate ''remains controversial''.'
+connection: 'Open-question parent for why Classic Maya political systems disintegrated. Named rival: x.hist.maya-drought-political-collapse.
+  Social and political causes are not given a separate sourced card here and sit in the other branch,
+  x.hist.maya-decline-other. Relation is combinable: climate, politics and warfare can all have acted.
+  The measured proxy records are on their own card, x.hist.maya-drought-proxy-records, so that the facts
+  stay separate from the causal reading.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A well-dated synthesis shows the Maya political centres failed on a schedule unrelated to the
+  dry intervals, or that the proxy records disagree about the timing of drought across the Maya area.
+  Ruling out drought alone does not confirm any other cause while the other branch remains.
+sources:
+- kennett2012-maya-yok-balum
+- haug2003-maya-cariaco
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Open-question parent. Link type is
+  omitted because this card does not assert a link. Abstracts of Haug et al. 2003 and Kennett et al. 2012
+  were read. The measured proxy records are kept on a separate card, x.hist.maya-drought-proxy-records.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.maya-terminal-classic-decline
+rival_role: question
+rivals:
+- x.hist.maya-terminal-classic-decline
+- x.hist.maya-drought-political-collapse
+- x.hist.maya-decline-other
+related:
+- x.hist.maya-drought-proxy-records
+plain:
+  summary: Classic Maya cities broke apart between about 660 and 1100 CE. Climate records show a long
+    dry spell, but whether drought was the main cause is still argued.
+  says: The Classic Maya period, about 300 to 1000 CE, ended with political fragmentation, warfare and
+    population loss, around 660 to 1100 CE. Two independently dated climate records show dry conditions
+    in that span. This card does not pick a cause. Social and political explanations that were not opened
+    as their own sources sit in the leftover branch.
+  evidence: The card uses the abstracts of Haug et al. 2003 (Cariaco Basin sea-floor mud) and Kennett
+    et al. 2012 (a cave record from Belize). Kennett and colleagues say the role of climate remains controversial.
+    The measured records themselves are on the related card x.hist.maya-drought-proxy-records, so the
+    facts stay separate from the causal reading.
+  result: No cause is chosen here. The named rival is the drought-and-politics reading. Other explanations
+    remain on the leftover branch.
+  would_change_mind: A well-dated synthesis showing that Maya political centres failed on a timetable
+    unrelated to the dry intervals, or that the two proxy records disagree about when the droughts happened.
+    Ruling out drought alone does not confirm any other cause while the leftover branch remains.
+  why_matters: It is the parent for a Maya climate-to-collapse cluster that was missing from the atlas,
+    and it keeps the drought reading from standing as the only option.
+  written_by: Historian

@@ -1,0 +1,63 @@
+id: x.hist.justinianic-plague-impact
+a:
+  field: biology
+  pattern: 'Biology and climate: Yersinia pestis caused the Justinianic Plague, c. 541-750 CE, in the
+    same period as the Late Antique Little Ice Age cooling (see x.hist.lalia-536).'
+b:
+  field: history
+  pattern: 'History: how large were the Justinianic Plague''s effects on population, economy and politics
+    in the Mediterranean world and Europe?'
+connection: Open-question parent for the size of the Justinianic Plague's effect. The two named rivals
+  disagree about the same quantity, how large and how disruptive the mortality was, so they cannot both
+  hold for the same region and period; the relation is exclusive. Intermediate or regional readings go
+  in the other branch, x.hist.justinianic-plague-impact-other. The pathogen itself is on a separate ESTABLISHED
+  card, x.hist.justinianic-plague-pathogen, which both rivals accept. Because the set is exclusive, no
+  member may be ESTABLISHED, and no member may be promoted by the failure of the other.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A quantitative demographic reconstruction with independent, dated evidence (for example mass
+  graves, settlement series or pollen) settles the size of the mortality for several regions; the question
+  is closed only for the regions covered.
+sources:
+- mordechai2019-justinianic-inconsequential
+- harper2017-fate-of-rome
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. Open-question parent. Link type
+  is omitted because this card does not assert a link. This set is exclusive: a maximal and a limited
+  mortality cannot both be true for the same place and time. Intermediate or regional readings go in the
+  leftover branch. The pathogen itself is on a separate card, x.hist.justinianic-plague-pathogen. Related
+  to x.hist.lalia-536.'
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.hist.justinianic-plague-impact
+rival_role: question
+rivals:
+- x.hist.justinianic-plague-impact
+- x.hist.justinianic-plague-maximalist
+- x.hist.justinianic-plague-limited
+- x.hist.justinianic-plague-impact-other
+related:
+- x.hist.lalia-536
+- x.hist.justinianic-plague-pathogen
+plain:
+  summary: A plague caused by the same species of germ as the Black Death hit the Mediterranean world
+    from about 541 CE, and historians disagree about how deadly it was.
+  says: The Justinianic plague, around 541 to 750 CE, was caused by the plague bacterium, in the same
+    period as the Late Antique Little Ice Age cooling. This card asks how large its effects on population,
+    economy and politics were. It does not pick a side. The two named readings disagree about the same
+    thing — how large and how disruptive the deaths were — so they cannot both hold for the same region
+    and period.
+  evidence: The card uses the abstract of Mordechai et al. 2019 and the publisher's description of Harper
+    2017; Harper's book itself was not opened. The related cooling card is x.hist.lalia-536. The related
+    measurement card is x.hist.justinianic-plague-pathogen.
+  result: No size of effect is chosen here. The named rivals are a large, disruptive mortality and a limited
+    effect, plus a leftover branch for middle-ground or region-by-region readings.
+  would_change_mind: A quantitative population reconstruction, using independent dated evidence such as
+    mass graves, settlement series or pollen, that decides the size of the mortality for several regions.
+    The question would then be closed only for the regions covered.
+  why_matters: It is the parent for a missing plague-and-empire cluster, and it is linked to the already
+    published Late Antique Little Ice Age card.
+  written_by: Historian

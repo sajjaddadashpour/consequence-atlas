@@ -1,0 +1,52 @@
+id: x.hist.angkor-decline-causes-other
+a:
+  field: climate
+  pattern: Explanations of Angkor's decline that are not yet given their own sourced card, including ones
+    nobody has proposed yet.
+b:
+  field: history
+  pattern: Angkor's decline may be explained by something other than the named rivals. Penny et al. (2019)
+    describe a traditional explanation that emphasises interventionist foreign powers, namely the Ayutthayan
+    invasion, forcing collapse; it has no card of its own here.
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.angkor-decline (relation: combinable).
+  It holds the foreign-invasion explanation mentioned by Penny et al. (2019) and anything else not yet
+  written up. Eliminating the named rivals would not make this branch, or any survivor, ESTABLISHED.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced explanation is written up as its own rival card with sources
+  and a breaks_if test; this residual branch remains for whatever has not yet been proposed.
+sources:
+- penny2019-angkor-gradual-decline
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Catch-all branch. Link type is omitted
+  because this card makes no link claim. Penny et al. 2019 is cited only for the existence of the traditional
+  invasion explanation.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.angkor-decline
+rival_role: other
+rivals:
+- x.hist.angkor-decline-causes
+- x.hist.angkor-monsoon-drought
+- x.hist.angkor-water-management-decline
+- x.hist.angkor-gradual-shift
+- x.hist.angkor-decline-causes-other
+plain:
+  summary: A placeholder for other reasons Angkor declined, including the traditional story of invasion
+    by Ayutthaya.
+  says: Angkor's decline may be explained by something other than the named rivals. Penny and colleagues
+    describe a traditional explanation that emphasises foreign powers, namely the Ayutthayan invasion,
+    forcing collapse. That explanation has no card of its own here and is held on this leftover branch.
+  evidence: No new historical claim is made. Penny et al. 2019, whose abstract and significance statement
+    were read, is cited only to show that the traditional invasion explanation exists.
+  result: Nothing is tested. The branch exists so that eliminating the named rivals cannot close the question
+    or promote a survivor.
+  would_change_mind: A new or previously unsourced explanation being written up as its own rival card,
+    with sources and a test that would break it. This leftover branch remains for whatever has not yet
+    been proposed.
+  why_matters: It keeps the traditional invasion story in view without treating it as already tested,
+    and it stops the climate and water cards from closing the question by themselves.
+  written_by: Historian

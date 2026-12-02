@@ -1,0 +1,93 @@
+id: x.hist.lba-drought-climate
+a:
+  field: climate
+  pattern: 'Climate: palaeoclimate proxy data from Cyprus (Kaniewski et al. 2013) and juniper tree-ring
+    width and stable-isotope records from central Anatolia (Manning et al. 2023). Manning et al. identify
+    an unusually severe continuous dry period c. 1198-1196 BCE (+/-3 years) and describe a 300-year shift
+    to drier, cooler conditions around 1200 BCE as frequently associated with the collapse.'
+b:
+  field: history
+  pattern: 'History: the Hittite Empire collapsed around 1200 BCE (Manning et al. 2023). Kaniewski et
+    al. report climate-driven famine with a causal linkage to the Sea Peoples invasions in Cyprus and
+    Syria, region-wide warfare and politico-economic collapse (c. 1250-1100 BCE).'
+connection: Abrupt dry spell -> harvest failure and famine -> pressure beyond what risk-buffering practices
+  could absorb -> political collapse and invasion (Kaniewski et al. 2013). Manning et al. (2023) call
+  the 1198-1196 BCE dry period 'potentially a tipping point' for the Hittites, and note that societies
+  often adapted to slow climate change. Knapp & Manning (2016) accept evidence for more arid conditions
+  but question the chronological resolution needed to tie drought to specific collapses, and say that
+  even with a climate trigger the immediate causes of the destructions were primarily human.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Independent, securely dated records show no dry anomaly in the eastern Mediterranean c. 1250-1150
+  BCE; or destruction horizons at key sites date before the dry spell, or are equally common in regions
+  with no dry anomaly; or the chronological uncertainty of the proxy and archaeological dates is larger
+  than the interval being argued, so no ordering is possible.
+sources:
+- kaniewski2013-lba-crisis
+- manning2023-hittite-drought
+- knapp-manning2016-crisis-context
+status: contested
+proposed_by: historian
+steps:
+- from: palaeoclimate proxies (Cyprus; central Anatolian juniper rings)
+  to: dry spell c. 1200 BCE
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - kaniewski2013-lba-crisis
+  - manning2023-hittite-drought
+- from: dry spell c. 1200 BCE
+  to: harvest failure and famine
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - kaniewski2013-lba-crisis
+  - manning2023-hittite-drought
+- from: harvest failure and famine
+  to: political collapse and invasions
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - kaniewski2013-lba-crisis
+  - knapp-manning2016-crisis-context
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Only the abstracts of Kaniewski 2013
+  and Manning 2023, and the abstract plus introduction of Knapp and Manning 2016, were read. Link type
+  is causes because Kaniewski et al. 2013 argue a causal linkage from climate-driven famine to invasion
+  and collapse. Manning et al. 2023 and Knapp and Manning 2016 are more cautious.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.late-bronze-age-collapse
+rival_role: rival
+rivals:
+- x.hist.lba-collapse-causes
+- x.hist.lba-drought-climate
+- x.hist.lba-earthquake-storm
+- x.hist.lba-systems-collapse
+- x.hist.lba-invasion-warfare
+- x.hist.lba-collapse-causes-other
+plain:
+  summary: Climate records show a severe dry spell around 1200 BCE. Some researchers argue it starved
+    the Bronze Age states into collapse; others say the dates are too uncertain to tie the drought to
+    those falls.
+  says: Palaeoclimate records from Cyprus, and juniper tree rings from central Anatolia, show a severe
+    dry spell around 1200 BCE, including an unusually severe continuous dry period around 1198-1196 BCE.
+    Kaniewski and colleagues argue that climate-driven famine was causally linked to the Sea Peoples invasions
+    and to political collapse. Manning and colleagues call the short dry period potentially a tipping
+    point for the Hittites, and note that societies often adapted to slower climate change.
+  evidence: The climate step uses Kaniewski et al. 2013 (Cyprus) and Manning et al. 2023 (central Anatolian
+    tree rings). The causal reading comes from those papers' abstracts. Knapp and Manning 2016 accept
+    evidence for more arid conditions but question whether the dates are precise enough to tie drought
+    to specific collapses, and say that even with a climate trigger the immediate causes of destruction
+    were primarily human. Only those abstracts, plus Knapp and Manning's introduction, were read.
+  result: The dry spell in the proxy records is treated as a measured fact on this card's first step.
+    The steps from drought to famine, and from famine to political collapse and invasions, remain disputed.
+  would_change_mind: Independent, well-dated records showing no dry anomaly in the eastern Mediterranean
+    around 1250-1150 BCE; or destruction layers at key sites dating before the dry spell, or being just
+    as common where there was no dry anomaly; or dating uncertainties larger than the interval being argued.
+  why_matters: It is the climate-cause rival in the Late Bronze Age set, and a test of how far a drought
+    record can be read as a cause of state collapse.
+  written_by: Historian
