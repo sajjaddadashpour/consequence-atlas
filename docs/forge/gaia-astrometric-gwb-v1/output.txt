@@ -1,0 +1,43 @@
+P1 plus: sky-mean|dn|^2=0.166667 (pred 1/6=0.166667); hh=2.0
+P1 cross: sky-mean|dn|^2=0.166667 (pred 1/6=0.166667); hh=2.0
+P1a pol-avg mean|dn|^2=0.166667, ratio to 1/6 = 1.00000
+  l=1: CE=9.915634e-14 CB=9.915634e-14 E/B=1.00000 C/C2=0.000000 pred=0.000000
+  l=2: CE=1.745329e-01 CB=1.745329e-01 E/B=1.00000 C/C2=1.000000 pred=1.000000
+  l=3: CE=1.745329e-02 CB=1.745329e-02 E/B=1.00000 C/C2=0.100000 pred=0.100000
+  l=4: CE=3.490659e-03 CB=3.490659e-03 E/B=1.00000 C/C2=0.020000 pred=0.020000
+  l=5: CE=9.973310e-04 CB=9.973310e-04 E/B=1.00000 C/C2=0.005714 pred=0.005714
+  l=6: CE=3.561897e-04 CB=3.561897e-04 E/B=1.00000 C/C2=0.002041 pred=0.002041
+  l=7: CE=1.484123e-04 CB=1.484123e-04 E/B=1.00000 C/C2=0.000850 pred=0.000850
+  l=8: CE=6.925911e-05 CB=6.925911e-05 E/B=1.00000 C/C2=0.000397 pred=0.000397
+P1c C1E/C2E=5.68e-13 C1B/C2B=5.68e-13
+P1e l=2 fraction: sim(l<=8)=0.834879 analytic(l<=2000)=0.833333 pred 5/6=0.833333
+P1 Parseval check: sum_l(2l+1)(CE+CB)/(4pi) l<=8 = 0.166358 vs mean 0.166667
+P2 fT=0.25: fitted R mean=0.93965 spread=1.4e-15; 3j1(u)/u=0.93966
+P2 fT=0.5: fitted R mean=0.77402 spread=4.4e-16; 3j1(u)/u=0.77404
+P2 fT=1.0: fitted R mean=0.30392 spread=7.8e-16; 3j1(u)/u=0.30396
+P2 max|1-R| for fT<=1/4: 0.0603
+P3a H0=2.2685e-18 s^-1 = 14.766 uas/yr
+P3c months 30-day: fc(DR3,34mo)=11.347 nHz, fc(DR4,66mo)=5.845 nHz
+P3c months Julian: fc(DR3,34mo)=11.184 nHz, fc(DR4,66mo)=5.761 nHz
+P3b face Omega=0.0683; hc(fc)=2.037e-11; rms quad=3.523 uas/yr
+P3d hc bound (0.18)=3.307e-11  (0.178)=3.288e-11
+P3e narrow-band hc(1e-09 Hz)=3.760e-10 (R=0.99236)
+P3e narrow-band hc(1e-12 Hz)=3.731e-07 (R=1.00000)
+P3e at fc: R(1)=0.30396, R^-2=10.823, Omega<1.927
+P3f hc(0.4nHz)=9.340e-10, h0=1.477e-09; floor h0=1.715e-10
+P3g ratios face/floor=28.47 lim/floor=74.17 floor hc=3.818e-12
+P3h Omega=0.087: rms quad = 3.976 uas/yr
+P3h Omega=0.024: rms quad = 2.088 uas/yr
+P3h Omega=0.023: rms quad = 2.044 uas/yr
+P3h (5C2B)^.5=5.916 (5C2E)^.5=11.000
+P4a (Cobs-N)/q05=77.52 -> Omega=0.1697; (Cobs)/q05 -> 0.1822; ratio to 0.178: 0.9536
+P4b chi2 q05(nu=8.7)=0.3615; (nu=7.3)=0.3197
+P4c sqrt(2/8.7)=0.479 sqrt(2/7.3)=0.523 sqrt(2/5)=0.632 sqrt(2/10)=0.447
+P4d sigma(l=2)/sigma(2..20)-1 = 0.9871%
+P5 n=0.000: I=8.6716 (paper 8.67) share f>1/T=0.15% (paper 0.1%) Omega_c<0.0205 (paper 0.021) hc(fc)<1.12e-11
+P5 n=0.667: I=1.0324 (paper 1.032) share f>1/T=1.42% (paper 1.4%) Omega_c<0.1724 (paper 0.17) hc(fc)<3.24e-11
+P5 n=1.000: I=0.5999 (paper 0.6) share f>1/T=2.67% (paper 2.7%) Omega_c<0.2967 (paper 0.3) hc(fc)<4.25e-11
+P5 n=1.800: I=0.2630 (paper 0.263) share f>1/T=8.03% (paper 8.0%) Omega_c<0.6767 (paper 0.68) hc(fc)<6.41e-11
+P5 n=2.400: I=0.1816 (paper 0.182) share f>1/T=15.76% (paper 15.8%) Omega_c<0.9801 (paper 0.98) hc(fc)<7.72e-11
+P5 n=3.000: I=0.1520 (paper 0.152) share f>1/T=29.98% (paper 30.0%) Omega_c<1.1712 (paper 1.2) hc(fc)<8.43e-11
+P6 NANOGrav-15 hc(fc)=4.759e-15 Omega(fc)=3.729e-09; DR3 bound/PTA=4.83e+07; Omega_PTA(5.85nHz)=2.396e-09; DR4 sigma/PTA=1.00e+05
