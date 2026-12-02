@@ -1,0 +1,50 @@
+"id": "x.chemistry.code-frozen-accident"
+"a":
+  "field": "chemistry"
+  "pattern": "Crick 1968 (title: 'The origin of the genetic code'; no abstract available to open). Knight et al. 1999 (abstract opened) describe the 'frozen accident' model: the genetic code might be a historical accident that was fixed in the last common ancestor of modern organisms."
+"b":
+  "field": "biology"
+  "pattern": "Rival: the assignments are largely historical accident, fixed once changes became too costly; chemistry and selection did not pick this particular table."
+"connection": "Knight et al. state that 'adaptive', 'historical' and 'chemical' arguments challenge the frozen-accident model and that these models are not mutually exclusive. The Crick paper was not opened; this card relies on Knight et al. for what the model says. A finding for one of the other forces would not strictly kill this rival, since they can combine; it would shrink it to the unexplained residue. Rival 4 of 4; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Evidence that the assignments of most amino acids are better explained by stereochemistry, biosynthetic relatedness or error minimisation than by chance (this would shrink the accident to a residue); or a code that can be changed freely without harm (the 'frozen' part would fail)."
+"sources":
+- "crick1968"
+- "knight1999"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Crick 1968 cited by title only; the model description is taken from Knight 1999."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "A code is fixed in the last common ancestor of modern organisms"
+  "to": "Further change is too costly, so the assignments stay frozen"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "knight1999"
+  - "crick1968"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.genetic-code-origin"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.genetic-code-origin"
+- "x.chemistry.code-stereochemical"
+- "x.chemistry.code-coevolution"
+- "x.chemistry.code-error-minimization"
+- "x.chemistry.code-frozen-accident"
+- "x.chemistry.genetic-code-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "One view says the code is mostly a historical accident that got locked in once every living thing depended on it."
+  "says": "Once the code was in use by an ancestor of all current life, changing it would have scrambled every protein, so it stayed. On this view the table is not the best possible or chemically forced, it is just what happened to be there."
+  "evidence": "A 1968 paper known only by its title, and a 1999 review that describes the idea, read as an abstract."
+  "result": "A published idea that the other three ideas challenge. The review says they can all be partly right."
+  "would_change_mind": "Evidence that chemistry, amino-acid history or error control explains most of the table, which would reduce the accident to what is left over."
+  "why_matters": "It is the default that the other three explanations have to beat, so it matters for what counts as a real explanation."
+  "written_by": "Chemist"

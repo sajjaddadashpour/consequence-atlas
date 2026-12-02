@@ -1,0 +1,58 @@
+id: x.hist.lba-collapse-causes-other
+a:
+  field: climate
+  pattern: 'Causes not yet given their own sourced card in this set, including ones nobody has proposed
+    yet. Named in the literature but not drafted: disease or plague, centre-periphery inequality, and
+    the arrival of iron (Knapp & Manning 2016).'
+b:
+  field: history
+  pattern: The Late Bronze Age collapse, or one regional collapse within it, may be explained by something
+    other than the named rivals (drought, earthquake storm, system collapse, invasion or changed warfare).
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.late-bronze-age-collapse (relation:
+  combinable). Required so that eliminating the named rivals cannot promote a survivor to ESTABLISHED
+  by elimination. It holds explanations named in passing by Knapp & Manning (2016) that have no card of
+  their own yet.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced explanation is written up as its own rival card with sources
+  and a breaks_if test; this residual branch still remains for whatever has not yet been proposed. Failure
+  of the named rivals does not kill this branch.
+sources:
+- knapp-manning2016-crisis-context
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Catch-all branch. Link type is omitted
+  because this card makes no link claim. It holds explanations named in passing by Knapp and Manning 2016
+  that have no card of their own yet, including disease or plague, centre-periphery inequality, and the
+  arrival of iron.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.late-bronze-age-collapse
+rival_role: other
+rivals:
+- x.hist.lba-collapse-causes
+- x.hist.lba-drought-climate
+- x.hist.lba-earthquake-storm
+- x.hist.lba-systems-collapse
+- x.hist.lba-invasion-warfare
+- x.hist.lba-collapse-causes-other
+plain:
+  summary: A placeholder for explanations of the Late Bronze Age collapse that are not on the list yet,
+    so the list cannot be mistaken for complete.
+  says: The Late Bronze Age collapse, or one regional collapse within it, may be explained by something
+    other than the named rivals of drought, an earthquake storm, system collapse, and invasion or changed
+    warfare. This card holds those leftover possibilities, including ones already named in passing but
+    not given their own sourced cards, and ones nobody has proposed yet.
+  evidence: No new historical claim is made here. Knapp and Manning 2016, whose abstract and introduction
+    were read, name disease or plague, centre-periphery inequality, and the arrival of iron among explanations
+    that are not drafted as rivals on this set.
+  result: Nothing is tested. The branch exists so that eliminating the named rivals cannot close the question
+    or promote a survivor.
+  would_change_mind: A new or previously unsourced explanation being written up as its own rival card,
+    with sources and a test that would break it. Even then this leftover branch remains for whatever has
+    not yet been proposed. Failure of the named rivals does not kill this branch.
+  why_matters: Every rival set on the atlas needs this leftover branch, so a list of named causes cannot
+    close by elimination.
+  written_by: Historian

@@ -1,0 +1,57 @@
+"id": "x.chemistry.phosphorus-cosmic-variability"
+"a":
+  "field": "chemistry"
+  "pattern": "Stellar phosphorus: Jacobson et al. 2014 (abstract opened) measured P in 13 metal-poor stars and note that P is one of the few light elements whose nucleosynthetic origin and chemical evolution were little known; their results support massive-star P yields needing to be increased by a factor of a few, and hypernovae as important early P producers. Caffau et al. 2011 (abstract opened) measured P in 20 disc stars: P/Fe rises toward lower metallicity like sulphur, with [P/S] roughly constant at 0.10 +/- 0.10, and they see no clear difference between stars with and without detected planets. Jacobson et al.'s introduction reports Caffau's [P/Fe] rising down to [Fe/H] about -1 with hints of a plateau near +0.2."
+"b":
+  "field": "biology"
+  "pattern": "Hypothesis: because phosphorus production is poorly constrained and tied to particular stellar channels, the P/Fe ratio, and so the phosphorus per unit of rocky planet, could vary between stellar populations by enough to gate where and when an origin of life is possible."
+"connection": "Speculative missing node. Chain: stellar nucleosynthesis of P -> P/Fe of a star's birth cloud -> phosphorus in its rocky planets -> phosphorus available to prebiotic chemistry. Each step after the first is unsupported by anything opened. Chemist's own caution, stated up front: the observed P/Fe rise quoted above is about +0.2 dex (about a factor 1.6) between disc and old stars, while the laboratory-to-nature phosphate gap in Toner and Catling 2020 is millions-fold (molar versus micromolar, abstract), so bulk P may be a minor gate compared with local geochemistry (calcium sequestration, carbonate). The card is posed so that a cheap check can kill it. No existing atlas card links nucleosynthesis of an individual biogenic element to planets: x.biology.element-ranks-sun-crust compares overall ranks only."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Cheap test, thresholds fixed before looking: using published stellar P abundances (Caffau 2011; Jacobson 2014) and a matching sample of another alpha-type element, compute the intrinsic star-to-star scatter in [P/Fe] at fixed [Fe/H] after removing the quoted measurement errors. The node is killed if that scatter is below 0.3 dex (a factor 2) , which is small next to the millions-fold phosphate supply gap; or if rocky-planet phosphorus is shown to be set by local geochemistry independent of the host star's P/Fe. Not run here."
+"sources":
+- "caffau2011"
+- "jacobson2014"
+- "toner-catling2020"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Speculative node, deliberately likely to fail its own test; the expected outcome from the quoted plateau (+0.2 dex) is a kill. Chemist's expectation, not a result. Sources: both stellar papers read as abstracts, Toner and Catling as abstract."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Nucleosynthesis of phosphorus (massive stars, hypernovae)"
+  "to": "P/Fe differs between stellar populations (measured trend with metallicity)"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "caffau2011"
+  - "jacobson2014"
+  "evidence_rung": 1
+- "from": "P/Fe differs between stellar populations (measured trend with metallicity)"
+  "to": "Rocky-planet phosphorus differs correspondingly"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "caffau2011"
+  "evidence_rung": 1
+  "contested": true
+- "from": "Rocky-planet phosphorus differs correspondingly"
+  "to": "Usable phosphorus for prebiotic chemistry differs enough to gate an origin of life"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "toner-catling2020"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.chemistry.prebiotic-phosphorus"
+- "x.biology.element-ranks-sun-crust"
+"plain":
+  "summary": "A guess that stars differ so much in phosphorus that some planets start with too little for life; the numbers we have already suggest the effect is small."
+  "says": "Phosphorus is needed by all known life, and astronomers only recently learned how to measure it in stars. This card guesses that where and when phosphorus-rich planets can form depends on the star's make-up. It comes with a cheap check, and it is likely to fail it."
+  "evidence": "Stellar measurements in two papers (2011, 2014), read as abstracts, and one geochemistry paper (2020, abstract). Nothing opened links a star's phosphorus to a planet's."
+  "result": "Nothing tested. The measured rise in phosphorus relative to iron is small (about a factor 1.6) compared with the huge phosphate supply gap in nature."
+  "would_change_mind": "Star-to-star scatter in phosphorus below a factor of 2 at the same iron content, or evidence that a planet's usable phosphorus is set by local rock chemistry, not by its star."
+  "why_matters": "If it survived, phosphorus would become a map of where life can start; if it fails, it points the phosphorus question firmly at planetary chemistry."
+  "written_by": "Chemist"

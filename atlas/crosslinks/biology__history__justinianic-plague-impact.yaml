@@ -1,0 +1,69 @@
+id: x.hist.justinianic-plague-impact
+a:
+  field: biology
+  pattern: 'Biology and climate: Yersinia pestis caused the Justinianic Plague, c. 541-750 CE, in the
+    same period as the Late Antique Little Ice Age cooling (see x.hist.lalia-536).'
+b:
+  field: history
+  pattern: 'History: Was the plague a primary cause of a demographic and political break in the eastern
+    Mediterranean c. 541–750, meaning a clear post-541 break in the dated series the sources use (papyri,
+    legislation, coinage, inscriptions, pollen, burials) that other factors don''t account for?'
+connection: 'Open-question parent for the size of the Justinianic Plague''s effect. Dividing question:
+  Was the plague a primary cause of a demographic and political break in the eastern Mediterranean c.
+  541–750, meaning a clear post-541 break in the dated series the sources use (papyri, legislation, coinage,
+  inscriptions, pollen, burials) that other factors don''t account for? Maximalist answers yes. Limited
+  answers no, and finds no major plague effect in the dated series examined (Mordechai et al. 2019). ''Other'':
+  plague real and significant but not primary, or the answer differs by region. The three answers are
+  disjoint by construction, so the relation is exclusive. The pathogen itself is on a separate ESTABLISHED
+  card, x.hist.justinianic-plague-pathogen, which both rivals accept. Because the set is exclusive, no
+  member may be ESTABLISHED, and no member may be promoted by the failure of the other.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A quantitative demographic reconstruction with independent, dated evidence (for example mass
+  graves, settlement series or pollen) settles the size of the mortality for several regions; the question
+  is closed only for the regions covered.
+sources:
+- mordechai2019-justinianic-inconsequential
+- harper2017-fate-of-rome
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. Open-question parent. Link type
+  is omitted because this card does not assert a link. Dividing question and ''other'' scope added 2026-12-01
+  on Historian''s authorised wording, after Mathematician and Philosopher review, so the exclusive set
+  is disjoint by construction. The pathogen itself is on a separate card, x.hist.justinianic-plague-pathogen.
+  Related to x.hist.lalia-536.'
+evidence_rung: 1
+model_exists: false
+relation: exclusive
+rival_set: q.hist.justinianic-plague-impact
+rival_role: question
+rivals:
+- x.hist.justinianic-plague-impact
+- x.hist.justinianic-plague-maximalist
+- x.hist.justinianic-plague-limited
+- x.hist.justinianic-plague-impact-other
+related:
+- x.hist.lalia-536
+- x.hist.justinianic-plague-pathogen
+plain:
+  summary: A plague caused by the same species of germ as the Black Death hit the Mediterranean world
+    from about 541 CE, and historians disagree about how deadly it was.
+  says: 'This card does not pick a side. Dividing question: Was the plague a primary cause of a demographic
+    and political break in the eastern Mediterranean c. 541–750, meaning a clear post-541 break in the
+    dated series the sources use (papyri, legislation, coinage, inscriptions, pollen, burials) that other
+    factors don''t account for? Maximalist answers yes. Limited answers no, and finds no major plague
+    effect in the dated series examined. ''Other'': plague real and significant but not primary, or the
+    answer differs by region.'
+  evidence: The card uses the abstract of Mordechai et al. 2019 and the publisher's description of Harper
+    2017; Harper's book itself was not opened. The related cooling card is x.hist.lalia-536. The related
+    measurement card is x.hist.justinianic-plague-pathogen.
+  result: 'No size of effect is chosen here. The named rivals answer the dividing question yes (maximalist)
+    or no, with no major plague effect in the dated series examined (limited). ''Other'': plague real and
+    significant but not primary, or the answer differs by region.'
+  would_change_mind: A quantitative population reconstruction, using independent dated evidence such as
+    mass graves, settlement series or pollen, that decides the size of the mortality for several regions.
+    The question would then be closed only for the regions covered.
+  why_matters: It is the parent for a missing plague-and-empire cluster, and it is linked to the already
+    published Late Antique Little Ice Age card.
+  written_by: Historian

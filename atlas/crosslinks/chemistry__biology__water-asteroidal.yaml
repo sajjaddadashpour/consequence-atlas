@@ -1,0 +1,56 @@
+"id": "x.chemistry.water-asteroidal"
+"a":
+  "field": "chemistry"
+  "pattern": "Alexander et al. 2012 (Crossref holds the journal's summary of the paper, not the paper's own abstract): water in primitive meteorites is less deuterium-rich than that in comets and Saturn's moon Enceladus, so the parent bodies of primitive meteorites cannot have formed in the same region as comets, and comets were not the principal source of Earth's water. Morbidelli et al. 2000 (abstract opened): the bulk of Earth's water was carried by a few planetary embryos formed in the outer asteroid belt, and Earth's water had essentially the D/H of water condensed in the outer asteroid belt, in agreement with the D/H of the ocean being close to that of carbonaceous chondrite water inclusions."
+"b":
+  "field": "biology"
+  "pattern": "Rival: most of Earth's water came from carbonaceous-type material (asteroids and embryos) from the outer asteroid belt."
+"connection": "Both sources are model-and-measurement arguments about isotope matches and dynamics. The Alexander text used here is the journal's summary, so details of their method are not claimed. Counter-reading in the set: Piani et al. 2020 (x.chemistry.water-enstatite-inner) argue an inner-solar-system source can also match. Rival 1 of 3; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Isotope or dynamical results showing carbonaceous material cannot supply the observed D/H together with Earth's other volatile isotopes; or showing the delivery cannot be timed to match Earth's growth."
+"sources":
+- "alexander2012"
+- "morbidelli2000"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Alexander 2012: only the journal's editorial summary was available, so claims are limited to that summary."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "D/H of carbonaceous-chondrite water inclusions (1.4 x 10^-4) close to the oceans"
+  "to": "Carbonaceous material is a fingerprint match for Earth's water"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "morbidelli2000"
+  - "alexander2012"
+  "evidence_rung": 1
+- "from": "Carbonaceous material is a fingerprint match for Earth's water"
+  "to": "Most of Earth's water delivered by such material"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "morbidelli2000"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.earth-water-source"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.earth-water-source"
+- "x.chemistry.water-asteroidal"
+- "x.chemistry.water-enstatite-inner"
+- "x.chemistry.water-cometary"
+- "x.chemistry.earth-water-source-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Most of Earth's water may have come from rocky asteroids from the outer asteroid belt, because their water carries the same heavy-hydrogen fingerprint as the oceans."
+  "says": "Water locked into one kind of primitive meteorite has about the same share of heavy hydrogen as Earth's oceans, and computer models of the early solar system show large rocky bodies from the outer asteroid belt could have hit Earth and delivered the bulk of its water."
+  "evidence": "A 2012 measurement study (only the journal's summary was opened) and a 2000 modelling paper (abstract read)."
+  "result": "The fingerprint matches and a delivery path exists in the models. It is a hypothesis; another study argues for a different source."
+  "would_change_mind": "Isotope results showing that this material cannot match Earth's volatiles, or models in which the delivery timing does not work."
+  "why_matters": "It is the leading answer for where Earth's water came from, and so for where the liquid for life came from."
+  "written_by": "Chemist"

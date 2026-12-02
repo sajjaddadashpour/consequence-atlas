@@ -1,0 +1,91 @@
+id: x.hist.lba-earthquake-storm
+a:
+  field: physics
+  pattern: 'Geophysics: 20th-century seismic data show the Aegean and eastern Mediterranean are criss-crossed
+    by major faults, with frequent magnitude 6.5+ earthquakes that often occur in groups (''storms'')
+    in which one quake is followed days to years later by others on the weakened fault (Nur & Cline 2000).'
+b:
+  field: history
+  pattern: 'History: many Late Bronze Age sites were destroyed within about 1225-1175 BCE. Nur & Cline
+    overlay Drews''s map of destroyed sites on the 20th-century high-shaking zones and find that virtually
+    all the sites lie inside them.'
+connection: 'Fault stress transfer -> a sequence of large earthquakes over about 50 years -> destruction
+  of many sites -> interaction with the other forces at work c. 1200 BCE (Nur & Cline 2000). The authors
+  say ''the evidence is not conclusive''. The overlay compares modern shaking zones with ancient destruction
+  sites; it does not date an ancient earthquake. Cline (2014, chapter 5) judges earthquakes unlikely to
+  have been enough alone for a complete collapse, since some sites were reoccupied. Bound and mechanism
+  named: Nur and Cline note that magnitude 6.5 earthquakes are enough to destroy buildings, and that stress
+  transfer along a fault can trigger a sequence of such quakes (an ''earthquake storm''). That bound limits
+  what buildings in the high-shaking zones could withstand; it does not by itself show that a storm caused
+  the collapse.'
+label: CONJECTURE
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: Archaeoseismic evidence (collapsed walls, offset structures, liquefaction) at the destroyed
+  sites dates to different centuries, or shows human damage such as burning and weapons with no seismic
+  signature; or the destruction horizons turn out to be spread over far longer than a storm could last;
+  or the high-shaking overlay is shown to match any random set of sites in the region.
+sources:
+- nur-cline2000-poseidons-horses
+- cline2014-1177bc
+status: contested
+proposed_by: historian
+steps:
+- from: 20th-century seismic record
+  to: earthquake storms occur in the region
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - nur-cline2000-poseidons-horses
+- from: earthquake storms occur in the region
+  to: an earthquake storm c. 1225-1175 BCE
+  label: CONJECTURE
+  evidence_rung: 1
+  sources:
+  - nur-cline2000-poseidons-horses
+- from: an earthquake storm c. 1225-1175 BCE
+  to: destruction of Late Bronze Age sites, interacting with other forces
+  label: CONJECTURE
+  evidence_rung: 1
+  sources:
+  - nur-cline2000-poseidons-horses
+  - cline2014-1177bc
+notes: 'Drafted 2026-12-01 (America/Regina) by Historian, local only. The abstract and introduction of
+  Nur and Cline 2000 were read, and Cline 2014''s prologue and chapter 5 as excerpted. Link type is constrains,
+  not causes: the authors say a storm may have interacted with other forces and call the evidence not
+  conclusive.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.late-bronze-age-collapse
+rival_role: rival
+rivals:
+- x.hist.lba-collapse-causes
+- x.hist.lba-drought-climate
+- x.hist.lba-earthquake-storm
+- x.hist.lba-systems-collapse
+- x.hist.lba-invasion-warfare
+- x.hist.lba-collapse-causes-other
+plain:
+  summary: Earthquakes in this region often come in clusters, and most destroyed Late Bronze Age cities
+    sit in today's high-shaking zones, but the authors themselves call the evidence not conclusive.
+  says: Twentieth-century seismic records show that large earthquakes in the Aegean and eastern Mediterranean
+    often come in groups, and that a shock of magnitude 6.5 is enough to destroy buildings. Nur and Cline
+    overlay a map of Late Bronze Age destruction sites on those high-shaking zones and find that almost
+    all the sites lie inside them. They suggest an earthquake storm around 1225-1175 BCE may have interacted
+    with other forces, and they say the evidence is not conclusive.
+  evidence: The card uses the abstract and introduction of Nur and Cline 2000, and Cline 2014's prologue
+    and chapter 5 as excerpted. The overlay compares modern shaking zones with ancient destruction sites;
+    it does not date an ancient earthquake. Cline judges earthquakes unlikely to have been enough alone
+    for a complete collapse, since some sites were reoccupied.
+  result: The physical possibility of earthquake storms in the region is well attested in the modern record.
+    Whether such a storm happened around 1225-1175 BCE, and how much it contributed to the destructions,
+    is still an open guess.
+  would_change_mind: Archaeological signs of earthquakes at the destroyed sites dating to different centuries,
+    or showing only human damage such as burning and weapons; or the destructions turning out to be spread
+    over far longer than a storm could last; or the high-shaking overlay matching any random set of sites
+    in the region.
+  why_matters: It keeps a physical constraint on the Late Bronze Age collapse in view without treating
+    earthquakes as the whole cause.
+  written_by: Historian

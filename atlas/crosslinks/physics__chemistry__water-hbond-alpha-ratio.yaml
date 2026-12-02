@@ -1,0 +1,57 @@
+"id": "x.chemistry.water-hbond-alpha-ratio"
+"a":
+  "field": "physics"
+  "pattern": "The atlas's water link (l.s06.water) covers only the O-H bond: at 7 times the fine-structure constant the O-H bond weakens by about 7 kcal/mol (Adams 2019 benchmark; independent rerun gave -7.07 kcal/mol). Its second test, the ratio of hydrogen-bond strength to O-H strength through 10 times alpha, is recorded there as not testable yet for compute budget. With the proton mass fixed the Rydberg energy goes as alpha^2 beta (x.chemistry.alpha-beta-scalings)."
+"b":
+  "field": "chemistry"
+  "pattern": "Water's anomalies are described by a temperature-dependent balance between a high-density and a low-density liquid structure, favoured by entropy and by enthalpy respectively (Gallo et al. 2016, abstract). Hypothesis: that balance depends on the hydrogen-bond energy relative to thermal energy, so a change in alpha would move the anomalies even where the O-H bond itself barely changes."
+"connection": "Speculative missing node. Two separate prongs. Prong 1 (relative): if the hydrogen-bond energy and the O-H bond energy respond differently to alpha (relativistic terms grow roughly as (Z alpha)^2, and Z = 8 for oxygen), the structure of the liquid changes even when the bond energy shifts by only ~10%. Prong 2 (absolute): in the non-relativistic limit all molecular energies scale together as alpha^2 beta, but the thermal energy of a planet's surface does not follow, so water's liquid range would slide in temperature unless planetary temperatures move with it; whether they do is not derived here and no opened source addresses it. Neither prong has a card. The atlas result l.s06.water would still PASS (it tests only the O-H bond) while the anomalies could change."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Prong 1: a converged relativistic calculation (for example X2C Hamiltonian with the speed of light scaled so alpha is 1, 3, 7 and 10 times its value) finds that the water-dimer hydrogen-bond energy divided by the O-H dissociation energy changes by less than 1 percent between alpha x 1 and alpha x 10; then the two energies move together and prong 1 adds nothing to l.s06.water. Cheap test: this is the 'P2' test the atlas recorded as not testable yet at full accuracy; a screening version at lower level of theory is cheaper but is a screen, not a result. Prong 2 breaks if planetary surface temperatures are shown to track alpha^2 beta in the same way. Not run here."
+"sources":
+- "adams2019"
+- "king2010"
+- "gallo2016"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Speculative node. Atlas-internal numbers (7 kcal/mol, P1 -7.07, P2 not testable) are quoted from the l.s06.water link notes on main a2bce5c; King 2010 is cited as the underlying benchmark source, via Adams 2019 (King not opened)."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Fine-structure constant alpha"
+  "to": "O-H bond energy shifts (about 7 kcal/mol at 7 times alpha)"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "adams2019"
+  - "king2010"
+  "evidence_rung": 1
+- "from": "O-H bond energy shifts (about 7 kcal/mol at 7 times alpha)"
+  "to": "Water's anomalies depend on the hydrogen-bond to thermal energy balance"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "gallo2016"
+  "evidence_rung": 1
+- "from": "Water's anomalies depend on the hydrogen-bond to thermal energy balance"
+  "to": "Water's anomaly structure and liquid range shift even if l.s06.water passes"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "adams2019"
+  - "gallo2016"
+  "evidence_rung": 1
+  "contested": true
+"related":
+- "x.chemistry.alpha-beta-scalings"
+- "x.chemistry.life-solvent-and-backbone"
+"plain":
+  "summary": "A guess that water's odd behaviour depends on how hydrogen bonds compare with thermal energy, so changing the fine-structure constant could change it even where a single O-H bond barely moves."
+  "says": "The atlas checks only how strongly water's O-H bond holds if the strength of electric forces were different. But water's odd behaviour, like ice floating, comes from a balance between weak links between molecules and heat. This card asks whether those links change differently from the O-H bond when the constant changes."
+  "evidence": "No test yet. It combines an atlas result on the O-H bond, a 2016 review of water's behaviour (abstract read) and a standard scaling of energies with the constant. The key calculation was recorded as too expensive and has not been run."
+  "result": "Nothing is shown. It is a hypothesis with a stated way to check it."
+  "would_change_mind": "A careful calculation finding the weak-link energy and the O-H energy move together to within 1 percent, which would remove the first prong, or a showing that planetary temperatures scale the same way, which would remove the second."
+  "why_matters": "It marks a possible gap in the atlas's water link: that link could pass while the thing that makes water useful as a solvent changes."
+  "written_by": "Chemist"

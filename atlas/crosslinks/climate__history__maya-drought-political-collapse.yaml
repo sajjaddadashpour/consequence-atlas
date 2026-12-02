@@ -1,0 +1,87 @@
+id: x.hist.maya-drought-political-collapse
+a:
+  field: climate
+  pattern: 'Climate: a drying trend c. 660-1000 CE in the Yok Balum Cave record, with an extended drought
+    c. 1020-1100 CE (Kennett et al. 2012); an extended dry period in the Cariaco titanium record with
+    multiyear droughts centred near 810, 860 and 910 CE (Haug et al. 2003).'
+b:
+  field: history
+  pattern: 'History: Kennett et al. compare their record with events compiled from dated stone monuments
+    and propose that high rainfall c. 440-660 CE favoured population expansion, and that the drying that
+    followed triggered balkanisation of polities, increased warfare and asynchronous disintegration, with
+    population collapse during the c. 1020-1100 CE drought.'
+connection: 'Falling rainfall -> agricultural and water stress -> political fragmentation and warfare
+  -> disintegration of polities (Kennett et al. 2012). Haug et al. (2003) word it more weakly: a century-scale
+  decline in rainfall strained resources, then abrupt droughts added to the social stresses that led to
+  the Maya demise. The comparison uses dated monuments as the history side, so it is correlational timing,
+  not an experiment.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Polity disintegration dates in the monument record show no tendency to follow the dry intervals,
+  or an independent speleothem record from elsewhere in the Maya lowlands disagrees with Yok Balum on
+  timing; or the dated monuments are shown to be a biased sample of political activity.
+sources:
+- kennett2012-maya-yok-balum
+- haug2003-maya-cariaco
+status: contested
+proposed_by: historian
+steps:
+- from: rainfall proxy records
+  to: drying trend and droughts c. 660-1100 CE
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - kennett2012-maya-yok-balum
+  - haug2003-maya-cariaco
+- from: drying trend and droughts c. 660-1100 CE
+  to: agricultural and water stress
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - haug2003-maya-cariaco
+  - kennett2012-maya-yok-balum
+- from: agricultural and water stress
+  to: political fragmentation, warfare and polity disintegration
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - kennett2012-maya-yok-balum
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Abstracts of Kennett et al. 2012
+  and Haug et al. 2003 were read. Link type is causes because Kennett et al. argue that the drying triggered
+  balkanisation, warfare and the disintegration of polities. Haug et al. 2003 word it more weakly, as
+  strain that contributed to the demise.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.maya-terminal-classic-decline
+rival_role: rival
+rivals:
+- x.hist.maya-terminal-classic-decline
+- x.hist.maya-drought-political-collapse
+- x.hist.maya-decline-other
+related:
+- x.hist.maya-drought-proxy-records
+plain:
+  summary: Two climate records show the Maya region drying in the centuries before the cities failed;
+    Kennett and colleagues argue that the drying set off fighting and the breakup of kingdoms.
+  says: A cave record from Belize shows a drying trend around 660 to 1000 CE and an extended drought around
+    1020 to 1100 CE. A sea-floor record from the Cariaco Basin shows an extended dry period with sharper
+    droughts centred near 810, 860 and 910 CE. Kennett and colleagues compare the Belize record with dated
+    stone monuments and argue that the later drying triggered the breakup of polities, more warfare, and
+    then population loss in the last drought. Haug and colleagues say a long decline in rainfall strained
+    resources, which abrupt droughts then added to.
+  evidence: The card uses the abstracts of Kennett et al. 2012 and Haug et al. 2003. The comparison uses
+    dated monuments as the history side, so it is a matter of timing, not an experiment. The two records
+    come from different places (Belize and the southern Caribbean) and use different proxies. Only the
+    abstracts were read.
+  result: The drying in the two records is treated as a measured fact on the first step. The steps from
+    drying to agricultural stress, and from that stress to political breakup, remain disputed.
+  would_change_mind: Polity-breakup dates in the monument record showing no tendency to follow the dry
+    intervals; or an independent cave record from elsewhere in the Maya lowlands disagreeing with the
+    Belize record on timing; or the dated monuments being shown to be a biased sample of political activity.
+  why_matters: It is the climate-cause rival in the Maya set, and it should be read next to the measurement-only
+    proxy card so the records are not mistaken for a completed causal story.
+  written_by: Historian

@@ -1,0 +1,82 @@
+id: x.hist.plague-asian-reintroduction
+a:
+  field: climate
+  pattern: 'Climate: 15 annually resolved tree-ring records from Europe and Asia show climate fluctuations
+    that preceded regional plague epidemics, with a delay of 15 +/- 1 years (Schmid et al. 2015).'
+b:
+  field: history
+  pattern: 'History: 7,711 georeferenced historical plague outbreaks in Europe, 1347 to the early 19th
+    century. The authors find repeated climate-driven reintroductions of Yersinia pestis into European
+    harbours from Asian reservoirs and no support for permanent plague reservoirs in medieval Europe.'
+connection: Climate fluctuation in Asian plague reservoirs -> changes in the reservoir rodent populations
+  -> reintroduction of the bacterium into European harbours after about 15 years -> outbreaks (Schmid
+  et al. 2015). The result is a statistical lag between tree-ring climate and mapped outbreaks, not a
+  direct observation of reintroduction. The authors contrast it with the usual reading of a single introduction
+  followed by establishment in European rodents. Spyrou et al. (2019) report genomic diversification that
+  may fit a reservoir in or near Europe, so the two readings are in tension.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Ancient pathogen genomes from the outbreaks that the lag model assigns to reintroduction show
+  descent from a European lineage already present, with no new Asian-related lineage; or the 15-year lag
+  disappears when different tree-ring networks or outbreak-date sets are used; or outbreak records are
+  shown to be too biased in coverage to support the lag.
+sources:
+- schmid2015-plague-climate
+- spyrou2019-plague-phylogeography
+status: contested
+proposed_by: historian
+steps:
+- from: Asian and European tree-ring climate records
+  to: climate anomalies preceding European outbreaks by 15 +/- 1 years
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - schmid2015-plague-climate
+- from: climate anomalies preceding European outbreaks by 15 +/- 1 years
+  to: repeated reintroduction of Y. pestis from Asian reservoirs
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - schmid2015-plague-climate
+  - spyrou2019-plague-phylogeography
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Abstracts of Schmid et al. 2015 and
+  Spyrou et al. 2019 were read. Link type is causes because Schmid et al. argue repeated climate-driven
+  reintroductions of the plague bacterium into European harbours from Asian reservoirs. The evidence is
+  a statistical lag, not a direct observation of reintroduction.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.plague-recurrence-source
+rival_role: rival
+rivals:
+- x.hist.plague-recurrence-source
+- x.hist.plague-asian-reintroduction
+- x.hist.plague-european-reservoirs
+- x.hist.plague-recurrence-source-other
+related:
+- x.hist.black-death-issyk-kul-1338
+plain:
+  summary: Tree-ring climate records and 7711 mapped plague outbreaks suggest that European waves tended
+    to follow climate swings in Asia by about 15 years; the authors read that as repeated arrivals from
+    Asia.
+  says: Schmid and colleagues compared 15 yearly tree-ring records from Europe and Asia with 7711 mapped
+    historical plague outbreaks, from 1347 to the early 19th century. They report that climate fluctuations
+    preceded regional epidemics with a delay of 15 plus or minus 1 years, and they argue for repeated
+    climate-driven reintroductions of the plague bacterium into European harbours from reservoirs in Asia,
+    with no support for permanent plague reservoirs in medieval Europe.
+  evidence: The causal reading comes from the abstract of Schmid et al. 2015. The result is a statistical
+    lag between tree-ring climate and mapped outbreaks, not a direct observation of reintroduction. Spyrou
+    et al. 2019, whose abstract was also read, report genomic diversification after the Black Death that
+    may fit a reservoir in or near Europe, so the two readings are in tension.
+  result: The authors of the 2015 paper read the lag as climate-driven reintroduction from Asia. That
+    reading is disputed by later genomic work, and it has not been directly observed.
+  would_change_mind: Ancient plague genomes from the outbreaks that the lag model assigns to reintroduction
+    showing descent from a European lineage already present, with no new Asia-related lineage; or the
+    15-year lag disappearing when different tree-ring networks or outbreak dates are used; or the outbreak
+    records being too uneven in coverage to support the lag.
+  why_matters: It is the climate-cause rival for where later plague waves came from, and a test of how
+    far a timed lag can be read as a cause.
+  written_by: Historian

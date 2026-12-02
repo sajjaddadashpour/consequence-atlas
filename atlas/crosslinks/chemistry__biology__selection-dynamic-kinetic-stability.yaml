@@ -1,0 +1,49 @@
+"id": "x.chemistry.selection-dynamic-kinetic-stability"
+"a":
+  "field": "chemistry"
+  "pattern": "Pross and Pascal 2013 (abstract opened) propose that 'all stable (persistent) replicating systems will tend to evolve over time towards systems of greater stability', where the stability is dynamic kinetic stability, distinct from thermodynamic stability, and is generally enhanced by increasing complexification."
+"b":
+  "field": "biology"
+  "pattern": "Rival: selection starts as soon as chemical systems persist by replicating, and the chemistry-biology boundary is this kind of stability, not a threshold in complexity or a particular polymer."
+"connection": "The authors present this as the principle governing the emergence of life. The abstract states the principle and what follows; it reports no experiment or test. Chemist's reading, not the authors': stated for replicating systems, the principle may amount to natural selection restated, in which case its new content lies in applying it to non-living chemistry. Rival 3 of 3; relation combinable."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "A system of persistent replicators is shown under sustained selection to evolve towards lower dynamic kinetic stability; or the principle is shown to reduce to natural selection with no added prediction about chemistry."
+"sources":
+- "pross-pascal2013"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Label CONJECTURE: a stated principle with no test in the opened source. The 'restatement of selection' worry is Chemist's, flagged as such, and is not in Pross and Pascal."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Persistent replicating chemical systems"
+  "to": "Systems tend to evolve towards greater dynamic kinetic stability"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "pross-pascal2013"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.selection-onset"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.selection-onset"
+- "x.chemistry.selection-autocatalytic-sets"
+- "x.chemistry.selection-compositional-gard"
+- "x.chemistry.selection-dynamic-kinetic-stability"
+- "x.chemistry.selection-onset-other"
+"related":
+- "x.biology.origin-of-life"
+- "x.biology.origin-metabolism-first"
+- "x.biology.ribozyme-error-threshold"
+"plain":
+  "summary": "One proposal says that what separates life from other chemistry is a special kind of staying power, dynamic kinetic stability, that replicating systems tend to increase."
+  "says": "Some things last because they are stable, like a rock. Others last because they keep making copies of themselves, which is a different kind of staying power. The proposal says systems of the second kind tend to become better at it over time, and that this is the real dividing line between chemistry and biology."
+  "evidence": "One 2013 essay, read as an abstract. It states a principle and reports no test."
+  "result": "Nothing has been tested. The card flags that for copying systems the idea may just restate natural selection."
+  "would_change_mind": "A copying system shown to drift toward less staying power under selection, or an argument that the idea adds nothing beyond natural selection."
+  "why_matters": "It tries to say in one principle where chemistry stops and biology starts, which the atlas needs but does not yet have."
+  "written_by": "Chemist"

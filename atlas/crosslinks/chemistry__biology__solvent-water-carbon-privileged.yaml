@@ -1,0 +1,57 @@
+"id": "x.chemistry.solvent-water-carbon-privileged"
+"a":
+  "field": "chemistry"
+  "pattern": "Pace 2001 (excerpts opened): carbon, unlike silicon, can readily form bonds with many other atoms and double or triple bonds that capture and delocalise electronic energy; silicon interacts with only a few atoms and its large molecules are 'monotonous'; organic reactions, unlike silicon-based ones, are 'broadly amenable to aqueous conditions', and water is likely the milieu for life anywhere. Gallo et al. 2016 (abstract opened) call water a prerequisite for life."
+"b":
+  "field": "biology"
+  "pattern": "Rival: life anywhere will be built on carbon chemistry in a water-like liquid, because the alternatives do not give enough chemical variety or specificity."
+"connection": "Pace's argument is a chemistry argument from the properties of carbon and silicon plus the fact that only carbon and silicon are known to form backbones large enough to carry biological information. It is a prediction about unseen life, not a measurement. Ball 2017 (abstract) cautions that the claim holds for Earth 'as far as we know' and that its cosmic reach is 'not clear'. 'Privileged' here means best-suited or most likely, not the only possible chemistry, as defined on the question card. Rival 1 of 2; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"link_type": "constrains"
+"breaks_if": "A second form of life with a different backbone or liquid; or chemistry showing a silicon (or other) polymer in some liquid can carry information and catalyse with specificity as carbon polymers do."
+"sources":
+- "pace2001"
+- "gallo2016"
+- "ball2017"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Pace 2001 read from PNAS page excerpts (the paper has no abstract record in Crossref or Europe PMC). Both steps are published arguments, hence MAINSTREAM-HYPOTHESIS."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Carbon: many bond partners and multiple bonds; silicon: few partners (Pace 2001)"
+  "to": "Carbon polymers are far more varied and specific than silicon ones"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "pace2001"
+  "evidence_rung": 1
+- "from": "Carbon polymers are far more varied and specific than silicon ones"
+  "to": "Life anywhere is likely to be carbon-based in a water-like liquid"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "pace2001"
+  - "gallo2016"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.life-solvent-and-backbone"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.life-solvent-and-backbone"
+- "x.chemistry.solvent-water-carbon-privileged"
+- "x.chemistry.solvent-alternatives-possible"
+- "x.chemistry.solvent-backbone-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "One argument says life anywhere will use carbon and water, because carbon is far more versatile than silicon and organic chemistry works in water."
+  "says": "Carbon can make long, varied molecules and bond with many other atoms, so it can carry information and drive many reactions. Silicon bonds with fewer partners. Organic chemistry works broadly in water, the argument goes, and water is likely the liquid for life anywhere, so life elsewhere is likely to look like ours in these respects."
+  "evidence": "A 2001 essay by Pace read from excerpts, and a 2016 review of water's properties read as an abstract. It is reasoning about chemistry, not an observation of other life."
+  "result": "It is a published prediction. A 2017 water review says the claim holds on Earth as far as anyone has seen, but it is not clear it must hold across the cosmos."
+  "would_change_mind": "A second form of life using a different liquid or backbone, or chemistry showing another polymer in another liquid can do the job."
+  "why_matters": "It is the standard answer behind the search for life elsewhere, and it is a claim about a limit that chemistry puts on biology."
+  "written_by": "Chemist"

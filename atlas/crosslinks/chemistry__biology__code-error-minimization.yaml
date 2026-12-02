@@ -1,0 +1,55 @@
+"id": "x.chemistry.code-error-minimization"
+"a":
+  "field": "chemistry"
+  "pattern": "Freeland and Hurst 1998 (abstract opened): erroneous codons are mostly synonymous or code for amino acids of similar chemical properties; with weightings for transition and transversion bias and for translation biases, only 1 in every million random alternative codes generated is more efficient than the natural code."
+"b":
+  "field": "biology"
+  "pattern": "Rival: the code was shaped by selection to limit the damage of copying and reading errors."
+"connection": "The authors conclude the natural code 'is extremely efficient at minimizing the effects of errors' and that its structure 'reflects biases in these errors, as might be expected were the code the product of selection'. The 1-in-a-million figure depends on their error-weighting model; the selection inference is theirs ('as might be expected'), not a direct observation. Rival 3 of 4; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "A different, equally defensible error-weighting model puts the natural code near the middle of the random distribution; or a mechanism that yields error-tolerant codes without selection (for example from stereochemistry or biosynthetic relatedness) accounts for the same efficiency."
+"sources":
+- "freeland-hurst1998"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Single paper abstract. The statistical result is conditional on the weighting model; the selection reading is the authors' inference."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Natural code compared with random alternative codes under weighted error models"
+  "to": "Natural code is far more error-tolerant than almost all alternatives (about 1 in a million as good or better)"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "freeland-hurst1998"
+  "evidence_rung": 1
+- "from": "Natural code is far more error-tolerant than almost all alternatives (about 1 in a million as good or better)"
+  "to": "Selection for error tolerance shaped the code"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "freeland-hurst1998"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.genetic-code-origin"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.genetic-code-origin"
+- "x.chemistry.code-stereochemical"
+- "x.chemistry.code-coevolution"
+- "x.chemistry.code-error-minimization"
+- "x.chemistry.code-frozen-accident"
+- "x.chemistry.genetic-code-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "The genetic code is unusually good at making mistakes harmless; this is a statistical fact under the authors' model, and they read it as a sign of selection."
+  "says": "If a single letter is misread, the code mostly still gives the same amino acid or a chemically similar one. Out of a million random alternative codes, only about one did better under the authors' model. They suggest that selection shaped the code to reduce the cost of errors."
+  "evidence": "A 1998 statistical analysis, read as an abstract. The result depends on how errors are weighted in their model."
+  "result": "The code looks very efficient under that model. Whether selection, rather than chemistry or history, made it so is the authors' inference."
+  "would_change_mind": "A different reasonable error model that puts the real code in the middle of the pack, or another process that produces the same pattern without selection."
+  "why_matters": "It is the 'selection acted on chemistry' view of the code and shows the atlas how a chemistry-to-biology link can rest on a statistic."
+  "written_by": "Chemist"

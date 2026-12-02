@@ -1,0 +1,60 @@
+id: x.hist.plague-recurrence-source
+a:
+  field: climate
+  pattern: 'Climate and ecology: the Black Death reached Mediterranean ports in 1347 CE and plague then
+    returned to Europe repeatedly until the early 19th century (Schmid et al. 2015).'
+b:
+  field: history
+  pattern: 'History and biology: where did the later outbreaks come from, new introductions from Asia
+    or persistence in reservoirs inside or near Europe? Both readings use the same documented outbreaks,
+    1347 to the early 19th century.'
+connection: 'Open-question parent for the source of repeated plague outbreaks in Europe, c. 1347-1800s.
+  Named rivals: x.hist.plague-asian-reintroduction (Schmid et al. 2015) and x.hist.plague-european-reservoirs
+  (Spyrou et al. 2019). Relation is combinable: some outbreaks may have come from outside and others from
+  nearby reservoirs. The catch-all is x.hist.plague-recurrence-source-other. The question card does not
+  pick a side.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A genomic and documentary synthesis assigns every post-1350 European outbreak to one origin
+  with dated lineage evidence, and the rival cards' own tests all fail without the winner relying on elimination.
+  Closing the question by ruling out one named rival is not allowed while the other branch remains.
+sources:
+- schmid2015-plague-climate
+- spyrou2019-plague-phylogeography
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-01 (America/Regina) by Historian, local only. Open-question parent. Link type is
+  omitted because this card does not assert a link. Abstracts of Schmid et al. 2015 and Spyrou et al.
+  2019 were read. The related measurement card x.hist.black-death-issyk-kul-1338 records plague DNA from
+  cemeteries dated 1338-1339 in Central Asia.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.plague-recurrence-source
+rival_role: question
+rivals:
+- x.hist.plague-recurrence-source
+- x.hist.plague-asian-reintroduction
+- x.hist.plague-european-reservoirs
+- x.hist.plague-recurrence-source-other
+related:
+- x.hist.black-death-issyk-kul-1338
+plain:
+  summary: After the Black Death in 1347, plague returned to Europe for centuries. Researchers disagree
+    whether each wave was a fresh arrival from Asia or came from animals closer to home.
+  says: The Black Death reached Mediterranean ports in 1347 CE, and plague then returned to Europe repeatedly
+    until the early 19th century. This card does not pick an origin for those later waves. Some may have
+    come from outside Europe and others from reservoirs nearby, so the two named readings can both be
+    partly right.
+  evidence: The card uses the abstracts of Schmid et al. 2015 and Spyrou et al. 2019. A related measurement
+    card, x.hist.black-death-issyk-kul-1338, records plague DNA from cemeteries dated 1338-1339 in Central
+    Asia.
+  result: No origin is chosen here. The named rivals are climate-driven reintroduction from Asia, and
+    reservoirs in or near Europe, plus a leftover branch.
+  would_change_mind: A genomic and documentary synthesis that assigns every post-1350 European outbreak
+    to one origin with dated lineage evidence, without the winner relying on eliminating the other. Closing
+    the question by ruling out one named rival is not allowed while the leftover branch remains.
+  why_matters: It is the parent for a missing climate-and-plague cluster, and it stops a single origin
+    story from standing as the atlas default.
+  written_by: Historian
