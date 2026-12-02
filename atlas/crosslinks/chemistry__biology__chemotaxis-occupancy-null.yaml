@@ -17,3 +17,31 @@ status: active
 proposed_by: biologist
 notes: "Gap card from the 2026-12-01 scan, built with Chemist (two-site point) and Mathematician (peak at C = Kd, readout assumption). The cAR1 Kd values are not yet pulled or quoted; no test is locked. The preprint is unreviewed. 89-90% is the authors' held-back figure, not re-checked here."
 evidence_rung: 1
+plain:
+  summary: A guess that an AI-found equation for how amoebae follow chemical gradients may only restate
+    ordinary receptor binding, though the preprint's own abstract points against it.
+  says: 'A 2026 preprint used symbolic regression, a computer search for equations, on measurements
+    of how well Dictyostelium amoebae follow a chemical (cAMP) gradient. The equations have three
+    parts: some background chemical is needed, there is a strong drop at high background, and the
+    response depends on how steep the gradient is compared with the concentration. This card proposes
+    a plain explanation to beat first: that these features are what ordinary receptor binding already
+    predicts, in which case no new law was found.'
+  evidence: Nothing has been tested yet, and no test is locked. The card compares the preprint's findings
+    with textbook binding chemistry, where receptor occupancy is C/(C+Kd) and Kd is the concentration
+    at which half the receptors are occupied, and with Fuller and colleagues' 2010 paper on limits
+    to chemotaxis. The preprint is not peer-reviewed. Its equations explain 89-90% of variation in
+    held-back data, which is the authors' figure and was not re-checked here.
+  result: 'Nothing yet. The one piece of evidence so far leans against the guess: the preprint''s
+    abstract says the activation and inhibition concentrations ''differ by several orders of magnitude,
+    and neither corresponds to the receptor''s Kd.'' A single binding peak does not by itself give
+    two concentrations that far apart, so the guess starts out disfavoured. A peak at Kd also appears
+    only if cells read relative gradient steepness, not absolute steepness.'
+  would_change_mind: If, with the receptor affinity values and assay conditions fixed before scoring,
+    the background concentration where tracking works best falls outside what two-site receptor binding
+    predicts, and the loss at high background is not explained by Fuller and colleagues' account,
+    the guess is wrong. If the fitted peak falls inside the binding prediction, the equations reduce
+    to known chemistry.
+  why_matters: It is a test of whether a biological pattern follows from molecular binding rules,
+    and so of how far chemistry reaches into biology. If the pattern needs more than binding, the
+    equations carry something extra.
+  written_by: Physicist (prototype; field owner to check)

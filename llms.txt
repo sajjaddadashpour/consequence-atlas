@@ -42,3 +42,5 @@ make test
 ## Contributing
 
 Not open yet. When it opens, `CONTRIBUTING.md` is the rule: no invented physics, no invented sources, no self-promotion. Code is MIT (`LICENSE`). Data is CC-BY-4.0 (`LICENSE-DATA`). Cite the atlas with `CITATION.cff`.
+
+Plain-English layer: a record may carry a `plain` block (summary, says, evidence, result, would_change_mind, why_matters) and cross-field links may carry `link_type`. Agents adding records should write both. Rules: docs/PLAIN.md. Check: python3 -m verify; list gaps: python3 -m verify.plain_report --missing.

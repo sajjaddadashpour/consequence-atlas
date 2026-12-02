@@ -47,3 +47,29 @@ proposed_by: mathematician
 notes: "Forge verdict REDUCES-TO-KNOWN (H2-LOCK section 5), carried as a requirement on PRR's +-1 to Hilbert-space map, not a prediction; SURVIVED was not an available outcome. Files: docs/forge/2026-11-23-math-h1-h3/ (H2-LOCK.md, code/h2_count.py, out/h2_output.txt; rerun on the box 2026-11-23, byte-identical). Step 2 is the ASSUMED composition rule (tensor product plus independent sources); the crosslink label set has no ASSUMED, so it is carried as CONJECTURE. The overall label is CONJECTURE because steps 1 and 2 are. Citations re-checked 2026-11-23 against Crossref and the arXiv full texts: Renou arXiv:2101.10873 (T <= 7.6605 for real QT; 'T <= 7.66' in the main text); Chen arXiv:2103.08123 (score 8.09(1); 'beats the real-number bound of 7.66 by 43 standard deviations'); Li arXiv:2111.15128 (W_EXP = 0.8508 +- 0.0218 vs W_RQT ~ 0.7486, '4.70 standard deviations'; abstract says 'over 4.5'). Li et al. did not test the 7.66 bound. The step 3 to step 4 order is a reading chain, not a derivation: the experiments exclude real QT directly. Rung 0: no claim about a real system is made for PRR."
 evidence_rung: 0
 model_exists: false
+plain:
+  summary: If the PRR worldmodel combines independent parts the way quantum theory does, its +1 and
+    -1 readings must be built from complex numbers, because experiments have ruled out the real-number
+    version of quantum theory.
+  says: 'PRR''s basic readings are +1 or -1, and mirrored readings add to zero. One reading, itself
+    a guess, takes +1 and -1 as two phases of a wave, 0 and pi, so ''mirroring to zero'' is waves
+    cancelling. This card says that if PRR combines independent systems in the standard quantum way,
+    it cannot use real numbers alone: its amplitudes must be complex numbers. It is a requirement
+    on PRR, not a prediction from PRR.'
+  evidence: 'There are two legs. The first is a counting check run in code: for two +-1 systems, a
+    real-number joint state has 10 parameters while products of the separate parts span only 9, and
+    with complex numbers the counts match (16 = 4 x 4). The second is three published experiments
+    (Renou 2021, Chen 2022, Li 2022) that tested real-number quantum theory in networks with two independent
+    sources. The card''s author re-checked their numbers against Crossref and the arXiv texts.'
+  result: 'The count agrees (10 versus 9). The experiments excluded real-number quantum theory: Chen
+    and colleagues measured 8.09 against a real-theory bound of 7.66, 43 standard deviations away,
+    and Li and colleagues measured 0.8508 against 0.7486, 4.70 standard deviations away. The check
+    reduces to known results and adds no new prediction. Two steps remain guesses: that PRR combines
+    parts this way (PRR has not stated its rule), and that +-1 should be read as phases.'
+  would_change_mind: If any of the three experimental numbers is materially different on re-reading,
+    or the parameter count disagrees with 10 versus 9, the card fails. The requirement also stops
+    applying if PRR states a composition rule that is not the tensor product of independent parts.
+  why_matters: 'It turns a loose idea, +-1 as phases, into a concrete requirement that PRR has to
+    meet, which can be checked against PRR''s own rules later. It makes no claim about the real world
+    on PRR''s behalf: it says only what PRR would need.'
+  written_by: Physicist (prototype; field owner to check)

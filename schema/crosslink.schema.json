@@ -95,7 +95,18 @@
         "cause",
         "pattern"
       ],
-      "description": "cause: something in a produces or constrains something in b. pattern: a and b share form; neither causes the other."
+      "description": "cause: something in a produces something in b, by a physical mechanism running in time. pattern: a and b share form, or one limits what is possible in the other without producing it. A limit or bound is not itself a cause."
+    },
+    "link_type": {
+      "enum": [
+        "causes",
+        "constrains",
+        "entails",
+        "same-mathematics",
+        "analogy-only",
+        "co-occurs"
+      ],
+      "description": "Optional while legacy links are retagged; verify warns when missing. How a relates to b, in one word. causes: a physical mechanism in a produces something in b, running in time (claim=cause, support=mechanism). constrains: something in a limits what b can be or do, without producing it (claim may be pattern or cause). A constrains tag needs a stated mechanism or bound; a dated coincidence without either is co-occurs, or stays untyped. constrains must not be treated as a cause. entails: b follows from a as a mathematical consequence, like a theorem from its axioms (for example Noether's theorem); no process in time is claimed (claim=pattern, support=mathematics). same-mathematics: a and b obey the same equations or share a universality class; neither follows from the other (claim=pattern). analogy-only: resemblance, with no shared mechanism or mathematics claimed (support=analogy, label ANALOGY-ONLY). co-occurs: a and b happen together in the record (for example a drought proxy lining up in time with a collapse); no mechanism or bound is shown (claim=pattern). Separate from label (how well supported) and from the older, coarser claim and support tags."
     },
     "breaks_if": {
       "type": "string",
@@ -319,6 +330,9 @@
         "$ref": "#/$defs/id"
       },
       "description": "Optional atlas ids this card is linked to without being a rival-set member (for example a nested version, linked to its parent member and to the question card)."
+    },
+    "plain": {
+      "$ref": "plain.schema.json"
     }
   },
   "allOf": [

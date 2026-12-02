@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consequence-atlas.org/schema/v0/plain.schema.json",
+  "title": "Plain-English block",
+  "description": "A short block written for a curious non-specialist: no jargon, or jargon explained inline. Allowed on a card, a dead-end, an atlas link or a cross-field link. It may say only what the record and its cited sources already say. It must not read stronger than the record's label. Optional while legacy records are being filled in; verify warns when it is missing and when its wording looks stronger than the label. The status sentence ('This is a guess we have not confirmed') is not written here: the site builds it from the label.",
+  "type": "object",
+  "required": [
+    "summary",
+    "says",
+    "evidence",
+    "result",
+    "would_change_mind",
+    "why_matters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 220,
+      "pattern": "^[^\\n]+$",
+      "description": "One plain line for lists and search. No line breaks. Same strength as the label."
+    },
+    "says": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 600,
+      "description": "What this card says, in everyday words."
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 600,
+      "description": "How it was tested, or what the evidence is. Name the kind of evidence (measurement, calculation, review article, simulation, or none yet) and who or what supplied it."
+    },
+    "result": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600,
+      "description": "What came out. If nothing has been tested yet, say so."
+    },
+    "would_change_mind": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600,
+      "description": "What observation or result would make us drop or change this card. Mirrors breaks_if for cross-field links."
+    },
+    "why_matters": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600,
+      "description": "Why it matters to the whole picture: what else on the atlas leans on it, or what it rules in or out. Say 'little so far' if that is the honest answer."
+    },
+    "written_by": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Optional. Who wrote the block (an agent role or a person)."
+    }
+  }
+}

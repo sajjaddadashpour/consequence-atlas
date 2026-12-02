@@ -27,6 +27,7 @@ SITE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SITE_DIR.parent
 if str(SITE_DIR) not in sys.path:
     sys.path.insert(0, str(SITE_DIR))
+from plain_display import display_name, status_sentences
 from source_display import format_source_labels, load_source_catalog
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main"
 GITHUB_REPO = "https://github.com/sajjaddadashpour/consequence-atlas"
@@ -196,6 +197,7 @@ def load_cards(root: Path) -> list[dict]:
                     "dead_end_reason": data.get("dead_end_reason"),
                     "schema_version": data.get("schema_version"),
                     "n_runs": len(data.get("runs") or []),
+                    "plain": data.get("plain"),
                 }
             )
     return records
@@ -234,6 +236,7 @@ def load_crosslinks(root: Path) -> list[dict]:
                 "connection": data.get("connection"),
                 "support": data.get("support"),
                 "claim": data.get("claim"),
+                "link_type": data.get("link_type"),
                 "breaks_if": data.get("breaks_if"),
                 "sources": data.get("sources") or [],
                 "status": data.get("status"),
@@ -242,6 +245,11 @@ def load_crosslinks(root: Path) -> list[dict]:
                 "proposed_by": data.get("proposed_by"),
                 "model_exists": data.get("model_exists"),
                 "model_refs": data.get("model_refs") or [],
+                "plain": data.get("plain"),
+                "rival_set": data.get("rival_set"),
+                "rival_role": data.get("rival_role"),
+                "relation": data.get("relation"),
+                "related": data.get("related") or [],
             }
         )
     return records
@@ -279,9 +287,20 @@ def load_links(root: Path, stages: dict[str, dict]) -> list[dict]:
                 "sources": data.get("sources") or [],
                 "status": data.get("status"),
                 "notes": data.get("notes"),
+                "plain": data.get("plain"),
             }
         )
     return records
+
+
+def attach_plain_display(records: list[dict]) -> None:
+    """Add the plain status sentences, a readable title, and a list summary."""
+    for item in records:
+        plain = item.get("plain") if isinstance(item.get("plain"), dict) else None
+        item["plain"] = plain
+        item["summary"] = plain.get("summary") if plain else None
+        item["status_sentences"] = status_sentences(item)
+        item["display_name"] = display_name(item)
 
 
 def count_labels(records: list[dict]) -> dict[str, int]:
@@ -293,6 +312,13 @@ def attach_source_display(records: list[dict], catalog: dict) -> None:
         item["sources_display"] = format_source_labels(item.get("sources") or [], catalog)
 
 
+def plain_counts(cards: list[dict], links: list[dict], crosslinks: list[dict]) -> dict:
+    out = {}
+    for name, records in (("cards_and_dead_ends", cards), ("links", links), ("crosslinks", crosslinks)):
+        out[name] = {"total": len(records), "with_plain": sum(1 for r in records if r.get("plain"))}
+    return out
+
+
 def build_index(root: Path) -> dict:
     commit = git_commit(root)
     stages = load_stages(root)
@@ -302,6 +328,9 @@ def build_index(root: Path) -> dict:
     dials = load_dials(root)
     catalog = load_source_catalog(root)
     attach_source_display(links, catalog)
+    attach_plain_display(cards)
+    attach_plain_display(links)
+    attach_plain_display(crosslinks)
     attach_source_display(crosslinks, catalog)
     attach_source_display(dials, catalog)
     generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -336,6 +365,7 @@ def build_index(root: Path) -> dict:
             "link_labels": link_labels,
             "crosslink_labels": crosslink_labels,
             "kinds": kind_counts,
+            "plain": plain_counts(cards, links, crosslinks),
         },
         "stages": list(stages.values()),
         "dials": dials,
