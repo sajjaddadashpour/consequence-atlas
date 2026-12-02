@@ -321,7 +321,7 @@ def _plain_warnings(documents: list[LoadedDocument]) -> list[Issue]:
             Issue(
                 "link_type",
                 f"{untagged} of {len(crosslinks)} cross-field links have no link_type yet "
-                "(optional for now: causes, constrains, entails, same-mathematics, analogy-only; "
+                "(optional for now: causes, constrains, entails, same-mathematics, analogy-only, co-occurs; "
                 "count them with: python3 -m verify.plain_report --pairs)",
             )
         )

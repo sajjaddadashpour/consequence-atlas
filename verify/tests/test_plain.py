@@ -88,11 +88,14 @@ def test_link_type_consistency():
     assert link_type_warnings({"link_type": "causes", "claim": "pattern", "support": "mechanism"})
     assert link_type_warnings({"link_type": "entails", "claim": "cause", "support": "mechanism"})
     assert link_type_warnings({"link_type": "analogy-only", "claim": "pattern", "support": "mechanism", "label": "CONJECTURE"})
+    assert link_type_warnings({"link_type": "co-occurs", "claim": "pattern", "support": "mechanism", "label": "MAINSTREAM-HYPOTHESIS"}) == []
+    warnings = link_type_warnings({"link_type": "co-occurs", "claim": "cause", "support": "mechanism", "label": "CONJECTURE"})
+    assert any("co-occurs" in w and "claim=cause" in w for w in warnings)
 
 
-def test_crosslink_schema_accepts_five_link_types_only():
+def test_crosslink_schema_accepts_six_link_types_only():
     schema = json.loads((REPO / "schema" / "crosslink.schema.json").read_text())
-    assert schema["properties"]["link_type"]["enum"] == ["causes", "constrains", "entails", "same-mathematics", "analogy-only"]
+    assert schema["properties"]["link_type"]["enum"] == ["causes", "constrains", "entails", "same-mathematics", "analogy-only", "co-occurs"]
 
 
 def test_status_sentences_follow_the_label_and_never_overstate():
@@ -101,6 +104,8 @@ def test_status_sentences_follow_the_label_and_never_overstate():
     assert "guess we have not confirmed" in text and "did not hold up" in text
     x["link_type"] = "entails"
     assert "follows mathematically from" in " ".join(status_sentences(x))
+    x["link_type"] = "co-occurs"
+    assert "happen together in the record; no mechanism shown" in " ".join(status_sentences(x))
     card = {"type": "card", "label": "REPRODUCED", "legacy": True}
     assert "legacy record" in " ".join(status_sentences(card))
     assert "toy simulation" in status_sentences({"type": "card", "label": "CONJECTURE"})[0]

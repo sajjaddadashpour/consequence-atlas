@@ -56,6 +56,7 @@ LINK_TYPE_SENTENCE = {
     "entails": "What it says: {b} follows mathematically from {a}, the way a theorem follows from its starting assumptions. No process running in time is claimed.",
     "same-mathematics": "What it says: {a} and {b} follow the same mathematics. Neither is said to cause the other.",
     "analogy-only": "What it says: {a} and {b} resemble each other. No shared mechanism or shared mathematics is claimed.",
+    "co-occurs": "What it says: {a} and {b} happen together in the record; no mechanism shown.",
 }
 
 

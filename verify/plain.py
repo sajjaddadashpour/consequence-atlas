@@ -106,7 +106,7 @@ def check_block(document: dict) -> list[str]:
     return out
 
 
-LINK_TYPES = ("causes", "constrains", "entails", "same-mathematics", "analogy-only")
+LINK_TYPES = ("causes", "constrains", "entails", "same-mathematics", "analogy-only", "co-occurs")
 
 
 def link_type_warnings(document: dict) -> list[str]:
@@ -118,8 +118,14 @@ def link_type_warnings(document: dict) -> list[str]:
     claim, support, label = document.get("claim"), document.get("support"), document.get("label")
     if lt in ("causes", "constrains") and claim != "cause":
         out.append(f"link_type {lt} but claim is {claim}; a causal link_type needs claim=cause")
-    if lt in ("entails", "same-mathematics", "analogy-only") and claim == "cause":
-        out.append(f"link_type {lt} but claim=cause; a link without a physical mechanism must be claim=pattern")
+    if lt in ("entails", "same-mathematics", "analogy-only", "co-occurs") and claim == "cause":
+        if lt == "co-occurs":
+            out.append(
+                "link_type co-occurs but claim=cause; co-occurs is a dated coincidence with no mechanism shown, "
+                "so it should be claim=pattern (use causes or constrains only if a mechanism or bound is stated)"
+            )
+        else:
+            out.append(f"link_type {lt} but claim=cause; a link without a physical mechanism must be claim=pattern")
     if lt == "entails" and support != "mathematics":
         out.append("link_type entails should have support=mathematics (a mathematical consequence, not a mechanism)")
     if lt == "analogy-only" and (support != "analogy" or label != "ANALOGY-ONLY"):
