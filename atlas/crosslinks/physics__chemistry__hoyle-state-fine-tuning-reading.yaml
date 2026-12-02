@@ -1,7 +1,7 @@
 id: x.chemistry.hoyle-state-fine-tuning-reading
 a:
   field: physics
-  pattern: Computed sensitivity of the Hoyle-state energy, and so of the stellar carbon and oxygen yield, to the light quark mass, the nucleon-nucleon force and the fine-structure constant; the sensitivity estimates disagree by orders of magnitude between studies.
+  pattern: Computed sensitivity of the Hoyle-state energy, and so of the stellar carbon and oxygen yield, to the light quark mass, the nucleon-nucleon force and the fine-structure constant; computed per parameter and model; the figures are not on one scale.
   refs:
   - x.chemistry.hoyle-state-level
   - l.s08.hoyle-window
@@ -12,7 +12,7 @@ connection: 'Interpretation card, kept apart from the measured fact (x.chemistry
 label: CONJECTURE
 support: mechanism
 claim: pattern
-breaks_if: A calculation that survives the dependence of 8Be, the Hoyle state and the later stellar stages on the quark mass and alpha, with controlled uncertainty, shows the carbon-oxygen window is wide (several tens of percent) so that no fine-tuning claim remains, or shows it is of order 1e-5 so that a fine-tuning claim is strongly supported; either result changes the sensitivity step. The reading in step 3 breaks, or is retired, when the rival answers are tested on their own deciding observations (see x.attempt.fine-tuning-question).
+breaks_if: A calculation that survives the dependence of 8Be, the Hoyle state and the later stellar stages on the quark mass and alpha, with controlled uncertainty, and that shows a wide carbon-oxygen window in that model, would weaken the sensitivity step. Each tolerance is computed per parameter and model; the figures are not on one scale. A narrow window alone would not establish fine-tuning without an agreed measure over possible values (McGrew, McGrew and Vestrup 2001, mcgrew2001). The reading in step 3 breaks, or is retired, when the rival answers are tested on their own deciding observations (see x.attempt.fine-tuning-question).
 sources:
 - epelbaum2013
 - kragh2010
@@ -20,6 +20,7 @@ sources:
 - ekstrom2010
 - oberhummer2000
 - freer-fynbo2014
+- mcgrew2001
 status: contested
 proposed_by: chemist
 notes: 'Interpretation card, drafted 2026-12-01, local only; it sits beside the existing spine link l.s08.hoyle-window (which holds the same sensitivity as a dial window) and adds the sourced dispute. Status contested; related to the current set members so the contested-status rule is met without making it a member. Label CONJECTURE because step 3 (the position of the level counts as evidence of fine-tuning) is contested and no source in this set settles it; the sensitivity step alone would be MAINSTREAM-HYPOTHESIS, since it rests on model calculations (lattice effective field theory, cluster models, stellar codes) and the authors themselves call for better inputs. Not opened: Kragh 2010 full text (Springer paywall; Crossref and Semantic Scholar have no abstract); Livio et al. 1989, Schlattl et al. 2004 and Smolin 2007, whose content is only as reported in the opened Barnes 2012. Ekstrom et al. 2010 abstract was read from OpenAlex; Crossref has no abstract for it. Proposed forge: none; the open item is a better lattice calculation, which is not a quick script.'
@@ -50,6 +51,7 @@ steps:
   - barnes2012
   - kragh2010
   - freer-fynbo2014
+  - mcgrew2001
   evidence_rung: 1
 related:
 - x.attempt.fine-tuning-question
@@ -69,21 +71,9 @@ plain:
     is a sign of fine-tuning that any theory of our universe must explain. Another says the level
     is expected from the force between alpha particles (helium nuclei), so it is no sign of fine-tuning.
     A third says Hoyle's prediction of the level has been overstated as an 'anthropic prediction'.
-  evidence: The evidence is computer calculations, not a direct measurement. They are a lattice calculation
-    of nuclear physics (Epelbaum and colleagues, 2013), a nuclear model of the rate fed into stellar
-    models (Oberhummer and colleagues, 2000), a model of the first generation of stars (Ekstrom and
-    colleagues, 2010), and a 2012 review by Barnes that also reports older studies. Each asks how
-    far a constant could change before carbon and oxygen production fails, and each answers for its
-    own model. The lattice authors say a more precise determination of their inputs is needed.
-  result: The estimates disagree by orders of magnitude between studies, so the card lists each one
-    on its own line, with its constant, model and test, and gives no single overall range. Epelbaum
-    and colleagues write that beyond small changes the anthropic principle (the idea that we see these
-    values because only such values allow observers) appears necessary at this time to explain the
-    observed rate. Weinberg, as quoted by Barnes, argues the level is no evidence of fine-tuning.
-    No source in this set settles the question.
-  would_change_mind: A careful calculation that follows carbon and oxygen through all stellar stages
-    and finds the allowed window is wide, several tens of percent, would remove the fine-tuning claim.
-    One that finds it is of order 1e-5 would strongly support it.
+  evidence: "The evidence is computer calculations, not a direct measurement: a lattice calculation of nuclear physics (Epelbaum and colleagues, 2013), a nuclear model fed into stellar models (Oberhummer and colleagues, 2000), a model of the first generation of stars (Ekstrom and colleagues, 2010), and a 2012 review by Barnes that also reports older studies. Each answers for its own model. The lattice authors say a more precise determination of their inputs is needed. The figure of order 1e-5 from Ekstrom and colleagues bounds a different quantity in a different model."
+  result: "Each study asks a different question in a different model, so their numbers can't be compared on one scale."
+  would_change_mind: "A full stellar calculation showing a wide window would weaken the fine-tuning reading. A narrow window would not settle it alone, since reading it as fine-tuning also needs an agreed way to say how likely other values were."
   why_matters: Fine-tuning is one of the open questions the atlas maps, with several rival answers.
     Every rival has to accept the measured level as an input, and each reads it its own way. This
     card keeps the shared fact apart from the disputed reading.

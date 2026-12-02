@@ -116,7 +116,8 @@ def link_type_warnings(document: dict) -> list[str]:
         return []
     out: list[str] = []
     claim, support, label = document.get("claim"), document.get("support"), document.get("label")
-    if lt in ("causes", "constrains") and claim != "cause":
+    # constrains is a limit, not a cause: it may have claim=pattern or claim=cause, with no warning either way.
+    if lt == "causes" and claim != "cause":
         out.append(f"link_type {lt} but claim is {claim}; a causal link_type needs claim=cause")
     if lt in ("entails", "same-mathematics", "analogy-only", "co-occurs") and claim == "cause":
         if lt == "co-occurs":

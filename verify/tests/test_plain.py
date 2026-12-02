@@ -86,6 +86,8 @@ def test_link_type_consistency():
     assert link_type_warnings({"link_type": "entails", "claim": "pattern", "support": "mathematics", "label": "ESTABLISHED"}) == []
     assert link_type_warnings({"link_type": "causes", "claim": "cause", "support": "mechanism", "label": "CONJECTURE"}) == []
     assert link_type_warnings({"link_type": "causes", "claim": "pattern", "support": "mechanism"})
+    assert link_type_warnings({"link_type": "constrains", "claim": "pattern", "support": "mathematics", "label": "ESTABLISHED"}) == []
+    assert link_type_warnings({"link_type": "constrains", "claim": "cause", "support": "mechanism", "label": "ESTABLISHED"}) == []
     assert link_type_warnings({"link_type": "entails", "claim": "cause", "support": "mechanism"})
     assert link_type_warnings({"link_type": "analogy-only", "claim": "pattern", "support": "mechanism", "label": "CONJECTURE"})
     assert link_type_warnings({"link_type": "co-occurs", "claim": "pattern", "support": "mechanism", "label": "MAINSTREAM-HYPOTHESIS"}) == []
@@ -96,6 +98,8 @@ def test_link_type_consistency():
 def test_crosslink_schema_accepts_six_link_types_only():
     schema = json.loads((REPO / "schema" / "crosslink.schema.json").read_text())
     assert schema["properties"]["link_type"]["enum"] == ["causes", "constrains", "entails", "same-mathematics", "analogy-only", "co-occurs"]
+    assert "claim=cause" not in schema["properties"]["link_type"]["description"].split("constrains:")[1].split("entails:")[0]
+    assert "produces or constrains" not in schema["properties"]["claim"]["description"]
 
 
 def test_status_sentences_follow_the_label_and_never_overstate():
@@ -106,6 +110,10 @@ def test_status_sentences_follow_the_label_and_never_overstate():
     assert "follows mathematically from" in " ".join(status_sentences(x))
     x["link_type"] = "co-occurs"
     assert "happen together in the record; no mechanism shown" in " ".join(status_sentences(x))
+    x["link_type"] = "constrains"
+    constrains_text = " ".join(status_sentences(x))
+    assert "limits what is possible" in constrains_text
+    assert "produces" not in constrains_text
     card = {"type": "card", "label": "REPRODUCED", "legacy": True}
     assert "legacy record" in " ".join(status_sentences(card))
     assert "toy simulation" in status_sentences({"type": "card", "label": "CONJECTURE"})[0]

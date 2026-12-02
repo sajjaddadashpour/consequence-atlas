@@ -52,7 +52,7 @@ LINK_STATUS = {
 
 LINK_TYPE_SENTENCE = {
     "causes": "What it says: something in {a} produces something in {b}.",
-    "constrains": "What it says: something in {a} limits what is possible in {b}. It is a limit, not the whole cause.",
+    "constrains": "What it says: something in {a} limits what is possible in {b}. It is a limit, not a cause.",
     "entails": "What it says: {b} follows mathematically from {a}, the way a theorem follows from its starting assumptions. No process running in time is claimed.",
     "same-mathematics": "What it says: {a} and {b} follow the same mathematics. Neither is said to cause the other.",
     "analogy-only": "What it says: {a} and {b} resemble each other. No shared mechanism or shared mathematics is claimed.",
@@ -68,7 +68,7 @@ def claim_sentence(record: dict) -> str:
     if lt in LINK_TYPE_SENTENCE:
         return LINK_TYPE_SENTENCE[lt].format(a=a, b=b)
     if record.get("claim") == "cause":
-        return f"What it claims: something in {a} produces or constrains something in {b}."
+        return f"What it claims: something in {a} produces something in {b}."
     if record.get("claim") == "pattern":
         return f"What it claims: {a} and {b} share a form. It does not claim that either causes the other."
     return ""

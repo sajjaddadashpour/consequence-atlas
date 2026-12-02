@@ -37,13 +37,13 @@ Aim for 3 to 6 sentences across the five body fields. No jargon, or explain it i
 | value | shown as | meaning |
 |---|---|---|
 | `causes` | something in A produces something in B | a physical mechanism running in time (claim=cause, support=mechanism) |
-| `constrains` | something in A limits what is possible in B | a limit, not the whole cause (claim=cause) |
+| `constrains` | something in A limits what is possible in B | a limit or bound, not a cause (claim may be pattern or cause). Needs a stated mechanism or bound |
 | `entails` | B follows mathematically from A | a theorem from assumptions, e.g. Noether; no process in time (claim=pattern, support=mathematics) |
 | `same-mathematics` | A and B follow the same mathematics | same equations or universality class; neither follows from the other (claim=pattern) |
 | `analogy-only` | A and B resemble each other | no shared mechanism or mathematics (support=analogy, label ANALOGY-ONLY) |
 | `co-occurs` | A and B happen together in the record; no mechanism shown | a dated coincidence, for example a drought proxy lining up in time with a collapse; no mechanism or bound is shown (claim=pattern) |
 
-`constrains` needs a stated mechanism or a bound (for example a crop yield falling below a subsistence threshold). A source that only shows two things lining up in time does not constrain anything: use `co-occurs`, or leave the link untyped. Do not default undated or unexplained coincidences to `constrains`.
+`constrains` needs a stated mechanism or a bound (for example a crop yield falling below a subsistence threshold, or Landauer's limit). It does not produce anything, so it must not be treated as a cause: `claim` may be `pattern` or `cause`. A source that only shows two things lining up in time does not constrain anything: use `co-occurs`, or leave the link untyped. Do not default undated or unexplained coincidences to `constrains`.
 
 `verify` warns when a link has none, and when the value contradicts `claim`, `support` or `label`. A `co-occurs` tag with `claim: cause` is a warning, not an error. Count links per field pair: `python3 -m verify.plain_report --pairs`.
 
