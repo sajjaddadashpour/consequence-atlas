@@ -1,0 +1,57 @@
+"id": "x.chemistry.code-stereochemical"
+"a":
+  "field": "chemistry"
+  "pattern": "Yarus et al. 2009 (abstract opened): using 337 independent binding sites directed to 8 amino acids, they report that the apparent probability that cognate triplets around these sites are unrelated to the binding sites is about 5.3e-45 for codons overall and about 2.1e-46 for anticodons; only 21% of possible triplets appear in the sites."
+"b":
+  "field": "biology"
+  "pattern": "Rival: some triplet-to-amino-acid assignments were set by direct chemical affinity between RNA binding sites and the amino acids, in an early stereochemical era."
+"connection": "The authors conclude there was 'likely a stereochemical era', estimate that a majority (about 75%) of modern amino acids entered the code in it and that a minority (about 21%) of modern codons and anticodons were assigned via RNA binding sites. These last figures are the authors' own reasoning from the data, and the experiments cover 8 amino acids, not all 20. Rival 1 of 4; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "RNA binding sites selected for the other amino acids show no enrichment of cognate triplets; or the enrichment in the 8 tested cases is traced to selection or sequence artefacts rather than chemistry."
+"sources":
+- "yarus2009"
+- "knight1999"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. One experimental paper opened as abstract. Steps are the authors' own inferences."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "RNA binding sites selected for amino acids (laboratory)"
+  "to": "Cognate triplets strongly enriched near the bound amino acid, for 8 amino acids"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "yarus2009"
+  "evidence_rung": 1
+- "from": "Cognate triplets strongly enriched near the bound amino acid, for 8 amino acids"
+  "to": "A stereochemical era assigned part of the code"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "yarus2009"
+  - "knight1999"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.genetic-code-origin"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.genetic-code-origin"
+- "x.chemistry.code-stereochemical"
+- "x.chemistry.code-coevolution"
+- "x.chemistry.code-error-minimization"
+- "x.chemistry.code-frozen-accident"
+- "x.chemistry.genetic-code-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "RNA binding sites that grab a particular amino acid tend to contain that amino acid's own code triplet, which hints that early chemistry helped fix the code."
+  "says": "Researchers selected RNA pieces that stick to particular amino acids. Those pieces contained the amino acid's code triplets far more often than chance. The authors conclude that for some amino acids the code began with direct chemical attraction."
+  "evidence": "A 2009 study of 337 binding sites for 8 amino acids, read as an abstract."
+  "result": "The match is statistically very strong for the amino acids tested. It covers 8, not all 20, and the share of the code they attribute to this effect is their own estimate."
+  "would_change_mind": "Binding sites for other amino acids showing no such match, or the match being traced to an artefact."
+  "why_matters": "It is the chemistry-only explanation of the code, which makes it a direct chemistry-to-biology link."
+  "written_by": "Chemist"

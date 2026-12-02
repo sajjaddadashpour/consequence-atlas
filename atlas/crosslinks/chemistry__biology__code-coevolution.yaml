@@ -1,0 +1,49 @@
+"id": "x.chemistry.code-coevolution"
+"a":
+  "field": "chemistry"
+  "pattern": "Wong 1975 (abstract opened, one sentence): the theory is proposed that the structure of the genetic code was determined by the sequence of evolutionary emergence of new amino acids within the primordial biochemical system."
+"b":
+  "field": "biology"
+  "pattern": "Rival: codon blocks were assigned as amino acids appeared by biosynthesis from earlier ones, so related amino acids share related codons because they are chemical relatives."
+"connection": "Knight et al. 1999 describe the 'historical' argument as the current code reflecting the expansion of a more primitive code to include more amino acids. The opened Wong abstract is a single sentence and gives no data. A test is Chemist's formulation, not Wong's: if codon blocks of precursor and product amino acids are unrelated beyond chance, the theory loses its main pattern. Rival 2 of 4; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Reconstructed amino-acid biosynthetic pathways show that codons of precursor and product amino acids are unrelated beyond chance; or the order of amino-acid arrival inferred independently contradicts the codon blocks."
+"sources":
+- "wong1975"
+- "knight1999"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Wong 1975 abstract is one sentence; details of the theory are not claimed here beyond it."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Amino acids emerge in sequence within primordial biochemistry"
+  "to": "Codon assignments follow the sequence of emergence"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "wong1975"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.genetic-code-origin"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.genetic-code-origin"
+- "x.chemistry.code-stereochemical"
+- "x.chemistry.code-coevolution"
+- "x.chemistry.code-error-minimization"
+- "x.chemistry.code-frozen-accident"
+- "x.chemistry.genetic-code-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "One idea says the code grew as new amino acids were made from older ones, so chemically related amino acids ended up with related codons."
+  "says": "The oldest amino acids came first and later ones were built from them by cell chemistry. As each new one appeared it took over some codons from its parent. So the table's pattern would reflect the order in which amino acids were invented."
+  "evidence": "A 1975 paper read as a one-sentence abstract, and a 1999 review that describes the idea. No data are cited on this card."
+  "result": "It is a published proposal. This card reports no test of it."
+  "would_change_mind": "Pathway reconstructions showing that parent and child amino acids do not share codons more than chance, or an independent order of arrival that contradicts the table."
+  "why_matters": "It ties the code to metabolism, so it links the genetic code card set to the chemistry of the first cells."
+  "written_by": "Chemist"
