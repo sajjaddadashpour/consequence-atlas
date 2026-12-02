@@ -1,0 +1,61 @@
+"id": "x.chemistry.selection-compositional-gard"
+"a":
+  "field": "chemistry"
+  "pattern": "Segre et al. 2001 (abstract opened): non-covalent compositional assemblies of mutually catalytic molecules are proposed as an alternative to sequence-based polymers for primordial inheritance, as in the GARD (Graded Autocatalysis Replication Domain) model; fidelity depends on molecular recognition parameters and assembly size; with normally distributed catalytic rate coefficients information transfer is impossible due to 'compositional error catastrophes', while with a lognormal distribution high fidelity is obtained."
+"b":
+  "field": "biology"
+  "pattern": "Rival: the first heredity was compositional, in the counts of different molecules in a lipid-like assembly, with no template polymer."
+"connection": "Vasas et al. 2010 (abstract opened) report that, in sharp contrast with template replication, replication of compositional information is so inaccurate that fitter compositional genomes cannot be maintained by selection, so such systems lack evolvability. The two papers are both model studies. No experiment on real assemblies is cited. Rival 2 of 3; relation combinable."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "An experiment on real mutually catalytic assemblies shows no heritable composition above chance; or a model with realistic rates and finite size shows no fidelity above the error limit (Vasas et al. argue this already)."
+"sources":
+- "segre2001"
+- "vasas2010"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Label CONJECTURE: model-only support with a published counter-model; no wet-lab evidence in the sources opened."
+"evidence_rung": 1
+"model_exists": true
+"model_refs":
+- "segre2001"
+"steps":
+- "from": "Mutually catalytic assemblies with lognormally distributed catalytic rates (model)"
+  "to": "Compositional information transferred with high fidelity"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "segre2001"
+  "evidence_rung": 1
+  "contested": true
+- "from": "Compositional information transferred with high fidelity"
+  "to": "Selection acts on compositional genomes"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "segre2001"
+  - "vasas2010"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.selection-onset"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.selection-onset"
+- "x.chemistry.selection-autocatalytic-sets"
+- "x.chemistry.selection-compositional-gard"
+- "x.chemistry.selection-dynamic-kinetic-stability"
+- "x.chemistry.selection-onset-other"
+"related":
+- "x.biology.origin-of-life"
+- "x.biology.origin-metabolism-first"
+- "x.biology.ribozyme-error-threshold"
+"plain":
+  "summary": "A model says a bag of molecules that help each other could pass on its recipe by composition alone, but another model says it copies too badly to evolve."
+  "says": "Instead of passing on a sequence like DNA, a lump of mutually helpful molecules could pass on the mix of ingredients it contains. One 2001 model says this can work if the molecules' helping strengths follow a particular pattern. A 2010 model says the copying is too sloppy for natural selection to hold onto improvements."
+  "evidence": "Two computer-model papers (2001, 2010), read as abstracts. No experiment on real molecules is cited."
+  "result": "The two models disagree about whether composition-based heredity can evolve. Nothing has been tested in a lab."
+  "would_change_mind": "An experiment on real assemblies showing no inheritance, or a model with realistic numbers showing the copying always fails."
+  "why_matters": "It is the main rival to sequence-based heredity at the start of life, and its failure would narrow the ways life could have begun."
+  "written_by": "Chemist"

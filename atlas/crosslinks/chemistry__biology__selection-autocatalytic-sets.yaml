@@ -1,0 +1,61 @@
+"id": "x.chemistry.selection-autocatalytic-sets"
+"a":
+  "field": "chemistry"
+  "pattern": "Hordijk and Steel 2004 (abstract opened): a polynomial-time algorithm detects autocatalytic, self-sustaining subsystems in a reaction system, and simulations on random catalytic networks (Kauffman's model) investigate the catalysis rate needed for such subsystems to emerge. Xavier et al. 2020 (abstract opened): self-sustaining networks that collectively catalyse all their reactions (reflexively autocatalytic food-generated networks, RAFs) are found in the metabolism of ancient anaerobic autotrophs living on H2 and CO2; with small-molecule catalysts they generate acetyl-CoA, amino acids and bases; amino acids and bases without organic catalysts do not generate metabolic RAFs."
+"b":
+  "field": "biology"
+  "pattern": "Rival: the first selectable units were self-sustaining catalytic networks (RAFs) that preceded proteins and RNA, so selection began at the level of whole reaction networks."
+"connection": "Xavier et al. write that RAFs 'indicate that autocatalytic chemical networks preceded proteins and RNA in evolution' and are consistent with an autotrophic origin of metabolism. Contested: Vasas et al. 2010 (abstract opened; title: 'Lack of evolvability in self-sustaining autocatalytic networks constraints metabolism-first scenarios') report for compositional genomes that replication of compositional information is so inaccurate that fitter genomes cannot be maintained, which is a challenge to network-level selection in general; that paper treats compositional assemblies, not RAFs specifically, so the match is not exact. Rival 1 of 3; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Experiments or models showing that RAFs of realistic size cannot carry heritable variation (the Vasas et al. argument extended to RAFs); or that RAF structure in modern metabolism is a product of later evolution and says nothing about origins."
+"sources":
+- "hordijk-steel2004"
+- "xavier2020"
+- "vasas2010"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Model results (RAF detection, random-network simulations) have model_exists true; the real-system evidence is Xavier 2020's finding of RAFs in metabolic networks (rung 1: pattern observed, no intervention)."
+"evidence_rung": 1
+"model_exists": true
+"model_refs":
+- "hordijk-steel2004"
+"steps":
+- "from": "Random or real reaction networks with catalysis (model; analysis of metabolic networks)"
+  "to": "Self-sustaining autocatalytic subnetworks (RAFs) exist, including inside ancient microbial metabolism"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "hordijk-steel2004"
+  - "xavier2020"
+  "evidence_rung": 1
+- "from": "Self-sustaining autocatalytic subnetworks (RAFs) exist, including inside ancient microbial metabolism"
+  "to": "Autocatalytic networks preceded proteins and RNA and were the first selectable units"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "xavier2020"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.selection-onset"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.selection-onset"
+- "x.chemistry.selection-autocatalytic-sets"
+- "x.chemistry.selection-compositional-gard"
+- "x.chemistry.selection-dynamic-kinetic-stability"
+- "x.chemistry.selection-onset-other"
+"related":
+- "x.biology.origin-of-life"
+- "x.biology.origin-metabolism-first"
+- "x.biology.ribozyme-error-threshold"
+"plain":
+  "summary": "Self-sustaining webs of reactions may have been the first things natural selection could act on, before genes; a 2020 study finds such webs inside real metabolism."
+  "says": "A reaction web is 'autocatalytic' if every reaction in it is sped up by something the web itself makes, and it feeds on simple food molecules. Researchers found such webs in the metabolism of ancient microbes that live on hydrogen and carbon dioxide, and argue these webs came before proteins and RNA. Another paper argues that this kind of network-level inheritance is too inaccurate to evolve."
+  "evidence": "A detection algorithm and simulations (2004), a 2020 analysis of real metabolic networks, and a 2010 modelling critique, all read as abstracts."
+  "result": "Such webs exist in modern metabolism and the authors read this as pointing to an early role. Whether they can evolve is disputed, and the critique does not address this exact kind of web."
+  "would_change_mind": "A demonstration that webs of realistic size cannot pass on variation, or that their structure in modern metabolism is a later development."
+  "why_matters": "It is the main 'metabolism before genes' mechanism and it ties the atlas's chemistry to the origin-of-life set."
+  "written_by": "Chemist"
