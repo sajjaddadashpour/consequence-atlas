@@ -1,7 +1,7 @@
 id: x.physics.gwb-astrometric-channel
 a:
   field: physics
-  pattern: "A gravitational wave passing the Earth deflects the apparent direction of every distant source (Book & Flanagan 2011). For an isotropic background the resulting quasar proper-motion field has equal E- and B-mode power, no dipole, angular spectrum proportional to 1/[(l-1) l^2 (l+1)^2 (l+2)], and 5/6 of its power in the quadrupole; the sky-mean squared deflection is h_ij h^ij / 12, so a narrow-band background gives mean-square proper motion H0^2 Omega_GW."
+  pattern: "A gravitational wave passing the Earth deflects the apparent direction of every distant source (Book & Flanagan 2011). For an isotropic background the resulting quasar proper-motion field has equal E- and B-mode power, no dipole, angular spectrum proportional to 1/[(l-1) l^2 (l+1)^2 (l+2)], and 5/6 of its power in the quadrupole (power = sum over l of (2l+1)(C_l^E + C_l^B), C_l in normalised vector harmonics as in Book & Flanagan 2011; weighting by (2l+1)/[(l-1)l(l+1)(l+2)] instead gives 5/8); the sky-mean squared deflection is h_ij h^ij / 12, so a narrow-band background gives mean-square proper motion H0^2 Omega_GW."
   refs:
   - x.physics.nanohertz-gwb-question
 b:
@@ -12,7 +12,7 @@ label: MAINSTREAM-HYPOTHESIS
 support: mechanism
 claim: pattern
 link_type: constrains
-breaks_if: "The response half breaks if an independent derivation finds E and B power unequal for an isotropic unpolarised background, or a quadrupole share different from 5/6 (the forge simulation found neither). The bound half is a single v1 preprint (2026): it changes if a refereed or independent analysis of Quaia/Gaia DR3 gets a quadrupole limit outside roughly 0.1-0.3, or if Gaia DR4 shows the excess is a real E = B signal rather than a scanning systematic."
+breaks_if: "The response half breaks if an independent derivation finds E and B power unequal for an isotropic unpolarised background, or a quadrupole share different from 5/6 in the (2l+1)-weighted Book-Flanagan convention (the forge simulation found neither). The bound half is a single v1 preprint (2026): it changes if a refereed or independent analysis of Quaia/Gaia DR3 gets a quadrupole limit outside roughly 0.1-0.3, or if Gaia DR4 shows the excess is a real E = B signal rather than a scanning systematic."
 sources:
 - "book2011-astrometric-gwb"
 - "contaldi2026-gaia-gwb"
