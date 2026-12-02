@@ -1,0 +1,57 @@
+"id": "x.chemistry.feedstock-cyanosulfidic"
+"a":
+  "field": "chemistry"
+  "pattern": "Patel et al. 2015 (abstract opened) show experimentally that precursors of ribonucleotides, amino acids and lipids can all be derived by the reductive homologation of hydrogen cyanide and some of its derivatives; the key steps are driven by ultraviolet light, use hydrogen sulfide as the reductant and can be accelerated by Cu(I)-Cu(II) photoredox cycling. Powner et al. 2009 (abstract opened) form activated pyrimidine ribonucleotides in a short sequence from cyanamide, cyanoacetylene, glycolaldehyde, glyceraldehyde and inorganic phosphate, bypassing free ribose and the nucleobases."
+"b":
+  "field": "biology"
+  "pattern": "Rival: the three subsystems of a minimal cell (information, compartment, metabolism) arose together from one cyanide-based chemistry powered by ultraviolet light."
+"connection": "Patel et al. say the observed chemistry means all the cellular subsystems 'could have arisen simultaneously through common chemistry'. Both abstracts call the starting materials prebiotically plausible; neither abstract shows that ultraviolet light, hydrogen sulfide and copper were available together at one early-Earth site, so that step is only a conjecture here. Callahan et al. 2011 (see x.chemistry.feedstock-exogenous-delivery) find the same ammonium cyanide chemistry makes the nucleobase suite seen in meteorites, which links the two rivals. Rival 2 of 4; relation combinable."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "A geochemical model or field evidence that UV light, hydrogen sulfide and dissolved copper could not co-occur on the early Earth in the needed amounts; or that the products cannot survive the conditions that make them (for example because the reagents must be kept apart)."
+"sources":
+- "patel2015"
+- "powner2009"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Label CONJECTURE because the early-Earth setting step is not supported by anything opened for this card; the lab chemistry step is a single group's published result (labelled MAINSTREAM-HYPOTHESIS), not independently reproduced here."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Hydrogen cyanide and derivatives, ultraviolet light, hydrogen sulfide, Cu(I)-Cu(II) photoredox (laboratory)"
+  "to": "Precursors of ribonucleotides, amino acids and lipids"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "patel2015"
+  - "powner2009"
+  "evidence_rung": 1
+- "from": "Precursors of ribonucleotides, amino acids and lipids"
+  "to": "Supply of building blocks for all three cell subsystems on the early Earth"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "patel2015"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-feedstock"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.prebiotic-feedstock"
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.chemistry.feedstock-cyanosulfidic"
+- "x.chemistry.feedstock-formose-borate"
+- "x.chemistry.feedstock-exogenous-delivery"
+- "x.chemistry.prebiotic-feedstock-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Light plus hydrogen cyanide and hydrogen sulfide can make the parts of RNA, proteins and fats in the lab; whether early Earth had all of that in one place is a guess."
+  "says": "One research group showed that the building blocks of RNA, proteins and fat-like molecules can all come from the same starting chemistry: hydrogen cyanide, ultraviolet light and hydrogen sulfide. That would let the three parts of a cell arise together instead of one first. The open part is whether those ingredients met on the early Earth."
+  "evidence": "Laboratory experiments reported in two papers (2009 and 2015), read as abstracts. No source opened here shows the early-Earth setting."
+  "result": "The lab chemistry works as reported. The early-Earth conditions are assumed, not shown."
+  "would_change_mind": "Evidence that light, hydrogen sulfide and copper could not occur together on the early Earth, or that the products are destroyed by the same conditions that make them."
+  "why_matters": "It is the main rival to making life's parts one at a time, and it shares meteorite chemistry with the delivery-from-space card."
+  "written_by": "Chemist"

@@ -1,0 +1,57 @@
+"id": "x.chemistry.feedstock-exogenous-delivery"
+"a":
+  "field": "chemistry"
+  "pattern": "Callahan et al. 2011 (abstract opened): the Murchison and Lonewolf Nunataks 94102 meteorites contain a diverse suite of nucleobases including purine, 2,6-diaminopurine and 6,8-diaminopurine; an identical suite forms in reactions of ammonium cyanide. Furukawa et al. 2019 (abstract opened) report extraterrestrial ribose and other sugars in 3 carbonaceous chondrites."
+"b":
+  "field": "biology"
+  "pattern": "Rival: meteorites (and possibly comets) delivered a share of the building blocks of life to the early Earth, made earlier in space or on asteroid parent bodies."
+"connection": "Callahan et al. say their results strongly support an extraterrestrial origin for the purines found, with ammonium cyanide chemistry as a plausible mechanism in asteroid parent bodies. Furukawa et al. say meteorites 'were carriers of prebiotic organic molecules to the early Earth' and raise 'the possibility' that extraterrestrial sugars contributed to forming RNA-like polymers. The abstracts give no delivery yield, survival through impact, or concentration on the early Earth, so the final step is a conjecture. Rival 4 of 4; relation combinable."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "A quantitative estimate, from impact survival and delivery-rate models, that the delivered mass of these molecules is far too small to matter against local production; or evidence that the meteoritic molecules are not indigenous."
+"sources":
+- "callahan2011"
+- "furukawa2019"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Label CONJECTURE: delivery and survival steps have no opened quantitative source. Step 1 (meteorites contain these molecules) is taken as ESTABLISHED on the strength of two opened abstracts plus the way Furukawa 2019 states it as background; the original detections were not independently re-checked here."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Chemistry in space or on asteroid parent bodies (for example ammonium cyanide chemistry)"
+  "to": "Nucleobases and sugars found in carbonaceous chondrites"
+  "label": "ESTABLISHED"
+  "support": "mechanism"
+  "sources":
+  - "callahan2011"
+  - "furukawa2019"
+  "evidence_rung": 1
+- "from": "Nucleobases and sugars found in carbonaceous chondrites"
+  "to": "Delivery to the early Earth in useful amounts, surviving impact"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "furukawa2019"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-feedstock"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.prebiotic-feedstock"
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.chemistry.feedstock-cyanosulfidic"
+- "x.chemistry.feedstock-formose-borate"
+- "x.chemistry.feedstock-exogenous-delivery"
+- "x.chemistry.prebiotic-feedstock-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Meteorites really do contain nucleobases and sugars; whether enough of them reached early Earth intact to matter is a possibility, not a finding."
+  "says": "Studies of meteorites found the same kinds of molecules that make up RNA: nucleobases in 2011 and sugars including ribose in 2019. So some of life's raw material was made in space. The open part is how much of it landed on the young Earth, survived the impact and mattered."
+  "evidence": "Two measurement papers on meteorites, read as abstracts. No source opened here measures how much arrived or survived."
+  "result": "The presence of these molecules in meteorites is reported with checks against contamination. Their contribution to the early Earth is a possibility the authors raise."
+  "would_change_mind": "An estimate showing the delivered amount was far too small, or evidence that the molecules in meteorites came from earthly contamination."
+  "why_matters": "It ties space chemistry to the first biomolecules and shares the cyanide chemistry of the cyanosulfidic rival."
+  "written_by": "Chemist"

@@ -1,0 +1,57 @@
+"id": "x.chemistry.feedstock-atmospheric-spark"
+"a":
+  "field": "chemistry"
+  "pattern": "Miller's spark-discharge experiment produced amino acids from a gas mixture under simulated primitive-Earth conditions (Miller 1953, title). Johnson et al. 2008 reanalysed the original extracts from Miller's volcanic-apparatus version, which put a hot-water mist in the spark flask, and report that it produced a wider variety of amino acids than the classic apparatus."
+"b":
+  "field": "biology"
+  "pattern": "Rival: lightning or volcanic electrical discharge in a gas mixture rich in reduced gases delivered amino acids and other small organic molecules to early surface waters."
+"connection": "Johnson et al. 2008 (abstract opened) write that release of reduced gases in volcanic eruptions accompanied by lightning 'could have been common on the early Earth' and that prebiotic compounds made there 'could have locally accumulated'. The atlas has no opened source on how reduced the early atmosphere really was, so the step from the laboratory to the early Earth stays a hypothesis. Miller 1953 was checked by title only (no abstract available to open). Rival 1 of 4 in the prebiotic-feedstock set; relation combinable."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "Geochemical evidence that the early atmosphere and volcanic plumes were too oxidised for these gas mixtures to yield amino acids at meaningful rates, or that the products could not accumulate to useful concentrations; or a reanalysis showing the spark products were contamination."
+"sources":
+- "miller1953"
+- "johnson2008"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Lab yield step labelled ESTABLISHED from the textbook status of spark experiments (Miller 1953 title and Johnson 2008 abstract opened here; independent replications not re-opened). The early-Earth step is the weakest, so the card takes that label."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Spark or discharge in a reduced gas mixture (laboratory)"
+  "to": "Amino acids formed (laboratory yield)"
+  "label": "ESTABLISHED"
+  "support": "mechanism"
+  "sources":
+  - "miller1953"
+  - "johnson2008"
+  "evidence_rung": 1
+- "from": "Amino acids formed (laboratory yield)"
+  "to": "Supply of amino acids and other small organics to early surface waters"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "johnson2008"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-feedstock"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.prebiotic-feedstock"
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.chemistry.feedstock-cyanosulfidic"
+- "x.chemistry.feedstock-formose-borate"
+- "x.chemistry.feedstock-exogenous-delivery"
+- "x.chemistry.prebiotic-feedstock-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Sparks through simple gases make amino acids in the lab; whether the early Earth had enough lightning and the right gases to matter is a hypothesis."
+  "says": "In Miller's famous experiment, electric sparks in a mixture of simple gases produced amino acids. A later look at his saved samples found a volcano-style version made more kinds. The open part is whether the early Earth had the right gases and enough lightning for this to be a main source."
+  "evidence": "A 1953 paper (checked by title only) and a 2008 re-analysis of the original samples (abstract read). Nothing in this card's sources measures the early atmosphere."
+  "result": "The lab result is solid. The step from the lab to the early Earth rests on the authors saying it 'could have been common', which is a possibility, not a finding."
+  "would_change_mind": "Evidence that the early atmosphere was too oxidised for these reactions, or that the products could not build up to useful amounts."
+  "why_matters": "It is one of the oldest answers to where life's building blocks came from, and it gives the atlas a link from planetary gases to the first biomolecules."
+  "written_by": "Chemist"

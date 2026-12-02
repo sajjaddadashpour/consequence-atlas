@@ -1,0 +1,41 @@
+"id": "x.chemistry.prebiotic-feedstock"
+"a":
+  "field": "chemistry"
+  "pattern": "Experiments and meteorite analyses show several routes that make amino-acid, nucleobase, sugar and lipid-precursor molecules from simple feedstocks: spark discharge in gas mixtures, hydrogen cyanide (HCN) chemistry driven by ultraviolet light, formose-type sugar chemistry, and delivery by meteorites."
+"b":
+  "field": "biology"
+  "pattern": "Open question: which of these routes, alone or together, supplied the building blocks (nucleotides, amino acids, lipids) for the first living chemistry on the early Earth."
+"connection": "Open-question card for the prebiotic-feedstock rival set. Named rivals: atmospheric spark / Miller-Urey (x.chemistry.feedstock-atmospheric-spark), cyanosulfidic HCN-UV chemistry (x.chemistry.feedstock-cyanosulfidic), formose sugars with borate (x.chemistry.feedstock-formose-borate), delivery from space (x.chemistry.feedstock-exogenous-delivery), plus the 'other / not yet proposed' branch (x.chemistry.prebiotic-feedstock-other). Rival relation: combinable. The routes are not mutually exclusive, and one molecule can come from more than one route. Hydrothermal-vent chemistry is covered inside metabolism-first (x.biology.origin-metabolism-first), not repeated here. Szostak 2017 (abstract opened) says the nonenzymatic replication of RNA is more complicated and less well understood and that many challenges remain; Orgel 2004 (abstract opened) points to many unresolved problems in the RNA-world scenario. Neither is a verdict on feedstock. MISSING NEIGHBOUR NOT CARDED: the redox state of the early atmosphere and mantle, which several rivals depend on."
+"label": "MAINSTREAM-HYPOTHESIS"
+"support": "mechanism"
+"claim": "pattern"
+"breaks_if": "A single supply route is shown, under conditions with geochemical support, to deliver every needed building block in usable yield with no input from the others (the set would then shrink to that route); or the first living chemistry is shown to need no abiotic supply of building blocks, which would move the question to the selection-onset set (q.chem.selection-onset)."
+"sources":
+- "szostak2017"
+- "orgel2004"
+- "stanford2006"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Question card. No rival is promoted by eliminating the others. Written to follow the schema's rival-set rules (one question, one other, same rivals list on every member)."
+"evidence_rung": 1
+"model_exists": false
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-feedstock"
+"rival_role": "question"
+"rivals":
+- "x.chemistry.prebiotic-feedstock"
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.chemistry.feedstock-cyanosulfidic"
+- "x.chemistry.feedstock-formose-borate"
+- "x.chemistry.feedstock-exogenous-delivery"
+- "x.chemistry.prebiotic-feedstock-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Several different natural processes can make the building blocks of life; nobody knows which one (or which mix) actually supplied the first living chemistry."
+  "says": "Life's building blocks (amino acids, the parts of RNA, sugars, fat-like molecules) can be made from simple starting materials in several different ways. This card holds the open question of which of those ways really happened on the early Earth, and keeps each answer on its own card."
+  "evidence": "Review articles by Szostak (2017) and Orgel (2004), read as abstracts only. The four candidate routes each have their own card with their own sources."
+  "result": "Nothing is settled. The routes can all be true at once, and ruling one out would not confirm another, because an 'other, not yet proposed' answer is kept open."
+  "would_change_mind": "One route shown to supply everything needed without help from the others, or evidence that the first living chemistry did not need building blocks made from non-living chemistry at all."
+  "why_matters": "Every chain from stars and planets to life passes through this step, and the atlas had no card for it. It links to the origin-of-life set, which assumes the building blocks were available."
+  "written_by": "Chemist"

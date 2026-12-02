@@ -1,0 +1,58 @@
+"id": "x.chemistry.feedstock-formose-borate"
+"a":
+  "field": "chemistry"
+  "pattern": "Ricardo et al. 2004 (title: 'Borate minerals stabilize ribose'; abstract not available to open). Furukawa et al. 2019 (abstract opened) report extraterrestrial ribose and other sugars in 3 carbonaceous chondrites, with 13C-enriched carbon isotope compositions that show an extraterrestrial origin, and say the compositions of meteoritic pentoses and a laboratory simulation suggest the sugars formed by formose-like processes."
+"b":
+  "field": "biology"
+  "pattern": "Rival: sugars, including ribose, came from formose-type chemistry (formaldehyde polymerising to sugars) on the early Earth or in space, with borate minerals protecting ribose from decay."
+"connection": "Furukawa et al. say the detection of extraterrestrial sugars 'establishes the existence of natural geological routes to make and preserve them'. Tension inside the set: Powner et al. 2009 (abstract opened) write that ribose is difficult to form selectively and that canonical pyrimidines do not form from ribose plus base, and make nucleotides by a route that bypasses free ribose. The claim that ribose accumulated selectively enough on the early Earth to be used is therefore a conjecture. Ricardo 2004 is cited by title only, so this card does not state what its experiments found beyond the title. Rival 3 of 4; relation combinable."
+"label": "CONJECTURE"
+"support": "mechanism"
+"claim": "cause"
+"breaks_if": "A geochemical setting in which borate is shown to be unavailable at the needed concentration on the early Earth; or evidence that formose mixtures cannot yield ribose in usable proportion without selection by something that was itself unavailable; or that meteoritic sugars came from contamination (the 13C evidence in Furukawa 2019 argues against this)."
+"sources":
+- "ricardo2004"
+- "furukawa2019"
+- "powner2009"
+"status": "contested"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-01, branch chemist/sweep-2026-12-01 from 5af735f; not pushed. Label CONJECTURE: the final step (selective ribose accumulation on the early Earth) has only counter-evidence in opened sources. Ricardo 2004 abstract could not be opened; the card claims only its title."
+"evidence_rung": 1
+"model_exists": false
+"steps":
+- "from": "Formose-like processes (formaldehyde chemistry)"
+  "to": "Ribose and other sugars, seen in carbonaceous chondrites"
+  "label": "MAINSTREAM-HYPOTHESIS"
+  "support": "mechanism"
+  "sources":
+  - "furukawa2019"
+  "evidence_rung": 1
+- "from": "Ribose and other sugars, seen in carbonaceous chondrites"
+  "to": "Selective, lasting accumulation of ribose on the early Earth"
+  "label": "CONJECTURE"
+  "support": "mechanism"
+  "sources":
+  - "furukawa2019"
+  - "powner2009"
+  "evidence_rung": 1
+  "contested": true
+"relation": "combinable"
+"rival_set": "q.chem.prebiotic-feedstock"
+"rival_role": "rival"
+"rivals":
+- "x.chemistry.prebiotic-feedstock"
+- "x.chemistry.feedstock-atmospheric-spark"
+- "x.chemistry.feedstock-cyanosulfidic"
+- "x.chemistry.feedstock-formose-borate"
+- "x.chemistry.feedstock-exogenous-delivery"
+- "x.chemistry.prebiotic-feedstock-other"
+"related":
+- "x.biology.origin-of-life"
+"plain":
+  "summary": "Sugars like ribose can form by formose-type chemistry, and meteorites carry some, but making enough ribose, and keeping it, on the early Earth is unproven."
+  "says": "Sugar-like molecules form when formaldehyde reacts with itself, and 2019 measurements found ribose and other sugars in meteorites that look made this way. A 2004 paper reports that borate minerals help ribose survive. But another group notes ribose is hard to make selectively and built RNA parts without using free ribose."
+  "evidence": "A 2019 meteorite study and a 2009 synthesis paper (abstracts read); a 2004 paper known by its title only."
+  "result": "Sugars from formose-like chemistry exist in meteorites. Whether enough ribose built up on the early Earth to be used is not shown, and one opened source argues against it."
+  "would_change_mind": "A reason borate could not have been available, or evidence that formose chemistry cannot give useful amounts of ribose without outside help."
+  "why_matters": "It is the sugar half of the RNA story, and it sits in tension with the cyanide route in the same set."
+  "written_by": "Chemist"
