@@ -1,0 +1,73 @@
+id: x.hist.akkadian-collapse-causes
+a:
+  field: climate
+  pattern: 'Climate: a dry, dusty interval around 4.2 ka (about 2200 BCE) is recorded in Gulf of Oman
+    dust, an Iranian stalagmite and Syrian soils (Cullen et al. 2000; Carolin et al. 2019; Weiss et al.
+    1993). Bini et al. (2019) review the Mediterranean evidence, c. 4.3-3.8 ka, and report regional differences
+    in timing and wetness.'
+b:
+  field: history
+  pattern: 'History: the Akkadian empire of southern Mesopotamia collapsed, and Tell Leilan on the Habur
+    Plains was abandoned, c. 2200 BCE (Weiss et al. 1993). Whether this was a collapse in the northern
+    plains at all, and what caused it, is disputed.'
+connection: 'Open-question parent for the end of the Akkadian empire and the 4.2 ka event. Rival readings
+  sit side by side and the relation is combinable: a drought and the political and social setting can
+  both be partly right, and a drought can have hit one region and not another. Members: x.hist.akkadian-4-2ka-aridity
+  (drought as a cause), x.hist.akkadian-subsistence-continuity (no disruption in subsistence at three
+  Syrian sites), and the catch-all x.hist.akkadian-collapse-causes-other. The dispute is real: Jaffe et
+  al. (2019) call the question ''highly controversial among historians and archaeologists'', with ''the
+  exact chronology of Akkadian evolution and decline remaining deeply contested'', while Bini et al. (2019)
+  say ''The Mediterranean region and the Levant have returned some of the clearest evidence of a climatically
+  dry period occurring around 4200 years ago.'' and also ''However, some regional evidence is controversial
+  and contradictory, and issues remain regarding timing, progression, and regional articulation of this
+  event.'' Killing one member does not confirm another and never promotes a survivor to ESTABLISHED by
+  elimination.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A dated, regionally complete settlement and climate record settles the order of events for
+  northern and southern Mesopotamia, or the dating of the collapse is shown to be too coarse to order
+  it against the climate record (Jaffe et al. 2019 on the radiometric error range). Ruling out one named
+  rival alone does not close the question while the other branch remains.
+sources:
+- weiss1993-akkadian-collapse
+- jaffe2019-integration-comment
+- bini2019-4-2ka-mediterranean
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Open-question parent. Link type
+  is omitted because this card does not assert a link. Abstracts of Weiss 1993 (Crossref and PubMed),
+  Bini 2019 (Climate of the Past page) and the opened text of Jaffe et al. 2019 were read. The Bini 2019
+  corrigendum (doi:10.5194/cp-15-555-2019-corrigendum, published 12 April 2019) was opened and read: it
+  replaces only the caption of Fig. 10 (a DJF precipitation map for negative NAO years) after the figure
+  had been updated but the caption had not. It does not change the abstract passages quoted on this card.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.akkadian-collapse-causes
+rival_role: question
+rivals:
+- x.hist.akkadian-collapse-causes
+- x.hist.akkadian-4-2ka-aridity
+- x.hist.akkadian-subsistence-continuity
+- x.hist.akkadian-collapse-causes-other
+plain:
+  summary: About 4,200 years ago a dry spell hit the Near East, and the Akkadian empire fell. Scholars
+    disagree on whether the drought caused the fall, whether the north really collapsed, and how the factors
+    combined.
+  says: Around 2200 BCE the Akkadian empire of southern Mesopotamia fell and the northern town of Tell
+    Leilan was abandoned, in the same period as a dry, dusty spell in several climate records. This card
+    does not pick a cause. It holds the question open and lists the main readings side by side; they can
+    all be partly right.
+  evidence: The card rests on the abstracts of Weiss and colleagues 1993 and of Bini and colleagues 2019,
+    and on the opened text of a 2019 comment by Jaffe and colleagues. Jaffe and colleagues call the exact
+    chronology of Akkadian decline deeply contested. Bini and colleagues find the dry signal clear in
+    places but contradictory in others.
+  result: No cause is chosen here. The named rivals are drought as a cause and no disruption of subsistence
+    at three Syrian sites, plus an explicit branch for anything not yet given its own card.
+  would_change_mind: A dated, region-wide record that fixes the order of drought and collapse in both
+    north and south, or a showing that the dates are too coarse to order them at all. Ruling out one reading
+    would not close the question while the leftover branch remains.
+  why_matters: It is the parent for the Akkadian cluster and keeps drought-versus-society debates from
+    being collapsed into one verdict.
+  written_by: Historian

@@ -1,0 +1,88 @@
+id: x.hist.cahokia-mississippi-floods
+a:
+  field: climate
+  pattern: 'Climate: sediment cores from two floodplain lakes show the absence of large Mississippi floods
+    from 600 to 1200 CE and their return after 1200 CE, driven by waning midcontinental aridity (Munoz
+    et al. 2015).'
+b:
+  field: history
+  pattern: 'History: agricultural intensification, population growth and settlement expansion c. 1050
+    CE; sociopolitical reorganisation and depopulation after 1200 CE; abandonment of Cahokia and the surrounding
+    region by 1350 CE (Munoz et al. 2015).'
+connection: 'Large floods -> crop and stored-surplus loss and an uninhabitable floodplain -> depopulation.
+  Munoz et al. (2015): ''unexpectedly high water levels at this time would have made most of the floodplain
+  uninhabitable, and created serious and persistent agricultural shortfalls for Cahokia''s residents by
+  destroying both crops and the agricultural surpluses from previous years stored in underground pits''.
+  They conclude ''The return of large floods after A.D. 1200, driven by waning midcontinental aridity,
+  marks the onset of sociopolitical reorganization and depopulation that culminate in the abandonment
+  of Cahokia and the surrounding region by A.D. 1350.'' and ''Shifts in the frequency and magnitude of
+  flooding may be an underappreciated but critical factor in the formation and dissolution of social complexity
+  in early agricultural societies.''. Link type is constrains: a stated mechanism (''would have''), hedged
+  as ''may be'' a critical factor.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Dated flood records from more sites show no increase in large floods after 1200 CE, or settlement
+  records show depopulation before the floods; or the flood-sediment dating is shown to be off by enough
+  to put the return of floods after abandonment.
+sources:
+- munoz2015-cahokia-floods
+- benson2009-cahokia-climate
+- pompeani2021-cahokia-drought
+status: contested
+proposed_by: historian
+steps:
+- from: floodwater sediment layers in two floodplain lakes
+  to: no large Mississippi floods 600-1200 CE and their return after 1200 CE
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - munoz2015-cahokia-floods
+- from: no large Mississippi floods 600-1200 CE and their return after 1200 CE
+  to: crop and stored-surplus loss and an uninhabitable floodplain
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - munoz2015-cahokia-floods
+- from: crop and stored-surplus loss and an uninhabitable floodplain
+  to: sociopolitical reorganisation, depopulation and abandonment by 1350 CE
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - munoz2015-cahokia-floods
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Munoz et al. 2015 was read in full
+  from the PMC page (author manuscript). The flood mechanism is stated conditionally (''would have'' made
+  the floodplain uninhabitable and destroyed crops and stored surplus). The flood conclusion is also stated
+  as a hypothesis by the authors (''may be'' a critical factor). It conflicts in sign with the drought
+  card for the same centuries: Munoz et al. describe waning aridity after 1200, while Pompeani et al.
+  find strongly evaporative conditions c. 1200-1400 CE at Horseshoe Lake. That disagreement is not resolved
+  here. Link type is constrains.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.cahokia-decline-causes
+rival_role: rival
+rivals:
+- x.hist.cahokia-decline-causes
+- x.hist.cahokia-drought
+- x.hist.cahokia-mississippi-floods
+- x.hist.cahokia-social-factionalism
+- x.hist.cahokia-decline-causes-other
+plain:
+  summary: Mississippi River flood records show few large floods until about 1200, then their return.
+    The authors say this may have helped the city rise, and then helped push people out.
+  says: Sediment from two floodplain lakes shows no large floods from 600 to 1200 CE and their return
+    after 1200. Munoz and colleagues say floods would have made the floodplain uninhabitable and destroyed
+    crops and stored surplus. They call flooding an underappreciated but possibly critical factor.
+  evidence: The evidence is the full text of Munoz and colleagues 2015. The flood record is one set of
+    cores from two lakes, and the authors word the link as possible.
+  result: The flood timing is a measured result of the cores. Whether floods drove depopulation is not
+    shown, and the card stays contested.
+  would_change_mind: More dated flood records showing no rise after 1200, or settlement evidence of depopulation
+    before the floods, or a dating error that puts the floods after abandonment.
+  why_matters: It is the flood rival in the Cahokia set and pulls against the drought reading in the same
+    centuries.
+  written_by: Historian

@@ -1,0 +1,69 @@
+id: x.hist.norse-greenland-end-causes
+a:
+  field: climate
+  pattern: 'Climate: the Medieval Climate Anomaly was uneven in space (Mann et al. 2009); a lake record
+    from the Norse Eastern Settlement shows warmth c. 900-1400 CE and then an unstable climate at the
+    end of the MCA, before abandonment (Lasher and Axford 2019).'
+b:
+  field: history
+  pattern: 'History: Norse settlement in Greenland ended between the 14th and 15th centuries CE (Jackson
+    and Dugmore 2025). Experts reading the same data interpret the decline differently.'
+connection: 'Open-question parent for the end of Norse Greenland. Rival readings sit side by side and
+  the relation is combinable, because the sources treat the end as the product of several things at once.
+  Members: x.hist.norse-greenland-cooling, x.hist.norse-greenland-walrus-ivory, x.hist.norse-greenland-compounding-vulnerabilities,
+  and the catch-all x.hist.norse-greenland-end-causes-other. Jackson and Dugmore (2025) interviewed 13
+  experts and report that they ''we examine the different interpretations of decline by experts using
+  the same data''. Dugmore et al. (2012) open by saying ''Norse Greenland has been seen as a classic case
+  of maladaptation by an inflexible temperate zone society extending into the arctic and collapse driven
+  by climate change.''. Mann et al. (2009) report ''The Medieval period is found to display warmth that
+  matches or exceeds that of the past decade in some regions, but which falls well below recent levels
+  globally.''. Killing one member does not confirm another and never promotes a survivor to ESTABLISHED
+  by elimination.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A dated, farm-level and regional record fixes the order of the settlement's decline against
+  the climate, trade and social series; or the dating of the end of the Eastern and Western Settlements
+  is shown to be too coarse for any ordering. Ruling out one named rival alone does not close the question
+  while the other branch remains.
+sources:
+- jackson2025-norse-interpretations
+- dugmore2012-norse-greenland
+- lasher2019-greenland-warmth
+- mann2009-mca-lia-patterns
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Open-question parent. Link type is
+  omitted because this card does not assert a link. Abstracts of Jackson and Dugmore 2025 (Crossref),
+  Lasher and Axford 2019 (OpenAlex record; the Geology page blocked the fetch) and Mann et al. 2009 (Crossref,
+  PubMed) were read; Dugmore et al. 2012 was read in full from the PMC page.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.norse-greenland-end-causes
+rival_role: question
+rivals:
+- x.hist.norse-greenland-end-causes
+- x.hist.norse-greenland-cooling
+- x.hist.norse-greenland-walrus-ivory
+- x.hist.norse-greenland-compounding-vulnerabilities
+- x.hist.norse-greenland-end-causes-other
+plain:
+  summary: The Norse settlers of Greenland disappeared around the 14th and 15th centuries. Experts using
+    the same data disagree on why, and the main candidates can all be partly right.
+  says: 'Norse settlement in Greenland ended between the 14th and 15th centuries CE, after a Medieval
+    warm spell that was uneven across regions. This card does not pick a cause. It holds the question
+    open and lists the main readings: cooling and storminess, the walrus ivory trade, and a mix of social
+    and economic limits.'
+  evidence: The card uses the abstracts of Jackson and Dugmore 2025, Lasher and Axford 2019 and Mann and
+    colleagues 2009, and the full text of Dugmore and colleagues 2012. Jackson and Dugmore interviewed
+    13 experts who read the same data differently. Mann and colleagues find medieval warmth uneven by
+    region.
+  result: No cause is chosen here. The named rivals are cooling, the walrus ivory trade and compounding
+    vulnerabilities, plus a branch for anything not yet given its own card.
+  would_change_mind: A farm-level, dated record fixing the order of climate, trade and social changes,
+    or a showing that the dates are too coarse for any order. Ruling out one reading would not close the
+    question while the leftover branch remains.
+  why_matters: It is the parent for the Norse cluster and keeps one famous collapse story from being treated
+    as the only reading.
+  written_by: Historian

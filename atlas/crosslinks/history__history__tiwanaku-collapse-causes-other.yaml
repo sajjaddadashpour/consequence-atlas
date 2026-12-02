@@ -1,0 +1,72 @@
+id: x.hist.tiwanaku-collapse-causes-other
+a:
+  field: history
+  pattern: Readings of Tiwanaku's collapse that do not deny a drought of the needed scale at or before
+    the collapse c. A.D. 1100 but hold it was not primary, or in which the answer differs by place, and
+    readings nobody has proposed yet. The opened Erickson 1999 abstract belongs here.
+b:
+  field: history
+  pattern: 'Other: the reading does not deny such a drought but holds it was not primary, or the answer
+    differs by place.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.tiwanaku-collapse-causes (relation:
+  exclusive). ''Other'': the reading does not deny a drought of the needed scale at or before the collapse
+  but holds it was not primary, or the answer differs by place. The three answers are disjoint by construction,
+  because they split on what each reading asserts. Erickson (1999), from the opened abstract: ''Despite
+  these theoretical advances, environmental determinism continues to be invoked to explain Andean prehistory''.
+  The abstract rejects drought as primary (it rejects environmental determinism in favour of socio-cultural
+  explanations) but neither affirms nor denies a drought of the needed scale, so this card does not claim
+  that Erickson affirmed such a drought; the full article was not opened. Bruno et al. (2021) summarise
+  Erickson as arguing ''that farmers in the region were adaptable and that climatic fluctuations were
+  unlikely to be the only cause of the state''s demise''. The phrase that political and social factors
+  ''played a substantive role in the polity''s ultimate demise'' is from Bruno et al. 2021 (citing Janusek
+  2003), not from Kolata et al. 2000. Eliminating the two named rivals would not make this branch ESTABLISHED.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own rival card with sources and
+  a breaks_if test; this residual branch remains for whatever has not yet been proposed. Opening the full
+  Erickson 1999 article could move or split this reading if it turns out to deny a drought of the needed
+  scale.
+sources:
+- erickson1999-neo-determinism
+- bruno2021-winaymarka
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Catch-all branch of an exclusive
+  set. Link type is omitted because this card makes no link claim. The Erickson 1999 abstract (Crossref
+  and OpenAlex) was opened; the full article was not. The abstract rejects environmental determinism and
+  so holds drought was not primary, but neither affirms nor denies a drought of the needed scale; the
+  card is worded as 'does not deny', not as 'the drought occurred'. That is why the card stays CONJECTURE.
+  Bruno et al. 2021 is cited for its summary of Erickson and for the 'played a substantive role' sentence
+  (Bruno citing Janusek 2003). Kolata et al. 2000 does not contain that phrase and is not used as the
+  source of it. Wording tightened 2026-12-02 (America/Regina) after Philosopher's last review.
+evidence_rung: 0
+model_exists: false
+relation: exclusive
+rival_set: q.hist.tiwanaku-collapse-causes
+rival_role: other
+rivals:
+- x.hist.tiwanaku-collapse-causes
+- x.hist.tiwanaku-drought
+- x.hist.tiwanaku-no-drought-signal
+- x.hist.tiwanaku-collapse-causes-other
+plain:
+  summary: A placeholder for readings that do not deny a drought of the needed scale at or before the
+    collapse but hold it was not the main cause, or for answers that differ by place.
+  says: Erickson's 1999 abstract says environmental determinism continues to be invoked to explain Andean
+    prehistory, after arguing that socio-cultural explanations had replaced it. That holds drought was
+    not the primary cause, but the abstract neither affirms nor denies a drought of the needed scale,
+    so this card does not claim that he said such a drought occurred. Bruno and colleagues report Erickson
+    as saying climatic fluctuations were unlikely to be the only cause, and they write that political
+    and social factors played a substantive role.
+  evidence: The evidence is the opened abstract of Erickson 1999 (the full article was not opened) and
+    the opened text of Bruno and colleagues 2021. The 'substantive role' sentence is Bruno's, citing Janusek
+    2003, not Kolata 2000.
+  result: The abstract does not settle the drought's scale, so this reading stays a conjecture. Eliminating
+    the two named rivals would not make this branch a settled answer.
+  would_change_mind: Opening the full Erickson 1999 article and finding that it denies a drought of the
+    needed scale, which could move the reading to the no card; or a new reading written up as its own
+    card.
+  why_matters: In an exclusive set, this branch holds readings that do not deny the drought but hold it
+    was not primary, including Erickson, so they do not overlap the no card.
+  written_by: Historian

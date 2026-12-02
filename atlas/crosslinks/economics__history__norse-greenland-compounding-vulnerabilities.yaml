@@ -1,0 +1,86 @@
+id: x.hist.norse-greenland-compounding-vulnerabilities
+a:
+  field: economics
+  pattern: 'Economy and ecology: the Norse built a flexible subsistence system, with intensified communal
+    seal hunting, walrus hunting and managed caribou, that handled earlier hard years; the late 13th to
+    mid-14th centuries brought unprecedented challenges (Dugmore et al. 2012).'
+b:
+  field: history
+  pattern: 'History: Dugmore et al. argue the settlement ''probably fell victim'' to a combination of
+    large-scale historic processes and vulnerabilities created by its own successful earlier adaptation,
+    being too specialized, too small and too isolated to compete in the new North Atlantic system in the
+    early 15th century.'
+connection: 'Success at one scale made the settlement vulnerable at another: specialised, small and isolated,
+  it could not respond to the combination of climate, sea level, trade and political change. Dugmore et
+  al. (2012) write ''The Norse Greenlanders survived many hard years before the 13th century and not only
+  persevered but prospered.'' and ''However, in the late 13th to mid-14th centuries, the effects of processes
+  operating on different temporal and spatial scales began to coincide, producing unprecedented challenges.''
+  and conclude ''Their failure was an inability to anticipate an unknowable future, an inability to broaden
+  their traditional ecological knowledge base, and a case of being too specialized, too small, and too
+  isolated''. This is a multi-factor reading that includes the climate and trade cards, not a single cause.
+  Jackson and Dugmore (2025) record that experts read the data differently. No link type: the card names
+  a combination of factors, not one mechanism or bound.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Farm-level evidence shows that specialisation or isolation did not limit the settlement's responses,
+  or shows abandonment before the compounding pressures arose; or an independent analysis attributes the
+  end to a single factor with a dated record that excludes the others.
+sources:
+- dugmore2012-norse-greenland
+- jackson2025-norse-interpretations
+status: contested
+proposed_by: historian
+steps:
+- from: archaeological and environmental records of subsistence (seal, walrus, caribou)
+  to: a flexible, successful Norse subsistence system before the late 13th century
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - dugmore2012-norse-greenland
+- from: a flexible, successful Norse subsistence system before the late 13th century
+  to: unprecedented challenges to a specialised, small, isolated settlement
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - dugmore2012-norse-greenland
+- from: unprecedented challenges to a specialised, small, isolated settlement
+  to: the end of Norse settlement
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - dugmore2012-norse-greenland
+  - jackson2025-norse-interpretations
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Dugmore et al. 2012 was read in full
+  from the PMC page; Jackson and Dugmore 2025 abstract was read. Dugmore is an author of both papers,
+  so the 2025 paper is not an independent check. Link type is omitted because the card describes a combination,
+  not one mechanism or bound.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.norse-greenland-end-causes
+rival_role: rival
+rivals:
+- x.hist.norse-greenland-end-causes
+- x.hist.norse-greenland-cooling
+- x.hist.norse-greenland-walrus-ivory
+- x.hist.norse-greenland-compounding-vulnerabilities
+- x.hist.norse-greenland-end-causes-other
+plain:
+  summary: One reading holds that the Norse in Greenland adapted well for centuries, but their success
+    left them too specialised, small and isolated to cope when several pressures arrived together.
+  says: Dugmore and colleagues argue the Norse created a flexible, successful way of living in Greenland,
+    then faced climate, sea-level, trade and political changes together in the late 13th to 15th centuries.
+    Their failure, they say, was not foreseeing an unknowable future and being too specialised, too small
+    and too isolated.
+  evidence: The card uses the full text of Dugmore and colleagues 2012 and the abstract of Jackson and
+    Dugmore 2025. Dugmore wrote both, so the second is not an independent check.
+  result: This is a reasoned reading, not a measurement, and it includes the climate and trade cards as
+    parts. It stays contested.
+  would_change_mind: Farm-level evidence that specialisation or isolation did not limit the settlement's
+    responses, or evidence of abandonment before the pressures arrived.
+  why_matters: It is the multi-factor rival in the Norse set and shows how a collapse can be read as the
+    meeting of causes rather than one.
+  written_by: Historian

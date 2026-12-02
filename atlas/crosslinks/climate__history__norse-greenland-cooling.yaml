@@ -1,0 +1,95 @@
+id: x.hist.norse-greenland-cooling
+a:
+  field: climate
+  pattern: 'Climate: decadal cooling coinciding with year-to-year swings, increased summer sea ice around
+    the Eastern Settlement, sea-level rise, and more North Atlantic storminess after A.D. 1425, from the
+    late 13th to the 15th century (Dugmore et al. 2012); an unstable climate at the end of the MCA, before
+    abandonment (Lasher and Axford 2019).'
+b:
+  field: history
+  pattern: 'History: loss of lowland pasture and boat houses, harder fodder and stock survival, and more
+    hazardous voyages to the walrus grounds and to Norway, then the end of Norse settlement in the 14th-15th
+    centuries (Dugmore et al. 2012; Jackson and Dugmore 2025).'
+connection: 'Cooling, sea ice, storms and sea-level rise -> less pasture and fodder, harder stock survival,
+  riskier voyages -> pressure on the settlement. Mechanisms as stated by Dugmore et al. (2012): ''Sea-level
+  rise operating over century time scales destroyed significant areas of lowland pasture and maritime
+  infrastructure such as boat houses''; ''A general reduction in summer temperatures would have had adverse
+  impact on stock survival''; and ''Increased North Atlantic storminess (especially after A.D. 1425) would
+  have increased hazards to sailing, threatening voyages to the Northern hunting grounds for walrus and
+  the vital communications with Norway, the lifeline for both exports and imports.''. Lasher and Axford
+  (2019) report ''Highly variable δ18O values record an unstable climate at the end of the MCA, preceding
+  Norse abandonment of Greenland.''. The same authors limit the claim: ''although climate change had impacts,
+  the end of Norse settlement can only be truly understood as a complex socioenvironmental system that
+  includes local and interregional interactions operating at different geographic and temporal scales''.
+  Link type is constrains because the mechanisms are stated conditionally (''would have'') and the authors
+  reject climate as the sole cause.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Independent, dated records show no cooling, sea-ice or storminess change in the settlement
+  area in the late 13th to 15th centuries; or farm-level evidence shows abandonment before those changes;
+  or fodder and stock records show no effect of the cooling.
+sources:
+- dugmore2012-norse-greenland
+- lasher2019-greenland-warmth
+- mann2009-mca-lia-patterns
+- jackson2025-norse-interpretations
+status: contested
+proposed_by: historian
+steps:
+- from: lake-sediment oxygen isotopes (south Greenland) and multiproxy reconstructions
+  to: warmth c. 900-1400 CE, then an unstable climate at the end of the MCA
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - lasher2019-greenland-warmth
+  - dugmore2012-norse-greenland
+- from: warmth c. 900-1400 CE, then an unstable climate at the end of the MCA
+  to: less pasture and fodder, harder stock survival and riskier voyages
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - dugmore2012-norse-greenland
+- from: less pasture and fodder, harder stock survival and riskier voyages
+  to: the end of Norse settlement in the 14th-15th centuries
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - dugmore2012-norse-greenland
+  - jackson2025-norse-interpretations
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Dugmore et al. 2012 was read in
+  full from the PMC page; Lasher and Axford 2019 abstract came from the OpenAlex record; Mann 2009 and
+  Jackson and Dugmore 2025 abstracts were read. Link type is constrains, not causes: Dugmore et al. say
+  climate had impacts but the end can only be understood as a complex socioenvironmental system, and their
+  mechanisms are conditional. The proxy figures cited by Dugmore et al. (ice cores, multiproxy reconstructions)
+  were not opened individually.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.norse-greenland-end-causes
+rival_role: rival
+rivals:
+- x.hist.norse-greenland-end-causes
+- x.hist.norse-greenland-cooling
+- x.hist.norse-greenland-walrus-ivory
+- x.hist.norse-greenland-compounding-vulnerabilities
+- x.hist.norse-greenland-end-causes-other
+plain:
+  summary: Cooling, sea ice, storms and rising seas made farming and sailing harder for the Norse in Greenland
+    in the late 1200s to 1400s. The authors say this had impacts but cannot alone explain the end.
+  says: Dugmore and colleagues describe sea-level rise that destroyed pasture and boat houses, cooler
+    summers that would have hurt stock, and storms after 1425 that would have made voyages riskier. Lasher
+    and Axford find an unstable climate at the end of the medieval warm period, before abandonment. Dugmore
+    and colleagues say climate had impacts but the end is a complex system.
+  evidence: The card uses the full text of Dugmore and colleagues 2012 and the abstracts of Lasher and
+    Axford 2019 and Jackson and Dugmore 2025. The individual ice-core and multiproxy records Dugmore cites
+    were not opened here.
+  result: The warm period and the later unstable climate are treated as measured. Whether climate change
+    made a decisive difference to the settlement is disputed, and the card stays contested.
+  would_change_mind: Dated records showing no cooling, sea-ice or storm change in the settlement area;
+    farm evidence showing abandonment before those changes; or fodder and stock records showing no effect.
+  why_matters: It is the climate rival in the Norse set. It tests how far a climate record limits a society's
+    options without being the cause of its end.
+  written_by: Historian

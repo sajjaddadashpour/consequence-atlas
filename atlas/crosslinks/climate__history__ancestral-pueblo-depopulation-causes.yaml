@@ -1,0 +1,61 @@
+id: x.hist.ancestral-pueblo-depopulation-causes
+a:
+  field: climate
+  pattern: 'Climate: tree-ring reconstructions of drought severity and cutting dates show repeated megadroughts
+    in the Southwest between A.D. 860 and 1600, including mid-12th-century and late-13th-century droughts
+    (Benson and Berry 2009); a maize-niche reconstruction for the central Mesa Verde region for A.D. 600-1280
+    (Schwindt et al. 2016).'
+b:
+  field: history
+  pattern: 'History: aggregation, abandonment and out-migration from many Southwestern regions, and the
+    depopulation of the central Mesa Verde region c. A.D. 1280 (Benson and Berry 2009; Schwindt et al.
+    2016).'
+connection: 'Open-question parent for Ancestral Pueblo depopulation, with Mesa Verde the best-studied
+  case. Rival readings sit side by side and the relation is combinable. Members: x.hist.ancestral-pueblo-megadrought,
+  x.hist.ancestral-pueblo-social-response, and the catch-all x.hist.ancestral-pueblo-depopulation-causes-other.
+  Schwindt et al. (2016): ''Late thirteenth-century climate deterioration, by itself, cannot explain the
+  demise of Mesa Verde society''. Benson and Berry (2009): ''aggregation, abandonment, and out-migration
+  from many archaeological regions occurred during several widespread megadroughts''. Killing one member
+  does not confirm another and never promotes a survivor to ESTABLISHED by elimination.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: Dated, local settlement and climate series for each Southwestern region fix whether depopulation
+  began before, during or after the droughts; the question is closed only for the regions covered. Ruling
+  out one named rival alone does not close the question while the other branch remains.
+sources:
+- benson-berry2009-southwest
+- schwindt2016-mesa-verde
+- varien2007-mesa-verde-ecology
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Open-question parent. Link type is
+  omitted because this card does not assert a link. Benson and Berry 2009 was read as an OpenAlex abstract
+  record (the full-text page blocked the fetch); Schwindt et al. 2016 was read in full from PMC; Varien
+  et al. 2007 was read at Crossref abstract level.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.ancestral-pueblo-depopulation-causes
+rival_role: question
+rivals:
+- x.hist.ancestral-pueblo-depopulation-causes
+- x.hist.ancestral-pueblo-megadrought
+- x.hist.ancestral-pueblo-social-response
+- x.hist.ancestral-pueblo-depopulation-causes-other
+plain:
+  summary: Ancestral Pueblo people left much of the US Southwest in the 1100s and 1200s. Some work links
+    this to megadroughts; other work finds the Mesa Verde depopulation began before the great drought.
+  says: 'This card holds the question open and lists the readings: megadrought, a climate-mediated social
+    response, and anything else. It treats Mesa Verde as the best-studied case. It does not choose between
+    them.'
+  evidence: The card uses the abstract of Benson and Berry 2009, the full text of Schwindt and colleagues
+    2016 and the abstract of Varien and colleagues 2007.
+  result: No cause is chosen here. Schwindt and colleagues say late thirteenth-century climate deterioration
+    alone cannot explain the demise of Mesa Verde society.
+  would_change_mind: Dated local settlement and climate series for each region that fix whether depopulation
+    began before, during or after the droughts. Ruling out one reading would not close the question while
+    the leftover branch remains.
+  why_matters: It is the parent for the Pueblo cluster and keeps the megadrought story from being the
+    only story.
+  written_by: Historian

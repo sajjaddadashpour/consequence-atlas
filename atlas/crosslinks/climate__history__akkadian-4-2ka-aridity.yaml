@@ -1,0 +1,104 @@
+id: x.hist.akkadian-4-2ka-aridity
+a:
+  field: climate
+  pattern: 'Climate: Gulf of Oman marine core, an abrupt increase in dust and Mesopotamian aridity dated
+    4025 +/- 125 calendar yr BP that persisted about 300 years (Cullen et al. 2000); Iranian stalagmite,
+    an abrupt onset of dust-sourced Mg/Ca at 4.26 ka lasting 290 years (Carolin et al. 2019); Tell Leilan
+    soil stratigraphy, a marked increase in aridity at 2200 BCE (Weiss et al. 1993).'
+b:
+  field: history
+  pattern: 'History: abandonment of Tell Leilan, regional desertion of the Habur Plains and collapse of
+    the Akkadian empire c. 2200 BCE (Weiss et al. 1993). Carolin et al. report no significant decadal-level
+    difference between the start of the larger dust event (4.26 ka) and the timing of settlement abandonment
+    in northern Mesopotamia.'
+connection: 'Abrupt aridity and dust -> degraded land use for rain-fed farming on the Habur Plains ->
+  abandonment of Tell Leilan, regional desertion and the collapse of the empire. Mechanism as stated by
+  Weiss et al. (1993): ''At 2200 B. C., a marked increase in aridity and wind circulation, subsequent
+  to a volcanic eruption, induced a considerable degradation of land-use conditions.'' and ''this abrupt
+  climatic change evidently caused abandonment of Tell Leilan, regional desertion, and collapse of the
+  Akkadian empire based in southern Mesopotamia''. Cullen et al. (2000) are more guarded: ''implicating
+  a sudden shift to more arid conditions as a key factor contributing to the collapse of the Akkadian
+  empire''. Carolin et al. (2019) give the timing: ''no significant difference, at decadal level, between
+  the start date of the second, larger dust event and the timing of North Mesopotamia settlement abandonment''.
+  Disputed by Jaffe et al. (2019): the stalagmites are ''The reconstructed speleothem records are located
+  800 km from Tell Leilan'', the dating leaves open scenarios from 150 years of drought before collapse
+  to collapse 13 years before the drought, and ''resilience, rather than wholesale collapse, is often
+  the observed outcome''. Soltysiak and Fernandes (2021) find ''with no indication of disruption associated
+  with the 4.2 kya event'' in three Syrian sites. Link type is causes only because Weiss et al. state
+  the causal conclusion in their own voice; the card stays contested.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Independent, well-dated records show no dry anomaly in Mesopotamia and Iran c. 4.3-3.9 ka;
+  or abandonment at Tell Leilan and neighbouring sites is dated decades before the dry onset; or surveys
+  show no regional discontinuity across the northern plains (Soltysiak and Fernandes cite more than 20
+  sites in northern Mesopotamia with no evidence of population discontinuity); or the dating error range
+  is larger than the interval being argued.
+sources:
+- weiss1993-akkadian-collapse
+- cullen2000-akkadian-deep-sea
+- carolin2019-dust-4-2ka
+- jaffe2019-integration-comment
+- soltysiak2021-much-ado
+status: contested
+proposed_by: historian
+steps:
+- from: dust, stalagmite and soil records (Gulf of Oman, Iran, Tell Leilan)
+  to: dry, dusty interval c. 4.2 ka (about 300 years)
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - cullen2000-akkadian-deep-sea
+  - carolin2019-dust-4-2ka
+  - weiss1993-akkadian-collapse
+- from: dry, dusty interval c. 4.2 ka (about 300 years)
+  to: degraded land use and harvest failure in rain-fed northern Mesopotamia
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - weiss1993-akkadian-collapse
+- from: degraded land use and harvest failure in rain-fed northern Mesopotamia
+  to: abandonment of Tell Leilan, regional desertion and the empire's collapse
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - weiss1993-akkadian-collapse
+  - jaffe2019-integration-comment
+  - soltysiak2021-much-ado
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Abstracts of Weiss 1993 (Crossref,
+  PubMed), Carolin 2019 (Crossref, Europe PMC) and Soltysiak and Fernandes 2021 (Crossref, Cambridge page)
+  were read; Cullen 2000 abstract came from the OpenAlex record (the Geology page blocked the fetch);
+  Jaffe et al. 2019 was read in full from the PMC page. Link type is causes because Weiss et al. 1993
+  say the climatic change 'evidently caused' the collapse; Cullen et al. say 'a key factor contributing'.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.akkadian-collapse-causes
+rival_role: rival
+rivals:
+- x.hist.akkadian-collapse-causes
+- x.hist.akkadian-4-2ka-aridity
+- x.hist.akkadian-subsistence-continuity
+- x.hist.akkadian-collapse-causes-other
+plain:
+  summary: Dust and soil records show a sharp dry spell about 4,200 years ago, and some researchers argue
+    it drove farmers out of northern Mesopotamia and helped end the Akkadian empire. Critics dispute the
+    dating and the reach.
+  says: Marine dust off the Gulf of Oman, an Iranian cave stalagmite and soils at Tell Leilan all point
+    to a sharp, long dry spell around 2200 BCE. Weiss and colleagues argue the drought degraded farmland
+    in the rain-fed north and helped cause abandonment and the empire's fall. Cullen and colleagues call
+    it a key contributing factor.
+  evidence: The records are abstracts of Weiss and colleagues 1993, Cullen and colleagues 2000 and Carolin
+    and colleagues 2019. Jaffe and colleagues 2019 reply that the stalagmite sits 800 km from Tell Leilan
+    and the dating cannot order drought and collapse. Soltysiak and Fernandes 2021 found no disruption
+    in isotopes at three Syrian sites.
+  result: The dry spell is treated as a measured fact on the first step. Whether it caused the abandonment
+    and collapse remains disputed, and the card stays contested.
+  would_change_mind: Independent dated records showing no dry spell; abandonment dated decades before
+    the dry onset; or surveys showing no regional break across the northern plains. A dating error larger
+    than the gap between drought and collapse would also end the argument.
+  why_matters: It is the climate-cause rival in the Akkadian set and a test of how far a drought record
+    can be read as the cause of a political collapse.
+  written_by: Historian

@@ -1,0 +1,70 @@
+id: x.hist.ming-collapse-causes
+a:
+  field: climate
+  pattern: 'Climate: reconstructed cooling, aridification and drought in China in the late 16th and 17th
+    centuries, including severe drought in 1627-1643 (Zheng et al. 2014); a review of the Little Ice Age
+    literature on the Ming (Fan 2023).'
+b:
+  field: history
+  pattern: 'History: the Ming dynasty ruled 1368-1644 and fell when the Manchu military took Beijing in
+    1644 (Fan 2023), after peasant uprisings, a fiscal crisis and military defeat.'
+connection: 'Open-question parent for the Ming-Qing transition. It is a regional case under the existing
+  global question q.hist.general-crisis-17th-century (members x.hist.general-crisis-17c-causes and x.hist.general-crisis-little-ice-age)
+  and is linked to them, not duplicated. Rival readings sit side by side and the relation is combinable.
+  Members: x.hist.ming-climate-stress, x.hist.ming-silver-monetary, and the catch-all x.hist.ming-collapse-causes-other.
+  Fan (2023) cautions ''scholars must exercise caution when assuming that adverse climatic conditions
+  uniformly impacted the Ming empire during the Little Ice Age'', and ''any straightforward models that
+  presume causal determination risk ignoring historical facts''. Atwell (2005) argued earlier that a fall
+  in silver imports ''was one of the factors (though not the only one) that contributed to the fall of
+  the Ming dynasty in 1644''. Killing one member does not confirm another and never promotes a survivor
+  to ESTABLISHED by elimination.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A regionally resolved, dated set of climate, grain, fiscal and unrest series for the late Ming
+  fixes the order of events in each region; the question is closed only for the regions covered. Ruling
+  out one named rival alone does not close the question while the other branch remains.
+sources:
+- zheng2014-ming-climate
+- fan2023-lia-ming-review
+- atwell2005-silver-imports
+- vonglahn1996-monetary-crisis
+status: contested
+proposed_by: historian
+notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Open-question parent, linked to the
+  existing global general-crisis cards (related), not a duplicate. Link type is omitted because this card
+  does not assert a link. The Zheng 2014 abstract was read through WebFetch (the Springer page blocked
+  a direct fetch, and the full text is paywalled); Fan 2023 was read in full (MDPI open access); the Atwell
+  2005 and Von Glahn 1996 abstracts were read in Crossref.
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.ming-collapse-causes
+rival_role: question
+rivals:
+- x.hist.ming-collapse-causes
+- x.hist.ming-climate-stress
+- x.hist.ming-silver-monetary
+- x.hist.ming-collapse-causes-other
+related:
+- x.hist.general-crisis-little-ice-age
+- x.hist.general-crisis-17c-causes
+plain:
+  summary: The Ming dynasty fell in 1644 after a cold, dry stretch, rebellion and fiscal strain. Scholars
+    differ over how much weather, the silver trade, or other causes mattered, and these can all be partly
+    true.
+  says: This card holds the Ming-Qing transition as one regional case of the wider 17th-century crisis.
+    It does not pick a cause. The main readings are climate stress, a monetary crisis from falling silver
+    imports, and anything else. A recent review warns against treating bad weather as hitting the empire
+    evenly.
+  evidence: The card uses the abstract of Zheng and colleagues 2014, the review by Fan 2023, and the abstracts
+    of Atwell 2005 and Von Glahn 1996. The Zheng abstract came through a page fetch because the publisher
+    blocked a direct fetch.
+  result: No cause is chosen here. Fan says straightforward models that presume causal determination risk
+    ignoring historical facts.
+  would_change_mind: Regionally resolved, dated series for climate, grain, taxes and unrest that fix the
+    order of events in each region. Ruling out one reading would not close the question while the leftover
+    branch remains.
+  why_matters: It is the parent for the Ming cluster and connects to the global 17th-century crisis set
+    without copying it.
+  written_by: Historian

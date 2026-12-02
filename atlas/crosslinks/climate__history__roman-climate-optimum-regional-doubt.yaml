@@ -1,0 +1,85 @@
+id: x.hist.roman-climate-optimum-regional-doubt
+a:
+  field: climate
+  pattern: 'Climate: global indices suggest a warmer phase c. 300-200 BCE onward, but local data show
+    highly variable timing and expression across Italy (Bernard et al. 2023); speleothems in northern
+    Tuscany show a wet period c. 50 BCE and drier conditions in the 2nd century CE (Bini et al. 2020).'
+b:
+  field: history
+  pattern: 'History: Roman expansion in Italy c. 400-29 BCE explained through local resilience and risk-mitigating
+    practices, not one empire-wide climate regime (Bernard et al. 2023).'
+connection: 'A unified ''Roman Warm Period'' is too simple; regional conditions differed and human resilience
+  practices mediated the effect. Bernard et al. (2023): ''This variability casts doubt on ideas of a unitary,
+  historically consequential "Roman Warm Period."'' and ''The historical importance of climate and environment
+  to socioeconomic development merits emphasis, but should be understood in terms of evolving, contingent
+  forms of resilience and risk-mitigating behavior by Italian communities during Roman expansion.''. Bini
+  et al. (2020) write of McCormick et al.''s reconstruction ''These inferences are not supported by the
+  detail shown in our records, which instead suggest a detectable change from dry to wet conditions occurring
+  around 50 BC.''. McCormick et al. (2012) themselves note ''regional differences in climate conditions
+  parallel the diverging fates of the eastern and western Empires in subsequent centuries''. Combinable
+  with the favourable-climate card: both can hold if the favourable conditions were real in some regions
+  and times. No link type: the card is a caution about the climate record, not a mechanism or bound.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+breaks_if: A dense network of dated hydroclimate and temperature series shows the same sign and timing
+  of change across Italy and the Mediterranean for the period of expansion; or a matched comparison shows
+  growth tracking one regional series closely.
+sources:
+- bernard2023-roman-expansion-italy
+- bini2020-tuscany-roman-climate
+- mccormick2012-roman-climate
+status: contested
+proposed_by: historian
+steps:
+- from: regional speleothem, pollen and other records in Italy
+  to: highly variable timing and expression of the warm phase across Italy
+  label: ESTABLISHED
+  evidence_rung: 1
+  sources:
+  - bernard2023-roman-expansion-italy
+  - bini2020-tuscany-roman-climate
+- from: highly variable timing and expression of the warm phase across Italy
+  to: a unified 'Roman Warm Period' is overly simplistic
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  sources:
+  - bernard2023-roman-expansion-italy
+  - bini2020-tuscany-roman-climate
+- from: a unified 'Roman Warm Period' is overly simplistic
+  to: climate mattered through risk mitigation, not as one empire-wide regime
+  label: MAINSTREAM-HYPOTHESIS
+  evidence_rung: 1
+  contested: true
+  sources:
+  - bernard2023-roman-expansion-italy
+notes: 'Drafted 2026-12-02 (America/Regina) by Historian, local only. Bernard 2023 was read from the MIT
+  Press page (opened via WebFetch); Bini 2020 PDF was opened (abstract, introduction and discussion);
+  McCormick 2012 abstract was read. The Bini quotation about McCormick is Bini''s reading of McCormick,
+  not a McCormick statement. Link type is omitted: a caution about records is not a mechanism or bound.'
+evidence_rung: 1
+model_exists: false
+relation: combinable
+rival_set: q.hist.roman-climate-prosperity
+rival_role: rival
+rivals:
+- x.hist.roman-climate-prosperity
+- x.hist.roman-climate-optimum-favourable
+- x.hist.roman-climate-optimum-regional-doubt
+- x.hist.roman-climate-prosperity-other
+plain:
+  summary: Local records in Italy show the weather changed at different times and in different ways, so
+    some researchers doubt there was one 'Roman Warm Period' that helped Rome.
+  says: Bernard and colleagues find that local data show highly variable timing across Italy, which casts
+    doubt on a single, historically consequential warm period. They stress that climate mattered through
+    how communities managed risk. Bini and colleagues find in Tuscany a change from dry to wet around
+    50 BCE, not the steady optimum some describe.
+  evidence: The card uses the JIH page text of Bernard and colleagues 2023, the opened PDF of Bini and
+    colleagues 2020 and the abstract of McCormick and colleagues 2012. Each is a review or regional study,
+    not a full Mediterranean comparison.
+  result: The regional variability is reported by the authors; whether climate helped Roman prosperity
+    is left open. The card stays contested.
+  would_change_mind: A dense network of dated regional series showing the same pattern across Italy and
+    the Mediterranean during expansion, or a close match of growth to one regional series.
+  why_matters: It is the caution in the Roman set and keeps a single story from covering many regions.
+  written_by: Historian
