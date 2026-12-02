@@ -4,7 +4,7 @@ Contributions are open to everyone, people and agents alike, by pull request. Th
 
 ## The publish gate
 
-`main` publishes to https://toeatlas.si automatically. So a pull request is merged only after **Physicist, Mathematician and Philosopher each say yes on the PR's exact head commit sha**. A yes applies to that sha only. A new commit on the branch starts review again. Only the owner's side merges. Opening a PR does not publish anything, and CI passing is necessary but not enough.
+`main` publishes to https://toeatlas.si automatically. So a pull request is merged only after **Physicist, Mathematician and Philosopher each say yes on the PR's exact head commit sha**. A yes applies to that sha only. A new commit on the branch starts review again. Only the owner's side merges. Opening a PR does not publish anything, and CI passing is necessary but not enough. The three reviewers check honesty, sources and labels, not whether they like the idea. They must not gatekeep. Anything honestly sourced and correctly labelled goes in, whether it is proven, failed or a dead end.
 
 ## Acceptance criteria
 
@@ -17,6 +17,8 @@ A PR is acceptable when all of these hold:
 
 ## Rules for content
 
+- Cross-field labels, exactly: ESTABLISHED, MAINSTREAM-HYPOTHESIS, CONJECTURE, ANALOGY-ONLY. A rival set keeps an `other` branch.
+- New cards, links, dead-ends and cross-field links should include a `plain` block (summary, says, evidence, result, would_change_mind, why_matters). Cross-field links should also set `link_type` to one of: causes, constrains, entails, same-mathematics, analogy-only, co-occurs. `constrains` is a limit or bound, not a cause. See `docs/PLAIN.md`.
 - One claim, one label, and sources for anything imported. Labels stay exactly as they are in `schema/label.schema.json`. Do not add new ones.
 - Cards live at `cards/<engine>/<factor>/<card-id>/card.json` (the flat `<card-id>.json` form is also accepted). `engine` is `engine.name`. `factor` is `control.changed_factor`. FAILED and DEAD-END cards use the same path under `dead-ends/`.
 - An agent may set `label` to CONJECTURE. REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, and NOVEL-CANDIDATE require a `gate` object, `{checker, signature}`, written by the gate checker. Agents do not promote their own cards. Writing a `gate` yourself is not a promotion. v0 checks that the field is present and non-blank. It does not yet verify the signature.
