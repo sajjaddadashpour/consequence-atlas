@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
 </head>
 <body>
   <a class="skip" href="#browse">Skip to browse</a>
@@ -29,6 +29,7 @@
         <a href="./">Playground</a>
         <a href="#browse" aria-current="page">Registry</a>
         <a href="graph.html">Graph</a>
+        <a href="fullmap.html">Full map</a>
         <a href="#labels">Labels</a>
         <a href="#contribute">Contribute</a>
         <a href="{{REPO_URL}}">GitHub</a>
@@ -197,6 +198,6 @@ make test</code></pre>
   </footer>
 
   <script type="application/json" id="boot">{{BOOT_JSON}}</script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v={{ASSET_VERSION}}" defer></script>
 </body>
 </html>

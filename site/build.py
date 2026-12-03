@@ -448,6 +448,7 @@ def render_html(template: str, index: dict) -> str:
         "{{GENERATED_AT}}": _escape(index["generated_at"]),
         "{{SOURCE_COMMIT}}": _escape(commit),
         "{{SOURCE_COMMIT_SHORT}}": _escape(short),
+        "{{ASSET_VERSION}}": _escape(commit[:12] if commit else index["generated_at"].replace(":", "").replace("-", "")),
         "{{REPO_URL}}": GITHUB_REPO,
         "{{N_CARDS}}": str(counts["cards"]),
         "{{N_DEAD_ENDS}}": str(counts["dead_ends"]),
@@ -599,7 +600,9 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     (out / "registry.html").write_text(render_html(registry, index), encoding="utf-8")
     graph_page = (SITE_DIR / "templates" / "graph.html").read_text(encoding="utf-8")
     (out / "graph.html").write_text(render_html(graph_page, index), encoding="utf-8")
-    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css"):
+    fullmap_page = (SITE_DIR / "templates" / "fullmap.html").read_text(encoding="utf-8")
+    (out / "fullmap.html").write_text(render_html(fullmap_page, index), encoding="utf-8")
+    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css"):
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     copy_models(out)
@@ -614,6 +617,9 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
         sys.path.insert(0, str(REPO_ROOT))
     from verify.gen_graph import build_graph, dumps as dumps_graph
     (out / "data" / "graph.json").write_text(dumps_graph(build_graph(root)), encoding="utf-8")
+    from verify.gen_fullmap import build_fullmap, dumps as dumps_fullmap
+
+    (out / "data" / "fullmap.json").write_text(dumps_fullmap(build_fullmap(root)), encoding="utf-8")
     if preview is not None:
         (out / "data" / "preview.json").write_text(
             json.dumps(preview, ensure_ascii=False, separators=(",", ":")),
