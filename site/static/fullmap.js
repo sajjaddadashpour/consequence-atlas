@@ -410,7 +410,7 @@ function renderGaps() {
   };
   const orphansByKind = countBy(cov.orphans, (o) => o.kind);
   $("fm-gaps").innerHTML = `
-    <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Causal ${c.edges_by_class.causal}, evidential ${c.edges_by_class.evidential}, thematic ${c.edges_by_class.thematic}, provenance ${c.edges_by_class.provenance}. The map falls into ${c.components} separate pieces; the largest holds ${c.largest_component} nodes.</p>
+    <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Causal ${c.edges_by_class.causal} (of these, ${c.causal_record_edges} join one record to another; the other ${c.causal_hub_edges} only place a causal crosslink's two ends in their fields and are not separate claims), evidential ${c.edges_by_class.evidential}, thematic ${c.edges_by_class.thematic}, provenance ${c.edges_by_class.provenance}. The map falls into ${c.components} separate pieces; the largest holds ${c.largest_component} nodes.</p>
     <p class="quiet">A crosslink's two ends are free-text patterns, not nodes. So a causal crosslink joins two fields, but it cannot yet chain into another crosslink unless its file lists refs. Writing refs on both ends is how the causal map grows.</p>
     <h3>Thinnest field pairs (at least one relation)</h3>
     <ul>${cov.thinnest_cross_field_pairs.map((p) => `<li>${esc(p.fields.join(" × "))}: ${p.total} (${p.crosslinks} crosslinks, ${p.edges} other edges)</li>`).join("")}</ul>

@@ -429,6 +429,9 @@ def _finish(b: _Builder, root: Path) -> dict:
         "edges_by_relation": dict(sorted(Counter(e["relation"] for e in edges).items())),
         "edges_by_class": {k: sum(1 for e in edges if e["class"] == k) for k in CLASSES},
         "relations_in_files": sum(e["mentions"] for e in edges),
+        # Field-hub edges (xl-field-a / xl-field-b) only place a crosslink's ends in a field; they are not claims.
+        "causal_hub_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] in ("xl-field-a", "xl-field-b")),
+        "causal_record_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] not in ("xl-field-a", "xl-field-b")),
         "crosslinks_by_claim_class": dict(sorted(Counter(n["claim_class"] for n in nodes if n["kind"] == "crosslink").items())),
         "orphans": len(orphans),
         "components": len(sizes),

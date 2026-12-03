@@ -129,3 +129,11 @@ def test_site_build_writes_fullmap(tmp_path):
     js = (out / "fullmap.js").read_text(encoding="utf-8")
     assert "https://" not in js and "import " not in js
     assert 'cache: "no-cache"' in js
+
+
+def test_causal_count_splits_hub_edges_from_record_claims():
+    c = _map()["counts"]
+    assert c["causal_hub_edges"] + c["causal_record_edges"] == c["edges_by_class"]["causal"]
+    hub = sum(1 for e in _map()["edges"] if e["class"] == "causal" and e["source"].startswith("field:") or
+              e["class"] == "causal" and e["target"].startswith("field:"))
+    assert hub == c["causal_hub_edges"]
