@@ -82,7 +82,7 @@ def test_pending_priest_design_record_is_a_placeholder():
 def test_forge_notes_are_internal_records():
     sources = json.loads((REPO / "sources" / "sources.json").read_text(encoding="utf-8"))
     forge = [item for item in sources if item.get("kind") == "internal-record"]
-    assert len(forge) == 16
+    assert len(forge) == 20
     catalog = load_source_catalog(REPO)
     for record in forge:
         assert record.get("authors") == ["Physicist"]
