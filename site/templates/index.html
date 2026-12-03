@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
 </head>
 <body>
   <a class="skip" href="#universe-map">Skip to the map</a>
@@ -29,6 +29,7 @@
         <a href="#atlas" aria-current="page">Atlas</a>
         <a href="registry.html">Registry</a>
         <a href="graph.html">Graph</a>
+        <a href="fullmap.html">Full map</a>
         <a href="registry.html#labels">Labels</a>
         <a href="{{REPO_URL}}">GitHub</a>
       </nav>
@@ -134,6 +135,6 @@
   <noscript><p class="wrap">This atlas needs JavaScript to move the dials. The records are still at <a href="data/index.json">data/index.json</a> and <a href="llms.txt">llms.txt</a>.</p></noscript>
   <script type="application/json" id="boot">{{BOOT_JSON}}</script>
   <script type="application/json" id="preview">{{PREVIEW_JSON}}</script>
-  <script type="module" src="playground.js"></script>
+  <script type="module" src="playground.js?v={{ASSET_VERSION}}"></script>
 </body>
 </html>

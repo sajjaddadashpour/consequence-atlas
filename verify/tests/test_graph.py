@@ -72,7 +72,7 @@ def test_site_build_writes_graph_consistent_with_index(tmp_path: Path):
     assert_matches_index(graph, index)
     html = (out / "graph.html").read_text(encoding="utf-8")
     assert GRAPH_NOTE in html
-    assert 'src="graph.js"' in html
+    assert 'src="graph.js?v=' in html
     assert (out / "graph.js").is_file()
     assert (out / "graph.css").is_file()
     index_html = (out / "index.html").read_text(encoding="utf-8")

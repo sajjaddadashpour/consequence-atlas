@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="graph.css">
+  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="graph.css?v={{ASSET_VERSION}}">
 </head>
 <body class="graph-page">
   <a class="skip" href="#graph">Skip to the graph</a>
@@ -30,6 +30,7 @@
         <a href="./">Atlas</a>
         <a href="registry.html">Registry</a>
         <a href="graph.html" aria-current="page">Graph</a>
+        <a href="fullmap.html">Full map</a>
         <a href="registry.html#labels">Labels</a>
         <a href="{{REPO_URL}}">GitHub</a>
       </nav>
@@ -37,7 +38,7 @@
   </header>
 
   <main class="graph-shell">
-    <p class="graph-note" role="note">This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.</p>
+    <p class="graph-note" role="note">This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links. This graph shows only the locked stage chain; <a href="fullmap.html">the full map</a> shows every card, crosslink, program and test.</p>
     <div class="graph-toolbar" id="graph-toolbar">
       <fieldset class="graph-filters" id="label-filters">
         <legend>Honesty label</legend>
@@ -85,6 +86,6 @@
   </footer>
   <noscript><p class="wrap">This graph needs JavaScript. The locked records are at <a href="data/graph.json">data/graph.json</a> and <a href="data/index.json">data/index.json</a>.</p></noscript>
   <script type="application/json" id="boot">{{BOOT_JSON}}</script>
-  <script type="module" src="graph.js"></script>
+  <script type="module" src="graph.js?v={{ASSET_VERSION}}"></script>
 </body>
 </html>
