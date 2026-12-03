@@ -1,0 +1,57 @@
+"id": "x.chemistry.amphiphile-self-assembly-boundaries"
+"a":
+  "field": "chemistry"
+  "pattern": "Simple amphiphiles in water spontaneously form closed bilayer vesicles above a critical concentration, creating a distinct aqueous interior. Hargreaves and Deamer 1978 (abstract opened) made liposomes from dilute aqueous dispersions of C8-C18 single-chain amphiphiles; membrane formation from ionic soaps and detergents required uncharged amphiphiles; vesicles were uni-, oligo- or multilamellar and trapped ionic dyes. Hanczyc, Fujikawa and Szostak 2003 (full text opened) report that fatty-acid micelles convert spontaneously into vesicles, a conversion accelerated by montmorillonite clay, which can be encapsulated along with adsorbed RNA; the vesicles then grow by taking up fatty acid supplied as micelles. Deamer 1985 (abstract opened) found that non-polar organics extracted from the Murchison carbonaceous chondrite form boundary structures. Chen and Walde 2010 (full text opened) attribute amphiphile aggregation to the hydrophobic effect, which 'stems primarily from the strong attraction of water for itself' (they cite Tanford 1973, not opened here): nonpolar solutes disrupt water's hydrogen bonding, 'causing an entropic loss at the solute-water interface,' so the molecules aggregate to shrink that interface; vesicles appear near a cooperative critical aggregation concentration."
+"b":
+  "field": "biology"
+  "pattern": "Every present-day cell is bounded by a membrane that creates an inside and an outside and keeps its contents together. In the laboratory, the same kind of closed compartment forms by itself from simple amphiphiles, which is why these vesicles are used as models of early or minimal cells."
+"connection": "The established claim is only the self-assembly: under the right conditions, amphiphiles close into vesicles without design, driven by the hydrophobic effect as reported in the opened sources. That is a chemical mechanism that produces a biological-style boundary. The further step that membranes therefore came early in the origin of life is a mainstream hypothesis, not established here; it is already on x.biology.origin-compartment-first and is left untyped on this card. Tanford's book The Hydrophobic Effect (1973) was not opened; the hydrophobic-effect wording is taken from Chen and Walde, who cite it."
+"label": "ESTABLISHED"
+"support": "mechanism"
+"claim": "cause"
+"link_type": "causes"
+"breaks_if": "Reproducible experiments showing that dilute aqueous C8-C18 single-chain amphiphiles, or the fatty-acid mixtures used by Hanczyc et al., do not form closed, contents-trapping bilayer vesicles under the reported conditions; or the hydrophobic-effect account in Chen and Walde shown to be wrong as a description of why these amphiphiles aggregate."
+"sources":
+- "hargreaves1978"
+- "deamer1985"
+- "hanczyc2003"
+- "chen-walde2010"
+"status": "active"
+"proposed_by": "chemist"
+"notes": "Chemist local draft 2026-12-02 (America/Regina), branch chemist/boundaries-2026-12-02 from main 7f905e5. ESTABLISHED applies only to spontaneous vesicle self-assembly and to the hydrophobic-effect account as stated in the opened review. The 'membranes came early' reading is stated as a mainstream hypothesis and is not a step on this card. Gebicki and Hicks 1973 was identified on Crossref (doi:10.1038/243232a0) but only the title and opening paragraph were opened, so it is not cited. Fromherz 1983, Helfrich 1974, and a primary statement of Cauchy's planar mean-width formula could not be opened and were omitted."
+"evidence_rung": 1
+"rung_basis": "Laboratory experiments: Hargreaves and Deamer 1978 (abstract opened) report making liposomes from dilute aqueous C8-C18 single-chain amphiphiles and confirming them by microscopy and dye trapping; Hanczyc et al. 2003 (full text opened) report that adding montmorillonite accelerates the spontaneous conversion of fatty-acid micelles into vesicles that encapsulate clay and RNA and then grow by incorporating fatty-acid micelles."
+"model_exists": false
+"steps":
+- "from": "Dilute aqueous single-chain amphiphiles, fatty-acid micelles, or Murchison non-polar organics"
+  "to": "Closed bilayer vesicles or boundary structures that can trap contents"
+  "label": "ESTABLISHED"
+  "support": "mechanism"
+  "sources":
+  - "hargreaves1978"
+  - "hanczyc2003"
+  - "deamer1985"
+  "evidence_rung": 2
+  "rung_basis": "Hargreaves and Deamer 1978 (abstract) and Hanczyc et al. 2003 (full text) are laboratory demonstrations of vesicle formation; Deamer 1985 (abstract) reports boundary structures from a Murchison extract."
+- "from": "Closed bilayer vesicles or boundary structures that can trap contents"
+  "to": "A cell-like inside and outside produced by a chemical mechanism, the hydrophobic effect"
+  "label": "ESTABLISHED"
+  "support": "mechanism"
+  "sources":
+  - "chen-walde2010"
+  - "hanczyc2003"
+  "evidence_rung": 1
+  "rung_basis": "Chen and Walde 2010 (full text) state the hydrophobic-effect mechanism; Hanczyc et al. 2003 treat spontaneous self-assembly as the route to membrane vesicles."
+"related":
+- "x.biology.origin-compartment-first"
+- "x.biology.origin-of-life"
+- "x.chemistry.origin-setting"
+- "x.chemistry.origin-setting-geothermal-pool"
+"plain":
+  "summary": "Soap-like molecules in water close up into tiny sacs on their own, creating an inside and an outside; this is lab chemistry, not a claim about how life began."
+  "says": "Put enough fatty acids or similar oily-headed molecules in water and they gather into closed double-layered sacs, trapping some water inside. An opened review traces this to water's preference for contacting itself, so the oily tails are pushed together and the oil-water contact shrinks. Clay can speed the step from loose clusters to closed sacs, and organics from the Murchison meteorite have been reported to form such boundaries."
+  "evidence": "A 1978 paper, read as an abstract, made these sacs from simple single-chain molecules and saw them under the microscope and by trapped dye. A 2003 paper, read in full, showed fatty-acid clusters becoming sacs, faster with clay, which can be trapped inside. A 1985 abstract reports boundary structures from Murchison organics. The water-driven mechanism is taken from a 2010 review, read in full; the 1973 book it cites was not opened."
+  "result": "The sacs form in the lab as reported. What this would mean for the first cells is kept as a hypothesis on a separate card."
+  "would_change_mind": "If those simple molecules were shown not to form closed, contents-holding sacs under the reported conditions, or if the review's account of why they gather were shown to be wrong."
+  "why_matters": "It answers part of whether a border can appear by itself: under the right conditions it can, from ordinary ingredients, without anyone building it."
+  "written_by": "Chemist"

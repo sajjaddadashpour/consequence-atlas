@@ -1,0 +1,60 @@
+/workspace/physics/tensor-geometry/exp1/exp1.py:165: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot += integrate.quad(f, a, b, epsabs=1e-15, epsrel=1e-15, limit=500)[0]
+/workspace/physics/tensor-geometry/exp1/exp1.py:159: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  v, err = integrate.quad(f, -12, 12, epsabs=1e-14, epsrel=1e-14, limit=500)
+sanity {'V1_unit_cube_exact': np.float64(3.0), 'V1_unit_square_exact': 0.9999999999999998, 'V1_3_4_5_triangle': 6.0, 'V1_regular_tetra_unit_edge_exact_edgeformula': np.float64(1.8245203439081779), 'V1_two_points_dist5_in3D': 5.0}
+T1 d 2 N 3 {'W_mean': np.float64(0.8408), 'W_se': np.float64(0.04505), 'MST_mean': np.float64(0.9278), 'star_mean': np.float64(0.9278), 'ratio_W_MST': np.float64(0.91266), 'ratio_se': np.float64(0.01462), 'ratio_W_star': np.float64(0.91266), 'max_W_over_MST': np.float64(0.99206)} t 0
+T1 d 2 N 10 {'W_mean': np.float64(1.34387), 'W_se': np.float64(0.0269), 'MST_mean': np.float64(2.10545), 'star_mean': np.float64(3.61568), 'ratio_W_MST': np.float64(0.64171), 'ratio_se': np.float64(0.01009), 'ratio_W_star': np.float64(0.37392), 'max_W_over_MST': np.float64(0.70532)} t 0
+T1 d 2 N 30 {'W_mean': np.float64(1.58863), 'W_se': np.float64(0.02014), 'MST_mean': np.float64(3.68586), 'star_mean': np.float64(11.03145), 'ratio_W_MST': np.float64(0.43143), 'ratio_se': np.float64(0.00451), 'ratio_W_star': np.float64(0.14442), 'max_W_over_MST': np.float64(0.47555)} t 0
+T1 d 2 N 100 {'W_mean': np.float64(1.79947), 'W_se': np.float64(0.00853), 'MST_mean': np.float64(6.84208), 'star_mean': np.float64(39.02919), 'ratio_W_MST': np.float64(0.26322), 'ratio_se': np.float64(0.00218), 'ratio_W_star': np.float64(0.04616), 'max_W_over_MST': np.float64(0.28118)} t 0
+T1 d 2 N 300 {'W_mean': np.float64(1.87453), 'W_se': np.float64(0.00554), 'MST_mean': np.float64(11.5572), 'star_mean': np.float64(115.01062), 'ratio_W_MST': np.float64(0.16223), 'ratio_se': np.float64(0.00069), 'ratio_W_star': np.float64(0.01631), 'max_W_over_MST': np.float64(0.16737)} t 0
+T1 d 2 N 1000 {'W_mean': np.float64(1.93145), 'W_se': np.float64(0.00432), 'MST_mean': np.float64(20.83008), 'star_mean': np.float64(383.03717), 'ratio_W_MST': np.float64(0.09273), 'ratio_se': np.float64(0.00025), 'ratio_W_star': np.float64(0.00504), 'max_W_over_MST': np.float64(0.09479)} t 3
+T1 d 2 N 3000 {'W_mean': np.float64(1.95898), 'W_se': np.float64(0.00215), 'MST_mean': np.float64(35.81063), 'star_mean': np.float64(1145.65499), 'ratio_W_MST': np.float64(0.05471), 'ratio_se': np.float64(9e-05), 'ratio_W_star': np.float64(0.00171), 'max_W_over_MST': np.float64(0.05545)} t 3
+T1 d 2 N 10000 {'W_mean': np.float64(1.97918), 'W_se': np.float64(0.00087), 'MST_mean': np.float64(65.13947), 'star_mean': np.float64(3823.09366), 'ratio_W_MST': np.float64(0.03038), 'ratio_se': np.float64(2e-05), 'ratio_W_star': np.float64(0.00052), 'max_W_over_MST': np.float64(0.03057)} t 4
+T1 d 3 N 3 {'W_mean': np.float64(0.96665), 'W_se': np.float64(0.05782), 'MST_mean': np.float64(1.08886), 'star_mean': np.float64(1.08886), 'ratio_W_MST': np.float64(0.88866), 'ratio_se': np.float64(0.01161), 'ratio_W_star': np.float64(0.88866), 'max_W_over_MST': np.float64(0.99417)} t 4
+T1 d 3 N 10 {'W_mean': np.float64(1.79509), 'W_se': np.float64(0.03426), 'MST_mean': np.float64(3.40467), 'star_mean': np.float64(4.87794), 'ratio_W_MST': np.float64(0.52871), 'ratio_se': np.float64(0.00674), 'ratio_W_star': np.float64(0.36949), 'max_W_over_MST': np.float64(0.61042)} t 4
+T1 d 3 N 30 {'W_mean': np.float64(2.1358), 'W_se': np.float64(0.02035), 'MST_mean': np.float64(6.8045), 'star_mean': np.float64(14.67055), 'ratio_W_MST': np.float64(0.31461), 'ratio_se': np.float64(0.00288), 'ratio_W_star': np.float64(0.14596), 'max_W_over_MST': np.float64(0.34006)} t 4
+T1 d 3 N 100 {'W_mean': np.float64(2.44919), 'W_se': np.float64(0.01061), 'MST_mean': np.float64(14.88395), 'star_mean': np.float64(48.92499), 'ratio_W_MST': np.float64(0.16467), 'ratio_se': np.float64(0.0011), 'ratio_W_star': np.float64(0.0501), 'max_W_over_MST': np.float64(0.1733)} t 4
+T1 d 3 N 300 {'W_mean': np.float64(2.61477), 'W_se': np.float64(0.0095), 'MST_mean': np.float64(30.59153), 'star_mean': np.float64(145.97282), 'ratio_W_MST': np.float64(0.08549), 'ratio_se': np.float64(0.00035), 'ratio_W_star': np.float64(0.01792), 'max_W_over_MST': np.float64(0.0885)} t 4
+T1 d 3 N 1000 {'W_mean': np.float64(2.73992), 'W_se': np.float64(0.00646), 'MST_mean': np.float64(66.84768), 'star_mean': np.float64(483.14523), 'ratio_W_MST': np.float64(0.04099), 'ratio_se': np.float64(0.00012), 'ratio_W_star': np.float64(0.00567), 'max_W_over_MST': np.float64(0.04204)} t 7
+T1 d 3 N 3000 {'W_mean': np.float64(2.82195), 'W_se': np.float64(0.00426), 'MST_mean': np.float64(137.83845), 'star_mean': np.float64(1442.02468), 'ratio_W_MST': np.float64(0.02047), 'ratio_se': np.float64(4e-05), 'ratio_W_star': np.float64(0.00196), 'max_W_over_MST': np.float64(0.02073)} t 8
+T1 d 3 N 10000 {'W_mean': np.float64(2.88081), 'W_se': np.float64(0.0024), 'MST_mean': np.float64(304.80437), 'star_mean': np.float64(4805.8721), 'ratio_W_MST': np.float64(0.00945), 'ratio_se': np.float64(1e-05), 'ratio_W_star': np.float64(0.0006), 'max_W_over_MST': np.float64(0.00952)} t 13
+xcheck 3D {'N': 30, 'exact': np.float64(2.075791349501659), 'mc': np.float64(2.074974525709053), 'mc_se': np.float64(0.0015897012051960756), 'z': np.float64(-0.513822213845092)}
+xcheck 3D {'N': 300, 'exact': np.float64(2.551860136964169), 'mc': np.float64(2.553484755278474), 'mc_se': np.float64(0.0017110822891123693), 'z': np.float64(0.9494682544741532)}
+xcheck 3D {'N': 3000, 'exact': np.float64(2.805382544679181), 'mc': np.float64(2.808709601524259), 'mc_se': np.float64(0.0017526147689720386), 'z': np.float64(1.8983389299118352)}
+xcheck 3D {'N': 50, 'exact': np.float64(2.3169141837456912), 'mc': np.float64(2.3145674293277017), 'mc_se': np.float64(0.00164645117854688), 'z': np.float64(-1.4253410295838747)}
+xcheck 3D {'N': 500, 'exact': np.float64(2.636794603579081), 'mc': np.float64(2.6370665481919717), 'mc_se': np.float64(0.0016729357903185168), 'z': np.float64(0.1625553200932655)}
+xcheck {'N': 'mirror40', 'exact': np.float64(3.795788798361287), 'mc': np.float64(3.7960656306992577), 'mc_se': np.float64(0.001140360199738133), 'z': np.float64(0.2427586810154407)}
+P1b_d2 {'mean_W_N10000': np.float64(1.9791765685504168), 'rel_dev': np.float64(-0.010411715724791604), 'passed': np.True_}
+P1c_d2 {'slope': np.float64(-0.4695608652331088), 'slope_se': np.float64(0.005438564116840787), 'target': -0.5, 'passed': np.True_}
+MST_exponent_d2 {'slope': np.float64(0.48972640239161463), 'expected': 0.5}
+deficit_exponent_d2 {'slope': np.float64(-0.4908367984886639)}
+P1b_d3 {'mean_W_N10000': np.float64(2.880808242957842), 'rel_dev': np.float64(-0.03973058568071941), 'passed': np.False_}
+P1c_d3 {'slope': np.float64(-0.6206544979198138), 'slope_se': np.float64(0.0054629022753436545), 'target': -0.6666666666666666, 'passed': np.True_}
+MST_exponent_d3 {'slope': np.float64(0.6552728062637684), 'expected': 0.6666666666666666}
+deficit_exponent_d3 {'slope': np.float64(-0.33293725427510995)}
+P1a_all_samples_W_le_MST True
+T2 MC 1 {'mc': np.float64(1.0002877557002654), 'se': np.float64(0.0003780961008305914), 'exact': np.float64(0.9999999999999999), 'z': np.float64(0.7610649769552738)}
+T2 MC 2 {'mc': np.float64(1.4997660142354838), 'se': np.float64(0.0004212804605481517), 'exact': np.float64(1.5000000000000002), 'z': np.float64(-0.5554156587560095), 'hull_V1': 1.5}
+T2 MC 3 {'mc': np.float64(1.8251624264548714), 'se': np.float64(0.00043594604629429613), 'exact': np.float64(1.8245203439081779), 'z': np.float64(1.4728486521473312), 'hull_V1': np.float64(1.8245203439081779)}
+T2 MC 4 {'mc': np.float64(2.06153754154231), 'se': np.float64(0.0004411259751212681), 'exact': np.float64(2.061300859770445), 'z': np.float64(0.536540093336832)}
+T2 MC 5 {'mc': np.float64(2.245935196914888), 'se': np.float64(0.0004423029438177564), 'exact': np.float64(2.2460647937577667), 'z': np.float64(-0.2930047034276513)}
+T2 W [0.9999999999999999, 1.5000000000000002, 1.8245203439081779, 2.061300859770445, 2.2460647937577667, 2.3966737689556235, 2.523265844600224, 2.6321172980031395, 2.7273682033601805, 2.8118852211558334, 2.887730804292678, 2.9564356125832996, 3.0191651951259257, 3.0768264703244026, 3.130138245285955]
+T2 criteria {'W_increasing': True, 'M_decreasing': True, 'D2W_single_sign': True, 'D2W_sign': 'neg', 'Rstar_decreasing': True, 'Rall_decreasing': True, 'D2star_single_sign': True, 'D2star_sign': 'pos', 'D2all_single_sign': True, 'D2all_sign': 'pos', 'dead_end_for_dimension_selection': True}
+T2 maxquad err 2.1369626208923272e-14 max alt diff 1.3322676295501878e-15
+T3 ball {'analytic': 4.0, 'mc_check': 3.999257299174127}
+T3 k 1 {'a_mean': np.float64(2.0), 'a_se': np.float64(0.0), 'b_sumwires': 2.0, 'c_mean': np.float64(1.2321), 'c_se': np.float64(0.1269), 'diff': np.float64(0.7679), 'diff_se': np.float64(0.1269), 'z': np.float64(6.051), 'a_over_b': np.float64(1.0)}
+T3 k 2 {'a_mean': np.float64(2.66038), 'a_se': np.float64(0.03716), 'b_sumwires': 4.0, 'c_mean': np.float64(2.46815), 'c_se': np.float64(0.07652), 'diff': np.float64(0.19223), 'diff_se': np.float64(0.08506), 'z': np.float64(2.2598), 'a_over_b': np.float64(0.6651)}
+T3 k 4 {'a_mean': np.float64(3.22674), 'a_se': np.float64(0.0273), 'b_sumwires': 8.0, 'c_mean': np.float64(3.10214), 'c_se': np.float64(0.05191), 'diff': np.float64(0.1246), 'diff_se': np.float64(0.05865), 'z': np.float64(2.12449), 'a_over_b': np.float64(0.40334)}
+T3 k 8 {'a_mean': np.float64(3.56458), 'a_se': np.float64(0.0146), 'b_sumwires': 16.0, 'c_mean': np.float64(3.50665), 'c_se': np.float64(0.01998), 'diff': np.float64(0.05793), 'diff_se': np.float64(0.02475), 'z': np.float64(2.34082), 'a_over_b': np.float64(0.22279)}
+T3 k 16 {'a_mean': np.float64(3.76878), 'a_se': np.float64(0.00922), 'b_sumwires': 32.0, 'c_mean': np.float64(3.76306), 'c_se': np.float64(0.00649), 'diff': np.float64(0.00572), 'diff_se': np.float64(0.01127), 'z': np.float64(0.5074), 'a_over_b': np.float64(0.11777)}
+T3 k 64 {'a_mean': np.float64(3.93701), 'a_se': np.float64(0.00128), 'b_sumwires': 128.0, 'c_mean': np.float64(3.93581), 'c_se': np.float64(0.00074), 'diff': np.float64(0.0012), 'diff_se': np.float64(0.00148), 'z': np.float64(0.81237), 'a_over_b': np.float64(0.03076)}
+T3 k 256 {'a_mean': np.float64(3.98418), 'a_se': np.float64(0.00019), 'b_sumwires': 512.0, 'c_mean': np.float64(3.98426), 'c_se': np.float64(0.0001), 'diff': np.float64(-7e-05), 'diff_se': np.float64(0.00021), 'z': np.float64(-0.33972), 'a_over_b': np.float64(0.00778)}
+T3 preds {'a_within3pct_at_512': np.True_, 'c_within3pct_at_512': np.True_, 'a_increasing': True, 'c_increasing': True, 'diff_within_3SE': {'8': True, '16': True, '64': True, '256': True}}
+T3 deficit slope a -0.9561564407996732
+T3 deficit slope c -0.9864771672073505
+done
