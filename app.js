@@ -561,11 +561,18 @@
     });
   }
 
+  function dataVersion() {
+    try {
+      var b = JSON.parse(document.getElementById("boot").textContent || "{}");
+      return (b.source_commit || "").slice(0, 12) || String(Date.now());
+    } catch (e) { return String(Date.now()); }
+  }
+
   function boot() {
     bindFilters();
     window.addEventListener("hashchange", onRoute);
     $("status").textContent = "Loading index…";
-    fetch("data/index.json", { credentials: "same-origin" })
+    fetch("data/index.json?v=" + encodeURIComponent(dataVersion()), { credentials: "same-origin", cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("Could not load data/index.json (" + res.status + ")");
         return res.json();

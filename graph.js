@@ -21,6 +21,15 @@ const SOLID_LABELS = new Set(["DERIVED", "DERIVED-UNDER-ASSUMPTION", "IMPORTED"]
 
 window.THREE = THREE;
 
+function dataVersion() {
+  try {
+    const b = JSON.parse(document.getElementById("boot").textContent || "{}");
+    return (b.source_commit || "").slice(0, 12) || String(Date.now());
+  } catch (e) {
+    return String(Date.now());
+  }
+}
+
 const state = {
   graphDoc: null,
   graph: null,
@@ -543,7 +552,7 @@ async function start() {
     status.textContent = "The 3D library loaded but ForceGraph3D was not available.";
     return;
   }
-  const response = await fetch(GRAPH_DATA_URL);
+  const response = await fetch(`${GRAPH_DATA_URL}?v=${encodeURIComponent(dataVersion())}`, { cache: "no-cache" });
   if (!response.ok) {
     status.textContent = "Could not load data/graph.json.";
     return;

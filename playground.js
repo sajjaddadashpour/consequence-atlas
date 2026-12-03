@@ -63,6 +63,15 @@ const ALIAS = {
 };
 const ALIAS_FAMILY = { particles: "P", "phase-field": "F", "cellular-automaton": "C" };
 
+function dataVersion() {
+  try {
+    const b = JSON.parse(document.getElementById("boot").textContent || "{}");
+    return (b.source_commit || "").slice(0, 12) || String(Date.now());
+  } catch (e) {
+    return String(Date.now());
+  }
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -1332,8 +1341,8 @@ async function boot() {
   });
   try {
     const [manifestRes, indexRes] = await Promise.all([
-      fetch("models/manifest.json", { credentials: "same-origin" }),
-      fetch("data/index.json", { credentials: "same-origin" }),
+      fetch("models/manifest.json?v=" + encodeURIComponent(dataVersion()), { credentials: "same-origin", cache: "no-cache" }),
+      fetch("data/index.json?v=" + encodeURIComponent(dataVersion()), { credentials: "same-origin", cache: "no-cache" }),
     ]);
     if (!manifestRes.ok) throw new Error("models/manifest.json (" + manifestRes.status + ")");
     if (!indexRes.ok) throw new Error("data/index.json (" + indexRes.status + ")");
