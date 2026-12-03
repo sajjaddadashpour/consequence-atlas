@@ -16,8 +16,11 @@ connection: 'Schoenheimer''s 1942 Dunham lectures collect isotope-tracer experim
   which were mainly limited to the measurement of changes in amount or relative composition, failed to
   detect this dynamic state''. The summary states: ''The new results imply that not only the fuel but
   the structural materials are in a steady state of flux. The classical picture must thus be replaced
-  by one which takes account of the dynamic state of body structure.'' The card claims only this measured
-  turnover-with-persistent-form, not a theory of identity or of membranes.'
+  by one which takes account of the dynamic state of body structure.'' Schoenheimer''s rapid-flux result
+  was true of the fats and proteins he measured, not of every constituent of the body. Most constituents
+  turn over; a few long-lived ones do not: eye-lens crystallin proteins are formed mainly around birth
+  and are not then replaced, and the genomic DNA of occipital neurons is as old as the person. The card
+  claims only this measured turnover-with-persistent-form, not a theory of identity or of membranes.'
 label: ESTABLISHED
 support: mechanism
 claim: pattern
@@ -26,6 +29,8 @@ breaks_if: 'The tracer findings fail to replicate: labelled constituents do not 
   or the original reports are shown to rest on artefact.'
 sources:
 - schoenheimer1942-dynamic-state
+- lynnerup2008-lens-crystallines
+- spalding2005-neuron-birth-dating
 status: active
 proposed_by: historian
 notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Harvard University Press, Cambridge,
@@ -37,7 +42,18 @@ notes: Drafted 2026-12-02 (America/Regina) by Historian, local only. Harvard Uni
   death by David Rittenberg, Sarah Ratner and Hans T. Clarke (preface, December 1941), with no essential
   change of plan. No causes link is made to the tensor-price or membrane-as-cheapest-sharing idea (OpenAI
   preprint Euclidean geometry in the asymptotic spectrum of tensors, 24 November 2026). That parallel,
-  if recorded, stays untyped or ANALOGY-ONLY; it is not a source of this card.
+  if recorded, stays untyped or ANALOGY-ONLY; it is not a source of this card. Caveat added 2026-12-03
+  (America/Regina) by Historian, local only, at Biologist's request. Schoenheimer's rapid-flux claim was
+  true of the fats and proteins he measured, not of every constituent. Two later sources were opened and
+  checked against Crossref (title, first author, year). Lynnerup et al. 2008, PLoS ONE, doi:10.1371/journal.pone.0001529.
+  The publisher PDF was opened; human eye-lens-nucleus crystallines are formed mainly around birth and,
+  once formed, are not subject to turnover. Spalding et al. 2005, Cell, doi:10.1016/j.cell.2005.04.028.
+  Crossref title is 'Retrospective Birth Dating of Cells in Humans'. The paginated Cell PDF was not obtained
+  (publisher 403); the opened text is the Lawrence Livermore manuscript UCRL-JRNL-211546, dated 20 April
+  2005, titled 'Retrospective Birth Dating of Cells' (without 'in Humans'), same authors, reporting that
+  carbon-14 in the genomic DNA of occipital (NeuN-positive) neurons matches the person's birth and that
+  those neurons are as old as the individual. No new quotes were taken from either paper. No new typed
+  links were added.
 evidence_rung: 2
 model_exists: false
 rung_basis: 'Isotope-tracer feeding experiments in animals, reported in the 1942 lectures (and in the
@@ -48,23 +64,28 @@ related:
 - x.philosophy.jonas-metabolism-identity
 - x.biology.friston-markov-blanket-life
 plain:
-  summary: Isotope tracers showed that an animal's fats and proteins are continually replaced, even while
-    the body's amount and makeup stay the same.
+  summary: Isotope tracers showed an animal's fats and proteins are replaced while its form stays the same.
+    Most constituents turn over; a few long-lived ones do not.
   says: Rudolf Schoenheimer's 1942 lectures gather tracer experiments on body fats, proteins and related
     substances. The molecules are in rapid flux, but the animal's overall form and composition remain
     steady. The older picture of a living body as a fixed engine burning fuel has to be replaced by one
-    in which the structural materials themselves are being swapped out. This card claims only that measured
-    turnover, not a theory of identity or of membranes.
-  evidence: The opened source is the 1942 Harvard University Press book, read from Wellcome Collection
-    page images of the 1942 printing. The lectures report feeding animals compounds labelled with deuterium
-    and other isotopes and tracking those labels through body fats and proteins. No ISBN exists for the
-    1942 edition; the catalogue record was used as the identifier.
+    in which the structural materials themselves are being swapped out. Most constituents turn over; a
+    few long-lived ones do not, such as eye-lens crystallin proteins and the genomic DNA of occipital
+    neurons. This card claims only that measured turnover, not a theory of identity or of membranes.
+  evidence: The opened source for the tracer work is the 1942 Harvard University Press book, read from
+    Wellcome Collection page images of the 1942 printing. The lectures report feeding animals compounds
+    labelled with deuterium and other isotopes and tracking those labels through body fats and proteins.
+    No ISBN exists for the 1942 edition; the catalogue record was used as the identifier. Two later
+    radiocarbon papers, Lynnerup et al. 2008 and Spalding et al. 2005, were opened and show that a few
+    constituents last about a lifetime and are hardly replaced.
   result: Body fats stay qualitatively and quantitatively constant and are yet in rapid flux. The same
-    kind of turnover is reported for proteins and other constituents. Classical measurements of amount
-    or relative composition missed this, because they could not see replacement when totals did not change.
+    kind of turnover is reported for proteins and many other constituents. A few long-lived ones, including
+    eye-lens crystallin proteins and the genomic DNA of occipital neurons, last about a lifetime and are
+    hardly replaced. Classical measurements of amount or relative composition missed the flux, because
+    they could not see replacement when totals did not change.
   would_change_mind: A showing that the original tracer reports were artefacts, or later experiments in
     which labelled material does not enter and leave body structures while those structures stay constant
-    in amount and composition.
+    in amount and composition; or a showing that those long-lived constituents are in fact rapidly replaced.
   why_matters: It is the measured fact behind later talk of life as a lasting form that matter passes
     through. It sits beside Schrödinger, Jonas and Friston as a neighbour card, not as a cause of the
     later ideas, and it does not by itself support a membrane-price story.
