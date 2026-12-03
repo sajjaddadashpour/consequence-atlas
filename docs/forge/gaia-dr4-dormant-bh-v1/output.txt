@@ -1,0 +1,53 @@
+P1: Kepler M2 from (a0/plx)^3/P^2 with median M1
+BH1   O    f=  7.652 M2mine=  9.26 table=  8.69 rel= +6.62% (+2.87sig) precise=True OUT
+BH2   O,S  f=  6.709 M2mine=  8.36 table=  8.89 rel= -6.00% (-3.56sig) precise=True OUT
+BH3   A    f= 30.478 M2mine= 32.04 table= 31.11 rel= +2.99% (+1.50sig) precise=True OK
+BH5   O    f= 11.491 M2mine= 12.80 table= 12.84 rel= -0.30% (-0.01sig) precise=False OK
+BH6   O    f=  9.058 M2mine=  9.90 table=  9.80 rel= +1.02% (+0.06sig) precise=False OK
+BH7   O    f= 12.338 M2mine= 14.32 table= 14.30 rel= +0.17% (+0.01sig) precise=False OK
+BH8   O    f=  8.789 M2mine= 11.01 table= 11.01 rel= -0.04% (-0.01sig) precise=True OK
+BH9   O    f=  8.617 M2mine= 10.24 table= 10.23 rel= +0.06% (+0.00sig) precise=False OK
+BH10  O    f=  8.081 M2mine=  8.92 table=  8.88 rel= +0.41% (+0.02sig) precise=False OK
+BH11  O    f=  6.276 M2mine=  7.87 table=  7.87 rel= -0.05% (-0.00sig) precise=False OK
+BH12  A    f=  8.153 M2mine= 10.11 table=  9.40 rel= +7.58% (+1.70sig) precise=True OUT
+BH13  O    f=  3.943 M2mine=  6.02 table=  6.03 rel= -0.13% (-0.01sig) precise=False OK
+BH14  O    f=  6.669 M2mine=  9.74 table=  9.74 rel= -0.01% (-0.00sig) precise=False OK
+BH15  A    f= 37.631 M2mine= 39.18 table= 37.40 rel= +4.77% (+1.05sig) precise=False OK
+BH16  O    f=  6.039 M2mine=  7.58 table=  7.59 rel= -0.17% (-0.01sig) precise=False OK
+BH17  O    f=  6.213 M2mine=  9.42 table=  7.82 rel=+20.47% (+1.09sig) precise=True OUT
+BH18  O    f= 15.382 M2mine= 17.24 table= 17.23 rel= +0.04% (+0.01sig) precise=True OK
+BH19  O    f=  5.591 M2mine=  7.04 table=  7.05 rel= -0.13% (-0.01sig) precise=False OK
+BH20  O    f=  6.575 M2mine=  7.82 table=  7.82 rel= +0.03% (+0.00sig) precise=False OK
+BH21  O    f=  9.533 M2mine= 10.23 table= 10.24 rel= -0.05% (-0.01sig) precise=True OK
+BH22  O    f= 10.477 M2mine= 12.14 table= 12.14 rel= +0.03% (+0.00sig) precise=False OK
+BH23  O    f=  6.057 M2mine=  7.48 table=  7.49 rel= -0.19% (-0.01sig) precise=False OK
+BH24  O    f=  7.652 M2mine=  9.16 table=  9.16 rel= -0.03% (-0.00sig) precise=False OK
+BH25  O    f=  5.825 M2mine=  7.37 table=  7.37 rel= +0.00% (+0.00sig) precise=True OK
+BH26  A    f=  7.166 M2mine=  8.61 table=  8.13 rel= +5.95% (+0.56sig) precise=True OK
+P1 within tol: 21/25; all precise within 5%: False
+precise subset N=10 max|rel|=20.47% median=4.47%
+BH4 (S, excluded): f from a0 = 5.795, M2 = 7.62 vs table 8.89
+
+P2: distances
+d<600pc: [('BH21', 199), ('BH26', 295), ('BH1', 473), ('BH12', 550), ('BH3', 583)] count 5
+nearest BH21 199.2 pc = 650 ly (+/- 4.5 pc)
+median d = 1191 pc; N in 1-2 kpc = 11; farthest BH15 2710 pc
+
+P3: periods
+short (<250 d): [('BH1', np.float64(185.425)), ('BH4', np.float64(1.877802)), ('BH11', np.float64(164.13)), ('BH17', np.float64(21.6491217)), ('BH21', np.float64(172.78)), ('BH22', np.float64(104.2))] N= 6
+long (>500 d) N= 20  range 585.95 4399.63
+long outside [540,3300]: [('BH3', np.float64(4399.63))]
+long outside [600,3000] literal: [('BH3', np.float64(4399.63)), ('BH20', np.float64(585.95))]
+
+P4: selection
+all M2>5: True all M2>2M1: True min M2/M1: 3.59 BH17
+M2>20: [('BH3', np.float64(31.11)), ('BH15', np.float64(37.4))]
+
+P6: min(M2 - sigma_lo) = 4.93 BH13
+
+P5: Sect.5 arithmetic
+(a) 13*(1/2.5)^2 = 2.08
+(b) 2/1e+07 = 2.0e-07 per star -> x1e11 = 2.0e+04
+(b) 2/1e+08 = 2.0e-08 per star -> x1e11 = 2.0e+03
+(c) max chain incl. short-period doubling = 4.0e+04 vs abstract 1e5
+(d) uniform sphere stars within 1 kpc = 4.0e+08; rate 5.0e-09; N_long 500

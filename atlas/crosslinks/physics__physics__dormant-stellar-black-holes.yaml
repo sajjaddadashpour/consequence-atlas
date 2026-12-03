@@ -1,0 +1,54 @@
+id: x.physics.dormant-stellar-black-holes
+a:
+  field: physics
+  pattern: "Newtonian binary dynamics: a luminous star of mass M1 orbiting an unseen companion of mass M2 traces a photocentre orbit of angular semi-major axis a0. With parallax ϖ and period P (years), the astrometric mass function (a0/ϖ)^3 / P^2 equals M2^3/(M1+M2)^2 in solar masses when the companion emits no light. A companion heavier than about 3 solar masses that gives no light, and is not an unresolved pair of stars, can only be a black hole, since no neutron star is that heavy."
+b:
+  field: physics
+  pattern: "Gaia DR4 (released 2 December 2026, 66 months of data) lists 26 'solid' dormant black-hole binaries, 23 of them new (Gaia Collaboration, Mazeh et al. 2026). 20 have periods of about 590-4400 days and 6 have periods under 200 days, the shortest 1.88 d. Companion masses run 6-17 solar masses, with two heavier: Gaia BH3 at about 31 and a new object at about 37. The nearest, Gaia BH21 (a white dwarf orbiting a black hole), is 200 pc (about 650 light-years) away. Before Gaia the known stellar black holes were almost all X-ray binaries, which feed on their companions; Gaia BH1, BH2 and BH3 (2022-2024) were the first quiet ones confirmed with independent radial velocities."
+connection: "Most stellar-mass black holes are expected to be quiet: they swallow nothing and give out no light, so astrometry is the main way to count them. DR4 raises the number of known dormant black-hole binaries by about ten times. DERIVED (forge gaia-dr4-dormant-bh-v1): for the 18 purely astrometric orbits that were not re-fitted, Kepler plus parallax reproduces the catalogue's black-hole masses to within 1.02% (median 0.05%). Every listed M2 exceeds 5 solar masses and twice M1, and the smallest M2 minus 1 sigma is 4.93. The forge's locked reproduction claim was KILLED (21/25 rows) only because 7 rows (the re-fitted or AstroSpectroSB1 ones) also use radial-velocity information that the table's a0 and parallax do not carry. The paper extrapolates to a Galactic population of 'a few times 10^4 at least' in the body and '10^5 or more' in the abstract. These are order-of-magnitude estimates: the forge found that the body's own stated arithmetic reaches at most 4 x 10^4, and that changing the star-count geometry moves it by more than 10 times."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: "The mechanism half (the mass function and the requirement that a dark companion above about 3 solar masses is a black hole) is textbook and would break only if the dark-companion assumption fails. That happens if a companion turns out to be luminous, or to be an unresolved inner binary (a hierarchical triple), which ground-based spectra and SEDs can test object by object. The census half changes if follow-up spectroscopy refutes several of the 23 new DR4 candidates, or if independent analyses of the DR4 epoch astrometry fail to recover their orbits."
+sources:
+- "gaia2026-dr4-dormant-bh"
+- "elbadry2023-gaia-bh1"
+- "elbadry2023-gaia-bh2"
+- "gaia2024-bh3"
+- "marinpina2026-dr4-bh-clusters"
+- "gaia-dr4-dormant-bh-v1-forge"
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-03 from the overnight scan on the Gaia DR4 release (forge 2026-12-03-0100-gaia-dr4-dormant-bh, LOCK 02ff7fd before code). No previous card covered stellar-mass black holes as the end state of massive stars; the black-hole cards in the atlas are about quantum information (x.attempt.bh-information-question and rivals) or about dark matter (x.attempt.pbh-dm, x.attempt.macho). Label MAINSTREAM-HYPOTHESIS for the card as a whole: dormant black holes in Gaia binaries are ESTABLISHED (Gaia BH1, BH2 and BH3 are confirmed by independent radial velocities and refereed), but the 23 new DR4 objects are candidates in one refereed release paper, still awaiting independent follow-up. The population extrapolation is order-of-magnitude only. The abstract's '10^5 or more' is larger than the body's 'a few times 10^4 at least' (bookkeeping note, forge P5). A same-day preprint (Marín Pina et al. 2026, arXiv:2612.04307) fits the 26 orbits with cluster-plus-isolated formation models and finds a combined model preferred (ln B = 5.1 over isolated-only). That is CONJECTURE-level and model-dependent, not a step here. Forge verdict was KILLED for the locked claim that every Table 1 mass follows from its own a0, ϖ and M1; the physics itself reduces to known Newtonian binary dynamics."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "A luminous star with a well-measured astrometric orbit, parallax and isochrone mass"
+  to: "Mass of the unseen companion from (a0/ϖ)^3/P^2 = M2^3/(M1+M2)^2"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "elbadry2023-gaia-bh1"
+  - "gaia-dr4-dormant-bh-v1-forge"
+  evidence_rung: 1
+- from: "Mass of the unseen companion from (a0/ϖ)^3/P^2 = M2^3/(M1+M2)^2"
+  to: "26 dormant black-hole binaries in Gaia DR4 (M2 > 5 solar masses and > 2 M1; 3 confirmed with independent RVs, 23 new candidates)"
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  sources:
+  - "gaia2026-dr4-dormant-bh"
+  - "gaia2024-bh3"
+  - "elbadry2023-gaia-bh2"
+  evidence_rung: 1
+related:
+- x.attempt.macho
+- x.attempt.pbh-dm
+plain:
+  summary: "Gaia's new data release found 23 more black holes that sit quietly beside ordinary stars. Ten times as many quiet black holes are now known as before."
+  says: "Most black holes left behind by dead massive stars give off no light. Gaia finds them by watching a normal star wobble around an invisible partner that is too heavy to be anything but a black hole."
+  evidence: "The December 2026 Gaia DR4 catalogue lists 26 such pairs. Three were already known and checked with other telescopes, and 23 are new. Our own calculation from the published orbits reproduced the black-hole masses to within about 1% for the 18 simplest cases."
+  result: "Black holes of about 6 to 17 times the Sun's mass, plus two giants of about 31 and 37. The nearest is about 650 light-years away. The paper estimates tens of thousands or more such pairs in our galaxy, but that estimate is rough."
+  would_change_mind: "Follow-up spectra showing that several of the new 'black holes' are really faint stars or hidden pairs of stars."
+  why_matters: "It fills a gap in the atlas: what heavy stars leave behind when they die. It also gives the first census of black holes that are not feeding on their companion."
+  written_by: "Physicist"
