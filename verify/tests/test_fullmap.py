@@ -7,7 +7,9 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from verify.gen_fullmap import CLASSES, build_fullmap, check, dumps
+from ruamel.yaml import YAML
+
+from verify.gen_fullmap import CLASSES, build_fullmap, check, crosslink_class, dumps, gaps_markdown
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -88,8 +90,10 @@ def test_stage_chain_edges_are_all_present_and_causal():
     rel = doc["counts"]["edges_by_relation"]
     assert rel["link-from"] == rel["link-to"] == doc["counts"]["nodes_by_kind"]["atlas-link"]
     for edge in doc["edges"]:
-        if edge["relation"] in {"link-from", "link-to", "stage-requires", "dial-constrains"}:
+        if edge["relation"] in {"link-from", "link-to", "stage-requires"}:
             assert edge["class"] == "causal"
+        if edge["relation"] == "dial-constrains":
+            assert edge["class"] == "constraint"
 
 
 def test_analogy_crosslinks_are_never_causal():
@@ -98,7 +102,7 @@ def test_analogy_crosslinks_are_never_causal():
     assert analogy
     for edge in doc["edges"]:
         if edge["source"] in analogy or edge["target"] in analogy:
-            assert edge["class"] != "causal", edge["id"]
+            assert edge["class"] not in ("causal", "constraint"), edge["id"]
 
 
 def test_coverage_lists_holes():
@@ -137,3 +141,92 @@ def test_causal_count_splits_hub_edges_from_record_claims():
     hub = sum(1 for e in _map()["edges"] if e["class"] == "causal" and e["source"].startswith("field:") or
               e["class"] == "causal" and e["target"].startswith("field:"))
     assert hub == c["causal_hub_edges"]
+
+
+def _typed_crosslinks():
+    loader = YAML(typ="safe")
+    return {d["id"]: d for p in sorted((REPO / "atlas" / "crosslinks").glob("*.yaml")) for d in [loader.load(p.read_text(encoding="utf-8"))]}
+
+
+def test_constrains_is_its_own_class_not_causal():
+    assert "constraint" in CLASSES
+    xs = _typed_crosslinks()
+    n_constrains = sum(1 for d in xs.values() if d.get("link_type") == "constrains" and d.get("support") != "analogy")
+    assert n_constrains > 0
+    doc = _map()
+    c = doc["counts"]
+    # Every crosslink typed constrains is in the constraint class, whatever its `claim` says.
+    for cid, d in xs.items():
+        klass, basis = crosslink_class(d)
+        if d.get("link_type") == "constrains" and d.get("support") != "analogy" and d.get("label") != "ANALOGY-ONLY":
+            assert klass == "constraint" and basis == "link_type: constrains", cid
+        if d.get("link_type") == "causes":
+            assert klass == "causal", cid
+    assert c["crosslinks_by_claim_class"]["constraint"] == n_constrains
+    assert len(doc["constraint_crosslinks"]) == n_constrains
+    assert {x["id"] for x in doc["constraint_crosslinks"]} == {
+        k for k, d in xs.items() if d.get("link_type") == "constrains"
+    }
+
+
+def test_known_constrains_cards_are_counted():
+    ids = {x["id"] for x in _map()["constraint_crosslinks"]}
+    assert {"x.physics.dormant-stellar-black-holes", "x.physics.gwb-astrometric-channel"} <= ids
+    history = {i for i in ids if i.startswith("x.hist.")}
+    assert len(history) >= 7
+    # Tiwanaku stays `causes`: its yes card asserts the cause.
+    assert "x.hist.tiwanaku-drought" not in ids
+    assert crosslink_class(_typed_crosslinks()["x.hist.tiwanaku-drought"])[0] == "causal"
+
+
+def test_no_causal_edge_comes_from_a_constrains_crosslink():
+    doc = _map()
+    constraint_ids = {x["id"] for x in doc["constraint_crosslinks"]}
+    hubs = 0
+    for edge in doc["edges"]:
+        touching = {edge["source"], edge["target"]} & constraint_ids
+        if touching and edge["relation"] in ("xl-field-a", "xl-field-b"):
+            assert edge["class"] == "constraint", edge["id"]
+            hubs += 1
+    assert hubs == 2 * len(constraint_ids)
+
+
+def test_causal_and_constraint_counts_add_up():
+    c = _map()["counts"]
+    ebc = c["edges_by_class"]
+    assert sum(ebc.values()) == c["edges"]
+    assert c["causal_hub_edges"] + c["causal_record_edges"] == ebc["causal"]
+    assert c["constraint_hub_edges"] + c["constraint_record_edges"] == ebc["constraint"]
+    assert c["constraint_hub_edges"] == 2 * c["crosslinks_by_claim_class"]["constraint"]
+    assert c["causal_hub_edges"] == 2 * c["crosslinks_by_claim_class"]["causal"]
+    # constrains lives only in the constraint class: dial limits plus constrains crosslinks.
+    assert c["constraint_record_edges"] == c["edges_by_relation"]["dial-constrains"]
+
+
+def test_typed_links_are_counted_apart_from_edges():
+    c = _map()["counts"]
+    t = c["typed_links"]
+    assert t["causal"]["crosslinks"] == c["crosslinks_by_claim_class"]["causal"]
+    assert t["constraint"]["crosslinks"] == c["crosslinks_by_claim_class"]["constraint"]
+    assert t["causal"]["atlas_links"] == c["nodes_by_kind"]["atlas-link"]
+    assert t["causal"]["stage_requires"] == c["edges_by_relation"]["stage-requires"]
+    assert t["causal"]["total"] == t["causal"]["atlas_links"] + t["causal"]["stage_requires"] + t["causal"]["crosslinks"]
+    assert t["distinct_records"] == (t["causal"]["total"] + t["constraint"]["crosslinks"])
+    # Typed links are fewer than the edges they produce.
+    assert t["distinct_records"] < c["edges_by_class"]["causal"] + c["edges_by_class"]["constraint"]
+
+
+def test_gaps_list_is_generated_and_adds_nothing():
+    doc = _map()
+    text = gaps_markdown(doc)
+    assert text == gaps_markdown(doc)
+    for orphan in doc["coverage"]["orphans"]:
+        assert f"`{orphan['id']}`" in text
+    assert f"({len(doc['coverage']['orphans'])} nodes with no relation in any file)" in text
+    assert "chain ×" not in text and "× chain" not in text
+    assert "Holes in the full map" in text
+
+
+def test_fullmap_js_knows_the_constraint_class():
+    js = (REPO / "site" / "static" / "fullmap.js").read_text(encoding="utf-8")
+    assert '"constraint"' in js and "typed_links" in js and "distinct typed links" in js
