@@ -1,0 +1,34 @@
+id: x.chemistry.molecular-eedm
+a:
+  field: chemistry
+  pattern: "Heavy polar molecules, thorium monoxide (ThO, used by ACME as a neutral beam) and the hafnium fluoride ion (HfF+, trapped, in its metastable 3Δ1 state), hold a valence electron in a very large internal electric field along the molecular axis. Roussy et al. 2023 quote an effective field Eeff ≈ 23 GV/cm for HfF+, a value taken from electronic-structure calculations, far beyond any laboratory field."
+b:
+  field: physics
+  pattern: "An electric dipole moment of the electron (eEDM, d_e) would violate time-reversal (equivalently CP) symmetry. Undiscovered heavy particles with CP-violating interactions, of the kind invoked to explain the matter-antimatter asymmetry, would induce one through vacuum fluctuations (ACME 2018 and Roussy et al. 2023 abstracts). No eEDM has ever been detected."
+connection: "Chemistry is the instrument. The molecule turns a possible eEDM into an energy shift: the spin-precession frequency changes by ±2 d_e Eeff, with opposite sign in the two Ω-doublet states, so reversing molecular orientation reverses the signal. Roussy et al. 2023 write the measured shift as h·f = −2 Eeff d_e + 2 W_S C_S, where C_S is a scalar electron-nucleon coupling and W_S a molecule-specific constant. Results (bounds, all null): ACME 2018 (ThO; abstract opened) improved the limit by more than an order of magnitude over earlier work and states that a broad class of T-violating particles, if they exist and T-violation is maximal, must be heavier than the LHC can reach directly. Roussy et al. 2023 (HfF+; arXiv:2212.11841 full text opened) measured d_e = (−1.3 ± 2.0 stat ± 0.6 syst) × 10⁻³⁰ e·cm, consistent with zero, giving |d_e| < 4.1 × 10⁻³⁰ e·cm at 90% confidence, about a factor 2 tighter than ACME (factor ~2.4 over the previous best bound, per the abstract), and constraints on new physics above about 10¹³ eV. A joint fit of the ThO and HfF+ results with both d_e and C_S free gives |d_e| < 2.1 × 10⁻²⁹ e·cm and |C_S| < 1.9 × 10⁻⁹ (90%); the two molecules are needed because they have different Eeff/W_S ratios. The direction is chemistry → physics in the sense of a measurement constraint: molecular structure sets the sensitivity, and the bound limits what particle physics can contain. Nothing here is a cause running in time. ESTABLISHED covers the measured null results and their bounds as published. Reading them as exclusion of specific beyond-Standard-Model models depends on model assumptions (maximal CP phase, loop order) and is MAINSTREAM-HYPOTHESIS, not part of this label."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: "(1) An independent electronic-structure calculation moves Eeff for ThO or HfF+ by more than the uncertainty used in the published bounds, which would rescale the d_e limit. (2) A systematic effect is found that mimics or cancels an eEDM signal in both platforms. (3) A replicated nonzero d_e is measured; that would not break the edge (it would strengthen it) but would replace the bound with a value."
+sources:
+- acme2018-eedm-tho
+- roussy2023-eedm-hff
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist for the physics↔chemistry map (Physicist's MAP.md row 4). Source check: both DOIs Crossref-verified; ACME 2018 abstract read on the Nature landing page (the abstract gives no numeric bound, so ACME's own limit is not quoted here); Roussy et al. 2023 Crossref abstract and arXiv:2212.11841 full text read for the numbers above. Eeff ≈ 23 GV/cm is quoted by Roussy from their ref. [29], a calculation not opened here. Not claimed: any Standard Model eEDM value (not read), or that the bound kills a particular model. Kin of the APV card: both use heavy-atom electronic structure to amplify a symmetry-violating term, but the terms differ (P-odd neutral current there, P- and T-odd eEDM here)."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- roussy2023-eedm-hff
+related:
+- x.physics.atomic-parity-violation-samarium
+- x.chemistry.relativistic-gold-mercury-lead
+plain:
+  summary: Heavy polar molecules are the most sensitive search for an electron electric dipole moment. None has been found; the bound is below 4.1 × 10⁻³⁰ e·cm.
+  says: Some molecules contain an internal electric field far larger than any lab can make. If the electron had a tiny built-in electric tilt, that field would shift the molecule's energy levels. Measuring that shift is a test for new particles that break time symmetry.
+  evidence: Two measurements with very different molecules, ThO (ACME, 2018) and trapped HfF+ ions (Roussy and colleagues, 2023). The size of the internal field comes from quantum-chemistry calculations.
+  result: Both found zero. The HfF+ experiment sets the electron's dipole moment below 4.1 × 10⁻³⁰ e·cm (90% confidence), about twice as tight as ThO. This is a bound, not a detection.
+  would_change_mind: A new calculation of the internal field that changes it beyond the quoted error, a systematic effect that fakes or hides the signal in both experiments, or a confirmed nonzero result.
+  why_matters: It is one of the clearest cases of chemistry testing fundamental physics, and it limits new sources of time-symmetry breaking that theories of the matter-antimatter imbalance need.
+  written_by: Chemist

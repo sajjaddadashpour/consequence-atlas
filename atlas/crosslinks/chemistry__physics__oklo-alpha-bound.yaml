@@ -1,0 +1,37 @@
+id: x.chemistry.oklo-alpha-bound
+a:
+  field: chemistry
+  pattern: "Rare-earth isotope ratios, above all samarium, in uranium ore from the Oklo natural fission reactors in Gabon, which ran about two billion years ago. Thermal neutrons in the reactor burned the strongly absorbing isotope 149Sm through a low-energy neutron-capture resonance, and the depletion is still recorded in the ore's isotopic composition."
+b:
+  field: physics
+  pattern: "Time variation of the fine-structure constant α. The 149Sm neutron-capture resonance lies at very low neutron energy, so a small shift in it, for example through a change in α acting on the nuclear Coulomb energy, would change how much 149Sm was burned (Shlyakhter 1976 calls the system 'sharply tuned'; Damour and Dyson 1996 relate the shift to α using isotope-shift data)."
+connection: "Isotope geochemistry turns the reactor into a fossil detector for α. Shlyakhter 1976 (Nature, first paragraph opened) pointed out that the resonance properties of the 'heavy nucleus plus slow neutron' system make it 'a sensitive receiver, sharply tuned to the current values of nuclear constants'. Damour and Dyson 1996 (arXiv:hep-ph/9606486 abstract opened) reanalysed published Oklo rare-earth data, took into account the very large uncertainty of the reactor temperature, and used isotope-shift measurements to convert the bound on a shift of thermal neutron-capture resonances into a bound on α. Their final 95% C.L. result: −0.9 × 10⁻⁷ < (α_Oklo − α_now)/α < 1.2 × 10⁻⁷, and −6.7 × 10⁻¹⁷ yr⁻¹ < α̇/α < 5.0 × 10⁻¹⁷ yr⁻¹ averaged over the interval. This is a NULL result stated as a bound. ESTABLISHED covers the published bound under its authors' stated method. The conversion from resonance shift to α needs a model of how the resonance energy depends on α; if other constants (for example quark masses) changed at the same time, the conversion changes (Chemist's caveat, not quoted from the abstract). Direction: chemistry → physics, as a constraint, not a cause."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: "A reanalysis of the Oklo samarium (or gadolinium) isotope data that moves the resonance-shift bound by orders of magnitude; evidence that the reactor temperature or neutron spectrum was far outside the range assumed, voiding the conversion; or a demonstration that the α-dependence of the 149Sm resonance energy used to convert the bound is wrong by a large factor."
+sources:
+- shlyakhter1976-oklo
+- damour-dyson1996-oklo
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 8). Source check: both DOIs Crossref-verified; Shlyakhter 1976 is a one-page Nature letter whose opening paragraph was read on nature.com (no numeric bound quoted from it here); Damour and Dyson 1996 abstract read on arXiv (journal ref Nucl. Phys. B480 (1996) 37-54 matches the DOI). The atlas test record a.test.f-c3-oklo uses a tighter figure, |Δα/α| < 1.1 × 10⁻⁸ at z = 0.14; that number comes from a later analysis not opened for this card, so it is not cited here. Compare the laboratory α-clock route on x.chemistry.th229-nuclear-clock-alpha and the molecular μ bounds on x.chemistry.mu-variation-molecules."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- damour-dyson1996-oklo
+related:
+- x.chemistry.th229-nuclear-clock-alpha
+- x.chemistry.mu-variation-molecules
+- x.physics.atomic-parity-violation-samarium
+- a.test.f-c3-oklo
+- a.prog.varying-constants
+plain:
+  summary: Samarium isotopes left in a two-billion-year-old natural nuclear reactor show the fine-structure constant then was within about one part in ten million of today's value.
+  says: About two billion years ago, uranium ore at Oklo in Gabon ran as a natural reactor. One samarium isotope soaks up slow neutrons at a very finely tuned energy. If the strength of electric forces had been slightly different, that energy would have moved and the samarium left in the rock would differ.
+  evidence: Measured isotope ratios in the Oklo ore, first used this way by Shlyakhter (1976) and reanalysed by Damour and Dyson (1996), including the uncertain reactor temperature.
+  result: No change found. The fine-structure constant two billion years ago differed from today's by less than about 1 part in 10 million (95% confidence). This is a bound.
+  would_change_mind: A reanalysis of the ore data that changes the bound greatly, or evidence that the reactor conditions or the nuclear model used for the conversion are badly wrong.
+  why_matters: It is one of the tightest limits on a changing constant over geological time, and it comes from chemistry of rocks rather than from a physics lab.
+  written_by: Chemist

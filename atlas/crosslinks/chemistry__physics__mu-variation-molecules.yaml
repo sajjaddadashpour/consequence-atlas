@@ -1,0 +1,39 @@
+id: x.chemistry.mu-variation-molecules
+a:
+  field: chemistry
+  pattern: "Molecular vibration and rotation frequencies depend on the proton-to-electron mass ratio μ = m_p/m_e (through the Born-Oppenheimer hierarchy on x.chemistry.alpha-beta-scalings), with a different sensitivity coefficient K_μ for each transition. High-precision spectroscopy of the simplest molecules (HD+ in the lab; H2 and methanol, CH3OH, in distant galaxies) therefore reads μ directly."
+b:
+  field: physics
+  pattern: "μ is a fundamental dimensionless constant. Theories in which constants vary in time or space predict Δμ/μ ≠ 0; the Standard Model treats it as fixed."
+connection: "Molecular spectroscopy measures μ and limits its change. LAB VALUE: HD+ rovibrational spectroscopy compared with ab initio three-body QED theory gives m_p/m_e with fractional uncertainty 2 × 10⁻¹¹ (Alighanbari et al. 2020, Nature abstract opened; rotational transition) and 21 parts per trillion (Patra et al. 2020, arXiv abstract opened; v = 0→9 overtone), agreeing with Penning-trap values. COSMOLOGICAL BOUNDS (null results): methanol transitions in a galaxy at a look-back time of about 7 billion years agree with lab frequencies within 10⁻⁷ in Δμ/μ, consistent with no variation (Bagdonaite et al. 2013, Science summary opened). The H2 quasar-absorption method gives |Δμ/μ| < 5 × 10⁻⁶ (3σ) from ten systems at redshift z = 2.0-4.2, look-back 10-12.4 billion years (Ubachs et al. 2016 review, abstract opened). The method works because different transitions shift by different K_μ amounts, so a varying μ cannot be absorbed into the redshift. Direction: chemistry → physics as a measurement constraint, not a cause. ESTABLISHED covers the lab determinations and the published bounds. All the bounds are null; none is a detection."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: "A replicated detection of Δμ/μ ≠ 0 in H2 or methanol at or above the quoted sensitivity (that would replace the bounds with a value), or a revision of the ab initio HD+ theory that shifts the lab μ beyond its stated uncertainty, or a systematic (for example chemical segregation of species along the line of sight) that is shown to bias the methanol or H2 bounds beyond their quoted errors."
+sources:
+- alighanbari2020-hdplus
+- patra2020-hdplus
+- bagdonaite2013-methanol-mu
+- ubachs2016-h2-mu
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 5). Source check: all four DOIs Crossref-verified; Alighanbari 2020 abstract read on nature.com; Patra 2020 Crossref summary and arXiv:2204.10674 abstract read; Bagdonaite 2013 Science summary read (it gives agreement within 10⁻⁷ but no central value, so none is quoted); Ubachs 2016 arXiv:1511.04476 abstract read (|Δμ/μ| < 5 × 10⁻⁶, 3σ, z = 2.0-4.2). The later methanol result of Bagdonaite et al. 2013 PRL (Δμ/μ = (−1.0 ± 0.8 stat ± 1.0 sys) × 10⁻⁷, arXiv:1311.3438) was seen in the arXiv listing but is not cited as a source on this card. The atlas varying-constants attempts (a.prog.varying-constants) use these as inputs; this card states the data only, no TOE prediction."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- alighanbari2020-hdplus
+- patra2020-hdplus
+related:
+- x.chemistry.alpha-beta-scalings
+- x.chemistry.oklo-alpha-bound
+- x.chemistry.th229-nuclear-clock-alpha
+- a.prog.varying-constants
+plain:
+  summary: Molecular spectra measure the proton-to-electron mass ratio to parts per trillion and show it has not changed by more than about 10⁻⁷ over 7 billion years.
+  says: How fast a molecule vibrates and spins depends on how heavy the proton is compared with the electron. Comparing molecular light from distant galaxies with the same lines in the lab tests whether that ratio was different long ago.
+  evidence: Lab measurements on the HD+ ion (two groups, 2020) compared with exact quantum theory, and astronomical spectra of methanol (2013) and molecular hydrogen (review, 2016).
+  result: The lab value is known to about 2 parts in 10¹¹. Methanol 7 billion years ago agrees with today within 10⁻⁷; hydrogen 10-12 billion years ago agrees within 5 × 10⁻⁶. These are bounds; no change has been found.
+  would_change_mind: A confirmed shift in the ratio in distant molecules, or a correction to the HD+ theory larger than its stated error.
+  why_matters: It pins one of the two numbers that set chemistry's scales and rules out large drifts of it, which any theory with changing constants must respect.
+  written_by: Chemist
