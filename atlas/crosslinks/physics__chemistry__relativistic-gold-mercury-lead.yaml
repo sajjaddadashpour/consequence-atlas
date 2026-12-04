@@ -1,0 +1,42 @@
+id: x.chemistry.relativistic-gold-mercury-lead
+a:
+  field: physics
+  pattern: "Dirac (relativistic) quantum mechanics: in heavy atoms, inner and valence s and p1/2 electrons move fast enough that relativistic corrections contract and stabilise them, while d and f levels are pushed up. The size of the effect grows steeply with nuclear charge Z."
+  refs:
+  - l.s04.nonrelativistic-atoms
+b:
+  field: chemistry
+  pattern: "Everyday properties of the heaviest common elements: the optical absorption edge of gold (the source of its colour), the low melting point of mercury, and the 2.1 V standard voltage of the lead-acid battery; plus the gas-phase chemistry of the superheavy elements copernicium (Cn, Z = 112) and flerovium (Fl, Z = 114)."
+connection: "Relativity, computed on and off, accounts for a large share of each property. GOLD: a relativistic band calculation reproduces gold's interband edge at 2.38 eV, and relativistic shifts and splittings are about 1 eV, the same size as the band gaps (Christensen and Seraphin 1971, abstract opened). MERCURY: Monte Carlo simulations built on relativistic and non-relativistic Hg2 potentials find bulk Hg's melting point lowered by 105 K by relativistic effects (Calvo et al. 2013, abstract opened). LEAD-ACID: ab initio energies of the solid reactants give an average standard voltage of 2.13 V against the measured 2.11 V, and all variants agree that 1.7-1.8 V of it comes from relativity, mainly via PbO2 (Ahuja et al. 2011, abstract opened). Pyykkö 2012 (review, abstract opened) lists gold, lead-acid and mercury batteries among standard examples. SUPERHEAVIES, measured: two atoms of 283Cn were very volatile and bonded metallically to gold, behaving as a typical group-12 element like Hg (Eichler et al. 2007, landing-page summary opened). Two Fl atoms adsorbed on gold less readily than Pb and Hg, still pointing to a metal-gold bond; Yakushev et al. 2014 (abstract opened) conclude Fl is the least reactive group-14 element but still a metal. That is closer to fully relativistic predictions (less reactive, metallic) than to early predictions of noble-gas-like Cn and Fl, which the same abstract records. LABEL: MAINSTREAM-HYPOTHESIS. The label applies to the size of the quoted shares, not to whether relativity is at work. That gold's colour, mercury's low melting point and a large part of the lead-acid voltage come from relativity is textbook and is not in doubt. What keeps the card below ESTABLISHED is that the figures themselves (1.7–1.8 V of the battery voltage, about 105 K off mercury's melting point) are model-dependent shares from calculations, not measured ones. The gold edge, Hg melting point, 2.11 V, and Cn and Fl adsorption are measurements; the numerical share attributed to relativity is the hypothesis. Overlap: x.chemistry.relativistic-she-bonding covers the measured Sg(CO)6 bond trend and gives gold and Hg only qualitatively; this card adds the quantitative gold, Hg, Pb calculations and the Cn and Fl measurements, and does not repeat the Sg result."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "(1) A converged non-relativistic calculation reproduces the measured gold edge, Hg melting point or lead-acid voltage without the relativistic terms, removing the attributed share. (2) An independent relativistic calculation finds a much smaller relativistic share than 1.7-1.8 V or 105 K. (3) Better-statistics Cn or Fl experiments show behaviour that fully relativistic calculations do not reproduce (for example Fl as inert as a noble gas toward gold, or more reactive than Pb)."
+sources:
+- christensen-seraphin1971-gold
+- calvo2013-mercury-melting
+- ahuja2011-lead-acid
+- pyykko2012-relativistic-chemistry
+- eichler2007-element112
+- yakushev2014-flerovium
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 7; kept as one card, not split, because each sub-claim has the same structure and label). Source check: all six DOIs Crossref-verified; abstracts read via OpenAlex/Crossref (Christensen, Calvo, Ahuja, Pyykkö, Yakushev), arXiv:1008.4872 abstract for Ahuja, and the nature.com landing summary for Eichler. Full texts not opened, so no further numbers are quoted. The statement that the 2.38 eV edge is what makes gold yellow is standard optics and matches x.chemistry.relativistic-she-bonding (Pyykkö and Desclaux 1979); Christensen and Seraphin's abstract itself does not use the word colour. The Cn and Fl results rest on two atoms each. The evidence rung is 1: properties are measured and calculations attribute them, but there is no intervention on relativity. Label wording revised 2026-12-04 after Philosopher's review of d65c6ed: the earlier reason ('relativity cannot be switched off') was dropped, so the downgrade is not read as doubt about the effect itself."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- christensen-seraphin1971-gold
+- calvo2013-mercury-melting
+- ahuja2011-lead-acid
+related:
+- x.chemistry.relativistic-she-bonding
+- x.chemistry.alpha-beta-scalings
+plain:
+  summary: Calculations say relativity shifts gold's light absorption by about 1 eV, lowers mercury's melting point by about 105 K and supplies most of a lead-acid battery's voltage.
+  says: In very heavy atoms the inner electrons move near light speed, which changes orbital sizes and energies. Calculations that compare physics with and without relativity find that this changes ordinary properties of gold, mercury and lead, and the chemistry of the heaviest elements.
+  evidence: Calculations for gold (1971), mercury (2013) and the lead-acid battery (2011), a review (2012), and gas-chromatography experiments on two atoms each of copernicium (2007) and flerovium (2014).
+  result: About 1.7-1.8 V of the battery's 2.11 V comes from relativity in the calculation; mercury melts about 105 K lower than it would without it. Copernicium and flerovium were volatile but still metallic, closer to relativistic predictions than to early noble-gas-like guesses.
+  would_change_mind: A non-relativistic calculation that reproduces these properties, or new superheavy experiments that relativistic theory cannot match.
+  why_matters: It shows a constant of physics (the speed of light, through α times Z) reaching straight into everyday chemistry at the bottom of the periodic table.
+  written_by: Chemist

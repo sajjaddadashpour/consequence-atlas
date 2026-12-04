@@ -1,0 +1,37 @@
+id: x.chemistry.coupled-cluster-nuclear-loop
+a:
+  field: physics
+  pattern: "Nuclear many-body theory: the ground state of A interacting nucleons is written as an exponential of correlation operators acting on a reference product state, |Ψ⟩ = exp(T)|Φ⟩ (originally 'exp S'). Coester 1958 and Coester and Kümmel 1960 introduced it for nuclei; since the late 1990s, and especially in the 2000s, it has been used for ab initio calculations of medium-mass and neutron-rich nuclei with modern two- and three-nucleon forces."
+b:
+  field: chemistry
+  pattern: "Quantum chemistry: the same exponential ansatz for N electrons in a molecule, solved with second quantisation, Wick's theorem and diagrams (Čížek 1966). Truncated coupled-cluster methods (CCSD, CCSD(T)) became the most accurate practical ab initio methods for moderate-sized molecules."
+connection: "A METHOD BORROW, not a physical cause. Both fields solve the same mathematical problem, a many-fermion Schrödinger equation with a closed-shell reference, using the same exponential cluster ansatz and the same amplitude equations; only the Hamiltonian differs (Coulomb electrons versus nucleon-nucleon and three-nucleon forces). The documented loop, as told by Hagen, Papenbrock, Hjorth-Jensen and Dean 2014 (arXiv:1312.7872, introduction and Sec. 2.1 opened): Coester (1958) and Coester and Kümmel (1960) 'invented the coupled-cluster method (originally termed exp S)'; Čížek (1966) and Čížek and Paldus (1971) 'developed the method further and applied it to problems in quantum chemistry'; it 'flourished in quantum chemistry' while seeing only sporadic nuclear use in the 1980s and 1990s; the nuclear renaissance (Heisenberg and Mihaila 1999, then the 2000s) follows 'the standard approach from quantum chemistry', and early nuclear papers 'demonstrated that the standard coupled-cluster techniques from quantum chemistry can indeed be used for the description of atomic nuclei'. Bartlett and Musiał 2007 (abstract opened) say the theory 'was originally proposed for problems in physics' and 'has seen its greatest development in chemistry'. Hagen et al. also list what is unique to nuclei: spherical j-coupled implementation, three-nucleon forces, pairing, deformation, weak binding and the centre-of-mass problem. ESTABLISHED covers the shared formalism and the documented direction of transfer. The history is provenance only; it is not claimed that chemistry caused anything in nuclei."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: "A demonstration that the nuclear and the chemical coupled-cluster formalisms differ in an essential way (for example that one lacks the exponential, size-extensive, linked-cluster structure the other relies on)."
+sources:
+- coester1958-cc
+- coester-kummel1960-cc
+- cizek1966-cc
+- hagen2014-cc-nuclei
+- bartlett-musial2007-cc
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 9). Typed same-mathematics as a method borrow, on Sajjad's and Physicist's rule that history-of-science influence is not a cause. Source check: all five DOIs Crossref-verified. Opened: Čížek 1966 abstract (Crossref), Hagen et al. 2014 full text via arXiv:1312.7872 (history paragraph and Sec. 2.1), Bartlett and Musiał 2007 abstract (OpenAlex). Coester 1958 and Coester and Kümmel 1960 were not opened beyond their Crossref records; their role is taken from Hagen et al. 2014. Physicist's MAP.md had the history step as MAINSTREAM-HYPOTHESIS until a review was read; Hagen et al. 2014 now supplies it directly. After Philosopher's review of d65c6ed, breaks_if tests only the same-mathematics edge; a correction of who came first is a history note for Historian's batch, not a condition that would break the shared formalism. Borrow value for the TOE map: a concrete case where one formalism serves electrons and nucleons, so accuracy gains move between fields (for example CCSD(T)-style triples, which Hagen et al. call the standard in quantum chemistry)."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- cizek1966-cc
+- hagen2014-cc-nuclei
+related:
+- x.chemistry.stability-of-matter
+plain:
+  summary: The same equation-solving method, coupled cluster, was invented for atomic nuclei, perfected in chemistry and then brought back to nuclear physics.
+  says: Nuclei and molecules are both swarms of interacting fermions. One way to solve them, writing the true state as an exponential of corrections to a simple starting state, works for both. This card records that shared mathematics and how the method moved between the fields. It is not a claim that one field causes anything in the other.
+  evidence: Original papers (Coester 1958, Coester and Kümmel 1960, Čížek 1966) and two review articles, one from nuclear physics (2014) and one from chemistry (2007), which tell the same history.
+  result: The method was born in nuclear physics, became the most accurate practical tool in quantum chemistry, and since the late 1990s has been used again for medium-mass and neutron-rich nuclei with chemistry's techniques.
+  would_change_mind: Finding that the two versions differ in an essential way.
+  why_matters: It is a working example of one field's method feeding another and coming back improved, the kind of borrow the physics and chemistry map is meant to find.
+  written_by: Chemist
