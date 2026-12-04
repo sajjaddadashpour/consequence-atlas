@@ -1,0 +1,40 @@
+a:
+  field: physics
+  pattern: A year contains slightly more than twelve lunar months, so twelve is the natural count of whole months in a year; Herodotus says the Egyptians made the year twelve divisions, reckoned from the stars. Babylonian astronomers tied twelve zodiac sectors to twelve months in the fifth century BCE (search synthesis of Rochberg and Kurtik; not opened).
+b:
+  field: religion
+  pattern: "Religious lists of twelve read as built on the twelve months: Herodotus links the Egyptians' twelve-part year and twelve gods; the Athenian altar to the twelve gods (dedicated in the archonship of Pisistratus son of Hippias, Thucydides 6.54.6, conventionally dated 522/521 BCE) and the biblical lists are later or of contested date."
+breaks_if: A set of religious twelves whose earliest attestations show a calendar or zodiac context; or a set whose own texts give a non-calendar reason (succession, tribal descent) and are earlier than any calendar link. The second kind already exists in the Twelver case.
+claim: pattern
+connection: 'Rival 2 of 3 (combinable). The default for the Chronoglobe sketch. Read as: a shared root in the count of months in a year, either directly (a twelve-month calendar) or through a calendar-based zodiac. Counter-cases on this card: the real count is twelve and a part, so a thirteenth month has to be added in lunar-solar calendars and twelve was not forced (Herodotus notes the Greek intercalary month); the Twelver Imams were counted as twelve only after the eleventh Imam died in 874 CE, so that list follows a succession, not a calendar, on the evidence seen; the twelve tribes appear with varying members in different biblical lists (not opened here); and base-twelve counting by finger joints is a separate arithmetic source not examined. Link type co-occurs: the shared source is plausible but no source asserts it for the religious lists.'
+evidence_rung: 0
+id: x.relig.twelve-shared-lunar
+label: CONJECTURE
+link_type: co-occurs
+model_exists: false
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian. Reviewed by Priest and Philosopher (Historian, Priest & Philosopher room, 2026-12-03); entered through the TOE atlas three-yes vote. Opened: Herodotus 2.4 and Thucydides 6.54. Seen as excerpts only: Kurtik 2021, Rochberg, the Iranica Twelver entry. This is the typing Priest proposed as the default; it is a default for coding, not a result.'
+plain:
+  evidence: Primary classical texts read directly; excerpts only for the zodiac date and the Imams.
+  result: A plausible shared source with counter-cases, but not shown for the religious lists.
+  says: A year holds a little more than twelve months, so many cultures could have reached twelve from the calendar. Herodotus links the Egyptian twelve-part year and twelve gods. But a thirteenth month is sometimes needed, and some lists, such as the Twelve Imams, follow a succession of leaders.
+  summary: 'The twelves may share one root: a year holds about twelve moons. That is the working default, not a finding.'
+  why_matters: It gives the Chronoglobe layer a default way to type the twelves that can be tested.
+  would_change_mind: A set of religious twelves whose earliest records show a calendar origin, or each one showing a separate non-calendar reason.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: rival
+rival_set: q.relig.twelve-pattern
+rivals:
+- x.relig.twelve-pattern
+- x.relig.twelve-borrowing
+- x.relig.twelve-shared-lunar
+- x.relig.twelve-independent
+- x.relig.twelve-other
+sources:
+- herodotus-2-4-godley
+- kurtik2021-zodiac
+- iranica-mahdi-twelver
+- thucydides-6-54-perseus
+status: contested
+support: mechanism

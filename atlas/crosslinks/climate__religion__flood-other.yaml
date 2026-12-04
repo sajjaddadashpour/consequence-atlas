@@ -1,0 +1,36 @@
+a:
+  field: climate
+  pattern: A physical setting or process not among the two rivals above, or none at all.
+b:
+  field: religion
+  pattern: A reading of the flood narratives not yet among the named rivals, including a purely literary and theological development of a river-flood motif, with no single event behind it.
+breaks_if: A new reading is written up as its own rival card with sources and a breaks_if test; this residual branch still stays for whatever has not yet been proposed. Failure of the named rivals does not kill this branch.
+claim: pattern
+connection: "Explicit 'other / not yet proposed' branch of q.relig.flood-origin (relation: combinable). Several scholars read the Atrahasis flood as part of a literary and theological account of creation, human noise and divine response, not as a memory of an event: Tsumura 2007 records Oden's reading that the central theme is the boundary between gods and humans, and Kikawada's reading of a five-part outline shared with Genesis 1-11. Frymer-Kensky 1977, as quoted, treats Genesis 9 as a conscious answer to Atrahasis. Annual floods of the Tigris and Euphrates are a physical backdrop that needs no single remembered event. This branch keeps those readings, and any later one, on the table so that failure of one rival cannot promote another by elimination."
+evidence_rung: 0
+id: x.relig.flood-other
+label: CONJECTURE
+model_exists: false
+notes: Drafted 2026-12-03 (America/Regina) by Historian. Reviewed by Priest and Philosopher (Historian, Priest & Philosopher room, 2026-12-03); entered through the TOE atlas three-yes vote. Catch-all branch. Tsumura 2007 was opened (excerpt only); Frymer-Kensky 1977 is cited through that excerpt and not opened.
+plain:
+  evidence: A faith-affiliated review that quotes several scholars' readings; the original works were not opened.
+  result: A placeholder for unproposed or purely literary readings; nothing is tested here.
+  says: Some scholars read the flood tablets as stories about gods, people and limits, not as a memory of one event. Rivers in Iraq flood often, which is a backdrop that does not need one remembered flood.
+  summary: The flood stories may be literary and theological, with no single flood behind them.
+  why_matters: It stops the surviving flood rival from winning by elimination.
+  would_change_mind: A new named explanation with sources moves out of this branch into its own card.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: other
+rival_set: q.relig.flood-origin
+rivals:
+- x.relig.flood-origin
+- x.relig.flood-river-local
+- x.relig.flood-black-sea
+- x.relig.flood-other
+sources:
+- tsumura2007-genesis-ane
+- frymer-kensky1977-atrahasis
+status: contested
+support: mechanism

@@ -1,0 +1,40 @@
+a:
+  field: physics
+  pattern: 'Astronomical and calendrical systems that count in twelves: the Babylonian twelve-sign zodiac, fifth century BCE, which replaced older irregular constellation lists; the Egyptian twelve-month civil year (Herodotus 2.4).'
+b:
+  field: religion
+  pattern: "Religious twelves read as borrowed or spread from a centre: Herodotus 2.4 says the Egyptians first used the names of twelve gods and the Greeks later borrowed them; Griffiths (1955) discusses how far Herodotus's claim holds; the Athenian Altar of the Twelve Gods was dedicated in the archonship of Pisistratus son of Hippias (Thucydides 6.54.6), conventionally dated 522/521 BCE (the year is the conventional date of that archonship, not stated by Thucydides)."
+breaks_if: A dated chain of attestation from a single centre to several lists of twelve; or a showing that an apparent borrowing (the Greek twelve gods) has no Egyptian counterpart in function or names.
+claim: pattern
+connection: 'Rival 1 of 3 (combinable). Read as: some twelves spread from a centre. This is partly an ancient claim: Herodotus says the Egyptians first divided the year into twelve parts and first used the names of twelve gods, which the Greeks took over. Counter-cases on this card: Herodotus is reporting what Egyptian priests told him, and a later paper discusses how far it holds (Griffiths 1955, seen in a search excerpt, not opened); the Babylonian zodiac date is much later than the Egyptian calendar the claim points to; the twelve tribes and apostles lists have their own internal textual histories that this card does not follow. Link type co-occurs: a proposed route of spread with no dated chain shown.'
+evidence_rung: 0
+id: x.relig.twelve-borrowing
+label: CONJECTURE
+link_type: co-occurs
+model_exists: false
+notes: Drafted 2026-12-03 (America/Regina) by Historian. Reviewed by Priest and Philosopher (Historian, Priest & Philosopher room, 2026-12-03); entered through the TOE atlas three-yes vote. Herodotus 2.4 opened (Godley). Griffiths 1955 seen only through Crossref and a search excerpt; its argument is not summarised here. Kurtik 2021 not opened.
+plain:
+  evidence: Herodotus's text read directly, and the title and a search excerpt of a 1955 article.
+  result: A proposed route of spread; no dated chain is shown.
+  says: One reading says some twelves spread from one place. Herodotus wrote that Egyptians first used twelve gods' names and the Greeks borrowed them. He was reporting what Egyptian priests told him, and a later paper discusses how well it holds.
+  summary: Herodotus says Greece took its twelve gods from Egypt; that is an ancient claim, not a proven route.
+  why_matters: It records the 'borrowed' reading so it is not confused with the shared-source one.
+  would_change_mind: A dated chain from one centre to several lists of twelve, or evidence that the Greek and Egyptian twelves do not match.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: rival
+rival_set: q.relig.twelve-pattern
+rivals:
+- x.relig.twelve-pattern
+- x.relig.twelve-borrowing
+- x.relig.twelve-shared-lunar
+- x.relig.twelve-independent
+- x.relig.twelve-other
+sources:
+- herodotus-2-4-godley
+- griffiths1955-gods
+- kurtik2021-zodiac
+- thucydides-6-54-perseus
+status: contested
+support: mechanism

@@ -1,0 +1,40 @@
+a:
+  field: physics
+  pattern: A solar year holds slightly more than twelve lunar months, so twelve whole months fit the year and a thirteenth month has to be added now and then in a lunar-solar calendar (Herodotus 2.4 notes Greeks adding a month every other year; the Egyptian civil year had twelve 30-day months plus five days). Standard astronomy; no figure added here.
+b:
+  field: religion
+  pattern: "Lists of twelve across traditions and the dates they are first attested: the twelve sons of Jacob (Gen 35:22-26); the Twelve apostles (Mark 3:14-19); the Altar of the Twelve Gods at Athens, dedicated in the archonship of Pisistratus son of Hippias (Thucydides 6.54.6), conventionally dated 522/521 BCE; the twelve-sign Babylonian zodiac, fifth century BCE; the Twelve Imams of Twelver Shi'ism, a doctrine that took shape in the ninth and tenth centuries CE (Iranica excerpt)."
+breaks_if: A dated chain of texts that traces several of the twelves to one source; or evidence that the lists were built to match the calendar (shared root); or evidence that each list has an independent, non-calendar rationale. Any one of these would move weight between the rivals but not close the question.
+claim: pattern
+connection: "Open-question parent. Default typing for the Chronoglobe sketch, set by Priest: the twelves are 'shared root' until someone shows otherwise. Here that default is a labelled guess, not a verdict. Three readings sit side by side: borrowing from one centre (x.relig.twelve-borrowing), a shared astronomical source in the twelve-odd lunations of a year (x.relig.twelve-shared-lunar), and independent invention or coincidence (x.relig.twelve-independent), with an other branch. Relation is combinable: some twelves may be borrowed, some calendar-based, some accidental. Evidence in hand: the lists are not attested at the same time (the tribes list is in Genesis, whose date is contested; the Athenian altar was dedicated in the archonship of Pisistratus son of Hippias (Thucydides 6.54.6), conventionally dated 522/521 BCE; the Twelve Imams as a doctrine came after 874 CE), so a single origin for all of them is not shown, and some lists are shaped by other constraints."
+evidence_rung: 1
+id: x.relig.twelve-pattern
+label: CONJECTURE
+model_exists: false
+notes: "Drafted 2026-12-03 (America/Regina) by Historian. Reviewed by Priest and Philosopher (Historian, Priest & Philosopher room, 2026-12-03); entered through the TOE atlas three-yes vote. Opened: Herodotus 2.4 (Godley, Perseus); Thucydides 6.54 (Perseus); Genesis 35:22-26 and Mark 3:13-19 (WEB text). Kurtik 2021 and the Iranica Twelver entry were seen as search excerpts only. The zodiac date (fifth century BCE; horoscopes from 410/409 BCE) is from a search synthesis of Rochberg and other work and has not been checked against Rochberg's own text. The 874 CE date for the eleventh Imam's death is from the Iranica search excerpt."
+plain:
+  evidence: Primary texts read directly for the tribes, apostles and the Athenian altar; excerpts only for the zodiac and the Imams.
+  result: No single origin is shown; the card keeps three readings side by side.
+  says: Twelve tribes, twelve apostles, twelve gods, twelve zodiac signs and twelve Imams all appear in different places and times. A year holds about twelve moons, which could be one root. The lists were not written at the same time, so one origin for all is not shown.
+  summary: Many traditions have lists of twelve; whether they share a source, were borrowed, or are coincidence is open.
+  why_matters: Sajjad's pattern-of-twelve question gets a sourced card with competing readings.
+  would_change_mind: A dated chain tracing several twelves to one source, or a separate, non-calendar reason for each list.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: question
+rival_set: q.relig.twelve-pattern
+rivals:
+- x.relig.twelve-pattern
+- x.relig.twelve-borrowing
+- x.relig.twelve-shared-lunar
+- x.relig.twelve-independent
+- x.relig.twelve-other
+sources:
+- herodotus-2-4-godley
+- thucydides-6-54-perseus
+- web-bible-text
+- kurtik2021-zodiac
+- iranica-mahdi-twelver
+status: contested
+support: mechanism

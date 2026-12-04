@@ -1,0 +1,40 @@
+a:
+  field: history
+  pattern: "Roman Mithraic evidence: the earliest evidence comes from about 75-125 CE and stays relatively negligible until the second half of the second century CE; the geographic spread does not identify a place of origin (Chalupa 2016). No ancient literary works about Mithraism and no substantial sacred texts survive (Beck, Iranica). The cult called itself 'the mysteries of Mithras' or 'of the Persians'."
+b:
+  field: religion
+  pattern: "Early Christianity and the question whether either tradition took a rite, date or image from the other: the Eucharist; the 25 December feast (the Chronography of 354 lists both a 'Natalis Invicti' entry and the birth of Christ on that date); and Justin Martyr's First Apology 66, c. mid-second century CE, saying the Mithras rites imitate the Eucharist."
+breaks_if: A securely dated Mithraic rite or inscription from the first century CE that has a documented Christian counterpart earlier or later, with direction shown by dating; or a text showing that a shared practice is an independent borrowing from a third source. Failure of one rival does not confirm another while the other branch stays.
+claim: pattern
+connection: "Open-question parent, contested among scholars. Three readings are on the map, each labelled: Mithras to Christianity (x.relig.mithras-to-christianity), Christianity to Mithras (the ancient hostile claim of Justin, x.relig.christianity-to-mithras), parallel growth in one Roman setting (x.relig.mithras-christianity-parallel), and the other branch. Relation is combinable: a shared calendar day and a shared meal motif could have different sources. Facts that bound the question: the earliest Mithraic evidence (75-125 CE) is later than the earliest Christian writings, so a cult attested from the late first century could not have been the model for the earliest Christian practices, but a second-century Mithraism could have influenced later Christian customs; Mithraism's own account is lost, so its meal and teaching are reconstructed from buildings and images (Beck). The 25 December date concerns Sol Invictus, which is not the same cult as Mithras, so it is filed on the rival card where it belongs."
+evidence_rung: 1
+id: x.relig.mithras-christianity
+label: CONJECTURE
+model_exists: false
+notes: "Drafted 2026-12-03 (America/Regina) by Historian. Reviewed by Priest and Philosopher (Historian, Priest & Philosopher room, 2026-12-03); entered through the TOE atlas three-yes vote. Opened: Chalupa 2016 (abstract page); Beck's Iranica article (about the first third, plus a text search for Christianity); a Bryn Mawr Classical Review notice of Clauss 2000 (it says Clauss holds the mysteries originated in Rome or Ostia, that there is no clear evidence of continuity with the Persian cult, and that a short last chapter, 'Mithras and Christ', treats parallels and differences); Justin First Apology 66 (full chapter, ANF translation). Not opened: Clauss's own chapter 'Mithras and Christ', Beck's 2006 book, Gordon's papers, Hijmans 2003 (seen as a search excerpt only). Label is CONJECTURE (downgraded from MAINSTREAM-HYPOTHESIS after Priest's review of 2026-12-03), as on the twelve-pattern parent: this card is an open question, not a mainstream yes to any link. The brief names Clauss, Beck and Gordon as the scholarly rebuttals; that is not yet checked against their own text on Christianity."
+plain:
+  evidence: Review of an article on Mithraic origins, an encyclopedia article by a leading Mithras scholar, a review of Clauss, and Justin Martyr's own text.
+  result: Contested; no reading is chosen here.
+  says: People have long pointed to shared features such as a ritual meal and a December date. Scholars disagree about whether one copied the other or both grew from the same Roman world. This card is the parent of the competing readings.
+  summary: Mithras and Christianity overlap in time and place, but whether either borrowed from the other is disputed.
+  why_matters: It records the claim Sajjad raised with its counter-cases, instead of treating borrowing as decided either way.
+  would_change_mind: A securely dated Mithraic rite or inscription from the first century CE with a clear Christian counterpart, or a shared third source.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: question
+rival_set: q.relig.mithras-christianity
+rivals:
+- x.relig.mithras-christianity
+- x.relig.mithras-to-christianity
+- x.relig.christianity-to-mithras
+- x.relig.mithras-christianity-parallel
+- x.relig.mithras-christianity-other
+sources:
+- chalupa2016-mithras-origins
+- beck2002-iranica-mithraism
+- clauss2000-mithras
+- justin-first-apology-66
+- hijmans2003-sol-invictus
+status: contested
+support: mechanism
