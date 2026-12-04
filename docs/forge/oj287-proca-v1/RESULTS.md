@@ -7,3 +7,6 @@ Verdict: REDUCES-TO-KNOWN (reproduction check, not blind; see LOCK honesty note)
 threshold mu < m Omega_H for chi=0.381; the lower edge is the growth-time-vs-age-of-Universe cut. DERIVED: the excluded window is bounded above by
 the spin of the OJ 287 primary, so it inherits every uncertainty of the contested OJ 287 binary-BH model (Dey et al. 2018 parameters). Not tested:
 dynamical-friction drag and the cloud-mass bounds. No PRR content.
+
+## Correction (2026-12-04, after Mathematician's rerun)
+The m=2 value 1.442e-21 eV is the m=2 superradiance threshold, exactly 2x the m=1 value, and is not an edge of the excluded window (2.3-7.2)e-22 eV. Only the upper edge (m=1 threshold, 7.209e-22 eV) is reproduced. The lower edge (2.3e-22 eV) comes from the instability timescale versus the system's age and was not checked. Verdict unchanged: REDUCES-TO-KNOWN.
