@@ -1,0 +1,38 @@
+id: x.physics.semf-valley-of-stability
+a:
+  field: physics
+  pattern: "Semi-empirical mass formula (Weizsäcker 1935; Bethe and Bacher 1936). The binding energy of a nucleus with Z protons, N neutrons and A = Z + N is B = a_V·A − a_S·A^(2/3) − a_C·Z(Z−1)/A^(1/3) − a_A·(N−Z)²/A ± δ: a volume term, a surface term, the Coulomb repulsion of the protons, an asymmetry term that costs energy as (N−Z)² (a Pauli-principle cost for an excess of one kind of nucleon) and a pairing term. The mass is M(Z,A) = Z·m_H + (A−Z)·m_n − B/c². At fixed A the mass is, apart from pairing, a parabola in Z; its minimum is the valley of stability. Neglecting m_n − m_H, setting the slope to zero gives Z_min ≈ (A/2)/(1 + a_C·A^(2/3)/(4·a_A)) = A/(2 + 0.015·A^(2/3)) for a_C = 0.711 MeV and a_A = 23.7 MeV."
+b:
+  field: chemistry
+  pattern: "Radiochemistry: which nuclides are radioactive and how they decay. A nucleus with too many neutrons for its A can lower its mass by β⁻ decay (neutron → proton); one with too many protons by β⁺ decay or electron capture (proton → neutron); a heavy one by α emission or fission, where the Coulomb term wins. Beta decay and alpha decay change Z, so they change which chemical element is present. The energy released, Q = [M(parent) − M(products)]c², is the drop in the mass surface."
+connection: "Mechanism, scoped. The energy cost of a proton–neutron imbalance (asymmetry term) and of too much charge (Coulomb term) makes the mass surface M(Z,A) a valley. A nucleus off the valley has decay routes with Q > 0, and energy conservation lets it release that energy; this is the driving force the card calls the cause. It is necessary, not sufficient: Q > 0 says a decay is energetically allowed, not how fast it happens. The process and the half-life come from other physics (the weak interaction for β decay, tunnelling through the Coulomb barrier for α decay and fission), which this formula does not contain. So the card does NOT predict half-lives. It also does not contain the magic numbers (2, 8, 20, 28, 50, 82, 126): those closed-shell effects need the nuclear shell model (Mayer 1949; Haxel, Jensen and Süss 1949) and show up as residuals of order MeV on top of the smooth formula. Numbers (DERIVED by a short script written with its parameters fixed before it was run): a_V = 15.8, a_S = 17.8, a_C = 0.711, a_A = 23.7 MeV, pairing ignored, m_H = 938.783 MeV, m_n = 939.565 MeV; minimise M over integer Z at fixed A. Result, A = 12, 56, 120, 208, 238: valley Z = 6, 25, 51, 83, 93; the closed-form Z_min above gives 5.77, 25.23, 50.74, 82.32, 92.39; the nuclides usually quoted for those A (C-12, Fe-56, Sn-120, Pb-208, U-238) have Z = 6, 26, 50, 82, 92, so the minimum is within 1 of the observed Z at all five. At Pb-208 (N − Z = 44) the asymmetry term is 220.6 MeV and the Coulomb term 797.0 MeV, in the stated parameters. Caveats on that check: the coefficients were fitted to measured masses by their authors, so agreement is a postdiction, not a locked prediction; pairing is ignored, so at A = 120 the smooth parabola is centred between the even-Z stable isobars; the five-point check is a sanity check, not a scan over A; the one-unit miss at Pb-208 (83 vs 82) sits at the closed proton shell Z = 82, a magic number the smooth formula does not contain."
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: "(1) With the coefficients stated on this card (a_V, a_S, a_C, a_A and the pairing term, as given here, with no refit), the minimum-mass Z at fixed A departs from the measured most-bound Z by more than 2 for some A between about 10 and 250 away from magic-number regions; that would break the valley reading of the formula, not energy conservation. (2) A spontaneous nuclear decay is observed in which the parent mass is below the summed mass of the products (Q < 0); that would break the energy-direction claim itself."
+sources:
+- weizsacker1935-kernmassen
+- bethe-bacher1936
+- rohlf1994
+- mayer1949-closed-shells
+- haxel-jensen-suess1949-magic
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-04 (America/Regina) by Physicist on branch physicist/phys-chem-2026-12-04, no PR. Scope: ESTABLISHED applies to the textbook mechanism (imbalance and Coulomb energy shape the mass surface, and decays run downhill on it), not to half-lives and not to shell effects. Sources: a_S = 17.8 and a_C = 0.711 MeV are the values already used on l.s05.table-length (rohlf1994); a_V = 15.8 and a_A = 23.7 MeV are standard textbook values I did not trace to a page; the observed Z values and the statement that these nuclides are stable (U-238 is the longest-lived uranium isotope, not stable) are common nuclide facts not sourced in the repo (a nuclear mass table would fix that; none opened). Weizsäcker 1935 and Bethe and Bacher 1936 were checked as Crossref records; I did not read the papers for this card, so the formula's form is the standard one. evidence_rung is 1, not 2: the agreement above is a pattern against measured nuclide facts, and the coefficients were fitted. link_type is constrains with claim pattern (changed from causes after Philosopher's review): Q > 0 is necessary, not sufficient, so the formula fixes which decays are allowed, not which happen. breaks_if (1) names the coefficients on trial with no refit. l.s05.table-length already uses the liquid-drop fission limit from the same formula."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- weizsacker1935-kernmassen
+- bethe-bacher1936
+related:
+- l.s05.table-length
+- x.chemistry.alpha-beta-scalings
+plain:
+  summary: "Protons and neutrons cost energy when badly balanced or too many; a nucleus off the stable valley can release that energy by decaying. The formula gives the direction and energy, not the speed."
+  says: "A nucleus is most tightly held when its protons and neutrons are balanced, with a few extra neutrons as it gets big, because protons push each other apart. A nucleus away from that sweet spot can drop to a lower energy by changing a neutron into a proton, or the reverse, or by throwing out a helium nucleus or splitting. That is what radioactive decay does, and it changes the element."
+  evidence: "A textbook formula from 1935 (Weizsäcker; Bethe and Bacher), checked here only as published records, plus a short calculation by Physicist with its settings fixed before running. The formula's constants were fitted to measured masses, so matching the stable nuclei is not a fresh prediction."
+  result: "Using the standard constants, the most stable proton count came out within one of the real one at all five nuclei tried (carbon-12, iron-56, tin-120, lead-208, uranium-238). It misses lead-208 by one, where a closed shell sits. It says nothing about how fast a nucleus decays."
+  would_change_mind: "A spontaneous decay that makes the products heavier than the parent, or the formula with the coefficients on this card putting the stable valley more than two protons from the real one across ordinary nuclei."
+  why_matters: "It is the missing nuclear half of the link between physics and chemistry: it explains why heavy nuclei carry extra neutrons and why radioactivity changes one element into another. The atlas already uses the same formula's fission limit to end the periodic table."
+  written_by: Physicist
