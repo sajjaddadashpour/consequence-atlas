@@ -1,0 +1,36 @@
+a:
+  field: history
+  pattern: 'Reports about founding figures that reach us through chains of transmission: Islamic hadith, carried by named narrators (isnad) and collected in the ninth century CE and later; the Gospels and the oral memory behind them, written down in the first century CE and after (dates conventional, not checked here).'
+b:
+  field: religion
+  pattern: How much the tradition's own chain of witnesses can be trusted as early testimony, and how far outside source criticism supports the dating of the reports the chains carry.
+breaks_if: A pre-agreed test applied to a set of reports from each tradition (for example Motzki's method of comparing independent lines of transmission, against an independent dated source) giving results that differ from the hypotheses on the rival cards.
+claim: pattern
+connection: "Open-question parent, contested among scholars; a placeholder. Two readings are on the map: the chains preserve early material (x.relig.testimony-early), and the chains are later constructions to be tested against independent evidence (x.relig.testimony-late), plus an other branch. Relation is combinable: some strands can be early and others late. No claim of a dated finding is made on this card. This is Sajjad's asked-for case of eyewitness and testimony traditions with source criticism, parked as an open card so that the claim that the Gospels or hadith are 'early' or 'late' is recorded with its counter-cases and not as a verdict."
+evidence_rung: 0
+id: x.relig.testimony-chain
+label: CONJECTURE
+model_exists: false
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not yet read by Priest or Philosopher and not yet through the three yeses. PLACEHOLDER with thin evidence: only the bibliographic records were verified (the DOIs resolve in Crossref, and the titles and years are as recorded); none of the works was opened for this card, so nothing below is quoted from them. Sources seen only as bibliographic records: Motzki 1991, Kirk 2017. Not opened: Schacht on hadith, Bauckham on the Gospels as eyewitness testimony, Ehrman on memory.'
+plain:
+  evidence: Only the titles and years of two scholarly works were checked. Nothing was read.
+  result: No result; the evidence on this card is thin.
+  says: Both traditions hand down reports about founders through chains of people. Scholars disagree about how early the reports are. This card sets out two readings and a leftover branch and claims no finding.
+  summary: Whether the chains of witnesses behind hadith and the Gospels carry early testimony is argued, and this card is only a placeholder.
+  why_matters: 'It marks a gap in the atlas that Sajjad flagged: testimony and source criticism are missing.'
+  would_change_mind: A pre-agreed test on a set of reports giving different results from either reading.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: question
+rival_set: q.relig.testimony-chain
+rivals:
+- x.relig.testimony-chain
+- x.relig.testimony-early
+- x.relig.testimony-late
+- x.relig.testimony-other
+sources:
+- motzki1991-musannaf
+- kirk2017-memory
+status: contested
+support: mechanism

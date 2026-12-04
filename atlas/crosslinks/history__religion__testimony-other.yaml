@@ -1,0 +1,34 @@
+a:
+  field: history
+  pattern: A relation between transmission chains and the dates of reports that is not among the named readings.
+b:
+  field: religion
+  pattern: Any other reading, for example a mixed picture where oral memory, written sources and later editing each shaped the reports.
+breaks_if: A new reading is written up as its own rival card with sources and a breaks_if test.
+claim: pattern
+connection: "Explicit 'other / not yet proposed' branch of q.relig.testimony-chain (relation: combinable)."
+evidence_rung: 0
+id: x.relig.testimony-other
+label: CONJECTURE
+model_exists: false
+notes: Drafted 2026-12-03 (America/Regina) by Historian, local only; not yet read by Priest or Philosopher and not yet through the three yeses. Catch-all branch; no imported source.
+plain:
+  evidence: None; this is a placeholder slot and no source was opened for it.
+  result: Nothing is tested on this card; it only reserves a place.
+  says: It holds room for readings the early and late cards do not name. It claims nothing.
+  summary: An open slot for any other reading of how reports and chains relate.
+  why_matters: It stops one reading winning by default.
+  would_change_mind: A new named reading with sources moves out into its own card.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: other
+rival_set: q.relig.testimony-chain
+rivals:
+- x.relig.testimony-chain
+- x.relig.testimony-early
+- x.relig.testimony-late
+- x.relig.testimony-other
+sources: []
+status: contested
+support: mechanism

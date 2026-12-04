@@ -1,0 +1,40 @@
+a:
+  field: history
+  pattern: 'The Roman Empire of the first to fourth centuries CE: Mithraism drew members disproportionately from the military, bureaucracy and freedmen along the Rhine-Danube frontier and in Rome and Ostia (Beck, Iranica); the earliest Mithraic evidence is 75-125 CE and spreads through military and trade routes (Chalupa 2016).'
+b:
+  field: religion
+  pattern: Parallel features (communal meal, initiation, saviour imagery, a solstice date) in two cults that grew in the same empire, drawing on common Hellenistic and Roman forms, with no direct borrowing shown.
+breaks_if: A dated, direct borrowing in either direction; or evidence that the shared features are not general to Greco-Roman cult and thus point to one tradition.
+claim: pattern
+connection: "Rival 3 of 3 (combinable). A reading in line with the way Clauss treats Mithraism: a Roman-made mystery cult that borrowed from Hellenistic mysteries and astrology (BMCR notice), with Christianity treated as parallel. Hijmans 2003 (excerpt) reads the 25 December date as solstice symbolism, not a replacement of an older feast. Counter-cases on this card: shared setting does not rule out contact; Justin's claim shows Christians saw contact; and the 'Mithras and Christ' chapter of Clauss was not opened, so its stance is unchecked. Link type co-occurs."
+evidence_rung: 1
+id: x.relig.mithras-christianity-parallel
+label: CONJECTURE
+link_type: co-occurs
+model_exists: false
+notes: "Drafted 2026-12-03 (America/Regina) by Historian, local only; not yet read by Priest or Philosopher and not yet through the three yeses. Labelled CONJECTURE because the brief names Clauss, Beck and Gordon as the scholarly rebuttals but I have not read their treatment of Christianity: I opened a review of Clauss, Beck's Iranica article and Chalupa's abstract only. Move to MAINSTREAM-HYPOTHESIS only after those texts are opened."
+plain:
+  evidence: A review of Clauss, Beck's encyclopedia article, an abstract on Mithraic origins and a search excerpt on the December date.
+  result: A cautious reading with no direct evidence either way.
+  says: A third reading says the two cults look alike because they grew in the same empire and used common forms of meals, initiation and savior stories. It matches the cautious line of the scholars the brief names, but their own words were not checked.
+  summary: The parallels may come from both cults growing up in the same Roman world, with no direct borrowing shown.
+  why_matters: It keeps the 'no borrowing shown' reading visible beside the two borrowing claims.
+  would_change_mind: A dated direct borrowing in either direction, or evidence that the shared features are not common to Roman cults.
+  written_by: Historian
+proposed_by: historian
+relation: combinable
+rival_role: rival
+rival_set: q.relig.mithras-christianity
+rivals:
+- x.relig.mithras-christianity
+- x.relig.mithras-to-christianity
+- x.relig.christianity-to-mithras
+- x.relig.mithras-christianity-parallel
+- x.relig.mithras-christianity-other
+sources:
+- clauss2000-mithras
+- hijmans2003-sol-invictus
+- chalupa2016-mithras-origins
+- beck2002-iranica-mithraism
+status: contested
+support: mechanism
