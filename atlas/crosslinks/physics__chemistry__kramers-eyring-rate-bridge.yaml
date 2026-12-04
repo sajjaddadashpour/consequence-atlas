@@ -1,0 +1,37 @@
+id: x.physics.kramers-eyring-rate-bridge
+a:
+  field: physics
+  pattern: "Kramers (1940): a particle in a potential with a metastable well and a barrier, coupled to a heat bath at temperature T. The model is one-dimensional, classical and Markovian (Langevin friction γ, unit mass), with a barrier E_b much larger than k_BT, well frequency ω_a, and the barrier top an inverted parabola of frequency ω_b. In the moderate-to-strong friction regime the escape rate is k = κ·(ω_a/2π)·exp(−E_b/k_BT) with κ = sqrt(1 + (γ/2ω_b)²) − γ/(2ω_b). Weak friction is a separate energy-diffusion regime, and the crossover is the Kramers turnover (reviewed by Hänggi, Talkner and Borkovec 1990)."
+b:
+  field: chemistry
+  pattern: "Eyring (1935) transition-state theory: k = κ_TST·(k_BT/h)·(Q‡/Q)·exp(−E_0/k_BT), the Arrhenius form with a prefactor from partition functions of the activated complex and the reactants. TST assumes every crossing of the dividing surface is a reaction (no recrossing), so κ_TST = 1 is a ceiling; the transmission coefficient κ ≤ 1 is left for the dynamics to supply."
+connection: "SAME MATHEMATICS inside the stated model; neither card follows from the other. (1) Classical limit: for a harmonic reactant mode of frequency ν_a = ω_a/2π the vibrational partition function is k_BT/(hν_a), so (k_BT/h)/Q_vib → ν_a and, if the other modes cancel between reactant and complex, TST gives k_TST = (ω_a/2π)·exp(−E_b/k_BT). (2) Kramers' rate is that TST rate times κ(γ/ω_b). So Kramers supplies Eyring's missing transmission coefficient as a function of friction. DERIVED limits of κ, checked in code: κ → 1 as γ/ω_b → 0 within the moderate-to-high-friction formula, and κ ≤ 1 for every γ > 0. This does NOT make TST the low-friction limit of the full problem: at truly weak friction energy diffusion limits the rate, which falls below TST roughly in proportion to γ, so TST is a ceiling (κ ≤ 1) reached only near the Kramers turnover (Hänggi, Talkner and Borkovec 1990; correction from Chemist's review). Hence link_type constrains: Kramers bounds Eyring from above (at γ/ω_b = 0.1, 0.5, 1, 2, 5, 10, 50: κ = 0.95125, 0.78078, 0.61803, 0.41421, 0.19258, 0.09902, 0.01999); κ·γ/ω_b → 1 at large friction, giving k → (ω_a·ω_b/2πγ)·exp(−E_b/k_BT), the high-friction Kramers–Smoluchowski form. Numerical check of that high-friction form against an exact quadrature (criteria fixed before running): quartic double well U = E_b(x²−1)², k_BT = 1, overdamped, exact mean first-passage time from x = −1 to x = +1 with a reflecting wall at −2.5, k_exact = 1/τ. Ratio k_exact / k_KS = 0.9584, 0.9804, 0.9904 at E_b/k_BT = 10, 20, 40, deviations of 4.2%, 2.0%, 1.0% that shrink roughly as 1/E_b, inside the fixed pass limits (20%, 10%, 5%). What was NOT checked: the moderate-friction κ formula itself by simulation, the weak-friction regime and the turnover, non-Markovian friction (Grote–Hynes), and quantum tunnelling. The Kramers and Hänggi papers were checked only as Crossref records, so those formulas are in their standard published form. Nothing here says a particular real reaction follows the model; that needs a reaction coordinate with independently measured ω_a, ω_b, γ and E_b, and no such measurement is cited."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: "(1) An exact solution or controlled simulation of the stated model (1D, Markovian, classical, E_b of at least about 10 k_BT) gives a rate that differs from κ(γ/ω_b)·k_TST by more than the O(k_BT/E_b) corrections the literature allows; our own check would break if the overdamped ratio did not approach 1 as E_b grows. (2) A measured classical rate over a barrier whose ω_a, ω_b, γ and E_b were measured independently exceeds the TST ceiling, outside tunnelling and memory-friction effects."
+sources:
+- kramers1940-brownian-escape
+- eyring1935-activated-complex
+- hanggi1990-reaction-rate-theory
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-04 (America/Regina) by Physicist on branch physicist/phys-chem-2026-12-04, no PR. Scope: ESTABLISHED is for the mathematical relation inside the stated model (1D reaction coordinate, Markovian friction, classical dynamics, high barrier, near-parabolic barrier top). It is not a claim that real chemical reactions in solution obey it; that would need experiments, none opened. evidence_rung is 0 for that reason: model-internal result, no measurement on this card. The code check compared the exact overdamped mean first-passage time with the Kramers–Smoluchowski prefactor only; the moderate-friction formula was checked at its two limits (κ → 1 and κ·γ/ω_b → 1) but not independently simulated. The ESTABLISHED label is therefore for the bridge structure, which the literature (Hänggi et al. 1990) reviews, plus the numerically verified high-friction limit; a reviewer who wants the moderate regime verified by simulation can ask for it as a follow-up check. Related: x.chemistry.atp-hydrolysis-ceiling uses Eyring/Arrhenius rates as a tool."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- kramers1940-brownian-escape
+- eyring1935-activated-complex
+- hanggi1990-reaction-rate-theory
+related:
+- x.chemistry.atp-hydrolysis-ceiling
+- x.chemistry.alpha-beta-scalings
+plain:
+  summary: "Chemistry's reaction-rate formula and a physicist's escape-over-a-barrier formula are the same mathematics inside one simple model; the physics one adds a friction correction the chemistry one leaves out."
+  says: "Chemists write the speed of a reaction as a fixed prefactor times a Boltzmann factor for the energy barrier, and assume every crossing of the barrier counts. In 1940 Kramers solved the same problem as a particle jostled by a heat bath, and found the same formula times a factor that gets smaller as friction grows. The card claims this only inside that simple model."
+  evidence: "Two classic papers and a 1990 review, checked here only as published records (not read), plus two checks in code: the friction factor's limits, and an exact numerical calculation of the high-friction case. No real reaction measurement is cited."
+  result: "The friction factor goes to 1 with no friction and falls with more friction. In the high-friction case, an exact calculation agreed with the formula to within 4.2%, 2.0% and 1.0% for barriers of 10, 20 and 40 times the thermal energy. The in-between friction range was not simulated."
+  would_change_mind: "An exact calculation of the same simple model that departs from the formula beyond the small corrections expected, or a measured rate over a well-characterised barrier that beats the no-friction ceiling."
+  why_matters: "It is a clean example of one equation serving physics and chemistry, and it shows what chemistry's rate formula leaves out. The atlas has several chemistry cards that rely on those rate formulas."
+  written_by: Physicist
