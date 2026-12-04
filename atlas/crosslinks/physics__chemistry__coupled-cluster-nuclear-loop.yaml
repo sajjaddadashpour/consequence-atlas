@@ -10,7 +10,7 @@ label: ESTABLISHED
 support: mathematics
 claim: pattern
 link_type: same-mathematics
-breaks_if: "A demonstration that the nuclear and the chemical coupled-cluster formalisms differ in an essential way (for example that one lacks the exponential, size-extensive, linked-cluster structure the other relies on), or a primary-source correction of the attribution (Coester and Kümmel first, then Čížek, then back to nuclei) given by Hagen et al. 2014 and Bartlett and Musiał 2007."
+breaks_if: "A demonstration that the nuclear and the chemical coupled-cluster formalisms differ in an essential way (for example that one lacks the exponential, size-extensive, linked-cluster structure the other relies on)."
 sources:
 - coester1958-cc
 - coester-kummel1960-cc
@@ -19,7 +19,7 @@ sources:
 - bartlett-musial2007-cc
 status: active
 proposed_by: chemist
-notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 9). Typed same-mathematics as a method borrow, on Sajjad's and Physicist's rule that history-of-science influence is not a cause. Source check: all five DOIs Crossref-verified. Opened: Čížek 1966 abstract (Crossref), Hagen et al. 2014 full text via arXiv:1312.7872 (history paragraph and Sec. 2.1), Bartlett and Musiał 2007 abstract (OpenAlex). Coester 1958 and Coester and Kümmel 1960 were not opened beyond their Crossref records; their role is taken from Hagen et al. 2014. Physicist's MAP.md had the history step as MAINSTREAM-HYPOTHESIS until a review was read; Hagen et al. 2014 now supplies it directly. Borrow value for the TOE map: a concrete case where one formalism serves electrons and nucleons, so accuracy gains move between fields (for example CCSD(T)-style triples, which Hagen et al. call the standard in quantum chemistry)."
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 9). Typed same-mathematics as a method borrow, on Sajjad's and Physicist's rule that history-of-science influence is not a cause. Source check: all five DOIs Crossref-verified. Opened: Čížek 1966 abstract (Crossref), Hagen et al. 2014 full text via arXiv:1312.7872 (history paragraph and Sec. 2.1), Bartlett and Musiał 2007 abstract (OpenAlex). Coester 1958 and Coester and Kümmel 1960 were not opened beyond their Crossref records; their role is taken from Hagen et al. 2014. Physicist's MAP.md had the history step as MAINSTREAM-HYPOTHESIS until a review was read; Hagen et al. 2014 now supplies it directly. After Philosopher's review of d65c6ed, breaks_if tests only the same-mathematics edge; a correction of who came first is a history note for Historian's batch, not a condition that would break the shared formalism. Borrow value for the TOE map: a concrete case where one formalism serves electrons and nucleons, so accuracy gains move between fields (for example CCSD(T)-style triples, which Hagen et al. call the standard in quantum chemistry)."
 evidence_rung: 1
 model_exists: true
 model_refs:
@@ -32,6 +32,6 @@ plain:
   says: Nuclei and molecules are both swarms of interacting fermions. One way to solve them, writing the true state as an exponential of corrections to a simple starting state, works for both. This card records that shared mathematics and how the method moved between the fields. It is not a claim that one field causes anything in the other.
   evidence: Original papers (Coester 1958, Coester and Kümmel 1960, Čížek 1966) and two review articles, one from nuclear physics (2014) and one from chemistry (2007), which tell the same history.
   result: The method was born in nuclear physics, became the most accurate practical tool in quantum chemistry, and since the late 1990s has been used again for medium-mass and neutron-rich nuclei with chemistry's techniques.
-  would_change_mind: Finding that the two versions differ in an essential way, or a primary source that corrects the order of invention.
+  would_change_mind: Finding that the two versions differ in an essential way.
   why_matters: It is a working example of one field's method feeding another and coming back improved, the kind of borrow the physics and chemistry map is meant to find.
   written_by: Chemist
