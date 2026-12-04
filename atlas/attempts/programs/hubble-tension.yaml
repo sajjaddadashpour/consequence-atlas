@@ -1,7 +1,7 @@
 id: a.prog.hubble-tension
 kind: program
 title: Hubble tension (SH0ES vs Planck)
-statement: Local H0 ≈ 73 vs CMB-inferred ≈ 67 km/s/Mpc at ~5σ.
+statement: Cepheid-calibrated local H0 ≈ 73 (SH0ES) vs CMB-inferred ≈ 67 km/s/Mpc at ~5σ; TRGB-calibrated ladders find less tension (≈ 70 or below).
 field: physics
 area: cosmology
 origin:
@@ -15,6 +15,9 @@ related:
 - x.attempt.hubble-tension-question
 sources:
 - reg.hubble-tension
+- freedman2019-cchp-trgb-h0
+- dhawan2026-blinded-trgb-h0
+- blinded-trgb-h0-v1-forge
 changes_if: 'Combinable: systematics and new physics can both contribute. Independent H0 ladders (TRGB, JAGB, lensing time delays, standard sirens) measure how much is systematics vs early/late new physics.'
 proposed_by: Physicist (attempts register 2026-12-01)
-notes: 'Register row (role: evidence/constraint); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Riess et al. 2021; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+notes: 'Register row (role: evidence/constraint); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Riess et al. 2021; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion. Ladder-level update (Physicist overnight scan 2026-12-04, forge blinded-trgb-h0-v1, LOCK fe9b332 before code; verdict REDUCES-TO-KNOWN): Dhawan et al. 2026 (arXiv:2612.05932 v1, one preprint, not yet refereed) calibrate 153 Hubble-flow SNe Ia with 27 SNe in 23 hosts with blinded TRGB distances and find H0 = 68.65 +/- 0.98 (stat) +/- 1.21 (sys, SN) +/- 1.2 (sys, TRGB) = 68.65 +/- 1.97 km/s/Mpc: 0.61 sigma from Planck 67.4 +/- 0.5 and 1.97 sigma from SH0ES 73.04 +/- 1.04 (all ten Table 9 sigma values reproduced in-house to +/-0.01). Swapping step by step toward SH0ES choices (SH0ES calibrators, then Hubble flow, Cepheid distance centres, Pantheon+ standardization) moves H0 to 70.37, 70.86, 71.45 and 72.05. So the size of the local-vs-CMB gap depends on the calibrator and SN-analysis choices at the ladder level. The ~5 sigma in the statement is the SH0ES Cepheid-ladder value, CONTESTED by TRGB-based ladders, and not settled by this preprint. The verdict stays OPEN.'
