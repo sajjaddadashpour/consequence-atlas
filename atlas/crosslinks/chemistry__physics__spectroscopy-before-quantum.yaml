@@ -1,0 +1,101 @@
+id: x.hist.spectroscopy-before-quantum
+a:
+  field: chemistry
+  pattern: 'Spectroscopy of the elements, 1885-1890: Balmer, "Notiz über die Spectrallinien
+    des Wasserstoffs," Annalen der Physik und Chemie, Neue Folge vol. 25, pp. 80-87
+    (1885; Crossref records the same article as Annalen der Physik vol. 261, issue
+    5, pp. 80-87), gives a formula for the hydrogen lines. Rydberg, "On the Structure
+    of the Line-Spectra of the Chemical Elements," Philosophical Magazine, 5th series,
+    vol. 29, pp. 331-337 (April 1890; dated Lund, February 1890), a preliminary notice,
+    gives a general series formula with a constant common to all series and elements.'
+b:
+  field: physics
+  pattern: 'Atomic physics, 1913: Bohr, "On the Constitution of Atoms and Molecules,"
+    Philosophical Magazine, 6th series, vol. 26, no. 151, pp. 1-25 (July 1913; dated
+    5 April 1913; Part I of a longer paper), uses Rutherford''s nuclear atom and Planck''s
+    constant to account for the hydrogen line spectrum, and names "the well-known
+    laws of Balmer and Rydberg" as already in hand.'
+connection: 'This card is a history note of a dated publication sequence, not a physical
+  mechanism and not a claim that the spectroscopic formulae caused quantum theory.
+  Balmer (1885, opening of the Annalen text, which states that it is taken from the
+  Verhandlungen der Naturforschenden Gesellschaft zu Basel, vol. 7, p. 548; that Basel
+  printing was not opened separately) seeks a formula for the hydrogen wavelengths,
+  starting from Ångström''s measurements of the four visible lines and from Vogel
+  and Huggins on the ultraviolet. He takes a common factor, which he calls the Grundzahl
+  of hydrogen, h = 3645.6 in units of 10^{-7} mm, and forms the first four lines by
+  multiplying h by 9/5, 4/3, 25/21 and 9/8. He then writes the coefficients more generally
+  as m^2/(m^2 - n^2), with m and n whole numbers, and compares further members with
+  measured ultraviolet lines. Rydberg (1890, p. 333) writes series of the form n =
+  n0 - N0/(m + mu)^2, with N0 = 109721.6 "a constant common to all series and to all
+  elements," n the wave-number, and n0 and mu peculiar to the series. The 1890 paper
+  is labelled a preliminary notice; it says the researches "will be published with
+  full details in the Svenska Vetensk.-Akad. Handlingar Stockholm." That fuller memoir
+  was not opened here, and this short notice does not name Balmer. Bohr (1913, p.
+  7) says that a then-current approach "does not seem to be able to account for the
+  well-known laws of Balmer and Rydberg connecting the frequencies of the lines in
+  the line-spectra of the ordinary elements." On pp. 8-9 he derives a frequency formula
+  for hydrogen and states that putting tau_2 = 2 and letting tau_1 vary "we get the
+  ordinary Balmer series," and that the agreement with the observed factor in that
+  formula is quantitative and "inside the uncertainty due to experimental errors in
+  the constants." On pp. 11-12 he turns to other elements "according to Rydberg''s
+  theory—with the generalization given by Ritz" and says the theory can explain "that
+  the constant K entering in Rydberg''s formula is the same for all substances." Date
+  range of the sequence recorded: 1885-1913.'
+label: ESTABLISHED
+support: mechanism
+claim: pattern
+link_type: co-occurs
+breaks_if: The opened 1885, 1890 or 1913 texts are shown not to contain the formulae
+  or statements quoted, or the publication dates (Balmer, Annalen der Physik und Chemie
+  N.F. 25, 1885, pp. 80-87; Rydberg, Phil. Mag. April 1890, pp. 331-337; Bohr, Phil.
+  Mag. July 1913, pp. 1-25) are shown to be wrong.
+sources:
+- balmer1885-spectrallinien
+- rydberg1890-line-spectra
+- bohr1913-atoms-molecules
+status: active
+proposed_by: historian
+notes: 'Drafted 2026-12-04 (America/Regina) by Historian, local only; not pushed,
+  no PR. History note. Link type is co-occurs: these are dated publications in sequence,
+  not a physical mechanism and not a causal edge from spectroscopy to quantum mechanics.
+  ESTABLISHED applies to the dated publication facts opened here. Opened: Balmer 1885,
+  full article in the Internet Archive issue sim_annalen-der-physik_1885_25_5 (Annalen
+  der Physik und Chemie N.F. vol. 25, issue 5, pp. 80-87), including page images;
+  Crossref doi:10.1002/andp.18852610506 checked (title, J. J. Balmer, 1885, Annalen
+  der Physik vol. 261, issue 5, pp. 80-87; vol. 261 is the continuous numbering of
+  the same issue as N.F. 25). The Basel Verhandlungen, vol. 7, p. 548, from which
+  the Annalen text says it is taken, was not opened separately. Rydberg 1890 Phil.
+  Mag. preliminary notice, full text from Internet Archive londonedinburgh5291890lon,
+  pp. 331-337; Crossref doi:10.1080/14786449008619945 checked (April 1890, vol. 29,
+  issue 179, pp. 331-337). The fuller 1890 memoir in Kongl. Svenska Vetenskaps-Akademiens
+  Handlingar, vol. 23, no. 11, was not opened: a Lund University PDF link was blocked,
+  and no Internet Archive copy was found. Bohr 1913 Part I, full text from Internet
+  Archive londonedinburg6261913lond, pp. 1-25; Crossref doi:10.1080/14786441308634955
+  checked (July 1913, vol. 26, issue 151, pp. 1-25). Later parts of Bohr''s 1913 paper
+  (starting later in the same volume) were not used for this card.'
+evidence_rung: 1
+model_exists: false
+plain:
+  summary: Balmer's 1885 hydrogen-line formula and Rydberg's 1890 series formula were
+    already in print when Bohr, in 1913, used them in a theory of the hydrogen spectrum.
+  says: In 1885 Balmer gave a formula that fitted the visible hydrogen lines and
+    further ultraviolet ones. In 1890 Rydberg, in a short preliminary notice, gave
+    a general formula for line series, with one constant shared by every series and
+    every element; his longer memoir was not opened here. In 1913 Bohr, starting from
+    Rutherford's nuclear atom and Planck's constant, derived a formula for the hydrogen
+    spectrum, recovered Balmer's series as one case, and said he was accounting for
+    the already well-known laws of Balmer and Rydberg. This card does not say that
+    the older formulae caused quantum theory.
+  evidence: The 1885 Annalen article, the 1890 Philosophical Magazine notice and the
+    1913 Philosophical Magazine Part I were opened in full from library scans. Each
+    DOI was checked in Crossref. Balmer's earlier Basel society printing and Rydberg's
+    full Swedish memoir were not opened.
+  result: The three publications stand in this order, with the dates and statements
+    given on the card. That is a dated sequence in the record, not a demonstrated
+    cause.
+  would_change_mind: A showing that the opened texts do not contain the formulae or
+    statements quoted, or that the publication dates are wrong.
+  why_matters: It records that the spectroscopic regularities were in hand before
+    Bohr's 1913 theory, without turning that fact into a causal physics-chemistry
+    edge.
+  written_by: Historian
