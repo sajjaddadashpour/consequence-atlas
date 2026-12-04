@@ -1,0 +1,60 @@
+id: x.hist.nebrija-language-empire-other
+a:
+  field: history
+  pattern: Nebrija's 1492 prologue and the later life of its famous line.
+b:
+  field: history
+  pattern: 'Other: readings not yet proposed here, for example the line as a humanist commonplace, or
+    as a later nationalist reading added to the text.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.nebrija-language-empire (relation:
+  combinable). It holds readings that are not control, coordination or both as set out above, and readings
+  nobody has proposed yet. Named positions, bodies not opened and not quoted: Asensio 1960 (the formula''s
+  pedigree in earlier humanist writing); Carette 2014 (a double status for Castilian in the prologue,
+  and the grammar''s origin as the author''s initiative rather than a commission). The ''other'' reading
+  most likely to need its own card is that the line was read as a policy long after 1492.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own card with sources and a breaks_if
+  test; this residual branch remains for whatever has not yet been proposed. Opening Asensio 1960 and
+  Carette 2014 in full could split this branch.
+sources:
+- asensio1960-lengua-companera
+- carette2014-lengua-vernacula
+- nebrija1492-prologo-wikisource
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Catch-all branch
+  required by the rival-set rules. Opened: the 1909 Walberg facsimile of the 1492 print (Internet Archive
+  copy; page images of the prologue''s first page and the colophon read; the transcription was checked
+  against the line ''siempre la lengua fue compañera / del imperio''), the Wikisource transcription of
+  the prologue (full text), and three other transcriptions of the prologue (Asociación Antonio de Nebrija
+  site, Washington and Lee, lalengua.es) that agree on the sentence. Not opened in full: Asensio 1960
+  and Carette 2014 (search-tool excerpts only; sources are verified:false for that reason). In the prologue''s
+  own words the queen''s command (mandó hazer) is about the Latin-Castilian Arte; whether she commissioned
+  this Castilian grammar is not said in the sources opened. SLOT Philosopher: case-specific additions
+  to the two locked criteria go here (open). SLOT Priest: meaning of the terms (open): imperio (rule or
+  empire), lengua, compañera, ''pueblos bárbaros'' and ''naciones de peregrinas lenguas'' in Nebrija''s
+  own usage.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.nebrija-language-empire
+rival_role: other
+rivals:
+- x.hist.nebrija-language-empire
+- x.hist.nebrija-language-empire-control
+- x.hist.nebrija-language-empire-coordination
+- x.hist.nebrija-language-empire-both
+- x.hist.nebrija-language-empire-other
+plain:
+  summary: Placeholder for readings of Nebrija that are not control, coordination or both, such as the
+    line as a humanist commonplace. Nothing is claimed here.
+  says: This branch holds readings nobody has written up yet. Two modern articles are named but not quoted,
+    because they were not opened in full.
+  evidence: No evidence is offered; the branch exists because every rival set needs an open 'other' card.
+  result: Nothing is tested or claimed here; this is an open slot.
+  would_change_mind: A new reading written up as its own card with sources, or opening the two articles
+    in full and finding a reading that needs its own card.
+  why_matters: It stops the three named readings from looking like the only possible ones.
+  written_by: Historian

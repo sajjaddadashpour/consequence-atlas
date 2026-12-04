@@ -1,0 +1,62 @@
+id: x.hist.villers-cotterets-language-other
+a:
+  field: history
+  pattern: The August 1539 ordinance of Villers-Cotterêts and its later fame.
+b:
+  field: history
+  pattern: 'Other: readings not yet proposed here, for example that the ordinance''s later fame as a language
+    law is itself a later construction.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.villers-cotterets-language (relation:
+  combinable). It holds readings that are not control, coordination or both as set out above, and readings
+  nobody has proposed yet. Named positions, originals not opened and not quoted, taken from Chenoweth''s
+  note listing the major interventions: Brun (Le Français moderne, 1951), Trudeau (Bibliothèque d''Humanisme
+  et Renaissance, 1983), Boulard (Revue Historique, 1999), Cohen (Histoire Épistémologie Langage, 2003,
+  whose title speaks of the invention of the myth of the ordinance), Merlin-Kajman (2011), and Courouau
+  on minority-language choices in France 1490-1660. Rebuffe''s 1554 reading is quoted in the control card''s
+  counter-evidence and is not repeated here.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own card with sources and a breaks_if
+  test; this residual branch remains for whatever has not yet been proposed. Opening Cohen 2003 or Courouau
+  could split this branch into a 'later construction' reading.
+sources:
+- chenoweth2020-prosthetic-tongue
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Catch-all branch
+  required by the rival-set rules. Opened: Hildesheimer (Archives nationales chief curator; page of the
+  Commission de la Mémoire Franco-Québécoise dated 11 March 2017, which shows no earlier publication date)
+  in full; Chenoweth, The Prosthetic Tongue (Penn Press, 2020 imprint; copyright page 2019; DOI and ISBN
+  checked in Crossref), chapter 6 and its notes, full text read on a third-party hosted copy; the Cité
+  internationale de la langue française page. Seen only in search excerpts, not used for quotations: the
+  Assemblée nationale / Isambert text of arts. 110-111 (the 1539 print quoted by Chenoweth was used instead).
+  Named positions quoted only as Chenoweth reports them, originals not opened: Lodge, French: From Dialect
+  to Standard (1993) pp. 126-127; Freeman Henry, Language, Culture, and Hegemony in Modern France (2008);
+  Rebuffe 1554; Peyrefitte (Académie française, 1989); Derrida; Brun (1951), Trudeau (1983), Boulard (1999),
+  Cohen (2003), Merlin-Kajman (2011), Courouau. The Bengough conference paper on Academia could not be
+  opened (403) and is not used. SLOT Philosopher: case-specific additions to the two locked criteria go
+  here (open). SLOT Priest: meaning of the terms (open): ''langage maternel françois'' (maternel and françois
+  each had more than one sense in the 16th century), ''motz latins'', and ''idiome'' versus ''langue''.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.villers-cotterets-language
+rival_role: other
+rivals:
+- x.hist.villers-cotterets-language
+- x.hist.villers-cotterets-language-control
+- x.hist.villers-cotterets-language-coordination
+- x.hist.villers-cotterets-language-both
+- x.hist.villers-cotterets-language-other
+plain:
+  summary: Placeholder for readings of Villers-Cotterêts that are not control, coordination or both, such
+    as its later fame being a later construction. Nothing is claimed here.
+  says: This branch holds readings nobody has written up yet. Several modern studies are named from a
+    book's footnote but were not opened, so their content is not stated.
+  evidence: No evidence is offered; the branch exists because every rival set needs an open 'other' card.
+  result: Nothing is tested or claimed here; this is an open slot.
+  would_change_mind: A new reading written up as its own card with sources, or opening one of the named
+    studies and finding a reading that needs its own card.
+  why_matters: It stops the three named readings from looking like the only possible ones.
+  written_by: Historian

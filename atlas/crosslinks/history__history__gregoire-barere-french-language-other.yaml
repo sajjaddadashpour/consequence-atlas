@@ -1,0 +1,63 @@
+id: x.hist.gregoire-barere-french-language-other
+a:
+  field: history
+  pattern: The 1794 reports and decrees of Barère and Grégoire, and how later writers have framed them.
+b:
+  field: history
+  pattern: 'Other: readings not yet proposed here, for example the measures as mostly rhetoric with little
+    effect, or later framings such as ''linguistic terror''.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.gregoire-barere-french-language (relation:
+  combinable). It holds readings that are not control, coordination or both as set out above, and readings
+  nobody has proposed yet. Named positions, not opened and not quoted: Brunot''s description of the Convention''s
+  measures as ''mesures bien anodines'' and the Encyclopédie linguistique''s report of Broudic''s view
+  that the period was linguistically terrorist (both via the Encyclopédie linguistique, a secondary article);
+  Broudic 1998 (DOI 10.4000/lbl.3662) was not opened, and Weber''s 1976 study of schooling and conscription
+  was not opened. A ''mostly rhetoric'' reading would rest on the suspension of the 2 thermidor decree
+  after about six weeks and on Grégoire''s own stress on persuasion; it needs its own sources before it
+  gets a card.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own card with sources and a breaks_if
+  test; this residual branch remains for whatever has not yet been proposed. Opening Broudic 1998 or Weber
+  1976 could split this branch.
+sources:
+- encyclopedie-linguistique-gregoire-rapport
+- broudic1998-faute-gregoire
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Catch-all branch
+  required by the rival-set rules. Opened: the Wikisource transcription of Grégoire''s 1794 printed report
+  (read against page scans for the key figures on printed pp. 3-4), the Laval web transcriptions of Barère''s
+  report and of the 2 thermidor decree, the Persée Archives parlementaires page of Barère''s decree text
+  (t. LXXXIII pp. 716-717), and the Encyclopédie linguistique article (secondary; cites Broudic 1998,
+  Godechot 1976, CEFAN). Not opened: Broudic 1998 (search excerpt only; verified:false), Brunot''s Histoire
+  de la langue française, Weber 1976, Certeau-Julia-Revel 1975. The Laval page''s editorial framing of
+  the 2 thermidor decree (a ''terreur linguistique'', Robespierre''s decree) is not used; only the decree
+  text is. The Archives parlementaires volume with the 16 prairial decree renders without text, so that
+  decree''s wording is taken from the transcription of the 1794 print. SLOT Philosopher: case-specific
+  additions to the two locked criteria go here (open). SLOT Priest: meaning of the terms (open): ''patois'',
+  ''idiome'', ''langue nationale'', ''fédéralisme'', ''superstition'' and ''fanatisme'' as Barère and
+  Grégoire use them.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.gregoire-barere-french-language
+rival_role: other
+rivals:
+- x.hist.gregoire-barere-french-language
+- x.hist.gregoire-barere-french-language-control
+- x.hist.gregoire-barere-french-language-coordination
+- x.hist.gregoire-barere-french-language-both
+- x.hist.gregoire-barere-french-language-other
+plain:
+  summary: Placeholder for readings of the 1794 language measures that are not control, coordination or
+    both, such as mostly rhetoric. Nothing is claimed here.
+  says: This branch holds readings nobody has written up yet. Brunot, Broudic and Weber are named but
+    not quoted, because their originals were not opened.
+  evidence: No evidence is offered; the branch exists because every rival set needs an open 'other' card.
+  result: Nothing is tested or claimed here; this is an open slot.
+  would_change_mind: A new reading written up as its own card with sources, or opening Broudic 1998 or
+    Weber 1976 and finding a reading that needs its own card.
+  why_matters: It stops the three named readings from looking like the only possible ones.
+  written_by: Historian

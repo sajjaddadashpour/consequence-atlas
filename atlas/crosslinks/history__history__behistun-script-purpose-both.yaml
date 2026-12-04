@@ -1,0 +1,66 @@
+id: x.hist.behistun-script-purpose-both
+a:
+  field: history
+  pattern: 'Behistun: Darius I''s text, cut about 520-519 BCE, sent out in translation among the provinces,
+    with par. 70 as the Old Persian-only paragraph.'
+b:
+  field: history
+  pattern: 'Both reading: the same act served the king''s self-justification and gave officials in several
+    languages one text. Started by: the ruler, with scribes. Gained: the king''s legitimacy and the provinces''
+    administration.'
+connection: 'Both reading. Schmitt (2000): the Bisotun text ''was thus created expressly for historical
+  instruction, though it was of less consequence to Darius from what source people should receive it,
+  whether from the inscription on the rock at Bīsotūn itself or from one of the copies.'' The same page
+  calls it a res gestae for ''self-expression and self-justification'' and reports translated copies at
+  Babylon and Elephantine. So one act can carry both a ruler''s justification and a shared record, and
+  the sources opened do not separate the two motives. Who started it: the ruler and chancery scribes.
+  Who gained: the king (legitimacy) and provincial offices (a common record).'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher gave no separate criterion for ''both'' (slot open). Historian''s note, not Philosopher''s:
+  ''both'' is weakened if either locked criterion is met in full, because then one of the two motives
+  is missing. Philosopher''s locked criterion (relayed 2026-12-03, America/Regina) (control): the control
+  reading fails if the standard language spread mainly through trade, migration or popular print, with
+  no state push behind it. Philosopher''s locked criterion (relayed 2026-12-03, America/Regina) (coordination):
+  the coordination reading fails if the state enforced the language against its speakers'' wishes, through
+  courts, schools or penalties, and gave them little in return. Neither is met on current evidence.'
+sources:
+- schmitt2000-iranica-bisotun-iii
+- kuhrt2022-iranica-kingship-ii
+- kent1953-op-avesta
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''both'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: Kent''s text via the avesta.org
+  web edition (Kent''s book itself not opened), Livius.org, Schmitt 2000 and Kuhrt 2022 (Encyclopaedia
+  Iranica pages), Parian and Mahmoudi 2024 (CDLB 2024:3). Not opened, named positions only: Schmitt 1991
+  (Old Persian edition, restores dipi-ciça- ''form of writing''), Kuhrt''s Persian Empire sourcebook,
+  Greenfield and Porten 1982, Stolper and Tavernier 2007, Huyse 1999, Stolper 2005. The fetch of Stolper
+  and Tavernier 2007 failed, so its content is not stated here. SLOT Philosopher: case-specific additions
+  to the two locked criteria go here (open). SLOT Priest: meaning of the terms (open): Old Persian dipi-
+  / dipiriya- (inscription, script or text), Ariya- (''Aryan''), and the closing clause about the people,
+  which Kent renders ''unitedly worked upon it'' and Parian and Mahmoudi render ''spoke the same (text/words)''.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.behistun-script-purpose
+rival_role: rival
+rivals:
+- x.hist.behistun-script-purpose
+- x.hist.behistun-script-purpose-control
+- x.hist.behistun-script-purpose-coordination
+- x.hist.behistun-script-purpose-both
+- x.hist.behistun-script-purpose-other
+plain:
+  summary: 'Both reading of Behistun: one act, a king''s justification and a shared record for a multilingual
+    empire. The sources opened do not separate the two motives.'
+  says: Schmitt writes that the text was made for historical instruction and that it mattered little to
+    Darius whether people read it on the rock or in a copy. The same article calls it self-justification.
+  evidence: Schmitt 2000 (Encyclopaedia Iranica) and Kuhrt 2022, opened.
+  result: 'Open: no verdict. This reading is the one that does not need either motive to win.'
+  would_change_mind: 'Philosopher gave no separate test for ''both'' yet. Historian''s note: it is weakened
+    if either locked test for the other two readings is met in full.'
+  why_matters: It keeps the card from forcing a choice between a cynical and a charitable story when the
+    sources support parts of each.
+  written_by: Historian

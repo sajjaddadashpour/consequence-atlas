@@ -1,0 +1,72 @@
+id: x.hist.nebrija-language-empire-both
+a:
+  field: history
+  pattern: Nebrija's 1492 prologue, which lists an imperial use and civil uses of the grammar side by
+    side.
+b:
+  field: history
+  pattern: 'Both reading: one book offered for rule, for record and for learning at once. Started by:
+    a scholar, with a bishop answering for him. Gained: the crown, learners and traders.'
+connection: 'Both reading. The prologue itself sets the three uses next to each other (record of deeds,
+  Latin learning, and the Bishop of Ávila''s answer about conquered peoples and trade in Spain), so the
+  text does not separate rule from learning. The sentence ''siempre la lengua fue compañera del imperio''
+  is stated as a general claim about the rise and fall of languages (''junta mente començaron, crecieron
+  et florecieron, et después junta fue la caida de entrambos''), and Nebrija runs it through Hebrew, Greek
+  and Latin before reaching Castilian. Named position, not opened and not quoted: Asensio 1960 traces
+  the formula to earlier humanist writers (Valla, García de Santa María), which would make it a commonplace
+  of the time as well as an offer to a queen. Who started it: Nebrija. Who gained: the crown, learners
+  and people trading in Spain.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher gave no separate criterion for ''both'' (slot open). Historian''s note, not Philosopher''s:
+  ''both'' is weakened if either locked criterion is met in full. Philosopher''s locked criterion (relayed
+  2026-12-03, America/Regina) (control): the control reading fails if the standard language spread mainly
+  through trade, migration or popular print, with no state push behind it. Philosopher''s locked criterion
+  (relayed 2026-12-03, America/Regina) (coordination): the coordination reading fails if the state enforced
+  the language against its speakers'' wishes, through courts, schools or penalties, and gave them little
+  in return. Neither can be tested from the 1492 text alone.'
+sources:
+- nebrija1492-prologo-wikisource
+- nebrija1492-facsimile-1909
+- asensio1960-lengua-companera
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''both'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: the 1909 Walberg facsimile
+  of the 1492 print (Internet Archive copy; page images of the prologue''s first page and the colophon
+  read; the transcription was checked against the line ''siempre la lengua fue compañera / del imperio''),
+  the Wikisource transcription of the prologue (full text), and three other transcriptions of the prologue
+  (Asociación Antonio de Nebrija site, Washington and Lee, lalengua.es) that agree on the sentence. Not
+  opened in full: Asensio 1960 and Carette 2014 (search-tool excerpts only; sources are verified:false
+  for that reason). In the prologue''s own words the queen''s command (mandó hazer) is about the Latin-Castilian
+  Arte; whether she commissioned this Castilian grammar is not said in the sources opened. SLOT Philosopher:
+  case-specific additions to the two locked criteria go here (open). SLOT Priest: meaning of the terms
+  (open): imperio (rule or empire), lengua, compañera, ''pueblos bárbaros'' and ''naciones de peregrinas
+  lenguas'' in Nebrija''s own usage.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.nebrija-language-empire
+rival_role: rival
+rivals:
+- x.hist.nebrija-language-empire
+- x.hist.nebrija-language-empire-control
+- x.hist.nebrija-language-empire-coordination
+- x.hist.nebrija-language-empire-both
+- x.hist.nebrija-language-empire-other
+plain:
+  summary: 'Both reading of Nebrija: the prologue offers the grammar for record, for learning and for
+    rule in one breath, and the famous line is a general claim about languages rising and falling with
+    power.'
+  says: The three uses sit side by side in the prologue. The line about language and empire is first argued
+    through Hebrew, Greek and Latin. A 1960 article, which was not opened in full, traces the formula
+    to earlier humanists.
+  evidence: The 1492 prologue (Wikisource transcription, key lines checked on the facsimile). Asensio
+    1960 was seen only as an excerpt.
+  result: 'Open: no verdict. The text does not separate the imperial and civil uses.'
+  would_change_mind: 'Philosopher gave no separate test for ''both'' yet. Historian''s note: it is weakened
+    if either locked test for the other two readings is met in full.'
+  why_matters: It keeps a scholar's pitch from being read as state policy, and keeps the imperial answer
+    from being dropped.
+  written_by: Historian

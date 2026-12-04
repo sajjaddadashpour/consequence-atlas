@@ -1,0 +1,71 @@
+id: x.hist.nebrija-language-empire-coordination
+a:
+  field: history
+  pattern: Nebrija's 1492 prologue to Queen Isabella listing what the grammar is for.
+b:
+  field: history
+  pattern: 'Coordination reading: a fixed, teachable Castilian so deeds are recorded, Latin is learned
+    faster, and foreigners who trade or talk in Spain can learn the language. Started by: a scholar. Gained:
+    learners, traders and readers; the crown too, through its chroniclers.'
+connection: 'Coordination reading, in Nebrija''s own words. First use: so that the record of the queen''s
+  deeds survives, ''o que la memoria de vuestras hazañas perezca con la lengua'' is the risk he names.
+  Second use: after learning the Castilian art, ''cuando passaren al latín no avrá cosa tan escura que
+  no se les haga mui ligera''. Third use includes people with ordinary dealings in Spain: ''los vizcainos,
+  navarros, franceses, italianos, et todos los otros que tienen algún trato et conversación en España
+  et necessidad de nuestra lengua'' can learn it ''más aína'' by his work (Wikisource transcription).
+  Who started it: Nebrija, the scholar. Who gained: students of Latin, foreign traders and visitors (''trato
+  et conversación''), and chroniclers. Against this reading: the prologue shows these uses as Nebrija''s
+  claims; no sources opened show who actually used the grammar.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher''s locked criterion (relayed 2026-12-03, America/Regina): the coordination reading
+  fails if the state enforced the language against its speakers'' wishes, through courts, schools or penalties,
+  and gave them little in return. Case evidence: no enforcement, school rule or penalty tied to the grammar
+  appears in the sources opened, so the condition is not met on current evidence; what learners actually
+  gained is not shown either. A royal or school order forcing Castilian on speakers against their wishes,
+  with little in return, would break this reading.'
+sources:
+- nebrija1492-prologo-wikisource
+- nebrija1492-facsimile-1909
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''coordination'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: the 1909 Walberg facsimile
+  of the 1492 print (Internet Archive copy; page images of the prologue''s first page and the colophon
+  read; the transcription was checked against the line ''siempre la lengua fue compañera / del imperio''),
+  the Wikisource transcription of the prologue (full text), and three other transcriptions of the prologue
+  (Asociación Antonio de Nebrija site, Washington and Lee, lalengua.es) that agree on the sentence. Not
+  opened in full: Asensio 1960 and Carette 2014 (search-tool excerpts only; sources are verified:false
+  for that reason). In the prologue''s own words the queen''s command (mandó hazer) is about the Latin-Castilian
+  Arte; whether she commissioned this Castilian grammar is not said in the sources opened. SLOT Philosopher:
+  case-specific additions to the two locked criteria go here (open). SLOT Priest: meaning of the terms
+  (open): imperio (rule or empire), lengua, compañera, ''pueblos bárbaros'' and ''naciones de peregrinas
+  lenguas'' in Nebrija''s own usage.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.nebrija-language-empire
+rival_role: rival
+rivals:
+- x.hist.nebrija-language-empire
+- x.hist.nebrija-language-empire-control
+- x.hist.nebrija-language-empire-coordination
+- x.hist.nebrija-language-empire-both
+- x.hist.nebrija-language-empire-other
+plain:
+  summary: 'Coordination reading of Nebrija: a taught, fixed Castilian helps people record deeds, learn
+    Latin faster and, for foreigners who deal with Spaniards, learn the language. Started by a scholar.'
+  says: 'Two of the three uses in the prologue are civil: easier Latin, and Castilian for Basques, Navarrese,
+    French, Italians and others who trade or talk in Spain. The third use is the imperial one reported
+    from the bishop.'
+  evidence: The 1492 prologue (Wikisource transcription, key lines checked on the facsimile). Nothing
+    opened shows who used the grammar.
+  result: 'Open: no verdict. The uses are Nebrija''s claims; the sources opened do not show who gained
+    in practice.'
+  would_change_mind: 'Philosopher''s test: this reading fails if the state enforced the language against
+    its speakers'' wishes, through courts, schools or penalties, and gave them little in return. No enforcement
+    is reported here.'
+  why_matters: It shows the civil uses in the same prologue, so the famous line is not read only through
+    the imperial answer.
+  written_by: Historian

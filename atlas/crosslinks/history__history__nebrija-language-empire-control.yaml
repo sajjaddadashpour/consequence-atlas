@@ -1,0 +1,69 @@
+id: x.hist.nebrija-language-empire-control
+a:
+  field: history
+  pattern: Nebrija's 1492 prologue to Queen Isabella, reporting that the Bishop of Ávila answered the
+    queen's question about the grammar's use.
+b:
+  field: history
+  pattern: 'Control reading: the grammar is offered as a tool for teaching Castilian to conquered peoples
+    along with the victor''s laws. Started by: a scholar, with a bishop answering for him. Gained: the
+    crown (law and loyalty as the passage frames it).'
+connection: 'Control reading, in Nebrija''s own words. The prologue (Wikisource transcription of the 1492
+  text) reports the Bishop of Ávila''s answer: ''después que vuestra Alteza metiesse debaxo de su iugo
+  muchos pueblos bárbaros et naciones de peregrinas lenguas, et con el vencimiento aquellos ternían necessidad
+  de recebir las leies quel vencedor pone al vencido, et con ellas nuestra lengua, entonces, por esta
+  mi Arte , podrían venir en el conocimiento della''. Who started it: Nebrija, the scholar, writing to
+  the queen, and a clergyman (the Bishop of Ávila) who ''arrebató la respuesta''. Who gained, as the passage
+  frames it: the crown, whose conquered peoples would receive the law and the language together. Against
+  this reading: it is a reported answer, not a royal order; no policy follows in the sources opened; and
+  the passage is one of three uses the prologue lists.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher''s locked criterion (relayed 2026-12-03, America/Regina): the control reading
+  fails if the standard language spread mainly through trade, migration or popular print, with no state
+  push behind it. Case evidence: no state push after 1492 is reported in the sources opened, so the reading
+  rests on what Nebrija reports, not on state action; if Castilian''s later spread is shown to have come
+  mainly through trade, migration or print without state push, this reading fails. Not tested here.'
+sources:
+- nebrija1492-prologo-wikisource
+- nebrija1492-facsimile-1909
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''control'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: the 1909 Walberg facsimile
+  of the 1492 print (Internet Archive copy; page images of the prologue''s first page and the colophon
+  read; the transcription was checked against the line ''siempre la lengua fue compañera / del imperio''),
+  the Wikisource transcription of the prologue (full text), and three other transcriptions of the prologue
+  (Asociación Antonio de Nebrija site, Washington and Lee, lalengua.es) that agree on the sentence. Not
+  opened in full: Asensio 1960 and Carette 2014 (search-tool excerpts only; sources are verified:false
+  for that reason). In the prologue''s own words the queen''s command (mandó hazer) is about the Latin-Castilian
+  Arte; whether she commissioned this Castilian grammar is not said in the sources opened. SLOT Philosopher:
+  case-specific additions to the two locked criteria go here (open). SLOT Priest: meaning of the terms
+  (open): imperio (rule or empire), lengua, compañera, ''pueblos bárbaros'' and ''naciones de peregrinas
+  lenguas'' in Nebrija''s own usage.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.nebrija-language-empire
+rival_role: rival
+rivals:
+- x.hist.nebrija-language-empire
+- x.hist.nebrija-language-empire-control
+- x.hist.nebrija-language-empire-coordination
+- x.hist.nebrija-language-empire-both
+- x.hist.nebrija-language-empire-other
+plain:
+  summary: 'Control reading of Nebrija: the grammar is pitched as a way to give conquered peoples the
+    victor''s language along with his laws. Started by a scholar and a bishop; the crown gains.'
+  says: In the prologue Nebrija reports that the Bishop of Ávila told the queen the grammar would let
+    conquered peoples learn Castilian when they received the victor's laws. That is a reported answer,
+    not an order.
+  evidence: The 1492 prologue as transcribed on Wikisource, with the key lines checked on the 1909 facsimile.
+  result: 'Open: no verdict. No state action after 1492 is reported in the sources opened.'
+  would_change_mind: 'Philosopher''s test: this reading fails if the standard language spread mainly through
+    trade, migration or popular print with no state push. The later spread of Castilian is not tested
+    here.'
+  why_matters: It states the imperial use as the text states it, with who started it and who would gain,
+    so it can be set beside the civil uses in the same prologue.
+  written_by: Historian

@@ -1,0 +1,58 @@
+id: x.hist.behistun-script-purpose-other
+a:
+  field: history
+  pattern: 'Behistun: Darius I''s text, cut about 520-519 BCE, and what is known of the Old Persian script''s
+    use.'
+b:
+  field: history
+  pattern: 'Other: readings not yet proposed here, for example Old Persian as court display rather than
+    communication, or purposes not about subjects at all.'
+connection: 'Explicit ''other / not yet proposed'' branch of q.hist.behistun-script-purpose (relation:
+  combinable). It holds readings that are not control, coordination or both as set out above, and readings
+  nobody has proposed yet. Named positions, not opened and not quoted: Stolper''s work on Old Persian
+  as a script for royal inscriptions (cited by Kuhrt 2022 at p. 19 and corrected by Stolper and Tavernier
+  2007, which reports an Old Persian administrative tablet); Huyse 1999 on the genesis of the script.
+  Their content is not stated here because they were not opened.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A new or previously unsourced reading is written up as its own card with sources and a breaks_if
+  test; this residual branch remains for whatever has not yet been proposed. Opening Stolper and Tavernier
+  2007 and Stolper 2005 could split this branch into a display reading.
+sources:
+- kuhrt2022-iranica-kingship-ii
+- schmitt2000-iranica-bisotun-iii
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Catch-all branch
+  required by the rival-set rules. Opened: Kent''s text via the avesta.org web edition (Kent''s book itself
+  not opened), Livius.org, Schmitt 2000 and Kuhrt 2022 (Encyclopaedia Iranica pages), Parian and Mahmoudi
+  2024 (CDLB 2024:3). Not opened, named positions only: Schmitt 1991 (Old Persian edition, restores dipi-ciça-
+  ''form of writing''), Kuhrt''s Persian Empire sourcebook, Greenfield and Porten 1982, Stolper and Tavernier
+  2007, Huyse 1999, Stolper 2005. The fetch of Stolper and Tavernier 2007 failed, so its content is not
+  stated here. SLOT Philosopher: case-specific additions to the two locked criteria go here (open). SLOT
+  Priest: meaning of the terms (open): Old Persian dipi- / dipiriya- (inscription, script or text), Ariya-
+  (''Aryan''), and the closing clause about the people, which Kent renders ''unitedly worked upon it''
+  and Parian and Mahmoudi render ''spoke the same (text/words)''.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.behistun-script-purpose
+rival_role: other
+rivals:
+- x.hist.behistun-script-purpose
+- x.hist.behistun-script-purpose-control
+- x.hist.behistun-script-purpose-coordination
+- x.hist.behistun-script-purpose-both
+- x.hist.behistun-script-purpose-other
+plain:
+  summary: Placeholder for readings of Behistun that are not control, coordination or both, such as Old
+    Persian as court display. Nothing is claimed here.
+  says: This branch holds readings nobody has written up yet. Stolper's work on how Old Persian was used
+    is named but was not opened, so its content is not stated.
+  evidence: No evidence is offered; the branch exists because every rival set needs an open 'other' card.
+  result: Nothing is tested or claimed here; this is an open slot.
+  would_change_mind: A new reading written up as its own card with sources, or opening Stolper and Tavernier
+    2007 and finding a display reading that needs its own card.
+  why_matters: It stops the three named readings from looking like the only possible ones.
+  written_by: Historian

@@ -1,0 +1,81 @@
+id: x.hist.gregoire-barere-french-language-coordination
+a:
+  field: history
+  pattern: Grégoire's report of 16 prairial an II (4 June 1794) and Barère's report of 8 pluviôse an II
+    (27 January 1794) on laws that were not understood.
+b:
+  field: history
+  pattern: 'Coordination reading: a shared language so laws are understood, the people can sanction them
+    and equality holds. Started by: deputies working from provincial correspondents and popular societies.
+    Gained: citizens (equal access to the law).'
+connection: 'Coordination reading, in the speakers'' own words. Barère: ''Vous avez décrété l''envoi des
+  lois à toutes les communes … puisque les lois n''y sont pas entendues.'' Grégoire: ''l''ignorance de
+  la langue compromettroit le bonheur social, ou détruiroit l''égalité'' and ''Le peuple doit connoître
+  les lois pour les sanctionner & leur obéir''. The 8 pluviôse decree has the teacher read and translate
+  the laws aloud on decade days and teach the Declaration of the Rights of Man, with salaries from the
+  public treasury (arts. IV-V). Grégoire''s report rests on a survey of provincial correspondents begun
+  in 1790 (49 replies, Encyclopédie linguistique, secondary), and he cites popular societies as his information.
+  Who started it: deputies (Barère, Grégoire), drawing on local correspondents and popular societies.
+  Who gained: citizens who could read or hear the law in a language they knew. Against this reading: the
+  decree also bars certain people from teaching and ties languages to counter-revolution (Barère), and
+  the 2 thermidor decree punishes officials who do not write in French.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher''s locked criterion (relayed 2026-12-03, America/Regina): the coordination reading
+  fails if the state enforced the language against its speakers'' wishes, through courts, schools or penalties,
+  and gave them little in return. Case evidence: the 2 thermidor decree is enforcement with a penalty
+  (six months in prison and dismissal) but the prison term falls on officials, not on speakers (art. 2
+  also refuses registration of any act, even private, not in French after a month), and the decree was
+  suspended after about six weeks; the 8 pluviôse decree obliges parents to send children to school but
+  pays teachers and teaches the rights of man; Grégoire himself reports southern attachment to local speech.
+  The sources opened do not show whether ordinary speakers were penalised, so the condition is not shown
+  as met.'
+sources:
+- gregoire1794-rapport
+- barere1794-rapport-laval
+- barere1794-decret-arcpa
+- decret-2-thermidor-an2-laval
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''coordination'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: the Wikisource transcription
+  of Grégoire''s 1794 printed report (read against page scans for the key figures on printed pp. 3-4),
+  the Laval web transcriptions of Barère''s report and of the 2 thermidor decree, the Persée Archives
+  parlementaires page of Barère''s decree text (t. LXXXIII pp. 716-717), and the Encyclopédie linguistique
+  article (secondary; cites Broudic 1998, Godechot 1976, CEFAN). Not opened: Broudic 1998 (search excerpt
+  only; verified:false), Brunot''s Histoire de la langue française, Weber 1976, Certeau-Julia-Revel 1975.
+  The Laval page''s editorial framing of the 2 thermidor decree (a ''terreur linguistique'', Robespierre''s
+  decree) is not used; only the decree text is. The Archives parlementaires volume with the 16 prairial
+  decree renders without text, so that decree''s wording is taken from the transcription of the 1794 print.
+  SLOT Philosopher: case-specific additions to the two locked criteria go here (open). SLOT Priest: meaning
+  of the terms (open): ''patois'', ''idiome'', ''langue nationale'', ''fédéralisme'', ''superstition''
+  and ''fanatisme'' as Barère and Grégoire use them.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.gregoire-barere-french-language
+rival_role: rival
+rivals:
+- x.hist.gregoire-barere-french-language
+- x.hist.gregoire-barere-french-language-control
+- x.hist.gregoire-barere-french-language-coordination
+- x.hist.gregoire-barere-french-language-both
+- x.hist.gregoire-barere-french-language-other
+plain:
+  summary: 'Coordination reading of 1794: a shared language so laws are understood and equality holds.
+    Deputies drawing on provincial replies started it; citizens gain. Strained by the penalty on officials.'
+  says: Barère said laws were being sent to every commune but not understood there. Grégoire said not
+    knowing the language would undermine equality and that the people must know the laws to sanction them.
+    The teacher decree has teachers read and translate the laws aloud.
+  evidence: Barère's and Grégoire's own words and the decree text, from transcriptions; the survey size
+    is from a secondary article.
+  result: 'Open: no verdict. The stated reasons are the speakers'' own claims; the prison term in the
+    2 thermidor decree falls on officials, not on speakers, though private acts not in French could not
+    be registered; it lasted about six weeks.'
+  would_change_mind: 'Philosopher''s test: this reading fails if the state enforced the language against
+    its speakers'' wishes, through courts, schools or penalties, and gave them little in return. Penalties
+    on ordinary speakers are not shown in the sources opened.'
+  why_matters: It keeps the stated civic reason in view alongside the push, and tests it against the penalties
+    that exist.
+  written_by: Historian

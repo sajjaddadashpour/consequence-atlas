@@ -1,0 +1,73 @@
+id: x.hist.villers-cotterets-language-both
+a:
+  field: history
+  pattern: The August 1539 ordinance of Villers-Cotterêts, arts. 110-111, and its place in the rise of
+    the vernacular.
+b:
+  field: history
+  pattern: 'Both reading: one provision that centralised royal justice and also followed a vernacular
+    shift already under way. Started by: the king and chancellor. Gained: the crown and litigants.'
+connection: 'Both reading. Chenoweth (book, 2020 imprint): ''The Ordinance of Villers-Cotterêts marks
+  an effort to consolidate and centralize monarchic power through language, while simultaneously codifying
+  the cultural "rise" of the vernacular that is already underway.'' She also says the phrase ''langage
+  maternel francois'' keeps ''some degree of ambiguity'' and that most interpretations try to remove it
+  with an either/or decision. She reports Benedict Anderson as pointing to the ''unselfconscious'' and
+  ''pragmatic'' character of the change from administrative vernaculars to print-languages in the sixteenth
+  century (her paraphrase of Imagined Communities, not opened). Who started it: the king and chancellor.
+  Who gained: the crown, through a single language of royal justice, and litigants, through judgments
+  in a language they used.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher gave no separate criterion for ''both'' (slot open). Historian''s note, not Philosopher''s:
+  ''both'' is weakened if either locked criterion is met in full. Philosopher''s locked criterion (relayed
+  2026-12-03, America/Regina) (control): the control reading fails if the standard language spread mainly
+  through trade, migration or popular print, with no state push behind it. Philosopher''s locked criterion
+  (relayed 2026-12-03, America/Regina) (coordination): the coordination reading fails if the state enforced
+  the language against its speakers'' wishes, through courts, schools or penalties, and gave them little
+  in return. The sources opened meet neither in full.'
+sources:
+- chenoweth2020-prosthetic-tongue
+- hildesheimer-villers-cotterets-cfqlmc
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''both'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: Hildesheimer (Archives nationales
+  chief curator; page of the Commission de la Mémoire Franco-Québécoise dated 11 March 2017, which shows
+  no earlier publication date) in full; Chenoweth, The Prosthetic Tongue (Penn Press, 2020 imprint; copyright
+  page 2019; DOI and ISBN checked in Crossref), chapter 6 and its notes, full text read on a third-party
+  hosted copy; the Cité internationale de la langue française page. Seen only in search excerpts, not
+  used for quotations: the Assemblée nationale / Isambert text of arts. 110-111 (the 1539 print quoted
+  by Chenoweth was used instead). Named positions quoted only as Chenoweth reports them, originals not
+  opened: Lodge, French: From Dialect to Standard (1993) pp. 126-127; Freeman Henry, Language, Culture,
+  and Hegemony in Modern France (2008); Rebuffe 1554; Peyrefitte (Académie française, 1989); Derrida;
+  Brun (1951), Trudeau (1983), Boulard (1999), Cohen (2003), Merlin-Kajman (2011), Courouau. The Bengough
+  conference paper on Academia could not be opened (403) and is not used. SLOT Philosopher: case-specific
+  additions to the two locked criteria go here (open). SLOT Priest: meaning of the terms (open): ''langage
+  maternel françois'' (maternel and françois each had more than one sense in the 16th century), ''motz
+  latins'', and ''idiome'' versus ''langue''.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.villers-cotterets-language
+rival_role: rival
+rivals:
+- x.hist.villers-cotterets-language
+- x.hist.villers-cotterets-language-control
+- x.hist.villers-cotterets-language-coordination
+- x.hist.villers-cotterets-language-both
+- x.hist.villers-cotterets-language-other
+plain:
+  summary: 'Both reading of Villers-Cotterêts: a provision that centralised royal justice and also followed
+    a vernacular shift already under way. The king and chancellor started it.'
+  says: Chenoweth writes that the ordinance both consolidates monarchic power through language and codifies
+    the rise of the vernacular already under way, and that the key phrase keeps some ambiguity. The reading
+    does not need either motive to win.
+  evidence: Chenoweth's book, full text read on a hosted copy; Anderson is reported only through her.
+  result: 'Open: no verdict. The sources opened support the facts above but do not decide between the
+    readings.'
+  would_change_mind: 'Philosopher gave no separate test for ''both'' yet. Historian''s note: it is weakened
+    if either locked test for the other two readings is met in full.'
+  why_matters: It keeps the debate over 1539 from being forced into a Latin-only or a regional-languages-only
+    answer.
+  written_by: Historian

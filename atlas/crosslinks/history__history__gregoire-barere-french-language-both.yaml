@@ -1,0 +1,75 @@
+id: x.hist.gregoire-barere-french-language-both
+a:
+  field: history
+  pattern: The 1794 reports and decrees of Barère and Grégoire, which give both civic and political reasons
+    in the same texts.
+b:
+  field: history
+  pattern: 'Both reading: the same measures aimed at understanding the law and at binding the nation against
+    its enemies. Started by: deputies and the Committee of Public Safety. Gained: the Republic and its
+    citizens.'
+connection: 'Both reading. Grégoire joins the two in one report: equality and understanding of the laws
+  (''Le peuple doit connoître les lois pour les sanctionner & leur obéir'') and the nation''s unity (''l''unité
+  de l''idiôme est une partie intégrante de la révolution''); Barère joins them in one speech: laws ''n''y
+  sont pas entendues'' and ''la contre-révolution parle l''italien''. The decrees mix a service (paid
+  teachers who translate laws) with obligations (parents ''seront tenus d''envoyer'' children to school;
+  a prison term for officials). Named positions, not opened, not quoted: Brunot (the measures were ''mesures
+  bien anodines'', via the Encyclopédie linguistique), Broudic 1998 (the period as linguistically terrorist,
+  via the same article). Who started it: deputies and the Committee of Public Safety, from provincial
+  surveys and popular societies. Who gained: the Republic (unity, loyalty) and citizens (access to the
+  law).'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: 'Philosopher gave no separate criterion for ''both'' (slot open). Historian''s note, not Philosopher''s:
+  ''both'' is weakened if either locked criterion is met in full. Philosopher''s locked criterion (relayed
+  2026-12-03, America/Regina) (control): the control reading fails if the standard language spread mainly
+  through trade, migration or popular print, with no state push behind it. Philosopher''s locked criterion
+  (relayed 2026-12-03, America/Regina) (coordination): the coordination reading fails if the state enforced
+  the language against its speakers'' wishes, through courts, schools or penalties, and gave them little
+  in return. The sources opened meet neither in full; later spread data were not opened.'
+sources:
+- gregoire1794-rapport
+- barere1794-rapport-laval
+- barere1794-decret-arcpa
+- decret-2-thermidor-an2-laval
+- encyclopedie-linguistique-gregoire-rapport
+status: contested
+proposed_by: historian
+notes: 'Drafted 2026-12-03 (America/Regina) by Historian, local only; not pushed, no PR. Rival reading
+  ''both'' of a combinable set; labelled CONJECTURE, not a ranking. Opened: the Wikisource transcription
+  of Grégoire''s 1794 printed report (read against page scans for the key figures on printed pp. 3-4),
+  the Laval web transcriptions of Barère''s report and of the 2 thermidor decree, the Persée Archives
+  parlementaires page of Barère''s decree text (t. LXXXIII pp. 716-717), and the Encyclopédie linguistique
+  article (secondary; cites Broudic 1998, Godechot 1976, CEFAN). Not opened: Broudic 1998 (search excerpt
+  only; verified:false), Brunot''s Histoire de la langue française, Weber 1976, Certeau-Julia-Revel 1975.
+  The Laval page''s editorial framing of the 2 thermidor decree (a ''terreur linguistique'', Robespierre''s
+  decree) is not used; only the decree text is. The Archives parlementaires volume with the 16 prairial
+  decree renders without text, so that decree''s wording is taken from the transcription of the 1794 print.
+  SLOT Philosopher: case-specific additions to the two locked criteria go here (open). SLOT Priest: meaning
+  of the terms (open): ''patois'', ''idiome'', ''langue nationale'', ''fédéralisme'', ''superstition''
+  and ''fanatisme'' as Barère and Grégoire use them.'
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.hist.gregoire-barere-french-language
+rival_role: rival
+rivals:
+- x.hist.gregoire-barere-french-language
+- x.hist.gregoire-barere-french-language-control
+- x.hist.gregoire-barere-french-language-coordination
+- x.hist.gregoire-barere-french-language-both
+- x.hist.gregoire-barere-french-language-other
+plain:
+  summary: 'Both reading of 1794: the same texts argue for understanding the law and for binding the nation
+    against counter-revolution, and the decrees mix teachers with penalties. Started by deputies.'
+  says: Grégoire's and Barère's own speeches put the civic reason and the political reason side by side.
+    The decrees mix a public teaching service with obligations on parents and a penalty on officials.
+  evidence: The reports and decrees, quoted from transcriptions; Brunot and Broudic are named only through
+    a secondary article.
+  result: 'Open: no verdict. The sources opened support the facts above but do not decide between the
+    readings.'
+  would_change_mind: 'Philosopher gave no separate test for ''both'' yet. Historian''s note: it is weakened
+    if either locked test for the other two readings is met in full.'
+  why_matters: It matches how the texts themselves are written, and keeps either motive from being dropped.
+  written_by: Historian
