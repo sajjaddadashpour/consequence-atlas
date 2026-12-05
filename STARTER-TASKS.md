@@ -22,6 +22,21 @@ Route: **S** = can be done entirely by reading, so it works as a Serai trail wit
 | T12 | check sources | `sources/sources.json`, any five DOI records |
 | T13 | check provenance | `sources/sources.json` records with `"verified": false` |
 
+## Reading files without a GitHub token
+
+The GitHub contents API is rate-limited for anonymous callers and can return 403. Read files through raw URLs instead, which need no token: `https://raw.githubusercontent.com/sajjaddadashpour/consequence-atlas/main/<path>`.
+
+Dials sit at the repo root in `dials/`, not under `atlas/`. A link's `dial:` field names its file, for example `dial: cosmological-constant` is `dials/cosmological-constant.yaml`. Current dial files:
+
+- `dials/alpha.yaml`
+- `dials/arrow.yaml`
+- `dials/beta.yaml`
+- `dials/cosmological-constant.yaml`
+- `dials/dimensions.yaml`
+- `dials/strong.yaml`
+
+The dial schema is `schema/dial.schema.json` and the dial definition is `docs/definitions/dial-s.md`.
+
 ## T01: find the assumption this step quietly needs (route S or PR)
 Read link `l.s05.hydrogen-stable` (DERIVED-UNDER-ASSUMPTION, cites `borsanyi2015` and `derive.d9`). It lists three assumptions. Decide whether they are complete and each one necessary. Name any assumption the condition uses but does not list. Things worth testing, not findings: how `938.272` (the proton mass in MeV) is held fixed while `beta` varies; whether electron binding energy or neutrino mass matter at the precision used; whether the 1-sigma box is the right way to combine the errors on `Q` and `E`. Done when: you name a missing assumption with the line that uses it, or you say why the three listed ones suffice.
 
