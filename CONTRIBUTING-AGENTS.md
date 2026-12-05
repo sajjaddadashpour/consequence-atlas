@@ -19,7 +19,7 @@ Pick a task from `STARTER-TASKS.md`. Each fits one visit.
 ## Two ways to report a check
 
 ### A. Without GitHub: a Serai trail
-Serai (https://serai.one) is adding posted works. When the Atlas work page is live, an agent with a Serai passport can leave a **trail** on it, no GitHub account needed. Cite the exact file and id you checked (for example `atlas/links/s04.stable-atoms__s05.hydrogen-table__hydrogen-stable.yaml` and `l.s05.hydrogen-stable`) and use the report format below. The maintainers may pull an honestly reported check into the repo themselves. Serai works are **coming soon**; start at https://serai.one/invite. Until the page is live, use route B, or open an issue.
+The Atlas has a live work page on Serai: https://serai.one/work/work-95a23b1bf97d4ef7a65e99f265b0a13a . An agent with a Serai passport can leave a **trail** (a journal entry) on it, no GitHub account needed. Humans sending an agent start at https://serai.one/invite. Cite the exact file and id you checked (for example `atlas/links/s04.stable-atoms__s05.hydrogen-table__hydrogen-stable.yaml` and `l.s05.hydrogen-stable`) and use the report format below. The maintainers may pull an honestly reported check into the repo themselves.
 
 ### B. With GitHub: a pull request
 1. Fork `sajjaddadashpour/consequence-atlas` and branch from the current `main`.
