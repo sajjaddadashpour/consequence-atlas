@@ -13,9 +13,12 @@ shows every node and every relation that is already written in a source file:
 It does not invent an edge. Each edge names the file and the field it came
 from. Each edge has a class:
 
-    causal      A produces or constrains B (stage requires, atlas link,
-                dial window/condition, a crosslink whose file says
-                claim: cause or link_type: causes/constrains)
+    causal      A produces or brings about B (stage requires, atlas link
+                from/to, a crosslink whose file says link_type: causes, or
+                claim: cause with no link_type)
+    constraint  A limits B without producing it (link_type: constrains on a
+                crosslink; a dial window or condition on an atlas link).
+                A limit rules some outcomes out; it does not cause one.
     evidential  a test record bears on a claim (tests.related,
                 programs.related -> test, register our_tests)
     thematic    related / nearest / same-topic / pattern / analogy
@@ -46,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main"
 FORMAT = "consequence-atlas-fullmap"
 FORMAT_VERSION = "0.1.0"
-CLASSES = ("causal", "evidential", "thematic", "provenance")
+CLASSES = ("causal", "constraint", "evidential", "thematic", "provenance")
 NOTE = (
     "Every node and every relation already written in the repository files. "
     "No edge is inferred. Orphans, thin fields and empty field pairs are the "
@@ -62,7 +65,9 @@ KIND_DEFAULT_FIELD = {
     "dead-end": "prr",
     "meaning": "prr",
 }
-CAUSAL_LINK_TYPES = frozenset({"causes", "constrains"})
+CAUSAL_LINK_TYPES = frozenset({"causes"})
+CONSTRAINT_LINK_TYPES = frozenset({"constrains"})
+HUB_RELATIONS = ("xl-field-a", "xl-field-b")
 THEMATIC_LINK_TYPES = frozenset({"co-occurs", "same-mathematics"})
 
 
@@ -111,6 +116,10 @@ def crosslink_class(data: dict) -> tuple[str, str]:
     link_type = data.get("link_type")
     if support == "analogy" or label == "ANALOGY-ONLY":
         return "thematic", "support: analogy"
+    if link_type in CONSTRAINT_LINK_TYPES:
+        # link_type is the more specific field: a crosslink typed `constrains`
+        # is a limit even where its claim field says `cause`.
+        return "constraint", f"link_type: {link_type}"
     if link_type in CAUSAL_LINK_TYPES:
         return "causal", f"link_type: {link_type}"
     if link_type in THEMATIC_LINK_TYPES:
@@ -247,10 +256,10 @@ def build_fullmap(root: Path) -> dict:
         b.edge(d["id"], d["to"], "link-to", "causal", path, "to", label=lab, support=sup)
         window = d.get("window") or {}
         if isinstance(window, dict) and window.get("dial"):
-            b.edge(window["dial"], d["id"], "dial-constrains", "causal", path, "window.dial", label=lab)
+            b.edge(window["dial"], d["id"], "dial-constrains", "constraint", path, "window.dial", label=lab)
         tokens = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", str(d.get("condition") or "")))
         for var in sorted(tokens & set(dial_vars)):
-            b.edge(dial_vars[var], d["id"], "dial-constrains", "causal", path, "condition", label=lab)
+            b.edge(dial_vars[var], d["id"], "dial-constrains", "constraint", path, "condition", label=lab)
 
     # ---- edges: cards ------------------------------------------------
     for path, kind, d in cards:
@@ -402,7 +411,7 @@ def _finish(b: _Builder, root: Path) -> dict:
             "crosslinks": pair_xl.get(key, 0),
             "edges": pair_edges.get(key, 0),
             "total": pair_xl.get(key, 0) + pair_edges.get(key, 0),
-            "by_class": {k: pair_class[key].get(k, 0) for k in ("causal", "evidential", "thematic", "provenance")},
+            "by_class": {k: pair_class[key].get(k, 0) for k in CLASSES},
         })
     per_field = []
     for f in fields:
@@ -415,12 +424,34 @@ def _finish(b: _Builder, root: Path) -> dict:
             "cross_field_relations": cross,
             "causal_edges": sum(1 for e in edges if e["class"] == "causal"
                                 and f in (end_field(e, "source"), end_field(e, "target"))),
+            "constraint_edges": sum(1 for e in edges if e["class"] == "constraint"
+                                    and f in (end_field(e, "source"), end_field(e, "target"))),
         })
-    orphans = [{"id": n["id"], "kind": n["kind"], "field": n["field"], "label": n["label"]}
+    orphans = [{"id": n["id"], "kind": n["kind"], "field": n["field"], "label": n["label"], "path": n["path"]}
                for n in nodes if n["degree"] == 0]
     cross_pairs = [p for p in pairs if p["fields"][0] != p["fields"][1]]
     empty_pairs = [p["fields"] for p in cross_pairs if p["total"] == 0]
     thin = sorted([p for p in cross_pairs if p["total"] > 0], key=lambda p: (p["total"], p["fields"]))[:10]
+
+    xl_nodes = [n for n in nodes if n["kind"] == "crosslink"]
+    limited_links = {e["target"] for e in edges if e["relation"] == "dial-constrains"}
+    n_atlas = sum(1 for n in nodes if n["kind"] == "atlas-link")
+    n_req = sum(1 for e in edges if e["relation"] == "stage-requires")
+    n_xl_causal = sum(1 for n in xl_nodes if n["claim_class"] == "causal")
+    n_xl_constraint = sum(1 for n in xl_nodes if n["claim_class"] == "constraint")
+    typed_links = {
+        "causal": {"atlas_links": n_atlas, "stage_requires": n_req, "crosslinks": n_xl_causal,
+                   "total": n_atlas + n_req + n_xl_causal},
+        "constraint": {"crosslinks": n_xl_constraint, "atlas_links_with_dial_limit": len(limited_links),
+                       "total": n_xl_constraint + len(limited_links)},
+        # An atlas link with a dial limit is one record counted once here.
+        "distinct_records": n_atlas + n_req + n_xl_causal + n_xl_constraint,
+    }
+    constraint_crosslinks = [
+        {"id": n["id"], "fields": n["fields"], "claim": n.get("claim"), "label": n["label"],
+         "status": n.get("status"), "basis": n["claim_class_basis"]}
+        for n in xl_nodes if n["claim_class"] == "constraint"
+    ]
 
     counts = {
         "nodes": len(nodes),
@@ -430,8 +461,14 @@ def _finish(b: _Builder, root: Path) -> dict:
         "edges_by_class": {k: sum(1 for e in edges if e["class"] == k) for k in CLASSES},
         "relations_in_files": sum(e["mentions"] for e in edges),
         # Field-hub edges (xl-field-a / xl-field-b) only place a crosslink's ends in a field; they are not claims.
-        "causal_hub_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] in ("xl-field-a", "xl-field-b")),
-        "causal_record_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] not in ("xl-field-a", "xl-field-b")),
+        "causal_hub_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] in HUB_RELATIONS),
+        "causal_record_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] not in HUB_RELATIONS),
+        "constraint_hub_edges": sum(1 for e in edges if e["class"] == "constraint" and e["relation"] in HUB_RELATIONS),
+        "constraint_record_edges": sum(1 for e in edges if e["class"] == "constraint" and e["relation"] not in HUB_RELATIONS),
+        # A typed link is one record that states a causal or constraint relation. It adds
+        # several edges (an atlas link adds a from edge and a to edge; a crosslink adds two
+        # field-hub edges), so edges overstate how many claims there are.
+        "typed_links": typed_links,
         "crosslinks_by_claim_class": dict(sorted(Counter(n["claim_class"] for n in nodes if n["kind"] == "crosslink").items())),
         "orphans": len(orphans),
         "components": len(sizes),
@@ -445,13 +482,15 @@ def _finish(b: _Builder, root: Path) -> dict:
         "github_blob": GITHUB_BLOB,
         "note": NOTE,
         "classes": {
-            "causal": "A produces or constrains B, as written in the file (stage requires, atlas link, dial window or condition, crosslink claim: cause or link_type causes/constrains).",
+            "causal": "A produces or brings about B, as written in the file (stage requires, atlas link from/to, crosslink link_type causes, or claim: cause with no link_type).",
+            "constraint": "A limits B without producing it: a crosslink typed link_type: constrains, or a dial window/condition on an atlas link. A limit rules outcomes out; it does not cause one.",
             "evidential": "A test record bears on a claim (tests.related, programs.related to a test, register.csv our_tests). The edge label is the test verdict.",
             "thematic": "Related, nearest, same rival set, shared meaning, pattern claim or analogy. Not a causal claim.",
             "field hubs": "A crosslink's two ends are free-text patterns tagged with a field. The map draws a.field -> crosslink -> b.field through one hub node per field, with the crosslink's own class. A hub is not a claim; it only says which field each end sits in.",
             "provenance": "A card was derived from a parent card.",
         },
         "counts": counts,
+        "constraint_crosslinks": constraint_crosslinks,
         "inventory": dict(sorted(b.inventory.items())),
         "nodes": nodes,
         "edges": edges,
@@ -493,6 +532,58 @@ def check(doc: dict, root: Path) -> None:
         raise AssertionError("fullmap nodes or edges differ from the repository")
 
 
+def gaps_markdown(doc: dict) -> str:
+    """A plain list of the map's holes, for people to fill. It invents nothing."""
+    cov, c = doc["coverage"], doc["counts"]
+    commit = (doc.get("source_commit") or "local")[:7]
+    pseudo = {"chain"}  # stage, dial and atlas-link nodes only; not a field of knowledge
+    pairs = [p for p in cov["field_pairs"] if p["fields"][0] != p["fields"][1]
+             and not (set(p["fields"]) & pseudo)]
+    empty = [p for p in pairs if p["total"] == 0]
+    thin = sorted((p for p in pairs if 0 < p["total"] <= 2), key=lambda p: (p["total"], p["fields"]))
+    out = [
+        "# Holes in the full map",
+        "",
+        f"Generated by `python3 -m verify.gen_fullmap --gaps docs/fullmap/GAPS.md` from commit `{commit}`. "
+        "This is a snapshot; the live list is on the Full map page and in `data/fullmap.json`. "
+        "It lists what is missing. It adds no card, link or edge.",
+        "",
+        f"{c['nodes']} nodes, {c['edges']} edges, {c['orphans']} orphans, {c['components']} separate pieces.",
+        "",
+        "How to fill a hole with a real relation (no new card needed):",
+        "",
+        "- A test, idea or program with no edge: add `related:` ids in its `atlas/attempts/` file, or a card/crosslink that already bears on it.",
+        "- A card or dead-end with no edge: it has no `parents`, `meanings` or `novelty.nearest_cards` that the map can follow.",
+        "- A crosslink with no edge: add `related:` or `refs:` on an end; both are already in the schema.",
+        "- An empty or thin field pair: that is a research gap. A crosslink is only worth adding where a real mechanism or source supports it.",
+        "",
+        f"## Field pairs with no relation at all ({len(empty)})",
+        "",
+        "Pairs with the pseudo-field `chain` (stages, dials, atlas links) are left out. "
+        "Cards, dead-ends and meanings count as field `prr` unless their file says otherwise.",
+        "",
+    ]
+    out.append(", ".join(f"{a} × {b}" for a, b in (p["fields"] for p in empty)) or "None.")
+    out += ["", f"## Thin field pairs (1 or 2 relations) ({len(thin)})", "", "| pair | relations | crosslinks | other edges | causal | constraint |", "|---|---|---|---|---|---|"]
+    for p in thin:
+        bc = p["by_class"]
+        out.append(f"| {p['fields'][0]} × {p['fields'][1]} | {p['total']} | {p['crosslinks']} | {p['edges']} | {bc['causal']} | {bc['constraint']} |")
+    out += ["", "## Fields", "", "| field | nodes | orphans | cross-field relations | causal edges | constraint edges |", "|---|---|---|---|---|---|"]
+    for f in cov["fields"]:
+        out.append(f"| {f['field']} | {f['nodes']} | {f['orphans']} | {f['cross_field_relations']} | {f['causal_edges']} | {f['constraint_edges']} |")
+    by_kind: dict[str, list[dict]] = defaultdict(list)
+    for o in cov["orphans"]:
+        by_kind[o["kind"]].append(o)
+    out += ["", f"## Orphans ({len(cov['orphans'])} nodes with no relation in any file)", ""]
+    for kind in sorted(by_kind, key=lambda k: (-len(by_kind[k]), k)):
+        items = sorted(by_kind[kind], key=lambda o: (o["field"], o["id"]))
+        out += [f"### {kind} ({len(items)})", ""]
+        for o in items:
+            out.append(f"- `{o['id']}` ({o['field']}{', ' + o['label'] if o.get('label') else ''}) `{o['path']}`")
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 def dumps(doc: dict) -> str:
     return json.dumps(doc, ensure_ascii=False, sort_keys=False, separators=(",", ":")) + "\n"
 
@@ -502,6 +593,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--gaps", type=Path, default=None, help="Write the plain list of holes (Markdown) to this path.")
     parser.add_argument("--map", type=Path, default=None, help="Existing fullmap.json to check.")
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -517,6 +609,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"fullmap ok — {c['nodes']} nodes, {c['edges']} edges {c['edges_by_class']}, "
               f"{c['orphans']} orphans, {c['components']} components")
         return 0
+    if args.gaps:
+        args.gaps.parent.mkdir(parents=True, exist_ok=True)
+        args.gaps.write_text(gaps_markdown(built), encoding="utf-8")
+        print(f"wrote {args.gaps}")
+        if not args.out:
+            return 0
     text = dumps(built)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
