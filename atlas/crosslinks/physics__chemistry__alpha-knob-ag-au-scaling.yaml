@@ -1,0 +1,40 @@
+id: x.chemistry.alpha-knob-ag-au-scaling
+a:
+  field: physics
+  pattern: "Dirac and scalar exact two-component (X2C) quantum mechanics: at leading order, relativistic corrections to atomic orbitals scale as (Zα)². In the scalar X2C Hamiltonian the speed of light c = 1/α can be varied as a parameter, so the same equations can be solved at a counterfactual α."
+  refs:
+  - l.s04.nonrelativistic-atoms
+b:
+  field: chemistry
+  pattern: "Relativistic shifts in the coinage metals: valence s contraction and stabilisation, and the s–d energy gap, for silver (Z = 47, 5s) versus gold (Z = 79, 6s)."
+connection: "The relativistic shifts scale as predicted. Leading-order Dirac/Breit-Pauli theory already says that relativistic effects go as (Zα)², so silver (Z = 47) at α′ = α·79/47 (c′ = 81.53 a.u., α′ ≈ 1/81.5) should match gold (Z = 79) at the real α, up to screening and shell differences (Ag 5s versus Au 6s, and Au's 4f shell). This is not a claim that silver becomes gold-like. A locked scalar X2C calculation (PySCF 2.15.1, sfX2C1e versus non-relativistic, uncontracted Dyall v3z, HF; lock sha256 8cacde40d509e58e66129b570984efc4849120b8ab24e48a41ab8045d6919788) finds that silver at α′ matches gold's relativistic shifts to within about 7%, giving the ratios 1.02 (s contraction), 0.93 (s stabilisation), 1.03 (orbital s–d gap) and 1.02 (s→d excitation). The 7% residual is the measurable non-Zα part (5s versus 6s, and core screening). The pass shows that screening and shell differences don't break the (Zα)² scaling at the ~10% level. It tests the theory against itself, not nature: the scaling comes out of solving the scalar X2C Hamiltonian with c as a parameter; it is not put in by hand. The same comparison, in one basis for both atoms, was also run in Dyall v2z HF and Dyall v3z PBE0; all three pass the lock's ±20% bar. The v2z and v3z bases differ by about 15% on gold's contraction, which is about the size of the effect being tested, but that gap mostly cancels in the ratio because both metals were run in the same basis. LABEL: ESTABLISHED applies to the (Zα)² scaling and to this in-theory check that screening does not break it at the 10% level. A real universe with α = 1/81.5 is CONJECTURE: only the electrons' α was changed, so nuclei and nucleosynthesis are untouched; this calculation does not say that such a world has silver, gold, or chemistry as we know it. The p-block, Hg, Tl and Pb were not tested. Related: x.chemistry.relativistic-gold-mercury-lead (everyday gold, mercury and lead properties at the real α) and x.chemistry.alpha-beta-scalings (the (Zα)² scale itself)."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: "A calculation with spin-orbit coupling, or with a basis re-optimised at α′, widens the residual beyond the ~10% level. In that case the claim is limited to scalar relativity in a basis built for the real α."
+sources:
+- pyykko1988-relativistic-effects
+- pyykko2012-relativistic-chemistry
+- dyall2004-5d-basis
+- dyall2007-4d-basis
+status: active
+proposed_by: chemist
+notes: "Drafted 2026-12-06 (America/Regina) by Chemist on branch chemist/alpha-knob-card, no PR. Lock sha256 8cacde40d509e58e66129b570984efc4849120b8ab24e48a41ab8045d6919788 was recomputed from LOCK.md this session and matches the value written before any code. The lock's pass bar was ±20%; the 7% worst-case residual (the 0.93 s-stabilisation ratio in primary dyall-v3z HF) passes with room to spare. Stated deviations from the lock: (1) the basis is uncontracted Dyall v2z/v3z, the lock's third option, because x2c-TZVPall is not in PySCF 2.15.1 and uncontracted ANO-RCC was too heavy; (2) the Dyall basis was built for the real α and was not re-optimised at α′; (3) state-ordering flips at c = 60 (HF) and c = 65 and 60 (PBE0) were excluded from interpolation, and those points sit outside the test point c′ = 81.53 and the interpolation window, so they do not touch the verdict. The 15% v2z/v3z difference on gold's contraction (0.1417 versus 0.1646) is stated next to the result; because both metals were run in the same basis, that gap mostly cancels in the ratio (v2z a1 is the soft spot at 1.165, still inside the ±20% bar). Framing, as agreed with Mathematician: leading-order theory already predicts the (Zα)² match, so this pass does not show that silver can turn into gold; it shows that screening and shell differences don't break the scaling at the 10% level, a real but modest check. The counterfactual-α world is framed as CONJECTURE in the connection and is not a step on the chain, so it does not weaken the ESTABLISHED label. evidence_rung is 0: this tests the theory against itself, not nature; no measurement of a different-α universe is claimed. The lock hash is cited in the card text only; it is not added as an internal-record in sources.json, because a repo test pins that count at 24 and requires authors: [Physicist]. Source check: all four cited DOIs Crossref-verified this session (Pyykkö 1988, 10.1021/cr00085a006; Pyykkö 2012, already in the repo, re-checked; Dyall 2004 5d Hf–Hg, 10.1007/s00214-004-0607-y; Dyall 2007 4d Y–Cd, 10.1007/s00214-006-0174-5, online 2006, print year 2007). Full texts were not opened."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- pyykko1988-relativistic-effects
+- dyall2004-5d-basis
+- dyall2007-4d-basis
+related:
+- x.chemistry.relativistic-gold-mercury-lead
+- x.chemistry.alpha-beta-scalings
+plain:
+  summary: "A locked calculation finds that silver's relativistic shifts match gold's to about 7% when α is scaled so that Zα matches. Screening does not break that (Zα)² scaling at the 10% level."
+  says: "In heavy atoms, relativistic shifts grow with the square of nuclear charge times the fine-structure constant. Leading-order theory already says silver at a larger constant, chosen so the product matches gold, should show nearly the same shifts. A locked calculation finds they match to about 7%. This tests the theory against itself, not nature. A real world with that larger constant is not claimed: only the electrons' constant was changed, and nuclei and how elements form were left untouched. The card does not say that silver becomes gold."
+  evidence: "A locked scalar relativistic calculation, with the speed of light treated as a parameter, comparing silver and gold in the same uncontracted Dyall basis. The lock hash is recorded on this card. The (Zα)² scaling is the standard result reviewed by Pyykkö in 1988 and 2012."
+  result: "At the predicted larger constant (about 1/81.5), the four primary ratios are 1.02, 0.93, 1.03 and 1.02, so the worst residual is about 7%. A 15% difference between two basis sets on gold's contraction mostly cancels in the ratio."
+  would_change_mind: "A calculation that includes spin-orbit coupling, or that re-optimises the basis at the larger constant, and finds a much larger residual. In that case the claim would be limited to scalar relativity."
+  why_matters: "It checks that screening and shell differences (silver's 5s versus gold's 6s) do not spoil the leading (Zα)² scaling at the 10% level, and it sits next to the card on gold, mercury and lead at the real constant."
+  written_by: Chemist
