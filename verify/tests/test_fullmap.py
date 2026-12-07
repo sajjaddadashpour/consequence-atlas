@@ -230,3 +230,45 @@ def test_gaps_list_is_generated_and_adds_nothing():
 def test_fullmap_js_knows_the_constraint_class():
     js = (REPO / "site" / "static" / "fullmap.js").read_text(encoding="utf-8")
     assert '"constraint"' in js and "typed_links" in js and "distinct typed links" in js
+
+
+def test_mathematical_is_its_own_class_with_the_locked_precedence():
+    assert "mathematical" in CLASSES
+    base = {"claim": "pattern", "label": "CONJECTURE"}
+    # analogy always wins, even over a mathematical link_type
+    assert crosslink_class({**base, "support": "analogy", "link_type": "same-mathematics"})[0] == "thematic"
+    assert crosslink_class({**base, "support": "mathematics", "label": "ANALOGY-ONLY"})[0] == "thematic"
+    # constrains and causes keep their classes
+    assert crosslink_class({**base, "support": "mathematics", "link_type": "constrains"})[0] == "constraint"
+    assert crosslink_class({**base, "support": "mechanism", "link_type": "causes"})[0] == "causal"
+    # entails and same-mathematics are mathematical
+    assert crosslink_class({**base, "support": "mathematics", "link_type": "entails"}) == ("mathematical", "link_type: entails")
+    assert crosslink_class({**base, "support": "mathematics", "link_type": "same-mathematics"}) == ("mathematical", "link_type: same-mathematics")
+    # untyped + support mathematics stays thematic (or causal if claim: cause); only a typed link is mathematical
+    assert crosslink_class({**base, "support": "mathematics"})[0] == "thematic"
+    assert crosslink_class({**base, "support": "mathematics", "claim": "cause"})[0] == "causal"
+    assert crosslink_class({**base, "support": "mechanism"})[0] == "thematic"
+    assert crosslink_class({**base, "support": "mathematics", "link_type": "co-occurs"})[0] == "thematic"
+
+
+def test_every_mathematical_crosslink_is_counted_and_no_other_is():
+    doc = _map()
+    xs = _typed_crosslinks()
+    expected = {cid for cid, d in xs.items() if crosslink_class(d)[0] == "mathematical"}
+    nodes = {n["id"] for n in doc["nodes"] if n["kind"] == "crosslink" and n["claim_class"] == "mathematical"}
+    assert nodes == expected
+    c = doc["counts"]
+    assert c["typed_links"]["mathematical"]["crosslinks"] == len(expected)
+    assert c["crosslinks_by_claim_class"].get("mathematical", 0) == len(expected)
+    assert c["mathematical_hub_edges"] == 2 * len(expected)
+    assert c["mathematical_hub_edges"] + c["mathematical_record_edges"] == c["edges_by_class"]["mathematical"]
+    for n in doc["nodes"]:
+        if n["kind"] == "crosslink" and n["id"] in expected:
+            assert n["claim_class_basis"] in ("link_type: entails", "link_type: same-mathematics")
+
+
+def test_fullmap_js_and_html_know_the_mathematical_class():
+    js = (REPO / "site" / "static" / "fullmap.js").read_text(encoding="utf-8")
+    html = (REPO / "site" / "templates" / "fullmap.html").read_text(encoding="utf-8")
+    assert '"mathematical"' in js and "mathematical:" in js and "mathematical_hub_edges" in js
+    assert "mathematical edge" in html

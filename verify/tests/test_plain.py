@@ -142,3 +142,10 @@ def test_repository_plain_blocks_have_no_wording_warnings():
     report = validate_root(repo_root())
     assert not report.issues
     assert not [w for w in report.warnings if "plain block of" in w.message]
+
+
+def test_crosslink_and_attempt_schemas_list_the_same_fields_including_mathematics():
+    xl = json.loads((REPO / "schema" / "crosslink.schema.json").read_text())["$defs"]["field"]["enum"]
+    at = json.loads((REPO / "schema" / "attempt.schema.json").read_text())["properties"]["field"]["enum"]
+    assert "mathematics" in xl
+    assert xl == at
