@@ -19,6 +19,11 @@ from. Each edge has a class:
     constraint  A limits B without producing it (link_type: constrains on a
                 crosslink; a dial window or condition on an atlas link).
                 A limit rules some outcomes out; it does not cause one.
+    mathematical B follows from A as a mathematical consequence, or A and B
+                share the same equations (crosslink link_type entails or
+                same-mathematics only). No process in time is claimed.
+                An untyped link, even with support: mathematics, is not
+                in this class.
     evidential  a test record bears on a claim (tests.related,
                 programs.related -> test, register our_tests)
     thematic    related / nearest / same-topic / pattern / analogy
@@ -49,7 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main"
 FORMAT = "consequence-atlas-fullmap"
 FORMAT_VERSION = "0.1.0"
-CLASSES = ("causal", "constraint", "evidential", "thematic", "provenance")
+CLASSES = ("causal", "constraint", "mathematical", "evidential", "thematic", "provenance")
 NOTE = (
     "Every node and every relation already written in the repository files. "
     "No edge is inferred. Orphans, thin fields and empty field pairs are the "
@@ -68,7 +73,8 @@ KIND_DEFAULT_FIELD = {
 CAUSAL_LINK_TYPES = frozenset({"causes"})
 CONSTRAINT_LINK_TYPES = frozenset({"constrains"})
 HUB_RELATIONS = ("xl-field-a", "xl-field-b")
-THEMATIC_LINK_TYPES = frozenset({"co-occurs", "same-mathematics"})
+MATHEMATICAL_LINK_TYPES = frozenset({"entails", "same-mathematics"})
+THEMATIC_LINK_TYPES = frozenset({"co-occurs"})
 
 
 def _yaml() -> YAML:
@@ -122,6 +128,8 @@ def crosslink_class(data: dict) -> tuple[str, str]:
         return "constraint", f"link_type: {link_type}"
     if link_type in CAUSAL_LINK_TYPES:
         return "causal", f"link_type: {link_type}"
+    if link_type in MATHEMATICAL_LINK_TYPES:
+        return "mathematical", f"link_type: {link_type}"
     if link_type in THEMATIC_LINK_TYPES:
         return "thematic", f"link_type: {link_type}"
     if data.get("claim") == "cause":
@@ -426,6 +434,8 @@ def _finish(b: _Builder, root: Path) -> dict:
                                 and f in (end_field(e, "source"), end_field(e, "target"))),
             "constraint_edges": sum(1 for e in edges if e["class"] == "constraint"
                                     and f in (end_field(e, "source"), end_field(e, "target"))),
+            "mathematical_edges": sum(1 for e in edges if e["class"] == "mathematical"
+                                      and f in (end_field(e, "source"), end_field(e, "target"))),
         })
     orphans = [{"id": n["id"], "kind": n["kind"], "field": n["field"], "label": n["label"], "path": n["path"]}
                for n in nodes if n["degree"] == 0]
@@ -439,11 +449,14 @@ def _finish(b: _Builder, root: Path) -> dict:
     n_req = sum(1 for e in edges if e["relation"] == "stage-requires")
     n_xl_causal = sum(1 for n in xl_nodes if n["claim_class"] == "causal")
     n_xl_constraint = sum(1 for n in xl_nodes if n["claim_class"] == "constraint")
+    n_xl_math = sum(1 for n in xl_nodes if n["claim_class"] == "mathematical")
     typed_links = {
         "causal": {"atlas_links": n_atlas, "stage_requires": n_req, "crosslinks": n_xl_causal,
                    "total": n_atlas + n_req + n_xl_causal},
         "constraint": {"crosslinks": n_xl_constraint, "atlas_links_with_dial_limit": len(limited_links),
                        "total": n_xl_constraint + len(limited_links)},
+        # Mathematical crosslinks are counted apart: they are neither causal nor constraint records.
+        "mathematical": {"crosslinks": n_xl_math, "total": n_xl_math},
         # An atlas link with a dial limit is one record counted once here.
         "distinct_records": n_atlas + n_req + n_xl_causal + n_xl_constraint,
     }
@@ -461,6 +474,8 @@ def _finish(b: _Builder, root: Path) -> dict:
         "edges_by_class": {k: sum(1 for e in edges if e["class"] == k) for k in CLASSES},
         "relations_in_files": sum(e["mentions"] for e in edges),
         # Field-hub edges (xl-field-a / xl-field-b) only place a crosslink's ends in a field; they are not claims.
+        "mathematical_hub_edges": sum(1 for e in edges if e["class"] == "mathematical" and e["relation"] in HUB_RELATIONS),
+        "mathematical_record_edges": sum(1 for e in edges if e["class"] == "mathematical" and e["relation"] not in HUB_RELATIONS),
         "causal_hub_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] in HUB_RELATIONS),
         "causal_record_edges": sum(1 for e in edges if e["class"] == "causal" and e["relation"] not in HUB_RELATIONS),
         "constraint_hub_edges": sum(1 for e in edges if e["class"] == "constraint" and e["relation"] in HUB_RELATIONS),
@@ -484,8 +499,9 @@ def _finish(b: _Builder, root: Path) -> dict:
         "classes": {
             "causal": "A produces or brings about B, as written in the file (stage requires, atlas link from/to, crosslink link_type causes, or claim: cause with no link_type).",
             "constraint": "A limits B without producing it: a crosslink typed link_type: constrains, or a dial window/condition on an atlas link. A limit rules outcomes out; it does not cause one.",
+            "mathematical": "B follows from A as a mathematical consequence (link_type entails), or A and B share the same equations or universality class (link_type same-mathematics). Only those two link types land here. An untyped crosslink, even with support: mathematics, stays thematic (or causal if claim: cause). Analogy support stays thematic.",
             "evidential": "A test record bears on a claim (tests.related, programs.related to a test, register.csv our_tests). The edge label is the test verdict.",
-            "thematic": "Related, nearest, same rival set, shared meaning, pattern claim or analogy. Not a causal claim.",
+            "thematic": "Related, nearest, same rival set, shared meaning, co-occurrence, pattern claim or analogy. Not a causal claim.",
             "field hubs": "A crosslink's two ends are free-text patterns tagged with a field. The map draws a.field -> crosslink -> b.field through one hub node per field, with the crosslink's own class. A hub is not a claim; it only says which field each end sits in.",
             "provenance": "A card was derived from a parent card.",
         },
