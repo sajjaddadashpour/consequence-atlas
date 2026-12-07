@@ -1,8 +1,8 @@
 // Full map: every node and every relation already written in the atlas files.
 // Read-only and vanilla: no library, no CDN. Filters never change a stored label.
 
-const CLASS_ORDER = ["causal", "constraint", "evidential", "thematic", "provenance"];
-const CLASS_DEFAULT = new Set(["causal"]);
+const CLASS_ORDER = ["causal", "constraint", "mathematical", "evidential", "thematic", "provenance"];
+const CLASS_DEFAULT = new Set(["causal", "mathematical"]);
 const KIND_ORDER = ["field", "stage", "atlas-link", "dial", "crosslink", "program", "test", "idea", "card", "dead-end", "meaning"];
 const FIELD_COLORS = [
   "#e0b15a", "#7eb4e0", "#8fd18b", "#e08ab8", "#b39ee0", "#6fbfa3",
@@ -57,6 +57,7 @@ function cssColor(name, fallback) {
 const CLASS_COLOR = {
   causal: cssColor("--accent", "#e0b15a"),
   constraint: cssColor("--reproduced", "#6fbfa3"),
+  mathematical: "#e08ab8",
   evidential: cssColor("--imported", "#7eb4e0"),
   thematic: "#5d5b50",
   provenance: cssColor("--known-mechanism", "#b39ee0"),
@@ -280,7 +281,7 @@ function draw() {
   const near = new Set();
   if (sel) { near.add(sel); for (const e of state.adj.get(sel.id)) { near.add(e.s); near.add(e.t); } }
   // edges, thematic first so causal sits on top
-  const order = ["thematic", "provenance", "evidential", "constraint", "causal"];
+  const order = ["thematic", "provenance", "mathematical", "evidential", "constraint", "causal"];
   for (const cls of order) {
     for (const e of state.visEdges) {
       if (e.class !== cls) continue;
@@ -417,7 +418,7 @@ function renderGaps() {
   const cell = (a, b) => {
     const p = pairMap.get([a, b].sort().join("|"));
     const t = p ? p.total : 0;
-    return `<td class="${t === 0 ? "zero" : ""}" title="${esc(a)} × ${esc(b)}: ${p ? `${p.crosslinks} crosslinks, ${p.edges} other edges; causal ${p.by_class.causal}, constraint ${p.by_class.constraint}, evidential ${p.by_class.evidential}` : "none"}">${t}</td>`;
+    return `<td class="${t === 0 ? "zero" : ""}" title="${esc(a)} × ${esc(b)}: ${p ? `${p.crosslinks} crosslinks, ${p.edges} other edges; causal ${p.by_class.causal}, constraint ${p.by_class.constraint}, mathematical ${p.by_class.mathematical}, evidential ${p.by_class.evidential}` : "none"}">${t}</td>`;
   };
   const orphansByKind = countBy(cov.orphans, (o) => o.kind);
   $("fm-gaps").innerHTML = `
@@ -425,6 +426,7 @@ function renderGaps() {
     <ul>
       <li><strong>Causal</strong> (A brings about B): ${c.edges_by_class.causal} edges from ${c.typed_links.causal.total} typed links (${c.typed_links.causal.crosslinks} crosslinks, ${c.typed_links.causal.atlas_links} atlas links, ${c.typed_links.causal.stage_requires} stage requirements). ${c.causal_record_edges} edges join one record to another; the other ${c.causal_hub_edges} only place a crosslink's two ends in their fields.</li>
       <li><strong>Constraint</strong> (A limits B, does not produce it): ${c.edges_by_class.constraint} edges from ${c.typed_links.constraint.total} typed links (${c.typed_links.constraint.crosslinks} crosslinks typed <code>constrains</code>, ${c.typed_links.constraint.atlas_links_with_dial_limit} atlas links with a dial limit). ${c.constraint_record_edges} are dial limits on atlas links; ${c.constraint_hub_edges} are field edges.</li>
+      <li><strong>Mathematical</strong> (B follows from A as a theorem, or A and B share the same equations; no process in time): ${c.edges_by_class.mathematical} edges from ${c.typed_links.mathematical.crosslinks} crosslinks typed <code>entails</code> or <code>same-mathematics</code>. ${c.mathematical_hub_edges} are field edges; ${c.mathematical_record_edges} join one record to another.</li>
       <li><strong>Evidential</strong>: ${c.edges_by_class.evidential}. <strong>Thematic</strong>: ${c.edges_by_class.thematic}. <strong>Provenance</strong>: ${c.edges_by_class.provenance}.</li>
     </ul>
     <p>The map falls into ${c.components} separate pieces; the largest holds ${c.largest_component} nodes.</p>
@@ -434,8 +436,8 @@ function renderGaps() {
     <h3>Field pairs with no relation at all (${cov.empty_cross_field_pairs.length})</h3>
     <p>${cov.empty_cross_field_pairs.map((p) => esc(p.join(" × "))).join(" · ") || "None."}</p>
     <h3>Field by field</h3>
-    <table><thead><tr><th>field</th><th>nodes</th><th>orphans</th><th>cross-field relations</th><th>causal edges</th><th>constraint edges</th></tr></thead>
-    <tbody>${cov.fields.map((f) => `<tr><th>${esc(f.field)}</th><td>${f.nodes}</td><td class="${f.orphans ? "zero" : ""}">${f.orphans}</td><td class="${f.cross_field_relations ? "" : "zero"}">${f.cross_field_relations}</td><td class="${f.causal_edges ? "" : "zero"}">${f.causal_edges}</td><td class="${f.constraint_edges ? "" : "zero"}">${f.constraint_edges}</td></tr>`).join("")}</tbody></table>
+    <table><thead><tr><th>field</th><th>nodes</th><th>orphans</th><th>cross-field relations</th><th>causal edges</th><th>constraint edges</th><th>mathematical edges</th></tr></thead>
+    <tbody>${cov.fields.map((f) => `<tr><th>${esc(f.field)}</th><td>${f.nodes}</td><td class="${f.orphans ? "zero" : ""}">${f.orphans}</td><td class="${f.cross_field_relations ? "" : "zero"}">${f.cross_field_relations}</td><td class="${f.causal_edges ? "" : "zero"}">${f.causal_edges}</td><td class="${f.constraint_edges ? "" : "zero"}">${f.constraint_edges}</td><td class="${f.mathematical_edges ? "" : "zero"}">${f.mathematical_edges}</td></tr>`).join("")}</tbody></table>
     <h3>Relations between each pair of fields</h3>
     <div class="fm-matrix-wrap"><table><thead><tr><th></th>${fields.map((f) => `<th>${esc(f)}</th>`).join("")}</tr></thead>
     <tbody>${fields.map((a) => `<tr><th>${esc(a)}</th>${fields.map((b) => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>
