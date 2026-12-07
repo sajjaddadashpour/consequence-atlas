@@ -1,0 +1,18 @@
+sigma (sym, ASSUMED) = 0.140; asym: +0.15 / -0.13
+P1 Gaussian 95% one-sided = 0.450 (upper-side sigma: 0.467) vs paper 0.48 -> diff -0.030 / -0.013
+P2 Farrah vs GWTC-5: 2.161 sigma (with +0.15 side: 2.159); Farrah lower 1sig edge 1.78 vs k95 0.48
+P3 w_eff=-k/3: k95 -> -0.160; median -> -0.073; k=3 -> -1; O1-O3 k95 -> -0.580
+P4 growth z=2->0.2 at k=0.22: 1.2233; at k=0.09/0.37/0.48: 1.0860/1.4036/1.5524; k=3: 15.62
+   k>0 preference (Gaussian) median/sigma = 1.571; using lower side 0.13: 1.692
+P5 [paper 67.9/0.3065] z_m=0.39: t_m=9.4773 Gyr, z_b(50 Myr earlier)=0.39597, g_Delta=1.01293
+P5 [paper 67.9/0.3065] z_m=0.4: t_m=9.3937 Gyr, z_b(50 Myr earlier)=0.40605, g_Delta=1.01301
+P5 [Planck18 67.66/0.3111] z_m=0.39: t_m=9.4583 Gyr, z_b(50 Myr earlier)=0.39596, g_Delta=1.01292
+P5 [Planck18 67.66/0.3111] z_m=0.4: t_m=9.3746 Gyr, z_b(50 Myr earlier)=0.40604, g_Delta=1.01300
+P5 mass-only ceiling m1+m2-2*70*g = 96.18 Msun; paper median 45 (68% 35-54); cap 150: m1,m2<150 -> True
+check ISCO r(0),r(0.998),r(-1): 6.0 1.237 9.0 ; ell(0)= 3.4641 (2*sqrt3=3.4641)
+post-hoc S(cap=70) [LVK median point] = 44.39 Msun parts [32.3, 12.09]
+post-hoc S(cap=70) [primary only lower spin 0.71] = 33.31 Msun parts [21.22, 12.09]
+post-hoc S(cap=150) [LVK median point] = 0.00 Msun parts [0.0, 0.0]
+post-hoc S(cap=150) [primary only lower spin 0.71] = 0.00 Msun parts [0.0, 0.0]
+post-hoc O1-O3 Gaussian(upper side) 95% = 2.007 vs 1.74; width 1.25->0.28: reduction 0.776 (paper ~78%); sqrt(N) expectation 69->259: width x0.516 -> 0.645
+post-hoc DeltalnL 20.3 (spins) vs 8.7 (no spins) -> spins carry 2.33x the k information at k 0.125->0.75

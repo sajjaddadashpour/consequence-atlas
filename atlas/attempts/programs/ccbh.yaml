@@ -16,8 +16,11 @@ related:
 - x.attempt.ccbh
 - a.test.forge-ccbh-k-scan
 - a.test.forge-cmb-prior-redo
+- x.physics.bbh-mergers-gw
 sources:
 - reg.ccbh
-changes_if: w(z) and growth-rate fσ8(z) from DESI/Euclid/LSST; GW speed c_T=c (GW170817); screening tests in the lab and solar system. Result cards owned by the 2026-12-01-backfill job.
+- wu2026-gwtc5-ccbh
+- gwtc5-ccbh-v1-forge
+changes_if: w(z) and growth-rate fσ8(z) from DESI/Euclid/LSST; binary-black-hole merger masses and spins (LVK GWTC-5 and O5); GW speed c_T=c (GW170817); screening tests in the lab and solar system. Result cards owned by the 2026-12-01-backfill job.
 proposed_by: Physicist (attempts register 2026-12-01)
-notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Farrah et al. 2023; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Farrah et al. 2023; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion. Update 2026-12-07 (forge 2026-12-07-0100-gwtc5-ccbh, LOCK 1568b48 before code; REDUCES-TO-KNOWN, 5/5 locked checks SURVIVED): a population analysis of 259 binary-black-hole mergers from GWTC-5.0 (Wu, Sun & Li 2026, arXiv:2612.06749 v1, single unrefereed preprint) uses merger masses, spin magnitudes and redshifts in a model where coupling grows M as a^k at fixed spin angular momentum J (so spins dilute as a^(-2k)) and gas accretion may add mass and J. Result: k = 0.22 (68% 0.09-0.37), one-sided 95% upper limit k < 0.48 (was 1.74 with O1-O3 only); the paper claims no detection of k > 0 (about 1.6 sigma). Forge arithmetic: Farrah et al. k = 3.11 (+1.19 -1.33) sits 2.16 sigma above the new median (the formal clash is only about 2 sigma because Farrah''s error is wide); at k = 0.48 the black-hole population dilutes with w_eff = -k/3 = -0.16, nowhere near the w = -1 needed for dark energy; for GW231123 (k = 3, 50 Myr minimum delay, birth-mass cap 70 Msun) the paper''s Eq. 8-9 at the LVK median masses and spins give a required gas rest mass of 44.4 Msun (paper median about 45). Spins carry most of the information (log-likelihood drop 20.3 with spins vs 8.7 without for k 0.125 -> 0.75). Model-dependent: a coupling model in which J also scales would escape the spin lever. Status stays contested and verdict OPEN; this is a second independent line (GW population) against k = 3, after the 2026-11-17 cosmology forge (a.test.forge-ccbh-k-scan).'
