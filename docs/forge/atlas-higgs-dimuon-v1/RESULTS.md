@@ -35,3 +35,7 @@ but this is a metaphor, not a derivation.)
 Gap: the atlas has no card for the Higgs boson discovery (2012) or for the Higgs mechanism as the origin of fermion masses; the Higgs appears only in
 beyond-SM program cards (composite Higgs, little Higgs, Higgs inflation, higgsless, hierarchy question). Drafted NEW gap card x.physics.higgs-yukawa-generations
 (ESTABLISHED for discovery and third-generation couplings; the second-generation dimuon evidence labelled as strong evidence, 4.3σ, one paper).
+
+## Erratum (2026-12-09, after Mathematician's review; locked result unchanged)
+
+P7's 1.37σ divided (κ_μ − 1) = 0.204 by the mean of the two errors (0.150). With the lower error (0.155), the side facing κ_μ = 1, it is 1.31σ; with the upper error (0.145) it is 1.41σ. Quote about 1.3σ. P7 was exploratory with no paper number, so its SURVIVED score does not change.
