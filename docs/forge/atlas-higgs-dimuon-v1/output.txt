@@ -1,0 +1,18 @@
+P1 one-sided tail(4.3) = 8.5399e-06; two-sided = 1.7080e-05; quoted = 1.8e-05
+   two-sided/quoted = 0.9489 (tol +-10%); quoted/one-sided = 2.108 (>1.8?)  -> SURVIVED
+P2 1.45 x 0.0217% = 0.03146%  vs quoted 0.031%  diff +0.00047  -> SURVIVED
+P3 Run2 1.21 +-0.620; Run3 1.57 +-0.440; IV -> mu = 1.4494, sigma = 0.3588  (paper 1.45 +0.37 -0.35)  -> SURVIVED
+   (diag) correlated-syst rho=0.0: sigma_comb = 0.3588
+   (diag) correlated-syst rho=0.5: sigma_comb = 0.3675
+   (diag) correlated-syst rho=1.0: sigma_comb = 0.3760
+P4 comb: +0.3625 vs +0.37; -0.3511 vs -0.35 | Run3: +0.4565 vs +0.45; -0.4254 vs -0.43  -> SURVIVED
+P5 SM p-value comb (1.45-1)/0.36 = 1.250 sigma -> 0.2113 vs 20%; Run3 (1.57-1)/0.44 = 1.295 sigma -> 0.1952 vs 18%  -> SURVIVED
+P6 obs: comb 1.45/0.35 = 4.143 vs 4.3; Run3 1.57/0.43 = 3.651 vs 3.8
+   exp: comb 1/0.36 = 2.778 vs 3.0; Run3 1/0.44 = 2.273 vs 2.5  -> SURVIVED
+   (diag) obs/exp ratio paper: comb 1.433, Run3 1.520; mu_hat: comb 1.45, Run3 1.57
+P7 kappa_mu = sqrt(1.45) = 1.2042 (+0.1449 -0.1554); |k-1|/sigma = 1.366 (<2?)  -> SURVIVED
+P8 sqrt(307/140) = 1.4808; error ratio Run2/Run3 = 0.620/0.440 = 1.4091; ratio-of-ratios 0.9516  -> SURVIVED
+POST-HOC (not locked):
+   stat-only error ratio Run2/Run3 = 0.6/0.395 = 1.5190 vs sqrt-lumi 1.4808
+   Run3 production-mode IV combination = 1.491 +- 0.413 vs Run3 combined 1.57 +- 0.44 (modes may overlap/correlate; diagnostic only)
+   mode compatibility chi2 = 3.98 / 3 dof, p = 0.264 (paper: 26% for four groups)
