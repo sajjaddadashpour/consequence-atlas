@@ -118,7 +118,22 @@ possible.
   `gate-*.pub.pem` in `keys/` and a pull request could add its own key and self-sign. The approved
   fingerprints live in the repository variable `GATE_KEY_FINGERPRINTS`, which only an admin can set,
   and the guard runs from main (`pull_request_target`), reading the pull request's files as data only.
-  It also fails a pull request that grows or deletes `verify/legacy_unverified.tsv`.
+  It also fails a pull request that grows or deletes `verify/legacy_unverified.tsv`. Names are read
+  NUL-separated (`git ls-tree -z`), anything under `verify/` that is a symlink or submodule fails, and
+  `keys/` may hold only README.md and `gate-<name>.pub.pem` files (Board 0041 round 1).
+- The same key check runs on main itself, outside any pull request: in Validate on each push to main,
+  in the Gate sign job before it signs, and in Pages before it publishes. So a key that reaches main
+  without an approved fingerprint stops signing and stops the site from publishing, whatever the
+  branch settings are (Physicist 0041 D5). `attest.py` also refuses a key file or keys directory that is
+  a symlink, and validate treats a missing or linked legacy list in the repository as empty.
+- What the guard does not cover, stated plainly (Mathematician 0041 B2): it protects `keys/` and the
+  legacy list only. A pull request that edits `verify/gate/attest.py`, `verify/validate.py`, the
+  `Makefile` or a workflow can change what Validate accepts, and Validate runs from the pull request.
+  Protecting that code rests on review: today, the Board's vote before the chief of staff merges.
+  CODEOWNERS cannot enforce it while every seat pushes as the owner's login, because GitHub does not
+  let an account approve its own pull request. This is the accepted risk of 2026-12-11.
+- The legacy freeze is by (card id, label) only: a listed card's body can still change without a
+  signature, as long as its label does not rise (Mathematician 0041 N2).
 - Legacy path frozen (Physicist N1, C4): the 41 legacy cards with `null_settings` NOT-RUN are listed in
   `verify/legacy_unverified.tsv` with their label. Validate lets only those cards, at those labels, stay
   above CONJECTURE without a signature; a new card cannot opt in by writing NOT-RUN.
@@ -160,6 +175,12 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    `GATE_KEY_FINGERPRINTS`. (You can check it yourself:
    `openssl pkey -pubin -in gate.pub.pem -outform DER | sha256sum`.) Any other key added later fails the
    Keys guard check until you add its fingerprint here.
+4c. **Order matters.** Set `GATE_KEY_FINGERPRINTS` (4b) before the public-key pull request merges.
+   With the variable unset, the first key on main fails Validate, Gate sign and the Pages publish.
+4d. **Make the checks required (after this branch is on main).** Settings > Branches > edit the rule
+   for `main`: tick Require status checks to pass, and add `keys-guard` and `validate`. A check can
+   be added only after it has run once on the repository. Until then a red check warns but does not
+   block a merge (Physicist 0041 D1); the key check on main above still holds either way.
 5. **Leave "Allow GitHub Actions to create and approve pull requests" off** (Settings > Actions >
    General). That setting would let a workflow approve pull requests too.
 6. After this branch and the public key are merged: Actions > Gate sign > Run workflow, card
@@ -167,6 +188,14 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    it goes through the Board like any change, and the Grok chief of staff merges it once the Board
    accepts (way of working from 2026-12-11). Merging publishes the new label on toeatlas.si, shown as
    "reproduced and signed", not "verified".
+
+## Rotating or removing a key
+
+To rotate: make the new key (step 4) with a new id, such as `gate-2027`; add its fingerprint to
+`GATE_KEY_FINGERPRINTS` next to the old one (space separated); merge its public key; set `GATE_KEY_ID`
+and the secret to the new key. Cards already signed by the old key keep verifying while its public key
+stays in `keys/`. To retire the old key entirely, remove its file and fingerprint: every card signed by
+it then fails Validate and drops back until the gate re-signs it with the new key (Mathematician 0041 N6).
 
 ## First card to sign
 

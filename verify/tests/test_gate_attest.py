@@ -194,3 +194,77 @@ def test_keys_guard(tmp_path, monkeypatch):
     (repo / "verify/legacy_unverified.tsv").unlink()
     _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "delete")
     assert any("deleted" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), {ok_fp}))
+    # one-tree mode (main, before signing) checks keys only
+    assert keys_guard.check(None, base, {ok_fp}) == [] and keys_guard.check(None, base, set())
+
+
+def _guard_repo(tmp_path, monkeypatch):
+    from verify.gate import keys_guard
+    repo = tmp_path / "g"
+    (repo / "verify/gate/keys").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@t"), _git(repo, "config", "user.name", "t")
+    good = sign.new_key()
+    (repo / "verify/gate/keys/gate-2026.pub.pem").write_bytes(sign.public_pem(good))
+    (repo / "verify/gate/keys/README.md").write_text("keys\n")
+    (repo / "verify/legacy_unverified.tsv").write_text("c.a\tREPRODUCED\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "base")
+    monkeypatch.chdir(repo)
+    return repo, _git(repo, "rev-parse", "HEAD"), {keys_guard.fingerprint(sign.public_pem(good))}, keys_guard
+
+
+def test_keys_guard_newline_name(tmp_path, monkeypatch):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    assert keys_guard.check(base, base, ok) == []
+    (repo / "verify/gate/keys/gate-evil\n.pub.pem").write_bytes(sign.public_pem(sign.new_key()))
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "nl")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("gate-evil\\n" in p for p in probs), probs
+    assert not attest.KEY_ID_RE.match("gate-evil\n")
+
+
+def test_keys_guard_stray_file(tmp_path, monkeypatch):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / "verify/gate/keys/notes.txt").write_text("x")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "stray")
+    assert any("only README.md" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok))
+
+
+@pytest.mark.parametrize("target", ["verify/gate/keys", "verify/gate"])
+def test_keys_guard_symlinked_dir(tmp_path, monkeypatch, target):
+    import os
+    import shutil
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    src = repo / target
+    alt = repo / "attacker"
+    shutil.move(str(src), str(alt))
+    os.symlink(os.path.relpath(alt, src.parent), src)
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "link")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("must be a directory" in p for p in probs), probs
+    assert any("120000" in p for p in probs)
+
+
+def test_attest_refuses_symlinked_keys(tmp_path, keyed):
+    import os
+    k, kd = keyed
+    card, _ = _signed_card(k)
+    link = tmp_path / "linked"
+    os.symlink(kd, link)
+    assert any("symlink" in e for e in attest.verify_gate_block(card, link))
+    assert attest.verify_gate_block(card, kd) == []
+
+
+def test_sign_report_requires_key_and_engine(tmp_path, monkeypatch, keyed):
+    from cryptography.hazmat.primitives import serialization
+    k, kd = keyed
+    monkeypatch.setattr(attest, "KEYS_DIR", kd)
+    monkeypatch.setattr(sign_report, "engine_sha", lambda: "sha256:ee")
+    rep, out = tmp_path / "r.json", tmp_path / "o.json"
+    rep.write_text(json.dumps({"runtime": "node v22", "results": [RESULT]}))
+    monkeypatch.delenv("GATE_SIGNING_KEY", raising=False)
+    assert sign_report.main(["--report", str(rep), "--out", str(out), "--require-key"]) == 1
+    monkeypatch.setenv("GATE_SIGNING_KEY", k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                           serialization.NoEncryption()).decode())
+    monkeypatch.setenv("GATE_KEY_ID", "gate-test")
+    assert sign_report.main(["--report", str(rep), "--out", str(out)]) == 2  # no engine_sha256 in the report

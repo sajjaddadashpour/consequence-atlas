@@ -88,6 +88,10 @@ jobs:
         with:
           name: gate-report
           path: gate-out
+      - name: Every published key on main is owner-approved
+        env:
+          GATE_KEY_FINGERPRINTS: ${{ vars.GATE_KEY_FINGERPRINTS }}
+        run: python3 -m verify.gate.keys_guard --head HEAD --fingerprints "$GATE_KEY_FINGERPRINTS"
       - name: Sign promoted cards
         env:
           GATE_SIGNING_KEY: ${{ secrets.GATE_SIGNING_KEY }}

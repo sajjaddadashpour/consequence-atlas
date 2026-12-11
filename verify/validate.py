@@ -1005,8 +1005,11 @@ def _legacy_allowlist(root: Path) -> set[tuple[str, str]] | None:
     """(card_id, label) pairs frozen in verify/legacy_unverified.tsv, or None if the root has no list."""
     if root not in _LEGACY_CACHE:
         p = root / "verify" / "legacy_unverified.tsv"
-        if not p.is_file():
-            _LEGACY_CACHE[root] = None
+        if p.is_symlink():
+            _LEGACY_CACHE[root] = set()  # fail closed: a linked list is treated as empty
+        elif not p.is_file():
+            # The real repository fails closed if the list is deleted; test fixture roots without one keep the old rule.
+            _LEGACY_CACHE[root] = set() if root == attest.ROOT.resolve() else None
         else:
             rows = set()
             for line in p.read_text(encoding="utf-8").splitlines():

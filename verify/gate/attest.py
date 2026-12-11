@@ -22,7 +22,7 @@ from . import sign
 ROOT = Path(__file__).resolve().parents[2]
 KEYS_DIR = ROOT / "verify/gate/keys"
 CHECKER = "verify/gate (consequence-atlas gate-sign workflow)"
-KEY_ID_RE = re.compile(r"^gate-[a-z0-9][a-z0-9-]{0,62}$")
+KEY_ID_RE = re.compile(r"\Agate-[a-z0-9][a-z0-9-]{0,62}\Z")  # \Z: no trailing newline
 RULES_DOC = ROOT / "docs/proposals/GATE_RERUN_RULES.md"
 MIN_SEEDS = 5  # GATE_RERUN_RULES.md: at least 5 gate-assigned seeds per arm
 PROMOTION_FIELDS = ("gate", "label", "label_set_by")  # written by the promotion, so outside card_sha256
@@ -103,6 +103,8 @@ def verify_gate_block(card: dict, keys_dir: Path = KEYS_DIR, card_dir: Path | No
     if not isinstance(payload, dict) or not isinstance(sig, str):
         return errs + ["gate.payload and gate.signature are required"]
     pub_path = keys_dir / f"{key_id}.pub.pem"
+    if any(p.is_symlink() for p in (pub_path, keys_dir, keys_dir.parent, keys_dir.parent.parent)):
+        return errs + ["the public key or its verify/gate/keys directory is a symlink; keys must be plain files"]
     if not pub_path.is_file():
         return errs + [f"no public key verify/gate/keys/{key_id}.pub.pem in the repository"]
     try:
