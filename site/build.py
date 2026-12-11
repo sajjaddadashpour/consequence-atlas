@@ -428,6 +428,51 @@ def render_meaning_list(pairs: list[tuple[str, str]], css: str) -> str:
     return "\n          ".join(items)
 
 
+# Front-door axes. Plain wording; the exact definitions above stay on the Labels page.
+PROVENANCE_AXIS = [
+    ("DERIVED", "Worked out from earlier steps."),
+    ("DERIVED-UNDER-ASSUMPTION", "Worked out, with its assumptions written down."),
+    ("IMPORTED", "Taken from a cited source, such as textbook physics."),
+    ("ASSUMED", "Taken as a starting point and labelled as such."),
+]
+STRENGTH_AXIS = [
+    ("ESTABLISHED", "Strongly supported by evidence."),
+    ("MAINSTREAM-HYPOTHESIS", "The leading view, not yet settled."),
+    ("CONTESTED", "Evidence-backed rivals disagree; the disagreement is shown."),
+    ("CONJECTURE", "A proposal that has not been checked yet."),
+    ("ANALOGY-ONLY", "A likeness of pattern, not evidence."),
+]
+
+
+def render_stage_chain(stages: list[dict]) -> str:
+    rows = sorted(stages, key=lambda s: (s.get("order") is None, s.get("order") or 0, s["id"]))
+    return "\n".join(
+        f'        <li><span class="st-name">{_escape(str(s["name"]))}</span>'
+        f'<span class="st-id">{_escape(s["id"])}</span></li>'
+        for s in rows
+    )
+
+
+def render_axes(counts: dict) -> tuple[str, str]:
+    links = counts.get("link_labels") or {}
+    cross = counts.get("crosslink_labels") or {}
+    prov = "\n".join(
+        f'            <li><span class="tag-prov">{label}</span><span></span>'
+        f'<span class="count">{links.get(label, 0)} chain links</span><p>{_escape(text)}</p></li>'
+        for label, text in PROVENANCE_AXIS
+    )
+    strength_rows = []
+    for rank, (label, text) in enumerate(STRENGTH_AXIS, start=1):
+        n = cross.get(label, 0) + (links.get(label, 0) if label in ("CONTESTED", "CONJECTURE") else 0)
+        meter = "".join(f'<i class="on"></i>' if i < 6 - rank else "<i></i>" for i in range(5))
+        strength_rows.append(
+            f'            <li><span class="tag-str str-{rank}">{label}</span>'
+            f'<span class="meter" aria-label="strength {6 - rank} of 5">{meter}</span>'
+            f'<span class="count">{n}</span><p>{_escape(text)}</p></li>'
+        )
+    return prov, "\n".join(strength_rows)
+
+
 def _escape(text: str) -> str:
     return (
         text.replace("&", "&amp;")
@@ -444,7 +489,13 @@ def render_html(template: str, index: dict) -> str:
     counts = index["counts"]
     commit = index.get("source_commit") or ""
     short = commit[:7] if commit else "local"
+    axis_prov, axis_strength = render_axes(counts)
+    failed_kept = sum(counts["card_labels"].get(k, 0) for k in ("FAILED", "DEAD-END", "INERT-BY-CONSTRUCTION"))
     replacements = {
+        "{{STAGE_CHAIN}}": render_stage_chain(index.get("stages") or []),
+        "{{AXIS_PROVENANCE}}": axis_prov,
+        "{{AXIS_STRENGTH}}": axis_strength,
+        "{{N_FAILED_KEPT}}": str(failed_kept),
         "{{GENERATED_AT}}": _escape(index["generated_at"]),
         "{{SOURCE_COMMIT}}": _escape(commit),
         "{{SOURCE_COMMIT_SHORT}}": _escape(short),
@@ -596,13 +647,15 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     (out / "data").mkdir(exist_ok=True)
     template = (SITE_DIR / "templates" / "index.html").read_text(encoding="utf-8")
     (out / "index.html").write_text(render_html(template, index), encoding="utf-8")
+    lab = (SITE_DIR / "templates" / "lab.html").read_text(encoding="utf-8")
+    (out / "lab.html").write_text(render_html(lab, index), encoding="utf-8")
     registry = (SITE_DIR / "templates" / "registry.html").read_text(encoding="utf-8")
     (out / "registry.html").write_text(render_html(registry, index), encoding="utf-8")
     graph_page = (SITE_DIR / "templates" / "graph.html").read_text(encoding="utf-8")
     (out / "graph.html").write_text(render_html(graph_page, index), encoding="utf-8")
     fullmap_page = (SITE_DIR / "templates" / "fullmap.html").read_text(encoding="utf-8")
     (out / "fullmap.html").write_text(render_html(fullmap_page, index), encoding="utf-8")
-    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css"):
+    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css"):
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     copy_models(out)

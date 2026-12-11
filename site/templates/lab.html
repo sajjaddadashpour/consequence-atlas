@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab · TOE Consequences Atlas</title>
+  <meta name="description" content="Set the dials and see which stages the locked rules still allow, under which assumptions, and with what status. A live verdict is not a promotion of the card beside it.">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://toeatlas.si/lab.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="TOE Consequences Atlas">
+  <meta property="og:description" content="An atlas of consequences under stated assumptions. Every locked record keeps its honesty label. A live verdict is not a promotion of the card beside it.">
+  <meta property="og:url" content="https://toeatlas.si/lab.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
+</head>
+<body>
+  <a class="skip" href="#universe-map">Skip to the map</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img src="favicon.svg" width="28" height="28" alt="">
+        <span>TOE Consequences Atlas</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="./">Home</a>
+        <a href="#atlas" aria-current="page">Lab</a>
+        <a href="registry.html">Registry</a>
+        <a href="graph.html">Graph</a>
+        <a href="fullmap.html">Full map</a>
+        <a href="registry.html#labels">Labels</a>
+        <a href="{{REPO_URL}}">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <details id="first-legend" class="first-legend">
+    <summary><strong>Reading the atlas</strong></summary>
+    <p>Borders are engine status: PASS, WEAK, OPEN, CONTESTED, FAIL, BLOCKED. Pills are honesty labels stored on the records. Those are different. The gold ring is our universe. The map is relative consequences under the stated assumptions, not a history of our universe.</p>
+  </details>
+
+  <main id="top">
+    <div class="atlas-screen" id="atlas-screen">
+      <div id="spine" class="spine" aria-label="Stages from Chosen rules through Beings who can care"></div>
+      <section id="universe-map" class="map-panel" tabindex="-1" aria-label="Possible universes">
+        <div class="map-toolbar">
+          <h1 id="pg-title">Possible universes</h1>
+          <p class="lock-eval-badge">Locked evaluation, not a prediction</p>
+          <div id="map-axes" class="map-axes"></div>
+          <button type="button" id="pg-compare" aria-pressed="false">Compare to ours</button>
+        </div>
+        <p id="stage-focus-line" class="stage-focus-line" hidden></p>
+        <div id="map-stage" class="map-stage"></div>
+        <p id="map-read" class="map-read"></p>
+      </section>
+      <div id="spine-ours" class="spine spine-ours" hidden aria-label="Stages at our dials"></div>
+      <section id="dial-dock" class="dial-dock" aria-label="Dials and controls">
+        <div class="dial-dock-head">
+          <h2 id="pg-board-title">Dials</h2>
+          <div id="pg-models" class="model-switch"></div>
+          <span class="pg-board-actions">
+            <button type="button" id="pg-free" aria-pressed="false">Free play</button>
+            <button type="button" id="pg-reset" class="pg-text-button">Reset to lock</button>
+            <button type="button" id="pg-copy" class="pg-text-button">Copy link</button>
+            <button type="button" id="pg-save" class="pg-text-button">Save run</button>
+          </span>
+        </div>
+        <p id="pg-fidelity" class="engine-line"></p>
+        <p id="pg-banner" class="pg-banner" role="status" hidden></p>
+        <div id="pg-dials" class="dial-grid"></div>
+        <p id="pg-save-note" class="quiet"></p>
+        <details id="pg-my-runs" class="pg-details">
+          <summary>My runs</summary>
+          <p class="quiet">Saved in this browser only. The address is the run.</p>
+          <ul id="pg-run-list"></ul>
+        </details>
+      </section>
+    </div>
+
+    <section id="linked-records" class="linked-row wrap" hidden aria-label="Links for the selected stage"></section>
+
+    <details id="more-views" class="more-views wrap">
+      <summary>Cosmological constant and dimensions</summary>
+      <div id="more-body"></div>
+    </details>
+
+    <section id="lattice" class="lattice-section wrap" aria-label="Universe Starter">
+      <div class="lattice-live" id="starter-view">
+        <p class="live-kicker">Live · not a promotion</p>
+        <div class="lattice-quiet">
+          <p>The lattice stays quiet until you run it. Frames come from the pinned Universe Starter. They are not the card beside them.</p>
+          <button type="button" id="run-lattice">Run the lattice</button>
+        </div>
+      </div>
+      <aside id="honesty" class="honesty-strip" aria-label="Locked record">
+        <p class="lock-kicker">Locked record</p>
+        <p class="quiet">The card label loads with the index. A live verdict does not change it.</p>
+      </aside>
+    </section>
+    <div id="pg-views" hidden></div>
+  </main>
+
+  <footer class="site-footer atlas-foot">
+    <div class="wrap">
+      <p class="foot-swatches" aria-hidden="true">
+        <span class="st st-pass">PASS</span>
+        <span class="st st-weak">WEAK</span>
+        <span class="st st-open">OPEN</span>
+        <span class="st st-contested">CONTESTED</span>
+        <span class="st st-fail">FAIL</span>
+        <span class="st st-blocked">BLOCKED</span>
+        <span class="pill pill-derived">DERIVED</span>
+        <span class="pill pill-derived-under-assumption">DERIVED-UNDER-ASSUMPTION</span>
+        <span class="pill pill-imported">IMPORTED</span>
+        <span class="pill pill-assumed">ASSUMED</span>
+        <span class="pill pill-conjecture">CONJECTURE</span>
+        <span class="pill pill-contested">CONTESTED</span>
+      </p>
+      <details class="foot-coverage">
+        <summary>Coverage and engine</summary>
+        <p id="foot-note">{{FOOT_NOTE}}</p>
+      </details>
+      <p class="quiet">Status colours are the engine. Pills are honesty labels on the stored records. <a href="registry.html">Registry</a> · <a href="registry.html#labels">Labels</a> · <a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a> · <a href="{{REPO_URL}}">GitHub</a></p>
+    </div>
+  </footer>
+  <dialog id="drawer" class="drawer">
+    <div class="drawer-bar">
+      <h2 data-drawer-title></h2>
+      <button type="button" data-drawer-close>Close</button>
+    </div>
+    <div data-drawer-body></div>
+  </dialog>
+  <noscript><p class="wrap">This atlas needs JavaScript to move the dials. The records are still at <a href="data/index.json">data/index.json</a> and <a href="llms.txt">llms.txt</a>.</p></noscript>
+  <script type="application/json" id="boot">{{BOOT_JSON}}</script>
+  <script type="application/json" id="preview">{{PREVIEW_JSON}}</script>
+  <script type="module" src="playground.js?v={{ASSET_VERSION}}"></script>
+</body>
+</html>

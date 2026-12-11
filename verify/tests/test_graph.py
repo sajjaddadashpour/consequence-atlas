@@ -78,6 +78,7 @@ def test_site_build_writes_graph_consistent_with_index(tmp_path: Path):
     index_html = (out / "index.html").read_text(encoding="utf-8")
     registry = (out / "registry.html").read_text(encoding="utf-8")
     assert 'href="graph.html"' in index_html
+    assert 'href="graph.html"' in (out / "lab.html").read_text(encoding="utf-8")
     assert 'href="graph.html"' in registry
     # The generator and the page must not rewrite a stored label.
     for path in (REPO / "atlas" / "links").glob("*.yaml"):

@@ -1,0 +1,113 @@
+/* TOE Consequences Atlas, front door. Family house style v0.1 (shared with Civil Compass):
+   warm paper by day, ink by night, one serif for headings, system sans for reading, one accent,
+   no web fonts. Adds --mono for ids, hashes and maths, and two visually distinct label axes. */
+:root {
+  --paper: #f6f1e7;
+  --paper-2: #fffdf8;
+  --ink: #1f1d1a;
+  --ink-2: #5b5650;
+  --line: #e2d9c8;
+  --accent: #8a5a1c;
+  --accent-ink: #fffdf8;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Vazirmatn", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 12px;
+  --measure: 42rem;
+  /* Strength axis: one hue, darker = stronger, so order reads without a legend. */
+  --s1: #2f5d3a; --s2: #4f7f4f; --s3: #8a6d1f; --s4: #9a5a2a; --s5: #6b6560;
+  --s-ink: #fffdf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12141c; --paper-2: #1a1d28; --ink: #ece6da; --ink-2: #a39d92; --line: #2c3040;
+    --accent: #e0b062; --accent-ink: #12141c;
+    --s1: #9fd8a8; --s2: #c3dca0; --s3: #e8cf86; --s4: #e9ab83; --s5: #b9b2a8; --s-ink: #12141c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code { font-family: var(--mono); font-size: .9em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; margin: 3.5rem 0 .4rem; }
+h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper-2); padding: .5rem 1rem; z-index: 9; }
+
+/* family strip */
+.family { background: var(--ink); color: var(--paper); font-size: .8rem; }
+.family-inner { display: flex; gap: 1.25rem; min-height: 2rem; align-items: center; overflow-x: auto; white-space: nowrap; }
+.family a { color: var(--paper); opacity: .72; text-decoration: none; }
+.family a:hover, .family a[aria-current] { opacity: 1; }
+
+/* header */
+.top { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.bar { display: flex; align-items: center; gap: .5rem 1.5rem; min-height: 3.6rem; flex-wrap: wrap; padding: .4rem 1.25rem; }
+.brand { display: flex; gap: .5rem; align-items: center; font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.main-nav { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-left: auto; }
+.main-nav a { color: var(--ink-2); text-decoration: none; font-size: .95rem; }
+.main-nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { padding: 3.5rem 0 1rem; max-width: 50rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--accent); margin: 0; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .5rem 0 1rem; }
+.lead { font-size: 1.2rem; color: var(--ink-2); max-width: var(--measure); }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.75rem 0; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: .7rem 1.3rem; font-weight: 600; text-decoration: none; }
+.btn:hover { filter: brightness(1.08); }
+.btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.review-mark { max-width: var(--measure); font-size: .92rem; color: var(--ink-2); border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; }
+.review-mark strong { color: var(--ink); }
+
+/* numbers */
+.numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2.5rem 0 0; }
+.numbers div { border-top: 2px solid var(--accent); padding-top: .8rem; display: flex; flex-direction: column; gap: .2rem; color: var(--ink-2); }
+.numbers .n { font-family: var(--serif); font-size: 2.2rem; color: var(--ink); line-height: 1; }
+@media (max-width: 680px) { .numbers { grid-template-columns: 1fr; } }
+
+.sub { color: var(--ink-2); max-width: var(--measure); margin: 0 0 1.5rem; }
+.sub.small { font-size: .9rem; margin-top: 1.5rem; }
+
+/* chain: a vertical line of stages */
+.chain { list-style: none; padding: 0; margin: 0; counter-reset: st; columns: 2 22rem; column-gap: 3rem; }
+.chain li { position: relative; padding: 0 0 1.1rem 2.6rem; break-inside: avoid; }
+.chain li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: .05rem; width: 1.8rem; height: 1.8rem;
+  border-radius: 50%; background: var(--paper-2); border: 1.5px solid var(--accent); color: var(--accent); font: 600 .8rem/1.65rem var(--sans); text-align: center; }
+.chain li::after { content: ""; position: absolute; left: .87rem; top: 1.95rem; bottom: .15rem; width: 1.5px; background: var(--line); }
+.chain li:last-child::after { display: none; }
+.chain .st-name { font-weight: 600; display: block; }
+.chain .st-id { font-family: var(--mono); font-size: .78rem; color: var(--ink-2); }
+
+/* two axes, drawn differently on purpose */
+.axes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 760px) { .axes { grid-template-columns: 1fr; } }
+.axis { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+.axis-note { font-size: .85rem; color: var(--ink-2); margin: 0 0 1rem; }
+.axis ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.axis li { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .75rem; align-items: baseline; }
+.axis li p { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: var(--ink-2); }
+.count { font-family: var(--mono); font-size: .85rem; color: var(--ink-2); }
+/* provenance: square, outlined, monospace, all the same colour (a kind, not a rank) */
+.tag-prov { font: 500 .78rem var(--mono); letter-spacing: .02em; border: 1.5px solid var(--ink-2); color: var(--ink); border-radius: 3px; padding: .1rem .45rem; }
+/* strength: filled pill, colour and a five-step meter both show rank */
+.tag-str { font: 600 .78rem var(--sans); letter-spacing: .04em; border-radius: 999px; padding: .15rem .65rem; color: var(--s-ink); }
+.str-1 { background: var(--s1); } .str-2 { background: var(--s2); } .str-3 { background: var(--s3); } .str-4 { background: var(--s4); } .str-5 { background: var(--s5); }
+.meter { display: inline-flex; gap: 3px; }
+.meter i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--ink-2); }
+
+/* ways in */
+.ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 3.5rem 0 0; }
+@media (max-width: 860px) { .ways { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .ways { grid-template-columns: 1fr; } }
+.way { display: block; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; text-decoration: none; color: var(--ink); }
+.way:hover { border-color: var(--accent); }
+.way h3 { color: var(--accent); }
+.way p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+
+.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 1.25rem; padding-bottom: 2rem; color: var(--ink-2); font-size: .85rem; }
+.foot a { color: var(--ink-2); }

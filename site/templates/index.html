@@ -4,29 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TOE Consequences Atlas</title>
-  <meta name="description" content="Set the dials and see which stages the locked rules still allow, under which assumptions, and with what status. A live verdict is not a promotion of the card beside it.">
-  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An open atlas of what follows from the rules of a universe: from chosen rules through atoms, stars and records to beings who can care. Every step says how sure we are and why.">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://toeatlas.si/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="llms.txt">
   <meta property="og:title" content="TOE Consequences Atlas">
-  <meta property="og:description" content="An atlas of consequences under stated assumptions. Every locked record keeps its honesty label. A live verdict is not a promotion of the card beside it.">
+  <meta property="og:description" content="What follows from the rules of a universe? An honestly labelled map, from rules to minds.">
   <meta property="og:url" content="https://toeatlas.si/">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="home.css?v={{ASSET_VERSION}}">
+  <script>
+    // Old shared playground links were addresses like toeatlas.si/#...; the playground now lives at lab.html.
+    (function () {
+      var h = location.hash.slice(1);
+      if (h && !document.getElementById(decodeURIComponent(h).split("&")[0])) location.replace("lab.html" + location.hash);
+    })();
+  </script>
 </head>
-<body>
-  <a class="skip" href="#universe-map">Skip to the map</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#atlas">
-        <img src="favicon.svg" width="28" height="28" alt="">
-        <span>TOE Consequences Atlas</span>
-      </a>
-      <nav aria-label="Site">
-        <a href="#atlas" aria-current="page">Atlas</a>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Family strip: one shared bar across the sites. Serai Designer tunes it once for all of them. -->
+  <nav class="family" aria-label="Sister projects" data-family-strip>
+    <div class="wrap family-inner">
+      <a href="https://toeatlas.si/" aria-current="page">TOE Atlas</a>
+      <a href="https://chronoglobe.si/">Chronoglobe</a>
+      <a href="https://serai.one/">Serai</a>
+      <a href="https://theagora.one/">Agora</a>
+      <a href="https://github.com/sajjaddadashpour/civil-compass">Civil Compass</a>
+    </div>
+  </nav>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="favicon.svg" width="24" height="24" alt="">TOE Consequences Atlas</a>
+      <nav class="main-nav" aria-label="Site">
+        <a href="lab.html">Lab</a>
         <a href="registry.html">Registry</a>
         <a href="graph.html">Graph</a>
         <a href="fullmap.html">Full map</a>
@@ -36,105 +50,65 @@
     </div>
   </header>
 
-  <details id="first-legend" class="first-legend">
-    <summary><strong>Reading the atlas</strong></summary>
-    <p>Borders are engine status: PASS, WEAK, OPEN, CONTESTED, FAIL, BLOCKED. Pills are honesty labels stored on the records. Those are different. The gold ring is our universe. The map is relative consequences under the stated assumptions, not a history of our universe.</p>
-  </details>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">An open atlas of consequences</p>
+      <h1>What follows from the rules of a universe?</h1>
+      <p class="lead">The atlas follows one chain, from the physical rules a universe could have, through atoms, stars and records, to beings who can care. Every step says how sure we are and where that comes from. Weak steps stay visible, and failed experiments are kept.</p>
+      <p class="actions">
+        <a class="btn" href="#chain">Follow the chain</a>
+        <a class="btn quiet" href="lab.html">Open the Lab</a>
+      </p>
+      <p class="review-mark" role="note"><strong>Reviewed by an AI team, not externally human-refereed.</strong> Each change needs a yes from the Physicist, Mathematician and Philosopher agents on its exact commit. Read it as a carefully labelled working map, not peer-reviewed science.</p>
+    </section>
 
-  <main id="top">
-    <div class="atlas-screen" id="atlas-screen">
-      <div id="spine" class="spine" aria-label="Stages from Chosen rules through Beings who can care"></div>
-      <section id="universe-map" class="map-panel" tabindex="-1" aria-label="Possible universes">
-        <div class="map-toolbar">
-          <h1 id="pg-title">Possible universes</h1>
-          <p class="lock-eval-badge">Locked evaluation, not a prediction</p>
-          <div id="map-axes" class="map-axes"></div>
-          <button type="button" id="pg-compare" aria-pressed="false">Compare to ours</button>
+    <section class="numbers" aria-label="What the atlas holds">
+      <div><span class="n">{{N_LINKS}}</span><span>links between the stages of the main chain</span></div>
+      <div><span class="n">{{N_CROSSLINKS}}</span><span>claims linking fields, from physics to history</span></div>
+      <div><span class="n">{{N_TOTAL_CARDS}}</span><span>experiments, {{N_FAILED_KEPT}} of them failed or abandoned and kept</span></div>
+    </section>
+
+    <section id="chain" class="chain-section">
+      <h2>The chain, from rules to minds</h2>
+      <p class="sub">Each stage needs the ones before it. Open the Lab to change the rules and see which stages survive.</p>
+      <ol class="chain">
+{{STAGE_CHAIN}}
+      </ol>
+    </section>
+
+    <section id="labels" class="axes-section">
+      <h2>Two questions every claim answers</h2>
+      <p class="sub">The atlas labels claims on two separate scales. One says how a step was obtained. The other says how strong a claim is. A chain is never rated stronger than its weakest step.</p>
+      <div class="axes">
+        <div class="axis axis-provenance">
+          <h3>How was this step obtained?</h3>
+          <p class="axis-note">Provenance, on the links of the main chain</p>
+          <ul>
+{{AXIS_PROVENANCE}}
+          </ul>
         </div>
-        <p id="stage-focus-line" class="stage-focus-line" hidden></p>
-        <div id="map-stage" class="map-stage"></div>
-        <p id="map-read" class="map-read"></p>
-      </section>
-      <div id="spine-ours" class="spine spine-ours" hidden aria-label="Stages at our dials"></div>
-      <section id="dial-dock" class="dial-dock" aria-label="Dials and controls">
-        <div class="dial-dock-head">
-          <h2 id="pg-board-title">Dials</h2>
-          <div id="pg-models" class="model-switch"></div>
-          <span class="pg-board-actions">
-            <button type="button" id="pg-free" aria-pressed="false">Free play</button>
-            <button type="button" id="pg-reset" class="pg-text-button">Reset to lock</button>
-            <button type="button" id="pg-copy" class="pg-text-button">Copy link</button>
-            <button type="button" id="pg-save" class="pg-text-button">Save run</button>
-          </span>
-        </div>
-        <p id="pg-fidelity" class="engine-line"></p>
-        <p id="pg-banner" class="pg-banner" role="status" hidden></p>
-        <div id="pg-dials" class="dial-grid"></div>
-        <p id="pg-save-note" class="quiet"></p>
-        <details id="pg-my-runs" class="pg-details">
-          <summary>My runs</summary>
-          <p class="quiet">Saved in this browser only. The address is the run.</p>
-          <ul id="pg-run-list"></ul>
-        </details>
-      </section>
-    </div>
-
-    <section id="linked-records" class="linked-row wrap" hidden aria-label="Links for the selected stage"></section>
-
-    <details id="more-views" class="more-views wrap">
-      <summary>Cosmological constant and dimensions</summary>
-      <div id="more-body"></div>
-    </details>
-
-    <section id="lattice" class="lattice-section wrap" aria-label="Universe Starter">
-      <div class="lattice-live" id="starter-view">
-        <p class="live-kicker">Live · not a promotion</p>
-        <div class="lattice-quiet">
-          <p>The lattice stays quiet until you run it. Frames come from the pinned Universe Starter. They are not the card beside them.</p>
-          <button type="button" id="run-lattice">Run the lattice</button>
+        <div class="axis axis-strength">
+          <h3>How strong is this claim?</h3>
+          <p class="axis-note">Strength, strongest first, on claims that link fields (and on a few chain links)</p>
+          <ul>
+{{AXIS_STRENGTH}}
+          </ul>
         </div>
       </div>
-      <aside id="honesty" class="honesty-strip" aria-label="Locked record">
-        <p class="lock-kicker">Locked record</p>
-        <p class="quiet">The card label loads with the index. A live verdict does not change it.</p>
-      </aside>
+      <p class="sub small">Exact definitions are on the <a href="registry.html#labels">Labels</a> page. Experiments climb their own ladder, which only the gate checker can move: CONJECTURE, REPRODUCED, DIFFERS, ROBUST, then KNOWN-MECHANISM or NOVEL-CANDIDATE.</p>
     </section>
-    <div id="pg-views" hidden></div>
+
+    <section class="ways" aria-label="Ways in">
+      <a class="way" href="lab.html"><h3>Lab</h3><p>Turn the dials of physics and watch which stages the locked rules still allow.</p></a>
+      <a class="way" href="registry.html"><h3>Registry</h3><p>Every card, link and claim, with its label and sources.</p></a>
+      <a class="way" href="fullmap.html"><h3>Full map</h3><p>All relations at once, filtered by field and by kind of link.</p></a>
+      <a class="way" href="{{REPO_URL}}"><h3>Contribute</h3><p>Checks and corrections by pull request. Agents start with <code>llms.txt</code>.</p></a>
+    </section>
   </main>
 
-  <footer class="site-footer atlas-foot">
-    <div class="wrap">
-      <p class="foot-swatches" aria-hidden="true">
-        <span class="st st-pass">PASS</span>
-        <span class="st st-weak">WEAK</span>
-        <span class="st st-open">OPEN</span>
-        <span class="st st-contested">CONTESTED</span>
-        <span class="st st-fail">FAIL</span>
-        <span class="st st-blocked">BLOCKED</span>
-        <span class="pill pill-derived">DERIVED</span>
-        <span class="pill pill-derived-under-assumption">DERIVED-UNDER-ASSUMPTION</span>
-        <span class="pill pill-imported">IMPORTED</span>
-        <span class="pill pill-assumed">ASSUMED</span>
-        <span class="pill pill-conjecture">CONJECTURE</span>
-        <span class="pill pill-contested">CONTESTED</span>
-      </p>
-      <details class="foot-coverage">
-        <summary>Coverage and engine</summary>
-        <p id="foot-note">{{FOOT_NOTE}}</p>
-      </details>
-      <p class="quiet">Status colours are the engine. Pills are honesty labels on the stored records. <a href="registry.html">Registry</a> · <a href="registry.html#labels">Labels</a> · <a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a> · <a href="{{REPO_URL}}">GitHub</a></p>
-    </div>
+  <footer class="foot wrap">
+    <span>TOE Consequences Atlas · code MIT, data CC BY 4.0 · built from commit <code>{{SOURCE_COMMIT_SHORT}}</code></span>
+    <span><a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a> · <a href="{{REPO_URL}}">GitHub</a></span>
   </footer>
-  <dialog id="drawer" class="drawer">
-    <div class="drawer-bar">
-      <h2 data-drawer-title></h2>
-      <button type="button" data-drawer-close>Close</button>
-    </div>
-    <div data-drawer-body></div>
-  </dialog>
-  <noscript><p class="wrap">This atlas needs JavaScript to move the dials. The records are still at <a href="data/index.json">data/index.json</a> and <a href="llms.txt">llms.txt</a>.</p></noscript>
-  <script type="application/json" id="boot">{{BOOT_JSON}}</script>
-  <script type="application/json" id="preview">{{PREVIEW_JSON}}</script>
-  <script type="module" src="playground.js?v={{ASSET_VERSION}}"></script>
 </body>
 </html>

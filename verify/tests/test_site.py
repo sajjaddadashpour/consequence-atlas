@@ -39,7 +39,7 @@ def test_site_build_copies_dials_and_pages(tmp_path: Path):
         "dimensions",
         "arrow",
     }
-    html = (out / "index.html").read_text(encoding="utf-8")
+    html = (out / "lab.html").read_text(encoding="utf-8")
     registry = (out / "registry.html").read_text(encoding="utf-8")
     assert "playground.js" in html
     assert 'id="browse"' in registry
@@ -97,13 +97,34 @@ def test_model_contract():
     subprocess.check_call([node, "site/check-runs.mjs"], cwd=REPO)
 
 
-def test_front_page_carries_honesty_chrome_and_does_not_rewrite_labels(tmp_path: Path):
+def test_front_door_for_humans(tmp_path: Path):
     out = tmp_path / "site"
     subprocess.check_call(
         [sys.executable, "site/build.py", "--out", str(out), "--cname", "toeatlas.si"],
         cwd=REPO,
     )
     html = (out / "index.html").read_text(encoding="utf-8")
+    assert "{{" not in html
+    assert "not externally human-refereed" in html
+    assert 'href="lab.html"' in html and 'href="fullmap.html"' in html and 'href="graph.html"' in html
+    assert "data-family-strip" in html
+    assert 'class="axis axis-provenance"' in html and 'class="axis axis-strength"' in html
+    index = json.loads((out / "data" / "index.json").read_text(encoding="utf-8"))
+    for stage in index["stages"]:
+        assert stage["id"] in html
+    assert 'location.replace("lab.html"' in html  # old shared playground links still open
+    css = (out / "home.css").read_text(encoding="utf-8")
+    assert "--mono" in css and "prefers-color-scheme: dark" in css
+    assert "fonts.googleapis.com" not in html
+
+
+def test_front_page_carries_honesty_chrome_and_does_not_rewrite_labels(tmp_path: Path):
+    out = tmp_path / "site"
+    subprocess.check_call(
+        [sys.executable, "site/build.py", "--out", str(out), "--cname", "toeatlas.si"],
+        cwd=REPO,
+    )
+    html = (out / "lab.html").read_text(encoding="utf-8")
     assert "Possible universes" in html
     assert 'id="spine"' in html
     assert "Locked evaluation, not a prediction" in html

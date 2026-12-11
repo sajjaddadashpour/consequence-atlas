@@ -128,7 +128,7 @@ def test_site_build_writes_fullmap(tmp_path):
     html = (out / "fullmap.html").read_text(encoding="utf-8")
     assert 'src="fullmap.js?v=' in html and "{{" not in html
     assert (out / "fullmap.js").is_file() and (out / "fullmap.css").is_file()
-    for page in ("index.html", "registry.html", "graph.html"):
+    for page in ("index.html", "lab.html", "registry.html", "graph.html"):
         assert 'href="fullmap.html"' in (out / page).read_text(encoding="utf-8"), page
     js = (out / "fullmap.js").read_text(encoding="utf-8")
     assert "https://" not in js and "import " not in js
