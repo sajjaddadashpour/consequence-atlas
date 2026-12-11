@@ -34,7 +34,8 @@ Only card.json + pinned engine (by sha256). Never the submitted outputs, except 
 - KNOWN-MECHANISM / NOVEL-CANDIDATE: only after ROBUST; novelty classification is reviewed, never automatic for NOVEL.
 
 ## Signature
-- Gate signs canonical JSON of {card_id, lock.hash, engine sha256, label, result, seeds, timestamp} with server key (Ed25519); public key published in repo. label_set_by = "verify" valid only with a verifying signature.
+- Gate signs canonical JSON (Ed25519) of {card_id, lock_hash, engine_sha256, label, result, seeds, n_seeds, timestamp, card_sha256, outputs_sha256, gate_code_sha256, rules_sha256, repro_rel_tol, repro_tolerance_fields, runtime, key_id, authoritative}. card_sha256 is the hash of the card without gate, label and label_set_by; outputs_sha256 is the hash of the card's outputs file. Public keys are published in verify/gate/keys/<key_id>.pub.pem.
+- Validate accepts a label above CONJECTURE only with a verifying signature from a published `gate-` key whose payload matches the card (id, label, lock, engine), has n_seeds ≥ 5, and whose card_sha256 and outputs_sha256 match the files as they stand. label_set_by = "verify" is valid only with such a signature.
 
 ## Budget guards
 - Max runtime per run and per card (declared in engine manifest); exceed -> held, not failed.

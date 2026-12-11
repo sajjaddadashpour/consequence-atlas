@@ -3,8 +3,10 @@
 Decision (Sajjad, 2026-12-11): option A, a GitHub Actions secret. The signer for A is built in this
 branch; the settings steps below are his to do, and nothing signs until they are done.
 
-Goal: the first Atlas card carrying a gate signature that agents cannot forge, so a label above
-CONJECTURE can be set by the machine, without a person checking each card.
+Goal: the first Atlas card carrying a gate signature that agents cannot forge, so the checked labels
+(REPRODUCED, DIFFERS, ROBUST) can be set by the machine without a person rechecking the numbers. The
+machine certifies "checked", never "approved": KNOWN-MECHANISM and NOVEL-CANDIDATE still need a premise
+review by a seat other than the card's author.
 
 ## What the signature has to prove
 
@@ -29,9 +31,9 @@ Whoever can change that code can make it sign anything, or print the key.
 - A workflow `gate-sign.yml` on `main`. It checks out `main` (gate code + pinned engine), installs
   the exact Node version below with `npm ci`, runs the gate on the cards in question, and signs only
   results the gate computed in that run. Card files from a PR are read as data, never run as code.
-- Phase 1: runs on a schedule and on demand, and opens a PR that adds the signed `gate` block to each
-  promoted card. Phase 2 (after the Board is happy with phase 1): signs at PR time with
-  `pull_request_target`, still reading only data from the PR.
+- It runs on a schedule and on demand, and pushes a branch that adds the signed `gate` block to each
+  promoted card, for the owner to open as a pull request. Signing at pull-request time
+  (`pull_request_target`) is left out: it is the usual way secrets leak, and would need its own review.
 - The public key goes in `verify/gate/keys/gate-YYYY-MM.pub.pem`; `validate.py` verifies every `gate`
   signature against it, and the payload binds card id, lock hash, engine sha256, label and result.
 
@@ -58,13 +60,23 @@ so a GitHub token that can edit workflows cannot reach it. More moving parts; so
 
 - The Grok seats push branches as the `sajjaddadashpour` account (repository events show their
   `biologist/...` and `physicist/...` pushes made by that account). Their token acts as the owner.
-- The `protect-main` ruleset has two rules only: no deletion and no force push. It does not require a
-  pull request and has no bypass list. So any token that acts as the owner can push straight to `main`,
-  edit `.github/workflows/`, and, as an admin, change environment settings and secrets.
+- Classic branch protection on `main` requires a pull request but 0 approvals, no status checks and no
+  code-owner review (enforce admins is on). The `protect-main` ruleset adds only no-deletion and
+  no-force-push. So a token that acts as the owner can open and merge its own pull request changing
+  `verify/gate/` or a workflow, with no review, and as an admin it can change environments and secrets.
+- Claude sessions also push and open pull requests as `sajjaddadashpour` (every PR from #77 to #85 is
+  authored by that login). So this is not only about the Grok seats: every agent that acts as the owner
+  has the owner's power. A review rule cannot help while agents and owner share one login, because the
+  author of a pull request cannot approve it.
 
-So option A is not safe until the seats have their own account. With their own account at the Write
-role they can still push branches and open pull requests, but cannot push to `main`, approve their own
-pull requests, or touch environments, secrets or rulesets (those need the admin role).
+So option A is safe only once no agent acts as an admin. Two ways to get there:
+
+- **A with separate accounts.** The Grok seats get their own GitHub account, and Claude is connected
+  through a second account too (claude.ai/connect-github while signed in to that account). Both are
+  Write collaborators: they can push branches and open pull requests, but cannot approve their own,
+  merge without the owner's approval, or touch environments, secrets or rulesets.
+- **B instead.** A small server holds the key and deploys only from a commit the owner pins by hand.
+  No GitHub token reaches it, so the shared login stops mattering for the key. About US$5 a month.
 
 ## Pin the runtime
 
@@ -87,25 +99,35 @@ possible.
   that checkout.
 - `verify/gate/attest.py` and `verify/validate.py`: any label above CONJECTURE needs a `gate` block whose
   signature verifies against `verify/gate/keys/<key_id>.pub.pem` and whose signed payload matches the
-  card (id, label, lock hash, engine hash, authoritative key). The local test key can never pass.
+  card (id, label, lock hash, engine hash, authoritative key, at least 5 seeds per arm), plus the hash of
+  the card and of its outputs file as they stand: editing either after signing breaks the signature.
+  The payload also records the gate code hash, the rules-doc hash, the 1e-9 tolerance, which fields used
+  it, and the Node version. The local test key can never pass.
+- Fail-closed: the signer exits non-zero on a key it cannot read, a key that is not Ed25519, or one that
+  does not match the committed public key, and signs nothing when the secret is absent. Trust comes from
+  the pinned public key per key_id, never from the payload's own `authoritative` flag. (The local
+  prototype's `load_or_create_private` still makes a test key on demand; it can never promote.)
 - `.github/CODEOWNERS` names Sajjad for workflows, `verify/`, `engine/` and `schema/`.
-- `engine/starter/.node-version` pins Node 22.23.5; every attestation records the runtime.
+- `engine/starter/.node-version` pins Node 24.22.1, on which the Physicist found all 98 CONJECTURE cards
+  byte-exact (0 needed the tolerance); every attestation records the runtime. `npm ci --ignore-scripts`.
 
 Remaining risk, stated plainly: the `gate` job runs the engine and its npm packages (locked by
 `package-lock.json`). A tampered package could change that run's report, and the signer would sign
 what the report says. The key itself stays out of reach of that job.
 
-## Steps for Sajjad, in order
+## Steps for Sajjad, in order (path A)
 
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
    On that account make a fine-grained token for consequence-atlas only (Contents, Pull requests and
    Issues: read and write) and put it in the Grok routines. Then, on your own account, go to
    Settings > Developer settings > Personal access tokens and delete the token they use now.
-2. **Require pull requests on main.** Settings > Rules > Rulesets > protect-main. Keep the two rules,
-   and add: Require a pull request before merging (1 approval, Require review from Code Owners) and
-   Require status checks to pass (Validate). Under Bypass list, add Repository admin, so you can
-   still merge.
+1b. **Give Claude its own GitHub account the same way.** Add a second account as a Write collaborator,
+   then at claude.ai/connect-github connect that account instead of yours.
+2. **Require a review on main.** Settings > Branches > edit the rule for `main`: Require approvals = 1,
+   tick Require review from Code Owners and Require status checks to pass (Validate), and untick
+   "Do not allow bypassing the above settings", so you, as the only admin, can still merge pull
+   requests you open yourself (like the gate's promotion branch).
 3. **Create the environment.** Settings > Environments > New environment, name `gate-signing`.
    Deployment branches and tags: Selected branches and tags, add `main`. Add the variable
    `GATE_KEY_ID` = `gate-2026`.

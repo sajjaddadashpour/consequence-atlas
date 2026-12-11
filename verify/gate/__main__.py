@@ -47,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--key", default=str(Path.home() / ".consequence-atlas/LOCAL_TEST_KEY_NOT_AUTHORITATIVE.pem"))
     ap.add_argument("--out", default="gate-out")
     a = ap.parse_args(argv)
+    if a.seeds < attest.MIN_SEEDS:
+        ap.error(f"--seeds must be at least {attest.MIN_SEEDS}: GATE_RERUN_RULES.md locks at least {attest.MIN_SEEDS} seeds per arm")
 
     cards = [p for p in find_cards(a.paths) if json.loads(p.read_text()).get("label") == a.label]
     if a.sample:
@@ -73,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     runtime = node_version()
     for r, p in zip(results, cards):
         card = json.loads(p.read_text())
-        payload = attest.payload_for(asdict(r), card, esha, ts, runtime)
+        payload = attest.payload_for(asdict(r), card, esha, ts, runtime, card_dir=p.parent)
         payload["notice"] = "LOCAL TEST SIGNATURE - NON-AUTHORITATIVE. Does not promote this card."
         atts.append(sign.sign(payload, key))
     pub = sign.load_public(sign.public_pem(key))

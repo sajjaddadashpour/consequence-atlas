@@ -45,7 +45,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip && python -m pip install -r requirements.txt
-          npm ci --prefix engine/starter
+          npm ci --ignore-scripts --prefix engine/starter
       - name: Pick cards
         id: target
         env:

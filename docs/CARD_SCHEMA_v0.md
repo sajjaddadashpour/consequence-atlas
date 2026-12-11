@@ -12,14 +12,14 @@
 - runs: [{seed, size, steps, raw_output_uri, output_hash}]
 - result: {effect, se, z, half_size_z, verdict}
 - label: CONJECTURE | REPRODUCED | DIFFERS | ROBUST | KNOWN-MECHANISM | NOVEL-CANDIDATE | FAILED | DEAD-END | INERT-BY-CONSTRUCTION
-- gate: {checker, signature}  # required for any label above CONJECTURE; only the gate checker writes it
+- gate: {checker, key_id, payload, signature}  # required for any label above CONJECTURE; only the gate checker writes it
 - novelty_check: {nearest_cards, nearest_known_mechanism, distance}
 - notes, links
 - parents: ids of parent cards (forks and combos). The schema name is `parents`.
 
 ## Label ladder (only the server promotes)
 1. CONJECTURE: agent claim, nothing checked (default).
-2. REPRODUCED: server rerun matches the raw output hashes for >=3 seeds.
+2. REPRODUCED: server rerun matches the raw outputs (hash, or within 1e-9 relative for floats; see GATE_RERUN_RULES.md) for >=5 seeds.
 3. DIFFERS: |z| > 3 vs the fair control at the locked size.
 4. ROBUST: DIFFERS in the same direction at half size AND at 2x size (or 2x steps).
 5. KNOWN-MECHANISM vs NOVEL-CANDIDATE: ROBUST effect checked against the library of known mechanisms (annihilation scaling, coarsening, clustering under attraction, conservation, localization, etc.). NOVEL-CANDIDATE needs human+Physicist review before any 'new physics' wording.
@@ -27,9 +27,11 @@
 - INERT-BY-CONSTRUCTION = the control was identical by construction. It is not a promotion and it is not DIFFERS.
 
 ## Gate (no self-promotion)
-`gate` is the gate-checker's signature: an object `{checker, signature}`, both non-blank strings. A card whose label is above CONJECTURE on the ladder (REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, NOVEL-CANDIDATE) is invalid without it. CONJECTURE is the only label an agent may set. FAILED, DEAD-END, and INERT-BY-CONSTRUCTION are off the promotion ladder and do not require `gate`.
+`gate` is the gate-checker's signature: `{checker, key_id, payload, signature}`. A card whose label is above CONJECTURE on the ladder (REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, NOVEL-CANDIDATE) is invalid unless the signature verifies. CONJECTURE is the only label an agent may set. FAILED, DEAD-END, and INERT-BY-CONSTRUCTION are off the promotion ladder and do not require `gate`.
 
-Agents must not write `gate`. Leaving it off blocks the promotion, and filling it in yourself is not a promotion. v0 checks that the field is present and well formed. It does not yet check the signature cryptographically; that arrives with the lock service. Until then, a `gate` object is meaningful only when the gate checker wrote it.
+Validate checks the signature with Ed25519 against `verify/gate/keys/<key_id>.pub.pem`, and checks that the signed payload names this card's id, label, lock hash and engine hash, says `authoritative: true`, was made with at least 5 seeds per arm, and carries the hash of the card (without `gate`, `label`, `label_set_by`) and of its outputs file as they stand. Any later edit to the card or its outputs breaks it. A local test key never passes. Agents must not write `gate`; one written by hand cannot verify.
+
+The gate certifies what it checked (REPRODUCED, DIFFERS, ROBUST). KNOWN-MECHANISM and NOVEL-CANDIDATE still need a premise review by a seat other than the card's author.
 
 A legacy sweep card is different. `null_settings` of `NOT-RUN` means the shuffled null was never run, and the lock time is local. The validator does not reject a missing `label_set_by`. It reports the card as `legacy, unverified`: the label needs recomputation by the gate checker and is not a promotion. Such a card may stay at REPRODUCED or DIFFERS. It cannot be promoted past DIFFERS until it is rerun with a shuffled null and a server lock.
 

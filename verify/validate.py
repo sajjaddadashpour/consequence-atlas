@@ -156,13 +156,15 @@ def repo_root() -> Path:
 
 
 _GATE_KEYS_DIR: Path = attest.KEYS_DIR
+_GATE_ROOT: Path = attest.ROOT
 
 
 def validate_root(root: Path) -> Report:
     """Validate one atlas root. Fixture trees reuse this repo's schema/."""
     root = root.resolve()
-    global _GATE_KEYS_DIR
+    global _GATE_KEYS_DIR, _GATE_ROOT
     _GATE_KEYS_DIR = root / "verify" / "gate" / "keys"  # public keys that gate signatures must verify against
+    _GATE_ROOT = root
     report = Report()
     try:
         validators = load_validators(schema_dir_for(root))
@@ -1006,7 +1008,7 @@ def _gate_rule(doc: LoadedDocument) -> tuple[list[Issue], list[Issue]]:
     has_gate = doc.document.get("gate") is not None
     if label not in ABOVE_CONJECTURE and not has_gate:
         return [], []
-    problems = attest.verify_gate_block(doc.document, _GATE_KEYS_DIR)
+    problems = attest.verify_gate_block(doc.document, _GATE_KEYS_DIR, (_GATE_ROOT / doc.path).parent)
     if not problems:
         return [], []
     if label in ABOVE_CONJECTURE:

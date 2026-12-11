@@ -9,7 +9,7 @@ from verify.gate import apply_gate, attest, sign, sign_report
 CARD = {"id": "c.syn", "label": "CONJECTURE", "lock": {"hash": "sha256:aa"}, "rules": {"code_hash": "sha256:ee"}}
 RESULT = {"card_id": "c.syn", "label": "DIFFERS", "status": "ok", "measure": "x", "full": {"z": 9}, "half": {"z": 7},
           "null_full": {"z": 0.1}, "null_half": {"z": 0.2}, "null_full_confirm": None, "null_half_confirm": None,
-          "null_confirmed": None, "q": 0.0, "repro_matched": 25, "repro_checked": 25, "repro_tolerance": 0, "seeds": {"test:full": [1]}}
+          "null_confirmed": None, "q": 0.0, "repro_matched": 25, "repro_checked": 25, "repro_tolerance": 0, "seeds": {"test:full": [1, 2, 3, 4, 5], "control:full": [6, 7, 8, 9, 10]}}
 
 
 @pytest.fixture()
@@ -44,6 +44,41 @@ def test_tampered_payload_fails(keyed):
     card, _ = _signed_card(k)
     card["gate"]["payload"]["result"]["q"] = 0.5
     assert any("does not verify" in e for e in attest.verify_gate_block(card, kd))
+
+
+def test_card_edit_after_signing_fails(keyed):
+    k, kd = keyed
+    card, _ = _signed_card(k)
+    card["notes"] = "edited after the gate signed"
+    assert any("card changed" in e for e in attest.verify_gate_block(card, kd))
+
+
+def test_outputs_edit_after_signing_fails(tmp_path, keyed):
+    k, kd = keyed
+    (tmp_path / "outputs.json").write_text('{"test": [1]}')
+    base = {**CARD, "runs": [{"seed": 1, "output_uri": "outputs.json#/test/0", "output_hash": "x"}]}
+    att = sign.sign(attest.payload_for(RESULT, base, "sha256:ee", "t", card_dir=tmp_path), k, key_id="gate-test")
+    card = {**base, "label": "DIFFERS", "label_set_by": "verify", "gate": attest.gate_block(att)}
+    assert att["payload"]["outputs_sha256"].startswith("sha256:")
+    assert attest.verify_gate_block(card, kd, tmp_path) == []
+    (tmp_path / "outputs.json").write_text('{"test": [2]}')
+    assert any("outputs file changed" in e for e in attest.verify_gate_block(card, kd, tmp_path))
+
+
+def test_too_few_seeds_fails(keyed):
+    k, kd = keyed
+    few = {**RESULT, "seeds": {"test:full": [1, 2, 3]}}
+    att = sign.sign(attest.payload_for(few, CARD, "sha256:ee", "t"), k, key_id="gate-test")
+    card = {**CARD, "label": "DIFFERS", "gate": attest.gate_block(att)}
+    assert any("fewer than 5 seeds" in e for e in attest.verify_gate_block(card, kd))
+
+
+def test_payload_records_rules_and_tolerance(keyed):
+    k, _ = keyed
+    _, att = _signed_card(k)
+    p = att["payload"]
+    assert p["repro_rel_tol"] == 1e-9 and p["n_seeds"] == 5 and p["gate_code_sha256"].startswith("sha256:")
+    assert p["rules_sha256"].startswith("sha256:") and p["repro_tolerance_fields"] == []
 
 
 def test_other_key_fails(keyed):

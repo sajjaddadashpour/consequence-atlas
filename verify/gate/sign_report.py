@@ -48,7 +48,11 @@ def main(argv: list[str] | None = None) -> int:
     if not attest.KEY_ID_RE.match(key_id):
         print(f"{a.key_id_env} must look like 'gate-<name>'.", file=sys.stderr)
         return 2
-    key = serialization.load_pem_private_key(pem.encode(), password=None)
+    try:
+        key = serialization.load_pem_private_key(pem.encode(), password=None)
+    except (ValueError, TypeError) as exc:
+        print(f"{a.key_env} is not a readable PEM private key: {type(exc).__name__}", file=sys.stderr)
+        return 2
     if not isinstance(key, Ed25519PrivateKey):
         print("The signing key is not Ed25519.", file=sys.stderr)
         return 2
@@ -75,7 +79,10 @@ def main(argv: list[str] | None = None) -> int:
         card = json.loads(p.read_text())
         if card.get("rules", {}).get("code_hash") != esha:
             continue
-        att = sign.sign(attest.payload_for(r, card, esha, ts, report.get("runtime")), key, key_id=key_id)
+        if min((len(v) for v in r.get("seeds", {}).values()), default=0) < attest.MIN_SEEDS:
+            print(f"skip {r['card_id']}: fewer than {attest.MIN_SEEDS} seeds per arm", file=sys.stderr)
+            continue
+        att = sign.sign(attest.payload_for(r, card, esha, ts, report.get("runtime"), card_dir=p.parent), key, key_id=key_id)
         atts.append(att)
     Path(a.out).write_text(json.dumps(atts, indent=1, allow_nan=False))
     print(json.dumps({"signed": len(atts), "key_id": key_id}))

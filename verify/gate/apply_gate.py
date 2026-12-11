@@ -28,7 +28,7 @@ def apply(atts: list[dict], keys_dir: Path = attest.KEYS_DIR, finder=find_card) 
         new["label"] = att["payload"]["label"]
         new["label_set_by"] = "verify"
         new["gate"] = attest.gate_block(att)
-        errs = attest.verify_gate_block(new, keys_dir)
+        errs = attest.verify_gate_block(new, keys_dir, p.parent)
         if errs:
             print(f"skip {card.get('id')}: {'; '.join(errs)}", file=sys.stderr)
             continue
