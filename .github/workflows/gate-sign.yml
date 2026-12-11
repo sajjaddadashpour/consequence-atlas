@@ -1,0 +1,140 @@
+name: Gate sign
+
+# Reruns CONJECTURE cards with the gate checker and signs the cards it promotes with the
+# authoritative key, then opens a pull request that changes only those cards' label and gate block.
+# The key lives in the "gate-signing" environment's secret GATE_SIGNING_KEY. That environment is
+# limited to the main branch, so a run from any other branch never sees the key. The key is
+# exposed to one step only, in the "sign" job, which runs no engine code and no npm packages.
+# Nothing here merges: the owner reviews and merges the promotion pull request.
+# Setup steps for the owner: docs/proposals/GATE_SIGNING_KEY.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      card:
+        description: "One card folder to check, e.g. cards/starter/.../c.v3o.051.cooling-clumps.sf-attract (blank = every CONJECTURE card)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-sign
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      only: ${{ steps.target.outputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/starter/.node-version
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+          npm ci --prefix engine/starter
+      - name: Pick cards
+        id: target
+        env:
+          CARD: ${{ inputs.card }}
+        run: |
+          if [ -z "$CARD" ]; then
+            echo "paths=cards" >> "$GITHUB_OUTPUT"; echo "only=" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$CARD" | grep -Eq '^cards/[A-Za-z0-9._/-]+$' && ! printf '%s' "$CARD" | grep -q '\.\.' && [ -f "$CARD/card.json" ]; then
+            echo "paths=$CARD" >> "$GITHUB_OUTPUT"; echo "only=$(basename "$CARD")" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not a card folder: $CARD" >&2; exit 1
+          fi
+      - name: Run the gate (no key here)
+        env:
+          PATHS: ${{ steps.target.outputs.paths }}
+        run: python3 -m verify.gate "$PATHS" --label CONJECTURE --out gate-out --key "$RUNNER_TEMP/local-test.pem"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-report
+          path: |
+            gate-out/report.json
+            gate-out/labels.tsv
+          if-no-files-found: error
+
+  sign:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: gate-signing
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-report
+          path: gate-out
+      - name: Sign promoted cards
+        env:
+          GATE_SIGNING_KEY: ${{ secrets.GATE_SIGNING_KEY }}
+          GATE_KEY_ID: ${{ vars.GATE_KEY_ID }}
+          ONLY: ${{ needs.gate.outputs.only }}
+        run: python3 -m verify.gate.sign_report --report gate-out/report.json --out attestations.json ${ONLY:+--only "$ONLY"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attestations
+          path: attestations.json
+          if-no-files-found: error
+
+  propose:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: attestations
+      - name: Write labels and gate blocks
+        run: python3 -m verify.gate.apply_gate attestations.json
+      - name: Push a branch for the owner to review
+        # Only a branch: the repository setting that lets Actions open pull requests also lets
+        # them approve pull requests, which would defeat the required review on main.
+        env:
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet; then echo "Nothing promoted." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          branch="gate/sign-$RUN_ID"
+          git config user.name "gate-checker"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -qam "gate: signed promotions from run $RUN_ID"
+          git push -u origin "$branch"
+          {
+            echo "Signed promotions are on branch \`$branch\`:"
+            git diff --stat HEAD~1 HEAD
+            echo
+            echo "Open a pull request: https://github.com/$REPO/compare/main...$branch"
+          } >> "$GITHUB_STEP_SUMMARY"

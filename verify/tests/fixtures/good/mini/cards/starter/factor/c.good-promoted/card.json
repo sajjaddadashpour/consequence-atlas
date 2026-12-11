@@ -37,7 +37,22 @@
     "c.good-0001"
   ],
   "gate": {
-    "checker": "verify",
-    "signature": "fixture"
-  }
+    "checker": "verify (fixture)",
+    "key_id": "gate-fixture",
+    "payload": {
+      "card_id": "c.good-promoted",
+      "lock_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "engine_sha256": null,
+      "label": "DIFFERS",
+      "result": {
+        "note": "fixture, not a result"
+      },
+      "seeds": {},
+      "timestamp": "2026-12-11T00:00:00Z",
+      "key_id": "gate-fixture",
+      "authoritative": true
+    },
+    "signature": "jxSbGQVeGhKNA+kZdBoHeRoUpcMC3kqPnxsYf0QYuz/SqnzG+oMTE4SK3dkeIcpa7Yo7/85AL/whn5lLRRhgBg=="
+  },
+  "label_set_by": "verify"
 }

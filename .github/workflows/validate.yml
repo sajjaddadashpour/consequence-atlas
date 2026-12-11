@@ -3,6 +3,8 @@ name: Validate
 on:
   push:
   pull_request:
+  # Lets the owner run it on a pull request that GitHub Actions opened (those start no runs by themselves).
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -1,0 +1,55 @@
+{
+  "id": "c.good-promoted",
+  "schema_version": "0.1.0",
+  "author": "fixture",
+  "engine": {
+    "name": "starter",
+    "version": "0.0.0"
+  },
+  "rules": {
+    "settings": "fixture"
+  },
+  "start": {
+    "kind": "fixture"
+  },
+  "hypothesis": {
+    "measure": "fixture",
+    "direction": "greater",
+    "sizes": [
+      8,
+      16
+    ],
+    "n_seeds": 5
+  },
+  "control": {
+    "changed_factor": "factor",
+    "settings": "fixture-control",
+    "null_settings": "fixture-null",
+    "budget_matched": true
+  },
+  "lock": {
+    "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "server_timestamp": "2026-11-14T19:00:00Z"
+  },
+  "label": "REPRODUCED",
+  "notes": "Fixture card for the validator. Not a result.",
+  "gate": {
+    "checker": "verify (fixture)",
+    "key_id": "gate-fixture",
+    "payload": {
+      "card_id": "c.good-promoted",
+      "lock_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "engine_sha256": null,
+      "label": "DIFFERS",
+      "result": {
+        "note": "fixture, not a result"
+      },
+      "seeds": {},
+      "timestamp": "2026-12-11T00:00:00Z",
+      "key_id": "gate-fixture",
+      "authoritative": true
+    },
+    "signature": "jxSbGQVeGhKNA+kZdBoHeRoUpcMC3kqPnxsYf0QYuz/SqnzG+oMTE4SK3dkeIcpa7Yo7/85AL/whn5lLRRhgBg=="
+  },
+  "label_set_by": "verify"
+}

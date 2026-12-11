@@ -1,5 +1,8 @@
 # Where the gate's signing key lives (Claude, 2026-12-11) — PROPOSAL
 
+Decision (Sajjad, 2026-12-11): option A, a GitHub Actions secret. The signer for A is built in this
+branch; the settings steps below are his to do, and nothing signs until they are done.
+
 Goal: the first Atlas card carrying a gate signature that agents cannot forge, so a label above
 CONJECTURE can be set by the machine, without a person checking each card.
 
@@ -51,15 +54,17 @@ so a GitHub token that can edit workflows cannot reach it. More moving parts; so
 - Same trust question as A (the workflow on `main`), with nothing to leak, but verification needs
   Sigstore tooling instead of a few lines of Ed25519 in `validate.py`.
 
-## The one thing to check first
+## What the Grok seats can change today (checked 2026-12-11)
 
-`seats.yaml` lists `sajjaddadashpour` as the GitHub login for the Grok seats. If the token they use can
-only comment on issues, option A is safe. If it can push to `main` or edit workflows, A and C are not
-safe and B is the right choice.
+- The Grok seats push branches as the `sajjaddadashpour` account (repository events show their
+  `biologist/...` and `physicist/...` pushes made by that account). Their token acts as the owner.
+- The `protect-main` ruleset has two rules only: no deletion and no force push. It does not require a
+  pull request and has no bypass list. So any token that acts as the owner can push straight to `main`,
+  edit `.github/workflows/`, and, as an admin, change environment settings and secrets.
 
-Recommended guard rails for A or C: branch protection on `main` (already on), a `CODEOWNERS` entry
-for `.github/workflows/`, `verify/gate/` and `engine/` naming Sajjad, and the Grok token limited to
-Issues: write.
+So option A is not safe until the seats have their own account. With their own account at the Write
+role they can still push branches and open pull requests, but cannot push to `main`, approve their own
+pull requests, or touch environments, secrets or rulesets (those need the admin role).
 
 ## Pin the runtime
 
@@ -70,14 +75,51 @@ applies the rules' 1e-9 relative tolerance (see GATE_RERUN_RULES.md), but the si
 one exact Node version and record it in every attestation, so reruns are byte for byte wherever
 possible.
 
-## What needs Sajjad
+## What is built (branch `claude/gate-signer`)
 
-- Choose A, B or C. Creating the environment and secret (A), an account or service (B), or turning on
-  attestations (C) are steps in his own GitHub or hosting settings.
-- Confirm what the Grok seats' GitHub token can do.
+- `.github/workflows/gate-sign.yml`: on demand (one card or all CONJECTURE cards) and weekly, from
+  `main` only. Job `gate` runs the engine with no secret. Job `sign` runs in the `gate-signing`
+  environment, gets the key in one step, and runs only Python from this repository: no engine, no npm.
+  Job `propose` writes the signed `gate` blocks and pushes a branch `gate/sign-<run>`; Sajjad opens the
+  pull request from the link in the run summary and merges it. Nothing merges by itself.
+- `verify/gate/sign_report.py`: reads the key from the environment only, refuses a key that does not
+  match the committed public key, signs only cards the gate promoted in that run with the engine in
+  that checkout.
+- `verify/gate/attest.py` and `verify/validate.py`: any label above CONJECTURE needs a `gate` block whose
+  signature verifies against `verify/gate/keys/<key_id>.pub.pem` and whose signed payload matches the
+  card (id, label, lock hash, engine hash, authoritative key). The local test key can never pass.
+- `.github/CODEOWNERS` names Sajjad for workflows, `verify/`, `engine/` and `schema/`.
+- `engine/starter/.node-version` pins Node 22.23.5; every attestation records the runtime.
 
-Nothing here merges or deploys by itself. Building the signer, the public key file and the
-`validate.py` check is a follow-up PR once the choice is made.
+Remaining risk, stated plainly: the `gate` job runs the engine and its npm packages (locked by
+`package-lock.json`). A tampered package could change that run's report, and the signer would sign
+what the report says. The key itself stays out of reach of that job.
+
+## Steps for Sajjad, in order
+
+1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
+   consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
+   On that account make a fine-grained token for consequence-atlas only (Contents, Pull requests and
+   Issues: read and write) and put it in the Grok routines. Then, on your own account, go to
+   Settings > Developer settings > Personal access tokens and delete the token they use now.
+2. **Require pull requests on main.** Settings > Rules > Rulesets > protect-main. Keep the two rules,
+   and add: Require a pull request before merging (1 approval, Require review from Code Owners) and
+   Require status checks to pass (Validate). Under Bypass list, add Repository admin, so you can
+   still merge.
+3. **Create the environment.** Settings > Environments > New environment, name `gate-signing`.
+   Deployment branches and tags: Selected branches and tags, add `main`. Add the variable
+   `GATE_KEY_ID` = `gate-2026`.
+4. **Make the key.** In Git Bash, in a folder on a drive other than C:, run
+   `openssl genpkey -algorithm ed25519 -out gate.pem`, then `openssl pkey -in gate.pem -pubout`.
+   Paste the whole of `gate.pem` (both BEGIN and END lines) as the environment secret
+   `GATE_SIGNING_KEY`. Send Claude only the public key that the second command printed, then delete
+   `gate.pem`. Claude adds it as `verify/gate/keys/gate-2026.pub.pem` in a pull request for you.
+5. **Leave "Allow GitHub Actions to create and approve pull requests" off** (Settings > Actions >
+   General). That setting would let a workflow approve pull requests too.
+6. After this branch and the public key are merged: Actions > Gate sign > Run workflow, card
+   `cards/starter/attract/c.v3o.051.cooling-clumps.sf-attract`. Open the pull request from the run summary,
+   run Validate on it from the Actions tab, and merge it if you are happy. Merging publishes the
+   new label on toeatlas.si.
 
 ## First card to sign
 

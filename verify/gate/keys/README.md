@@ -1,0 +1,14 @@
+# Gate public keys
+
+Each file here is the public half of a key the gate checker signs with: `<key_id>.pub.pem`,
+where `key_id` looks like `gate-<name>` (for example `gate-2026`). Validate accepts a label
+above CONJECTURE only when the card's `gate` block carries a signature that verifies against
+one of these files and whose signed payload matches the card (id, label, lock hash, engine hash).
+
+The private half never enters this repository. It is the `GATE_SIGNING_KEY` secret of the
+`gate-signing` environment, which only runs on main (see `.github/workflows/gate-sign.yml`
+and `docs/proposals/GATE_SIGNING_KEY.md`).
+
+Adding or replacing a file here changes who can promote cards, so it is an owner decision.
+To retire a key, delete its file: every card it signed then fails Validate until it is re-signed.
+The local test key (`local-test-key-NOT-AUTHORITATIVE`) never matches the `gate-` pattern.

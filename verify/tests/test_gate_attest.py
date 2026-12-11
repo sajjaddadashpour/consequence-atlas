@@ -1,0 +1,107 @@
+"""Authoritative gate attestations: signing a report, writing the gate block, verifying it."""
+import json
+from pathlib import Path
+
+import pytest
+
+from verify.gate import apply_gate, attest, sign, sign_report
+
+CARD = {"id": "c.syn", "label": "CONJECTURE", "lock": {"hash": "sha256:aa"}, "rules": {"code_hash": "sha256:ee"}}
+RESULT = {"card_id": "c.syn", "label": "DIFFERS", "status": "ok", "measure": "x", "full": {"z": 9}, "half": {"z": 7},
+          "null_full": {"z": 0.1}, "null_half": {"z": 0.2}, "null_full_confirm": None, "null_half_confirm": None,
+          "null_confirmed": None, "q": 0.0, "repro_matched": 25, "repro_checked": 25, "repro_tolerance": 0, "seeds": {"test:full": [1]}}
+
+
+@pytest.fixture()
+def keyed(tmp_path):
+    k = sign.new_key()
+    kd = tmp_path / "keys"
+    kd.mkdir()
+    (kd / "gate-test.pub.pem").write_bytes(sign.public_pem(k))
+    return k, kd
+
+
+def _signed_card(k, label="DIFFERS", key_id="gate-test"):
+    att = sign.sign(attest.payload_for(RESULT, CARD, "sha256:ee", "2026-12-11T00:00:00Z", "node v22"), k, key_id=key_id)
+    return {**CARD, "label": label, "label_set_by": "verify", "gate": attest.gate_block(att)}, att
+
+
+def test_gate_block_verifies(keyed):
+    k, kd = keyed
+    card, att = _signed_card(k)
+    assert att["payload"]["authoritative"] is True and att["payload"]["runtime"] == "node v22"
+    assert attest.verify_gate_block(card, kd) == []
+
+
+def test_label_raised_without_resigning_fails(keyed):
+    k, kd = keyed
+    card, _ = _signed_card(k, label="ROBUST")
+    assert any("label" in e for e in attest.verify_gate_block(card, kd))
+
+
+def test_tampered_payload_fails(keyed):
+    k, kd = keyed
+    card, _ = _signed_card(k)
+    card["gate"]["payload"]["result"]["q"] = 0.5
+    assert any("does not verify" in e for e in attest.verify_gate_block(card, kd))
+
+
+def test_other_key_fails(keyed):
+    _, kd = keyed
+    card, _ = _signed_card(sign.new_key())
+    assert any("does not verify" in e for e in attest.verify_gate_block(card, kd))
+
+
+def test_local_and_unknown_keys_never_promote(keyed):
+    k, kd = keyed
+    local, _ = _signed_card(k, key_id="local-test-key-NOT-AUTHORITATIVE")
+    assert any("key_id" in e for e in attest.verify_gate_block(local, kd))
+    unknown, _ = _signed_card(k, key_id="gate-unpublished")
+    assert any("no public key" in e for e in attest.verify_gate_block(unknown, kd))
+
+
+def test_blank_or_missing_gate_fails(keyed):
+    _, kd = keyed
+    assert attest.verify_gate_block({**CARD, "label": "DIFFERS"}, kd)
+    assert attest.verify_gate_block({**CARD, "label": "DIFFERS", "gate": {"checker": "verify", "signature": "x"}}, kd)
+
+
+def test_sign_report_reads_key_from_env_only(tmp_path, monkeypatch, keyed):
+    k, kd = keyed
+    monkeypatch.setattr(attest, "KEYS_DIR", kd)
+    cp = tmp_path / "c.syn" / "card.json"
+    cp.parent.mkdir()
+    cp.write_text(json.dumps({**CARD, "rules": {"code_hash": "sha256:ee"}}, indent=2))
+    monkeypatch.setattr(sign_report, "find_card", lambda cid: cp if cid == "c.syn" else None)
+    monkeypatch.setattr(sign_report, "engine_sha", lambda: "sha256:ee")
+    rep = tmp_path / "report.json"
+    rows = [RESULT, {**RESULT, "card_id": "c.held", "status": "HELD", "label": "CONJECTURE"}]
+    rep.write_text(json.dumps({"engine_sha256": "sha256:ee", "runtime": "node v22", "results": rows}))
+    out = tmp_path / "att.json"
+    # no key in the environment: nothing signed, exit 0
+    monkeypatch.delenv("GATE_SIGNING_KEY", raising=False)
+    assert sign_report.main(["--report", str(rep), "--out", str(out)]) == 0
+    assert json.loads(out.read_text()) == []
+    from cryptography.hazmat.primitives import serialization
+    pem = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    monkeypatch.setenv("GATE_SIGNING_KEY", pem)
+    monkeypatch.setenv("GATE_KEY_ID", "gate-test")
+    assert sign_report.main(["--report", str(rep), "--out", str(out)]) == 0
+    atts = json.loads(out.read_text())
+    assert [a["payload"]["card_id"] for a in atts] == ["c.syn"]  # the HELD card is not signed
+    # a key that does not match the committed public key is refused
+    monkeypatch.setenv("GATE_SIGNING_KEY", sign.new_key().private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                                           serialization.NoEncryption()).decode())
+    assert sign_report.main(["--report", str(rep), "--out", str(out)]) == 2
+    # apply writes label, label_set_by and a gate block that verifies; card format kept
+    changed = apply_gate.apply(atts, keys_dir=kd, finder=lambda cid: cp if cid == "c.syn" else None)
+    assert changed == ["c.syn"]
+    card = json.loads(cp.read_text())
+    assert card["label"] == "DIFFERS" and card["label_set_by"] == "verify" and attest.verify_gate_block(card, kd) == []
+    assert cp.read_text().startswith('{\n  "id"')
+
+
+def test_published_keys_are_ed25519():
+    for p in Path(attest.KEYS_DIR).glob("*.pub.pem"):
+        assert attest.KEY_ID_RE.match(p.name[: -len(".pub.pem")]), p.name
+        sign.load_public(p.read_bytes())
