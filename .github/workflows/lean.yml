@@ -1,0 +1,32 @@
+name: Lean rules
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Lean rule set and checker (core Lean, no Mathlib)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+          use-mathlib-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt -r requirements-dev.txt
+      - name: Axiom audit (only propext, Classical.choice, Quot.sound)
+        working-directory: lean
+        run: lake env lean Audit.lean
+      - name: Lean rules agree with verify.weakest_link on the real cards
+        run: python3 -m pytest -q verify/tests/test_lean_rules.py

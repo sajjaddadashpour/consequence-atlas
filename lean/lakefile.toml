@@ -1,0 +1,14 @@
+name = "atlasrules"
+version = "0.1.0"
+defaultTargets = ["AtlasRules", "atlas-check"]
+
+# Core Lean only, no Mathlib: the whole project builds in seconds, needs no download beyond the
+# toolchain, and every imported fact a derivation needs is a visible hypothesis (see DESIGN.md).
+
+[[lean_lib]]
+name = "AtlasRules"
+
+[[lean_exe]]
+name = "atlas-check"
+root = "Main"
+supportInterpreter = true
