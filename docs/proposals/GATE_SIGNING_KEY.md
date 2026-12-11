@@ -152,7 +152,7 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    Paste the whole of `gate.pem` (both BEGIN and END lines) as the environment secret
    `GATE_SIGNING_KEY`. Send Claude only the public key that the second command printed, then delete
    `gate.pem`. Without Git Bash, Windows' built-in OpenSSH works too: in PowerShell, in a folder on a
-   drive other than C:, run `ssh-keygen -t ed25519 -N '""' -C gate-2026 -f gate`. Paste the whole of
+   drive other than C:, run `ssh-keygen -t ed25519 -C gate-2026 -f gate` and press Enter twice at the passphrase prompts (no passphrase). Paste the whole of
    `gate` (the OPENSSH PRIVATE KEY block) as the secret, send Claude the one line in `gate.pub`, then
    delete both files. The signer reads either format; Claude converts the public line to PEM. Claude adds it as `verify/gate/keys/gate-2026.pub.pem` in a pull request through the Board.
 4b. **Approve that key's fingerprint.** Claude sends you one line starting `sha256:`. Put it in
