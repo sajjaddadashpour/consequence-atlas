@@ -1,0 +1,27 @@
+QUOTE PRESENCE
+  cut7_3644: True
+  low_3162: True
+  high_482: True
+  fig4_3161: True
+  rv_1498: True
+  rv_1194: True
+  rv_304: True
+  ref_38: True
+
+P1 cut7 == low+high: 3644 3644 PASS
+P2 fig2 caption uses 3644 (see quote cut7 / fig caption): True
+  caption snippet present: True
+P3 fig4 low 3161 table low 3162 diff 1 FAIL (off by 1)
+P4 rv 1498 quoted 1498 PASS
+P5 reference 21+26 = 47 with DR4 38 PASS
+P6 abstract more-than-3600 vs 3644: PASS
+   |3162-3200|/3200 = 0.0119  (<0.02 PASS)
+   |482-500|/500 = 0.0360  (<0.05 PASS)
+P7 300/21 = 14.2857  in [5,20] PASS
+P8 log-flat expected = 9.283135  in [8.5,10.0] PASS
+   Poisson P(0) = 9.297918e-05  < 1e-3 PASS
+   paper 'expect a few' (<=5) reproduced: False
+   paper 'at most a few percent' (<=5%) reproduced: True
+   P8 wording verdict: KILLED as worded
+P9 linear-in-mass expected = 3.600000  in [3.0,4.2] PASS
+   Poisson P(0) = 0.027324  in [0.015,0.05] PASS
