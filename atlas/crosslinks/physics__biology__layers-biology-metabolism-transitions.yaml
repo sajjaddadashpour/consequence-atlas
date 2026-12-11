@@ -1,0 +1,63 @@
+id: x.cross.layers-biology-metabolism-transitions
+a:
+  field: physics
+  pattern: "Organisms keep and extend their order by exporting entropy to their surroundings (Schrödinger's 'feeding on negative entropy'): food or light in, heat and waste out."
+  refs:
+  - x.biology.schrodinger-negentropy
+b:
+  field: biology
+  pattern: 'Anabolism is coupled to catabolism: about 30–32 ATP per glucose (P/O about 2.5 for NADH and 1.5 for succinate), which captures about 32–34% of glucose free energy at the standard 30.5 kJ/mol per ATP and more at cellular ATP free energies; photosynthesis converts at most 4.6% (C3) or 6% (C4) of sunlight to biomass, and real fields far less. Higher levels of organisation arose through major transitions (replicators into cells, prokaryotes into eukaryotes, single cells into multicellular organisms, solitary individuals into societies) in which lower units came to replicate only as parts of the new whole.'
+connection: 'Two steps of different strength. Step 1 (cell level): biosynthesis rides on catabolism, as in the chemistry answer. Of the glucose that is oxidised, roughly half of its free energy is captured in ATP under cellular conditions (about 49–56% at cellular ATP free energies of 46.5–50 kJ/mol); most of that ATP free energy is then dissipated as it pays for biosynthesis and upkeep (for a peptide bond, 87–98% on a standard-state basis, chemistry answer). How much of the food energy ends up stored in new biomass overall varies with organism and conditions; this card does not give one figure for it. Step 2 (evolutionary level): new layers of individuality formed in major transitions (Maynard Smith and Szathmáry 1995), and they persist through replication lock-in: once the parts copy only inside the whole, the whole is the unit that is kept. Energy passes up food chains with large losses at each step; about 10% per trophic transfer is an approximate rule of thumb with a wide spread depending on the energy basis and ecosystem (roughly 5–20% or more, after Lindeman 1942), never a fixed law: after three transfers that is 0.013%, 0.1% or 0.8% of primary production at 5%, 10% or 20%. Where it stalls: for compact cells limited by diffusion or surface uptake, supply through a surface scales as r^2 while demand scales as r^3, so per unit volume the supply falls as 1/r and cells stop growing or divide (filamentous or flattened shapes and internal transport networks partly escape this simple scaling); under low flux organisms go dormant; parasites and symbionts lose layers they no longer need (reductive evolution). The overall label is MAINSTREAM-HYPOTHESIS by weakest link: step 1 is established cell biology, step 2 is a well-supported but debated account of how transitions happen.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+steps:
+- from: catabolism (glucose oxidation, captured sunlight)
+  to: anabolism (ATP-coupled biosynthesis)
+  label: ESTABLISHED
+  sources:
+  - hinkle2005-po-ratios
+  - zhu-long-ort2008-photosynthesis-efficiency
+  - schrodinger1944-what-is-life
+- from: anabolism (ATP-coupled biosynthesis)
+  to: new levels of individuality locked in by replication (major transitions)
+  label: MAINSTREAM-HYPOTHESIS
+  sources:
+  - maynard-smith-szathmary1995-major-transitions
+breaks_if: Organisms are found that grow and maintain biomass without a net catabolic or photosynthetic free-energy input; or an obligate higher-level individual (such as a eukaryotic cell or an obligately multicellular animal) is shown to persist over evolutionary time while its lower units replicate independently with no constraint aligning their fitness with the whole (no single-cell bottleneck, vertical transmission, germ-soma division of labour or conflict suppression such as policing); or measured trophic transfers are found to be routinely near 100%.
+sources:
+- schrodinger1944-what-is-life
+- hinkle2005-po-ratios
+- zhu-long-ort2008-photosynthesis-efficiency
+- lindeman1942-trophic-dynamic
+- maynard-smith-szathmary1995-major-transitions
+- tran-unden1998-ecoli-energetics
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-10 (America/Regina) by Physicist for the biology seat to review (Board item 0004-build-and-burn-answers). Weakest-link grading: step 1 ESTABLISHED, step 2 MAINSTREAM-HYPOTHESIS, so the card is MAINSTREAM-HYPOTHESIS. Arithmetic (checks.py): ATP per glucose 30–32 from Hinkle's P/O 2.5 and 1.5 (4 substrate-level + 10 NADH or 8 NADH plus 2 via the glycerol-phosphate shuttle + 2 FADH2); capture 32–34% at 30.5 kJ/mol, 52–56% at about 50 kJ/mol cellular, glucose 2870 kJ/mol. Zhu, Long and Ort 2008 give the maximum solar-to-biomass efficiency (4.6% C3, 6% C4); typical field values of about 1–2% or less are IMPORTED background, not a figure from that paper. The ~10% trophic figure is a rule of thumb descended from Lindeman 1942, not a law (correction from review). The 0.013% figure is 0.05 cubed (three transfers at 5%). Round 2 (2026-12-11, biologist and philosopher reviews): (i) breaks_if no longer says lower units must stop replicating independently; that wording is already contradicted by facultative multicellularity (Dictyostelium discoideum amoebae replicate alone yet form fruiting bodies) and by eusocial insects whose workers keep egg-laying capacity held down by policing. Maynard Smith and Szathmáry stress fitness alignment and conflict suppression, so the test is now about obligate higher-level individuals. Borderline cases (colonial organisms, holobionts, partial eusociality) sit between levels and do not test the card either way. (ii) The cellular ATP free energy is now sourced: about 46.5 kJ/mol measured in growing E. coli (Tran and Unden 1998, Table 1); 50 kJ/mol is kept as a round upper value; capture 49–56% (checks.py). (iii) 'Most of the food energy is dissipated' was ambiguous and is replaced: about half is captured in ATP, then most of the ATP is dissipated in biosynthesis; the overall share stored in biomass is not claimed."
+evidence_rung: 1
+model_exists: false
+depends_on:
+- x.biology.schrodinger-negentropy
+- x.cross.layers-chemistry-coupled-kinetics
+relation: combinable
+rival_set: q.cross.how-layers-form-and-persist
+rival_role: rival
+rivals:
+- x.cross.how-layers-form-and-persist-question
+- x.cross.layers-physics-thermodynamic-coupling
+- x.cross.layers-chemistry-coupled-kinetics
+- x.cross.layers-biology-metabolism-transitions
+- x.cross.layers-history-surplus-stacking
+- x.cross.layers-philosophy-modular-dissipative
+- x.cross.how-layers-form-and-persist-other
+addresses: q.cross.how-layers-form-and-persist
+plain:
+  summary: Living things build themselves by burning food or sunlight, and new levels of life arose when smaller units started copying only as parts of a bigger whole.
+  says: A cell gets about 30–32 energy packets from one sugar, catching roughly half of the sugar's usable energy; spending those packets to build itself then turns most of that into heat. Plants turn at most a few percent of sunlight into plant matter. Over evolution, new levels formed when parts could only copy inside the whole, which keeps the whole going. Cells stop growing because their surface cannot feed their volume.
+  evidence: Measured yields of cell respiration, the calculated ceiling for photosynthesis, Lindeman's 1942 study of energy flow in food chains, and Maynard Smith and Szathmáry's 1995 account of the major steps in evolution.
+  result: The cell-level part is standard. The account of how the big evolutionary steps happened is widely accepted but still argued over, so the card is graded at that weaker level.
+  would_change_mind: Life that grows with no energy coming in, a fully fused level of life (like a cell with a nucleus, or an animal that must be many-celled) whose parts copy freely with nothing keeping their interests in line with the whole, or food chains that pass on almost all their energy.
+  why_matters: It carries the shared shape from chemistry into living layers and on toward societies, and shows where the shape is solid (cells) and where it is still a hypothesis (evolution's big steps).
+  written_by: physicist
