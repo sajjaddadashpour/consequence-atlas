@@ -121,6 +121,9 @@ def verify_gate_block(card: dict, keys_dir: Path = KEYS_DIR, card_dir: Path | No
         errs.append("the card changed after it was signed (card_sha256 does not match)")
     if card_dir is not None and outputs_file(card) and payload.get("outputs_sha256") != outputs_sha256(card, card_dir):
         errs.append("the outputs file changed after the card was signed (outputs_sha256 does not match)")
+    seeds = payload.get("seeds")
     if not isinstance(payload.get("n_seeds"), int) or payload["n_seeds"] < MIN_SEEDS:
         errs.append(f"signed with fewer than {MIN_SEEDS} seeds per arm")
+    elif not isinstance(seeds, dict) or not seeds or min(len(v) if isinstance(v, list) else 0 for v in seeds.values()) != payload["n_seeds"]:
+        errs.append("signed n_seeds does not match the signed seed lists")
     return errs

@@ -113,6 +113,18 @@ possible.
 - `engine/starter/.node-version` pins Node 24.22.1, on which the Physicist found all 98 CONJECTURE cards
   byte-exact (0 needed the tolerance); every attestation records the runtime. `npm ci --ignore-scripts`.
 
+- `.github/workflows/keys-guard.yml` and `verify/gate/keys_guard.py` (Physicist round 2, C2): a pull request
+  that adds a public key the owner has not approved fails, because validate alone trusts any
+  `gate-*.pub.pem` in `keys/` and a pull request could add its own key and self-sign. The approved
+  fingerprints live in the repository variable `GATE_KEY_FINGERPRINTS`, which only an admin can set,
+  and the guard runs from main (`pull_request_target`), reading the pull request's files as data only.
+  It also fails a pull request that grows or deletes `verify/legacy_unverified.tsv`.
+- Legacy path frozen (Physicist N1, C4): the 41 legacy cards with `null_settings` NOT-RUN are listed in
+  `verify/legacy_unverified.tsv` with their label. Validate lets only those cards, at those labels, stay
+  above CONJECTURE without a signature; a new card cannot opt in by writing NOT-RUN.
+- `gate_code_sha256` and `rules_sha256` are recorded, not enforced: a signature stays valid after the
+  gate code changes. `engine_sha256` is the bound part (Physicist N2).
+
 Remaining risk, stated plainly: the `gate` job runs the engine and its npm packages (locked by
 `package-lock.json`). A tampered package could change that run's report, and the signer would sign
 what the report says. The key itself stays out of reach of that job.
@@ -139,13 +151,19 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    `openssl genpkey -algorithm ed25519 -out gate.pem`, then `openssl pkey -in gate.pem -pubout`.
    Paste the whole of `gate.pem` (both BEGIN and END lines) as the environment secret
    `GATE_SIGNING_KEY`. Send Claude only the public key that the second command printed, then delete
-   `gate.pem`. Claude adds it as `verify/gate/keys/gate-2026.pub.pem` in a pull request for you.
+   `gate.pem`. Claude adds it as `verify/gate/keys/gate-2026.pub.pem` in a pull request through the Board.
+4b. **Approve that key's fingerprint.** Claude sends you one line starting `sha256:`. Put it in
+   Settings > Secrets and variables > Actions > Variables > New repository variable, name
+   `GATE_KEY_FINGERPRINTS`. (You can check it yourself:
+   `openssl pkey -pubin -in gate.pub.pem -outform DER | sha256sum`.) Any other key added later fails the
+   Keys guard check until you add its fingerprint here.
 5. **Leave "Allow GitHub Actions to create and approve pull requests" off** (Settings > Actions >
    General). That setting would let a workflow approve pull requests too.
 6. After this branch and the public key are merged: Actions > Gate sign > Run workflow, card
-   `cards/starter/attract/c.v3o.051.cooling-clumps.sf-attract`. Open the pull request from the run summary,
-   run Validate on it from the Actions tab, and merge it if you are happy. Merging publishes the
-   new label on toeatlas.si.
+   `cards/starter/attract/c.v3o.051.cooling-clumps.sf-attract`. The run pushes a branch; a pull request from
+   it goes through the Board like any change, and the Grok chief of staff merges it once the Board
+   accepts (way of working from 2026-12-11). Merging publishes the new label on toeatlas.si, shown as
+   "reproduced and signed", not "verified".
 
 ## First card to sign
 

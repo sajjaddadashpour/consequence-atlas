@@ -9,6 +9,8 @@ The private half never enters this repository. It is the `GATE_SIGNING_KEY` secr
 `gate-signing` environment, which only runs on main (see `.github/workflows/gate-sign.yml`
 and `docs/proposals/GATE_SIGNING_KEY.md`).
 
-Adding or replacing a file here changes who can promote cards, so it is an owner decision.
+Adding or replacing a file here changes who can promote cards, so it is an owner decision. The Keys guard
+check fails any pull request whose files here are not listed by fingerprint in the repository variable
+`GATE_KEY_FINGERPRINTS`, which only the owner sets.
 To retire a key, delete its file: every card it signed then fails Validate until it is re-signed.
 The local test key (`local-test-key-NOT-AUTHORITATIVE`) never matches the `gate-` pattern.

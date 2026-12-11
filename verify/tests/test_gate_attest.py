@@ -140,3 +140,46 @@ def test_published_keys_are_ed25519():
     for p in Path(attest.KEYS_DIR).glob("*.pub.pem"):
         assert attest.KEY_ID_RE.match(p.name[: -len(".pub.pem")]), p.name
         sign.load_public(p.read_bytes())
+
+
+def test_n_seeds_must_match_seed_lists(keyed):
+    k, kd = keyed
+    att = sign.sign({**attest.payload_for(RESULT, CARD, "sha256:ee", "t"), "seeds": {"test:full": [1]}}, k, key_id="gate-test")
+    card = {**CARD, "label": "DIFFERS", "gate": attest.gate_block(att)}
+    assert any("does not match the signed seed lists" in e for e in attest.verify_gate_block(card, kd))
+
+
+def _git(repo, *args):
+    import subprocess
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_keys_guard(tmp_path, monkeypatch):
+    from verify.gate import keys_guard
+    repo = tmp_path / "r"
+    (repo / "verify/gate/keys").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@t"), _git(repo, "config", "user.name", "t")
+    good, bad = sign.new_key(), sign.new_key()
+    (repo / "verify/gate/keys/gate-2026.pub.pem").write_bytes(sign.public_pem(good))
+    (repo / "verify/legacy_unverified.tsv").write_text("# x\nc.a\tREPRODUCED\nc.b\tREPRODUCED\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "base")
+    base = _git(repo, "rev-parse", "HEAD")
+    monkeypatch.chdir(repo)
+    ok_fp = keys_guard.fingerprint(sign.public_pem(good))
+    assert keys_guard.check(base, base, {ok_fp}) == []
+    assert keys_guard.check(base, base, set())  # key not approved
+    # a dropped-in key fails; shrinking the legacy list is fine, growing it is not
+    (repo / "verify/gate/keys/gate-attacker.pub.pem").write_bytes(sign.public_pem(bad))
+    (repo / "verify/legacy_unverified.tsv").write_text("c.a\tREPRODUCED\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "drop")
+    head = _git(repo, "rev-parse", "HEAD")
+    probs = keys_guard.check(base, head, {ok_fp})
+    assert len(probs) == 1 and "gate-attacker" in probs[0]
+    (repo / "verify/legacy_unverified.tsv").write_text("c.a\tREPRODUCED\nc.new\tDIFFERS\n")
+    (repo / "verify/gate/keys/gate-attacker.pub.pem").unlink()
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "grow")
+    assert any("may only shrink" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), {ok_fp}))
+    (repo / "verify/legacy_unverified.tsv").unlink()
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "delete")
+    assert any("deleted" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), {ok_fp}))

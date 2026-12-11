@@ -38,13 +38,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", nargs="*", default=[], help="sign only these card ids")
     ap.add_argument("--key-env", default="GATE_SIGNING_KEY")
     ap.add_argument("--key-id-env", default="GATE_KEY_ID")
+    ap.add_argument("--require-key", action="store_true", help="exit 1 instead of 0 when the key is not set (CI)")
     a = ap.parse_args(argv)
 
     pem, key_id = os.environ.get(a.key_env, ""), os.environ.get(a.key_id_env, "").strip()
     if not pem.strip() or not key_id:
         print(f"{a.key_env} or {a.key_id_env} is not set: nothing signed.")
         Path(a.out).write_text("[]")
-        return 0
+        return 1 if a.require_key else 0
     if not attest.KEY_ID_RE.match(key_id):
         print(f"{a.key_id_env} must look like 'gate-<name>'.", file=sys.stderr)
         return 2
@@ -63,8 +64,8 @@ def main(argv: list[str] | None = None) -> int:
 
     report = json.loads(Path(a.report).read_text())
     esha = engine_sha()
-    if report.get("engine_sha256") not in (None, esha):
-        print("Report was made with a different engine; refusing to sign.", file=sys.stderr)
+    if report.get("engine_sha256") != esha:
+        print("Report has no engine hash or was made with a different engine; refusing to sign.", file=sys.stderr)
         return 2
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     atts = []
