@@ -16,7 +16,12 @@ Which references count as dependencies:
     on them),
   - refs also listed in ``rivals`` (competing answers) or ``illustrates`` (examples).
 
-This module only reports. Enforcement in CI over ``depends_on`` is step 2 of the work order.
+This module only reports. Typed ``depends_on`` is enforced by ``python3 -m verify`` (and so in CI):
+a crosslink stronger than a crosslink or attempt it depends on, or a ``depends_on`` cycle, is an
+error there. Legacy untyped refs stay report-only until each field types them.
+
+A question's answers are its rival-set members with rival_role=rival plus every standalone crosslink
+(no rival_set) whose ``addresses`` names it.
 """
 
 from __future__ import annotations
@@ -26,10 +31,9 @@ import json
 import sys
 from pathlib import Path
 
-from verify.validate import repo_root, validate_root
+from verify.validate import STRENGTH, STRENGTH_RANK, repo_root, validate_root
 
-STRENGTH = ["ANALOGY-ONLY", "CONJECTURE", "MAINSTREAM-HYPOTHESIS", "ESTABLISHED"]
-RANK = {label: i for i, label in enumerate(STRENGTH)}
+RANK = STRENGTH_RANK
 EVIDENCE_BACKED = {"ESTABLISHED", "MAINSTREAM-HYPOTHESIS"}
 
 
@@ -80,12 +84,23 @@ def analyse(root: Path) -> dict:
     questions = []
     for q in (d for d in docs if d.kind == "question"):
         qid = q.document["id"]
-        members = [d.document for d in crosslinks if d.document.get("rival_set") == qid]
-        rivals = [m for m in members if m.get("rival_role") == "rival"]
+        rivals = answers_for(qid, [d.document for d in crosslinks])
         questions.append({"id": qid, "asks": q.document.get("asks"), "statement": q.document.get("statement"),
                           "status": question_status(rivals), "answers": len(rivals)})
     return {"flags": flags, "hub_refs_skipped": hub_skipped, "cross_axis_refs": cross_axis,
             "typed_cards": typed, "questions": sorted(questions, key=lambda x: x["id"])}
+
+
+def answers_for(qid: str, crosslinks: list[dict]) -> list[dict]:
+    """Rival-set members with rival_role=rival, plus standalone cards that address the question."""
+    out = []
+    for doc in crosslinks:
+        if doc.get("rival_set") == qid:
+            if doc.get("rival_role") == "rival":
+                out.append(doc)
+        elif doc.get("rival_set") is None and doc.get("addresses") == qid:
+            out.append(doc)
+    return out
 
 
 def question_status(rivals: list[dict]) -> str:

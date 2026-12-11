@@ -4,10 +4,16 @@
 PYTHON ?= python3
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: validate test bundle site stages
+.PHONY: validate test bundle site stages sources sources-online
 
 validate:
 	cd "$(ROOT)" && $(PYTHON) -m verify && $(PYTHON) -m verify.gen_stages --check
+
+sources:
+	cd "$(ROOT)" && $(PYTHON) -m verify.sources_resolve
+
+sources-online:
+	cd "$(ROOT)" && $(PYTHON) -m verify.sources_resolve --online
 
 stages:
 	cd "$(ROOT)" && $(PYTHON) -m verify.gen_stages

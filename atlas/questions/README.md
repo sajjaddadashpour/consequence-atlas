@@ -24,9 +24,14 @@ never lift an answer to a `how` question.
 | `rivals` | competing answers to the same question | no |
 | `illustrates` (each with `breaks_if`) | an example of a pattern found elsewhere | no, and never cited as support |
 
+`python3 -m verify` enforces `depends_on`: a card stronger than a crosslink or attempt it depends
+on fails validation, and so does a `depends_on` cycle. Targets on another axis (atlas links,
+experiment cards) are not compared. A question with no rival set can be answered by standalone
+cards that set `addresses`; its `card` and `other` must then be among those cards.
+
 Legacy cards still use untyped `a.refs` / `b.refs`; the report treats them as dependencies except
-for question cards, rivals and illustrations. Moving them to `depends_on` / `illustrates` is
-per-card work for each field.
+for question cards, rivals and illustrations, and does not fail on them. Moving them to
+`depends_on` / `illustrates` is per-card work for each field.
 
 ## Adding a question
 

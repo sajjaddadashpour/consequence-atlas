@@ -19,5 +19,9 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt -r requirements-dev.txt
       - name: Validate
         run: make validate
+      - name: Weakest-link report (typed depends_on is enforced by Validate)
+        run: python3 -m verify.weakest_link
+      - name: Source identifiers (offline)
+        run: make sources
       - name: Test
         run: make test
