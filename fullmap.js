@@ -8,6 +8,13 @@ const FIELD_COLORS = [
   "#e0b15a", "#7eb4e0", "#8fd18b", "#e08ab8", "#b39ee0", "#6fbfa3",
   "#e07a72", "#c4c878", "#f0c36a", "#c4937a", "#9fb7c9", "#d9a3e0", "#a3d9c6", "#e0cf9f",
 ];
+// Fixed colours per field, so a colour never shifts when a new field arrives. mathematics gets its own
+// neutral tone: before this, list order gave it #c4c878, the same colour as the DERIVED-UNDER-ASSUMPTION label.
+const FIELD_FIXED = {
+  biology: "#8fd18b", chain: "#e0b15a", chemistry: "#6fbfa3", climate: "#7eb4e0", computing: "#b39ee0",
+  economics: "#c4937a", history: "#e07a72", mathematics: "#f2f2ee", neuroscience: "#d9a3e0", philosophy: "#9fb7c9",
+  physics: "#f0c36a", prr: "#a3d9c6", religion: "#e0cf9f",
+};
 const KILLED = new Set(["KILLED", "FAILED", "DEAD-END"]);
 
 const boot = (() => {
@@ -85,7 +92,7 @@ async function load() {
   if (doc.format !== "consequence-atlas-fullmap") throw new Error("data/fullmap.json is not a full map");
   state.doc = doc;
   const fields = [...new Set(doc.nodes.map((n) => n.field))].sort();
-  fields.forEach((f, i) => state.fieldColor.set(f, FIELD_COLORS[i % FIELD_COLORS.length]));
+  fields.forEach((f, i) => state.fieldColor.set(f, FIELD_FIXED[f] || FIELD_COLORS[Math.floor(hash(String(f)) * FIELD_COLORS.length)]));
   fields.forEach((f, i) => {
     const a = (i / fields.length) * Math.PI * 2;
     state.anchors.set(f, { x: Math.cos(a) * 520, y: Math.sin(a) * 520 });
