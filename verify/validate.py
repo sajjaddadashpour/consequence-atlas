@@ -1021,10 +1021,14 @@ def _gate_rule(doc: LoadedDocument) -> tuple[list[Issue], list[Issue]]:
     label = doc.document.get("label")
     allow = _legacy_allowlist(_GATE_ROOT)
     if (_legacy_unverified(doc.document) and label in ABOVE_CONJECTURE and allow is not None
-            and (doc.document.get("id"), label) not in allow and doc.document.get("gate") is None):
+            and (doc.document.get("id"), label) not in allow):
+        problems = attest.verify_gate_block(doc.document, _GATE_KEYS_DIR, (_GATE_ROOT / doc.path).parent)
+        if not problems:
+            return [], []
         return [Issue(doc.path, f"label {label!r} with control.null_settings NOT-RUN is not in verify/legacy_unverified.tsv: "
-                                "the legacy path is frozen, so a new or raised card needs a gate signature. Agents cannot self-promote.")], []
-    if _legacy_unverified(doc.document) and doc.document.get("gate") is None:
+                                "the legacy path is frozen, so a new or raised card needs a gate signature that verifies "
+                                f"({'; '.join(problems)}). Agents cannot self-promote.")], []
+    if _legacy_unverified(doc.document):
         warning = Issue(doc.path, _legacy_message(label))
         if label in PAST_DIFFERS:
             return [Issue(doc.path, _past_differs_message(label))], [warning]
