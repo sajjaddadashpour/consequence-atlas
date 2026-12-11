@@ -19,5 +19,27 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt -r requirements-dev.txt
       - name: Validate
         run: make validate
+      - name: Weakest-link report (typed depends_on is enforced by Validate; uncapped cross-axis refs counted)
+        run: python3 -m verify.weakest_link
+      - name: Source identifiers (offline)
+        run: make sources
       - name: Test
         run: make test
+
+  sources-changed:
+    # Looks up only the identifiers this PR adds or changes. Fails only when a registry answers that
+    # the id does not exist; a timeout or a blocked registry never fails the PR.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Sources changed in this PR (online, strict)
+        run: python3 -m verify.sources_resolve --online --strict --changed-since "origin/${{ github.base_ref }}"

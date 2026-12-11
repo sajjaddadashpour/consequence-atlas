@@ -341,7 +341,7 @@
       "items": {
         "$ref": "#/$defs/id"
       },
-      "description": "Atlas ids this claim needs in order to hold. The only link kind that passes weakness upward: this card's label must be no stronger than any crosslink it depends on (checked by verify.weakest_link). Use illustrates for examples and rivals for competing answers."
+      "description": "Atlas ids this claim needs in order to hold. The only link kind that passes weakness upward: this card's label must be no stronger than any crosslink or attempt it depends on, and an atlas link labelled CONJECTURE, DERIVED-UNDER-ASSUMPTION, CONTESTED or ASSUMED, or a CONJECTURE experiment card, caps it at CONJECTURE (see atlas/questions/README.md), and depends_on edges must not form a cycle (both enforced by python3 -m verify). Use illustrates for examples and rivals for competing answers."
     },
     "illustrates": {
       "type": "array",

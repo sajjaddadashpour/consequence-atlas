@@ -24,9 +24,30 @@ never lift an answer to a `how` question.
 | `rivals` | competing answers to the same question | no |
 | `illustrates` (each with `breaks_if`) | an example of a pattern found elsewhere | no, and never cited as support |
 
+`python3 -m verify` enforces `depends_on`: a card stronger than a crosslink or attempt it depends
+on fails validation, and so does a `depends_on` cycle. Targets on another axis are mapped onto the
+strength axis where their label says how sure they are:
+
+| target | label | effect on the card that depends on it |
+| --- | --- | --- |
+| atlas link | CONJECTURE, DERIVED-UNDER-ASSUMPTION, CONTESTED, ASSUMED | caps it at CONJECTURE (error if stronger) |
+| atlas link | DERIVED, IMPORTED | no cap (these say where a link comes from, not how strong it is) |
+| experiment card | CONJECTURE | caps it at CONJECTURE (error if stronger) |
+| experiment card | FAILED, DEAD-END, INERT-BY-CONSTRUCTION | warning: a failed run cannot support a positive claim |
+| experiment card | REPRODUCED | no cap (a toy reproduction shows a mechanism; it is not a strength) |
+| stage, source, dial, other kinds | any | no cap |
+
+The uncapped rows are the one escape hatch left. `python3 -m verify.weakest_link` (run in CI after
+Validate) prints how many uncapped cross-axis refs there are, so the number stays visible.
+
+A question with no rival set can be answered by standalone cards that set `addresses`; its `card`
+and `other` must then be among those cards. A standalone card may not address a question that has a
+rival set: it would change the question's status without the rival-set checks, so it must join the
+set instead (validation error).
+
 Legacy cards still use untyped `a.refs` / `b.refs`; the report treats them as dependencies except
-for question cards, rivals and illustrations. Moving them to `depends_on` / `illustrates` is
-per-card work for each field.
+for question cards, rivals and illustrations, and does not fail on them. Moving them to
+`depends_on` / `illustrates` is per-card work for each field.
 
 ## Adding a question
 

@@ -5,9 +5,12 @@
 
 Rule: a crosslink's label must be no stronger than the label of any strength-axis record it
 depends on. Strength axis (strongest first): ESTABLISHED > MAINSTREAM-HYPOTHESIS > CONJECTURE >
-ANALOGY-ONLY, used by crosslinks and attempts. Atlas links use a different axis (provenance:
-DERIVED, IMPORTED, ...) and experiment cards use the promotion ladder, so references to those are
-not compared; they are counted as cross-axis.
+ANALOGY-ONLY, used by crosslinks and attempts. Targets on another axis are mapped by
+``verify.validate.dependency_cap``: an atlas link labelled CONJECTURE, DERIVED-UNDER-ASSUMPTION,
+CONTESTED or ASSUMED, and a CONJECTURE experiment card, cap at CONJECTURE; a FAILED, DEAD-END or
+INERT-BY-CONSTRUCTION card is reported as a dead dependency; DERIVED / IMPORTED links, REPRODUCED
+cards and other kinds set no cap and are counted as uncapped cross-axis refs (the one escape hatch
+left, printed so its size stays visible in CI).
 
 Which references count as dependencies:
 - ``depends_on`` when the card has it (typed, from 2026-12-10 on);
@@ -16,7 +19,12 @@ Which references count as dependencies:
     on them),
   - refs also listed in ``rivals`` (competing answers) or ``illustrates`` (examples).
 
-This module only reports. Enforcement in CI over ``depends_on`` is step 2 of the work order.
+This module only reports. Typed ``depends_on`` is enforced by ``python3 -m verify`` (and so in CI):
+a crosslink stronger than a crosslink or attempt it depends on, or a ``depends_on`` cycle, is an
+error there. Legacy untyped refs stay report-only until each field types them.
+
+A question's answers are its rival-set members with rival_role=rival plus every standalone crosslink
+(no rival_set) whose ``addresses`` names it.
 """
 
 from __future__ import annotations
@@ -26,10 +34,9 @@ import json
 import sys
 from pathlib import Path
 
-from verify.validate import repo_root, validate_root
+from verify.validate import STRENGTH, STRENGTH_RANK, dependency_cap, repo_root, validate_root
 
-STRENGTH = ["ANALOGY-ONLY", "CONJECTURE", "MAINSTREAM-HYPOTHESIS", "ESTABLISHED"]
-RANK = {label: i for i, label in enumerate(STRENGTH)}
+RANK = STRENGTH_RANK
 EVIDENCE_BACKED = {"ESTABLISHED", "MAINSTREAM-HYPOTHESIS"}
 
 
@@ -48,7 +55,7 @@ def analyse(root: Path) -> dict:
     by_id = {d.document["id"]: d for d in docs}
     crosslinks = [d for d in docs if d.kind == "crosslink" and not d.path.startswith("examples/")]
 
-    flags, hub_skipped, cross_axis, typed = [], 0, 0, 0
+    flags, dead, hub_skipped, cross_axis, capped, typed = [], [], 0, 0, 0, 0
     for d in crosslinks:
         doc = d.document
         label = doc.get("label")
@@ -70,22 +77,41 @@ def analyse(root: Path) -> dict:
             if target is None:
                 continue
             t_label = target.document.get("label")
-            if target.kind not in ("crosslink", "attempt") or t_label not in RANK:
+            mode, cap = dependency_cap(target.kind, t_label)
+            is_typed = isinstance(doc.get("depends_on"), list)
+            if mode == "none":
                 cross_axis += 1
                 continue
-            if RANK[label] > RANK[t_label]:
+            if mode == "dead":
+                dead.append({"card": doc["id"], "label": label, "depends_on": ref, "its_label": t_label,
+                             "typed": is_typed, "path": d.path})
+                continue
+            if target.kind not in ("crosslink", "attempt"):
+                capped += 1
+            if RANK[label] > RANK[cap]:
                 flags.append({"card": doc["id"], "label": label, "depends_on": ref, "its_label": t_label,
-                              "typed": isinstance(doc.get("depends_on"), list), "path": d.path})
+                              "cap": cap, "typed": is_typed, "path": d.path})
 
     questions = []
     for q in (d for d in docs if d.kind == "question"):
         qid = q.document["id"]
-        members = [d.document for d in crosslinks if d.document.get("rival_set") == qid]
-        rivals = [m for m in members if m.get("rival_role") == "rival"]
+        rivals = answers_for(qid, [d.document for d in crosslinks])
         questions.append({"id": qid, "asks": q.document.get("asks"), "statement": q.document.get("statement"),
                           "status": question_status(rivals), "answers": len(rivals)})
-    return {"flags": flags, "hub_refs_skipped": hub_skipped, "cross_axis_refs": cross_axis,
-            "typed_cards": typed, "questions": sorted(questions, key=lambda x: x["id"])}
+    return {"flags": flags, "dead_dependencies": dead, "hub_refs_skipped": hub_skipped,
+            "cross_axis_refs": cross_axis, "cross_axis_capped": capped, "typed_cards": typed, "questions": sorted(questions, key=lambda x: x["id"])}
+
+
+def answers_for(qid: str, crosslinks: list[dict]) -> list[dict]:
+    """Rival-set members with rival_role=rival, plus standalone cards that address the question."""
+    out = []
+    for doc in crosslinks:
+        if doc.get("rival_set") == qid:
+            if doc.get("rival_role") == "rival":
+                out.append(doc)
+        elif doc.get("rival_set") is None and doc.get("addresses") == qid:
+            out.append(doc)
+    return out
 
 
 def question_status(rivals: list[dict]) -> str:
@@ -109,10 +135,16 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
     print(f"question-hub refs skipped (addresses, not dependencies): {result['hub_refs_skipped']}")
-    print(f"cross-axis refs not compared (atlas links, experiment cards): {result['cross_axis_refs']}")
+    print(f"cross-axis refs capped (unsure atlas links, CONJECTURE cards): {result['cross_axis_capped']}")
+    print(f"cross-axis refs uncapped (DERIVED/IMPORTED links, REPRODUCED cards, other kinds): {result['cross_axis_refs']}")
     print(f"cards with typed depends_on: {result['typed_cards']}")
     print(f"weakest-link flags: {len(result['flags'])}")
     for f in result["flags"]:
+        kind = "typed" if f["typed"] else "untyped refs"
+        cap = "" if f["cap"] == f["its_label"] else f", caps at {f['cap']}"
+        print(f"  {f['card']} ({f['label']}) -> {f['depends_on']} ({f['its_label']}{cap}) [{kind}] {f['path']}")
+    print(f"dependencies on failed / dead-end / inert cards: {len(result['dead_dependencies'])}")
+    for f in result["dead_dependencies"]:
         kind = "typed" if f["typed"] else "untyped refs"
         print(f"  {f['card']} ({f['label']}) -> {f['depends_on']} ({f['its_label']}) [{kind}] {f['path']}")
     counts: dict[str, int] = {}

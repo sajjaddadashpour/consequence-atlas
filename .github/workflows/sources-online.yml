@@ -1,0 +1,59 @@
+name: Sources online
+
+# Asks doi.org, arXiv, Open Library and each url: whether every source identifier still resolves.
+# Fails (and opens an issue) only on a definite "missing": the registry answered that the id does
+# not exist. "unknown" (slow, blocked, rate limited, a book Open Library does not hold) never fails.
+# Identifiers added in a pull request are checked in that PR by Validate ("Sources changed in this
+# PR"); this weekly run catches identifiers that stop resolving later.
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Restore cache of ok results
+        uses: actions/cache@v4
+        with:
+          path: .cache/sources-online.json
+          key: sources-online-${{ github.run_id }}
+          restore-keys: sources-online-
+      - name: Resolve every identifier (strict)
+        run: |
+          mkdir -p dist
+          set -o pipefail
+          python3 -m verify.sources_resolve --online --strict --cache .cache/sources-online.json | tee dist/sources-online.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sources-online
+          path: dist/sources-online.txt
+      - name: Open an issue for missing identifiers
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The weekly source check found identifiers that the registry says do not exist."
+            echo
+            echo '```'
+            grep -E '^  missing:|^online:' dist/sources-online.txt || true
+            echo '```'
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > dist/issue.md
+          gh issue create --repo "${{ github.repository }}" --title "Sources online: missing identifiers ($(date -u +%F))" --body-file dist/issue.md
