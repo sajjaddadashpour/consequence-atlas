@@ -148,6 +148,23 @@ what the report says. The key itself stays out of reach of that job.
 
 Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1b and 2.
 
+**Before the first Gate sign run (preconditions, Physicist 0041 C-1 and 0043 B1).** Nothing is signed
+until all three hold:
+- (i) PR 85 (signer), this keys guard and the `gate-2026` public key (PR 90) are accepted by the Board
+  and merged on main, and `GATE_KEY_FINGERPRINTS` is set (4b, 4c);
+- (ii) `keys-guard` and `validate` have each run once on main and are required status checks on main
+  (step 4d, an owner step done before the first run, not after);
+- (iii) every change under `verify/gate/keys/` and `.github/` goes through a Board item with at least one
+  reviewer other than its author who reads that diff by hand. Code-owner review (step 2) stays optional,
+  per the owner's decision above; this hand review stands in for it.
+
+The owner made the key and created the `gate-signing` environment and secret on 2026-12-11, before
+these held. That is safe because the secret can only be used by a workflow running on main in that
+environment, and until (i) holds nothing on main can sign with it: main has no Gate sign workflow; PR
+85 alone reads only PKCS#8 keys and has no `gate-2026` public key to match, so it exits before signing;
+with PR 85 and this guard but not PR 90, the public key is missing; and with all three but no
+`GATE_KEY_FINGERPRINTS`, the key check before signing fails. Do not run Gate sign until (ii) holds too.
+
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
    On that account make a fine-grained token for consequence-atlas only (Contents, Pull requests and
@@ -177,7 +194,7 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    Keys guard check until you add its fingerprint here.
 4c. **Order matters.** Set `GATE_KEY_FINGERPRINTS` (4b) before the public-key pull request merges.
    With the variable unset, the first key on main fails Validate, Gate sign and the Pages publish.
-4d. **Make the checks required (after this branch is on main).** Settings > Branches > edit the rule
+4d. **Make the checks required (after this branch is on main, before the first Gate sign run).** Settings > Branches > edit the rule
    for `main`: tick Require status checks to pass, and add `keys-guard` and `validate`. A check can
    be added only after it has run once on the repository. Until then a red check warns but does not
    block a merge (Physicist 0041 D1); the key check on main above still holds either way.

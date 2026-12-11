@@ -9,7 +9,8 @@ Runs from the base branch's code (pull_request_target) and reads the pull reques
     GATE_KEY_FINGERPRINTS (a repository variable only an admin can set; sha256 of the DER public key);
   - verify/legacy_unverified.tsv in the head adds or changes a row, or is deleted;
   - anything under verify/ is a symlink or submodule, or verify/gate/keys/ holds a file that is not
-    README.md or a well-formed gate-<name>.pub.pem (names are read NUL-separated, never quoted).
+    README.md or a well-formed gate-<name>.pub.pem (names are read NUL-separated, never quoted);
+  - any tracked .pyc, .pyo or __pycache__/ path anywhere in the tree (Mathematician 0041 F1).
 A validator in the pull request itself cannot protect these files, because the same pull request could
 change the validator; this check runs code the pull request cannot change.
 """
@@ -56,6 +57,9 @@ def structure_problems(head: str) -> list[str]:
     for mode, name in entries(head, "verify/", True):
         if mode in BAD_MODES:
             problems.append(f"{name!r}: mode {mode} (symlink or submodule) is not allowed under verify/")
+    for _, name in entries(head, ".", True):
+        if name.endswith((".pyc", ".pyo")) or "__pycache__/" in name:
+            problems.append(f"{name!r}: compiled Python is not allowed in the repository (it can run code the diff does not show)")
     return problems
 
 
