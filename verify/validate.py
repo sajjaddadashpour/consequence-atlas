@@ -32,6 +32,15 @@ Rules enforced here, on top of JSON Schema:
   source id that exists in sources/ with verified: true. A link with
   support=analogy must be labelled ANALOGY-ONLY with claim=pattern. Every cited
   id must exist in sources/.
+- Questions live in atlas/questions/<q-id>.yaml (schema/question.schema.json). A
+  question carries no label. Its id must be a rival_set used by at least one
+  crosslink; ``card`` must be that set's rival_role=question crosslink and
+  ``other`` its rival_role=other crosslink; ``relation`` must match the set. A
+  rival set without a question file is a warning until its field migrates it.
+- Typed links on crosslinks: ``depends_on`` (passes weakness), ``illustrates``
+  (examples, each with breaks_if) and ``addresses`` (a question id). Every id
+  must resolve; ``addresses`` must equal ``rival_set`` when both are given; one
+  id may not be both a dependency and an illustration.
 - Crosslink ``steps`` must chain (steps[i].to == steps[i+1].from). Under
   claim=cause every step needs support=mechanism (a step without support
   inherits the link's) and a verified source.
@@ -188,6 +197,7 @@ def load_validators(schema_dir: Path) -> dict[str, Draft202012Validator]:
         "seed": "seed.schema.json",
         "crosslink": "crosslink.schema.json",
         "attempt": "attempt.schema.json",
+        "question": "question.schema.json",
     }
     return {
         kind: Draft202012Validator(schemas[filename], registry=registry, format_checker=checker)
@@ -249,6 +259,9 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
     issues.extend(rival_issues)
     warnings.extend(rival_warnings)
     warnings.extend(_plain_warnings(documents))
+    q_issues, q_warnings = _question_rules(documents)
+    issues.extend(q_issues)
+    warnings.extend(q_warnings)
     known_atlas_ids = {
         doc.document["id"]
         for doc in documents
@@ -419,6 +432,72 @@ def _rival_set_rules(crosslinks: list[LoadedDocument]) -> tuple[list[Issue], lis
             warnings.append(Issue(doc.path, message + " (legacy; migrate it)"))
         else:
             issues.append(Issue(doc.path, message))
+    return issues, warnings
+
+
+def _question_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issue]]:
+    """Questions are hubs with no label; typed links on crosslinks must resolve."""
+    issues: list[Issue] = []
+    warnings: list[Issue] = []
+    crosslinks = [d for d in documents if d.kind == "crosslink" and isinstance(d.document.get("id"), str)]
+    questions = [d for d in documents if d.kind == "question" and isinstance(d.document.get("id"), str)]
+    by_id = {d.document["id"]: d for d in crosslinks}
+    sets: dict[str, list[LoadedDocument]] = {}
+    for d in crosslinks:
+        if isinstance(d.document.get("rival_set"), str):
+            sets.setdefault(d.document["rival_set"], []).append(d)
+    q_ids: dict[str, str] = {}
+    for q in questions:
+        qid = q.document["id"]
+        if qid in q_ids:
+            issues.append(Issue(q.path, f"question id {qid!r} also used by {q_ids[qid]}"))
+            continue
+        q_ids[qid] = q.path
+        expected = f"{qid}.yaml"
+        if not q.path.endswith("/" + expected):
+            issues.append(Issue(q.path, f"question file must be named {expected}"))
+        members = sets.get(qid)
+        if not members:
+            issues.append(Issue(q.path, f"question {qid!r} is not the rival_set of any crosslink"))
+            continue
+        for key, role in (("card", "question"), ("other", "other")):
+            ref = q.document.get(key)
+            target = by_id.get(ref) if isinstance(ref, str) else None
+            if target is None:
+                issues.append(Issue(q.path, f"question {qid!r}: {key} {ref!r} is not a crosslink"))
+            elif target.document.get("rival_set") != qid or target.document.get("rival_role") != role:
+                issues.append(
+                    Issue(q.path, f"question {qid!r}: {key} {ref!r} must be the rival_role={role} crosslink of rival_set {qid!r}")
+                )
+        relation = members[0].document.get("relation")
+        if q.document.get("relation") != relation:
+            issues.append(Issue(q.path, f"question {qid!r}: relation {q.document.get('relation')!r} differs from its rival set ({relation!r})"))
+    missing = sorted(set(sets) - set(q_ids))
+    if missing:
+        warnings.append(
+            Issue(
+                "atlas/questions",
+                f"{len(missing)} rival sets have no question file yet (field seats add them by hand): " + ", ".join(missing),
+            )
+        )
+    known = {d.document["id"] for d in documents if isinstance(d.document, dict) and isinstance(d.document.get("id"), str)}
+    for d in crosslinks:
+        doc, who = d.document, d.document["id"]
+        deps = [r for r in doc.get("depends_on") or [] if isinstance(r, str)]
+        ills = [i.get("ref") for i in doc.get("illustrates") or [] if isinstance(i, dict)]
+        for ref in deps + ills:
+            if ref not in known:
+                issues.append(Issue(d.path, f"crosslink {who!r} links to {ref!r}, which does not resolve"))
+        for ref in sorted(set(deps) & set(ills)):
+            issues.append(Issue(d.path, f"crosslink {who!r} lists {ref!r} as both depends_on and illustrates; pick one"))
+        if who in deps or who in ills:
+            issues.append(Issue(d.path, f"crosslink {who!r} links to itself"))
+        addr = doc.get("addresses")
+        if isinstance(addr, str):
+            if addr not in q_ids:
+                issues.append(Issue(d.path, f"crosslink {who!r} addresses {addr!r}, which has no file in atlas/questions/"))
+            if isinstance(doc.get("rival_set"), str) and doc["rival_set"] != addr:
+                issues.append(Issue(d.path, f"crosslink {who!r}: addresses {addr!r} differs from rival_set {doc['rival_set']!r}"))
     return issues, warnings
 
 
@@ -605,6 +684,8 @@ def _validate_file(
             kind = "crosslink"
         elif "attempts" in parts:
             kind = "attempt"
+        elif "questions" in parts:
+            kind = "question"
         elif "stages" in parts:
             kind = "stage"
         elif "backward" in parts:
@@ -669,6 +750,8 @@ def _bucket(path: str, kind: str) -> str:
         return "crosslinks"
     if kind == "attempt":
         return "attempts"
+    if kind == "question":
+        return "questions"
     return "atlas"
 
 

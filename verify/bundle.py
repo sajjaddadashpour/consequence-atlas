@@ -22,6 +22,7 @@ BUCKET_KEYS = {
     "links": "links",
     "crosslinks": "crosslinks",
     "attempts": "attempts",
+    "questions": "questions",
     "stages": "stages",
     "backward": "backward",
     "seeds": "seeds",
