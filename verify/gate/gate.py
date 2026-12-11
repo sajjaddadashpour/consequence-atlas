@@ -3,7 +3,10 @@
 Pipeline per card:
   1. Engine pin: sha256(engine.ts) must equal rules.code_hash, else HELD.
   2. Reproduction: rerun the card's submitted runs (their own seeds) and compare output hashes
-     byte for byte (Starter is deterministic). Any mismatch -> REJECTED (card stays CONJECTURE, author flagged).
+     byte for byte. A run whose hash differs still reproduces if the submitted output in outputs.json
+     hashes to the card's output_hash and every value matches within REPRO_REL_TOL relative with the
+     same verdict (the rules' float tolerance: Math.pow can differ by one ulp between Node versions).
+     Anything else -> REJECTED (card stays CONJECTURE, author flagged).
   3. Gate arms: test, control, null at the locked size and half size, n seeds each, seeds derived from
      (lock.hash, card id, arm, size, i). Agents cannot pick them. Submitted outputs are never used for statistics.
   4. Per declared measure (hypothesis.measure + extra_measures): Welch z, Bonferroni z_crit(k);
@@ -32,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ENGINE_TS = ROOT / "engine/starter/src/engine.ts"
 LADDER = ["CONJECTURE", "REPRODUCED", "DIFFERS"]
 FDR_Q = 0.05
+REPRO_REL_TOL = 1e-9  # GATE_RERUN_RULES.md, Reproduction tolerances: float engines
 
 
 def engine_sha() -> str:
@@ -79,6 +83,8 @@ class CardResult:
     reasons: list[str] = field(default_factory=list)
     repro_checked: int = 0
     repro_matched: int = 0
+    repro_tolerance: int = 0  # of repro_matched: hash differed, values within REPRO_REL_TOL
+    repro_tolerance_fields: list = field(default_factory=list)
     inert: bool = False
     k: int = 0
     z_crit: float = 0.0
@@ -127,14 +133,16 @@ def build_plan(card: dict, n_seeds: int, repro_fraction: float = 1.0) -> tuple[l
     # reproduction of submitted runs
     keymap = {"A": ("test", False), "Ah": ("test", True), "C": ("control", False), "Ch": ("control", True), "N": ("null", False)}
     by_key: dict[str, list[tuple[int, int, str]]] = {}
+    out_name = None
     for r in card.get("runs", []):
         uri = r.get("output_uri", "")
         if "#/" not in uri:
             continue
         k, idx = uri.split("#/")[1].split("/")
+        out_name = out_name or uri.split("#/")[0]
         if k in keymap:
             by_key.setdefault(k, []).append((int(idx), int(r["seed"]), r["output_hash"]))
-    want = {}
+    want, idxs = {}, {}
     for k, rows in by_key.items():
         rows.sort()
         if repro_fraction < 1.0:
@@ -144,16 +152,17 @@ def build_plan(card: dict, n_seeds: int, repro_fraction: float = 1.0) -> tuple[l
         arm, is_half = keymap[k]
         arms.append({"key": f"repro:{k}", "settings": cfgs[arm], "half": is_half, "seeds": [s for _, s, _ in rows]})
         want[f"repro:{k}"] = [h for _, _, h in rows]
-    return arms, {"seeds": seeds, "want": want, "null_settings": N, "n_seeds": n_seeds}
+        idxs[f"repro:{k}"] = [i for i, _, _ in rows]
+    return arms, {"seeds": seeds, "want": want, "want_idx": idxs, "outputs_file": out_name, "null_settings": N, "n_seeds": n_seeds}
 
 
-def run_engine(arms: list[dict], timeout_s: float) -> dict:
+def run_engine(arms: list[dict], timeout_s: float, hash_rows: dict | None = None) -> dict:
     tsx = ROOT / "engine/starter/node_modules/.bin/tsx"
     if not tsx.exists():
         raise RuntimeError("tsx missing: run `npm install` in engine/starter first")
     with tempfile.TemporaryDirectory() as td:
         jp, op = Path(td) / "job.json", Path(td) / "out.json"
-        jp.write_text(json.dumps({"arms": arms}))
+        jp.write_text(json.dumps({"arms": arms, "hash_rows": hash_rows or {}}))
         subprocess.run([str(tsx), str(ROOT / "verify/gate/run_arms.ts"), str(jp), str(op)], cwd=ROOT, check=True, timeout=timeout_s,
                        capture_output=True)
         return json.loads(op.read_text())
@@ -164,20 +173,69 @@ def _vals(rows: list[dict], m: str) -> list[float] | None:
     return None if any(x is None for x in v) else v  # type: ignore[return-value]
 
 
+def submitted_rows(path: Path, meta: dict) -> dict:
+    """Submitted outputs for the repro runs, keyed like meta['want'] ({} when outputs.json is missing)."""
+    name = meta.get("outputs_file")
+    f = path.parent / name if name else None
+    if not f or not f.exists() or f.resolve().parent != path.parent.resolve():
+        return {}
+    data = json.loads(f.read_text())
+    rows = {}
+    for key, idxs in meta.get("want_idx", {}).items():
+        arm = data.get(key.split(":", 1)[1])
+        if isinstance(arm, list) and all(0 <= i < len(arm) for i in idxs):
+            rows[key] = [arm[i] for i in idxs]
+    return rows
+
+
+def within_tolerance(sub: dict, got: dict, rel: float = REPRO_REL_TOL) -> list[str] | None:
+    """Fields that differ (all within rel), or None if verdict, keys or any value disagree beyond rel."""
+    if not isinstance(sub, dict) or sub.get("verdict") != got.get("verdict"):
+        return None
+    a, b = sub.get("m"), got.get("m")
+    if not isinstance(a, dict) or not isinstance(b, dict) or set(a) != set(b):
+        return None
+    diff = []
+    for k in a:
+        x, y = a[k], b[k]
+        if x == y and type(x) is type(y):
+            continue
+        num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)  # noqa: E731
+        if not (num(x) and num(y)) or abs(x - y) > rel * max(abs(x), abs(y)):
+            return None
+        diff.append(k)
+    return diff
+
+
 def evaluate(card: dict, out: dict, meta: dict) -> CardResult:
     """Pure decision step given engine outputs (testable without the engine)."""
     res = CardResult(card["id"], card["family"], card["label"], seeds=meta["seeds"])
     # reproduction
     for key, hashes in meta["want"].items():
-        got = [r["hash"] for r in out.get(key, [])]
+        rows = out.get(key, [])
+        subs = meta.get("submitted", {}).get(key, [])
+        sub_h = [x["hash"] for x in out.get(f"hash:{key}", [])]
         res.repro_checked += len(hashes)
-        res.repro_matched += sum(1 for a, b in zip(got, hashes) if a == b)
+        for i, (r, h) in enumerate(zip(rows, hashes)):
+            if r["hash"] == h:
+                res.repro_matched += 1
+                continue
+            # float tolerance only for a submitted output that is bound to the card by its hash
+            if i < len(subs) and i < len(sub_h) and sub_h[i] == h:
+                d = within_tolerance(subs[i], r)
+                if d is not None:
+                    res.repro_matched += 1
+                    res.repro_tolerance += 1
+                    res.repro_tolerance_fields = sorted(set(res.repro_tolerance_fields) | set(d))
     if res.repro_checked == 0:
         res.status = "HELD"
         res.reasons.append("No submitted runs to reproduce.")
     elif res.repro_matched != res.repro_checked:
         res.status = "REJECTED"
-        res.reasons.append(f"Submitted outputs not reproduced ({res.repro_matched}/{res.repro_checked} hashes match): card rejected, author flagged.")
+        res.reasons.append(f"Submitted outputs not reproduced ({res.repro_matched}/{res.repro_checked} match, {res.repro_tolerance} of them within {REPRO_REL_TOL:g} relative): card rejected, author flagged.")
+    elif res.repro_tolerance:
+        res.reasons.append(f"Reproduced {res.repro_checked}/{res.repro_checked}; {res.repro_tolerance} matched within {REPRO_REL_TOL:g} relative, not byte for byte "
+                           f"(fields: {', '.join(res.repro_tolerance_fields)}).")
     # inert
     res.inert = all([a["hash"] for a in out[f"test:{t}"]] == [c["hash"] for c in out[f"control:{t}"]] for t in ("full", "half"))
     ms = declared_measures(card)
@@ -304,8 +362,9 @@ def check_card(path: Path, n_seeds: int = 5, repro_fraction: float = 1.0, timeou
         r.runtime_s = time.time() - t0
         return r
     arms, meta = build_plan(card, n_seeds, repro_fraction)
+    meta["submitted"] = submitted_rows(path, meta)
     try:
-        out = run_engine(arms, timeout_s)
+        out = run_engine(arms, timeout_s, meta["submitted"])
     except subprocess.TimeoutExpired:
         r = CardResult(card["id"], card["family"], card["label"], status="HELD", reasons=[f"Budget guard: exceeded {timeout_s}s (held, not failed)."])
         r.runtime_s = time.time() - t0
