@@ -1,0 +1,17 @@
+name = "atlasrules"
+version = "0.1.0"
+defaultTargets = ["AtlasRules", "atlas-check"]
+
+# Core Lean only, no Mathlib: the whole project builds in seconds, needs no download beyond the
+# toolchain. Imported facts enter as hypotheses or as named definitions; README.md says which.
+
+[[lean_lib]]
+name = "AtlasRules"
+# Any warning fails the build, so a `sorry` (only a warning by default) can never pass.
+leanOptions = { warningAsError = true }
+
+[[lean_exe]]
+name = "atlas-check"
+root = "Main"
+leanOptions = { warningAsError = true }
+supportInterpreter = true

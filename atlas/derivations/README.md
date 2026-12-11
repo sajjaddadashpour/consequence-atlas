@@ -5,6 +5,8 @@ Rerun: `pip install numpy scipy && python3 derive.py` (writes `derived.json`; va
 
 Inputs that come from papers are IMPORTED and cited on the link that uses them; only the arithmetic is DERIVED here.
 
+Nine of these are also checked in Lean (`lean/AtlasRules/Derivations/`, see `lean/README.md`), each with its assumed and imported inputs written out as hypotheses.
+
 ## d1
 Orbit stability vs space dimensions n. Effective potential L²/2r² + φ_n(r) with φ = r (n=1), ln r (n=2), −r^(2−n) (n≥3).
 Result: stable circular orbit for n = 1, 2, 3 (a minimum); n = 4 no extremum; n = 5 only a maximum (r ≈ 3). (n = 1 has no sideways direction, so the link marks it FAIL anyway.)
