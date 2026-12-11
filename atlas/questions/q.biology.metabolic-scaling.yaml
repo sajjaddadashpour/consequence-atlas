@@ -10,8 +10,13 @@ relation: combinable
 card: x.biology.metabolic-scaling-question
 other: x.biology.metabolic-scaling-other
 proposed_by: biologist
-notes: Biology's first native question in atlas/questions/ (Board item 0005-metabolic-scaling-question).
-  Relation is combinable because resource-transport geometry, surface heat-dissipation limits, reserve-structure
-  / metabolic-level boundaries, and evolutionary life-history optimization can each contribute across
-  different taxa, size ranges, and metabolic states. Status is computed by verify.weakest_link from its
-  answers; this file carries no epistemic label.
+notes: 'Biology''s first native question in atlas/questions/ (Board item 0005-metabolic-scaling-question,
+  Round 2). Relation is combinable because resource-transport geometry, surface heat-dissipation limits,
+  surface-vs-volume energy-budget boundaries, and evolutionary life-history optimization can each contribute
+  across taxa, size ranges, and metabolic states. Physically, rivals combine in two distinct ways with
+  different curvature signatures: jointly binding ceilings (e.g., heat dissipation vs. vascular supply)
+  act as a min()—set by whichever limit is tighter at a given mass and state—whereas additive surface
+  and volume compartments (as in DEB) combine as a sum, predicting convex curvature from 2/3 toward 1.
+  Key discriminating observables are the local log-log slope d(ln B)/d(ln M) vs. mass within a body-temperature-
+  and phylogenetically controlled clade, and shifts in b vs. metabolic state within a single species.
+  Status is computed by verify.weakest_link from its answers; this file carries no label.'

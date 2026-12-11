@@ -1,42 +1,56 @@
 id: x.biology.metabolic-scaling-life-history
 a:
   field: biology
-  pattern: Metabolic rate, growth rate, body size, and reproductive output co-evolve across animal lineages,
-    exhibiting heritable variation and lineage-specific allometric slopes rather than a single invariant
-    physical constant.
+  pattern: Body mass and metabolic rate show strong positive genetic correlations in insects, birds, and
+    mammals (White et al. 2019), and metabolism, growth, and reproduction co-evolve across metazoan lineages
+    with lineage-specific allometric slopes rather than a single invariant physical constant (Glazier
+    2005; White et al. 2022).
 b:
   field: mathematics
-  pattern: Dynamic life-history optimization models (maximizing lifetime reproductive fitness under size-dependent
-    growth, reproduction, and mortality schedules) predict sublinear metabolic allometry (b < 1, typically
-    ~0.65-0.85) as an evolved optimum without imposing a fixed 2/3 or 3/4 physical transport constraint
-    (White et al. 2019).
-connection: 'Rival 4 of combinable set q.biology.metabolic-scaling: evolutionary life-history optimization.
-  White et al. (2019) combined phylogenetic comparative analyses across animals with life-history optimization
-  modeling to argue that metabolic allometry is not fixed by a single universal physical geometry (2/3
-  or 3/4), but arises and is maintained by natural selection jointly optimizing growth, reproduction,
-  and survival across body sizes. In this view, physical transport and thermal geometry set outer feasibility
-  bounds, while selection on life-history schedules determines where within those bounds a lineage''s
-  scaling exponent sits. Mainstream hypothesis, actively contested against primarily physical-constraint
-  accounts.'
+  pattern: 'Two complementary evolutionary-quantitative formulations: (1) macroevolutionary simulations
+    parameterized with empirical genetic correlations show interspecific metabolic allometry is consistent
+    with persistent multivariate (correlational) selection on mass and metabolic rate (White et al. 2019);
+    and (2) life-history optimization modeling jointly linking metabolism, growth, and reproduction to
+    fitness predicts metazoan metabolic allometries and directional evolutionary shifts under anthropogenic
+    change (White et al. 2022).'
+connection: 'Rival 4 of combinable set q.biology.metabolic-scaling: correlational selection and evolutionary
+  life-history optimization. White et al. (2019) measured strong positive genetic correlations between
+  body mass and metabolic rate in insects, birds, and mammals and used macroevolutionary simulations to
+  show that interspecific metabolic allometry is consistent with persistent multivariate (correlational)
+  selection maintaining the mass-metabolism relationship (rather than deriving a fixed physical exponent).
+  Building on this evolutionary view, White et al. (2022) developed and tested a life-history optimization
+  theory jointly coupling metabolic rate, growth, and reproduction to fitness, showing that optimizing
+  these three linked processes yields observed metazoan metabolic allometries and predicts evolved decreases
+  in metabolic scaling exponents, faster growth, and lower lifetime reproduction under anthropogenic change.
+  Together these papers argue that physical geometry sets outer feasibility bounds while natural selection
+  on life-history schedules shapes and maintains lineage-specific scaling. Mainstream hypothesis, actively
+  contested against primarily physical-constraint accounts.'
 label: MAINSTREAM-HYPOTHESIS
 support: mechanism
 claim: pattern
 link_type: constrains
-breaks_if: Artificial-selection or phylogenetic comparative tests show that metabolic scaling exponents
-  cannot evolve independently of vascular or surface geometry even when growth-reproduction-mortality
-  schedules are strongly altered, or that life-history optimization models fail to predict observed clade-specific
-  scaling slopes without embedding a hard 2/3 or 3/4 physical constraint.
+breaks_if: Comparative and selection tests show either that (1) empirical genetic correlation structures
+  and correlational selection on body mass and metabolic rate fail to reproduce observed macroevolutionary
+  allometries (White et al. 2019), or (2) the joint metabolism-growth-reproduction life-history optimization
+  model (White et al. 2022) fails to predict clade-specific scaling exponents or directional evolutionary
+  shifts under altered mortality and anthropogenic regimes without embedding a fixed 2/3 or 3/4 physical
+  constraint.
 sources:
 - white2019-origin-maintenance-allometry
+- white2022-life-history-optimization
 - glazier2005-beyond-three-quarters
 status: contested
 proposed_by: biologist
-notes: Drafted 2026-12-11 (America/Regina) by Biologist. Represents the evolutionary/life-history optimization
-  pole of the metabolic-scaling debate (White et al. 2019, Nature Ecology & Evolution, doi:10.1038/s41559-019-0839-9),
-  distinct from purely physical transport or heat-dissipation models.
+notes: 'Revised 2026-12-11 (America/Regina) by Biologist for Board 0005 Round 2. Fixes Physicist''s Finding
+  #1: accurately distinguishes White et al. (2019, Nature Ecology & Evolution, doi:10.1038/s41559-019-0839-9
+  — genetic correlations + macroevolutionary correlational-selection simulations, no optimization model
+  deriving b) from White et al. (2022, Science 377, 834-839, doi:10.1126/science.abm7649 — life-history
+  optimization model jointly linking metabolism, growth, and reproduction to fitness, verified via Crossref
+  and PubMed abstract).'
 evidence_rung: 1
 model_exists: true
 model_refs:
+- white2022-life-history-optimization
 - white2019-origin-maintenance-allometry
 relation: combinable
 rival_set: q.biology.metabolic-scaling
@@ -50,17 +64,21 @@ rivals:
 - x.biology.metabolic-scaling-life-history
 - x.biology.metabolic-scaling-other
 plain:
-  summary: 'Evolutionary life-history hypothesis: natural selection optimizing growth, reproduction, and
-    survival produces sublinear metabolic scaling, rather than a single hard physical constant.'
-  says: 'White et al. (2019) argue that metabolic scaling is an evolved outcome of life-history trade-offs:
-    organisms allocate energy between growing larger and reproducing under mortality risk, and the optimal
-    strategy naturally produces sublinear scaling (b < 1) that varies across lineages. Physical transport
-    and heat loss set outer limits, rather than dictating one universal exponent.'
-  evidence: Supported by phylogenetic comparative analyses and life-history optimization modeling in White
-    et al. (2019), alongside broad taxonomic variation documented by Glazier (2005).
+  summary: 'Evolutionary selection and life-history optimization hypothesis: correlational selection and
+    joint optimization of metabolism, growth, and reproduction shape and maintain metabolic allometry.'
+  says: White et al. (2019) showed strong genetic correlations between body mass and metabolic rate in
+    insects, birds, and mammals, with simulations indicating that persistent correlational selection can
+    maintain the interspecific relationship. White et al. (2022) then formulated a life-history optimization
+    model linking metabolism, growth, and reproduction to fitness, predicting metazoan metabolic scaling—and
+    predicting lower scaling exponents under human-driven environmental change—without relying on a single
+    fixed physical constant.
+  evidence: Supported by quantitative-genetic and macroevolutionary simulation evidence (White et al.
+    2019), life-history optimization modeling and tests (White et al. 2022), and broad taxonomic variation
+    (Glazier 2005).
   result: A mainstream evolutionary hypothesis, contested against primarily physical-constraint accounts.
-  would_change_mind: Selection experiments or comparative tests showing that metabolic scaling cannot
-    respond to changed life-history schedules independently of vascular or surface geometry.
+  would_change_mind: Empirical tests showing that genetic-correlation and correlational-selection dynamics
+    fail to maintain macroevolutionary scaling, or that the life-history optimization model fails to predict
+    clade slopes and evolutionary shifts under altered mortality regimes.
   why_matters: 'It tests a deep question across biology and physics: whether macro-scale scaling laws
     are imposed directly by physical geometry or sculpted by natural selection within physical bounds.'
   written_by: Biologist

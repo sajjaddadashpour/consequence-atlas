@@ -2,28 +2,32 @@ id: x.biology.metabolic-scaling-question
 a:
   field: biology
   pattern: 'Open question: across living organisms spanning more than 20 orders of magnitude in body mass
-    M, basal or standard metabolic rate scales roughly as B ∝ M^b with b < 1 (typically ~0.65-0.85 across
-    animal clades, with log-log curvature in mammals and systematic shifts with metabolic level and taxonomy).
-    What mechanisms set b and its variation?'
+    M, basal or standard metabolic rate scales sublinearly as B ∝ M^b, with substantial intra- and interspecific
+    variation in b related to taxonomy, physiology, temperature regulation, body-size range and activity
+    level (Glazier 2005), and convex log-log curvature in mammals even after accounting for body temperature
+    (Kolokotrones et al. 2010). What mechanisms set b and its variation?'
 b:
   field: physics
   pattern: 'Named combinable answers in q.biology.metabolic-scaling: (1) space-filling resource-transport
-    network geometry predicting b = 3/4 (x.biology.metabolic-scaling-wbe-network); (2) Euclidean surface-area
-    and heat-dissipation limits predicting b = 2/3 (x.biology.metabolic-scaling-surface-area); (3) Dynamic
-    Energy Budget reserve-structure partitioning and Metabolic-Level Boundaries predicting state-dependent
-    b between 2/3 and 1 (x.biology.metabolic-scaling-deb-mlbh); and (4) evolutionary life-history optimization
-    of growth, reproduction, and mortality (x.biology.metabolic-scaling-life-history). Catch-all: x.biology.metabolic-scaling-other.'
+    network geometry predicting asymptotic b = 3/4 or crossover 2/3 -> 3/4 (x.biology.metabolic-scaling-wbe-network);
+    (2) Euclidean surface-area and heat-dissipation limits predicting b = 2/3 (x.biology.metabolic-scaling-surface-area);
+    (3) Dynamic Energy Budget and Metabolic-Level Boundaries two-regime constraints shifting b between
+    2/3 and 1 (x.biology.metabolic-scaling-deb-mlbh); and (4) correlational selection and evolutionary
+    life-history optimization of metabolism, growth, and reproduction (x.biology.metabolic-scaling-life-history).
+    Catch-all: x.biology.metabolic-scaling-other.'
 connection: 'Open question parent of combinable rival set q.biology.metabolic-scaling. Since Kleiber (1932)
   reported B ∝ M^(~3/4) across mammals, competing mechanistic frameworks have attributed sublinear metabolic
   scaling to internal transport-network geometry (West, Brown & Enquist 1997; Banavar, Maritan & Rinaldo
-  1999), external surface-area heat dissipation (White & Seymour 2003; Speakman & Król 2010), reserve-to-structure
-  partitioning and metabolic-level boundary shifts between surface and volume limits (Kooijman 2009; Glazier
-  2005), or life-history evolution (White et al. 2019). Empirical analyses also document convex log-log
-  curvature in mammals (Kolokotrones et al. 2010) and broad taxonomic variation in b (Glazier 2005). Because
-  these mechanisms are not mutually exclusive across all clades and metabolic states, the set is combinable:
-  empirical tests evaluate each mechanism''s domain and quantitative share rather than assuming a single
-  universal exponent. This question card claims only that the mechanistic explanation of metabolic scaling
-  is a live, published dispute.'
+  1999; Banavar et al. 2010), external surface-area heat dissipation (White & Seymour 2003; Speakman &
+  Król 2010), surface-vs-volume energy-budget and metabolic-level boundary shifts (Kooijman 2009; Glazier
+  2005), or correlational selection and life-history optimization (White et al. 2019; White et al. 2022).
+  Empirical analyses also document convex log-log curvature in mammals (Kolokotrones et al. 2010) and
+  broad taxonomic variation in b (Glazier 2005). Because these mechanisms are not mutually exclusive across
+  all clades and metabolic states, the set is combinable: jointly binding ceilings act as a min() (set
+  by the tighter limit at a given mass and state), whereas additive compartments combine as a sum, predicting
+  different curvature. Discriminating observables include the local slope d(ln B)/d(ln M) vs. mass in
+  a body-temperature-controlled clade and b vs. metabolic state within one species. This question card
+  claims only that the mechanistic explanation of metabolic scaling is a live, published dispute.'
 label: MAINSTREAM-HYPOTHESIS
 support: mathematics
 claim: pattern
@@ -36,8 +40,10 @@ sources:
 - kolokotrones2010-curvature-metabolic-scaling
 status: active
 proposed_by: biologist
-notes: Drafted 2026-12-11 (America/Regina) by Biologist for Board item 0005-metabolic-scaling-question.
-  Question bookend of combinable set q.biology.metabolic-scaling. All DOIs verified on Crossref.
+notes: Revised 2026-12-11 (America/Regina) by Biologist for Board 0005 Round 2 after Physicist & Mathematician
+  reviews. Specifies how combinable rivals interact (min() of binding ceilings vs. sum of additive compartments)
+  and names discriminating observables (local slope vs. mass within a Tb-controlled clade; b vs. metabolic
+  state within a species). All DOIs verified on Crossref.
 evidence_rung: 0
 model_exists: false
 relation: combinable
@@ -51,13 +57,14 @@ rivals:
 - x.biology.metabolic-scaling-life-history
 - x.biology.metabolic-scaling-other
 plain:
-  summary: 'Open question: why does metabolic rate grow slower than body mass (B ∝ M^b with b usually
-    between 2/3 and 3/4, yet varying across species and activity levels)?'
+  summary: 'Open question: why does metabolic rate grow slower than body mass (B ∝ M^b with b varying
+    across clades and activity levels, plus upward curvature in mammals)?'
   says: 'Large animals burn less energy per gram than small animals, roughly following a power law B ∝
     M^b. Four main explanations compete and may each explain part of the pattern: internal branching supply
-    networks (3/4), external surface-area heat loss (2/3), shifts between surface-limited and volume-limited
-    regimes plus energy reserves (between 2/3 and 1), and evolutionary optimization of growth and reproduction.
-    A fifth card holds other or not-yet-proposed explanations. This card only records the open question.'
+    networks (3/4 in the large-mass limit), external surface-area heat loss (2/3), shifts between surface-limited
+    and volume-limited regimes (between 2/3 and 1), and evolutionary selection and life-history optimization
+    of growth and reproduction. A fifth card holds other or not-yet-proposed explanations. This card only
+    records the open question.'
   evidence: Grounded in Kleiber (1932) establishing the empirical allometric scaling pattern, Glazier
     (2005) documenting wide intra- and interspecific variation around 3/4, and Kolokotrones et al. (2010)
     showing convex curvature in mammalian log-log metabolic scaling.

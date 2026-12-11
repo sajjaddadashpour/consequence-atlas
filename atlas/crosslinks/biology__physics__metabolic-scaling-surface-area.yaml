@@ -1,24 +1,27 @@
 id: x.biology.metabolic-scaling-surface-area
 a:
   field: biology
-  pattern: Endothermic mammals controlling for body temperature, phylogeny/taxonomy, and digestive state
-    exhibit basal metabolic scaling close to b ≈ 2/3, and maximal sustained energy expenditure in endotherms
-    faces hyperthermia limits set by body surface area.
+  pattern: In mammals, body-temperature-normalized, digestive-state-controlled, order-level (phylogeny-aware)
+    analyses of basal metabolic rate align with b ≈ 2/3 (White & Seymour 2003), and maximal sustained
+    energy expenditure in endotherms faces hyperthermia limits set by body surface area (Speakman & Król
+    2010).
 b:
   field: physics
   pattern: Under Euclidean geometric similarity, external surface area A scales with body volume/mass
     M as A ∝ M^(2/3), constraining convective, radiative, and evaporative heat dissipation as well as
     surface-mediated flux across an organism's boundary.
 connection: 'Rival 2 of combinable set q.biology.metabolic-scaling: Euclidean surface-area and heat-dissipation
-  limits. White & Seymour (2003) analyzed 619 mammalian species after accounting for body temperature,
-  digestive state, and taxonomy and found basal metabolic rate proportional to M^(0.67) (95% CI including
-  2/3, excluding 3/4), consistent with classical surface-law scaling. Speakman & Król (2010) formalized
-  the Heat Dissipation Limit (HDL) theory, arguing that maximal sustained energy expenditure in endotherms
-  (such as lactation) is bounded by the physical capacity to dissipate metabolic heat across body surface
-  area (~M^(2/3)) without lethal hyperthermia. Scope limit: surface heat dissipation does not by itself
-  explain exponents well above 2/3 (such as b ≈ 0.75-0.9 in many ectotherms, inactive/maximal-activity
-  shifts, or steepened scaling in large mammals noted by Kolokotrones et al. 2010). Mainstream hypothesis,
-  contested in generality.'
+  limits. White & Seymour (2003) analyzed basal metabolic rate across 619 species from 19 mammalian orders
+  and found that once variation from body temperature, digestive state, and phylogeny (order-level averaging
+  rather than raw species-level regression) is accounted for, the data support BMR ∝ M^(2/3) and provide
+  no support for 3/4. Speakman & Król (2010) formalized the Heat Dissipation Limit (HDL) theory, arguing
+  that maximal sustained energy expenditure in endotherms (such as lactation) is bounded by the physical
+  capacity to dissipate metabolic heat across body surface area (~M^(2/3)) without lethal hyperthermia.
+  Opposing evidence and scope limits: Savage et al. (2004) compiled an opposing comparative dataset supporting
+  quarter-power (~3/4) scaling; Kolokotrones et al. (2010) showed convex log-log curvature in mammals,
+  which is evidence against any single fixed power-law exponent—including 2/3 as well as 3/4; and surface
+  heat dissipation does not by itself explain exponents well above 2/3 in many ectotherms or non-thermal
+  regimes. Mainstream hypothesis, contested in generality.'
 label: MAINSTREAM-HYPOTHESIS
 support: mechanism
 claim: pattern
@@ -29,13 +32,16 @@ breaks_if: Body-temperature- and phylogenetically controlled endotherm datasets 
   ceilings in endotherms.
 sources:
 - white2003-mammalian-bmr-two-thirds
+- savage2004-quarter-power-scaling
 - speakman2010-heat-dissipation-limit
 - kolokotrones2010-curvature-metabolic-scaling
 status: contested
 proposed_by: biologist
-notes: Drafted 2026-12-11 (America/Regina) by Biologist. Grounded in White & Seymour (2003) PNAS and Speakman
-  & Król (2010) J. Anim. Ecol. Explicitly scopes the heat-dissipation mechanism to endotherms and surface-exchange-limited
-  regimes rather than claiming it explains all ectotherm and unicellular scaling.
+notes: Revised 2026-12-11 (America/Regina) by Biologist for Board 0005 Round 2. Clarifies that White &
+  Seymour (2003)'s M^(2/3) result comes from the body-temperature-normalized, digestive-state-controlled,
+  order-level (phylogeny-aware) analysis of 619 species across 19 orders (not unadjusted species-level
+  regression), adds Savage et al. (2004) as the opposing ~3/4 dataset, and notes explicitly that Kolokotrones
+  et al. (2010)'s convex curvature argues against any single fixed exponent including 2/3.
 evidence_rung: 1
 model_exists: true
 model_refs:
@@ -54,14 +60,14 @@ rivals:
 plain:
   summary: 'Surface-area and heat-dissipation hypothesis: Euclidean surface-to-volume geometry (A ∝ M^(2/3))
     constrains heat loss and surface exchange, pulling endotherm metabolic scaling toward 2/3.'
-  says: Because body surface grows as mass^(2/3) while volume grows as mass^1, larger warm-blooded animals
-    have less surface area per gram to shed heat. White & Seymour (2003) found mammalian basal metabolic
-    rate scales near M^(2/3) once body temperature and digestion are controlled, and Speakman & Król (2010)
-    proposed that heat-shedding ceilings cap sustained endotherm energy use. However, heat dissipation
-    alone does not explain why many cold-blooded animals or large mammals show exponents above 2/3.
-  evidence: Comparative analysis of 619 mammal species (White & Seymour 2003) and the Heat Dissipation
-    Limit synthesis (Speakman & Król 2010), contrasted with mammalian log-log curvature (Kolokotrones
-    et al. 2010).
+  says: Surface grows as mass^(2/3) while volume grows as mass^1, so bigger warm-blooded animals have
+    less surface per gram to shed heat. White & Seymour (2003) found mammal basal rate fits M^(2/3) after
+    controlling for body temperature, digestion and order-level phylogeny; Speakman & Król (2010) argue
+    heat shedding caps sustained energy use. Savage et al. (2004) back 3/4 instead, and mammal curvature
+    (Kolokotrones et al. 2010) argues against any single exponent, 2/3 included.
+  evidence: Comparative analysis of 619 mammal species across 19 orders (White & Seymour 2003) and the
+    Heat Dissipation Limit synthesis (Speakman & Król 2010), contrasted with Savage et al. (2004) and
+    mammalian log-log curvature (Kolokotrones et al. 2010).
   result: A mainstream, physically grounded hypothesis for endotherms, but not a standalone universal
     law.
   would_change_mind: Controlled endotherm datasets consistently exceeding 2/3 without geometric or cooling
