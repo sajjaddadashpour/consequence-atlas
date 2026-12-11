@@ -1,6 +1,7 @@
 # Inner pages: Registry, Lab, Graph, Full map
 
-Design proposal for Board item `0006-inner-pages-house-style` (round 1). Nothing here is built
+Design proposal for Board item `0006-inner-pages-house-style` (round 2: revised after the round 1
+reviews; see [Changes since round 1](#changes-since-round-1) at the end). Nothing here is built
 yet: this file and the mockups under `docs/design/inner-pages/` are for review before any page
 changes. Later rounds build the agreed design, one PR per page, with before/after screenshots in
 light and dark.
@@ -46,12 +47,14 @@ One path from the front door, every step a link with a stable address:
    (with labels), the questions that sit at it, and "See it on the map" / "Try it in the Lab".
 3. **See its links and questions** → each link or crosslink opens its own record page; each
    question opens a question page listing its answers with their labels and the computed status
-   (open / contested / answered).
+   (open / contested / answered; see the Questions view for exactly what each word means).
 4. **Check a claim's sources** → every record page ends with its sources, each resolved to a link
    a reader can open (DOI, arXiv, ISBN, URL; the resolver from item 0002), plus "Edit on GitHub",
    `.json` and `.txt` twins.
-5. **Try it in the Lab** → a Lab link that opens with the relevant dial preset and the stage
-   highlighted.
+5. **Try it in the Lab** → a Lab link that opens at our universe's dials with the stage highlighted.
+   It names a dial ("this stage has a dial window for alpha") only when an atlas link states a
+   dial window for that stage (the `dial-constrains` edges, 25 today); otherwise it opens at ours
+   with no preset and never says a stage "is controlled by" a dial.
 
 Every page carries the same header as the front door (family strip, brand, nav), the same footer,
 and a breadcrumb on record pages: `Atlas › Registry › Claims › x.physics.dark-energy-question`.
@@ -75,9 +78,26 @@ Proposal:
   keep working and redirect.
 - Order on the page: plain summary (or, when missing, the stored pattern text, never the words
   "not written yet" as a headline) → label chip with its axis name ("Strength: CONJECTURE") →
-  what it depends on / what depends on it (typed `depends_on`, `addresses`, `rivals`,
-  `illustrates`, untyped refs shown as "linked") → breaks_if → steps → sources → file path,
-  history and twins.
+  relations (below) → breaks_if → steps → sources → file path, history and twins.
+- **Relations, each under its own heading, never mixed:**
+  - **Rests on (passes weakness)**: typed `depends_on` only. Each target is shown with its own
+    label chip next to the link, so the weakest-link rule (this record's strength is at most the
+    weakest thing it rests on) can be checked by eye. **Rested on by** lists the reverse.
+  - **Linked records (dependency not yet typed)**: legacy untyped `a.refs` / `b.refs`. Today every
+    card is in this group (`python3 -m verify.weakest_link`: "cards with typed depends_on: 0"),
+    so no record page prints "Depends on" or "Rests on" for an untyped ref.
+  - **Weakest-link flag**: when `verify.weakest_link` flags the record (5 legacy flags today, e.g.
+    an ESTABLISHED card linked to a MAINSTREAM-HYPOTHESIS card), the page shows the flag text in a
+    visible note under the label chip, from the same report CI uses.
+  - **Answers a question**: `addresses` / rival-set membership, inside a box headed by the
+    question. The question's computed status is shown there as "Question status: contested",
+    never as a pill beside the record's own "Strength:" chip (the question's status is not a
+    label on this claim, and CONTESTED is also a word on the provenance axis).
+  - **Competing answers**: the other members of the rival set.
+  - **Examples and analogies (do not pass weakness)**: `illustrates`, each with its `breaks_if`.
+  - `rivals` and `illustrates` never appear under "Rests on".
+- "Reviewed by an AI team, not externally human-refereed" sits under the label chip on every
+  record page, not only in the footer: the labels are the atlas team's, not a field's consensus.
 - Readable at 360 px: one column, no tables wider than the screen, ids wrap.
 - `record.txt` is the same content as plain text for agents and for copy/paste into review.
 
@@ -98,8 +118,10 @@ Cut:
 
 - the second hero and the four counters (the front door already says this);
 - the 13-button colour row (replaced by one Label filter grouped by axis);
-- the 152-entry Topic list (replaced by Field, built from `a.field` / `b.field` and card
-  families, about 15 values);
+- the 152-entry Topic list (replaced by Field: the 11 values of crosslink `a.field` / `b.field`
+  today: biology, chemistry, climate, computing, economics, history, neuroscience, philosophy,
+  physics, prr, religion; card families are added only if they map onto one of these, and the UI
+  count is computed at build time, never written in by hand);
 - "Plain-English summary not written yet" as a card headline (shown as a small "needs a plain
   summary" tag instead, which is also a filter for contributors).
 
@@ -108,9 +130,20 @@ Add:
 - **Views as tabs:** Questions · Claims (crosslinks) · Chain links · Experiments (cards and
   dead-ends) · Attempts · Sources. Questions is first.
 - **Questions view** from `atlas/questions/`: one row per question with `asks`, the statement,
-  number of answers and the computed status (open / contested / answered) from
-  `verify.weakest_link`, so the site and CI can never disagree. The 43 rival sets without a
-  question file are listed under "Questions still to be written" with their set id.
+  the number of answers, the **strongest answer label**, and the computed status from
+  `verify.weakest_link.question_status`, so the site and CI can never disagree. Today that is 20
+  question files (all physics): 2 contested, 18 open, 0 answered.
+  - The status footnote states the rule exactly as the code computes it: *open* = no answer at
+    MAINSTREAM-HYPOTHESIS or above (this includes "no answers recorded" and "answers recorded, all
+    CONJECTURE or weaker", which is why the row also shows the answer count and the strongest
+    label); *contested* = two or more answers at MAINSTREAM-HYPOTHESIS or above; *answered* =
+    exactly one answer at MAINSTREAM-HYPOTHESIS or above, and it is ESTABLISHED.
+  - The line "Labels are the atlas team's (an AI team), not externally human-refereed and not a
+    field's consensus" sits at the top of the Questions view.
+  - The 43 rival sets that have no question file yet (on `15d2712`: 22 history, 10 chemistry, 5
+    physics, 2 biology, 3 religion, 1 philosophy; counted by `make validate`) are shown **in the same list**, in the same table, marked "question file not written
+    yet" with their set id, not under a collapsed heading, so the view does not read as a
+    physics-only atlas.
 - **Filters:** Field · Label (grouped: Strength / Provenance / Experiment ladder) · Stage ·
   Question · Needs a plain summary. Each filter shows its count.
 - **Sources view:** each source with its resolved link and the records that cite it.
@@ -127,19 +160,44 @@ two legends and two control sets confuse more than they help.
 
 **Who arrives and why:** someone who wants the shape of the whole thing, or where one record sits.
 
-**In 10 seconds:** the atlas is a chain from rules to minds, with fields hanging off it; colour is
-how sure each relation is.
+**In 10 seconds:** the atlas is a branching chain of stages from rules to minds, with fields
+hanging off it; each mode's legend names what its colours mean. No page says "colour is how sure
+each relation is": in neither mode is colour the strength label.
 
-- **Chain mode (default):** the stage spine left to right in 2D, the 25 links between stages
-  coloured by label, dials as small markers on the stages they gate. Gaps mode stays (it shows
-  weak and missing steps). 3D stays as a "3D" toggle in this mode, loaded only when asked, with
-  three.js vendored into the site so it never depends on a CDN.
-- **Everything mode:** the current Full map, but opened on one field or one record (from a
-  `#id` link) rather than on the whole hairball; the six edge classes stay, explained once in a
-  legend that is also the filter (click a class to hide it).
+- **Chain mode (default):** the 15 stages drawn as the DAG they are, in 2D (s07 Stars requires
+  s03, s04 and s07g; s11 Life requires four stages), not a straight spine, so no one reads "each
+  stage depends only on the one before". The 25 atlas links between stages are coloured by
+  **provenance** (DERIVED, IMPORTED, DERIVED-UNDER-ASSUMPTION, CONJECTURE, CONTESTED), and the
+  legend is headed "Provenance: where the link comes from". Dials are small markers on the stages
+  for which an atlas link states a dial window.
+  - Gaps mode stays. Ghost edges (where no link is recorded) are drawn **dashed, in their own
+    muted colour**, with their own legend entry "no link recorded", and the legend says "Ghost
+    edges are not links".
+  - 3D stays as an optional, low-priority "3D" toggle in this mode, lazy-loaded only when asked,
+    with three.js vendored into the site so it never depends on a CDN; it is dropped if the
+    vendored build is not small (the 2D Chain mode shows the same data).
+- **Everything mode:** the current Full map, but opened on one field or one record (from a `#id`
+  link) rather than on the whole hairball.
+  - Colour is **edge class** and the legend is headed "Edge class: what kind of relation the file
+    states" (causal, constraint, mathematical, evidential, thematic, provenance). The legend is
+    also the filter (click a class to hide it).
+  - Strength is a **second channel**, never the hue: line style (solid ESTABLISHED, long dash
+    MAINSTREAM-HYPOTHESIS, short dash CONJECTURE, dotted ANALOGY-ONLY) plus the label chip in the
+    side panel. The legend says plainly that most causal-class edges are CONJECTURE (on `15d2712`:
+    of 274 crosslinks classed causal, 210 CONJECTURE, 57 MAINSTREAM-HYPOTHESIS, 7 ESTABLISHED;
+    computed at build time, not typed in).
+  - The coverage paragraph stays, in plain words: one typed link adds several edges (hub edges
+    that place a crosslink's two ends in their fields, plus record-to-record edges), most edges
+    are thematic, and rivals are not drawn to each other (each rival answer gets an edge to its
+    question hub). The legend shows **distinct typed links next to edge counts** for each class.
+  - Ghost edges never appear in Everything mode. "No edge is inferred" becomes, for the merged
+    page: "Every solid edge is stated in a file. Dashed grey lines (Chain mode, Gaps) mark where
+    no link is recorded."
 - **Shared:** one side panel (the record summary with a link to its record page), one search, one
-  "Copy link", one legend. Orphans and empty field pairs stay as the list below the map (they are
-  the missing parts of the map, which is honest and useful to contributors).
+  "Copy link". Each mode has exactly one legend, with the axis named in its heading; the two
+  legends never share a heading, so a reused hue cannot be read as the same meaning. Orphans and
+  empty field pairs stay as the list below the map (they are the missing parts of the map, which
+  is honest and useful to contributors).
 - `graph.html` and `fullmap.html` redirect to the matching mode, keeping their hash state.
 
 Delete: the duplicate legends (paragraph + checkboxes + floating box become one legend-filter),
@@ -153,27 +211,72 @@ Mockup: `docs/design/inner-pages/mock-map.png`.
 **Who arrives and why:** someone who clicked "Open the Lab" or "Try it in the Lab" and wants to
 change a constant and see what happens.
 
-**In 10 seconds:** you are changing the rules of a universe; the grid shows which stages of the
-chain still work under the locked rules; this is a consequence map, not a prediction.
+**In 10 seconds:** you are changing the dials of a universe; the grid shows, for each stage of the
+chain, whether its physical preconditions (as the locked rules encode them) are still met; this is
+a consequence table of necessary conditions, not a simulation and not a prediction.
+
+No text on the page says a stage "works" or asks "what still works". PASS means "no physical
+precondition the locked rules encode has failed"; it never means the stage happens. At our own
+dials the engine returns PASS for s00-s10 and OPEN for s11 Life, s12 Minds and s13 Carers ("not
+settled by physics"), and Life is never PASS anywhere in the dial ranges. The status legend says
+this in one line.
 
 Keep: the two-dial map, the stage list with status borders, all dials, Compare to ours, Copy
 link, Save run, My runs, the engine choice, every honesty line.
 
 Change:
 
-- **Explain first, then controls:** a two-sentence intro above the map ("Move a dial ... The ring
-  is our universe ... locked evaluation, not a prediction"), replacing the banner about borders
-  and pills.
-- **Guided presets** as buttons above the dials: *Our universe*, *Weaker electromagnetism*,
-  *Heavier electrons*, *Four space dimensions*, *No arrow of time*. A preset only sets dial values
-  and lets the engine compute; each preset's text describes the dial change, never the outcome.
-  Which presets to offer (and their exact dial values) is for Physicist to set in the build PR.
+- **Explain first, then controls:** a short intro above the map, replacing the banner about
+  borders and pills. Draft: "Move a dial and the grid shows which stages' physical preconditions
+  the locked rules still meet. The locked rules are a hand-coded table of thresholds from cited
+  papers (Barnes, Adams, Tegmark and others), with frozen tables for other numbers of dimensions.
+  It is a consequence table of necessary conditions, not a simulation of a universe. The ring is
+  our universe. Locked evaluation of necessary conditions, not a prediction."
+- **"Held fixed" strip**, always visible directly under the map (not in Details), built from the
+  engine, not typed in: Newton's G and the single time dimension are fixed (`LOCKED_NOT_DIALS`);
+  proton mass is fixed when beta (m_e/m_p) varies; and the map varies two dials while the other
+  four sit at the values on the board (named). These are the scope of every status on the page,
+  not jargon. The sensitivity caveat ("Holds only while the other dials stay at the values on this
+  board ... A change of status is not a range that unconditionally breaks a stage") stays beside
+  any sensitivity readout.
+- **Guided presets** as buttons above the dials, stored in `site/presets.json`, owned by Physicist
+  (CODEOWNERS), rule first and values second:
+  - Each preset records its **rule** ("alpha x 0.5", "beta x 10", "n = 4", "arrow = 0") and the
+    dial values that rule gives. The rule is fixed before anyone looks at the map; no value is
+    chosen because it lands in a dramatic region.
+  - The file stores **dial values only**, never an outcome ("kills stars"). The status always
+    comes live from the engine, so an engine change cannot leave a stale claim.
+  - "Our universe" is not a literal in the file: it reads `OURS` from `engine/atlas.js` (which
+    equals `ours` in `dials/*.yaml`). A preset resets every dial it does not name to ours, so a
+    preset link is reproducible.
+  - A test (`site/check-presets.mjs`, run by `make validate`) fails if a preset names a dial that
+    is not in `dials/`, sets a value outside that dial's `range`, leaves a non-named dial off ours,
+    or carries any field other than name, rule and values.
+  - Names describe the dial change in the dial's own terms (round 1 names were inaccurate):
+    *Our universe*; *Fine-structure constant halved* (alpha x 0.5); *Electron/proton mass ratio
+    x 10 (proton mass fixed)* (beta x 10); *4 space + 1 time dimensions (n = 4)*, with a note that
+    the engine's n != 3 result comes from frozen tables for orbit stability and hydrogen (one
+    mechanism, not a full 4+1 physics study); *Equilibrium start (no low-entropy past), arrow =
+    0*, with a note that the laws stay time-symmetric as in ours and what is removed is the
+    low-entropy past (arrow = 2, irreversible laws, is a different setting).
+  - No preset is named by an outcome ("no stars", "no chemistry"): such names would be results
+    someone searched for. If wanted later, they appear as "dial settings where the engine
+    currently reports X", computed by a script at build time, clearly labelled as computed.
 - **One legend per axis:** "Run status (computed now)" for the borders and "Stored label (from the
   records)" for the pills, each with its own heading, so CONTESTED appearing on both axes is
   explained rather than confusing.
-- **Engine jargon into Details:** the engine selector, `atlas@locked-...`, coverage and sample
-  size move into a "Details" disclosure under the map. The "Locked sample 41x41 ..." line stays
-  visible (it is an honesty line).
+- **Engine jargon into Details:** the engine version string `atlas@locked-...` and coverage move
+  into a "Details" disclosure under the map. The sample line stays visible and stays **computed
+  from the grid** as today ("Locked sample N" for the stored sample, 41x41; "Live sample N" for
+  the live map, 15x15); it is never a fixed string.
+- **The two engines stay visibly different kinds of thing.** The engine selector may move into
+  Details, but the lattice section always carries a visible one-line label: "Universe Starter: a
+  toy lattice simulation, not the map above. Its frames show mechanisms; they never predict
+  chemistry or life." Its beta is a gauge coupling and is labelled differently from the atlas's
+  beta (m_e/m_p), as MODELS.md requires. Free play keeps its exploration banners.
+- **Cosmological constant and dimensions panel** (today's "more views"): kept, with its lambda
+  thresholds (189, -7.09, t = 36.7/sqrt|x| Gyr) and the dimension table and their caveats, placed
+  under the two-dial map as "More views". Nothing in it is removed.
 - **Phone:** dials first under the map, stage list collapsible, map square and full width.
 
 Mockup: `docs/design/inner-pages/mock-lab.png`.
@@ -194,30 +297,49 @@ stay distinct per axis, as on the front door (strength: one hue, darker is stron
 
 ## Honesty lines kept
 
-Each build PR lists these and where each now appears (wording may get plainer; meaning may not
-change):
+The **meaning** of each line is the contract; the quoted wording is today's and may become plainer.
+Each line gets a stable id. The first build PR adds `site/honesty-lines.json` (id, meaning, today's
+wording, pages it must appear on, and a short required phrase) and `site/check-honesty.mjs`, run
+by `make validate` in the style of `check-models.mjs`: it builds the site and fails if any listed
+id's required phrase is missing from a page it must appear on. A PR that rewords a line updates
+the phrase in the same PR, with the reason, so dropping a line can never pass silently.
 
-- "Toy simulations show mechanisms. They never predict chemistry or life."
-- Experiment cards stay CONJECTURE until the gate checker reruns and signs them; a label above
-  CONJECTURE needs a `gate` signature; agents cannot promote their own cards.
-- "Setting a dial ... does not change a label" (Lab and Registry).
-- "Locked evaluation, not a prediction"; "The map is relative consequences under the stated
-  assumptions, not a history of our universe."
-- "Locked sample 41x41. The ring is our universe when the other dials are at ours. Colour is stage
-  status under the locked rules, not a prediction."
-- Map: "No edge is inferred"; "An edge is not a claim"; "Live runs do not add or promote links";
-  "Nothing here changes a label"; "Ghost edges are not links."
-- Reviewed by an AI team, not externally human-refereed (front door; repeated in every footer).
-- 0 gate signatures and 70 legacy cards (null arm not run): shown on the Experiments view header.
+| id | meaning (today's wording, source) | pages |
+| --- | --- | --- |
+| `toy-mechanisms` | "Toy simulations show mechanisms. They never predict chemistry or life." (registry.html) | Registry Experiments, Lab lattice section, card pages |
+| `cards-conjecture` | Experiment cards stay CONJECTURE until the gate checker reruns and signs them; above CONJECTURE needs a `gate` signature; agents cannot promote their own cards | Experiments view, card pages |
+| `prototype-unsigned` | "unsigned prototype check, not a label" (app.js, playground.js, llms.txt); the 98 gate-prototype cards stay CONJECTURE | card pages, llms.txt |
+| `dial-no-label` | "Setting a dial ... does not change a label" | Lab, Registry |
+| `status-not-label` | "A status is not a label. Opening this does not promote a link." (atlas-shell.js) | Lab, stage pages |
+| `live-no-promote` | "Live verdicts never promote cards"; "Live · not a promotion" (playground.js, engine-views.js, lab.html) | Lab |
+| `locked-not-prediction` | "Locked evaluation, not a prediction" (plus "of necessary conditions"); "relative consequences under the stated assumptions, not a history of our universe" | Lab, Map |
+| `pass-not-works` | PASS = no encoded physical precondition failed; it never means the stage happens (new, plainer statement of what the engine already returns) | Lab |
+| `sample-computed` | "Locked sample N" / "Live sample N", built from the grid; the ring is our universe when the other dials are at ours; colour is stage status under the locked rules, not a prediction (atlas-shell.js) | Lab |
+| `held-fixed` | G and one time dimension fixed; proton mass fixed when beta varies; the other four dials at board values | Lab |
+| `sensitivity-conditional` | "Holds only while the other dials stay at the values on this board ... A change of status is not a range that unconditionally breaks a stage." (models/atlas.js, atlas-shell.js) | Lab |
+| `free-play` | "Free play. Exploration. Values may leave the locked ranges. This is not a claim." and the off-lock "Example data only — not a claim" banners (playground.js) | Lab |
+| `example-no-verdict` | "Example data" stamp; a model with `example: true` never shows an engine verdict (MODELS.md, views.js) | Lab, views |
+| `starter-not-card` | Starter frames come from the pinned Universe Starter and are not the card beside them; the Starter is a toy lattice simulation, not the map; its beta is a different symbol (lab.html, engine-views.js, MODELS.md) | Lab |
+| `edge-not-claim` | "An edge is not a claim"; "Live runs do not add or promote links"; "Nothing here changes a label" | Map |
+| `solid-edges-stated` | Every solid edge is stated in a file; dashed lines mark where no link is recorded (replaces "No edge is inferred", scoped) | Map |
+| `ghost-not-link` | "Ghost edges are not links"; "no link recorded" | Map (Chain, Gaps) |
+| `colour-axis-named` | Each legend names its axis (provenance or edge class); colour is never the strength label | Map |
+| `untyped-not-dependency` | "Linked records (dependency not yet typed)" for untyped refs; weakest-link flags shown | record pages |
+| `ai-reviewed` | Reviewed by an AI team, not externally human-refereed; labels are not a field's consensus | every footer, Questions view, record pages |
+| `gate-count` | the computed count of gate signatures and of legacy cards (null arm not run) | Experiments view header |
 
-## Open questions for reviewers
+## Settled in round 1
 
-1. Merge Graph and Full map (proposed) or keep two pages with distinct jobs?
-2. Static record pages at `r/<id>/` (proposed) or keep hash routes only?
-3. Questions in the main nav (proposed) or only as a Registry tab?
-4. Lab presets: are the five above the right ones, and should they live in a data file Physicist
-   owns (`site/presets.json`) rather than in code?
-5. Should the 3D view survive at all, given the Chain mode in 2D shows the same thing?
+Both reviewers agreed on the five open questions; the proposal now states them as decisions:
+
+1. Graph and Full map merge into `map.html` with Chain and Everything modes; `graph.html` and
+   `fullmap.html` redirect with their hash state (including `graph.html#...` states).
+2. Static record pages at `r/<id>/` with `.json` and `.txt` twins; hash routes redirect.
+3. Questions is in the main nav.
+4. Presets live in `site/presets.json`, owned by Physicist, with the rules and tests in the Lab
+   section.
+5. 3D is optional and low priority: lazy-loaded with vendored three.js, dropped if the build is
+   not small.
 
 ## Build order (later rounds, one PR each)
 
@@ -225,3 +347,39 @@ change):
 2. Registry (views, filters, Questions, Sources, split payload).
 3. Map (merge, modes, redirects, vendored three.js).
 4. Lab (intro, presets, legends, details, phone layout).
+
+Each build PR also measures and states the first-screen payload (target well under 1 MB) rather
+than assuming it.
+
+## Changes since round 1
+
+Physicist (changes) and Mathematician (approve with three precision points):
+
+- Lab intro is about physical preconditions, never "what still works"; PASS is defined; the
+  locked rules are named as a consequence table of necessary conditions (Physicist 1).
+- "Held fixed" strip under the map; the sensitivity caveat kept; the Universe Starter keeps a
+  visible "toy simulation, not the map" label and its own beta label; the lambda and dimensions
+  panel is kept (Physicist 1, 4, 5).
+- Honesty lines: completed (free play, example data, sensitivity, status-not-label, live not a
+  promotion, Starter, ghost edges, unsigned prototype), sample size computed, each line given an id
+  with a build test that fails if one is dropped (Physicist 2).
+- Map: a legend per mode with the axis named, never "colour is how sure"; strength as line style
+  in Everything mode; hub-edge coverage paragraph and distinct typed-link counts kept; ghost edges
+  dashed with their own legend entry and "No edge is inferred" scoped; Chain mode drawn as a DAG
+  (Physicist 3).
+- Record pages: "Linked records (dependency not yet typed)" for untyped refs and weakest-link flags
+  shown (Physicist 3); typed `depends_on` with each target's label, and `rivals` / `illustrates`
+  under their own headings, never under "Rests on"; question status inside the question box, not
+  beside the Strength chip (Mathematician 1, 2).
+- Presets: rule first, values only, `OURS` read from the engine, a check script, names in the
+  dial's own terms, no outcome-named presets; "Try it in the Lab" names a dial only where a link
+  states a dial window (Physicist 4).
+- Questions view: the status footnote matches `question_status` exactly (Mathematician 3); answer
+  count and strongest label shown; the 43 rival sets without a question file in the same list; the
+  AI-team line on the view (Physicist, Registry notes).
+- Field filter: 11 values from the data, computed, not "about 15" (Physicist, Registry notes).
+
+Not changed: no engine, label or label-meaning change is proposed. The mockups under
+`docs/design/inner-pages/` are round 1 wireframes for layout only; where they differ from this text
+(the "colour is how sure" line, the straight Chain spine, the "contested" pill beside the Strength
+chip, the round 1 preset names) this text governs, and the build PRs carry real screenshots.
