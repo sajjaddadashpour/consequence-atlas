@@ -1,8 +1,8 @@
 """The Lean rule set (lean/) must agree with verify.weakest_link on the real repository.
 
 Runs only where the Lean checker is built (`cd lean && lake build`); the Lean workflow in CI builds
-it first. Set ATLAS_CHECK to the binary to use another build. Under CI (CI=true, as GitHub Actions
-sets it) a missing binary or a missing `lake` is a failure, not a skip, so a green check always means
+it first. Set ATLAS_CHECK to the binary to use another build. With ATLAS_REQUIRE_LEAN=1 (set only
+by the Lean workflow) a missing binary or a missing `lake` is a failure, not a skip, so a green check always means
 the comparison ran.
 """
 
@@ -25,13 +25,13 @@ from verify.weakest_link import analyse
 ROOT = repo_root()
 BIN = Path(os.environ.get("ATLAS_CHECK", ROOT / "lean" / ".lake" / "build" / "bin" / "atlas-check"))
 
-IN_CI = os.environ.get("CI", "").lower() == "true"
+REQUIRE_LEAN = os.environ.get("ATLAS_REQUIRE_LEAN", "") == "1"
 
 
 def _need(ok: bool, what: str) -> None:
     if not ok:
-        if IN_CI:
-            pytest.fail(f"{what} (CI must not skip the Lean checks)")
+        if REQUIRE_LEAN:
+            pytest.fail(f"{what} (the Lean workflow must not skip the Lean checks)")
         pytest.skip(what)
 
 
