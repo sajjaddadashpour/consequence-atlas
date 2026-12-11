@@ -22,7 +22,7 @@ theorem barnes (x : Rat) (hx : 0 ≤ x) (h : x * x = β₀ * 100) : 0.2333 < x �
 theorem tegmark (x : Rat) (hx : 0 ≤ x) (h : x * x = β₀ * 200) : 0.3300 < x ∧ x < 0.3301 :=
   root_between hx (by decide +kernel) (by rw [h]; decide +kernel) (by rw [h]; decide +kernel)
 
-theorem cube_bounds {y a b : Rat} (hy : 0 ≤ y) (ha : 0 ≤ a) (hlo : a^3 < y^3) (hhi : y^3 < b^3)
+theorem cube_bounds {y a b : Rat} (hy : 0 ≤ y) (_ha : 0 ≤ a) (hlo : a^3 < y^3) (hhi : y^3 < b^3)
     (hb : 0 ≤ b) : a < y ∧ y < b := by
   have mono : ∀ u v : Rat, 0 ≤ u → u ≤ v → u^3 ≤ v^3 := by
     intro u v hu huv

@@ -64,7 +64,8 @@ def main (args : List String) : IO UInt32 := do
     ("cross_axis_capped", toJson r.crossAxisCapped),
     ("typed_cards", toJson r.typedCards),
     ("questions", Json.arr qs.toArray),
-    ("proved_flags_match_report", Json.bool ((flags docs).length == r.flags.length)),
+    -- the proved `flags` and the printed report agree edge by edge, not only in number
+    ("proved_flags_match_report", Json.bool (flags docs == r.flags.map (fun f => (f.card, f.dependsOn)))),
     ("typed_cycle_free", Json.bool acyclic)]
   IO.println out.pretty
   return 0

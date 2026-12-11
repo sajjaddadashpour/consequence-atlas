@@ -7,8 +7,10 @@ import AtlasRules.WeakestLink
 `verify.weakest_link.analyse` step by step; `verify/tests/test_lean_rules.py` runs both on the
 repository and requires the same answer.
 
-`Check.sound` ties the running checker to the theorem in `WeakestLink`: when the checker reports no
-flag, the global weakest-link promise holds for every chain in the real graph.
+`Check.sound` ties the running checker to the theorem in `WeakestLink`. It is conditional: if the
+checker reports no flag, then along every chain of checked crosslinks in the graph it read, no claim
+is stronger than the cap of what it rests on. (On the real graph today the checker reports 6 flags,
+so the condition does not hold yet.)
 -/
 
 namespace Atlas.Check
@@ -126,8 +128,9 @@ theorem capConsistent : (graph docs).CapConsistent := by
     · simp [hc] at hs
   · simp at hs
 
-/-- **The checker is sound.** If `atlas-check` reports no weakest-link flag, then in the real graph
-no checked claim is stronger than the cap of anything beneath it, at any depth. -/
+/-- **The checker is sound.** If `atlas-check` reports no weakest-link flag, then in the graph it
+read no checked claim is stronger than the cap of anything it rests on through checked crosslinks,
+at any depth. -/
 theorem sound (h : flags docs = []) {a t : String} (hpath : (graph docs).Chain a t)
     {s c : Strength} (hs : (graph docs).strength a = some s) (hc : (graph docs).cap t = .rank c) :
     s ≤ c :=

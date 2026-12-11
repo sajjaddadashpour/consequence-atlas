@@ -146,4 +146,41 @@ theorem cap_off_axis_le_conjecture (k : Kind) (l : Option String) (s : Strength)
     cases hl : CardLabel.ofString? l <;> simp_all [Option.elim]
     case some cl => cases cl <;> simp_all [cardCap]
 
+/-! ## The label table, pinned by the build
+
+`rank` only needs to be injective for the order lemmas above, so these facts pin the actual order and
+every row of the cap table to the label strings of `schema/label.schema.json` and to `STRENGTH`,
+`LINK_CAP`, `CARD_CAP` and `CARD_DEAD` in `verify/validate.py`. Re-ordering a rank or changing a cap
+now fails `lake build`, not only the Python comparison. -/
+
+/-- The strength axis, weakest first: ANALOGY-ONLY < CONJECTURE < MAINSTREAM-HYPOTHESIS < ESTABLISHED. -/
+theorem strength_order :
+    (Strength.ofString? "ANALOGY-ONLY").map Strength.rank = some 0 ∧
+    (Strength.ofString? "CONJECTURE").map Strength.rank = some 1 ∧
+    (Strength.ofString? "MAINSTREAM-HYPOTHESIS").map Strength.rank = some 2 ∧
+    (Strength.ofString? "ESTABLISHED").map Strength.rank = some 3 := by
+  decide
+
+/-- Every row of `dependency_cap` for links and cards, by label string. -/
+theorem cap_table :
+    dependencyCap .link (some "CONJECTURE") = .rank .conjecture ∧
+    dependencyCap .link (some "DERIVED-UNDER-ASSUMPTION") = .rank .conjecture ∧
+    dependencyCap .link (some "CONTESTED") = .rank .conjecture ∧
+    dependencyCap .link (some "ASSUMED") = .rank .conjecture ∧
+    dependencyCap .link (some "DERIVED") = .none ∧
+    dependencyCap .link (some "IMPORTED") = .none ∧
+    dependencyCap .card (some "CONJECTURE") = .rank .conjecture ∧
+    dependencyCap .card (some "FAILED") = .dead ∧
+    dependencyCap .card (some "DEAD-END") = .dead ∧
+    dependencyCap .card (some "INERT-BY-CONSTRUCTION") = .dead ∧
+    dependencyCap .card (some "REPRODUCED") = .none ∧
+    dependencyCap .card (some "DIFFERS") = .none ∧
+    dependencyCap .card (some "ROBUST") = .none ∧
+    dependencyCap .card (some "KNOWN-MECHANISM") = .none ∧
+    dependencyCap .card (some "NOVEL-CANDIDATE") = .none ∧
+    dependencyCap .crosslink (some "ESTABLISHED") = .rank .established ∧
+    dependencyCap .attempt (some "ANALOGY-ONLY") = .rank .analogyOnly ∧
+    dependencyCap .question (some "ESTABLISHED") = .none := by
+  decide
+
 end Atlas
