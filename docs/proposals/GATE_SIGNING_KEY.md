@@ -1,6 +1,7 @@
 # Where the gate's signing key lives (Claude, 2026-12-11) — PROPOSAL
 
-Decision (Sajjad, 2026-12-11): option A, a GitHub Actions secret. The signer for A is built in this
+Decision (Sajjad, 2026-12-11): option A, a GitHub Actions secret. He trusts the agent seats and does
+not want them treated as a threat, so steps 1 to 2 below are optional hardening, not prerequisites. The signer for A is built in this
 branch; the settings steps below are his to do, and nothing signs until they are done.
 
 Goal: the first Atlas card carrying a gate signature that agents cannot forge, so the checked labels
@@ -69,7 +70,8 @@ so a GitHub token that can edit workflows cannot reach it. More moving parts; so
   has the owner's power. A review rule cannot help while agents and owner share one login, because the
   author of a pull request cannot approve it.
 
-So option A is safe only once no agent acts as an admin. Two ways to get there:
+So, strictly, option A keeps the key from agents only once no agent acts as an admin. The owner has
+accepted this risk (2026-12-11). The ways to remove it later:
 
 - **A with separate accounts.** The Grok seats get their own GitHub account, and Claude is connected
   through a second account too (claude.ai/connect-github while signed in to that account). Both are
@@ -116,6 +118,8 @@ Remaining risk, stated plainly: the `gate` job runs the engine and its npm packa
 what the report says. The key itself stays out of reach of that job.
 
 ## Steps for Sajjad, in order (path A)
+
+Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1b and 2.
 
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
