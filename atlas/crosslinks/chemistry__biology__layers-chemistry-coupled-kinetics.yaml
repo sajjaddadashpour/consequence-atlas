@@ -1,0 +1,53 @@
+id: x.cross.layers-chemistry-coupled-kinetics
+a:
+  field: chemistry
+  pattern: Coupled synthesis with kinetic trapping. An uphill step (ΔG > 0) runs when coupled to a larger downhill one so that ΔG_total < 0. Its product persists when the barrier back is high (E_a ≫ k_B T), because the reverse rate goes as exp(−E_a/k_B T); catalysts choose which coupled path runs by lowering one barrier.
+  refs:
+  - x.physics.kramers-eyring-rate-bridge
+b:
+  field: biology
+  pattern: Ribosomal peptide-bond formation (ΔG°' ≈ +10 to +20 kJ/mol) is paid by about four phosphoanhydride bonds (two in amino-acid activation, two GTP in elongation). At 30.5 kJ/mol each (standard) that is 122 kJ/mol, and at about 50 kJ/mol each (cellular conditions) about 200 kJ/mol; so 5–16% is stored and 84–95% is dissipated as heat. Far more is burned than stored.
+connection: '(1) Coupling: the build (peptide bond) and the burn (ATP/GTP hydrolysis) are one coupled process with ΔG_total < 0, and the burn is several times the build. (2) Kinetic trapping: both the stored product and the fuel are kept by barriers. ATP itself is a kinetically trapped store; Stockbridge and Wolfenden (2009) measured its slow spontaneous reaction and found kinases accelerate phosphoryl transfer 10^12- to 10^14-fold, so catalysis, not thermodynamics alone, decides which coupled reaction runs and when. Rates follow the Eyring/Kramers form (x.physics.kramers-eyring-rate-bridge). (3) Where it stalls: when the supply flux of activated carriers falls below the rate of their hydrolysis and the thermal decay of products, net synthesis stops and the layer degrades (proteins turn over, peptides hydrolyse).'
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: A biosynthetic step with ΔG > 0 is shown to proceed at a sustained net rate with no coupled exergonic reaction or other free-energy input (ΔG_total > 0); or kinetically trapped products are found to revert at rates far above exp(−E_a/k_B T) expectations without a catalyst; or measured ATP/GTP use per peptide bond is found to be well below the energy stored.
+sources:
+- stockbridge-wolfenden2009
+- eyring1935-activated-complex
+- kramers1940-brownian-escape
+- hanggi1990-reaction-rate-theory
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-10 (America/Regina) by Physicist for the chemistry seat to review (Board item 0004-build-and-burn-answers). ESTABLISHED covers coupled ΔG_total < 0 synthesis, kinetic trapping by barriers and catalysis (textbook thermodynamics and rate theory, with the cited rate-theory and kinase papers). The peptide figures are IMPORTED textbook values not separately sourced on this card: ΔG°' ≈ +10 to +20 kJ/mol for the peptide bond, about 4 phosphoanhydride bonds per bond, ATP hydrolysis 30.5 kJ/mol standard and about 50 kJ/mol in cells. Arithmetic (checks.py): standard 122 kJ/mol paid, 8–16% stored; cellular about 200 kJ/mol paid, 5–10% stored; across both 5–16% stored, 84–95% dissipated. x.chemistry.atp-hydrolysis-ceiling (CONJECTURE) is related but is not a dependency."
+evidence_rung: 2
+rung_basis: 'Laboratory interventions: temperature-dependent rate measurements with and without enzymes (Stockbridge and Wolfenden 2009) and calorimetric free energies of coupled reactions.'
+model_exists: true
+model_refs:
+- eyring1935-activated-complex
+- kramers1940-brownian-escape
+related:
+- x.chemistry.atp-hydrolysis-ceiling
+depends_on:
+- x.physics.kramers-eyring-rate-bridge
+relation: combinable
+rival_set: q.cross.how-layers-form-and-persist
+rival_role: rival
+rivals:
+- x.cross.how-layers-form-and-persist-question
+- x.cross.layers-physics-thermodynamic-coupling
+- x.cross.layers-chemistry-coupled-kinetics
+- x.cross.layers-biology-metabolism-transitions
+- x.cross.layers-history-surplus-stacking
+- x.cross.layers-philosophy-modular-dissipative
+- x.cross.how-layers-form-and-persist-other
+addresses: q.cross.how-layers-form-and-persist
+plain:
+  summary: Cells build big molecules by pairing each uphill step with a bigger downhill one, and barriers keep the products from falling apart.
+  says: Joining two amino acids costs energy. The cell pays by breaking about four energy-carrying bonds, which releases several times more than the new bond stores; most of it ends as heat. What is built lasts because breaking it again needs a push over a barrier that is rare at body temperature. Enzymes lower chosen barriers, so they decide which reactions run.
+  evidence: Thermodynamics of coupled reactions, rate theory for crossing barriers (Eyring 1935, Kramers 1940, reviewed 1990), and laboratory measurements showing kinases speed up phosphate transfer by 10^12 to 10^14 times.
+  result: Holds as standard chemistry. For a peptide bond, roughly 5–16% of the energy spent is stored and 84–95% is given off.
+  would_change_mind: A cell reaction that runs uphill with nothing paying for it, products that fall apart much faster than their barriers allow, or a peptide bond made for less energy than it stores.
+  why_matters: 'It is the chemical version of the shared shape: the build always rides on a bigger burn, and barriers decide what lasts. The biology answer leans on it.'
+  written_by: physicist

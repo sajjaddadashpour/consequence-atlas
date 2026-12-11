@@ -1,0 +1,57 @@
+id: x.cross.layers-philosophy-modular-dissipative
+a:
+  field: philosophy
+  pattern: "Simon's watchmaker model (1962): assembling from stable intermediate modules, so that an interruption costs only the current module, is a sufficient route to complex hierarchical structure. With 1,000 parts, 10-part modules and a 1% chance of interruption per part, Simon estimates the modular builder is about 4,000 times faster; an exact expected-time calculation for the same example gives about 1974 times. A large speed-up in Simon's model, shown sufficient, not shown necessary."
+b:
+  field: physics
+  pattern: 'Dissipative structures (Nicolis and Prigogine 1977): ordered patterns maintained by a flow of energy and matter through an open system far from equilibrium, which disappear when the flow stops.'
+connection: "Proposed common schema for all five answers: a layer forms when (i) a flux runs through an open system, (ii) a ratchet keeps what was built (binding, kinetic barriers, replication, institutions), and (iii) stable modules are reused as parts of the next layer. Per-claim epistemic split, stated because the crosslink label set has no DERIVED-UNDER-ASSUMPTION value: (a) Simon's speed-up is DERIVED-UNDER-ASSUMPTION (it follows inside his model; recomputed in code); (b) dissipative structures exist and persist only under flux: established; (c) Prigogine's minimum entropy production theorem: established only in its narrow domain (near equilibrium, linear regime, steady states); (d) a general principle of maximum entropy production: contested, a conjecture (reviewed by Martyushev and Seleznev 2006 as a proposal), and NOT used by this card; (e) that one flux-ratchet-reuse schema is the shared structure of how layers form across physics, chemistry, biology and history: CONJECTURE. The card label is set by (e). Historical lineage (Heraclitus fragment B30 on an ever-living fire kindled and quenched in measures; Aristotle on potential and actual; Mulla Sadra's substantial motion; Whitehead's process) is ANALOGY-ONLY context, not support."
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+steps:
+- from: flux through an open system
+  to: persisting dissipative structure
+  label: ESTABLISHED
+  sources:
+  - nicolis-prigogine1977-self-organization
+- from: persisting dissipative structure
+  to: one flux-ratchet-reuse schema shared by layer formation in all five fields
+  label: CONJECTURE
+  sources:
+  - simon1962-architecture-complexity
+breaks_if: A well-documented case of lasting layered structure is shown to form without flux, without a ratchet, or without reuse of stable modules (non-modular one-shot assembly that is not slower than modular assembly under comparable interruption rates); or the five field answers are shown to require incompatible mechanisms that the schema can describe only by changing what flux, ratchet and module mean case by case.
+sources:
+- simon1962-architecture-complexity
+- nicolis-prigogine1977-self-organization
+- martyushev-seleznev2006-mep
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-10 (America/Regina) by Physicist for the philosophy seat to review (Board item 0004-build-and-burn-answers). Label: the crosslink label enum is ESTABLISHED / MAINSTREAM-HYPOTHESIS / CONJECTURE / ANALOGY-ONLY; DERIVED-UNDER-ASSUMPTION exists only for atlas links, so it is used here in prose for claim (a) only. Overall CONJECTURE because claim (e), the cross-field schema, has not been tested as a whole. Corrections from review baked in: sufficiency not necessity (Simon's model is a sufficient model); 'a large speed-up in Simon's model', not 'exponential to polynomial or logarithmic'; Prigogine split into three claims (existence established; minimum entropy production narrow-domain; maximum entropy production contested). Simon's numbers: his text says 'about four thousand times'; checks.py with expected time ((1−p)^−n − 1)/p, p = 0.01, gives Tempus 2.316e6 versus Hora 111 subassemblies 1.174e3 part-additions, ratio 1974; Simon's success odds 0.99^1000 ≈ 4.32e-5 versus 0.99^10 ≈ 0.904. Either way a large speed-up; the exact factor depends on how interruption losses are counted. martyushev-seleznev2006-mep is cited to locate the contested principle, not as support. Lineage figures are not cited as sources."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- simon1962-architecture-complexity
+- nicolis-prigogine1977-self-organization
+depends_on: []
+relation: combinable
+rival_set: q.cross.how-layers-form-and-persist
+rival_role: rival
+rivals:
+- x.cross.how-layers-form-and-persist-question
+- x.cross.layers-physics-thermodynamic-coupling
+- x.cross.layers-chemistry-coupled-kinetics
+- x.cross.layers-biology-metabolism-transitions
+- x.cross.layers-history-surplus-stacking
+- x.cross.layers-philosophy-modular-dissipative
+- x.cross.how-layers-form-and-persist-other
+addresses: q.cross.how-layers-form-and-persist
+plain:
+  summary: 'A guess at the common recipe behind every answer: energy flowing through, a ratchet that keeps what was built, and finished parts reused as building blocks.'
+  says: Simon's watchmaker story shows that building from stable sub-parts can be far faster than building everything in one go, in his example about 4,000 times. Prigogine showed that some ordered patterns last only while energy flows through. This card guesses that flow, a ratchet and reuse of parts are the shared recipe in all five fields. Old philosophers said similar things; that is resemblance only.
+  evidence: Simon's 1962 model, rechecked in code (the exact factor comes out near 1974 rather than 4,000, still a large speed-up), and the 1977 theory of ordered patterns kept up by energy flow. The cross-field recipe itself has not been tested.
+  result: Simon's model works as a possible route, not the only route. The idea that the universe always maximises disorder production is disputed and is not used here.
+  would_change_mind: A lasting layer built with no energy flow, no ratchet, or no reuse of parts, or field answers that only fit the recipe by stretching its words.
+  why_matters: If the recipe holds it gives the atlas one way to compare layers across fields; if it fails, the five answers stand on their own.
+  written_by: physicist
