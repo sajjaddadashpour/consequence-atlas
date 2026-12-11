@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consequence-atlas.org/schema/v0/question.schema.json",
+  "title": "Atlas question",
+  "description": "One open question, in atlas/questions/<q-id>.yaml. A question is a hub: answers point at it (rival_set, or addresses on a crosslink) and are graded by their own evidence. A question carries no epistemic label of its own, because a question is neither true nor false; its status (open, contested, answered) is computed by verify from its answers and is never stored here. The id is the rival_set value its answers already carry.",
+  "type": "object",
+  "required": ["id", "asks", "statement", "fields", "relation", "card", "other"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^q\\.[a-z0-9][a-z0-9._-]{2,78}$",
+      "description": "Question id (q.<field>.<slug>). Equal to the rival_set value on its answer crosslinks."
+    },
+    "asks": {
+      "enum": ["how", "why", "what", "whether", "where-it-stops", "what-persists"],
+      "description": "Kind of question. how: by what mechanism or process. why: origin, initial conditions, fine-tuning or purpose (answers here never lift a how-answer). what: which thing, candidate or cause it is. whether: a yes/no question. where-it-stops: ceilings, limits and collapse. what-persists: lock-in, invariance and selection."
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 400,
+      "description": "The question in one sentence, ending with a question mark."
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z-]{1,30}$"},
+      "description": "Fields the question belongs to."
+    },
+    "relation": {
+      "enum": ["exclusive", "combinable"],
+      "description": "Copied from the rival set. exclusive: at most one answer is right. combinable: answers can each be partly right; the deciding test measures shares."
+    },
+    "card": {
+      "type": "string",
+      "description": "Alias: id of the existing rival_role=question crosslink for this set. Kept so old links keep working."
+    },
+    "other": {
+      "type": "string",
+      "description": "Id of the rival_role=other crosslink: the 'other / not yet proposed' answer, so the list of answers is never treated as complete."
+    },
+    "proposed_by": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

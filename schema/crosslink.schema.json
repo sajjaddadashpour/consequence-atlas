@@ -334,6 +334,41 @@
     },
     "plain": {
       "$ref": "plain.schema.json"
+    },
+    "depends_on": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Atlas ids this claim needs in order to hold. The only link kind that passes weakness upward: this card's label must be no stronger than any crosslink it depends on (checked by verify.weakest_link). Use illustrates for examples and rivals for competing answers."
+    },
+    "illustrates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "breaks_if"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "$ref": "#/$defs/id"
+          },
+          "breaks_if": {
+            "type": "string",
+            "minLength": 10,
+            "description": "What would show the example does not illustrate the pattern."
+          }
+        }
+      },
+      "description": "Examples that show a pattern found elsewhere. Never cited as support and never pass weakness. A shared-pattern claim made only through illustrates stays ANALOGY-ONLY unless a common mechanism is itself a graded answer."
+    },
+    "addresses": {
+      "type": "string",
+      "pattern": "^q\\.[a-z0-9][a-z0-9._-]{2,78}$",
+      "description": "Id of a question in atlas/questions/ that this card offers an answer to. For rival-set members, rival_set already means addresses; if both are given they must be equal. Does not pass weakness."
     }
   },
   "allOf": [
