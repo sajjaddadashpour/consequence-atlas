@@ -279,7 +279,9 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
     q_issues, q_warnings = _question_rules(documents)
     issues.extend(q_issues)
     warnings.extend(q_warnings)
-    issues.extend(_depends_on_rules(documents))
+    dep_issues, dep_warnings = _depends_on_rules(documents)
+    issues.extend(dep_issues)
+    warnings.extend(dep_warnings)
     known_atlas_ids = {
         doc.document["id"]
         for doc in documents
@@ -507,6 +509,14 @@ def _question_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[
         relation = members[0].document.get("relation")
         if q.document.get("relation") != relation:
             issues.append(Issue(q.path, f"question {qid!r}: relation {q.document.get('relation')!r} differs from its rival set ({relation!r})"))
+    # A standalone card that addresses a question with a rival set would move the question's status
+    # without passing the rival-set checks (rival_role, relation, card/other). Join the set instead.
+    for qid in sorted(set(standalone) & set(sets)):
+        for d in standalone[qid]:
+            issues.append(
+                Issue(d.path, f"crosslink {d.document['id']!r} addresses {qid!r}, which has a rival set; "
+                      "join the rival set (rival_set + rival_role) or drop addresses")
+            )
     missing = sorted(set(sets) - set(q_ids))
     if missing:
         warnings.append(
@@ -540,16 +550,51 @@ def _question_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[
 STRENGTH = ("ANALOGY-ONLY", "CONJECTURE", "MAINSTREAM-HYPOTHESIS", "ESTABLISHED")
 STRENGTH_RANK = {label: i for i, label in enumerate(STRENGTH)}
 
+# How a depends_on target on another axis caps the strength of what rests on it.
+# Atlas links (provenance axis): labels that say the link is itself unsure cap at CONJECTURE;
+# DERIVED and IMPORTED say where a link comes from, not how strong it is, so they set no cap.
+LINK_CAP = {"CONJECTURE": "CONJECTURE", "DERIVED-UNDER-ASSUMPTION": "CONJECTURE",
+            "CONTESTED": "CONJECTURE", "ASSUMED": "CONJECTURE"}
+# Experiment cards (promotion ladder): an unsigned CONJECTURE card caps at CONJECTURE. A FAILED,
+# DEAD-END or INERT-BY-CONSTRUCTION card did not show the mechanism; resting on one is flagged
+# (a warning, not an error: a claim that something does NOT happen may cite a failed run).
+# REPRODUCED sets no cap: a toy reproduction shows a mechanism, it is not a strength label.
+CARD_CAP = {"CONJECTURE": "CONJECTURE"}
+CARD_DEAD = frozenset({"FAILED", "DEAD-END", "INERT-BY-CONSTRUCTION"})
 
-def _depends_on_rules(documents: list[LoadedDocument]) -> list[Issue]:
+
+def dependency_cap(kind: str, label: object) -> tuple[str, str | None]:
+    """How a depends_on target limits what rests on it.
+
+    ("rank", L)  the dependent's label must be no stronger than L (strength axis);
+    ("dead", L)  the target is a failed / dead-end / inert experiment card (labelled L);
+    ("none", L)  no cap: a target on another axis whose label says nothing about strength.
+    """
+    lab = label if isinstance(label, str) else None
+    if kind in ("crosslink", "attempt") and lab in STRENGTH_RANK:
+        return "rank", lab
+    if kind == "link" and lab in LINK_CAP:
+        return "rank", LINK_CAP[lab]
+    if kind == "card" and lab in CARD_CAP:
+        return "rank", CARD_CAP[lab]
+    if kind == "card" and lab in CARD_DEAD:
+        return "dead", lab
+    return "none", lab
+
+
+def _depends_on_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issue]]:
     """Causal Kernel v0: weakest link along typed depends_on, and no depends_on cycle.
 
-    Only depends_on passes weakness (addresses, rival_set, rivals and illustrates never do). A target
-    outside the strength axis (an atlas link labelled DERIVED/IMPORTED/..., an experiment card on the
-    promotion ladder) is not compared: those labels measure provenance or promotion, not strength.
-    Unresolved ids are reported by _question_rules.
+    Only depends_on passes weakness (addresses, rival_set, rivals and illustrates never do). Targets
+    on another axis are capped by dependency_cap(): an atlas link labelled CONJECTURE,
+    DERIVED-UNDER-ASSUMPTION, CONTESTED or ASSUMED, or a CONJECTURE experiment card, caps the
+    dependent at CONJECTURE (error if stronger); resting on a FAILED / DEAD-END / INERT card is a
+    warning; DERIVED / IMPORTED links, REPRODUCED cards and other kinds set no cap and are counted
+    by python3 -m verify.weakest_link as uncapped cross-axis refs. Unresolved ids are reported by
+    _question_rules.
     """
     issues: list[Issue] = []
+    warnings: list[Issue] = []
     by_id: dict[str, LoadedDocument] = {}
     for d in documents:
         if isinstance(d.document, dict) and isinstance(d.document.get("id"), str):
@@ -569,14 +614,22 @@ def _depends_on_rules(documents: list[LoadedDocument]) -> list[Issue]:
             continue
         for ref in edges[who]:
             target = by_id.get(ref)
-            if target is None or target.kind not in ("crosslink", "attempt"):
+            if target is None:
                 continue
             t_label = target.document.get("label")
-            if t_label in STRENGTH_RANK and STRENGTH_RANK[label] > STRENGTH_RANK[t_label]:
+            mode, cap = dependency_cap(target.kind, t_label)
+            if mode == "dead":
+                warnings.append(
+                    Issue(d.path, f"crosslink {who!r} depends_on {ref!r}, an experiment card labelled {cap}; "
+                          "a failed run cannot support a positive claim (move it to illustrates, or keep it "
+                          "only if the claim is that the mechanism does not occur)")
+                )
+            elif mode == "rank" and STRENGTH_RANK[label] > STRENGTH_RANK[cap]:
+                via = "" if cap == t_label else f" (a {target.kind} labelled {t_label}, which caps at {cap})"
                 issues.append(
                     Issue(
                         d.path,
-                        f"crosslink {who!r} is {label} but depends_on {ref!r}, which is {t_label}; "
+                        f"crosslink {who!r} is {label} but depends_on {ref!r}, which is {cap}{via}; "
                         "a claim can be no stronger than what it depends on (lower the label, or "
                         "move the ref to illustrates/rivals if it is not a premise)",
                     )
@@ -610,7 +663,7 @@ def _depends_on_rules(documents: list[LoadedDocument]) -> list[Issue]:
             else:
                 state[node] = 2
                 trail.pop()
-    return issues
+    return issues, warnings
 
 
 def _source_identifier_rules(doc: LoadedDocument) -> tuple[list[Issue], list[Issue]]:
