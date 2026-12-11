@@ -77,7 +77,8 @@ def payload_for(result: dict, card: dict, engine_sha256: str, timestamp: str, ru
          "seeds": r["seeds"], "n_seeds": min((len(v) for v in r["seeds"].values()), default=0), "timestamp": timestamp,
          "card_sha256": card_sha256(card), "outputs_sha256": outputs_sha256(card, card_dir),
          "gate_code_sha256": gate_code_sha256(), "rules_sha256": _sha(RULES_DOC.read_bytes()) if RULES_DOC.is_file() else None,
-         "repro_rel_tol": REPRO_REL_TOL, "repro_tolerance_fields": r.get("repro_tolerance_fields", [])}
+         "repro_rel_tol": REPRO_REL_TOL, "repro_tolerance_fields": r.get("repro_tolerance_fields", []),
+         "repro_max_rel_dev": r.get("repro_max_rel_dev", 0.0)}
     if runtime:
         p["runtime"] = runtime
     return p

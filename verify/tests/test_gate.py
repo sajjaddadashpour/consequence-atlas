@@ -249,6 +249,7 @@ def _tol_case(sub_m, got_m, sub_hash_ok=True, verdict=("STEADY", "STEADY")):
 def test_repro_float_tolerance_one_ulp_passes():
     r = _tol_case({"tEmpty": 20077.807458550556, "n": 14}, {"tEmpty": 20077.807458550553, "n": 14})
     assert r.status == "ok" and r.repro_matched == 5 and r.repro_tolerance == 1 and r.repro_tolerance_fields == ["tEmpty"]
+    assert 0 < r.repro_max_rel_dev < 1e-15
 
 
 def test_repro_tolerance_needs_bound_submitted_output():
@@ -264,6 +265,24 @@ def test_repro_tolerance_needs_bound_submitted_output():
 ])
 def test_repro_tolerance_rejects_real_differences(sub, got, verdict):
     assert _tol_case(sub, got, verdict=verdict).status == "REJECTED"
+
+
+def test_repro_verdict_flip_at_one_ulp_rejected():
+    r = _tol_case({"tEmpty": 20077.807458550556}, {"tEmpty": 20077.807458550553}, verdict=("STEADY", "DECAYS"))
+    assert r.status == "REJECTED" and r.repro_tolerance == 0
+
+
+def test_integers_must_match_exactly():
+    # 1e9 vs 1e9+1 is within 1e-9 relative, but counts are compared exactly
+    assert within_tolerance({"verdict": "A", "m": {"n": 10**9}}, {"verdict": "A", "m": {"n": 10**9 + 1}}) is None
+    r = _tol_case({"n": 10**9}, {"n": 10**9 + 1})
+    assert r.status == "REJECTED"
+    # a float near 1e9 still gets the relative test
+    assert within_tolerance({"verdict": "A", "m": {"x": 1e9 + 0.5}}, {"verdict": "A", "m": {"x": 1e9 + 0.75}}) == ["x"]
+
+
+def test_nested_values_compared_exactly():
+    assert within_tolerance({"verdict": "A", "m": {"v": [1.0, 2.0]}}, {"verdict": "A", "m": {"v": [1.0, 2.0 + 1e-15]}}) is None
 
 
 def test_within_tolerance_unit():
