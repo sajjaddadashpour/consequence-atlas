@@ -245,6 +245,25 @@ def test_keys_guard_symlinked_dir(tmp_path, monkeypatch, target):
     assert any("120000" in p for p in probs)
 
 
+
+def test_keys_guard_symlink_anywhere_under_verify(tmp_path, monkeypatch):
+    import os
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / "verify/other").write_text("x")
+    os.symlink("other", repo / "verify/validate.py")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "link")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("validate.py" in p and "120000" in p for p in probs), probs
+
+
+def test_keys_guard_tracked_bytecode(tmp_path, monkeypatch):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / "verify/gate/__pycache__").mkdir()
+    (repo / "verify/gate/__pycache__/attest.cpython-311.pyc").write_bytes(b"\x00")
+    _git(repo, "add", "-f", "-A"), _git(repo, "commit", "-qm", "pyc")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("compiled Python" in p for p in probs), probs
+
 def test_attest_refuses_symlinked_keys(tmp_path, keyed):
     import os
     k, kd = keyed
