@@ -148,6 +148,17 @@ what the report says. The key itself stays out of reach of that job.
 
 Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1b and 2.
 
+**Before the secret exists (preconditions for pasting `GATE_SIGNING_KEY` in step 4).** The public key
+(step 4, `gate-2026`) is already made and its public line sent. The private half is pasted as the secret
+only once all three hold (Physicist, Board 0043 B1):
+- (i) the Keys guard (PR 88) is accepted by the Board, in a re-pin of 0041, and merged on main;
+- (ii) `keys-guard` and `validate` have run once on main and are required status checks on main (step 4d,
+  done before the secret, not after);
+- (iii) every change under `verify/gate/keys/` and `.github/` goes through a Board item with at least one
+  reviewer other than its author, who reads that diff by hand. Code-owner review (step 2) stays optional,
+  per the owner's decision above; this hand review is what stands in for it.
+Until then the public-key pull request (PR 90) waits too, and nothing can sign.
+
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
    On that account make a fine-grained token for consequence-atlas only (Contents, Pull requests and
@@ -177,7 +188,7 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    Keys guard check until you add its fingerprint here.
 4c. **Order matters.** Set `GATE_KEY_FINGERPRINTS` (4b) before the public-key pull request merges.
    With the variable unset, the first key on main fails Validate, Gate sign and the Pages publish.
-4d. **Make the checks required (after this branch is on main).** Settings > Branches > edit the rule
+4d. **Make the checks required (after this branch is on main, and before the secret is pasted).** Settings > Branches > edit the rule
    for `main`: tick Require status checks to pass, and add `keys-guard` and `validate`. A check can
    be added only after it has run once on the repository. Until then a red check warns but does not
    block a merge (Physicist 0041 D1); the key check on main above still holds either way.
@@ -196,6 +207,15 @@ To rotate: make the new key (step 4) with a new id, such as `gate-2027`; add its
 and the secret to the new key. Cards already signed by the old key keep verifying while its public key
 stays in `keys/`. To retire the old key entirely, remove its file and fingerprint: every card signed by
 it then fails Validate and drops back until the gate re-signs it with the new key (Mathematician 0041 N6).
+
+**If the private key may have leaked.** Only the owner acts, in this order: (1) delete the
+`GATE_SIGNING_KEY` secret from the `gate-signing` environment, so nothing more can be signed; (2) remove
+that key's fingerprint from `GATE_KEY_FINGERPRINTS`; (3) delete its file from `verify/gate/keys/` in a
+pull request through the Board. Cards it signed then fail Validate and drop back to CONJECTURE until a
+new key re-signs them. Then make a new key under a new id (step 4).
+
+A fingerprint pins a key, not an id: a copy of an approved key saved under another `gate-<name>` passes
+the Keys guard, because it is the same public key (Physicist 0043 N5).
 
 ## First card to sign
 
