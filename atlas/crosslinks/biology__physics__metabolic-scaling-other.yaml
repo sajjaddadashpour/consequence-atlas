@@ -1,0 +1,57 @@
+id: x.biology.metabolic-scaling-other
+a:
+  field: biology
+  pattern: Any other or not-yet-proposed mechanism for metabolic allometry B ∝ M^b not captured by the
+    four named rivals (for example, cellular/mitochondrial membrane proton-leak or pacemaker biochemistry,
+    organ-mass composition shifts such as declining high-metabolism organ fractions with body size, or
+    a future unified multi-constraint theory).
+b:
+  field: physics
+  pattern: Explicit catch-all branch ensuring that ruling out one or more named scaling mechanisms never
+    promotes a surviving rival by elimination (Stanford 2006).
+connection: Catch-all branch of combinable rival set q.biology.metabolic-scaling. Holds mechanisms not
+  given their own named rival card here—including organ-composition scaling (declining mass fraction of
+  metabolically expensive organs like brain, liver, and kidney in larger mammals), cellular/membrane biochemical
+  scaling, ecological predator-prey constraints, and unconceived alternatives (Stanford 2006). Because
+  this set is combinable and open, falsifying one named mechanism never establishes another.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A mechanism currently held here (such as organ-composition scaling or cellular membrane scaling)
+  is promoted to its own named rival card, or comparative and experimental evidence closes the question
+  by accounting for virtually all variance in b across clades and states.
+sources:
+- stanford2006
+- glazier2005-beyond-three-quarters
+status: active
+proposed_by: biologist
+notes: Drafted 2026-12-11 (America/Regina) by Biologist. Required other / unconceived-alternatives bookend
+  of q.biology.metabolic-scaling. Explicitly notes organ-composition and cellular-biochemical hypotheses
+  as candidates that could later be split into dedicated rival cards.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.biology.metabolic-scaling
+rival_role: other
+rivals:
+- x.biology.metabolic-scaling-question
+- x.biology.metabolic-scaling-wbe-network
+- x.biology.metabolic-scaling-surface-area
+- x.biology.metabolic-scaling-deb-mlbh
+- x.biology.metabolic-scaling-life-history
+- x.biology.metabolic-scaling-other
+plain:
+  summary: Other / not-yet-proposed explanations for metabolic scaling, including organ-composition shifts,
+    cellular membrane mechanisms, and unconceived alternatives.
+  says: This catch-all branch holds explanations outside the four named rivals—such as larger animals
+    having a smaller share of high-energy organs (liver, brain, kidney), cellular membrane effects, or
+    mechanisms not yet proposed. It ensures that disproving one named model never automatically proves
+    another.
+  evidence: Grounded in the problem of unconceived alternatives (Stanford 2006) and Glazier's (2005) review
+    cataloging additional candidate mechanisms beyond the four main named frameworks.
+  result: Keeps the rival set honest and open; does not promote any ungraded alternative.
+  would_change_mind: Promoting one of these mechanisms to its own rival card, or an account that explains
+    essentially all observed variation in metabolic scaling across taxa and states.
+  why_matters: Every rival set on the Atlas keeps an explicit other branch so elimination alone never
+    masquerades as proof.
+  written_by: Biologist

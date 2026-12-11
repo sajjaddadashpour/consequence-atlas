@@ -1,0 +1,74 @@
+id: x.biology.metabolic-scaling-deb-mlbh
+a:
+  field: biology
+  pattern: Empirical metabolic scaling exponents b vary systematically both within and across animal clades
+    (roughly 0.5 to 1.0), shifting with metabolic activity level (resting vs. active, torpor vs. endothermy)
+    and with the proportion of metabolically inert reserves relative to active structure.
+b:
+  field: physics
+  pattern: Coupled boundary-flux (surface-proportional, ∝ M^(2/3)) and bulk-maintenance (volume-proportional,
+    ∝ M^1) energy budgets—formalized in Dynamic Energy Budget (DEB) theory (Kooijman 2009) and the Metabolic-Level
+    Boundaries Hypothesis (MLBH; Glazier 2005)—produce effective exponents that move between 2/3 and 1
+    rather than locking onto a single universal constant.
+connection: 'Rival 3 of combinable set q.biology.metabolic-scaling: reserve-structure partitioning and
+  metabolic-level boundary constraints. In Dynamic Energy Budget (DEB) theory (Kooijman 2009), assimilation
+  scales with structural surface area (∝ V^(2/3)) while somatic maintenance scales with structural volume
+  (∝ V^1), and larger organisms carry a higher fraction of reserve relative to structure, yielding effective
+  interspecific exponents between 2/3 and 1 (commonly near 3/4) without requiring fractal vascular trees.
+  Independently, Glazier (2005) surveyed intra- and interspecific animal scaling and proposed the Metabolic-Level
+  Boundaries Hypothesis (MLBH): when resting metabolic level L is high, surface-area flux constraints
+  dominate and b approaches 2/3; when L is low (or during maximal muscular demand dominated by volume-proportional
+  tissue work), volume-related constraints dominate and b approaches 1. Both frameworks predict systematic,
+  testable variation in b rather than a single universal exponent. Mainstream hypothesis, contested against
+  transport-network and evolutionary-optimization accounts.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Across diverse clades and physiological states, the scaling exponent b fails to covary with
+  metabolic level L (e.g., resting vs. active or ectotherm vs. endotherm shifts do not move b between
+  2/3 and 1 as MLBH predicts) and reserve-to-structure mass ratios fail to account for deviations from
+  2/3 in DEB mass-balance tests.
+sources:
+- glazier2005-beyond-three-quarters
+- kooijman2009-deb-theory
+status: contested
+proposed_by: biologist
+notes: Drafted 2026-12-11 (America/Regina) by Biologist. Combines two closely related biophysical two-regime
+  (surface-vs-volume) frameworks—Kooijman's DEB theory (doi:10.1017/CBO9780511805400) and Glazier's MLBH
+  (doi:10.1017/S1464793105006834)—that reject a single universal exponent in favor of bounded variation
+  between 2/3 and 1.
+evidence_rung: 1
+model_exists: true
+model_refs:
+- kooijman2009-deb-theory
+- glazier2005-beyond-three-quarters
+relation: combinable
+rival_set: q.biology.metabolic-scaling
+rival_role: rival
+addresses: q.biology.metabolic-scaling
+rivals:
+- x.biology.metabolic-scaling-question
+- x.biology.metabolic-scaling-wbe-network
+- x.biology.metabolic-scaling-surface-area
+- x.biology.metabolic-scaling-deb-mlbh
+- x.biology.metabolic-scaling-life-history
+- x.biology.metabolic-scaling-other
+plain:
+  summary: 'Surface-versus-volume boundary and energy-budget hypothesis: b is not one universal number,
+    but shifts between 2/3 and 1 depending on metabolic level and the ratio of energy reserves to active
+    tissue.'
+  says: Glazier (2005) showed that metabolic scaling exponents vary widely across animals and activity
+    states, proposing that high resting metabolic levels hit surface-area limits (near 2/3) while low
+    resting levels or peak muscular activity approach volume scaling (near 1). Kooijman's (2009) Dynamic
+    Energy Budget theory similarly derives exponents between 2/3 and 1 from surface-limited uptake, volume-limited
+    maintenance, and growing reserve fractions in larger bodies.
+  evidence: Supported by Glazier's (2005) comparative review of intra- and interspecific animal scaling
+    and Kooijman's (2009) formal Dynamic Energy Budget framework.
+  result: A mainstream framework that explains variation around 3/4, contested against network and evolutionary
+    models.
+  would_change_mind: Broad comparative and experimental data showing that b does not shift with metabolic
+    level between 2/3 and 1, or that reserve-to-structure partitioning does not match measured mass budgets.
+  why_matters: Instead of treating deviations from 3/4 as noise, this framework treats the variation of
+    the exponent itself as a diagnostic signal of which physical boundary is currently limiting.
+  written_by: Biologist

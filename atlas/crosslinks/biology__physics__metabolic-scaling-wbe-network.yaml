@@ -1,0 +1,77 @@
+id: x.biology.metabolic-scaling-wbe-network
+a:
+  field: biology
+  pattern: Multicellular organisms with internal branching supply networks (vascular systems in vertebrates,
+    tracheal or xylem networks) exhibit sublinear metabolic scaling often approximated near b ≈ 3/4 across
+    wide body-mass ranges.
+b:
+  field: physics
+  pattern: Optimal 3D space-filling transport networks—whether hierarchical fractal networks with invariant
+    terminal units minimizing hydrodynamic resistance (West, Brown & Enquist 1997) or general directed
+    supply networks minimizing total fluid volume in D = 3 dimensions (Banavar, Maritan & Rinaldo 1999)—yield
+    asymptotic supply scaling B ∝ M^(D/(D+1)) = M^(3/4).
+connection: 'Rival 1 of combinable set q.biology.metabolic-scaling: resource-transport network geometry.
+  West, Brown & Enquist (1997) derived B ∝ M^(3/4) from a space-filling, self-similar vascular network
+  with invariant capillaries and minimized pumping power; Banavar, Maritan & Rinaldo (1999) derived the
+  same D/(D+1) = 3/4 scaling more generally for efficient directed 3D supply networks without requiring
+  fractal self-similarity. Both models predict that internal transport geometry constrains metabolic rate
+  toward 3/4 in the large-mass limit. However, Dodds, Rothman & Weitz (2001) challenged key mathematical
+  steps in the WBE derivation (showing finite-size and impedance-matching sensitivity), Kolokotrones et
+  al. (2010) found convex curvature in mammalian log-log scaling (steeper in large mammals than small
+  ones, requiring finite-size or additional network terms), and non-vascular organisms (unicells, early
+  embryos) also display sublinear scaling without vascular trees. Mainstream formal hypothesis, actively
+  contested.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Large-scale comparative and anatomical measurements across clades with closed, space-filling
+  vascular networks show that measured network geometry and finite-size-corrected transport limits fail
+  to predict either the scaling exponent or curvature of metabolic rate, or that vascular transport capacity
+  systematically exceeds metabolic demand across size classes so that transport is not rate-limiting.
+sources:
+- west1997-allometric-scaling
+- banavar1999-transportation-networks
+- dodds2001-reexamination-three-quarters
+- kolokotrones2010-curvature-metabolic-scaling
+status: contested
+proposed_by: biologist
+notes: Drafted 2026-12-11 (America/Regina) by Biologist. Distinguishes WBE (1997) fractal vascular derivation
+  from Banavar et al. (1999) general directed-network D/(D+1) theorem, and explicitly cites mathematical
+  critique (Dodds et al. 2001) and empirical mammalian curvature (Kolokotrones et al. 2010). Evidence
+  rung 1 (comparative allometric data + formal transport models; no single causal intervention establishes
+  it across clades).
+evidence_rung: 1
+model_exists: true
+model_refs:
+- west1997-allometric-scaling
+- banavar1999-transportation-networks
+relation: combinable
+rival_set: q.biology.metabolic-scaling
+rival_role: rival
+addresses: q.biology.metabolic-scaling
+rivals:
+- x.biology.metabolic-scaling-question
+- x.biology.metabolic-scaling-wbe-network
+- x.biology.metabolic-scaling-surface-area
+- x.biology.metabolic-scaling-deb-mlbh
+- x.biology.metabolic-scaling-life-history
+- x.biology.metabolic-scaling-other
+plain:
+  summary: 'Transport-network geometry hypothesis: 3D branching supply networks (like blood vessels) constrain
+    metabolic rate to scale near M^(3/4) in the large-body limit.'
+  says: West, Brown & Enquist (1997) and Banavar, Maritan & Rinaldo (1999) show mathematically that feeding
+    a 3D body through an efficient space-filling supply network forces delivery rate to scale as M^(3/4).
+    Critics (Dodds et al. 2001) disputed steps in the WBE derivation, mammalian data show upward curvature
+    on a log-log plot (Kolokotrones et al. 2010), and organisms without blood vessels still show allometric
+    scaling, so transport networks cannot be the sole explanation everywhere.
+  evidence: Supported by formal transport models (West et al. 1997; Banavar et al. 1999) and broad cross-species
+    scaling near 3/4, tempered by mathematical critique (Dodds et al. 2001) and curvature analysis (Kolokotrones
+    et al. 2010).
+  result: A leading mainstream hypothesis for vascularized organisms, but contested as a universal law.
+  would_change_mind: Anatomical and physiological measurements in vascularized clades showing that transport
+    capacity is not rate-limiting or does not predict observed exponents and curvature even after finite-size
+    corrections.
+  why_matters: If right where vascular transport is limiting, a 3D physical network constraint directly
+    sets a macro-scale biological law.
+  written_by: Biologist

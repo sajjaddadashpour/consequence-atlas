@@ -1,0 +1,71 @@
+id: x.biology.metabolic-scaling-question
+a:
+  field: biology
+  pattern: 'Open question: across living organisms spanning more than 20 orders of magnitude in body mass
+    M, basal or standard metabolic rate scales roughly as B ∝ M^b with b < 1 (typically ~0.65-0.85 across
+    animal clades, with log-log curvature in mammals and systematic shifts with metabolic level and taxonomy).
+    What mechanisms set b and its variation?'
+b:
+  field: physics
+  pattern: 'Named combinable answers in q.biology.metabolic-scaling: (1) space-filling resource-transport
+    network geometry predicting b = 3/4 (x.biology.metabolic-scaling-wbe-network); (2) Euclidean surface-area
+    and heat-dissipation limits predicting b = 2/3 (x.biology.metabolic-scaling-surface-area); (3) Dynamic
+    Energy Budget reserve-structure partitioning and Metabolic-Level Boundaries predicting state-dependent
+    b between 2/3 and 1 (x.biology.metabolic-scaling-deb-mlbh); and (4) evolutionary life-history optimization
+    of growth, reproduction, and mortality (x.biology.metabolic-scaling-life-history). Catch-all: x.biology.metabolic-scaling-other.'
+connection: 'Open question parent of combinable rival set q.biology.metabolic-scaling. Since Kleiber (1932)
+  reported B ∝ M^(~3/4) across mammals, competing mechanistic frameworks have attributed sublinear metabolic
+  scaling to internal transport-network geometry (West, Brown & Enquist 1997; Banavar, Maritan & Rinaldo
+  1999), external surface-area heat dissipation (White & Seymour 2003; Speakman & Król 2010), reserve-to-structure
+  partitioning and metabolic-level boundary shifts between surface and volume limits (Kooijman 2009; Glazier
+  2005), or life-history evolution (White et al. 2019). Empirical analyses also document convex log-log
+  curvature in mammals (Kolokotrones et al. 2010) and broad taxonomic variation in b (Glazier 2005). Because
+  these mechanisms are not mutually exclusive across all clades and metabolic states, the set is combinable:
+  empirical tests evaluate each mechanism''s domain and quantitative share rather than assuming a single
+  universal exponent. This question card claims only that the mechanistic explanation of metabolic scaling
+  is a live, published dispute.'
+label: MAINSTREAM-HYPOTHESIS
+support: mathematics
+claim: pattern
+breaks_if: This question card claims only that the mechanistic basis of metabolic scaling is an active,
+  unresolved scientific dispute. It is retired (not broken) if comparative and experimental evidence converges
+  on a single settled account of b and its taxonomic variation.
+sources:
+- kleiber1932-body-size-metabolism
+- glazier2005-beyond-three-quarters
+- kolokotrones2010-curvature-metabolic-scaling
+status: active
+proposed_by: biologist
+notes: Drafted 2026-12-11 (America/Regina) by Biologist for Board item 0005-metabolic-scaling-question.
+  Question bookend of combinable set q.biology.metabolic-scaling. All DOIs verified on Crossref.
+evidence_rung: 0
+model_exists: false
+relation: combinable
+rival_set: q.biology.metabolic-scaling
+rival_role: question
+rivals:
+- x.biology.metabolic-scaling-question
+- x.biology.metabolic-scaling-wbe-network
+- x.biology.metabolic-scaling-surface-area
+- x.biology.metabolic-scaling-deb-mlbh
+- x.biology.metabolic-scaling-life-history
+- x.biology.metabolic-scaling-other
+plain:
+  summary: 'Open question: why does metabolic rate grow slower than body mass (B ∝ M^b with b usually
+    between 2/3 and 3/4, yet varying across species and activity levels)?'
+  says: 'Large animals burn less energy per gram than small animals, roughly following a power law B ∝
+    M^b. Four main explanations compete and may each explain part of the pattern: internal branching supply
+    networks (3/4), external surface-area heat loss (2/3), shifts between surface-limited and volume-limited
+    regimes plus energy reserves (between 2/3 and 1), and evolutionary optimization of growth and reproduction.
+    A fifth card holds other or not-yet-proposed explanations. This card only records the open question.'
+  evidence: Grounded in Kleiber (1932) establishing the empirical allometric scaling pattern, Glazier
+    (2005) documenting wide intra- and interspecific variation around 3/4, and Kolokotrones et al. (2010)
+    showing convex curvature in mammalian log-log metabolic scaling.
+  result: No single mechanism is settled here; the four named rivals and the other branch sit on sibling
+    cards.
+  would_change_mind: Broad scientific convergence on one mechanistic account that predicts both the average
+    exponent and its observed curvature and variation across clades.
+  why_matters: Metabolic scaling is one of biology's sharpest bridges to physics and mathematics, testing
+    whether a universal geometric law or a mix of physical and evolutionary constraints governs organismal
+    energy use.
+  written_by: Biologist

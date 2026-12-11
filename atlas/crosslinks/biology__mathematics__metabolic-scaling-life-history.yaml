@@ -1,0 +1,66 @@
+id: x.biology.metabolic-scaling-life-history
+a:
+  field: biology
+  pattern: Metabolic rate, growth rate, body size, and reproductive output co-evolve across animal lineages,
+    exhibiting heritable variation and lineage-specific allometric slopes rather than a single invariant
+    physical constant.
+b:
+  field: mathematics
+  pattern: Dynamic life-history optimization models (maximizing lifetime reproductive fitness under size-dependent
+    growth, reproduction, and mortality schedules) predict sublinear metabolic allometry (b < 1, typically
+    ~0.65-0.85) as an evolved optimum without imposing a fixed 2/3 or 3/4 physical transport constraint
+    (White et al. 2019).
+connection: 'Rival 4 of combinable set q.biology.metabolic-scaling: evolutionary life-history optimization.
+  White et al. (2019) combined phylogenetic comparative analyses across animals with life-history optimization
+  modeling to argue that metabolic allometry is not fixed by a single universal physical geometry (2/3
+  or 3/4), but arises and is maintained by natural selection jointly optimizing growth, reproduction,
+  and survival across body sizes. In this view, physical transport and thermal geometry set outer feasibility
+  bounds, while selection on life-history schedules determines where within those bounds a lineage''s
+  scaling exponent sits. Mainstream hypothesis, actively contested against primarily physical-constraint
+  accounts.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Artificial-selection or phylogenetic comparative tests show that metabolic scaling exponents
+  cannot evolve independently of vascular or surface geometry even when growth-reproduction-mortality
+  schedules are strongly altered, or that life-history optimization models fail to predict observed clade-specific
+  scaling slopes without embedding a hard 2/3 or 3/4 physical constraint.
+sources:
+- white2019-origin-maintenance-allometry
+- glazier2005-beyond-three-quarters
+status: contested
+proposed_by: biologist
+notes: Drafted 2026-12-11 (America/Regina) by Biologist. Represents the evolutionary/life-history optimization
+  pole of the metabolic-scaling debate (White et al. 2019, Nature Ecology & Evolution, doi:10.1038/s41559-019-0839-9),
+  distinct from purely physical transport or heat-dissipation models.
+evidence_rung: 1
+model_exists: true
+model_refs:
+- white2019-origin-maintenance-allometry
+relation: combinable
+rival_set: q.biology.metabolic-scaling
+rival_role: rival
+addresses: q.biology.metabolic-scaling
+rivals:
+- x.biology.metabolic-scaling-question
+- x.biology.metabolic-scaling-wbe-network
+- x.biology.metabolic-scaling-surface-area
+- x.biology.metabolic-scaling-deb-mlbh
+- x.biology.metabolic-scaling-life-history
+- x.biology.metabolic-scaling-other
+plain:
+  summary: 'Evolutionary life-history hypothesis: natural selection optimizing growth, reproduction, and
+    survival produces sublinear metabolic scaling, rather than a single hard physical constant.'
+  says: 'White et al. (2019) argue that metabolic scaling is an evolved outcome of life-history trade-offs:
+    organisms allocate energy between growing larger and reproducing under mortality risk, and the optimal
+    strategy naturally produces sublinear scaling (b < 1) that varies across lineages. Physical transport
+    and heat loss set outer limits, rather than dictating one universal exponent.'
+  evidence: Supported by phylogenetic comparative analyses and life-history optimization modeling in White
+    et al. (2019), alongside broad taxonomic variation documented by Glazier (2005).
+  result: A mainstream evolutionary hypothesis, contested against primarily physical-constraint accounts.
+  would_change_mind: Selection experiments or comparative tests showing that metabolic scaling cannot
+    respond to changed life-history schedules independently of vascular or surface geometry.
+  why_matters: 'It tests a deep question across biology and physics: whether macro-scale scaling laws
+    are imposed directly by physical geometry or sculpted by natural selection within physical bounds.'
+  written_by: Biologist

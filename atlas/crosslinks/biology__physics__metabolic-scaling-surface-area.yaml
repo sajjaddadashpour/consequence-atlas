@@ -1,0 +1,72 @@
+id: x.biology.metabolic-scaling-surface-area
+a:
+  field: biology
+  pattern: Endothermic mammals controlling for body temperature, phylogeny/taxonomy, and digestive state
+    exhibit basal metabolic scaling close to b ≈ 2/3, and maximal sustained energy expenditure in endotherms
+    faces hyperthermia limits set by body surface area.
+b:
+  field: physics
+  pattern: Under Euclidean geometric similarity, external surface area A scales with body volume/mass
+    M as A ∝ M^(2/3), constraining convective, radiative, and evaporative heat dissipation as well as
+    surface-mediated flux across an organism's boundary.
+connection: 'Rival 2 of combinable set q.biology.metabolic-scaling: Euclidean surface-area and heat-dissipation
+  limits. White & Seymour (2003) analyzed 619 mammalian species after accounting for body temperature,
+  digestive state, and taxonomy and found basal metabolic rate proportional to M^(0.67) (95% CI including
+  2/3, excluding 3/4), consistent with classical surface-law scaling. Speakman & Król (2010) formalized
+  the Heat Dissipation Limit (HDL) theory, arguing that maximal sustained energy expenditure in endotherms
+  (such as lactation) is bounded by the physical capacity to dissipate metabolic heat across body surface
+  area (~M^(2/3)) without lethal hyperthermia. Scope limit: surface heat dissipation does not by itself
+  explain exponents well above 2/3 (such as b ≈ 0.75-0.9 in many ectotherms, inactive/maximal-activity
+  shifts, or steepened scaling in large mammals noted by Kolokotrones et al. 2010). Mainstream hypothesis,
+  contested in generality.'
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Body-temperature- and phylogenetically controlled endotherm datasets systematically yield basal
+  and maximal sustained scaling exponents significantly above 2/3 without compensating changes in surface-to-volume
+  shape, insulation, or evaporative cooling, or experimental cooling fails to lift sustained energy-expenditure
+  ceilings in endotherms.
+sources:
+- white2003-mammalian-bmr-two-thirds
+- speakman2010-heat-dissipation-limit
+- kolokotrones2010-curvature-metabolic-scaling
+status: contested
+proposed_by: biologist
+notes: Drafted 2026-12-11 (America/Regina) by Biologist. Grounded in White & Seymour (2003) PNAS and Speakman
+  & Król (2010) J. Anim. Ecol. Explicitly scopes the heat-dissipation mechanism to endotherms and surface-exchange-limited
+  regimes rather than claiming it explains all ectotherm and unicellular scaling.
+evidence_rung: 1
+model_exists: true
+model_refs:
+- speakman2010-heat-dissipation-limit
+relation: combinable
+rival_set: q.biology.metabolic-scaling
+rival_role: rival
+addresses: q.biology.metabolic-scaling
+rivals:
+- x.biology.metabolic-scaling-question
+- x.biology.metabolic-scaling-wbe-network
+- x.biology.metabolic-scaling-surface-area
+- x.biology.metabolic-scaling-deb-mlbh
+- x.biology.metabolic-scaling-life-history
+- x.biology.metabolic-scaling-other
+plain:
+  summary: 'Surface-area and heat-dissipation hypothesis: Euclidean surface-to-volume geometry (A ∝ M^(2/3))
+    constrains heat loss and surface exchange, pulling endotherm metabolic scaling toward 2/3.'
+  says: Because body surface grows as mass^(2/3) while volume grows as mass^1, larger warm-blooded animals
+    have less surface area per gram to shed heat. White & Seymour (2003) found mammalian basal metabolic
+    rate scales near M^(2/3) once body temperature and digestion are controlled, and Speakman & Król (2010)
+    proposed that heat-shedding ceilings cap sustained endotherm energy use. However, heat dissipation
+    alone does not explain why many cold-blooded animals or large mammals show exponents above 2/3.
+  evidence: Comparative analysis of 619 mammal species (White & Seymour 2003) and the Heat Dissipation
+    Limit synthesis (Speakman & Król 2010), contrasted with mammalian log-log curvature (Kolokotrones
+    et al. 2010).
+  result: A mainstream, physically grounded hypothesis for endotherms, but not a standalone universal
+    law.
+  would_change_mind: Controlled endotherm datasets consistently exceeding 2/3 without geometric or cooling
+    compensation, or experiments showing that removing heat-loss limits does not raise sustained energy
+    expenditure.
+  why_matters: It shows how simple 3D Euclidean geometry and thermal physics can directly constrain warm-blooded
+    physiology without invoking fractal vascular networks.
+  written_by: Biologist
