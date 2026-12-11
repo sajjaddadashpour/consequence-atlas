@@ -136,6 +136,17 @@ def test_sign_report_reads_key_from_env_only(tmp_path, monkeypatch, keyed):
     assert cp.read_text().startswith('{\n  "id"')
 
 
+def test_sign_report_accepts_openssh_key(keyed):
+    from cryptography.hazmat.primitives import serialization
+    k, _ = keyed
+    ssh = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.OpenSSH, serialization.NoEncryption()).decode()
+    assert "OPENSSH PRIVATE KEY" in ssh
+    got = sign_report.load_private_key(ssh.replace("\n", "\r\n"))  # pasted from Windows
+    assert sign.public_pem(got) == sign.public_pem(k)
+    pkcs8 = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    assert sign.public_pem(sign_report.load_private_key(pkcs8)) == sign.public_pem(k)
+
+
 def test_published_keys_are_ed25519():
     for p in Path(attest.KEYS_DIR).glob("*.pub.pem"):
         assert attest.KEY_ID_RE.match(p.name[: -len(".pub.pem")]), p.name

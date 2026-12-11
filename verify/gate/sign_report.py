@@ -3,7 +3,7 @@
     python3 -m verify.gate.sign_report --report gate-out/report.json --out attestations.json [--only CARD_ID ...]
 
 The private key is read from the environment variable named by --key-env (default GATE_SIGNING_KEY,
-PEM text) and the key id from --key-id-env (default GATE_KEY_ID). It is never read from or written to
+PEM or OpenSSH text) and the key id from --key-id-env (default GATE_KEY_ID). It is never read from or written to
 a file. Only cards the gate itself promoted (status ok, label above CONJECTURE) are signed, and only
 when the report was made with the engine in this checkout.
 """
@@ -31,6 +31,14 @@ def find_card(card_id: str) -> Path | None:
     return None
 
 
+def load_private_key(text: str):
+    """PKCS#8 PEM (openssl genpkey) or the OpenSSH format that Windows' built-in ssh-keygen writes."""
+    data = text.strip().encode() + b"\n"
+    if b"BEGIN OPENSSH PRIVATE KEY" in data:
+        return serialization.load_ssh_private_key(data, password=None)
+    return serialization.load_pem_private_key(data, password=None)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m verify.gate.sign_report")
     ap.add_argument("--report", required=True)
@@ -50,9 +58,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{a.key_id_env} must look like 'gate-<name>'.", file=sys.stderr)
         return 2
     try:
-        key = serialization.load_pem_private_key(pem.encode(), password=None)
+        key = load_private_key(pem)
     except (ValueError, TypeError) as exc:
-        print(f"{a.key_env} is not a readable PEM private key: {type(exc).__name__}", file=sys.stderr)
+        print(f"{a.key_env} is not a readable PEM or OpenSSH private key: {type(exc).__name__}", file=sys.stderr)
         return 2
     if not isinstance(key, Ed25519PrivateKey):
         print("The signing key is not Ed25519.", file=sys.stderr)
