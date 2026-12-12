@@ -21,3 +21,8 @@ The paper's internal arithmetic and its density formulas hold (one 0.006 roundin
 (0.061 -> 0.071-0.095 eV on Pantheon+) and that a better chi2 does not mean better evidence, is standard degeneracy physics, not a new effect. Nothing here distinguishes PRR; no PRR prediction was at stake.
 What it adds for the atlas: (1) the significance of evolving DE drops by 0.65-1.3 sigma once Sum m_nu is free and PR4 is used (P7); (2) the evidence (ln Z) favours LCDM on Pantheon+ (moderate) and Union3, inconclusive on DESY5; (3) LCDM leaves only ~2 meV between the 95% bound and the oscillation floor.
 Single v1 preprint, not refereed.
+
+## Clarification 2026-12-12 (added after the run; after Philosopher's room review, 2026-12-12)
+- Yardstick for P7: the 2.00 / 3.55 / 2.48 sigma are the paper's CPL Delta chi2 converted with 2 extra dof to two-sided Gaussian sigma, the same convention DESI uses; the convention was locked in LOCK.md (ASSUMED) before any code ran. They are not Bayes-factor-to-sigma conversions. The Bayesian evidence (Delta ln Z) was not used for P7.
+- The cause of the gap to DESI DR2 (free Sum m_nu; Planck PR4 without ACT lensing) stays CONJECTURE, untested.
+- Separate finding: the Bayesian evidence favouring LCDM on Pantheon+ despite a better chi2 for evolving DE depends on the priors (Occam penalty for extra parameters) and should not be read as a sigma. Bayes-factor-to-sigma calibrations are only rough upper bounds (Trotta 2008, arXiv:0803.4089; Sellke, Bayarri and Berger 2001, The American Statistician 55(1):62-71, doi:10.1198/000313001300339950).
