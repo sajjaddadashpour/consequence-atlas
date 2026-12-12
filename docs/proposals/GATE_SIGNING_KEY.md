@@ -132,6 +132,10 @@ possible.
   Protecting that code rests on review: today, the Board's vote before the chief of staff merges.
   CODEOWNERS cannot enforce it while every seat pushes as the owner's login, because GitHub does not
   let an account approve its own pull request. This is the accepted risk of 2026-12-11.
+- The bytecode refusal is scoped to `.pyc`/`.pyo` files and `__pycache__/` paths (any case, trailing
+  spaces or dots ignored). Other importable or auto-run artifacts (`.so` extension modules, `.pth` files,
+  `sitecustomize.py`, `.zip` archives on `sys.path`) are not refused; like the gate code itself, they rest
+  on the hand review in precondition (iii) (Mathematician 0041b N3).
 - The legacy freeze is by (card id, label) only: a listed card's body can still change without a
   signature, as long as its label does not rise (Mathematician 0041 N2).
 - Legacy path frozen (Physicist N1, C4): the 41 legacy cards with `null_settings` NOT-RUN are listed in
@@ -154,16 +158,27 @@ until all three hold:
   and merged on main, and `GATE_KEY_FINGERPRINTS` is set (4b, 4c);
 - (ii) `keys-guard` and `validate` have each run once on main and are required status checks on main
   (step 4d, an owner step done before the first run, not after);
-- (iii) every change under `verify/gate/keys/` and `.github/` goes through a Board item with at least one
-  reviewer other than its author who reads that diff by hand. Code-owner review (step 2) stays optional,
-  per the owner's decision above; this hand review stands in for it.
+- (iii) every change under `verify/gate/` (keys and code), `verify/validate.py` and `.github/` goes
+  through a Board item with at least one reviewer other than its author who reads that diff by hand.
+  The keys guard does not cover the gate code or the workflows (see "What the guard does not cover"),
+  so this hand review is what protects them. Code-owner review (step 2) stays optional, per the owner's
+  decision above; this hand review stands in for it.
 
-The owner made the key and created the `gate-signing` environment and secret on 2026-12-11, before
-these held. That is safe because the secret can only be used by a workflow running on main in that
-environment, and until (i) holds nothing on main can sign with it: main has no Gate sign workflow; PR
-85 alone reads only PKCS#8 keys and has no `gate-2026` public key to match, so it exits before signing;
-with PR 85 and this guard but not PR 90, the public key is missing; and with all three but no
-`GATE_KEY_FINGERPRINTS`, the key check before signing fails. Do not run Gate sign until (ii) holds too.
+**If the `gate-signing` secret has not been created yet, do not create it until (i) and (ii) hold.**
+
+Claude reports, from the owner's own messages in its task thread on 2026-12-11, that the owner made the
+key and created the `gate-signing` environment and secret that day, before these held. This is not
+confirmed on the Board: the Physicist's reads of the GitHub API the same day showed no secret, no
+repository variable and no `gate-signing` environment (404), so either the reads lacked access to them
+or they do not exist yet; until Sajjad confirms on the Board, treat the existence as unverified and
+follow the sentence above. If the secret does exist, it still cannot sign anything before (i) holds,
+provided the environment's deployment branches are set to `main` only (step 3; the owner should check
+this): main has no Gate sign workflow; PR 85 alone reads only PKCS#8 keys and has no `gate-2026` public
+key to match, so it exits before signing; with PR 85 and this guard but not PR 90, the public key is
+missing; and with all three but no `GATE_KEY_FINGERPRINTS`, the key check before signing fails. That
+argument covers signing only: until this guard is on main, Validate can still be pointed at a dropped-in
+public key (Physicist 0040), which only landing the guard closes. Do not run Gate sign until (ii) holds
+too.
 
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.

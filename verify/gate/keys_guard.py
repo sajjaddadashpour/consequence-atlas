@@ -10,7 +10,10 @@ Runs from the base branch's code (pull_request_target) and reads the pull reques
   - verify/legacy_unverified.tsv in the head adds or changes a row, or is deleted;
   - anything under verify/ is a symlink or submodule, or verify/gate/keys/ holds a file that is not
     README.md or a well-formed gate-<name>.pub.pem (names are read NUL-separated, never quoted);
-  - any tracked .pyc, .pyo or __pycache__/ path anywhere in the tree (Mathematician 0041 F1).
+  - any tracked .pyc, .pyo or __pycache__/ path anywhere in the tree, in any case and with trailing spaces
+    or dots stripped (Mathematician 0041 F1, Physicist 0041b). Other importable artifacts (.so, .pth,
+    sitecustomize.py, .zip) are out of scope: the guard protects keys/ and the legacy list, see
+    docs/proposals/GATE_SIGNING_KEY.md, "What the guard does not cover".
 A validator in the pull request itself cannot protect these files, because the same pull request could
 change the validator; this check runs code the pull request cannot change.
 """
@@ -48,6 +51,13 @@ def entries(ref: str, path: str, recursive: bool) -> list[tuple[str, str]]:
     return out
 
 
+def is_bytecode(name: str) -> bool:
+    """A .pyc/.pyo file or a path inside a __pycache__ directory, ignoring case and trailing spaces or dots
+    (Physicist 0041b: "attest.PYC" and "attest.pyc " are not importable on Linux, but are refused anyway)."""
+    parts = [p.rstrip(" .").lower() for p in name.split("/")]
+    return parts[-1].endswith((".pyc", ".pyo")) or "__pycache__" in parts[:-1]
+
+
 def structure_problems(head: str) -> list[str]:
     problems = []
     for path in ("verify", "verify/gate", "verify/gate/keys"):
@@ -58,7 +68,7 @@ def structure_problems(head: str) -> list[str]:
         if mode in BAD_MODES:
             problems.append(f"{name!r}: mode {mode} (symlink or submodule) is not allowed under verify/")
     for _, name in entries(head, ".", True):
-        if name.endswith((".pyc", ".pyo")) or "__pycache__/" in name:
+        if is_bytecode(name):
             problems.append(f"{name!r}: compiled Python is not allowed in the repository (it can run code the diff does not show)")
     return problems
 
