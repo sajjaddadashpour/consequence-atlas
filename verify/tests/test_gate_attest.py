@@ -245,7 +245,6 @@ def test_keys_guard_symlinked_dir(tmp_path, monkeypatch, target):
     assert any("120000" in p for p in probs)
 
 
-
 def test_keys_guard_symlink_anywhere_under_verify(tmp_path, monkeypatch):
     import os
     repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
@@ -263,6 +262,46 @@ def test_keys_guard_tracked_bytecode(tmp_path, monkeypatch):
     _git(repo, "add", "-f", "-A"), _git(repo, "commit", "-qm", "pyc")
     probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
     assert any("compiled Python" in p for p in probs), probs
+
+
+# One case per clause of the bytecode rule (Mathematician 0041b N1): each would survive if its clause,
+# or the whole-tree scope, were dropped.
+@pytest.mark.parametrize("path", [
+    "x.pyc",                                  # repository root: catches a scan narrowed to verify/
+    "verify/gate/attest.pyc",                 # sourceless .pyc next to the source: the .pyc suffix clause
+    "verify/gate/attest.pyo",                 # the .pyo suffix clause
+    "verify/gate/__pycache__/notes.txt",      # any file in __pycache__: the directory clause
+    "engine/__pycache__/x.cpython-311.pyc",   # outside verify/
+    "verify/gate/attest.PYC",                 # upper case (Physicist 0041b)
+    "verify/gate/attest.pyc ",                # trailing space (Physicist 0041b)
+    "verify/gate/__PyCache__/attest.txt",     # directory name in another case
+])
+def test_keys_guard_bytecode_each_clause(tmp_path, monkeypatch, path):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    (repo / path).write_bytes(b"\x00")
+    _git(repo, "add", "-f", "-A"), _git(repo, "commit", "-qm", "bytecode")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("compiled Python" in p for p in probs), (path, probs)
+
+
+@pytest.mark.parametrize("path", ["verify/m.py", "docs/pyc-notes.md", "verify/pycache_notes.md"])
+def test_keys_guard_bytecode_not_overbroad(tmp_path, monkeypatch, path):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    (repo / path).write_text("x\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "ok")
+    assert keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok) == []
+
+
+def test_keys_guard_submodule_under_verify(tmp_path, monkeypatch):
+    """A gitlink (mode 160000) under verify/ is refused, not only symlinks (Mathematician 0041b N2)."""
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    _git(repo, "update-index", "--add", "--cacheinfo", f"160000,{base},verify/gate/sub")
+    _git(repo, "commit", "-qm", "gitlink")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("verify/gate/sub" in p and "160000" in p for p in probs), probs
+
 
 def test_attest_refuses_symlinked_keys(tmp_path, keyed):
     import os
