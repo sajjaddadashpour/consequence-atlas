@@ -1,0 +1,25 @@
+experiment: claude-swampland-desi-v1
+data: mixed
+predictions:
+- id: S1
+  says: slope matching DESI w0 is order one (minimum implied lambda over the 3 rows)
+  kind: open
+  blind: true
+  value_from: {file: swampland_desi.json, path: rows.DESI+CMB+Pantheon+.lambda_}
+  rule: {op: '>=', threshold: 0.5}
+  verdict: SURVIVED
+  note: all three rows lie in [1.02, 1.46]; the ledger checks the smallest
+- id: S2
+  says: the rolling field cannot follow DESI wa (smallest gap in sigma)
+  kind: open
+  blind: true
+  value_from: {file: swampland_desi.json, path: rows.DESI+CMB+Pantheon+.wa_gap_sigma}
+  rule: {op: '>', threshold: 1}
+  verdict: SURVIVED
+- id: S3
+  says: thawing quintessence never crosses w = -1 (code check)
+  kind: known-answer
+  blind: true
+  value_from: {file: swampland_desi.json, path: S3}
+  rule: {op: is, threshold: true}
+  verdict: SURVIVED
