@@ -136,7 +136,193 @@ def test_sign_report_reads_key_from_env_only(tmp_path, monkeypatch, keyed):
     assert cp.read_text().startswith('{\n  "id"')
 
 
+def test_sign_report_accepts_openssh_key(keyed):
+    from cryptography.hazmat.primitives import serialization
+    k, _ = keyed
+    ssh = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.OpenSSH, serialization.NoEncryption()).decode()
+    assert "OPENSSH PRIVATE KEY" in ssh
+    got = sign_report.load_private_key(ssh.replace("\n", "\r\n"))  # pasted from Windows
+    assert sign.public_pem(got) == sign.public_pem(k)
+    pkcs8 = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    assert sign.public_pem(sign_report.load_private_key(pkcs8)) == sign.public_pem(k)
+
+
 def test_published_keys_are_ed25519():
     for p in Path(attest.KEYS_DIR).glob("*.pub.pem"):
         assert attest.KEY_ID_RE.match(p.name[: -len(".pub.pem")]), p.name
         sign.load_public(p.read_bytes())
+
+
+def test_n_seeds_must_match_seed_lists(keyed):
+    k, kd = keyed
+    att = sign.sign({**attest.payload_for(RESULT, CARD, "sha256:ee", "t"), "seeds": {"test:full": [1]}}, k, key_id="gate-test")
+    card = {**CARD, "label": "DIFFERS", "gate": attest.gate_block(att)}
+    assert any("does not match the signed seed lists" in e for e in attest.verify_gate_block(card, kd))
+
+
+def _git(repo, *args):
+    import subprocess
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def test_keys_guard(tmp_path, monkeypatch):
+    from verify.gate import keys_guard
+    repo = tmp_path / "r"
+    (repo / "verify/gate/keys").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@t"), _git(repo, "config", "user.name", "t")
+    good, bad = sign.new_key(), sign.new_key()
+    (repo / "verify/gate/keys/gate-2026.pub.pem").write_bytes(sign.public_pem(good))
+    (repo / "verify/legacy_unverified.tsv").write_text("# x\nc.a\tREPRODUCED\nc.b\tREPRODUCED\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "base")
+    base = _git(repo, "rev-parse", "HEAD")
+    monkeypatch.chdir(repo)
+    ok_fp = keys_guard.fingerprint(sign.public_pem(good))
+    assert keys_guard.check(base, base, {ok_fp}) == []
+    assert keys_guard.check(base, base, set())  # key not approved
+    # a dropped-in key fails; shrinking the legacy list is fine, growing it is not
+    (repo / "verify/gate/keys/gate-attacker.pub.pem").write_bytes(sign.public_pem(bad))
+    (repo / "verify/legacy_unverified.tsv").write_text("c.a\tREPRODUCED\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "drop")
+    head = _git(repo, "rev-parse", "HEAD")
+    probs = keys_guard.check(base, head, {ok_fp})
+    assert len(probs) == 1 and "gate-attacker" in probs[0]
+    (repo / "verify/legacy_unverified.tsv").write_text("c.a\tREPRODUCED\nc.new\tDIFFERS\n")
+    (repo / "verify/gate/keys/gate-attacker.pub.pem").unlink()
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "grow")
+    assert any("may only shrink" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), {ok_fp}))
+    (repo / "verify/legacy_unverified.tsv").unlink()
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "delete")
+    assert any("deleted" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), {ok_fp}))
+    # one-tree mode (main, before signing) checks keys only
+    assert keys_guard.check(None, base, {ok_fp}) == [] and keys_guard.check(None, base, set())
+
+
+def _guard_repo(tmp_path, monkeypatch):
+    from verify.gate import keys_guard
+    repo = tmp_path / "g"
+    (repo / "verify/gate/keys").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@t"), _git(repo, "config", "user.name", "t")
+    good = sign.new_key()
+    (repo / "verify/gate/keys/gate-2026.pub.pem").write_bytes(sign.public_pem(good))
+    (repo / "verify/gate/keys/README.md").write_text("keys\n")
+    (repo / "verify/legacy_unverified.tsv").write_text("c.a\tREPRODUCED\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "base")
+    monkeypatch.chdir(repo)
+    return repo, _git(repo, "rev-parse", "HEAD"), {keys_guard.fingerprint(sign.public_pem(good))}, keys_guard
+
+
+def test_keys_guard_newline_name(tmp_path, monkeypatch):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    assert keys_guard.check(base, base, ok) == []
+    (repo / "verify/gate/keys/gate-evil\n.pub.pem").write_bytes(sign.public_pem(sign.new_key()))
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "nl")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("gate-evil\\n" in p for p in probs), probs
+    assert not attest.KEY_ID_RE.match("gate-evil\n")
+
+
+def test_keys_guard_stray_file(tmp_path, monkeypatch):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / "verify/gate/keys/notes.txt").write_text("x")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "stray")
+    assert any("only README.md" in p for p in keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok))
+
+
+@pytest.mark.parametrize("target", ["verify/gate/keys", "verify/gate"])
+def test_keys_guard_symlinked_dir(tmp_path, monkeypatch, target):
+    import os
+    import shutil
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    src = repo / target
+    alt = repo / "attacker"
+    shutil.move(str(src), str(alt))
+    os.symlink(os.path.relpath(alt, src.parent), src)
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "link")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("must be a directory" in p for p in probs), probs
+    assert any("120000" in p for p in probs)
+
+
+def test_keys_guard_symlink_anywhere_under_verify(tmp_path, monkeypatch):
+    import os
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / "verify/other").write_text("x")
+    os.symlink("other", repo / "verify/validate.py")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "link")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("validate.py" in p and "120000" in p for p in probs), probs
+
+
+def test_keys_guard_tracked_bytecode(tmp_path, monkeypatch):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / "verify/gate/__pycache__").mkdir()
+    (repo / "verify/gate/__pycache__/attest.cpython-311.pyc").write_bytes(b"\x00")
+    _git(repo, "add", "-f", "-A"), _git(repo, "commit", "-qm", "pyc")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("compiled Python" in p for p in probs), probs
+
+
+# One case per clause of the bytecode rule (Mathematician 0041b N1): each would survive if its clause,
+# or the whole-tree scope, were dropped.
+@pytest.mark.parametrize("path", [
+    "x.pyc",                                  # repository root: catches a scan narrowed to verify/
+    "verify/gate/attest.pyc",                 # sourceless .pyc next to the source: the .pyc suffix clause
+    "verify/gate/attest.pyo",                 # the .pyo suffix clause
+    "verify/gate/__pycache__/notes.txt",      # any file in __pycache__: the directory clause
+    "engine/__pycache__/x.cpython-311.pyc",   # outside verify/
+    "verify/gate/attest.PYC",                 # upper case (Physicist 0041b)
+    "verify/gate/attest.pyc ",                # trailing space (Physicist 0041b)
+    "verify/gate/__PyCache__/attest.txt",     # directory name in another case
+])
+def test_keys_guard_bytecode_each_clause(tmp_path, monkeypatch, path):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    (repo / path).write_bytes(b"\x00")
+    _git(repo, "add", "-f", "-A"), _git(repo, "commit", "-qm", "bytecode")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("compiled Python" in p for p in probs), (path, probs)
+
+
+@pytest.mark.parametrize("path", ["verify/m.py", "docs/pyc-notes.md", "verify/pycache_notes.md"])
+def test_keys_guard_bytecode_not_overbroad(tmp_path, monkeypatch, path):
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    (repo / path).write_text("x\n")
+    _git(repo, "add", "-A"), _git(repo, "commit", "-qm", "ok")
+    assert keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok) == []
+
+
+def test_keys_guard_submodule_under_verify(tmp_path, monkeypatch):
+    """A gitlink (mode 160000) under verify/ is refused, not only symlinks (Mathematician 0041b N2)."""
+    repo, base, ok, keys_guard = _guard_repo(tmp_path, monkeypatch)
+    _git(repo, "update-index", "--add", "--cacheinfo", f"160000,{base},verify/gate/sub")
+    _git(repo, "commit", "-qm", "gitlink")
+    probs = keys_guard.check(base, _git(repo, "rev-parse", "HEAD"), ok)
+    assert any("verify/gate/sub" in p and "160000" in p for p in probs), probs
+
+
+def test_attest_refuses_symlinked_keys(tmp_path, keyed):
+    import os
+    k, kd = keyed
+    card, _ = _signed_card(k)
+    link = tmp_path / "linked"
+    os.symlink(kd, link)
+    assert any("symlink" in e for e in attest.verify_gate_block(card, link))
+    assert attest.verify_gate_block(card, kd) == []
+
+
+def test_sign_report_requires_key_and_engine(tmp_path, monkeypatch, keyed):
+    from cryptography.hazmat.primitives import serialization
+    k, kd = keyed
+    monkeypatch.setattr(attest, "KEYS_DIR", kd)
+    monkeypatch.setattr(sign_report, "engine_sha", lambda: "sha256:ee")
+    rep, out = tmp_path / "r.json", tmp_path / "o.json"
+    rep.write_text(json.dumps({"runtime": "node v22", "results": [RESULT]}))
+    monkeypatch.delenv("GATE_SIGNING_KEY", raising=False)
+    assert sign_report.main(["--report", str(rep), "--out", str(out), "--require-key"]) == 1
+    monkeypatch.setenv("GATE_SIGNING_KEY", k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                                                           serialization.NoEncryption()).decode())
+    monkeypatch.setenv("GATE_KEY_ID", "gate-test")
+    assert sign_report.main(["--report", str(rep), "--out", str(out)]) == 2  # no engine_sha256 in the report

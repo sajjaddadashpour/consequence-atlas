@@ -998,8 +998,39 @@ def _card_rules(doc: LoadedDocument, known_ids: set[str]) -> tuple[list[Issue], 
     return issues, warnings
 
 
+_LEGACY_CACHE: dict[Path, set[tuple[str, str]] | None] = {}
+
+
+def _legacy_allowlist(root: Path) -> set[tuple[str, str]] | None:
+    """(card_id, label) pairs frozen in verify/legacy_unverified.tsv, or None if the root has no list."""
+    if root not in _LEGACY_CACHE:
+        p = root / "verify" / "legacy_unverified.tsv"
+        if p.is_symlink():
+            _LEGACY_CACHE[root] = set()  # fail closed: a linked list is treated as empty
+        elif not p.is_file():
+            # The real repository fails closed if the list is deleted; test fixture roots without one keep the old rule.
+            _LEGACY_CACHE[root] = set() if root == attest.ROOT.resolve() else None
+        else:
+            rows = set()
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if line.strip() and not line.startswith("#"):
+                    cid, _, lab = line.partition("\t")
+                    rows.add((cid.strip(), lab.strip()))
+            _LEGACY_CACHE[root] = rows
+    return _LEGACY_CACHE[root]
+
+
 def _gate_rule(doc: LoadedDocument) -> tuple[list[Issue], list[Issue]]:
     label = doc.document.get("label")
+    allow = _legacy_allowlist(_GATE_ROOT)
+    if (_legacy_unverified(doc.document) and label in ABOVE_CONJECTURE and allow is not None
+            and (doc.document.get("id"), label) not in allow):
+        problems = attest.verify_gate_block(doc.document, _GATE_KEYS_DIR, (_GATE_ROOT / doc.path).parent)
+        if not problems:
+            return [], []
+        return [Issue(doc.path, f"label {label!r} with control.null_settings NOT-RUN is not in verify/legacy_unverified.tsv: "
+                                "the legacy path is frozen, so a new or raised card needs a gate signature that verifies "
+                                f"({'; '.join(problems)}). Agents cannot self-promote.")], []
     if _legacy_unverified(doc.document):
         warning = Issue(doc.path, _legacy_message(label))
         if label in PAST_DIFFERS:

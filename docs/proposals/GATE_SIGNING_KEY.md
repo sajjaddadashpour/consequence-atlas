@@ -113,6 +113,37 @@ possible.
 - `engine/starter/.node-version` pins Node 24.22.1, on which the Physicist found all 98 CONJECTURE cards
   byte-exact (0 needed the tolerance); every attestation records the runtime. `npm ci --ignore-scripts`.
 
+- `.github/workflows/keys-guard.yml` and `verify/gate/keys_guard.py` (Physicist round 2, C2): a pull request
+  that adds a public key the owner has not approved fails, because validate alone trusts any
+  `gate-*.pub.pem` in `keys/` and a pull request could add its own key and self-sign. The approved
+  fingerprints live in the repository variable `GATE_KEY_FINGERPRINTS`, which only an admin can set,
+  and the guard runs from main (`pull_request_target`), reading the pull request's files as data only.
+  It also fails a pull request that grows or deletes `verify/legacy_unverified.tsv`. Names are read
+  NUL-separated (`git ls-tree -z`), anything under `verify/` that is a symlink or submodule fails, and
+  `keys/` may hold only README.md and `gate-<name>.pub.pem` files (Board 0041 round 1).
+- The same key check runs on main itself, outside any pull request: in Validate on each push to main,
+  in the Gate sign job before it signs, and in Pages before it publishes. So a key that reaches main
+  without an approved fingerprint stops signing and stops the site from publishing, whatever the
+  branch settings are (Physicist 0041 D5). `attest.py` also refuses a key file or keys directory that is
+  a symlink, and validate treats a missing or linked legacy list in the repository as empty.
+- What the guard does not cover, stated plainly (Mathematician 0041 B2): it protects `keys/` and the
+  legacy list only. A pull request that edits `verify/gate/attest.py`, `verify/validate.py`, the
+  `Makefile` or a workflow can change what Validate accepts, and Validate runs from the pull request.
+  Protecting that code rests on review: today, the Board's vote before the chief of staff merges.
+  CODEOWNERS cannot enforce it while every seat pushes as the owner's login, because GitHub does not
+  let an account approve its own pull request. This is the accepted risk of 2026-12-11.
+- The bytecode refusal is scoped to `.pyc`/`.pyo` files and `__pycache__/` paths (any case, trailing
+  spaces or dots ignored). Other importable or auto-run artifacts (`.so` extension modules, `.pth` files,
+  `sitecustomize.py`, `.zip` archives on `sys.path`) are not refused; like the gate code itself, they rest
+  on the hand review in precondition (iii) (Mathematician 0041b N3).
+- The legacy freeze is by (card id, label) only: a listed card's body can still change without a
+  signature, as long as its label does not rise (Mathematician 0041 N2).
+- Legacy path frozen (Physicist N1, C4): the 41 legacy cards with `null_settings` NOT-RUN are listed in
+  `verify/legacy_unverified.tsv` with their label. Validate lets only those cards, at those labels, stay
+  above CONJECTURE without a signature; a new card cannot opt in by writing NOT-RUN.
+- `gate_code_sha256` and `rules_sha256` are recorded, not enforced: a signature stays valid after the
+  gate code changes. `engine_sha256` is the bound part (Physicist N2).
+
 Remaining risk, stated plainly: the `gate` job runs the engine and its npm packages (locked by
 `package-lock.json`). A tampered package could change that run's report, and the signer would sign
 what the report says. The key itself stays out of reach of that job.
@@ -120,6 +151,34 @@ what the report says. The key itself stays out of reach of that job.
 ## Steps for Sajjad, in order (path A)
 
 Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1b and 2.
+
+**Before the first Gate sign run (preconditions, Physicist 0041 C-1 and 0043 B1).** Nothing is signed
+until all three hold:
+- (i) PR 85 (signer), this keys guard and the `gate-2026` public key (PR 90) are accepted by the Board
+  and merged on main, and `GATE_KEY_FINGERPRINTS` is set (4b, 4c);
+- (ii) `keys-guard` and `validate` have each run once on main and are required status checks on main
+  (step 4d, an owner step done before the first run, not after);
+- (iii) every change under `verify/gate/` (keys and code), `verify/validate.py` and `.github/` goes
+  through a Board item with at least one reviewer other than its author who reads that diff by hand.
+  The keys guard does not cover the gate code or the workflows (see "What the guard does not cover"),
+  so this hand review is what protects them. Code-owner review (step 2) stays optional, per the owner's
+  decision above; this hand review stands in for it.
+
+**If the `gate-signing` secret has not been created yet, do not create it until (i) and (ii) hold.**
+
+Claude reports, from the owner's own messages in its task thread on 2026-12-11, that the owner made the
+key and created the `gate-signing` environment and secret that day, before these held. This is not
+confirmed on the Board: the Physicist's reads of the GitHub API the same day showed no secret, no
+repository variable and no `gate-signing` environment (404), so either the reads lacked access to them
+or they do not exist yet; until Sajjad confirms on the Board, treat the existence as unverified and
+follow the sentence above. If the secret does exist, it still cannot sign anything before (i) holds,
+provided the environment's deployment branches are set to `main` only (step 3; the owner should check
+this): main has no Gate sign workflow; PR 85 alone reads only PKCS#8 keys and has no `gate-2026` public
+key to match, so it exits before signing; with PR 85 and this guard but not PR 90, the public key is
+missing; and with all three but no `GATE_KEY_FINGERPRINTS`, the key check before signing fails. That
+argument covers signing only: until this guard is on main, Validate can still be pointed at a dropped-in
+public key (Physicist 0040), which only landing the guard closes. Do not run Gate sign until (ii) holds
+too.
 
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
@@ -139,13 +198,36 @@ Required: steps 3 to 6. Optional hardening, if that decision changes: steps 1, 1
    `openssl genpkey -algorithm ed25519 -out gate.pem`, then `openssl pkey -in gate.pem -pubout`.
    Paste the whole of `gate.pem` (both BEGIN and END lines) as the environment secret
    `GATE_SIGNING_KEY`. Send Claude only the public key that the second command printed, then delete
-   `gate.pem`. Claude adds it as `verify/gate/keys/gate-2026.pub.pem` in a pull request for you.
+   `gate.pem`. Without Git Bash, Windows' built-in OpenSSH works too: in PowerShell, in a folder on a
+   drive other than C:, run `ssh-keygen -t ed25519 -C gate-2026 -f gate` and press Enter twice at the passphrase prompts (no passphrase). Paste the whole of
+   `gate` (the OPENSSH PRIVATE KEY block) as the secret, send Claude the one line in `gate.pub`, then
+   delete both files. The signer reads either format; Claude converts the public line to PEM. Claude adds it as `verify/gate/keys/gate-2026.pub.pem` in a pull request through the Board.
+4b. **Approve that key's fingerprint.** Claude sends you one line starting `sha256:`. Put it in
+   Settings > Secrets and variables > Actions > Variables > New repository variable, name
+   `GATE_KEY_FINGERPRINTS`. (You can check it yourself:
+   `openssl pkey -pubin -in gate.pub.pem -outform DER | sha256sum`.) Any other key added later fails the
+   Keys guard check until you add its fingerprint here.
+4c. **Order matters.** Set `GATE_KEY_FINGERPRINTS` (4b) before the public-key pull request merges.
+   With the variable unset, the first key on main fails Validate, Gate sign and the Pages publish.
+4d. **Make the checks required (after this branch is on main, before the first Gate sign run).** Settings > Branches > edit the rule
+   for `main`: tick Require status checks to pass, and add `keys-guard` and `validate`. A check can
+   be added only after it has run once on the repository. Until then a red check warns but does not
+   block a merge (Physicist 0041 D1); the key check on main above still holds either way.
 5. **Leave "Allow GitHub Actions to create and approve pull requests" off** (Settings > Actions >
    General). That setting would let a workflow approve pull requests too.
 6. After this branch and the public key are merged: Actions > Gate sign > Run workflow, card
-   `cards/starter/attract/c.v3o.051.cooling-clumps.sf-attract`. Open the pull request from the run summary,
-   run Validate on it from the Actions tab, and merge it if you are happy. Merging publishes the
-   new label on toeatlas.si.
+   `cards/starter/attract/c.v3o.051.cooling-clumps.sf-attract`. The run pushes a branch; a pull request from
+   it goes through the Board like any change, and the Grok chief of staff merges it once the Board
+   accepts (way of working from 2026-12-11). Merging publishes the new label on toeatlas.si, shown as
+   "reproduced and signed", not "verified".
+
+## Rotating or removing a key
+
+To rotate: make the new key (step 4) with a new id, such as `gate-2027`; add its fingerprint to
+`GATE_KEY_FINGERPRINTS` next to the old one (space separated); merge its public key; set `GATE_KEY_ID`
+and the secret to the new key. Cards already signed by the old key keep verifying while its public key
+stays in `keys/`. To retire the old key entirely, remove its file and fingerprint: every card signed by
+it then fails Validate and drops back until the gate re-signs it with the new key (Mathematician 0041 N6).
 
 ## First card to sign
 

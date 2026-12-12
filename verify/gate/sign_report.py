@@ -3,7 +3,7 @@
     python3 -m verify.gate.sign_report --report gate-out/report.json --out attestations.json [--only CARD_ID ...]
 
 The private key is read from the environment variable named by --key-env (default GATE_SIGNING_KEY,
-PEM text) and the key id from --key-id-env (default GATE_KEY_ID). It is never read from or written to
+PEM or OpenSSH text) and the key id from --key-id-env (default GATE_KEY_ID). It is never read from or written to
 a file. Only cards the gate itself promoted (status ok, label above CONJECTURE) are signed, and only
 when the report was made with the engine in this checkout.
 """
@@ -31,6 +31,14 @@ def find_card(card_id: str) -> Path | None:
     return None
 
 
+def load_private_key(text: str):
+    """PKCS#8 PEM (openssl genpkey) or the OpenSSH format that Windows' built-in ssh-keygen writes."""
+    data = text.strip().encode() + b"\n"
+    if b"BEGIN OPENSSH PRIVATE KEY" in data:
+        return serialization.load_ssh_private_key(data, password=None)
+    return serialization.load_pem_private_key(data, password=None)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m verify.gate.sign_report")
     ap.add_argument("--report", required=True)
@@ -38,20 +46,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", nargs="*", default=[], help="sign only these card ids")
     ap.add_argument("--key-env", default="GATE_SIGNING_KEY")
     ap.add_argument("--key-id-env", default="GATE_KEY_ID")
+    ap.add_argument("--require-key", action="store_true", help="exit 1 instead of 0 when the key is not set (CI)")
     a = ap.parse_args(argv)
 
     pem, key_id = os.environ.get(a.key_env, ""), os.environ.get(a.key_id_env, "").strip()
     if not pem.strip() or not key_id:
         print(f"{a.key_env} or {a.key_id_env} is not set: nothing signed.")
         Path(a.out).write_text("[]")
-        return 0
+        return 1 if a.require_key else 0
     if not attest.KEY_ID_RE.match(key_id):
         print(f"{a.key_id_env} must look like 'gate-<name>'.", file=sys.stderr)
         return 2
     try:
-        key = serialization.load_pem_private_key(pem.encode(), password=None)
+        key = load_private_key(pem)
     except (ValueError, TypeError) as exc:
-        print(f"{a.key_env} is not a readable PEM private key: {type(exc).__name__}", file=sys.stderr)
+        print(f"{a.key_env} is not a readable PEM or OpenSSH private key: {type(exc).__name__}", file=sys.stderr)
         return 2
     if not isinstance(key, Ed25519PrivateKey):
         print("The signing key is not Ed25519.", file=sys.stderr)
@@ -63,8 +72,8 @@ def main(argv: list[str] | None = None) -> int:
 
     report = json.loads(Path(a.report).read_text())
     esha = engine_sha()
-    if report.get("engine_sha256") not in (None, esha):
-        print("Report was made with a different engine; refusing to sign.", file=sys.stderr)
+    if report.get("engine_sha256") != esha:
+        print("Report has no engine hash or was made with a different engine; refusing to sign.", file=sys.stderr)
         return 2
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     atts = []

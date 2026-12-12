@@ -19,6 +19,7 @@ BAD = {
     "self-promote": ("above CONJECTURE", "DIFFERS", "Agents cannot self-promote"),
     "blank-gate": ("above CONJECTURE", "gate.checker is blank"),
     "forged-gate": ("above CONJECTURE", "signed payload label = 'DIFFERS' does not match the card ('REPRODUCED')"),
+    "legacy-not-frozen": ("not in verify/legacy_unverified.tsv", "legacy path is frozen"),
     "missing-parent": ("c.missing-parent", "does not resolve"),
     "duplicate-ids": ("duplicate card id 'c.dup-0001'",),
     "bad-path": ("card path must be",),

@@ -22,7 +22,7 @@ from . import sign
 ROOT = Path(__file__).resolve().parents[2]
 KEYS_DIR = ROOT / "verify/gate/keys"
 CHECKER = "verify/gate (consequence-atlas gate-sign workflow)"
-KEY_ID_RE = re.compile(r"^gate-[a-z0-9][a-z0-9-]{0,62}$")
+KEY_ID_RE = re.compile(r"\Agate-[a-z0-9][a-z0-9-]{0,62}\Z")  # \Z: no trailing newline
 RULES_DOC = ROOT / "docs/proposals/GATE_RERUN_RULES.md"
 MIN_SEEDS = 5  # GATE_RERUN_RULES.md: at least 5 gate-assigned seeds per arm
 PROMOTION_FIELDS = ("gate", "label", "label_set_by")  # written by the promotion, so outside card_sha256
@@ -103,6 +103,8 @@ def verify_gate_block(card: dict, keys_dir: Path = KEYS_DIR, card_dir: Path | No
     if not isinstance(payload, dict) or not isinstance(sig, str):
         return errs + ["gate.payload and gate.signature are required"]
     pub_path = keys_dir / f"{key_id}.pub.pem"
+    if any(p.is_symlink() for p in (pub_path, keys_dir, keys_dir.parent, keys_dir.parent.parent)):
+        return errs + ["the public key or its verify/gate/keys directory is a symlink; keys must be plain files"]
     if not pub_path.is_file():
         return errs + [f"no public key verify/gate/keys/{key_id}.pub.pem in the repository"]
     try:
@@ -121,6 +123,9 @@ def verify_gate_block(card: dict, keys_dir: Path = KEYS_DIR, card_dir: Path | No
         errs.append("the card changed after it was signed (card_sha256 does not match)")
     if card_dir is not None and outputs_file(card) and payload.get("outputs_sha256") != outputs_sha256(card, card_dir):
         errs.append("the outputs file changed after the card was signed (outputs_sha256 does not match)")
+    seeds = payload.get("seeds")
     if not isinstance(payload.get("n_seeds"), int) or payload["n_seeds"] < MIN_SEEDS:
         errs.append(f"signed with fewer than {MIN_SEEDS} seeds per arm")
+    elif not isinstance(seeds, dict) or not seeds or min(len(v) if isinstance(v, list) else 0 for v in seeds.values()) != payload["n_seeds"]:
+        errs.append("signed n_seeds does not match the signed seed lists")
     return errs
