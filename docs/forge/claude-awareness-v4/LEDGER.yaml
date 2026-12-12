@@ -1,0 +1,103 @@
+experiment: claude-awareness-v4
+data: simulation
+lock_commit: dbdde96b1c94c75bf657f40d94ec1a5a687792b7
+lock_sha256: 1298189a596e34bf7d2f1bfac00bb3b879e0b49ba93a1d3852dcc97c10068986
+primary: W6
+report_only:
+  W9: exploratory only, no ground truth for awareness in AI models (the lock says so)
+not_ids:
+- LZ76
+predictions:
+- id: W1
+  says: 'brains: A puts awake above all five unconscious conditions (seeds of 10)'
+  kind: open
+  blind: false
+  value_from:
+    file: v4_verdicts.json
+    path: brain.W1_seeds
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: SURVIVED
+  note: same conditions as v3, my reimplementation of the v1 model, fixed estimator, new seeds 40-49
+- id: W2
+  says: 'brains: intent lower than awake for sleep, seizure and coma (seeds of 10)'
+  kind: open
+  blind: false
+  value_from:
+    file: v4_verdicts.json
+    path: brain.W2_seeds
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: SURVIVED
+- id: W3
+  says: 'PRR on the unit scale I/(16 ln 2): awake has the seed-mean theta closest to 45 deg'
+  kind: open
+  blind: false
+  value_from:
+    file: v4_verdicts.json
+    path: brain.W3
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+  note: sleep/anaesthesia is nearest (48.5 deg); awake 75.8 deg; the lock stated KILLED was expected from v3 numbers
+- id: W4
+  says: 'scale window: awake nearest 45 deg over at least 1.0 decade of the reference r'
+  kind: open
+  blind: false
+  value_from:
+    file: v4_verdicts.json
+    path: brain.W4_decades
+  rule:
+    op: '>='
+    threshold: 1.0
+  verdict: KILLED
+- id: W5
+  says: training raises A over untrained (architectures of 4; transformer on the cache)
+  kind: open
+  blind: true
+  value_from:
+    file: v4_verdicts.json
+    path: ai.W5_count
+  rule:
+    op: '>='
+    threshold: 3
+  verdict: SURVIVED
+  note: the Elman RNN is the exception (untrained A 34.5 > trained 11.7)
+- id: W6
+  says: trained transformer cache I exceeds 2x its newest-position I and the untrained cache I
+  kind: open
+  blind: true
+  value_from:
+    file: v4_verdicts.json
+    path: ai.W6
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: the cache is a conveyor belt (entries move one slot per step), so its Gaussian KL is huge and near-deterministic; magnitudes are not comparable to other systems, only the ordering against the untrained control is
+- id: W7
+  says: both recurrent models have higher intent than the MLP
+  kind: open
+  blind: false
+  value_from:
+    file: v4_verdicts.json
+    path: ai.W7
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+  note: RNN 25.2 > MLP 19.7 but LSTM 17.1 < MLP; v3's survivor with the old estimator does not replicate
+- id: W8
+  says: among trained models A rises with era (Spearman rho)
+  kind: open
+  blind: true
+  value_from:
+    file: v4_verdicts.json
+    path: ai.W8_rho
+  rule:
+    op: '>='
+    threshold: 0.8
+  verdict: KILLED
