@@ -41,3 +41,16 @@ K4 Chronology: among trained models, A rises with era (MLP 2003 placed by its er
    LSTM 1997, Transformer 2017): Spearman rho between A and year >= 0.8.
 Ground truth note: there is NO accepted ground truth for awareness in AI models. Part 2 is a map, not
 a validation. Conflict of interest: the experimenter is itself an AI model.
+
+## Addendum: PRR angle test (locked 21:15 CST, before the AI results finished and before seeds 30-39)
+Source: Sajjad's essay "Philosophical Implications of Prismatic Reflective Relativity" (X, May 2026):
+two sovereign axes (Physics: matter, motion; Awareness: information, intent); experience = the
+crossing angle theta; 0 deg and 90 deg flatten life; 45 deg is the optimal crossing.
+Mapping (my choice): Physics axis = P (integrated response repertoire), Awareness axis = I (intent).
+With P = r cos(theta), I = r sin(theta): A = P*I = (r^2/2) sin(2 theta), zero at 0/90, maximal at 45.
+Scaling (my choice): each axis divided by its maximum over the conditions of that data set;
+theta = atan2(I/I_max, P/P_max) in degrees.
+Q1 (brains, NEW seeds 30-39): awake has the theta closest to 45 deg of all six conditions in >= 8/10 seeds.
+Q2 (brains): every unconscious condition is farther from 45 deg than awake, on the seed-mean theta.
+Q3 (AI, trained models): exploratory only (no ground truth): report each model's theta.
+Caveat: theta depends on how the axes are scaled; a different scaling is a different test.
