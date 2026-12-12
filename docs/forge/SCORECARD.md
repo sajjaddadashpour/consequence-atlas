@@ -7,6 +7,7 @@ Grades and rules: docs/forge/LEDGER.md. "Qualifying" = open, blind, not an adden
 | claude-awareness-intent-potential-v1 | simulation | 5 | 1 | 4 | 0 | 0 | 0 | 1 / 5 | 0 / 5 | 0 | model-only | CONJECTURE |
 | claude-awareness-intent-potential-v2 | simulation | 4 | 0 | 4 | 0 | 0 | 0 | 0 / 4 | 0 / 4 | 0 | null | CONJECTURE |
 | claude-awareness-systems-v3 | simulation | 8 | 6 | 1 | 0 | 1 | 0 | 6 / 7 | 0 / 5 | 0 | model-only | CONJECTURE |
+| claude-awareness-v4 | simulation | 8 | 4 | 4 | 0 | 0 | 0 | 4 / 8 | 0 / 8 | 0 | model-only | CONJECTURE |
 | claude-cancer-orientation-v1 | real | 4 | 3 | 1 | 0 | 0 | 0 | 2 / 3 | 0 / 1 | 2 | real-calibration | CONJECTURE |
 | claude-cancer-projection-v1 | real | 2 | 2 | 0 | 0 | 0 | 0 | 2 / 2 | 0 / 0 | 2 | real-calibration | CONJECTURE |
 | claude-cells-membranes-evolution-v1 | simulation | 7 | 2 | 1 | 0 | 2 | 2 | 2 / 3 | 0 / 3 | 0 | model-only | CONJECTURE |
@@ -21,8 +22,8 @@ Grades and rules: docs/forge/LEDGER.md. "Qualifying" = open, blind, not an adden
 | claude-round4-v4 | mixed | 9 | 2 | 6 | 0 | 0 | 1 | 2 / 8 | 1 / 7 (H2) | 1 | real-exploratory | CONJECTURE |
 | claude-toe-ten-v2 | real | 4 | 3 | 0 | 0 | 0 | 1 | 3 / 3 | 0 / 0 | 1 | real-calibration | CONJECTURE |
 
-Totals: 16 experiments, 87 predictions as declared: 35 survived, 37 killed, 0 not run, 9 invalid, 6 uninformative. After review flags and de-duplication: 33 of 70 graded predictions survived; 7 of 56 open graded predictions are qualifying survivors.
-Grades: model-only 5, not-tested 1, null 2, real-calibration 4, real-exploratory 3, real-informed 1.
+Totals: 17 experiments, 95 predictions as declared: 39 survived, 41 killed, 0 not run, 9 invalid, 6 uninformative. After review flags and de-duplication: 37 of 78 graded predictions survived; 7 of 64 open graded predictions are qualifying survivors.
+Grades: model-only 6, not-tested 1, null 2, real-calibration 4, real-exploratory 3, real-informed 1.
 Label caps: forge runs never raise a cap above CONJECTURE (L5).
 
 ## Review flags applied (they can only lower a prediction)
@@ -47,7 +48,7 @@ Predictions from a lock addendum (not in the first LOCK.md; never raise a grade)
 | docs/forge/claude-country-membranes-v1:C3 | 0.03724 | 0.1117 | NO | SURVIVED |
 | docs/forge/claude-round4-v4:H2 | 0.0001249 | 0.0008741 | yes | SURVIVED |
 
-v1.1 values read from output files: 28 of 87 predictions (the rest are transcribed).
+v1.1 values read from output files: 36 of 95 predictions (the rest are transcribed).
 
 v1.3 atlas cards citing forge experiments (warning only, not enforced until citations are typed): 1 WARNING(S).
 - atlas/crosslinks/biology__physics__awareness-arrow-of-time.yaml: v1.3 label MAINSTREAM-HYPOTHESIS exceeds the cap CONJECTURE of cited forge experiment(s) ['claude-awareness-intent-potential-v1']
