@@ -33,3 +33,8 @@ the data (v4). What is informative: the unconscious states fall on the two sides
 sleep, seizure and coma near 0 deg (physics without intent), cerebellum near 74 deg (intent-heavy,
 little integrated repertoire).
 Label: CONJECTURE; toy models; AI part has no ground truth; experimenter is an AI (conflict of interest).
+
+## Rerun with the fixed estimator (claude-intent-origins-v1 addendum)
+Same seeds 20-29, same data. L1 10/10, L2 10/10: unchanged. Means agree with the original to 3
+decimals (awake A 8.579, feedforward 4.946, sleep 2.676, seizure 0.988, cerebellum 0.797, coma 0.120).
+The bug mattered only for near-deterministic oscillations. The AI results still need the same rerun.
