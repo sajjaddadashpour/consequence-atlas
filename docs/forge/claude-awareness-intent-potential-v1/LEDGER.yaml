@@ -1,5 +1,9 @@
 experiment: claude-awareness-intent-potential-v1
 data: simulation
+lock_commit: 754c17dce32f61f7a260fc803778b8afbed4ab92
+lock_sha256: ca3baa2d0e94f01c7e6cbed400fff0defbf189b949202883da40de551143dd82
+not_ids:
+- LZ76
 predictions:
 - id: H1
   says: P alone puts awake on top (seeds of 10)
@@ -43,6 +47,7 @@ predictions:
     op: '>'
     threshold: 0
   verdict: KILLED
+  threshold_in_lock: exceeds
 - id: H5
   says: variance and correlation never put awake on top (max seeds)
   kind: open
@@ -52,3 +57,4 @@ predictions:
     op: <=
     threshold: 1
   verdict: SURVIVED
+  threshold_in_lock: at least one

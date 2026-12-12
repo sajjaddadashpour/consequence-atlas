@@ -1,37 +1,31 @@
 experiment: claude-pumps-nucleus-v1
 data: simulation
+lock_commit: 6d9d5a0f5fc7edb5341bee362f9de3820a872923
+lock_sha256: 0eae3f453564fa0323b2a68f20165d82a5025e7e3b144b63847edaed5db8da7a
+not_ids:
+- P2
 predictions:
 - id: R1
   says: pumps raise intent
   kind: open
   blind: true
-  verdict: NOT-RUN
-  note: run crashed before saving
+  verdict: INVALID
+  note: 'the run crashed (nucleus gain went negative: runaway) before this was measured; a crash is not a kill (0081 r1)'
 - id: R2
   says: nucleus raises P2
   kind: open
   blind: true
-  value: crashed
-  rule:
-    op: ==
-    threshold: completed
-  verdict: KILLED
-  note: 'nucleus gain went negative: runaway'
+  verdict: INVALID
+  note: 'the run crashed (nucleus gain went negative: runaway) before this was measured; a crash is not a kill (0081 r1)'
 - id: R3
   says: nucleus recovers fastest
   kind: open
   blind: true
-  value: crashed
-  rule:
-    op: ==
-    threshold: completed
-  verdict: KILLED
+  verdict: INVALID
+  note: 'the run crashed (nucleus gain went negative: runaway) before this was measured; a crash is not a kill (0081 r1)'
 - id: R4
   says: nucleus has the highest A
   kind: open
   blind: true
-  value: crashed
-  rule:
-    op: ==
-    threshold: completed
-  verdict: KILLED
+  verdict: INVALID
+  note: 'the run crashed (nucleus gain went negative: runaway) before this was measured; a crash is not a kill (0081 r1)'

@@ -1,5 +1,20 @@
 experiment: claude-patternogenesis-elements-v1
 data: real
+lock_commit: 4320baa9ea215d7d3334c194d65713aa80d93d1c
+lock_sha256: 2e01326ddfd5469a1a3ab3d0d0b6a31fe58b3d35e1aa453af630c6fb86119476
+report_only:
+  J6: report only in the lock
+  P5: report only in the lock
+not_ids:
+- E0
+- E1
+- E2
+review_flags:
+- id: J1
+  by: philosopher
+  set:
+    kind: known-answer
+  why: mineral diversity tracking crustal abundance was published before the lock (Hazen et al., Mineral ecology, Can. Mineral. 2015; Christy, Mineral. Mag. 2015)
 predictions:
 - id: P1
   says: minerals unlocked grow faster than linear (log-log slope)
@@ -29,6 +44,7 @@ predictions:
     op: '>'
     threshold: 0.95
   verdict: SURVIVED
+  equivalent_to: P2
 - id: P4
   says: largest unlock at an E1 element with Z 11-26 (Fe)
   kind: open
@@ -64,7 +80,11 @@ predictions:
   rule:
     op: abs<
     threshold: 0.2
-  verdict: SURVIVED
+  verdict: UNINFORMATIVE
+  ci:
+  - -0.318
+  - 0.142
+  note: 'null not shown: Fisher-z 95% CI at n = 72 crosses +/-0.2, so |rho| < 0.2 is inside noise (0081 r1: mathematician, philosopher)'
 - id: J4
   says: stable isotope count leaves no trace (rho)
   kind: open
@@ -73,7 +93,11 @@ predictions:
   rule:
     op: abs<
     threshold: 0.2
-  verdict: SURVIVED
+  verdict: UNINFORMATIVE
+  ci:
+  - -0.352
+  - 0.104
+  note: 'null not shown: Fisher-z 95% CI at n = 72 crosses +/-0.2, so |rho| < 0.2 is inside noise (0081 r1: mathematician, philosopher)'
 - id: J5
   says: Oddo-Harkins pairing survives in crustal abundance (share)
   kind: open

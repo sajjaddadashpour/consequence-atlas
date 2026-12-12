@@ -1,5 +1,31 @@
 experiment: claude-cancer-orientation-v1
 data: real
+lock_commit: ba537d4af226f381898d645052aa6c3ec8a4e2be
+lock_sha256: d91e9183d36a378f7eed52339f76313df283236a418a7a5c02c4a64554ca3bd9
+not_ids:
+- CDH1
+- FAT1
+- GJA1
+- HK2
+- NF2
+- RB1
+- TP53
+review_flags:
+- id: G2
+  by: mathematician, physicist
+  set:
+    kind: known-answer
+  why: 'tumour suppressors carry a high truncating share: textbook (Vogelstein et al. 2013, doi:10.1126/science.1235122)'
+- id: G4
+  by: physicist
+  set:
+    kind: known-answer
+  why: follows from the same tumour-suppressor inactivation signature (Vogelstein et al. 2013)
+- id: G3
+  by: physicist
+  set:
+    verdict: UNINFORMATIVE
+  why: 'machinery median T 0.144 vs 0.15 is not distinguishable from the long-passenger background measured in claude-round4-v4 (background 0.117 vs machinery 0.139, Mann-Whitney p = 0.241): it survives under ''no effect'' too'
 predictions:
 - id: G1
   says: boundary genes switched off (median truncating share)

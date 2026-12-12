@@ -1,5 +1,15 @@
 experiment: claude-periodic-two-axes-v1
 data: real
+lock_commit: 6457768578227d81c2238f3c409559b5982bf412
+lock_sha256: 8ced17b43055ef0bfbb2d2ac3ddcdde49e334881e9be4665c49009898a2f94f4
+not_ids:
+- IE1
+review_flags:
+- id: K3
+  by: mathematician
+  set:
+    kind: known-answer
+  why: the signed error rising with Z in the heavy rows is the relativistic trend K2 itself names, a mechanical consequence of the locked linear extrapolation, not a new prediction (0081 r1, blocker 5)
 predictions:
 - id: K1
   says: period-6 main group predicted within 15% (mean error)

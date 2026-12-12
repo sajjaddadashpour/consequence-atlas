@@ -1,5 +1,12 @@
 experiment: claude-intent-origins-v1
 data: simulation
+lock_commit: 21d1894659b41351c25264a03b64e5946c81b3bf
+lock_sha256: 265a81e43d960c1b28d3dca35062ac3ad90b3adf15e63466ce05c966957b37d3
+report_only:
+  Z0: derived in the lock, not run
+not_ids:
+- C0
+- P2
 predictions:
 - id: C1
   says: equilibrium tissue has ~0 intent; driven tissue > 10x
@@ -23,22 +30,14 @@ predictions:
   says: oscillating Brusselator beats fixed point (old estimator)
   kind: open
   blind: true
-  value: false
-  rule:
-    op: is
-    threshold: true
-  verdict: KILLED
-  note: estimator bug
+  verdict: INVALID
+  note: 'estimator bug (Sf assembled from C0 and C1 separately, see the lock addendum): not a test, so not a kill'
 - id: C4
   says: oscillating Brusselator > 10x equilibrium (old estimator)
   kind: open
   blind: true
-  value: false
-  rule:
-    op: is
-    threshold: true
-  verdict: KILLED
-  note: estimator bug
+  verdict: INVALID
+  note: 'estimator bug (Sf assembled from C0 and C1 separately, see the lock addendum): not a test, so not a kill'
 - id: F1
   says: fixed estimator gives no negative KL
   kind: open

@@ -1,5 +1,7 @@
 experiment: claude-pattern-horizons-v1
 data: real
+lock_commit: 5c1ddb034a91389da93ee7597cdb87ea59db47de
+lock_sha256: 7e113ff1b14d8f0ae92b38c98fabf77a9078fbe7176ce206b8b9415376792dbd
 predictions:
 - id: S1_H
   says: 'elements: early law over-predicts 2016 (actual/predicted)'
@@ -12,6 +14,7 @@ predictions:
   value_from:
     file: results.json
     path: S1_H.ratio
+  lock_id: S1
 - id: S1_L
   says: 'elements: >= 3 discovery waves (best by BIC)'
   kind: open
@@ -24,6 +27,7 @@ predictions:
   value_from:
     file: results.json
     path: S1_L.best
+  lock_id: S1
 - id: S2_H
   says: 'vocabulary: early Heaps law over-predicts (ratio)'
   kind: open
@@ -35,6 +39,7 @@ predictions:
   value_from:
     file: results.json
     path: S2_H.ratio
+  lock_id: S2
 - id: S2_L
   says: 'vocabulary: Heaps exponent declines (rho)'
   kind: open
@@ -46,6 +51,7 @@ predictions:
   value_from:
     file: results.json
     path: S2_L.rho
+  lock_id: S2
 - id: S3_H
   says: 'population: early law over-predicts 2015 (ratio)'
   kind: open
@@ -57,6 +63,7 @@ predictions:
   value_from:
     file: results.json
     path: S3_H.ratio
+  lock_id: S3
 - id: S3_L
   says: 'population: >= 2 growth waves'
   kind: open
@@ -69,3 +76,4 @@ predictions:
   value_from:
     file: results.json
     path: S3_L.best
+  lock_id: S3

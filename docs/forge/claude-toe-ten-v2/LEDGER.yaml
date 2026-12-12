@@ -1,5 +1,18 @@
 experiment: claude-toe-ten-v2
 data: real
+lock_commit: 754c17dce32f61f7a260fc803778b8afbed4ab92
+lock_sha256: fd10103e1c8384758a720fe2017806bc5c4af6d21d875b8323975ae09a63c4ad
+not_ids:
+- A1
+- A3
+- A8
+- A9
+review_flags:
+- id: B1
+  by: mathematician, philosopher
+  set:
+    kind: known-answer
+  why: the lepton triple was chosen because it is known to fit Koide's relation (Koide 1981/1982); the look-elsewhere count checks a known fit
 predictions:
 - id: B1
   says: only the lepton triple is Koide-close among 220 triples
@@ -12,24 +25,24 @@ predictions:
   verdict: SURVIVED
 - id: B2
   says: Koide-nu lab masses below planned reach
-  kind: open
+  kind: derived
   blind: true
   value: true
   rule:
     op: is
     threshold: true
   verdict: SURVIVED
-  note: a derived prediction, not a measurement
+  note: 'derived: arithmetic on the locked inputs; no observation could kill it'
 - id: B3
   says: CPT-universe lab masses below planned reach
-  kind: open
+  kind: derived
   blind: true
   value: true
   rule:
     op: is
     threshold: true
   verdict: SURVIVED
-  note: a derived prediction, not a measurement
+  note: 'derived: arithmetic on the locked inputs; no observation could kill it'
 - id: B4
   says: zeta zeros 1001-2000 closer to GUE (KS D)
   kind: open
@@ -38,5 +51,5 @@ predictions:
   rule:
     op: <
     threshold: 0.0433
-  verdict: SURVIVED
-  note: within noise
+  verdict: UNINFORMATIVE
+  note: 'within noise: D2 0.0421 vs D1 0.0433, and D itself at p = 0.056; ''D2 < D1'' survives about half the time under the null'

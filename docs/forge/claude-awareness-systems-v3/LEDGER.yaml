@@ -1,5 +1,33 @@
 experiment: claude-awareness-systems-v3
 data: simulation
+lock_commit: a85554fd5e60c1bbd08d78e80d1480f000a5862e
+lock_sha256: ceab9fe9a51fe4fd47bf0be183ef06a8c117cc8ff01e24337f12c35f6402f747
+report_only:
+  Q3: exploratory only, no ground truth (the lock says so)
+not_ids:
+- C0
+- C1
+- M1
+- M2
+- M3
+- M4
+- LZ76
+review_flags:
+- id: K2
+  by: mathematician, philosopher, physicist
+  set:
+    blind: false
+  why: the third-generation A definition was shaped by the v1/v2 failures; the lock says 'not blind on brains' and calls the AI part 'a map, not a validation'
+- id: K3
+  by: mathematician, philosopher, physicist
+  set:
+    blind: false
+  why: the third-generation A definition was shaped by the v1/v2 failures; the lock says 'not blind on brains' and calls the AI part 'a map, not a validation'
+- id: K4
+  by: mathematician, philosopher, physicist
+  set:
+    blind: false
+  why: the third-generation A definition was shaped by the v1/v2 failures; the lock says 'not blind on brains' and calls the AI part 'a map, not a validation'
 predictions:
 - id: L1
   says: 'brains: A puts awake on top (seeds of 10)'
@@ -24,11 +52,8 @@ predictions:
   says: training raises A (architectures of 4)
   kind: open
   blind: true
-  rule:
-    op: '>='
-    threshold: 3
-  verdict: SURVIVED
-  note: old estimator; AI part not rerun with the fix
+  verdict: INVALID
+  note: 'old estimator (can give negative KL); the AI part was not rerun with the fixed estimator, so this run is not a test (0081 r1: all three reviewers)'
   value_from:
     file: v3_ai_verdicts.json
     path: K1_count
@@ -63,21 +88,21 @@ predictions:
     path: rho
 - id: Q1
   says: 'PRR angle: awake closest to 45 deg (seeds of 10)'
-  kind: open
+  kind: derived
   blind: true
   value: 9
   rule:
     op: '>='
     threshold: 8
   verdict: SURVIVED
-  note: implied by max-scaling when awake leads both axes
+  note: 'derived: implied by max-scaling when awake leads both axes, so it could not fail independently of L1/L2 (0081 r1)'
 - id: Q2
   says: 'PRR angle: every unconscious condition farther from 45 deg'
-  kind: open
+  kind: derived
   blind: true
   value: true
   rule:
     op: is
     threshold: true
   verdict: SURVIVED
-  note: same caveat as Q1
+  note: 'derived: same as Q1 (0081 r1)'

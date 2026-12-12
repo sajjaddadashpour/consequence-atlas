@@ -1,5 +1,11 @@
 experiment: claude-cells-membranes-evolution-v1
 data: simulation
+lock_commit: 9ff5c751e9d64c9ed1f8bdd0321b62bd2c180a65
+lock_sha256: 7c00aa235e4b3a36f13f3c5ca246912efd15d96cb04d398e75b19e027fb151f3
+not_ids:
+- A0
+- A80
+- P2
 predictions:
 - id: M1
   says: A peaks at intermediate membrane permeability
@@ -23,22 +29,14 @@ predictions:
   says: excitable side has higher P2 than the clock
   kind: open
   blind: true
-  value: true
-  rule:
-    op: is
-    threshold: true
-  verdict: SURVIVED
-  note: 'unreliable: estimator diverges'
+  verdict: INVALID
+  note: 'unreliable: the estimator diverges, so the run cannot test this'
 - id: X2
   says: edge of rhythm beats the clock on A
   kind: open
   blind: true
-  value: true
-  rule:
-    op: is
-    threshold: true
-  verdict: SURVIVED
-  note: 'unreliable: estimator diverges'
+  verdict: INVALID
+  note: 'unreliable: the estimator diverges, so the run cannot test this'
 - id: E1
   says: evolution raises A, memory task (replicates of 5)
   kind: open
@@ -57,8 +55,8 @@ predictions:
   rule:
     op: <=
     threshold: 2
-  verdict: SURVIVED
-  note: uninformative
+  verdict: UNINFORMATIVE
+  note: 'uninformative: the memory task was never learned (E1), so E2 could not fail'
 - id: E3
   says: memory task raises A more than no-memory task
   kind: open
@@ -67,5 +65,5 @@ predictions:
   rule:
     op: is
     threshold: true
-  verdict: SURVIVED
-  note: 'uninformative: both fell'
+  verdict: UNINFORMATIVE
+  note: 'uninformative: both fell, so the comparison cannot fail in the predicted direction for the predicted reason'
