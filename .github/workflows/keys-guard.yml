@@ -1,0 +1,43 @@
+name: Keys guard
+
+# Only owner-approved gate keys may sit in verify/gate/keys/, and the frozen legacy list may only shrink.
+# pull_request_target runs this file and verify/gate/keys_guard.py as they are on main, so a pull request
+# cannot change the check that judges it. The pull request's files are read with `git show` as data and
+# never run. No secrets are used; the token is read-only.
+# The owner sets the repository variable GATE_KEY_FINGERPRINTS (Settings > Secrets and variables >
+# Actions > Variables) to the fingerprint of each approved public key.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]  # edited: a pull request retargeted at main is checked again
+
+permissions:
+  contents: read
+
+jobs:
+  keys-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install 'cryptography==46.0.3'
+      - name: Fetch the pull request's commit as data
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
+          test "$(git rev-parse refs/remotes/pr/head)" = "$HEAD_SHA"
+      - name: Check keys and the legacy list
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GATE_KEY_FINGERPRINTS: ${{ vars.GATE_KEY_FINGERPRINTS }}
+        run: python3 -m verify.gate.keys_guard --base "$BASE_SHA" --head "$HEAD_SHA" --fingerprints "$GATE_KEY_FINGERPRINTS"
