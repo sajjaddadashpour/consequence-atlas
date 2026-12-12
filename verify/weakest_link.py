@@ -92,13 +92,42 @@ def analyse(root: Path) -> dict:
                 flags.append({"card": doc["id"], "label": label, "depends_on": ref, "its_label": t_label,
                               "cap": cap, "typed": is_typed, "path": d.path})
 
+    # cross-question structure: unifier clusters (shares_mechanism) and strains
+    graph: dict[str, set] = {}
+    for d in crosslinks:
+        for sm in d.document.get("shares_mechanism") or []:
+            if isinstance(sm, dict) and sm.get("ref") in by_id:
+                a, b = d.document["id"], sm["ref"]
+                graph.setdefault(a, set()).add(b)
+                graph.setdefault(b, set()).add(a)
+    seen, clusters = set(), []
+    for start in sorted(graph):
+        if start in seen:
+            continue
+        stack, comp = [start], set()
+        while stack:
+            x = stack.pop()
+            if x in comp:
+                continue
+            comp.add(x)
+            stack.extend(graph.get(x, ()))
+        seen |= comp
+        qs = sorted({by_id[c].document.get("rival_set") for c in comp if by_id[c].document.get("rival_set")})
+        clusters.append({"answers": sorted(comp), "questions": qs})
+    strains = []
+    for d in crosslinks:
+        for stn in d.document.get("strains") or []:
+            if isinstance(stn, dict):
+                strains.append({"answer": d.document["id"], "of": d.document.get("rival_set"),
+                                "question": stn.get("question"), "effect": stn.get("effect"), "size": stn.get("size")})
+
     questions = []
     for q in (d for d in docs if d.kind == "question"):
         qid = q.document["id"]
         rivals = answers_for(qid, [d.document for d in crosslinks])
         questions.append({"id": qid, "asks": q.document.get("asks"), "statement": q.document.get("statement"),
                           "status": question_status(rivals), "answers": len(rivals)})
-    return {"flags": flags, "dead_dependencies": dead, "hub_refs_skipped": hub_skipped,
+    return {"clusters": clusters, "strains": strains, "flags": flags, "dead_dependencies": dead, "hub_refs_skipped": hub_skipped,
             "cross_axis_refs": cross_axis, "cross_axis_capped": capped, "typed_cards": typed, "questions": sorted(questions, key=lambda x: x["id"])}
 
 
@@ -147,6 +176,13 @@ def main(argv: list[str] | None = None) -> int:
     for f in result["dead_dependencies"]:
         kind = "typed" if f["typed"] else "untyped refs"
         print(f"  {f['card']} ({f['label']}) -> {f['depends_on']} ({f['its_label']}) [{kind}] {f['path']}")
+    multi = [c for c in result["clusters"] if len(c["questions"]) > 1]
+    print(f"unifier clusters (shares_mechanism across 2+ questions): {len(multi)}")
+    for c in multi:
+        print(f"  {' + '.join(c['answers'])}  ->  answers {', '.join(c['questions'])}")
+    print(f"cross-question strains: {len(result['strains'])}")
+    for s_ in result["strains"]:
+        print(f"  {s_['answer']} (answer to {s_['of']}) makes {s_['question']} {s_['effect']}: {s_['size']}")
     counts: dict[str, int] = {}
     for q in result["questions"]:
         counts[q["status"]] = counts.get(q["status"], 0) + 1

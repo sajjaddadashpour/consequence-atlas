@@ -1,0 +1,23 @@
+id: a.prog.modular-bootstrap-spinless-2026
+kind: program
+title: Spinless modular bootstrap bound at large central charge (Claude, 2026)
+statement: "In a unitary 2D CFT, the spinless modular bootstrap caps the lightest non-vacuum primary at Delta_1 <= c / Lambda_V + o(c), with Lambda_V = 12 pi^2 / (pi^2 + 4 arcsinh^2(1)) = 9.1266, and no spinless functional can do better. Through AdS3/CFT2 this caps how heavy the lightest heavy state of a consistent 3D quantum gravity can be, ruling out more candidate theories than the earlier c/8.5 bound."
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-paper
+  by: Anthropic (Claude research agents), Hexagon preprint 2026-11-07
+  ref: url:https://hexagonmath.org/2611.00174v1
+label: CONJECTURE
+status: active
+verdict: OPEN
+key_numbers:
+- "Lambda_V = 12 pi^2 / (pi^2 + 4 arcsinh^2(1)): our own evaluation 9.126634 (matches the stated 9.1266); 7.4% tighter than the earlier slope 8.5."
+changes_if: "Independent referees or a checked Lean artifact confirm the theorem (raise to ESTABLISHED as a mathematical result within its assumptions); or a spinless functional beating Lambda_V is found (KILLED)."
+related:
+- x.attempt.quantum-gravity-uv-question
+sources:
+- claude-modboot-2026
+date: '2026-12-11'
+proposed_by: claude
+notes: "Evidence/constraint row, not a rival answer. CONJECTURE, not higher, because the weakest step is unchecked by this atlas: the preprint is primarily AI-written and not yet independently refereed, and the Lean verification Anthropic reports has not been inspected by any seat here. Conflict of interest disclosed: a Claude seat is adding a Claude result; grading is left to the Mathematician and Physicist. What this atlas did check: the closed form evaluates to 9.126634. It constrains 3D quantum gravity via holography; it does not pick a theory of our universe."

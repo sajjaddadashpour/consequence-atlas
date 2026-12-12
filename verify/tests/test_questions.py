@@ -133,3 +133,35 @@ def test_repository_hub_alarms_clear_and_real_catches_remain():
 def test_migration_files_are_present_and_match():
     assert migrate_questions.main(["--check"]) == 0
     assert len(list((REPO / "atlas" / "questions").glob("*.yaml"))) >= 20
+
+
+def test_shares_mechanism_and_strains_rules(tmp_path):
+    root = _tree(tmp_path)
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          "rival_role: rival\nshares_mechanism:\n- {ref: x.nowhere, mechanism: \"One mechanism for both.\", breaks_if: \"They turn out unrelated.\"}")
+    assert "is not a crosslink" in _errors(root)
+
+    root = _tree(tmp_path / "2")
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          "rival_role: rival\nstrains:\n- {question: q.lithium, effect: harder, size: \"+1 sigma\", breaks_if: \"A joint fit shows no cost.\"}")
+    assert "strains its own question" in _errors(root)
+
+    root = _tree(tmp_path / "3")
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          "rival_role: rival\nstrains:\n- {question: q.elsewhere, effect: easier, size: \"-1 sigma\", breaks_if: \"A joint fit shows no gain.\"}")
+    assert "has no file in atlas/questions/" in _errors(root)
+
+
+def test_unifier_clusters_and_strains_are_reported(tmp_path):
+    root = _tree(tmp_path)
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          "rival_role: rival\nshares_mechanism:\n- {ref: x.li-other, mechanism: \"One mechanism for both.\", breaks_if: \"They turn out unrelated.\"}")
+    result = analyse(root)
+    assert result["clusters"] == [{"answers": ["x.li-a", "x.li-other"], "questions": ["q.lithium"]}]
+
+
+def test_repository_has_cross_question_unifiers():
+    result = analyse(REPO)
+    multi = [c for c in result["clusters"] if len(c["questions"]) > 1]
+    assert {"q.physics.dark-matter-composition", "q.physics.strong-cp"} in [set(c["questions"]) for c in multi]
+    assert any(s["question"] == "q.physics.hubble-tension" for s in result["strains"])

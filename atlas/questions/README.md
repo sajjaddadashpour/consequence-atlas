@@ -23,6 +23,12 @@ never lift an answer to a `how` question.
 | `addresses` / `rival_set` | this card answers that question | no |
 | `rivals` | competing answers to the same question | no |
 | `illustrates` (each with `breaks_if`) | an example of a pattern found elsewhere | no, and never cited as support |
+| `shares_mechanism` (each with `mechanism`, `breaks_if`) | this answer and another (usually to a different question) rest on one mechanism, e.g. the QCD axion for strong CP and dark matter | no; a verdict change on one lists its partners for re-review |
+| `strains` (each with `question`, `effect`, `size`, `breaks_if`) | adopting this answer makes another question harder or easier | no; the report prints a joint-consistency table |
+
+The last two are the cross-question layer. Without them no two questions share any evidence (forge
+claude-why-pattern-v1), so patterns across questions cannot even be tested. `python3 -m verify.weakest_link`
+prints unifier clusters (answers joined by `shares_mechanism` across two or more questions) and strains.
 
 `python3 -m verify` enforces `depends_on`: a card stronger than a crosslink or attempt it depends
 on fails validation, and so does a `depends_on` cycle. Targets on another axis are mapped onto the

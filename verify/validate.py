@@ -37,6 +37,8 @@ Rules enforced here, on top of JSON Schema:
   crosslink; ``card`` must be that set's rival_role=question crosslink and
   ``other`` its rival_role=other crosslink; ``relation`` must match the set. A
   rival set without a question file is a warning until its field migrates it.
+- Cross-question links on crosslinks: ``shares_mechanism`` (the ref must be a crosslink, not
+  itself) and ``strains`` (the question must have a file and differ from the card's own).
 - Typed links on crosslinks: ``depends_on`` (passes weakness), ``illustrates``
   (examples, each with breaks_if) and ``addresses`` (a question id). Every id
   must resolve; ``addresses`` must equal ``rival_set`` when both are given; one
@@ -537,6 +539,18 @@ def _question_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[
             issues.append(Issue(d.path, f"crosslink {who!r} lists {ref!r} as both depends_on and illustrates; pick one"))
         if who in deps or who in ills:
             issues.append(Issue(d.path, f"crosslink {who!r} links to itself"))
+        for sm in doc.get("shares_mechanism") or []:
+            ref = sm.get("ref") if isinstance(sm, dict) else None
+            if ref == who:
+                issues.append(Issue(d.path, f"crosslink {who!r} shares a mechanism with itself"))
+            elif ref not in by_id:
+                issues.append(Issue(d.path, f"crosslink {who!r} shares_mechanism with {ref!r}, which is not a crosslink"))
+        for stn in doc.get("strains") or []:
+            q = stn.get("question") if isinstance(stn, dict) else None
+            if q not in q_ids:
+                issues.append(Issue(d.path, f"crosslink {who!r} strains {q!r}, which has no file in atlas/questions/"))
+            elif q == doc.get("rival_set"):
+                issues.append(Issue(d.path, f"crosslink {who!r} strains its own question {q!r}; strains is for other questions"))
         addr = doc.get("addresses")
         if isinstance(addr, str):
             if addr not in q_ids:

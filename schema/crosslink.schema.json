@@ -369,6 +369,70 @@
       "type": "string",
       "pattern": "^q\\.[a-z0-9][a-z0-9._-]{2,78}$",
       "description": "Id of a question in atlas/questions/ that this card offers an answer to. For rival-set members, rival_set already means addresses; if both are given they must be equal. Does not pass weakness."
+    },
+    "shares_mechanism": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "mechanism",
+          "breaks_if"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "$ref": "#/$defs/id"
+          },
+          "mechanism": {
+            "type": "string",
+            "minLength": 10,
+            "description": "The one mechanism both answers rest on, in a sentence."
+          },
+          "breaks_if": {
+            "type": "string",
+            "minLength": 10,
+            "description": "What would show the two answers do not share it."
+          }
+        }
+      },
+      "description": "Answers (usually to different questions) that rest on the same physical mechanism, such as the QCD axion solving strong CP and being dark matter. Does not pass weakness and is not support: each answer keeps its own label. A test of one is evidence about the other, so a verdict change on one lists its partners for re-review. Read as undirected."
+    },
+    "strains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "effect",
+          "size",
+          "breaks_if"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "string",
+            "pattern": "^q\\.[a-z0-9][a-z0-9._-]{2,78}$"
+          },
+          "effect": {
+            "enum": [
+              "harder",
+              "easier"
+            ],
+            "description": "Adopting this answer makes that question harder or easier to answer."
+          },
+          "size": {
+            "type": "string",
+            "minLength": 3,
+            "description": "How much, with units and the source run, e.g. '+0.65 sigma on the Hubble gap (DESY5; forge claude-hubble-gap-de-v1)'."
+          },
+          "breaks_if": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      },
+      "description": "Cross-question tension: adopting this answer changes how hard another question is. Does not pass weakness. Lets the atlas check joint consistency: a set of favoured answers that strain each other is visible at a glance."
     }
   },
   "allOf": [
