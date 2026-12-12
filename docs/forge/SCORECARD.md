@@ -23,4 +23,16 @@ Totals: 16 experiments, 87 predictions: 44 survived, 42 killed, 1 not run; 35 op
 Grades: model-only 6, null 3, real-calibration 1, real-open 6.
 No experiment is replicated yet, so every label cap is CONJECTURE.
 
+## v1.2 multiple comparisons (Holm, over every open prediction with a p-value)
+
+| prediction | p | Holm-adjusted p | passes at 0.05 | locked verdict |
+|---|---|---|---|---|
+| docs/forge/claude-round4-v4:H2 | 0.0001249 | 0.0002498 | yes | SURVIVED |
+| docs/forge/claude-country-membranes-v1:C3 | 0.03724 | 0.03724 | yes | SURVIVED |
+
+v1.1 values read from output files: 28 of 87 predictions (the rest are transcribed).
+
+v1.3 atlas cards citing forge experiments: 1 WARNING(S): cited above the cap. Citations are untyped text for now (support or challenge?); type them before this becomes an error.
+- atlas/crosslinks/biology__physics__awareness-arrow-of-time.yaml: v1.3 label MAINSTREAM-HYPOTHESIS exceeds the cap CONJECTURE of cited forge experiment(s) ['claude-awareness-intent-potential-v1']
+
 Checker errors: none

@@ -5,33 +5,37 @@ predictions:
   says: period-6 main group predicted within 15% (mean error)
   kind: open
   blind: true
-  value: 0.183
   rule:
     op: <
     threshold: 0.15
   verdict: KILLED
+  value_from:
+    file: verdicts.json
+    path: K1
 - id: K2
   says: largest misses are Au and Hg
   kind: open
   blind: true
-  value:
-  - Tl
-  - Pb
   rule:
     op: set==
     threshold:
     - Au
     - Hg
   verdict: KILLED
+  value_from:
+    file: verdicts.json
+    path: top2
 - id: K3
   says: misses grow with Z (rho)
   kind: open
   blind: true
-  value: 0.6
   rule:
     op: '>'
     threshold: 0.5
   verdict: SURVIVED
+  value_from:
+    file: verdicts.json
+    path: K3
 - id: K4
   says: E119 naive undershoots and (Z alpha)^2 correction lands within 10%
   kind: open

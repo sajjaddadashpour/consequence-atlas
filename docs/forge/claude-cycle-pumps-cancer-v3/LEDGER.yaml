@@ -15,26 +15,32 @@ predictions:
   says: nucleus raises P2 (seeds of 10)
   kind: open
   blind: true
-  value: 7
   rule:
     op: '>='
     threshold: 7
   verdict: SURVIVED
+  value_from:
+    file: cycle_pumps_cancer_v3_verdicts.json
+    path: Q2
 - id: Q3
   says: cancer cells lower tissue A (seeds of 10)
   kind: open
   blind: true
-  value: 2
   rule:
     op: '>='
     threshold: 8
   verdict: KILLED
+  value_from:
+    file: cycle_pumps_cancer_v3_verdicts.json
+    path: Q3
 - id: Q4
   says: cancer cells spread less (seeds of 10)
   kind: open
   blind: true
-  value: 0
   rule:
     op: '>='
     threshold: 8
   verdict: KILLED
+  value_from:
+    file: cycle_pumps_cancer_v3_verdicts.json
+    path: Q4

@@ -24,12 +24,14 @@ predictions:
   says: training raises A (architectures of 4)
   kind: open
   blind: true
-  value: 4
   rule:
     op: '>='
     threshold: 3
   verdict: SURVIVED
   note: old estimator; AI part not rerun with the fix
+  value_from:
+    file: v3_ai_verdicts.json
+    path: K1_count
 - id: K2
   says: recurrent models have more intent than the MLP
   kind: open
@@ -52,11 +54,13 @@ predictions:
   says: A rises with model era (Spearman rho)
   kind: open
   blind: true
-  value: -1.0
   rule:
     op: '>='
     threshold: 0.8
   verdict: KILLED
+  value_from:
+    file: v3_ai_verdicts.json
+    path: rho
 - id: Q1
   says: 'PRR angle: awake closest to 45 deg (seeds of 10)'
   kind: open

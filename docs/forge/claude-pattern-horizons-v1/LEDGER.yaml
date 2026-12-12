@@ -5,55 +5,67 @@ predictions:
   says: 'elements: early law over-predicts 2016 (actual/predicted)'
   kind: open
   blind: true
-  value: 0.586
   rule:
     op: <
     threshold: 0.7
   verdict: SURVIVED
+  value_from:
+    file: results.json
+    path: S1_H.ratio
 - id: S1_L
   says: 'elements: >= 3 discovery waves (best by BIC)'
   kind: open
   blind: true
-  value: 4
   rule:
     op: '>='
     threshold: 3
   verdict: SURVIVED
   note: 4th wave centred outside the data
+  value_from:
+    file: results.json
+    path: S1_L.best
 - id: S2_H
   says: 'vocabulary: early Heaps law over-predicts (ratio)'
   kind: open
   blind: true
-  value: 1.087
   rule:
     op: <
     threshold: 0.9
   verdict: KILLED
+  value_from:
+    file: results.json
+    path: S2_H.ratio
 - id: S2_L
   says: 'vocabulary: Heaps exponent declines (rho)'
   kind: open
   blind: true
-  value: -0.04
   rule:
     op: <
     threshold: -0.5
   verdict: KILLED
+  value_from:
+    file: results.json
+    path: S2_L.rho
 - id: S3_H
   says: 'population: early law over-predicts 2015 (ratio)'
   kind: open
   blind: true
-  value: 1.8
   rule:
     op: <
     threshold: 0.9
   verdict: KILLED
+  value_from:
+    file: results.json
+    path: S3_H.ratio
 - id: S3_L
   says: 'population: >= 2 growth waves'
   kind: open
   blind: true
-  value: 3
   rule:
     op: '>='
     threshold: 2
   verdict: SURVIVED
   note: 'weak: 3 vs 2 differ by 10.6 BIC'
+  value_from:
+    file: results.json
+    path: S3_L.best

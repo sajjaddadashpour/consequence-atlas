@@ -5,29 +5,35 @@ predictions:
   says: P alone puts awake on top (seeds of 10)
   kind: open
   blind: true
-  value: 0
   rule:
     op: '>='
     threshold: 9
   verdict: KILLED
+  value_from:
+    file: verdicts.json
+    path: res.P.awake_top_seeds
 - id: H2
   says: I alone over-credits feedforward/cerebellum (seeds of 10)
   kind: open
   blind: true
-  value: 7
   rule:
     op: '>='
     threshold: 9
   verdict: KILLED
+  value_from:
+    file: verdicts.json
+    path: h2_seeds
 - id: H3
   says: A = P x I puts awake on top (seeds of 10)
   kind: open
   blind: true
-  value: 0
   rule:
     op: '>='
     threshold: 9
   verdict: KILLED
+  value_from:
+    file: verdicts.json
+    path: res.A.awake_top_seeds
 - id: H4
   says: A margin minus P margin > 0
   kind: open

@@ -23,9 +23,12 @@ predictions:
   says: war slows growth (Mann-Whitney p)
   kind: open
   blind: true
-  value: 0.037
   rule:
     op: <
     threshold: 0.05
   verdict: SURVIVED
   note: observational; confounded
+  value_from:
+    file: verdicts.json
+    path: p_war
+  p_value: 0.03723599362739662

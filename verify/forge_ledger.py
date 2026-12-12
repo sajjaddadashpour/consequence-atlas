@@ -43,6 +43,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import csv
+import json
+import re
+
 import yaml
 
 OPS = {"<", "<=", ">", ">=", "==", "abs<", "is", "set=="}
@@ -72,6 +76,48 @@ def evaluate(value, rule: dict) -> bool:
     if op == "set==":
         return set(value) == set(t)
     raise ValueError(f"unknown op {op}")
+
+
+def read_value(exp_dir: Path, spec: dict):
+    """v1.1: read a prediction's value from an output file in the experiment directory.
+
+    JSON: {file: x.json, path: a.b.c}  (dotted keys; integers index lists)
+    CSV:  {file: x.csv, column: col, where: {col2: val}, agg: mean|median|max|min|count|first}
+    """
+    f = exp_dir / spec["file"]
+    if f.suffix == ".json":
+        cur = json.loads(f.read_text(encoding="utf-8"))
+        for key in str(spec["path"]).split("."):
+            cur = cur[int(key)] if isinstance(cur, list) else cur[key]
+        return cur
+    rows = list(csv.DictReader(f.open(encoding="utf-8")))
+    for k, v in (spec.get("where") or {}).items():
+        rows = [r for r in rows if str(r.get(k)) == str(v)]
+    vals = [float(r[spec["column"]]) for r in rows if r.get(spec["column"]) not in (None, "")]
+    agg = spec.get("agg", "first")
+    if agg == "count":
+        return len(vals)
+    if not vals:
+        raise ValueError("no rows matched")
+    if agg == "first":
+        return vals[0]
+    vals.sort()
+    if agg == "mean":
+        return sum(vals) / len(vals)
+    if agg == "median":
+        n = len(vals)
+        return vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2
+    if agg == "max":
+        return vals[-1]
+    if agg == "min":
+        return vals[0]
+    raise ValueError(f"unknown agg {agg}")
+
+
+def _close(a, b, tol=1e-3) -> bool:
+    if isinstance(a, bool) or isinstance(b, bool) or not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        return a == b
+    return abs(a - b) <= tol * max(1.0, abs(a), abs(b))
 
 
 def _first_commit(root: Path, rel: str) -> str | None:
@@ -110,6 +156,8 @@ def check_ledger(root: Path, path: Path, use_git: bool = True) -> tuple[dict, li
     if not preds:
         errors.append(f"{rel_dir}: no predictions")
     counts = {"SURVIVED": 0, "KILLED": 0, "NOT-RUN": 0}
+    machine_read = 0
+    pvals: list = []
     open_blind_survived = known_survived = 0
     for p in preds:
         pid = p.get("id", "?")
@@ -122,6 +170,18 @@ def check_ledger(root: Path, path: Path, use_git: bool = True) -> tuple[dict, li
         if v not in VERDICTS:
             errors.append(f"{where}: verdict must be one of {sorted(VERDICTS)}")
             continue
+        if "value_from" in p and v != "NOT-RUN":
+            try:
+                got = read_value(path.parent, p["value_from"])
+                machine_read += 1
+                if "value" not in p:
+                    p["value"] = got
+                elif not _close(p["value"], got):
+                    errors.append(f"{where}: v1.1 transcribed value {p['value']!r} differs from file value {got!r}")
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{where}: v1.1 cannot read value_from ({e})")
+        if isinstance(p.get("p_value"), (int, float)) and p.get("kind") == "open":
+            pvals.append((where, float(p["p_value"]), v))
         if v == "NOT-RUN":
             if "value" in p:
                 errors.append(f"{where}: NOT-RUN must have no value")
@@ -155,7 +215,7 @@ def check_ledger(root: Path, path: Path, use_git: bool = True) -> tuple[dict, li
         grade = "model-only"
     summary = dict(experiment=name, dir=rel_dir, data=data, grade=grade, n=len(preds),
                    open_blind_survived=open_blind_survived, known_survived=known_survived,
-                   replicates=doc.get("replicates") or [], **counts)
+                   replicates=doc.get("replicates") or [], machine_read=machine_read, pvals=pvals, **counts)
     return summary, errors
 
 
@@ -180,7 +240,40 @@ def run(root: Path, use_git: bool = True) -> tuple[list[dict], list[str]]:
     return summaries, errors
 
 
-def markdown(summaries: list[dict], errors: list[str]) -> str:
+def holm(pvals: list, alpha: float = 0.05) -> list:
+    """v1.2: Holm step-down over every open prediction that carries a p_value. Returns (where, p, adjusted, passes)."""
+    order = sorted(pvals, key=lambda t: t[1])
+    m, out, running = len(order), [], 0.0
+    for i, (where, p, verdict) in enumerate(order):
+        running = max(running, min(1.0, (m - i) * p))
+        out.append((where, p, running, running < alpha, verdict))
+    return out
+
+
+STRENGTH_ORDER = ["ANALOGY-ONLY", "CONJECTURE", "MAINSTREAM-HYPOTHESIS", "ESTABLISHED"]
+
+
+def card_caps(root: Path, by_name: dict) -> list[str]:
+    """v1.3: an atlas card whose text cites docs/forge/<experiment> may not be labelled above that experiment's cap."""
+    problems = []
+    pat = re.compile(r"docs/forge/([A-Za-z0-9._-]+)")
+    for f in sorted((root / "atlas").rglob("*.yaml")):
+        text = f.read_text(encoding="utf-8")
+        cited = {m.group(1).rstrip(".,;") for m in pat.finditer(text)}
+        cited |= {f"{base}{suf}" for base in re.findall(r"docs/forge/(claude-[a-z-]+)-v1, -v2", text) for suf in ("-v1", "-v2")}
+        cited = {c for c in cited if c in by_name}
+        if not cited:
+            continue
+        label = (yaml.safe_load(text) or {}).get("label")
+        if label not in STRENGTH_ORDER:
+            continue
+        cap = min((by_name[c]["label_cap"] for c in cited), key=STRENGTH_ORDER.index)
+        if STRENGTH_ORDER.index(label) > STRENGTH_ORDER.index(cap):
+            problems.append(f"{f.relative_to(root)}: v1.3 label {label} exceeds the cap {cap} of cited forge experiment(s) {sorted(cited)}")
+    return problems
+
+
+def markdown(summaries: list[dict], errors: list[str], card_problems: list[str] | None = None) -> str:
     lines = ["# Forge scorecard (computed by verify.forge_ledger; do not edit by hand)", "",
              "| experiment | data | predictions | survived | killed | not run | open+blind survived | known-answer survived | grade | label cap |",
              "|---|---|---|---|---|---|---|---|---|---|"]
@@ -196,6 +289,17 @@ def markdown(summaries: list[dict], errors: list[str]) -> str:
               f"{tot['known_survived']} known-answer survivals.",
               "Grades: " + ", ".join(f"{k} {v}" for k, v in sorted(grades.items())) + ".",
               "No experiment is replicated yet, so every label cap is CONJECTURE.", ""]
+    allp = [t for s in summaries for t in s.get("pvals", [])]
+    if allp:
+        lines += ["## v1.2 multiple comparisons (Holm, over every open prediction with a p-value)", "",
+                  "| prediction | p | Holm-adjusted p | passes at 0.05 | locked verdict |", "|---|---|---|---|---|"]
+        lines += [f"| {w} | {p:.4g} | {a:.4g} | {'yes' if ok else 'NO'} | {v} |" for w, p, a, ok, v in holm(allp)]
+        lines.append("")
+    mr = sum(s.get("machine_read", 0) for s in summaries)
+    lines += [f"v1.1 values read from output files: {mr} of {tot['n']} predictions (the rest are transcribed).", ""]
+    if card_problems is not None:
+        lines += ["v1.3 atlas cards citing forge experiments: " + ("all within their caps." if not card_problems else f"{len(card_problems)} WARNING(S): cited above the cap. Citations are untyped text for now (support or challenge?); type them before this becomes an error."),
+                  *[f"- {c}" for c in card_problems], ""]
     lines += ["Checker errors: " + ("none" if not errors else str(len(errors)))] + [f"- {e}" for e in errors]
     return "\n".join(lines) + "\n"
 
@@ -207,7 +311,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     root = repo_root()
     summaries, errors = run(root, use_git=not a.no_git)
-    md = markdown(summaries, errors)
+    cards = card_caps(root, {s["experiment"]: s for s in summaries})
+    md = markdown(summaries, errors, cards)  # v1.3 citations are untyped text: reported as warnings, not errors
     if a.markdown:
         Path(root / a.markdown).write_text(md, encoding="utf-8")
     print(md)

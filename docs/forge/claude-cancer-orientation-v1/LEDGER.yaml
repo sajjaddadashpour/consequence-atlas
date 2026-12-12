@@ -5,29 +5,35 @@ predictions:
   says: boundary genes switched off (median truncating share)
   kind: open
   blind: true
-  value: 0.211
   rule:
     op: '>'
     threshold: 0.3
   verdict: KILLED
+  value_from:
+    file: orientation_verdicts.json
+    path: medians.T.boundary
 - id: G2
   says: guardian genes switched off (median truncating share)
   kind: open
   blind: true
-  value: 0.418
   rule:
     op: '>'
     threshold: 0.3
   verdict: SURVIVED
+  value_from:
+    file: orientation_verdicts.json
+    path: medians.T.guardian
 - id: G3
   says: energy machinery kept (median truncating share)
   kind: open
   blind: true
-  value: 0.144
   rule:
     op: <
     threshold: 0.15
   verdict: SURVIVED
+  value_from:
+    file: orientation_verdicts.json
+    path: medians.T.machinery
 - id: G4
   says: machinery mutated less often than guardians
   kind: open
