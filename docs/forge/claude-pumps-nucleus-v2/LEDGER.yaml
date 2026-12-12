@@ -1,0 +1,40 @@
+experiment: claude-pumps-nucleus-v2
+data: simulation
+predictions:
+- id: R1
+  says: pumps raise intent (seeds of 10)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED
+  note: pumps modelled as springs
+- id: R2
+  says: nucleus raises P2 (seeds of 10)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED
+- id: R3
+  says: 'recovery: nucleus < pumps < passive'
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+- id: R4
+  says: nucleus has the highest A (seeds of 10)
+  kind: open
+  blind: true
+  value: 2
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED

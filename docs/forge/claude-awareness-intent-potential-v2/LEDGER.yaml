@@ -1,0 +1,40 @@
+experiment: claude-awareness-intent-potential-v2
+data: simulation
+predictions:
+- id: J1
+  says: A2 puts awake on top (seeds of 10)
+  kind: open
+  blind: false
+  value: 8
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: KILLED
+  note: definitions shaped by v1 failures
+- id: J2
+  says: P2 alone (seeds of 10)
+  kind: open
+  blind: false
+  value: 4
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: KILLED
+- id: J3
+  says: I2 alone (seeds of 10)
+  kind: open
+  blind: false
+  value: 6
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: KILLED
+- id: J4
+  says: hardest unconscious condition is feedforward
+  kind: open
+  blind: false
+  value: nrem_anaesthesia
+  rule:
+    op: ==
+    threshold: feedforward
+  verdict: KILLED

@@ -1,0 +1,37 @@
+experiment: claude-pumps-nucleus-v1
+data: simulation
+predictions:
+- id: R1
+  says: pumps raise intent
+  kind: open
+  blind: true
+  verdict: NOT-RUN
+  note: run crashed before saving
+- id: R2
+  says: nucleus raises P2
+  kind: open
+  blind: true
+  value: crashed
+  rule:
+    op: ==
+    threshold: completed
+  verdict: KILLED
+  note: 'nucleus gain went negative: runaway'
+- id: R3
+  says: nucleus recovers fastest
+  kind: open
+  blind: true
+  value: crashed
+  rule:
+    op: ==
+    threshold: completed
+  verdict: KILLED
+- id: R4
+  says: nucleus has the highest A
+  kind: open
+  blind: true
+  value: crashed
+  rule:
+    op: ==
+    threshold: completed
+  verdict: KILLED

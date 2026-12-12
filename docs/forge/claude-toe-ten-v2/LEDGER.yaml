@@ -1,0 +1,42 @@
+experiment: claude-toe-ten-v2
+data: real
+predictions:
+- id: B1
+  says: only the lepton triple is Koide-close among 220 triples
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: B2
+  says: Koide-nu lab masses below planned reach
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: a derived prediction, not a measurement
+- id: B3
+  says: CPT-universe lab masses below planned reach
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: a derived prediction, not a measurement
+- id: B4
+  says: zeta zeros 1001-2000 closer to GUE (KS D)
+  kind: open
+  blind: true
+  value: 0.0421
+  rule:
+    op: <
+    threshold: 0.0433
+  verdict: SURVIVED
+  note: within noise

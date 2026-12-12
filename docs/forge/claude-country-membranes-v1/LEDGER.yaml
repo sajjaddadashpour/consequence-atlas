@@ -1,0 +1,31 @@
+experiment: claude-country-membranes-v1
+data: real
+predictions:
+- id: C1
+  says: 'inverted U: growth peaks at middle migration permeability'
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+- id: C2
+  says: middle permeability third grows fastest
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+- id: C3
+  says: war slows growth (Mann-Whitney p)
+  kind: open
+  blind: true
+  value: 0.037
+  rule:
+    op: <
+    threshold: 0.05
+  verdict: SURVIVED
+  note: observational; confounded

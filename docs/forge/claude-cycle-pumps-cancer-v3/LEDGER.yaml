@@ -1,0 +1,40 @@
+experiment: claude-cycle-pumps-cancer-v3
+data: simulation
+predictions:
+- id: Q1
+  says: intent rises with pump drive
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+  note: estimator blind to the cycle (see round 4 T1)
+- id: Q2
+  says: nucleus raises P2 (seeds of 10)
+  kind: open
+  blind: true
+  value: 7
+  rule:
+    op: '>='
+    threshold: 7
+  verdict: SURVIVED
+- id: Q3
+  says: cancer cells lower tissue A (seeds of 10)
+  kind: open
+  blind: true
+  value: 2
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED
+- id: Q4
+  says: cancer cells spread less (seeds of 10)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED

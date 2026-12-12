@@ -1,0 +1,98 @@
+experiment: claude-intent-origins-v1
+data: simulation
+predictions:
+- id: C1
+  says: equilibrium tissue has ~0 intent; driven tissue > 10x
+  kind: known-answer
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: C2
+  says: intent rises monotonically with driving
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+- id: C3
+  says: oscillating Brusselator beats fixed point (old estimator)
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+  note: estimator bug
+- id: C4
+  says: oscillating Brusselator > 10x equilibrium (old estimator)
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+  note: estimator bug
+- id: F1
+  says: fixed estimator gives no negative KL
+  kind: open
+  blind: false
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: addendum after the first run
+- id: F2
+  says: 'with the fix: C3 and C4 hold'
+  kind: open
+  blind: false
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: addendum after the first run
+- id: F3
+  says: 'with the fix: calibration still holds'
+  kind: known-answer
+  blind: false
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: Z1
+  says: 'measured spin chain: intent has an interior maximum'
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+  note: 'inconclusive: below noise floor'
+- id: Z2
+  says: 'Zeno: P2 at gamma 10 < at gamma 0.5'
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+- id: Z3
+  says: A has an interior maximum
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED

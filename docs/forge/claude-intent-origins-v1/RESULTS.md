@@ -33,3 +33,5 @@ filtered state (the quantum filter), not the raw record, and use far longer reco
 ## Consequence for earlier results
 The v3 brain and AI results used the buggy estimator. They were not near-deterministic, so the
 error is probably small, but they must be rerun with the fix before anyone relies on them.
+
+Prediction ids (index for the ledger, added 2026-12-12; results unchanged): Z1, Z2, Z3 are the three quantum predictions reported above as "all three KILLED".

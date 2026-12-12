@@ -1,0 +1,85 @@
+experiment: claude-patternogenesis-elements-v1
+data: real
+predictions:
+- id: P1
+  says: minerals unlocked grow faster than linear (log-log slope)
+  kind: open
+  blind: true
+  value: 1.87
+  rule:
+    op: '>'
+    threshold: 1.5
+  verdict: SURVIVED
+- id: P2
+  says: cosmic order opens possibilities early (percentile vs random)
+  kind: open
+  blind: true
+  value: 1.0
+  rule:
+    op: '>'
+    threshold: 0.95
+  verdict: SURVIVED
+  note: 'identical to P3: the epochs were Z ranges'
+- id: P3
+  says: atomic-number order the same
+  kind: open
+  blind: true
+  value: 1.0
+  rule:
+    op: '>'
+    threshold: 0.95
+  verdict: SURVIVED
+- id: P4
+  says: largest unlock at an E1 element with Z 11-26 (Fe)
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: J1
+  says: mineral count tracks crustal abundance (rho)
+  kind: open
+  blind: true
+  value: 0.63
+  rule:
+    op: '>'
+    threshold: 0.5
+  verdict: SURVIVED
+- id: J2
+  says: beyond abundance, chemical versatility matters (rho)
+  kind: open
+  blind: true
+  value: 0.36
+  rule:
+    op: '>'
+    threshold: 0.3
+  verdict: SURVIVED
+- id: J3
+  says: magnetism leaves no trace (rho)
+  kind: open
+  blind: true
+  value: -0.09
+  rule:
+    op: abs<
+    threshold: 0.2
+  verdict: SURVIVED
+- id: J4
+  says: stable isotope count leaves no trace (rho)
+  kind: open
+  blind: true
+  value: -0.13
+  rule:
+    op: abs<
+    threshold: 0.2
+  verdict: SURVIVED
+- id: J5
+  says: Oddo-Harkins pairing survives in crustal abundance (share)
+  kind: open
+  blind: true
+  value: 0.59
+  rule:
+    op: '>='
+    threshold: 0.7
+  verdict: KILLED

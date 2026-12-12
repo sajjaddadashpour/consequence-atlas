@@ -18,3 +18,5 @@ Reading:
   If they have horizons, these show first in the growth RATE, not the level (not tested here).
 - So "every pattern-growing system has a horizon" is NOT supported by this data; "growth comes in
   lanes opened by new methods" is supported for the elements and weakly for population.
+
+Prediction ids (index for the ledger, added 2026-12-12; results unchanged): S1_H, S1_L (row S1), S2_H, S2_L (row S2), S3_H, S3_L (row S3); H = horizon column, L = lanes column.

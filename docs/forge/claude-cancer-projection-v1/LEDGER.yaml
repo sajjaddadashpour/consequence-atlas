@@ -1,0 +1,21 @@
+experiment: claude-cancer-projection-v1
+data: real
+predictions:
+- id: P1
+  says: lung tumours carry the tobacco C>A fingerprint (top two)
+  kind: known-answer
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: P2
+  says: melanoma carries the sunlight C>T fingerprint (> 0.6, top)
+  kind: known-answer
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED

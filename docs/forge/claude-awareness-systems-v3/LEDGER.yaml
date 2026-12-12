@@ -1,0 +1,79 @@
+experiment: claude-awareness-systems-v3
+data: simulation
+predictions:
+- id: L1
+  says: 'brains: A puts awake on top (seeds of 10)'
+  kind: open
+  blind: false
+  value: 10
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: SURVIVED
+  note: third definition, informed by v1/v2; survived the estimator fix
+- id: L2
+  says: 'brains: intent lower in sleep, seizure and coma (seeds of 10)'
+  kind: open
+  blind: false
+  value: 10
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: SURVIVED
+- id: K1
+  says: training raises A (architectures of 4)
+  kind: open
+  blind: true
+  value: 4
+  rule:
+    op: '>='
+    threshold: 3
+  verdict: SURVIVED
+  note: old estimator; AI part not rerun with the fix
+- id: K2
+  says: recurrent models have more intent than the MLP
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: K3
+  says: transformer spread >= MLP spread
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: K4
+  says: A rises with model era (Spearman rho)
+  kind: open
+  blind: true
+  value: -1.0
+  rule:
+    op: '>='
+    threshold: 0.8
+  verdict: KILLED
+- id: Q1
+  says: 'PRR angle: awake closest to 45 deg (seeds of 10)'
+  kind: open
+  blind: true
+  value: 9
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: SURVIVED
+  note: implied by max-scaling when awake leads both axes
+- id: Q2
+  says: 'PRR angle: every unconscious condition farther from 45 deg'
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: same caveat as Q1

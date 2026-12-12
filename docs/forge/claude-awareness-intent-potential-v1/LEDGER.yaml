@@ -1,0 +1,48 @@
+experiment: claude-awareness-intent-potential-v1
+data: simulation
+predictions:
+- id: H1
+  says: P alone puts awake on top (seeds of 10)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: KILLED
+- id: H2
+  says: I alone over-credits feedforward/cerebellum (seeds of 10)
+  kind: open
+  blind: true
+  value: 7
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: KILLED
+- id: H3
+  says: A = P x I puts awake on top (seeds of 10)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: '>='
+    threshold: 9
+  verdict: KILLED
+- id: H4
+  says: A margin minus P margin > 0
+  kind: open
+  blind: true
+  value: -0.0271
+  rule:
+    op: '>'
+    threshold: 0
+  verdict: KILLED
+- id: H5
+  says: variance and correlation never put awake on top (max seeds)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: <=
+    threshold: 1
+  verdict: SURVIVED

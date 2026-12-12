@@ -1,0 +1,71 @@
+experiment: claude-cells-membranes-evolution-v1
+data: simulation
+predictions:
+- id: M1
+  says: A peaks at intermediate membrane permeability
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+- id: M2
+  says: sealed membrane spreads less (S at D 0.01)
+  kind: open
+  blind: true
+  value: 0.75
+  rule:
+    op: <
+    threshold: 1.0
+  verdict: SURVIVED
+- id: X1
+  says: excitable side has higher P2 than the clock
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: 'unreliable: estimator diverges'
+- id: X2
+  says: edge of rhythm beats the clock on A
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: 'unreliable: estimator diverges'
+- id: E1
+  says: evolution raises A, memory task (replicates of 5)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: '>='
+    threshold: 4
+  verdict: KILLED
+  note: memory task never learned
+- id: E2
+  says: drift does not raise A (replicates of 5)
+  kind: open
+  blind: true
+  value: 0
+  rule:
+    op: <=
+    threshold: 2
+  verdict: SURVIVED
+  note: uninformative
+- id: E3
+  says: memory task raises A more than no-memory task
+  kind: open
+  blind: true
+  value: true
+  rule:
+    op: is
+    threshold: true
+  verdict: SURVIVED
+  note: 'uninformative: both fell'
