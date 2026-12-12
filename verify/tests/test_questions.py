@@ -151,6 +151,29 @@ def test_shares_mechanism_and_strains_rules(tmp_path):
           "rival_role: rival\nstrains:\n- {question: q.elsewhere, effect: easier, size: \"-1 sigma\", breaks_if: \"A joint fit shows no gain.\"}")
     assert "has no file in atlas/questions/" in _errors(root)
 
+    root = _tree(tmp_path / "4")
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          "rival_role: rival\nshares_mechanism:\n- {ref: x.li-a, mechanism: \"One mechanism for both.\", breaks_if: \"They turn out unrelated.\"}")
+    assert "shares a mechanism with itself" in _errors(root)
+
+    root = _tree(tmp_path / "5")
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          "rival_role: rival\nshares_mechanism:\n- {ref: x.li-other, mechanism: \"One mechanism for both.\", breaks_if: \"They turn out unrelated.\"}"
+          "\n- {ref: x.li-other, mechanism: \"One mechanism for both.\", breaks_if: \"They turn out unrelated.\"}")
+    assert "does not list it back" in _warnings(root)
+    assert "more than once in shares_mechanism" in _warnings(root)
+    assert not _errors(root)
+
+
+def test_strains_effect_may_be_mixed_but_not_anything(tmp_path):
+    for i, (effect, schema_error) in enumerate((("mixed", False), ("sideways", True))):
+        root = _tree(tmp_path / str(i))
+        _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+              f"rival_role: rival\nstrains:\n- {{question: q.elsewhere, effect: {effect}, size: \"+1 or -1 sigma\", breaks_if: \"A joint fit shows no cost.\"}}")
+        errors = _errors(root)
+        assert "has no file in atlas/questions/" in errors
+        assert ("sideways" in errors) == schema_error
+
 
 def test_unifier_clusters_and_strains_are_reported(tmp_path):
     root = _tree(tmp_path)

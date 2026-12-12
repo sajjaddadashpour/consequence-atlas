@@ -92,7 +92,10 @@ def analyse(root: Path) -> dict:
                 flags.append({"card": doc["id"], "label": label, "depends_on": ref, "its_label": t_label,
                               "cap": cap, "typed": is_typed, "path": d.path})
 
-    # cross-question structure: unifier clusters (shares_mechanism) and strains
+    # cross-question structure: unifier clusters (shares_mechanism) and strains.
+    # Clusters are connected components, a transitive closure: A-B via one mechanism and B-C via
+    # another put A and C together, although sharing a mechanism is not transitive. Every cluster
+    # today is a single pair; split by mechanism text if that changes.
     graph: dict[str, set] = {}
     for d in crosslinks:
         for sm in d.document.get("shares_mechanism") or []:
@@ -182,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {' + '.join(c['answers'])}  ->  answers {', '.join(c['questions'])}")
     print(f"cross-question strains: {len(result['strains'])}")
     for s_ in result["strains"]:
-        print(f"  {s_['answer']} (answer to {s_['of']}) makes {s_['question']} {s_['effect']}: {s_['size']}")
+        print(f"  {s_['answer']} (answer to {s_['of']}) strains {s_['question']} [{s_['effect']}]: {s_['size']}")
     counts: dict[str, int] = {}
     for q in result["questions"]:
         counts[q["status"]] = counts.get(q["status"], 0) + 1

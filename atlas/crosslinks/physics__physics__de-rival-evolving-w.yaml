@@ -39,6 +39,6 @@ rivals:
 - x.attempt.backreaction
 strains:
 - question: q.physics.hubble-tension
-  effect: harder
-  size: "Mixed and small: Hubble-gap strain +0.65 sigma (DESI+CMB+DESY5), +0.29 (Union3), -0.24 (Pantheon+), -1.32 (DESI+CMB, wider errors). DESI's preferred move runs almost along the CMB degeneracy line (89-93 degrees from the H0 gradient). Forge claude-hubble-gap-de-v1, DERIVED-UNDER-ASSUMPTION."
+  effect: mixed
+  size: "Sign depends on the supernova sample. Change in the Hubble gap against LambdaCDM, in sigma (central gap in km/s/Mpc, LambdaCDM 5.33): +0.65 (DESI+CMB+DESY5; 6.76), +0.29 (+Union3; 7.59), -0.24 (+Pantheon+; 5.99), -1.32 (DESI+CMB; 9.90). The sigma strain mixes two things: a lower H0 and a wider H0 error; every row's central gap is larger than LambdaCDM's, and the two negative rows are negative only because their H0 errors are wider. In the D_M(z*)-fixed model, the first-order H0 shift along DESI's move is +0.23 (Pantheon+), -0.40 (DESY5), -1.08 (Union3) and -3.15 km/s/Mpc (DESI+CMB): small for two SN rows, large for DESI+CMB. Forge claude-hubble-gap-de-v1, DERIVED-UNDER-ASSUMPTION."
   breaks_if: "A joint DESI+CMB+SN fit that includes the local H0 prior finds w0 > -1 with no loss in the H0 likelihood."

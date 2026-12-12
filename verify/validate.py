@@ -38,7 +38,8 @@ Rules enforced here, on top of JSON Schema:
   ``other`` its rival_role=other crosslink; ``relation`` must match the set. A
   rival set without a question file is a warning until its field migrates it.
 - Cross-question links on crosslinks: ``shares_mechanism`` (the ref must be a crosslink, not
-  itself) and ``strains`` (the question must have a file and differ from the card's own).
+  itself; a partner that does not list it back, states the mechanism differently, or a ref listed
+  twice is a warning) and ``strains`` (the question must have a file and differ from the card's own).
 - Typed links on crosslinks: ``depends_on`` (passes weakness), ``illustrates``
   (examples, each with breaks_if) and ``addresses`` (a question id). Every id
   must resolve; ``addresses`` must equal ``rival_set`` when both are given; one
@@ -545,6 +546,16 @@ def _question_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[
                 issues.append(Issue(d.path, f"crosslink {who!r} shares a mechanism with itself"))
             elif ref not in by_id:
                 issues.append(Issue(d.path, f"crosslink {who!r} shares_mechanism with {ref!r}, which is not a crosslink"))
+            else:
+                # read as undirected: the partner should list this card back, with the same mechanism text
+                back = [x for x in by_id[ref].document.get("shares_mechanism") or [] if isinstance(x, dict) and x.get("ref") == who]
+                if not back:
+                    warnings.append(Issue(d.path, f"crosslink {who!r} shares_mechanism with {ref!r}, which does not list it back"))
+                elif back[0].get("mechanism") != sm.get("mechanism"):
+                    warnings.append(Issue(d.path, f"crosslink {who!r} and {ref!r} state their shared mechanism differently"))
+        sm_refs = [sm.get("ref") for sm in doc.get("shares_mechanism") or [] if isinstance(sm, dict)]
+        for ref in sorted({r for r in sm_refs if sm_refs.count(r) > 1}):
+            warnings.append(Issue(d.path, f"crosslink {who!r} lists {ref!r} more than once in shares_mechanism"))
         for stn in doc.get("strains") or []:
             q = stn.get("question") if isinstance(stn, dict) else None
             if q not in q_ids:

@@ -17,12 +17,17 @@ Raw output: output.txt. Score: 2 SURVIVED, 2 KILLED.
   is larger (DESI+CMB: 4.90 sigma; +Pantheon+: 5.98 sigma, vs 6.22 for LambdaCDM). Union3 and DESY5
   widen it (6.50 and 6.86 sigma). So "evolving dark energy worsens the Hubble tension" is true of
   the central values and of two SN samples, not of all four combinations.
-- **P3 killed, and this is the interesting part:** the angle between DESI's preferred move and the
-  direction that would raise H0 is 89.4 to 93.1 degrees: almost exactly perpendicular. The
-  metric-free version is the first-order change in our model's H0 along DESI's move:
+- **P3 killed:** the angle between DESI's preferred move and the direction that would raise H0 is
+  89.4 to 93.1 degrees in the assumed (w0, wa) units. The angle's sign is robust to rescaling the axes
+  (reviewers found 88.7 to 95.5 degrees under several rescalings), but its value is a coordinate
+  choice, and an angle near 90 degrees says nothing about size, because the H0 gradient is about 32
+  km/s/Mpc per unit. The headline is the first-order change in our model's H0 along DESI's move:
   +0.23 (Pantheon+), -0.40 (DESY5), -1.08 (Union3) and -3.15 (DESI+CMB) km/s/Mpc, against a gap of
-  about 5.3. **The dark energy DESI prefers runs nearly along the CMB's own degeneracy line: through
-  the CMB distance alone it barely moves H0.** The full (non-linear) model shifts are +0.02
+  about 5.3. **For the Pantheon+ and DESY5 rows, DESI's move runs nearly along the iso-H0 contour of
+  our D_M(z*)-fixed model, so through the CMB distance alone it barely moves H0; for Union3 it moves
+  H0 by about 1 km/s/Mpc, and for DESI+CMB by about 3, some 60% of the gap.** (This contour is where
+  H0 stays fixed with D_M(z*) held fixed; it is not the CMB's geometric degeneracy direction, along
+  which H0 varies.) The full (non-linear) model shifts are +0.02
   (Pantheon+), -0.71 (DESY5), -1.48 (Union3) and -3.73 (DESI+CMB) km/s/Mpc from 68.17. Compared with
   the published shifts (-0.66, -1.43, -2.26, -4.57), the CMB lever accounts for about 0% (slightly the other way), 50%, 65%
   and 82% of the drop; the rest comes from the BAO and supernova distances (and the different
@@ -36,13 +41,18 @@ Raw output: output.txt. Score: 2 SURVIVED, 2 KILLED.
   (8.46, -30.95), i.e. raising w0 by 0.1 keeps H0 fixed if wa falls by 0.37.
 - **Hubble strain of an answer:** gap(answer) - gap(LambdaCDM), in sigma. For DESI DR2:
   -1.32 (DESI+CMB), -0.24 (+Pantheon+), +0.29 (+Union3), +0.65 (+DESY5). A positive strain means
-  adopting that answer to the dark-energy question makes the Hubble question harder.
+  adopting that answer to the dark-energy question makes the Hubble question harder. The sigma
+  strain mixes a shift in H0 with a change in its error: in km/s/Mpc the central gap grows in every
+  row (LambdaCDM 5.33; DESI+CMB 9.90, +Pantheon+ 5.99, +Union3 7.59, +DESY5 6.76), and the two
+  negative strains come only from wider H0 errors. The sign of the strain therefore depends on the
+  dataset, and the atlas link records it as mixed.
 
 ## Assumptions and limits
 Flat; massless neutrinos in omega_r; early physics and the sound horizon unchanged; CMB summarised by
 D_M(z* = 1090) only; no BAO or SN likelihood; symmetric error = mean of the two half-widths. The
-model is a lever arm, not a fit. It agrees with Table V to +0.7 to +0.8 km/s/Mpc on the SN rows, with
-a constant offset that is expected from leaving out BAO and SN.
+model is a lever arm, not a fit. It agrees with Table V to +0.7 to +0.8 km/s/Mpc on the SN rows. Why the
+offset is nearly constant is a CONJECTURE, not tested here: leaving out the BAO and SN likelihoods is
+one candidate; holding omega_m at the LambdaCDM value while the fits prefer larger Omega_m is another.
 
 ## Implementation note (disclosed)
 The lock fixed the h root-finding bracket [0.4, 1.0] but not the w0 bracket for P4. The first run

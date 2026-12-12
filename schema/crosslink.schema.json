@@ -396,7 +396,7 @@
           }
         }
       },
-      "description": "Answers (usually to different questions) that rest on the same physical mechanism, such as the QCD axion solving strong CP and being dark matter. Does not pass weakness and is not support: each answer keeps its own label. A test of one is evidence about the other, so a verdict change on one lists its partners for re-review. Read as undirected."
+      "description": "Answers (usually to different questions) that rest on the same physical mechanism, such as the QCD axion solving strong CP and being dark matter. Does not pass weakness and is not support: each answer keeps its own label. A test of one is evidence about the other, so when one's verdict changes its partners deserve re-review; today the weakest-link report only lists the clusters, it does not detect verdict changes. Read as undirected; clusters are connected components, so A-B and B-C put A and C in one cluster even if the mechanisms differ."
     },
     "strains": {
       "type": "array",
@@ -417,9 +417,10 @@
           "effect": {
             "enum": [
               "harder",
-              "easier"
+              "easier",
+              "mixed"
             ],
-            "description": "Adopting this answer makes that question harder or easier to answer."
+            "description": "Adopting this answer makes that question harder or easier to answer; mixed when the sign depends on the dataset or fit, with the per-dataset values in size."
           },
           "size": {
             "type": "string",
@@ -432,7 +433,7 @@
           }
         }
       },
-      "description": "Cross-question tension: adopting this answer changes how hard another question is. Does not pass weakness. Lets the atlas check joint consistency: a set of favoured answers that strain each other is visible at a glance."
+      "description": "Cross-question tension: adopting this answer changes how hard another question is. Does not pass weakness. The weakest-link report lists every strain next to the unifier clusters, so favoured answers that strain each other can be seen; it computes no joint consistency."
     }
   },
   "allOf": [
