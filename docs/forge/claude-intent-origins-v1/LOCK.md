@@ -29,3 +29,14 @@ Z0 (DERIVED, not run) gamma = 0: closed unitary dynamics, no record, I = 0.
 Z1 I has an interior maximum on the grid (strong measurement freezes dynamics: Zeno).
 Z2 P2(gamma = 10) < P2(gamma = 0.5).
 Z3 A has an interior maximum on the grid.
+
+## Addendum after the first run (21:20 CST): estimator bug and its fix, locked before the rerun
+Bug: Sf was assembled from C0 (all samples) and C1 (pairs) separately, so it is not guaranteed
+positive semi-definite; for near-deterministic oscillations (Brusselator b = 3.0) the KL came out
+negative (-50 nats), which is impossible. Fix: Sf = sample covariance of the stacked pairs
+[y_t ; y_{t+1}] (PSD by construction), Sr = the same with the two blocks swapped. Rerun on the SAME
+simulated chemistry data (no re-simulation). Original verdicts stand; the rerun is reported beside them.
+F1 with the fix, no I_raw is negative.
+F2 C3 and C4 re-evaluated: A(b = 3.0) > A(b = 1.5) and > 10 x A(dmu = 0).
+F3 the cycle calibration still holds (I(dmu = 0) < 0.05; I(dmu = 8) > 10 x I(dmu = 0)).
+The v3 brain and AI results used the old estimator; they must be rerun with the fix (queued; not done here).
