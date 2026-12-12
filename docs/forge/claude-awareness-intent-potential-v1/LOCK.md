@@ -49,3 +49,8 @@ H4 (the new claim) A's margin, (A_awake - max_unconscious A) / A_awake, mean ove
    corresponding margin.
 H5 Baselines V and R each misrank at least one condition (in >= 9/10 seeds).
 Verdicts SURVIVED/KILLED. No change after the first measure run.
+
+## Addendum (disclosed before the measure run): kick size and regime adjustment
+- Kick size was not stated above; fixed at +1.0 on the 16 units of module 1 before the measure run.
+- Seizure failed its regime check (mean corr 0.0: stuck at saturation). Tried, measure-blind:
+  (c,b) = (6,1) fail, (6,3) fail, (4,3) PASS (corr 0.891), (8,4) fail. Locked seizure = c 4, b 3.
