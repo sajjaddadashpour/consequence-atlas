@@ -11,7 +11,7 @@ LOCK commit 4b9aa1b (01:15:02 CST; the "~01:25" in LOCK.md text was an estimate,
 - P6 SURVIVED: NuFIT 6.0 floors NO 0.05878 eV, IO 0.09892 eV (IMPORTED inputs, DERIVED sums). All 12 bounds sit between: NO allowed, IO excluded at 95% in every model x SN case.
   Margins: LCDM+Pantheon+ only 0.0022 eV above the NO floor (LCDM+Union3 0.0032); the loosest bound (CPL+Union3, 0.096) is only 0.0029 eV below the IO floor.
   Caveat (ASSUMED): paper uses 3 degenerate masses with a flat Sum m_nu >= 0 prior; the IO "exclusion" in the dynamical-DE cases is marginal and prior-dependent.
-- P7 KILLED (not blind): CPL Delta chi2 with 2 dof gives 2.00 / 3.55 / 2.48 sigma (Pantheon+ / DESY5 / Union3) vs DESI DR2's 2.8 / 4.2 / 3.8 sigma; differences -0.80, -0.65, -1.32 sigma, all beyond 0.5.
+- P7 KILLED (not blind): CPL Delta chi2 with 2 dof gives 2.00 / 3.55 / 2.48 sigma (Pantheon+ / DESY5 / Union3) vs DESI DR2's 2.8 / 4.2 / 3.8 sigma; differences -0.80, -0.65, -1.32 sigma, all beyond 0.5. KILLED refers to our own locked forge prediction (that the paper would reproduce DESI's significance within 0.5 sigma), not to an error in the paper.
   Reading (CONJECTURE about cause, not tested): this analysis frees Sum m_nu and uses Planck PR4 without ACT lensing; both are known to soften the w0wa preference (consistent with Lodha et al. 2026 already on card x.physics.dark-energy-question: lensing-marginalised CMB+DESI 1.9 sigma).
 - P8 SURVIVED: verbal grades match the Trotta scale in all 9 cases.
 - POST-HOC observation (not locked): Table 2 H0 for MPL is the identical string 66.61^{+0.71}_{-0.63} in both the DESY5 and Union3 panels; possible copy error in v1. Not confirmed.
