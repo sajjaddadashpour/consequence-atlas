@@ -180,7 +180,8 @@ def test_unifier_clusters_and_strains_are_reported(tmp_path):
     _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
           "rival_role: rival\nshares_mechanism:\n- {ref: x.li-other, mechanism: \"One mechanism for both.\", breaks_if: \"They turn out unrelated.\"}")
     result = analyse(root)
-    assert result["clusters"] == [{"answers": ["x.li-a", "x.li-other"], "questions": ["q.lithium"]}]
+    assert result["clusters"] == [{"answers": ["x.li-a", "x.li-other"], "questions": ["q.lithium"],
+                                   "mechanism": "One mechanism for both."}]
 
 
 def test_repository_has_cross_question_unifiers():
@@ -188,3 +189,64 @@ def test_repository_has_cross_question_unifiers():
     multi = [c for c in result["clusters"] if len(c["questions"]) > 1]
     assert {"q.physics.dark-matter-composition", "q.physics.strong-cp"} in [set(c["questions"]) for c in multi]
     assert any(s["question"] == "q.physics.hubble-tension" for s in result["strains"])
+
+
+SM_LINE = ("rival_role: rival\nshares_mechanism:\n- {{ref: {ref}, mechanism: \"{mech}\", "
+           "breaks_if: \"They turn out unrelated.\"}}")
+
+
+def test_clusters_are_split_by_mechanism_text(tmp_path):
+    """Board 0008 R1: A-B via one mechanism and B-C via another must not make one A-B-C cluster."""
+    root = _tree(tmp_path)
+    # a third answer, so that li-other has two partners
+    third = (root / "atlas" / "crosslinks" / "physics__chemistry__li-other.yaml").read_text(encoding="utf-8")
+    (root / "atlas" / "crosslinks" / "physics__chemistry__li-third.yaml").write_text(
+        third.replace("x.li-other", "x.li-third"), encoding="utf-8")
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          SM_LINE.format(ref="x.li-other", mech="Mechanism one."))
+    _edit(root, "physics__chemistry__li-third.yaml", "rival_role: other",
+          SM_LINE.format(ref="x.li-other", mech="Mechanism two.").replace("rival_role: rival", "rival_role: other"))
+    clusters = analyse(root)["clusters"]
+    assert sorted((tuple(c["answers"]), c["mechanism"]) for c in clusters) == [
+        (("x.li-a", "x.li-other"), "Mechanism one."),
+        (("x.li-other", "x.li-third"), "Mechanism two."),
+    ]
+    # with one shared text the same three answers do form one cluster
+    _edit(root, "physics__chemistry__li-third.yaml", "Mechanism two.", "Mechanism one.")
+    clusters = analyse(root)["clusters"]
+    assert [c["answers"] for c in clusters] == [["x.li-a", "x.li-other", "x.li-third"]]
+
+
+def test_cluster_reads_the_link_as_undirected_and_counts_a_pair_once(tmp_path):
+    """Board 0008 R3: listing the link on only one side still joins the pair; differently worded
+    sides give one cluster (the smaller id's text), not two."""
+    root = _tree(tmp_path)
+    _edit(root, "physics__chemistry__li-other.yaml", "rival_role: other",
+          SM_LINE.format(ref="x.li-a", mech="Wording from the other side.").replace("rival_role: rival", "rival_role: other"))
+    assert [c["answers"] for c in analyse(root)["clusters"]] == [["x.li-a", "x.li-other"]]
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          SM_LINE.format(ref="x.li-other", mech="Wording from li-a."))
+    clusters = analyse(root)["clusters"]
+    assert len(clusters) == 1 and clusters[0]["mechanism"] == "Wording from li-a."
+
+
+def test_differently_worded_sides_warn(tmp_path):
+    """Board 0008 R3: the text-drift warning is exercised, and stays a warning, not an error."""
+    root = _tree(tmp_path)
+    _edit(root, "physics__chemistry__li-a.yaml", "rival_role: rival",
+          SM_LINE.format(ref="x.li-other", mech="Wording A."))
+    _edit(root, "physics__chemistry__li-other.yaml", "rival_role: other",
+          SM_LINE.format(ref="x.li-a", mech="Wording B.").replace("rival_role: rival", "rival_role: other"))
+    assert "state their shared mechanism differently" in _warnings(root)
+    assert "does not list it back" not in _warnings(root)
+    assert not _errors(root)
+
+
+def test_live_atlas_shares_mechanism_pairs_are_reciprocal_and_identical():
+    """Board 0008 R3: reciprocity, text drift and duplicates only warn, so CI would stay green if a
+    pair lost a side or the two texts drifted. Pin them at zero in the live atlas."""
+    report = validate_root(REPO)
+    bad = [str(w) for w in report.warnings
+           if "does not list it back" in str(w) or "state their shared mechanism differently" in str(w)
+           or "more than once in shares_mechanism" in str(w)]
+    assert bad == []
