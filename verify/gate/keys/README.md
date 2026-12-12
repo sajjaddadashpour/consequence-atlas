@@ -13,4 +13,7 @@ Adding or replacing a file here changes who can promote cards, so it is an owner
 check fails any pull request whose files here are not listed by fingerprint in the repository variable
 `GATE_KEY_FINGERPRINTS`, which only the owner sets.
 To retire a key, delete its file: every card it signed then fails Validate until it is re-signed.
+A fingerprint approves a key, not a name: the same public key saved under a second `gate-<name>` id also
+passes. If a private key may have leaked, see "If the private key may have leaked" in
+`docs/proposals/GATE_SIGNING_KEY.md` (delete the secret first, then the fingerprint and the file).
 The local test key (`local-test-key-NOT-AUTHORITATIVE`) never matches the `gate-` pattern.

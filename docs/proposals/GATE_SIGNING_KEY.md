@@ -229,6 +229,15 @@ and the secret to the new key. Cards already signed by the old key keep verifyin
 stays in `keys/`. To retire the old key entirely, remove its file and fingerprint: every card signed by
 it then fails Validate and drops back until the gate re-signs it with the new key (Mathematician 0041 N6).
 
+**If the private key may have leaked.** Only the owner acts, in this order: (1) delete the
+`GATE_SIGNING_KEY` secret from the `gate-signing` environment, so nothing more can be signed; (2) remove
+that key's fingerprint from `GATE_KEY_FINGERPRINTS`; (3) delete its file from `verify/gate/keys/` in a
+pull request through the Board. Cards it signed then fail Validate and drop back to CONJECTURE until a
+new key re-signs them. Then make a new key under a new id (step 4).
+
+A fingerprint pins a key, not an id: a copy of an approved key saved under another `gate-<name>` passes
+the Keys guard, because it is the same public key (Physicist 0043 N5).
+
 ## First card to sign
 
 `c.v3o.051.cooling-clumps.sf-attract` (Physicist, F1 single-factor lock): switching on short-range
