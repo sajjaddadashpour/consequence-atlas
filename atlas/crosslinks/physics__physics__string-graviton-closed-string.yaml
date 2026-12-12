@@ -1,0 +1,29 @@
+id: x.string.graviton-closed-string
+a:
+  field: physics
+  pattern: 'String theory (a.prog.string-theory): fundamental objects are strings.'
+b:
+  field: physics
+  pattern: The closed-string spectrum contains a massless spin-2 state that couples at low energy like
+    the graviton of general relativity.
+connection: 'Inside string theory, gravity is not optional: a closed string has a massless spin-2 vibration,
+  and Scherk and Schwarz (1974; Yoneya independently) proposed reading it as the graviton, turning dual
+  models from a theory of hadrons into a candidate unified theory with gravity. The result is DERIVED
+  within the theory; its physical truth depends on string theory itself, so the card is capped at the
+  program label.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: String theory is shown to be inconsistent, or the massless spin-2 state is shown not to couple
+  universally like a graviton.
+sources:
+- scherk-schwarz1974
+status: active
+proposed_by: claude
+notes: 'Drafted 2026-12-12 by Claude (string theory section, Sajjad''s request: spacetime and gravity
+  in string theory). verified=false sources were seen through search records (scilit), not opened on Crossref.'
+depends_on:
+- a.prog.string-theory
+related:
+- x.attempt.string-theory
+- x.attempt.quantum-gravity-uv-question

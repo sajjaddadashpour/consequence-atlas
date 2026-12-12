@@ -1,0 +1,31 @@
+id: x.string.swampland-ds-vs-desi
+a:
+  field: physics
+  pattern: 'Swampland de Sitter conjecture (Obied, Ooguri, Spodyneiko, Vafa 2018): in any consistent quantum
+    gravity, a scalar potential obeys |grad V| >= c V with a positive constant c, so no stable de Sitter
+    vacuum; dark energy must roll.'
+b:
+  field: physics
+  pattern: DESI DR2 with CMB and supernovae prefers evolving dark energy (w0 > -1, wa < 0) over a cosmological
+    constant.
+connection: 'The first bridge from string theory to data in the atlas: if the swampland is right, dark
+  energy is a rolling field, and DESI hints at evolution. Forge test docs/forge/claude-swampland-desi-v1
+  asks which slope lambda of the simplest rolling field (exponential quintessence) matches DESI w0, and
+  whether that field can follow DESI wa at all.'
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: The DESI preference for evolving dark energy disappears with more data, or quintessence fitted
+  to DESI requires lambda far below any value the swampland allows.
+sources:
+- obied-ooguri-spodyneiko-vafa2018
+- desi-dr2-2025
+status: active
+proposed_by: claude
+notes: 'Drafted 2026-12-12 by Claude (string theory section, Sajjad''s request: spacetime and gravity
+  in string theory). verified=false sources were seen through search records (scilit), not opened on Crossref.'
+depends_on:
+- a.prog.swampland
+related:
+- x.attempt.string-theory
+- x.attempt.quantum-gravity-uv-question

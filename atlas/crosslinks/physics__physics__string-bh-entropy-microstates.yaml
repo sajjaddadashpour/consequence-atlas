@@ -1,0 +1,29 @@
+id: x.string.bh-entropy-microstates
+a:
+  field: physics
+  pattern: Bekenstein-Hawking entropy S = A/4 of a black hole (thermodynamic, from general relativity
+    and quantum fields).
+b:
+  field: physics
+  pattern: Counting string/D-brane microstates of certain extremal supersymmetric black holes reproduces
+    S = A/4 exactly.
+connection: Strominger and Vafa (1996) counted the bound states of D-branes carrying the same charges
+  as a class of five-dimensional extremal black holes and recovered the Bekenstein-Hawking entropy, coefficient
+  included. It is the first microscopic statistical derivation of black-hole entropy, but only for special
+  (supersymmetric, extremal) black holes, not for astrophysical ones.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+breaks_if: A counting error is found, or the agreement is shown not to extend beyond protected supersymmetric
+  cases in a way that undermines it.
+sources:
+- strominger-vafa1996
+status: active
+proposed_by: claude
+notes: 'Drafted 2026-12-12 by Claude (string theory section, Sajjad''s request: spacetime and gravity
+  in string theory). verified=false sources were seen through search records (scilit), not opened on Crossref.'
+depends_on:
+- a.prog.string-theory
+related:
+- x.attempt.string-theory
+- x.attempt.quantum-gravity-uv-question
