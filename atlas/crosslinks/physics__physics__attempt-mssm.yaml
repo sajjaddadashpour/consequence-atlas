@@ -16,6 +16,9 @@ claim: cause
 breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Combinable in part. LHC/HL-LHC/FCC searches for top partners, superpartners, KK modes, Higgs coupling deviations; null results push each to fine-tuning.'
 sources:
 - reg.mssm
+- "amaldi1991"
+- "davidson-ibarra2002"
+- "kawasaki-kohri-moroi2005"
 status: contested
 proposed_by: physicist
 notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
@@ -37,3 +40,16 @@ rivals:
 - x.attempt.twin-higgs
 - x.attempt.higgsless
 - x.attempt.hierarchy-other
+shares_mechanism:
+- ref: x.attempt.wimp
+  mechanism: "The R-parity-stable lightest neutralino: weak-scale supersymmetry with R-parity makes the lightest superpartner stable, and a neutralino LSP freezes out as a weak-scale thermal relic, the canonical WIMP (Martin 1997, reg.mssm; Jungman, Kamionkowski and Griest 1996, reg.wimp)."
+  breaks_if: "R-parity is violated (the LSP decays) or the LSP is not a neutralino (for example a gravitino), or the dark-matter particle found has no superpartner structure."
+strains:
+- question: q.physics.gauge-unification
+  effect: easier
+  size: "Semi-quantitative, from the sources: with superpartners near the TeV scale the one-loop running of the three gauge couplings meets at about 2e16 GeV, while with Standard Model content alone they miss (Dimopoulos and Georgi 1981, reg.susy-gut; Amaldi, de Boer and Fuerstenau 1991, amaldi1991). The higher GUT scale also lengthens the gauge-boson proton lifetime. The gain is logarithmic in the superpartner mass, so few-TeV LHC limits weaken it only mildly. No running computed here."
+  breaks_if: "Two-loop running with the measured couplings and threshold corrections shows the MSSM couplings missing at the GUT scale by more than the Standard Model ones, or superpartners are excluded up to scales where the unification gain disappears."
+- question: q.physics.baryon-asymmetry
+  effect: harder
+  size: "Depends on the gravitino mass; no number computed here. Thermal leptogenesis (the baryon-asymmetry answer at MAINSTREAM-HYPOTHESIS) needs T_reh > M_nuR > 1e9 GeV with washout (Davidson and Ibarra 2002, davidson-ibarra2002), while weak-scale supersymmetry with an unstable gravitino decaying hadronically during or after BBN bounds T_reh, in parts of the 0.1-10 TeV mass range orders of magnitude below that (Kawasaki, Kohri and Moroi 2005, kawasaki-kohri-moroi2005). The tension relaxes for a gravitino LSP with suitable mass or a much heavier gravitino."
+  breaks_if: "The BBN bound on the reheat temperature for the realised gravitino mass is shown to sit above about 1e10 GeV, or the asymmetry is shown to come from a mechanism with a low reheat requirement (e.g. resonant leptogenesis or Affleck-Dine)."

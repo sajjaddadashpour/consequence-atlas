@@ -33,3 +33,7 @@ rivals:
 - x.attempt.numsm
 - x.attempt.dirac-neutrinos
 - x.attempt.neutrino-mass-origin-other
+shares_mechanism:
+- ref: x.attempt.sterile-nu-dm
+  mechanism: "keV-scale sterile neutrinos: in the nuMSM the lightest of three right-handed neutrinos, a few keV in mass with tiny active mixing, is the dark matter, while the two heavier (GeV-scale) ones give the light neutrino masses through the seesaw (Asaka and Shaposhnikov 2005, reg.numsm; Dodelson and Widrow 1993, reg.sterile-nu-dm)."
+  breaks_if: "Dark matter is shown not to be a keV sterile neutrino (X-ray line searches and small-scale structure close the mass-mixing window the nuMSM needs), or the nuMSM is excluded as the origin of neutrino masses while keV sterile-neutrino dark matter survives in a model unrelated to neutrino mass."

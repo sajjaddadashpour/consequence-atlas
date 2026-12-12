@@ -15,6 +15,7 @@ breaks_if: 'Breaks, or loses its share in a combinable set, if the deciding obse
 sources:
 - reg.eternal-inflation
 - reg.new-inflation
+- "bicep-keck2021"
 status: contested
 proposed_by: physicist
 notes: "Generic inflation member, added 2026-12-01 (America/Regina) per Mathematician's re-check of a39fe26. Label MAINSTREAM-HYPOTHESIS for the inflationary paradigm, not for any one potential. Sources: Guth 2007 review (reg.eternal-inflation) and Linde 1982 new inflation (reg.new-inflation)."
@@ -30,3 +31,8 @@ rivals:
 - x.attempt.matter-bounce
 - x.attempt.vsl
 - x.attempt.initial-conditions-other
+strains:
+- question: q.physics.baryon-asymmetry
+  effect: harder
+  size: "Any asymmetry present before inflation is diluted by roughly e^(-3N) with N of about 60 or more e-folds, so the asymmetry must be made after reheating; the BICEP/Keck bound r_0.05 < 0.036 (BICEP/Keck 2021, bicep-keck2021) caps the inflation energy at V^(1/4) < about 1.4e16 GeV (DERIVED here from V = (3 pi^2/2) A_s r M_Pl^4 with A_s = 2.1e-9 and reduced M_Pl = 2.435e18 GeV, IMPORTED), which bounds the reheat temperature below that and squeezes GUT-scale baryogenesis."
+  breaks_if: "A non-inflationary origin of the hot big bang is established, or a mechanism is shown that carries a pre-inflationary asymmetry through inflation."
