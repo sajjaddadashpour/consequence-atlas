@@ -14,6 +14,7 @@ claim: cause
 breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches."
 sources:
 - reg.su5
+- "preskill1979"
 status: contested
 proposed_by: physicist
 notes: "Rival card of the attempts register (Physicist, 2026-12-01 v2). Split 2026-12-01: generic exactly-SU(5) stays contested; non-supersymmetric minimal Georgi–Glashow SU(5) is the related killed refinement x.attempt.su5-minimal-nonsusy. susy-gut is untouched."
@@ -29,3 +30,12 @@ rivals:
 - x.attempt.gauge-unification-other
 related:
 - x.attempt.su5-minimal-nonsusy
+shares_mechanism:
+- ref: x.attempt.gut-baryogenesis
+  mechanism: "Heavy baryon-number-violating bosons of a grand unified group: the X and Y gauge bosons (and colour-triplet Higgs) of SU(5) mediate proton decay and, decaying out of equilibrium with C and CP violation, can create a baryon asymmetry (Georgi and Glashow 1974, reg.su5; Yoshimura 1978, reg.gut-baryogenesis)."
+  breaks_if: "The gauge forces are shown not to unify in SU(5) (proton-decay searches exclude its X, Y mass range), or the observed asymmetry is shown to come from a mechanism below the GUT scale. Known strain inside the pair: SU(5) decays conserve B-L, so electroweak sphalerons erase an asymmetry made this way unless B-L is also generated."
+strains:
+- question: q.physics.initial-conditions
+  effect: harder
+  size: "Qualitative, from the source. Breaking SU(5) to the Standard Model group makes superheavy magnetic monopoles (about 1e16-1e17 GeV); without dilution their relic density overcloses the universe by many orders of magnitude (Preskill 1979, preskill1979), so any initial-conditions answer must dilute them or keep the universe below the GUT-breaking temperature. Inflation after GUT breaking does this; non-inflationary answers must show it. Applies to every GUT rival; recorded once here to avoid duplicate links."
+  breaks_if: "A GUT-breaking pattern is shown to produce no stable monopoles, or monopole annihilation is shown to reduce their density below the closure limit without dilution."
