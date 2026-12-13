@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import ast
 import csv
+import hashlib
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -28,8 +30,18 @@ GEN, TRIALS, TSTEPS, KICK_UNITS = 5000, 100, 60, 16
 YEARS = {"mlp": 2003, "rnn": 1990, "lstm": 1997, "tf": 2017}
 
 
-def corpus() -> np.ndarray:
-    root = Path("/usr/lib/python3.13")
+# Corpus pin (Board 0009 round 2): the corpus is every docstring in the host's Python 3.13 standard
+# library, so it depends on the exact Python build. The committed run used Debian/Ubuntu python3.13
+# 3.13.18 at /usr/lib/python3.13: 1,438,816 characters, sha256 of the ASCII text below. Another build
+# gives a different corpus (a 0.36% shorter one flipped W7 in the Physicist's rerun), so run_ai.py
+# stops on a mismatch unless AW4_ALLOW_OTHER_CORPUS=1 is set. AW4_CORPUS_ROOT points at another copy
+# of that same Lib directory.
+CORPUS_ROOT = os.environ.get("AW4_CORPUS_ROOT", "/usr/lib/python3.13")
+CORPUS_LEN = 1_438_816
+CORPUS_SHA256 = "5112b9c13323c36de57ffeec14c95df3ea2f1e27e5b7ec6206aa9cec6a4db294"
+
+
+def corpus_text(root: Path) -> str:
     docs = []
     for p in sorted(root.rglob("*.py")):
         if any(part in {"site-packages", "dist-packages", "test", "tests", "idlelib"} for part in p.parts):
@@ -44,7 +56,21 @@ def corpus() -> np.ndarray:
                 if d:
                     docs.append(d)
     text = " ".join(docs).lower()
-    text = re.sub(r"[^a-z0-9 .,;:'()\-]", " ", text)
+    return re.sub(r"[^a-z0-9 .,;:'()\-]", " ", text)
+
+
+def check_corpus(text: str) -> str:
+    """Return the sha256 of the corpus text; raise if it is not the pinned corpus (unless allowed)."""
+    digest = hashlib.sha256(text.encode("ascii")).hexdigest()
+    if (len(text), digest) != (CORPUS_LEN, CORPUS_SHA256) and os.environ.get("AW4_ALLOW_OTHER_CORPUS") != "1":
+        raise SystemExit(f"corpus differs from the pinned one: {len(text)} chars, sha256 {digest} "
+                         f"(pinned {CORPUS_LEN}, {CORPUS_SHA256}); set AW4_ALLOW_OTHER_CORPUS=1 to run anyway")
+    return digest
+
+
+def corpus() -> np.ndarray:
+    text = corpus_text(Path(CORPUS_ROOT))
+    print(f"corpus: {len(text)} chars, sha256 {check_corpus(text)}", flush=True)
     lut = {c: i for i, c in enumerate(CHARS)}
     return np.array([lut[c] for c in text], dtype=np.int64)
 

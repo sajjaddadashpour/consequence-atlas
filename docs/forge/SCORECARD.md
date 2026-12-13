@@ -7,7 +7,7 @@ Grades and rules: docs/forge/LEDGER.md. "Qualifying" = open, blind, not an adden
 | claude-awareness-intent-potential-v1 | simulation | 5 | 1 | 4 | 0 | 0 | 0 | 1 / 5 | 0 / 5 | 0 | model-only | CONJECTURE |
 | claude-awareness-intent-potential-v2 | simulation | 4 | 0 | 4 | 0 | 0 | 0 | 0 / 4 | 0 / 4 | 0 | null | CONJECTURE |
 | claude-awareness-systems-v3 | simulation | 8 | 6 | 1 | 0 | 1 | 0 | 6 / 7 | 0 / 5 | 0 | model-only | CONJECTURE |
-| claude-awareness-v4 | simulation | 8 | 4 | 4 | 0 | 0 | 0 | 4 / 8 | 0 / 8 | 0 | model-only | CONJECTURE |
+| claude-awareness-v4 | simulation | 8 | 4 | 4 | 0 | 0 | 0 | 3 / 7 | 0 / 7 | 0 | model-only | CONJECTURE |
 | claude-cancer-orientation-v1 | real | 4 | 3 | 1 | 0 | 0 | 0 | 2 / 3 | 0 / 1 | 2 | real-calibration | CONJECTURE |
 | claude-cancer-projection-v1 | real | 2 | 2 | 0 | 0 | 0 | 0 | 2 / 2 | 0 / 0 | 2 | real-calibration | CONJECTURE |
 | claude-cells-membranes-evolution-v1 | simulation | 7 | 2 | 1 | 0 | 2 | 2 | 2 / 3 | 0 / 3 | 0 | model-only | CONJECTURE |
@@ -22,7 +22,7 @@ Grades and rules: docs/forge/LEDGER.md. "Qualifying" = open, blind, not an adden
 | claude-round4-v4 | mixed | 9 | 2 | 6 | 0 | 0 | 1 | 2 / 8 | 1 / 7 (H2) | 1 | real-exploratory | CONJECTURE |
 | claude-toe-ten-v2 | real | 4 | 3 | 0 | 0 | 0 | 1 | 3 / 3 | 0 / 0 | 1 | real-calibration | CONJECTURE |
 
-Totals: 17 experiments, 95 predictions as declared: 39 survived, 41 killed, 0 not run, 9 invalid, 6 uninformative. After review flags and de-duplication: 37 of 78 graded predictions survived; 7 of 64 open graded predictions are qualifying survivors.
+Totals: 17 experiments, 95 predictions as declared: 39 survived, 41 killed, 0 not run, 9 invalid, 6 uninformative. After review flags and de-duplication: 36 of 77 graded predictions survived; 7 of 63 open graded predictions are qualifying survivors.
 Grades: model-only 6, not-tested 1, null 2, real-calibration 4, real-exploratory 3, real-informed 1.
 Label caps: forge runs never raise a cap above CONJECTURE (L5).
 
@@ -31,6 +31,10 @@ Label caps: forge runs never raise a cap above CONJECTURE (L5).
 - claude-awareness-systems-v3:K2: blind=False (mathematician, philosopher, physicist)
 - claude-awareness-systems-v3:K3: blind=False (mathematician, philosopher, physicist)
 - claude-awareness-systems-v3:K4: blind=False (mathematician, philosopher, physicist)
+- claude-awareness-v4:W6: verdict=UNINFORMATIVE (physicist, philosopher)
+- claude-awareness-v4:W6: kind=known-answer (physicist, philosopher)
+- claude-awareness-v4:W5: blind=False (philosopher)
+- claude-awareness-v4:W8: blind=False (philosopher)
 - claude-cancer-orientation-v1:G2: kind=known-answer (mathematician, physicist)
 - claude-cancer-orientation-v1:G4: kind=known-answer (physicist)
 - claude-cancer-orientation-v1:G3: verdict=UNINFORMATIVE (physicist)

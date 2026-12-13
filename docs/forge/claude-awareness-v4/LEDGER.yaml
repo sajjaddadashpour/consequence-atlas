@@ -8,6 +8,28 @@ report_only:
 not_ids:
 - LZ76
 - P2
+review_flags:
+- id: W6
+  by: physicist, philosopher
+  set:
+    verdict: UNINFORMATIVE
+    kind: known-answer
+  why: 'Board 0009 round 1: the untrained-cache control failed validation. A shift register with no arrow
+    of time (delay line of a reversible AR(1) or white-noise source) scores 12-20x the trained cache
+    (Physicist diag, exploratory), and trained and untrained models were driven by different generated
+    text (Philosopher). The conveyor blow-up was known from claude-intent-origins-v1, so SURVIVED was
+    close to certain. The locked inequality holds; it carries no information about an arrow of time.'
+- id: W5
+  by: philosopher
+  set:
+    blind: false
+  why: 'Board 0009 round 1: only the transformer cache was new; v3 had already shown the direction for
+    MLP, RNN and LSTM (with the INVALID estimator) before the lock.'
+- id: W8
+  by: philosopher
+  set:
+    blind: false
+  why: 'Board 0009 round 1: three of the four ranks were seen in v3 before the lock.'
 predictions:
 - id: W1
   says: 'brains: A puts awake above all five unconscious conditions (seeds of 10)'
@@ -78,7 +100,11 @@ predictions:
     op: is
     threshold: true
   verdict: SURVIVED
-  note: the cache is a conveyor belt (entries move one slot per step), so its Gaussian KL is huge and near-deterministic; magnitudes are not comparable to other systems, only the ordering against the untrained control is
+  note: 'SURVIVED as locked, UNINFORMATIVE after review flags: the untrained-cache control does not control
+    for the shift artefact (a zero-arrow delay line beats the trained cache by an order of magnitude) and
+    the two models were driven by different generated text, so the ordering does not locate any arrow of
+    time in learned cache content. The cache is also recomputed each step from absolute learned
+    positions, not a pure one-slot shift'
 - id: W7
   says: both recurrent models have higher intent than the MLP
   kind: open
@@ -90,7 +116,9 @@ predictions:
     op: is
     threshold: true
   verdict: KILLED
-  note: RNN 25.2 > MLP 19.7 but LSTM 17.1 < MLP; v3's survivor with the old estimator does not replicate
+  note: 'RNN 25.2 > MLP 19.7 but LSTM 17.1 < MLP in the one committed training run. Not robust: on the
+    Physicist rerun with a 0.36% shorter corpus (another Python build) W7 is true (RNN 23.0, LSTM 17.4,
+    MLP 16.0). One training run per architecture; the corpus is now pinned by sha256 in run_ai.py'
 - id: W8
   says: among trained models A rises with era (Spearman rho)
   kind: open
@@ -102,3 +130,4 @@ predictions:
     op: '>='
     threshold: 0.8
   verdict: KILLED
+  note: rho 0.2 in the committed run and in the Physicist's rerun; rests on one training run per architecture
