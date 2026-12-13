@@ -85,6 +85,7 @@ class CardResult:
     repro_matched: int = 0
     repro_tolerance: int = 0  # of repro_matched: hash differed, values within REPRO_REL_TOL
     repro_tolerance_fields: list = field(default_factory=list)
+    repro_max_rel_dev: float = 0.0  # largest relative deviation among tolerance matches
     inert: bool = False
     k: int = 0
     z_crit: float = 0.0
@@ -188,8 +189,16 @@ def submitted_rows(path: Path, meta: dict) -> dict:
     return rows
 
 
+def rel_dev(x: float, y: float) -> float:
+    m = max(abs(x), abs(y))
+    return 0.0 if m == 0 else abs(x - y) / m
+
+
 def within_tolerance(sub: dict, got: dict, rel: float = REPRO_REL_TOL) -> list[str] | None:
-    """Fields that differ (all within rel), or None if verdict, keys or any value disagree beyond rel."""
+    """Fields that differ (all within rel), or None if verdict, keys or any value disagree beyond rel.
+
+    Only non-integer finite numbers get the relative test. Integers (counts) must be equal, and so must
+    strings, booleans, nulls and nested lists or objects."""
     if not isinstance(sub, dict) or sub.get("verdict") != got.get("verdict"):
         return None
     a, b = sub.get("m"), got.get("m")
@@ -201,7 +210,7 @@ def within_tolerance(sub: dict, got: dict, rel: float = REPRO_REL_TOL) -> list[s
         if x == y and type(x) is type(y):
             continue
         num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)  # noqa: E731
-        if not (num(x) and num(y)) or abs(x - y) > rel * max(abs(x), abs(y)):
+        if not (num(x) and num(y)) or (isinstance(x, int) and isinstance(y, int)) or rel_dev(x, y) > rel:
             return None
         diff.append(k)
     return diff
@@ -227,6 +236,8 @@ def evaluate(card: dict, out: dict, meta: dict) -> CardResult:
                     res.repro_matched += 1
                     res.repro_tolerance += 1
                     res.repro_tolerance_fields = sorted(set(res.repro_tolerance_fields) | set(d))
+                    devs = [rel_dev(subs[i]["m"][k], r["m"][k]) for k in d]
+                    res.repro_max_rel_dev = max([res.repro_max_rel_dev, *devs])
     if res.repro_checked == 0:
         res.status = "HELD"
         res.reasons.append("No submitted runs to reproduce.")
