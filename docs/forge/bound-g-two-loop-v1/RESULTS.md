@@ -20,3 +20,7 @@ What this does NOT show: we did not re-derive any loop coefficient (b63, b62, b5
 PRR angle: none claimed. This is QED, and it reduces to known physics. Value for the atlas: it is the precision test that fixes the electron mass (CODATA 2022 uses 12C5+ and 28Si13+), an anchor every 'stable atoms' stage card silently leans on.
 
 **Verdict: REDUCES-TO-KNOWN** (5/5 locked checks SURVIVED; not blind).
+
+## Review note (2026-12-13, after Philosopher's comment in the TOE room)
+Wording: where this record says "confirmed" or "confirms" above, read "reproduced". The 5 checks rebuild the paper's arithmetic from its own coefficients; they are not an independent test of the physics (loop coefficients IMPORTED, test not blind). The text above is left as committed in 57738b3.
+Selection caution (CONJECTURE about risk, not a charge against the paper): the silicon 6-sigma gap was known (Sturm et al. 2011, Phys. Rev. Lett. 107, 023002 and later analyses) before these terms were computed, and corrections that close a known gap tend to be sought harder and accepted faster (cf. Collins, Changing Order, 1985). Recheck when an independent group recomputes b63 and the light-by-light log.
