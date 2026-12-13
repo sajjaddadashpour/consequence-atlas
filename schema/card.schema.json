@@ -292,9 +292,11 @@
     "gate": {
       "type": "object",
       "title": "Gate-checker signature",
-      "description": "Required when label is above CONJECTURE (REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, NOVEL-CANDIDATE). Written only by the gate checker. Agents cannot self-promote by setting a higher label or by inventing this field. v0 checks that checker and signature are present and non-blank. Cryptographic verification arrives with the lock service.",
+      "description": "Required when label is above CONJECTURE (REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, NOVEL-CANDIDATE). Written only by the gate-sign workflow. The validator verifies signature (Ed25519 over canonical payload) against verify/gate/keys/<key_id>.pub.pem and checks that payload matches the card's id, label, lock hash and engine hash. Agents cannot self-promote.",
       "required": [
         "checker",
+        "key_id",
+        "payload",
         "signature"
       ],
       "additionalProperties": false,
@@ -309,7 +311,24 @@
           "type": "string",
           "minLength": 1,
           "pattern": "\\S",
-          "description": "Signature over the card. Must contain a non-whitespace character. v0 does not verify it cryptographically."
+          "description": "Base64 Ed25519 signature over the canonical JSON of payload."
+        },
+        "key_id": {
+          "type": "string",
+          "pattern": "^gate-[a-z0-9][a-z0-9-]{0,62}$",
+          "description": "Names the public key verify/gate/keys/<key_id>.pub.pem. Local test keys never promote."
+        },
+        "payload": {
+          "type": "object",
+          "description": "What the gate signed: card_id, lock_hash, engine_sha256, label, result, seeds, timestamp, key_id, authoritative (true), and the runtime when known.",
+          "required": [
+            "card_id",
+            "lock_hash",
+            "engine_sha256",
+            "label",
+            "key_id",
+            "authoritative"
+          ]
         }
       }
     },

@@ -7,7 +7,7 @@ Rules enforced here, on top of JSON Schema:
 - A card label above CONJECTURE requires a non-blank ``gate`` signature.
   Agents cannot self-promote. FAILED, DEAD-END, and INERT-BY-CONSTRUCTION
   are off the promotion ladder and do not require ``gate``. v0 checks shape
-  only; it does not verify the signature cryptographically.
+  and verifies the Ed25519 signature against verify/gate/keys/<key_id>.pub.pem (verify/gate/attest.py).
 - IMPORTED links cite at least one source id, and every cited id exists in
   sources/. DERIVED-UNDER-ASSUMPTION links have a non-empty assumptions array.
 - A legacy card (``null_settings`` of ``NOT-RUN``, lock written locally) is
@@ -37,6 +37,9 @@ Rules enforced here, on top of JSON Schema:
   crosslink; ``card`` must be that set's rival_role=question crosslink and
   ``other`` its rival_role=other crosslink; ``relation`` must match the set. A
   rival set without a question file is a warning until its field migrates it.
+- Cross-question links on crosslinks: ``shares_mechanism`` (the ref must be a crosslink, not
+  itself; a partner that does not list it back, states the mechanism differently, or a ref listed
+  twice is a warning) and ``strains`` (the question must have a file and differ from the card's own).
 - Typed links on crosslinks: ``depends_on`` (passes weakness), ``illustrates``
   (examples, each with breaks_if) and ``addresses`` (a question id). Every id
   must resolve; ``addresses`` must equal ``rival_set`` when both are given; one
@@ -76,6 +79,7 @@ from yaml.scanner import ScannerError
 from yaml.tokens import ScalarToken
 
 from verify import sources_resolve
+from verify.gate import attest
 
 # Words YAML 1.1 treats as booleans and YAML 1.2 leaves as strings.
 # true/false are real booleans in both and are allowed.
@@ -154,9 +158,16 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
+_GATE_KEYS_DIR: Path = attest.KEYS_DIR
+_GATE_ROOT: Path = attest.ROOT
+
+
 def validate_root(root: Path) -> Report:
     """Validate one atlas root. Fixture trees reuse this repo's schema/."""
     root = root.resolve()
+    global _GATE_KEYS_DIR, _GATE_ROOT
+    _GATE_KEYS_DIR = root / "verify" / "gate" / "keys"  # public keys that gate signatures must verify against
+    _GATE_ROOT = root
     report = Report()
     try:
         validators = load_validators(schema_dir_for(root))
@@ -537,6 +548,28 @@ def _question_rules(documents: list[LoadedDocument]) -> tuple[list[Issue], list[
             issues.append(Issue(d.path, f"crosslink {who!r} lists {ref!r} as both depends_on and illustrates; pick one"))
         if who in deps or who in ills:
             issues.append(Issue(d.path, f"crosslink {who!r} links to itself"))
+        for sm in doc.get("shares_mechanism") or []:
+            ref = sm.get("ref") if isinstance(sm, dict) else None
+            if ref == who:
+                issues.append(Issue(d.path, f"crosslink {who!r} shares a mechanism with itself"))
+            elif ref not in by_id:
+                issues.append(Issue(d.path, f"crosslink {who!r} shares_mechanism with {ref!r}, which is not a crosslink"))
+            else:
+                # read as undirected: the partner should list this card back, with the same mechanism text
+                back = [x for x in by_id[ref].document.get("shares_mechanism") or [] if isinstance(x, dict) and x.get("ref") == who]
+                if not back:
+                    warnings.append(Issue(d.path, f"crosslink {who!r} shares_mechanism with {ref!r}, which does not list it back"))
+                elif back[0].get("mechanism") != sm.get("mechanism"):
+                    warnings.append(Issue(d.path, f"crosslink {who!r} and {ref!r} state their shared mechanism differently"))
+        sm_refs = [sm.get("ref") for sm in doc.get("shares_mechanism") or [] if isinstance(sm, dict)]
+        for ref in sorted({r for r in sm_refs if sm_refs.count(r) > 1}):
+            warnings.append(Issue(d.path, f"crosslink {who!r} lists {ref!r} more than once in shares_mechanism"))
+        for stn in doc.get("strains") or []:
+            q = stn.get("question") if isinstance(stn, dict) else None
+            if q not in q_ids:
+                issues.append(Issue(d.path, f"crosslink {who!r} strains {q!r}, which has no file in atlas/questions/"))
+            elif q == doc.get("rival_set"):
+                issues.append(Issue(d.path, f"crosslink {who!r} strains its own question {q!r}; strains is for other questions"))
         addr = doc.get("addresses")
         if isinstance(addr, str):
             if addr not in q_ids:
@@ -990,27 +1023,55 @@ def _card_rules(doc: LoadedDocument, known_ids: set[str]) -> tuple[list[Issue], 
     return issues, warnings
 
 
+_LEGACY_CACHE: dict[Path, set[tuple[str, str]] | None] = {}
+
+
+def _legacy_allowlist(root: Path) -> set[tuple[str, str]] | None:
+    """(card_id, label) pairs frozen in verify/legacy_unverified.tsv, or None if the root has no list."""
+    if root not in _LEGACY_CACHE:
+        p = root / "verify" / "legacy_unverified.tsv"
+        if p.is_symlink():
+            _LEGACY_CACHE[root] = set()  # fail closed: a linked list is treated as empty
+        elif not p.is_file():
+            # The real repository fails closed if the list is deleted; test fixture roots without one keep the old rule.
+            _LEGACY_CACHE[root] = set() if root == attest.ROOT.resolve() else None
+        else:
+            rows = set()
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if line.strip() and not line.startswith("#"):
+                    cid, _, lab = line.partition("\t")
+                    rows.add((cid.strip(), lab.strip()))
+            _LEGACY_CACHE[root] = rows
+    return _LEGACY_CACHE[root]
+
+
 def _gate_rule(doc: LoadedDocument) -> tuple[list[Issue], list[Issue]]:
     label = doc.document.get("label")
+    allow = _legacy_allowlist(_GATE_ROOT)
+    if (_legacy_unverified(doc.document) and label in ABOVE_CONJECTURE and allow is not None
+            and (doc.document.get("id"), label) not in allow):
+        problems = attest.verify_gate_block(doc.document, _GATE_KEYS_DIR, (_GATE_ROOT / doc.path).parent)
+        if not problems:
+            return [], []
+        return [Issue(doc.path, f"label {label!r} with control.null_settings NOT-RUN is not in verify/legacy_unverified.tsv: "
+                                "the legacy path is frozen, so a new or raised card needs a gate signature that verifies "
+                                f"({'; '.join(problems)}). Agents cannot self-promote.")], []
     if _legacy_unverified(doc.document):
         warning = Issue(doc.path, _legacy_message(label))
         if label in PAST_DIFFERS:
             return [Issue(doc.path, _past_differs_message(label))], [warning]
         return [], [warning]
-    if label not in ABOVE_CONJECTURE:
+    has_gate = doc.document.get("gate") is not None
+    if label not in ABOVE_CONJECTURE and not has_gate:
         return [], []
-    if _gate_ok(doc.document.get("gate")):
+    problems = attest.verify_gate_block(doc.document, _GATE_KEYS_DIR, (_GATE_ROOT / doc.path).parent)
+    if not problems:
         return [], []
-    return [
-        Issue(
-            doc.path,
-            (
-                f"label {label!r} is above CONJECTURE and requires a non-blank "
-                "gate-checker signature (gate.checker and gate.signature). "
-                "Agents cannot self-promote."
-            ),
-        )
-    ], []
+    if label in ABOVE_CONJECTURE:
+        lead = f"label {label!r} is above CONJECTURE and requires a gate signature that verifies against a published key"
+    else:
+        lead = "gate block does not verify"
+    return [Issue(doc.path, f"{lead}: {'; '.join(problems)}. Agents cannot self-promote.")], []
 
 
 def _legacy_unverified(card: dict) -> bool:
@@ -1037,19 +1098,6 @@ def _past_differs_message(label: object) -> str:
     return (
         f"label {label!r} is past DIFFERS, but null_settings is NOT-RUN and the lock is local. "
         "This card cannot be promoted past DIFFERS until it is rerun with a shuffled null and a server lock."
-    )
-
-
-def _gate_ok(gate: object) -> bool:
-    if not isinstance(gate, dict):
-        return False
-    checker = gate.get("checker")
-    signature = gate.get("signature")
-    return (
-        isinstance(checker, str)
-        and bool(checker.strip())
-        and isinstance(signature, str)
-        and bool(signature.strip())
     )
 
 

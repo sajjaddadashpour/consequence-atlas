@@ -1,0 +1,36 @@
+D_M(z*=1090) LambdaCDM target = 13928.368 Mpc; omega_m = 0.140669
+check: model H0 at (-1, 0) = 68.1700 (should be 68.17)
+LambdaCDM DESI+CMB: H0 68.17, gap 6.22 sigma
+
+P1: published w0waCDM H0 vs LambdaCDM
+  DESI+CMB             H0  63.60  gap  4.90 sigma  NOT
+  DESI+CMB+Pantheon+   H0  67.51  gap  5.98 sigma  NOT
+  DESI+CMB+Union3      H0  65.91  gap  6.50 sigma  lower and wider
+  DESI+CMB+DESY5       H0  66.74  gap  6.86 sigma  lower and wider
+P1 KILLED
+
+P2: geometric model (CMB distance only) vs Table V
+  DESI+CMB             model H0  64.44  Table V  63.60  diff +0.84
+  DESI+CMB+Pantheon+   model H0  68.19  Table V  67.51  diff +0.68
+  DESI+CMB+Union3      model H0  66.69  Table V  65.91  diff +0.78
+  DESI+CMB+DESY5       model H0  67.46  Table V  66.74  diff +0.72
+  order Table V: ['DESI+CMB', 'DESI+CMB+Union3', 'DESI+CMB+DESY5', 'DESI+CMB+Pantheon+']
+  order model:   ['DESI+CMB', 'DESI+CMB+Union3', 'DESI+CMB+DESY5', 'DESI+CMB+Pantheon+']
+  within 2.0 (SN rows): True
+P2 SURVIVED
+
+P3: gradient of model H0 at (-1, 0): dH0/dw0 = -30.95, dH0/dwa = -8.46 (km/s/Mpc per unit)
+  DESI+CMB             angle between DESI's move and the gap-closing direction:   93.1 deg
+  DESI+CMB+Pantheon+   angle between DESI's move and the gap-closing direction:   89.4 deg
+  DESI+CMB+Union3      angle between DESI's move and the gap-closing direction:   91.7 deg
+  DESI+CMB+DESY5       angle between DESI's move and the gap-closing direction:   90.8 deg
+P3 KILLED
+
+P4: w0 at wa = 0 that gives model H0 = 73.50: -1.1680
+P4 SURVIVED
+
+Derived variable (reported, not predicted): Hubble strain = gap(w0wa) - gap(LambdaCDM)
+  DESI+CMB             -1.32 sigma
+  DESI+CMB+Pantheon+   -0.24 sigma
+  DESI+CMB+Union3      +0.29 sigma
+  DESI+CMB+DESY5       +0.65 sigma

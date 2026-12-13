@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from verify.gate import sign, stats
-from verify.gate.gate import CardResult, apply_confirmation, assign_labels, build_plan, confirm_plan, decide, evaluate, half
+from verify.gate.gate import CardResult, apply_confirmation, assign_labels, build_plan, confirm_plan, decide, evaluate, half, within_tolerance
 from verify.gate.seeds import gate_seed, gate_seeds
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -231,6 +231,64 @@ def test_evaluate_repro_mismatch_rejected():
     r = evaluate(c, out, meta)
     assign_labels([r], {"fam": 1})
     assert r.status == "REJECTED" and r.label == "CONJECTURE" and r.repro_matched == 4
+
+
+def _tol_case(sub_m, got_m, sub_hash_ok=True, verdict=("STEADY", "STEADY")):
+    c = _card()
+    _, meta = build_plan(c, 5)
+    out = _out([5, 5.1, 4.9, 5.05, 4.95], [1, 1.1, 0.9, 1.05, 0.95], [1.02, 0.98, 1.0, 1.01, 0.99],
+               repro_hashes=["h0", "h1", "OTHER", "h3", "h4"])
+    out["repro:A"][2].update({"verdict": verdict[1], "m": got_m})
+    meta["submitted"] = {"repro:A": [{"verdict": "STEADY", "m": {}}] * 2 + [{"verdict": verdict[0], "m": sub_m}] + [{"verdict": "STEADY", "m": {}}] * 2}
+    out["hash:repro:A"] = [{"hash": f"h{i}" if (i != 2 or sub_hash_ok) else "FORGED"} for i in range(5)]
+    r = evaluate(c, out, meta)
+    assign_labels([r], {"fam": 1})
+    return r
+
+
+def test_repro_float_tolerance_one_ulp_passes():
+    r = _tol_case({"tEmpty": 20077.807458550556, "n": 14}, {"tEmpty": 20077.807458550553, "n": 14})
+    assert r.status == "ok" and r.repro_matched == 5 and r.repro_tolerance == 1 and r.repro_tolerance_fields == ["tEmpty"]
+    assert 0 < r.repro_max_rel_dev < 1e-15
+
+
+def test_repro_tolerance_needs_bound_submitted_output():
+    r = _tol_case({"tEmpty": 1.0}, {"tEmpty": 1.0 + 1e-15}, sub_hash_ok=False)
+    assert r.status == "REJECTED" and r.repro_tolerance == 0
+
+
+@pytest.mark.parametrize("sub,got,verdict", [
+    ({"t": 1.0}, {"t": 1.0 + 1e-6}, ("STEADY", "STEADY")),       # beyond 1e-9
+    ({"t": 1.0}, {"t": 1.0}, ("STEADY", "DECAYS")),              # verdict differs
+    ({"t": 1.0}, {"t": 1.0, "u": 2}, ("STEADY", "STEADY")),      # keys differ
+    ({"t": None}, {"t": 0.0}, ("STEADY", "STEADY")),             # null vs number
+])
+def test_repro_tolerance_rejects_real_differences(sub, got, verdict):
+    assert _tol_case(sub, got, verdict=verdict).status == "REJECTED"
+
+
+def test_repro_verdict_flip_at_one_ulp_rejected():
+    r = _tol_case({"tEmpty": 20077.807458550556}, {"tEmpty": 20077.807458550553}, verdict=("STEADY", "DECAYS"))
+    assert r.status == "REJECTED" and r.repro_tolerance == 0
+
+
+def test_integers_must_match_exactly():
+    # 1e9 vs 1e9+1 is within 1e-9 relative, but counts are compared exactly
+    assert within_tolerance({"verdict": "A", "m": {"n": 10**9}}, {"verdict": "A", "m": {"n": 10**9 + 1}}) is None
+    r = _tol_case({"n": 10**9}, {"n": 10**9 + 1})
+    assert r.status == "REJECTED"
+    # a float near 1e9 still gets the relative test
+    assert within_tolerance({"verdict": "A", "m": {"x": 1e9 + 0.5}}, {"verdict": "A", "m": {"x": 1e9 + 0.75}}) == ["x"]
+
+
+def test_nested_values_compared_exactly():
+    assert within_tolerance({"verdict": "A", "m": {"v": [1.0, 2.0]}}, {"verdict": "A", "m": {"v": [1.0, 2.0 + 1e-15]}}) is None
+
+
+def test_within_tolerance_unit():
+    assert within_tolerance({"verdict": "A", "m": {"x": 1, "y": None}}, {"verdict": "A", "m": {"x": 1, "y": None}}) == []
+    assert within_tolerance({"verdict": "A", "m": {"x": True}}, {"verdict": "A", "m": {"x": 1}}) is None
+    assert within_tolerance({"verdict": "A", "m": {"x": float("nan")}}, {"verdict": "A", "m": {"x": float("nan")}}) is None
 
 
 def test_evaluate_inert():
