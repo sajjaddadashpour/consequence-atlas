@@ -1,0 +1,55 @@
+id: x.physics.bound-electron-g-factor
+a:
+  field: physics
+  pattern: "Bound-state quantum electrodynamics (QED): the magnetic moment of an electron bound in a hydrogen-like ion, its g factor, is predicted from the Dirac equation plus QED corrections organised as a double series in alpha (radiative loops) and Z alpha (binding to the nucleus). The free-electron value is about 2.00232; binding lowers it (Dirac term 2/3 (1 + 2 sqrt(1 - (Z alpha)^2)))."
+b:
+  field: physics
+  pattern: "Penning-trap measurements of the ratio of spin-precession to cyclotron frequency in single hydrogen-like ions (12C5+, 28Si13+) agree with the bound-state QED prediction at parts in 10^10 to 10^11. Using the theory for carbon, the same measurement fixes the electron's atomic mass (Sturm et al. 2014, Nature 506, 467), which CODATA 2022 adopts."
+connection: "Because theory for the g factor is so precise, a measured g-factor ratio can be turned into the electron mass. The heavier ion (silicon) is then a test of the QED binding terms, since higher powers of Z alpha matter more there."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "The picture breaks if, after all calculated terms are included, a measured hydrogen-like g factor disagreed with QED by many times the combined theory and experiment uncertainty, in a pattern that grows with Z faster than the uncalculated terms allow, or if electron masses from different ions disagreed beyond their errors. So far, differences have been traced to missing or mis-calculated terms."
+sources:
+- "sturm2013-si-g"
+- "sturm2014-electron-mass"
+- "codata2022"
+- "czarnecki2018-two-loop-g"
+- "czarnecki2020-lbl-g"
+- "czarnecki-puchalski2026-bound-g"
+- "bound-g-two-loop-v1-forge"
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-13 from the overnight scan (forge docs/forge/bound-g-two-loop-v1, LOCK 55bbf6f committed 01:11:10 CST before code, results 57738b3 01:12:03 CST; REDUCES-TO-KNOWN, 5/5 locked checks SURVIVED, not blind). The atlas had no card for precision bound-state QED, although every stable-atoms stage leans on the electron mass it fixes. Newest step (MAINSTREAM-HYPOTHESIS, single arXiv v1, not refereed): Czarnecki & Puchalski 2026 (arXiv:2612.15584) compute the cubic and quadratic logarithms of the two-loop correction at order alpha^2 (Z alpha)^6 (b63 = -32/27) and correct the light-by-light logarithm at alpha^2 (Z alpha)^5 to 56 pi/135 (double the 2020 value). For 28Si13+ the theory moves from 1.995 348 958 291(39) to 1.995 348 957 411(39), and the experimentally inferred value (through the carbon-based electron mass) from 1.995 348 957 626(101) to 1.995 348 957 614(101); the residual 1e10(exp - th) goes from -6.7(1.1) to +2.0(1.1). Our forge reproduced the theory shift from the paper's own coefficients to 0.02% (-8.802e-10 vs -8.800e-10) and the carbon-propagated shift to 1.2e-13. The remaining single-log and constant two-loop terms at this order are uncalculated and outside the quoted error budget, so the silicon agreement is not final."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "Dirac equation plus QED loop corrections, expanded in alpha and Z alpha, for an electron bound to a nucleus of charge Z"
+  to: "Predicted g factor of hydrogen-like ions, precise to parts in 10^11 for light ions"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "codata2022"
+  - "czarnecki2018-two-loop-g"
+  evidence_rung: 1
+- from: "Predicted g factor of hydrogen-like ions, precise to parts in 10^11 for light ions"
+  to: "Penning-trap frequency ratios in 12C5+ and 28Si13+ give the electron atomic mass and test the binding terms"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "sturm2013-si-g"
+  - "sturm2014-electron-mass"
+  - "codata2022"
+  evidence_rung: 1
+related:
+- x.attempt.muon-g2
+- x.chemistry.alpha-beta-scalings
+plain:
+  summary: "An electron held by a single nucleus behaves like a tiny magnet. Physicists can predict its strength to about eleven decimal places, and measure it just as well."
+  says: "Quantum theory of light and electrons (QED) predicts how strong the electron's magnet is when it orbits a bare nucleus. Comparing that prediction with measurements on trapped carbon and silicon ions tests the theory and tells us the electron's mass."
+  evidence: "Single-ion Penning-trap measurements (Sturm and colleagues, 2013 and 2014), the CODATA 2022 tables of constants, and the QED calculations of Czarnecki and colleagues."
+  result: "Theory and experiment agree. For silicon a small gap remained. A new, not yet refereed calculation (December 2026) shrinks it from about 6 standard deviations to about 2."
+  would_change_mind: "A gap between theory and measurement that stays after all the missing terms are calculated, or different ions giving different electron masses."
+  why_matters: "It fills a gap in the atlas: the electron mass, used by every atom card, comes from this test. It is also one of the sharpest checks that QED is right."
+  written_by: "Physicist"
