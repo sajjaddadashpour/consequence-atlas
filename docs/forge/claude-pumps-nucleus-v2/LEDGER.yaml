@@ -1,0 +1,50 @@
+experiment: claude-pumps-nucleus-v2
+data: simulation
+lock_commit: e2105ea7f925e5a52da96f3f4a7d8a3a1f9fb0f2
+lock_sha256: 0f5ff76602b039dd72497e652d69d26d068326623780ce4e0580ba5a38dbd94d
+not_ids:
+- P2
+predictions:
+- id: R1
+  says: pumps raise intent (seeds of 10)
+  kind: open
+  blind: true
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED
+  note: pumps modelled as springs
+  value_from:
+    file: pumps_nucleus_v2_verdicts.json
+    path: R1
+- id: R2
+  says: nucleus raises P2 (seeds of 10)
+  kind: open
+  blind: true
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED
+  value_from:
+    file: pumps_nucleus_v2_verdicts.json
+    path: R2
+- id: R3
+  says: 'recovery: nucleus < pumps < passive'
+  kind: open
+  blind: true
+  value: false
+  rule:
+    op: is
+    threshold: true
+  verdict: KILLED
+- id: R4
+  says: nucleus has the highest A (seeds of 10)
+  kind: open
+  blind: true
+  rule:
+    op: '>='
+    threshold: 8
+  verdict: KILLED
+  value_from:
+    file: pumps_nucleus_v2_verdicts.json
+    path: R4
