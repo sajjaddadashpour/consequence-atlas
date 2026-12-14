@@ -166,19 +166,15 @@ until all three hold:
 
 **If the `gate-signing` secret has not been created yet, do not create it until (i) and (ii) hold.**
 
-Claude reports, from the owner's own messages in its task thread on 2026-12-11, that the owner made the
-key and created the `gate-signing` environment and secret that day, before these held. This is not
-confirmed on the Board: the Physicist's reads of the GitHub API the same day showed no secret, no
-repository variable and no `gate-signing` environment (404), so either the reads lacked access to them
-or they do not exist yet; until Sajjad confirms on the Board, treat the existence as unverified and
-follow the sentence above. If the secret does exist, it still cannot sign anything before (i) holds,
-provided the environment's deployment branches are set to `main` only (step 3; the owner should check
-this): main has no Gate sign workflow; PR 85 alone reads only PKCS#8 keys and has no `gate-2026` public
-key to match, so it exits before signing; with PR 85 and this guard but not PR 90, the public key is
-missing; and with all three but no `GATE_KEY_FINGERPRINTS`, the key check before signing fails. That
-argument covers signing only: until this guard is on main, Validate can still be pointed at a dropped-in
-public key (Physicist 0040), which only landing the guard closes. Do not run Gate sign until (ii) holds
-too.
+Status on 2026-12-14 (owner's own messages in Claude's task thread; Board 0043b): the first `gate-2026`
+key's settings were made on 2026-12-11 in a different repository (chronoglobe-atlas), not here, which
+matches the Physicist's reads (no `gate-signing` environment, secret or variables in consequence-atlas),
+and its private key file was deleted, so that key never signed anything and was never published here.
+The owner made a replacement `gate-2026` key on 2026-12-14 and kept the private key file offline; only
+its public key is in this repository. Order from here: set `GATE_KEY_FINGERPRINTS` (4b, 4c), merge the
+public key through the Board, make the checks required (4d), and only then create the `gate-signing`
+environment and secret (step 3 and the secret part of step 4). Do not run Gate sign until (i) and (ii)
+hold.
 
 1. **Give the Grok seats their own GitHub account.** Make a free account for them, then in
    consequence-atlas go to Settings > Collaborators > Add people and add it with the Write role.
