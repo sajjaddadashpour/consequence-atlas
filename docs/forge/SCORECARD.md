@@ -54,7 +54,6 @@ Predictions from a lock addendum (not in the first LOCK.md; never raise a grade)
 
 v1.1 values read from output files: 36 of 95 predictions (the rest are transcribed).
 
-v1.3 atlas cards citing forge experiments (warning only, not enforced until citations are typed): 1 WARNING(S).
-- atlas/crosslinks/biology__physics__awareness-arrow-of-time.yaml: v1.3 label MAINSTREAM-HYPOTHESIS exceeds the cap CONJECTURE of cited forge experiment(s) ['claude-awareness-intent-potential-v1']
+v1.3 atlas cards citing forge experiments (warning only, not enforced until citations are typed): all within their caps.
 
 Checker errors: none
