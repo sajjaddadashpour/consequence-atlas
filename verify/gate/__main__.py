@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -16,8 +17,15 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import sign
+from . import attest, sign
 from .gate import ROOT, assign_labels, check_card, engine_sha
+
+
+def node_version() -> str | None:
+    try:
+        return "node " + subprocess.run(["node", "--version"], capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def find_cards(paths: list[str]) -> list[Path]:
@@ -39,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--key", default=str(Path.home() / ".consequence-atlas/LOCAL_TEST_KEY_NOT_AUTHORITATIVE.pem"))
     ap.add_argument("--out", default="gate-out")
     a = ap.parse_args(argv)
+    if a.seeds < attest.MIN_SEEDS:
+        ap.error(f"--seeds must be at least {attest.MIN_SEEDS}: GATE_RERUN_RULES.md locks at least {attest.MIN_SEEDS} seeds per arm")
 
     cards = [p for p in find_cards(a.paths) if json.loads(p.read_text()).get("label") == a.label]
     if a.sample:
@@ -62,18 +72,17 @@ def main(argv: list[str] | None = None) -> int:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     esha = engine_sha()
     atts = []
+    runtime = node_version()
     for r, p in zip(results, cards):
         card = json.loads(p.read_text())
-        payload = {"card_id": r.card_id, "lock_hash": card["lock"]["hash"], "engine_sha256": esha, "label": r.label,
-                   "result": {"measure": r.measure, "full": r.full, "half": r.half, "null_full": r.null_full, "null_half": r.null_half, "null_full_confirm": r.null_full_confirm, "null_half_confirm": r.null_half_confirm, "null_confirmed": r.null_confirmed,
-                              "q": r.q, "repro": [r.repro_matched, r.repro_checked], "status": r.status},
-                   "seeds": r.seeds, "timestamp": ts,
-                   "notice": "LOCAL TEST SIGNATURE - NON-AUTHORITATIVE. Does not promote this card."}
+        payload = attest.payload_for(asdict(r), card, esha, ts, runtime, card_dir=p.parent)
+        payload["notice"] = "LOCAL TEST SIGNATURE - NON-AUTHORITATIVE. Does not promote this card."
         atts.append(sign.sign(payload, key))
     pub = sign.load_public(sign.public_pem(key))
     ok = sum(sign.verify(x, pub) for x in atts)
     (out / "attestations.json").write_text(json.dumps(atts, indent=1, allow_nan=False))
     (out / "report.json").write_text(json.dumps({"wall_s": wall, "n": len(results), "signatures_verified": ok,
+                                                 "engine_sha256": esha, "runtime": runtime,
                                                  "repro_fraction": a.repro_fraction, "seeds": a.seeds,
                                                  "results": [asdict(r) for r in results]}, indent=1, default=str))
     with open(out / "labels.tsv", "w") as f:
@@ -81,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in results:
             z = lambda d: "" if not d else ("det" if d["z"] is None else f"{d['z']:.2f}")  # noqa: E731
             f.write(f"{r.card_id}\t{r.family}\t{r.measure}\t{z(r.full)}\t{z(r.half)}\t{z(r.null_full)}\t{z(r.null_half)}\t{z(r.null_full_confirm) or z(r.null_half_confirm)}\t{'' if r.null_confirmed is None else str(r.null_confirmed).lower()}\t"
-                    f"{'' if r.q is None else f'{r.q:.3g}'}\t{r.repro_matched}/{r.repro_checked}\t{r.status}\t{r.label}\n")
+                    f"{'' if r.q is None else f'{r.q:.3g}'}\t{r.repro_matched}/{r.repro_checked}{' (%d tol)' % r.repro_tolerance if r.repro_tolerance else ''}\t{r.status}\t{r.label}\n")
     counts: dict[str, int] = {}
     for r in results:
         counts[r.label] = counts.get(r.label, 0) + 1
