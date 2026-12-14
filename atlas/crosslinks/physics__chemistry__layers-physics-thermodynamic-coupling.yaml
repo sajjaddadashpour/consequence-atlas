@@ -1,0 +1,52 @@
+id: x.cross.layers-physics-thermodynamic-coupling
+a:
+  field: physics
+  pattern: 'Nuclear synthesis in stars. Hydrogen, still about three quarters of baryonic mass (primordial helium mass fraction Y_P ≈ 0.245 in the standard fits), is a largely unburned substrate. In stellar cores 4 H → He releases 0.712% of the rest mass (atomic masses: (4·1.007825 − 4.002603)/(4·1.007825)); later stages build C and O and, in massive stars, the iron peak, where binding per nucleon is highest (Fe-56 8.7903 MeV, Ni-62 8.7945 MeV). The released energy leaves as photons and neutrinos and ends as radiation into the 2.7 K sky.'
+  refs:
+  - x.physics.semf-valley-of-stability
+b:
+  field: chemistry
+  pattern: "The elements chemistry works with (C, N, O, Fe, ...) are the locked-in products of that burning. Binding is the lock: a free neutron decays with a mean lifetime of about 878 s (UCNtau, 877.75 s), while neutrons bound in stable nuclei do not decay. Chemistry's element inventory is a layer that persists after the furnace that built it."
+connection: 'Thermodynamic bookkeeping coupling, scoped to non-gravitational (here nuclear) synthesis. (1) Second law: ΔS_built + ΔS_exported ≥ 0, so building a lower-entropy bound structure locally requires exporting at least as much entropy as the build removes, and in stars far more: up to the iron peak building and burning are one exothermic reaction, and the released binding energy (0.712% of rest mass for 4 H → He) is radiated and finally spread over very many low-energy photons, carrying entropy of order Q/T into a cold sky. Burning costs at least as much entropy as growth removes, and usually far more. (2) Lock-in: bound nuclei persist where free nucleons do not (free neutron ~878 s versus stable bound nuclei). (3) Where it stalls: past the iron peak (Fe-56/Ni-62) further building is endothermic, so heavier nuclei form only when another source pays (neutron capture, the s- and r-processes of Burbidge, Burbidge, Fowler and Hoyle 1957), and the heaviest nuclei split by fission (Bohr and Wheeler 1939); stars stop when fuel runs out; on the ΛCDM fit (Planck 2018) the free-energy gradients run down in the far future (heat death, an extrapolation of the model, not an observation). SELF-GRAVITY CAVEAT: self-gravitating systems have negative heat capacity (Lynden-Bell and Wood 1968): losing energy makes them hotter and more centrally concentrated, so gravitational clumping into stars, galaxies and black holes raises total entropy. Growth there is not a case of ΔS_sys < 0, and Jeans fragmentation of clouds into stars (the furnaces) is outside the ESTABLISHED scope of this card. The card does NOT claim modular assembly as a general law.'
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: A non-gravitational synthesis of bound structure (nuclear or chemical) is measured with a net decrease in the total entropy of system plus surroundings; or element abundances in stars and the interstellar medium prove inconsistent with stellar burning plus neutron capture in a way no revision of measured nuclear rates and masses repairs; or neutrons bound in stable nuclei are found to decay at rates comparable to free neutrons.
+sources:
+- burbidge1957-b2fh
+- weizsacker1935-kernmassen
+- bohr-wheeler1939
+- lynden-bell-wood1968-gravothermal
+- gonzalez2021
+- planck2018
+status: active
+proposed_by: physicist
+notes: "Drafted 2026-12-10 (America/Regina) by Physicist; Board item 0004-build-and-burn-answers. Label scope: ESTABLISHED covers only (1) the entropy bookkeeping for non-gravitational synthesis, (2) binding lock-in, and (3) the iron-peak and fission stalls, all standard nuclear and stellar physics. It does not cover gravitational structure formation (negative heat capacity, see the caveat), the heat-death extrapolation (a far-future reading of ΛCDM, IMPORTED from Planck 2018 parameters), or any claim that modular assembly is a general law (that is the philosophy answer, graded separately). Numbers recomputed in code before writing (/workspace/physics/build-and-burn/checks.py, LOCK sha256 recorded): 4 H → He 0.712%; B/A Fe-56 8.7903, Fe-58 8.7922, Ni-62 8.7945 MeV (AME-style atomic masses, IMPORTED). Y_P ≈ 0.245 is the BBN-consistent helium fraction used with Planck 2018. Correction from review: an earlier draft said burning costs 'slightly more' entropy than growth removes; that is wrong, it is at least as much and usually far more."
+evidence_rung: 2
+rung_basis: Accelerator measurements of nuclear masses and reaction cross-sections (interventions) fix the binding energies and burning rates in stellar models; the free-neutron lifetime is measured directly in ultracold-neutron bottle experiments.
+model_exists: true
+model_refs:
+- burbidge1957-b2fh
+depends_on:
+- x.physics.semf-valley-of-stability
+relation: combinable
+rival_set: q.cross.how-layers-form-and-persist
+rival_role: rival
+rivals:
+- x.cross.how-layers-form-and-persist-question
+- x.cross.layers-physics-thermodynamic-coupling
+- x.cross.layers-chemistry-coupled-kinetics
+- x.cross.layers-biology-metabolism-transitions
+- x.cross.layers-history-surplus-stacking
+- x.cross.layers-philosophy-modular-dissipative
+- x.cross.how-layers-form-and-persist-other
+addresses: q.cross.how-layers-form-and-persist
+plain:
+  summary: Stars build heavier atoms from hydrogen; the burning that builds them sends off at least as much disorder as it removes, usually far more.
+  says: 'Most ordinary matter is still hydrogen. Stars fuse it into helium and then heavier elements, turning 0.712% of the mass into energy that leaves as light. The new nuclei hold together and last, while a free neutron falls apart in about 878 s. Past iron, building costs energy instead of releasing it. Gravity is the exception: clumping into stars raises disorder overall, so it is not counted here.'
+  evidence: 'Standard nuclear and stellar physics: nuclear masses and reaction rates measured in laboratories, the 1957 account of how stars make the elements, the measured neutron lifetime, and the 1968 analysis of why self-gravitating systems heat up as they lose energy.'
+  result: Holds for nuclear building in stars. The bookkeeping always has the burning side paying at least the full cost of the order built, usually much more.
+  would_change_mind: A measured case of nuclear or chemical building that lowers total disorder, element abundances that stellar burning cannot explain, or bound neutrons decaying like free ones.
+  why_matters: 'It is the physics floor for the other four answers: every higher layer on the atlas is built from elements that stars made and keep only because binding locks them in.'
+  written_by: physicist

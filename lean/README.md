@@ -1,0 +1,110 @@
+# Atlas rules in Lean (first step of the checker language)
+
+A small Lean 4 project (core Lean, no Mathlib) that states the Atlas's proof rules formally,
+proves what they promise, runs on the real cards, and checks the arithmetic and algebra of the
+in-repo derivations (`atlas/derivations/`). It builds in a few seconds.
+
+    cd lean && lake build                      # rules, proofs, derivations, and the atlas-check binary
+    lake env lean Audit.lean                   # audit of every declaration (fails on any finding)
+    python3 -m verify.export_lean_input /tmp/records.json && .lake/build/bin/atlas-check /tmp/records.json
+    python3 -m pytest -q verify/tests/test_lean_rules.py   # Lean and verify.weakest_link must agree
+
+CI: `.github/workflows/lean.yml` builds the project, runs the axiom audit, and runs the agreement
+tests. A proof that does not check, or any `sorry` (the lakefile turns every warning into an error),
+fails the build and turns that CI job red. The job is not a required check on main today, so a red
+job warns but does not block a merge until the owner makes it required.
+
+**Guards.** Three independent ones, each tested by planting the error it should catch:
+- `lake build` with `warningAsError`: a `sorry` or `admit` fails the build.
+- `Audit.lean` walks every declaration in every `AtlasRules` module (public or private; no
+  hand-written list) and fails on a declared axiom, `unsafe`, `opaque` or `partial`,
+  `implemented_by`, `extern`, or any axiom beyond propext, Classical.choice and Quot.sound
+  (this catches `native_decide` and `decide +native`). The test checks it audited at least every
+  `theorem` in the sources.
+- `test_no_escape_hatch_in_rules` searches code (comments and strings removed) for those words at
+  word boundaries, anywhere in a file.
+
+## What is proved (no gaps; only Lean's standard axioms)
+
+| File | Statement |
+|---|---|
+| `Labels.lean` | The label vocabularies of `schema/label.schema.json` and `dependency_cap`. `≤` is a total order on the strength axis (`le_total`, `le_antisymm`, `le_trans`; these hold for any injective rank). **`strength_order`** pins the order itself (ANALOGY-ONLY < CONJECTURE < MAINSTREAM-HYPOTHESIS < ESTABLISHED) and **`cap_table`** pins every row of the cap table to its label string, so a re-ordering fails the build. Anything off the strength axis caps a dependent at CONJECTURE or not at all. |
+| `WeakestLink.lean` | **`weakest_link`**: if every edge passes the local check, a checked crosslink is no stronger than the **cap** of anything it rests on, along any chain of checked crosslinks, at any depth. A chain stops at the first record that is not a checked crosslink (a link, card, attempt, example or unlabelled record has no dependencies here, as in Python), and a target with no cap (a DERIVED or IMPORTED link, a REPRODUCED card, the uncapped cross-axis refs) limits nothing. **`no_cycle`**: a level certificate rules out `depends_on` cycles. **`answered_needs_established`** and **`unbacked_irrelevant`**: a question is answered only by an ESTABLISHED answer, and ruling rivals out never changes its status. |
+| `Check.lean` | The checker `atlas-check` runs, line for line like `verify.weakest_link.analyse`. **`Check.sound`** is conditional: *if* it reports no flag, the promise above holds for every such chain in the graph it read. Today it reports 6 flags, so `Check.sound` does not yet apply to the real graph; and only 5 of 546 crosslinks have typed `depends_on`. The program also checks, on every run, that the proved `flags` list and the printed report agree edge by edge (`proved_flags_match_report`). |
+
+On the repository today (main at 5adaa42) the Lean checker and `verify.weakest_link` give the same
+answer: 6 flags (all on legacy untyped refs, which are report-only), 0 dead dependencies, 250
+question-hub refs skipped, 33 uncapped and 2 capped cross-axis refs, 5 typed cards, the same status
+for all 21 questions, and a valid level certificate (no cycle) for typed `depends_on`.
+
+Beyond the real cards, the tests run every target kind × label × dependent strength (typed and
+legacy refs) and compare Lean's flags and dead dependencies, edge by edge, with
+`verify.validate.dependency_cap`, the function the Python validator uses. They also cover legacy refs
+skipped as rivals or illustrations, dead targets at every strength, and duplicate ids.
+
+Duplicate ids: Lean and `verify.weakest_link` use the last record with an id; `verify.validate`'s
+`depends_on` rule uses the first. One id is duplicated today (`cosmological-constant`, not a
+crosslink, so no effect). Making duplicate ids an error is left to a separate item.
+
+## The derivations
+
+The three files in `atlas/derivations/` hold ten derivations. Each Lean file names what it
+**assumes** (standard calculus that Mathlib would prove), what it **imports** (inputs cited on the
+link) and what it **checks**. An irrational input (ln 2, π, a square root) enters as a number with
+rational bounds, written as a hypothesis.
+
+**Model rules are definitions, not hypotheses.** d1's derivative tables `dV` and `d2V`, d5's
+liquid-drop `crit` (17.8, 0.711) and the valley-of-stability `f`, d3's `a0` and `Ry`, and d7's kB and
+e are written as Lean definitions. Lean checks what follows from them, not the definitions
+themselves: a typo in one would be "proved" correctly. They were checked by hand in Board 0042
+round 1 (d1's tables for n = 1…5, d7's exact SI values). So a Lean check here is **machine-checked
+arithmetic and algebra given reviewed definitions**, not machine-verified physics. Making these
+hypotheses tied to the link's sources is part of next step 1.
+
+| | Checked by Lean | Still assumed or imported |
+|---|---|---|
+| d1 orbits | where V′ = 0, how many such points, and the sign of V″ there: n = 3 and n = 5 (r = 3/L², a maximum) for every L ≠ 0; n = 2 for L > 0; n = 4 for L² ≠ 2 (at L² = 2, V is identically 0); n = 1 at L = 1 only | the derivative tables `dV`, `d2V` (definitions) and the second-derivative test |
+| d2 ground states | the n = 3 radial equation holds pointwise for u = r·e^(−r/2) with energy −1/4 (an ODE identity, not the eigenvalue condition); scaling: n = 3 bounded below, n = 5 has no ground state; n = 4 is a one-line ring identity | e′ = −e/2, e″ = e/4, the integral scalings; **not checked**: u(0) = 0 and that u is normalizable, the numerical eigenvalues in `derived.json`, and that −1/4 is the lowest |
+| d3 atomic scales | the αβ scalings for every value of the constants; three `derived.json` rows to 1e-12 | the Bohr formulas |
+| d5 table end | 137 ≤ 1/α < 138 and the Z_cr bound; the fission test decided for Z = 1…135 in its right-hand form, and that form is exact for an A with f(A) = Z | the Z_cr rule and liquid-drop coefficients (definitions); **not in Lean**: that such an A exists for every Z (true, f is strictly increasing from 0, but not stated), and `table_length_ours` is `min 169 134` on literals, not chained to the other two, so "L = 134" is not one chained proof |
+| d6 star window | 0.233, 0.330, 0.503 and 6.94e-5 | each paper's condition and constant |
+| d7 Landauer | 0.0179 eV | ln 2 between 0.693147 and 0.693148 |
+| d9 hydrogen | the stability rule, 2.01 × ours (0.01466), band 1.48–2.73 | Q, E and their errors |
+| d10 Λ galaxies | 411, 2.17, 189, and the old 57.5 | the bound's form, δ, z, Ω_m |
+| d11 Λ < 0 lifetime | 14.51, 17.53, x ≥ −7.09, x ≥ −53.9 | the Friedmann solution; π between 3.14159 and 3.14160 |
+| us27 arrow of time | not here: it is a simulation run, approved by reproduction (the gate), not by proof | |
+
+Small finding: README d10's old value "125 / 2.17 ≈ 57.5" holds with the unrounded ratio
+0.685/0.315 = 2.1746; 125/2.17 itself is 57.6. The number is right; the displayed divisor is rounded.
+
+## What a machine can approve today, and what it cannot
+
+**Can, without a person:** that the checker implements the weakest-link and question rules the
+proofs describe (the rule is proved; the implementation is cross-checked against the Python
+validator on the real cards and on every cap rule, on every CI run); that a derivation's numbers and
+algebra follow from its declared inputs and definitions (nine of ten here).
+
+**Enforcement is still `python3 -m verify`.** A mis-graded typed record fails Validate; the Lean
+lane reports the same flag but does not block, because its tests check that Lean and Python agree.
+The Lean lane is a second implementation plus proofs about the rule, not the gate.
+
+**Cannot yet:** that an imported input is true or correctly cited (that stays with the sources
+check and the reviewing seats); calculus steps (assumed until Mathlib is added); numerical results
+such as eigenvalue scans and simulations (need verified numerics, or reproduction by the gate);
+and whether a formal statement says what the card means in words.
+
+## Proposed next steps
+
+1. **Bind DERIVED to Lean.** A link labelled DERIVED names its Lean theorem (`lean: D5.z_fis_ours`);
+   the validator requires that the theorem exists, uses only standard axioms, and that each of its
+   hypotheses matches an IMPORTED or ASSUMED source on the link. Then "DERIVED" means "checked by a
+   machine from the listed inputs". CONJECTURE until built. Two things first: a stated format for
+   matching a Lean hypothesis to a source id (or the match is decided by eye), and the model rules
+   above turned into hypotheses that those sources point to.
+2. **Add Mathlib** to prove the calculus hypotheses (d1, d2, d11) and the irrational bounds (ln 2, π).
+3. **Type the six legacy refs** so the weakest-link flags become enforced errors or go away.
+4. **Verified numerics** (interval arithmetic) for results like d2's eigenvalues.
+
+Why core Lean first: it builds in seconds with no large download, and it keeps outside facts
+visible as hypotheses or named definitions, which matches the Atlas's own IMPORTED / ASSUMED /
+DERIVED labels.

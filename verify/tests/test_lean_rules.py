@@ -1,0 +1,241 @@
+"""The Lean rule set (lean/) must agree with verify.weakest_link on the real repository.
+
+Runs only where the Lean checker is built (`cd lean && lake build`); the Lean workflow in CI builds
+it first. Set ATLAS_CHECK to the binary to use another build. With ATLAS_REQUIRE_LEAN=1 (set only
+by the Lean workflow) a missing binary or a missing `lake` is a failure, not a skip, so a green check always means
+the comparison ran.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from verify.export_lean_input import export
+from verify.validate import CARD_CAP, CARD_DEAD, LINK_CAP, STRENGTH, STRENGTH_RANK, dependency_cap, repo_root
+from verify.weakest_link import analyse
+
+ROOT = repo_root()
+BIN = Path(os.environ.get("ATLAS_CHECK", ROOT / "lean" / ".lake" / "build" / "bin" / "atlas-check"))
+
+REQUIRE_LEAN = os.environ.get("ATLAS_REQUIRE_LEAN", "") == "1"
+
+
+def _need(ok: bool, what: str) -> None:
+    if not ok:
+        if REQUIRE_LEAN:
+            pytest.fail(f"{what} (the Lean workflow must not skip the Lean checks)")
+        pytest.skip(what)
+
+
+@pytest.fixture(autouse=True)
+def _need_binary():
+    _need(BIN.exists(), "Lean checker not built (cd lean && lake build)")
+
+
+def _lean(records: list[dict], tmp_path: Path) -> dict:
+    inp = tmp_path / "records.json"
+    inp.write_text(json.dumps(records), encoding="utf-8")
+    run = subprocess.run([str(BIN), str(inp)], capture_output=True, text=True, check=True)
+    return json.loads(run.stdout)
+
+
+@pytest.fixture(scope="module")
+def both(tmp_path_factory):
+    _need(BIN.exists(), "Lean checker not built (cd lean && lake build)")
+    tmp = tmp_path_factory.mktemp("lean")
+    return analyse(ROOT), _lean(export(ROOT), tmp)
+
+
+def test_flags_agree(both):
+    py, lean = both
+    assert lean["flags"] == py["flags"]
+    assert lean["proved_flags_match_report"] is True
+
+
+def test_dead_dependencies_agree(both):
+    py, lean = both
+    assert lean["dead_dependencies"] == py["dead_dependencies"]
+
+
+@pytest.mark.parametrize("key", ["hub_refs_skipped", "cross_axis_refs", "cross_axis_capped", "typed_cards"])
+def test_counters_agree(both, key):
+    py, lean = both
+    assert lean[key] == py[key]
+
+
+def test_question_status_agrees(both):
+    py, lean = both
+    want = {q["id"]: (q["status"], q["answers"]) for q in py["questions"]}
+    got = {q["id"]: (q["status"], q["answers"]) for q in lean["questions"]}
+    assert got == want
+
+
+def test_typed_graph_has_level_certificate(both):
+    _, lean = both
+    assert lean["typed_cycle_free"] is True
+
+
+def _rec(i, kind="crosslink", label="CONJECTURE", **kw):
+    r = {"id": i, "kind": kind, "path": f"atlas/crosslinks/{i}.yaml", "label": label, "refs": [],
+         "rivals": [], "illustrates": [], "rival_role": None, "rival_set": None, "addresses": None}
+    r.update(kw)
+    return r
+
+
+def test_synthetic_cases(tmp_path):
+    recs = [
+        _rec("x.strong", label="ESTABLISHED", depends_on=["x.weak", "c.fail", "l.der"]),
+        _rec("x.weak", label="CONJECTURE"),
+        _rec("c.fail", kind="card", label="FAILED", path="cards/c.json"),
+        _rec("l.der", kind="link", label="DERIVED", path="atlas/links/l.yaml"),
+        _rec("x.legacy", label="MAINSTREAM-HYPOTHESIS", refs=["l.dua", "x.rival"], rivals=["x.rival"]),
+        _rec("x.rival", label="ANALOGY-ONLY"),
+        _rec("l.dua", kind="link", label="DERIVED-UNDER-ASSUMPTION", path="atlas/links/d.yaml"),
+        _rec("x.hub", label="CONJECTURE", rival_role="question", refs=["x.weak", "x.rival"]),
+        _rec("x.cyc1", label="CONJECTURE", depends_on=["x.cyc2"]),
+        _rec("x.cyc2", label="CONJECTURE", depends_on=["x.cyc1"]),
+    ]
+    out = _lean(recs, tmp_path)
+    assert [(f["card"], f["depends_on"]) for f in out["flags"]] == [("x.strong", "x.weak"), ("x.legacy", "l.dua")]
+    assert [f["depends_on"] for f in out["dead_dependencies"]] == ["c.fail"]
+    assert out["cross_axis_refs"] == 1 and out["cross_axis_capped"] == 1 and out["hub_refs_skipped"] == 2
+    assert out["typed_cycle_free"] is False
+
+
+# Every target kind and label the cap rule knows, plus an unknown label and no label.
+TARGETS = (
+    [("crosslink", lab) for lab in STRENGTH] + [("attempt", lab) for lab in STRENGTH]
+    + [("link", lab) for lab in sorted(LINK_CAP) + ["DERIVED", "IMPORTED"]]
+    + [("card", lab) for lab in sorted(CARD_CAP) + sorted(CARD_DEAD)
+       + ["REPRODUCED", "DIFFERS", "ROBUST", "KNOWN-MECHANISM", "NOVEL-CANDIDATE"]]
+    + [("question", "ESTABLISHED"), ("crosslink", "NOT-A-LABEL"), ("link", None), ("card", None)]
+)
+_PATH = {"crosslink": "atlas/crosslinks/{}.yaml", "attempt": "atlas/attempts/{}.yaml",
+         "link": "atlas/links/{}.yaml", "card": "cards/{}.json", "question": "atlas/questions/{}.yaml"}
+
+
+def _expected(cases):
+    """What verify.validate.dependency_cap and the weakest-link rule say for (dependent, target) pairs."""
+    flags, dead, uncapped, capped = [], [], 0, 0
+    for dep_id, dep_label, t_id, t_kind, t_label in cases:
+        mode, cap = dependency_cap(t_kind, t_label)
+        if mode == "none":
+            uncapped += 1
+        elif mode == "dead":
+            dead.append((dep_id, t_id))
+        else:
+            if t_kind not in ("crosslink", "attempt"):
+                capped += 1
+            if STRENGTH_RANK[dep_label] > STRENGTH_RANK[cap]:
+                flags.append((dep_id, t_id))
+    return flags, dead, uncapped, capped
+
+
+@pytest.mark.parametrize("typed", [True, False], ids=["typed-depends_on", "legacy-refs"])
+def test_every_cap_rule_agrees_with_dependency_cap(tmp_path, typed):
+    """Every target kind x label x dependent strength, compared with verify.validate.dependency_cap
+    (the function verify.weakest_link and python3 -m verify use), flags and dead lists edge by edge."""
+    recs, cases = [], []
+    for n, (t_kind, t_label) in enumerate(TARGETS):
+        t_id = f"t{n}.{t_kind}"
+        recs.append(_rec(t_id, kind=t_kind, label=t_label, path=_PATH[t_kind].format(t_id)))
+    for (n, (t_kind, t_label)), dep_label in itertools.product(enumerate(TARGETS), STRENGTH):
+        t_id, dep_id = f"t{n}.{t_kind}", f"x.{n}.{dep_label.lower()}"
+        dep = {"depends_on": [t_id]} if typed else {"refs": [t_id]}
+        recs.append(_rec(dep_id, label=dep_label, **dep))
+        cases.append((dep_id, dep_label, t_id, t_kind, t_label))
+    want_flags, want_dead, uncapped, capped = _expected(cases)
+    out = _lean(recs, tmp_path)
+    got_flags = [(f["card"], f["depends_on"]) for f in out["flags"]]
+    # the crosslink targets themselves have no deps; only the x.* dependents can be flagged
+    assert got_flags == want_flags
+    assert [(f["card"], f["depends_on"]) for f in out["dead_dependencies"]] == want_dead
+    assert (out["cross_axis_refs"], out["cross_axis_capped"]) == (uncapped, capped)
+    assert out["proved_flags_match_report"] is True
+    assert want_flags and want_dead and uncapped and capped  # the table really exercises every mode
+
+
+def test_legacy_refs_skip_rivals_and_illustrations(tmp_path):
+    """A legacy ref also listed under rivals or illustrates is not a dependency (selectedDeps)."""
+    recs = [
+        _rec("x.weak", label="ANALOGY-ONLY"),
+        _rec("x.ill", label="ESTABLISHED", refs=["x.weak"], illustrates=["x.weak"]),
+        _rec("x.riv", label="ESTABLISHED", refs=["x.weak"], rivals=["x.weak"]),
+        _rec("x.plain", label="ESTABLISHED", refs=["x.weak"]),
+    ]
+    out = _lean(recs, tmp_path)
+    assert [(f["card"], f["depends_on"]) for f in out["flags"]] == [("x.plain", "x.weak")]
+
+
+def test_dead_target_is_reported_not_flagged(tmp_path):
+    """A FAILED card under a typed claim is a dead dependency and never a flag, at every strength."""
+    recs = [_rec("c.fail", kind="card", label="FAILED", path="cards/c.json")]
+    recs += [_rec(f"x.{s.lower()}", label=s, depends_on=["c.fail"]) for s in STRENGTH]
+    out = _lean(recs, tmp_path)
+    assert out["flags"] == []
+    assert [f["card"] for f in out["dead_dependencies"]] == [f"x.{s.lower()}" for s in STRENGTH]
+
+
+def test_duplicate_id_last_record_wins(tmp_path):
+    """Two records with one id: the last one is used, as Python's {id: doc} keeps the last."""
+    recs = [
+        _rec("x.dup", label="ESTABLISHED"),
+        _rec("x.dup", label="ANALOGY-ONLY"),
+        _rec("x.top", label="CONJECTURE", depends_on=["x.dup"]),
+    ]
+    out = _lean(recs, tmp_path)
+    assert [(f["card"], f["depends_on"]) for f in out["flags"]] == [("x.top", "x.dup")]
+
+
+LEAN_SOURCES = [f for f in (ROOT / "lean").rglob("*.lean") if ".lake" not in f.parts]
+BANNED = re.compile(r"\b(sorry|admit|axiom|unsafe|opaque|partial|native_decide|implemented_by|extern)\b|\+native")
+
+
+def _strip_comments(text: str) -> str:
+    """Code only: drops block and doc comments (not nested here), line comments and string literals
+    (Audit.lean names the banned words in its messages)."""
+    text = re.sub(r"/-.*?-/", " ", text, flags=re.S)
+    text = re.sub(r"--[^\n]*", " ", text)
+    return re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', text)
+
+
+@pytest.mark.parametrize("path", LEAN_SOURCES, ids=lambda p: str(p.relative_to(ROOT / "lean")))
+def test_no_escape_hatch_in_rules(path):
+    """No `sorry`, `admit`, `axiom`, `unsafe`, `opaque`, `partial`, `native_decide`, `+native`,
+    `implemented_by` or `extern` in any Lean source, at any position, outside comments. The build
+    (warningAsError) and the generated audit catch these too; this is a third, independent guard."""
+    code = _strip_comments(path.read_text(encoding="utf-8"))
+    hits = sorted({m.group(0) for m in BANNED.finditer(code)})
+    assert not hits, f"{path}: {hits}"
+
+
+def test_lake_turns_warnings_into_errors():
+    """A `sorry` is only a warning in Lean; the lakefile makes every warning fail the build."""
+    lakefile = (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8")
+    assert lakefile.count("leanOptions = { warningAsError = true }") == 2
+
+
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def test_audit_covers_every_declaration():
+    """Audit.lean walks every declaration of every AtlasRules module (no hand list) and fails on any
+    axiom beyond the standard three, any declared axiom, unsafe, opaque, partial, implemented_by or
+    extern. It must run, pass, and have audited at least every `theorem` the sources declare."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    run = subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    m = re.search(r"audit ok: (\d+) declarations, (\d+) theorems, axioms within \[(.*?)\]", run.stdout)
+    assert m, run.stdout
+    assert set(x.strip() for x in m.group(3).split(",")) == STANDARD_AXIOMS
+    declared = sum(len(re.findall(r"^\s*(?:private\s+)?theorem\s", _strip_comments(f.read_text(encoding="utf-8")), re.M))
+                   for f in LEAN_SOURCES if f.parts[-1] not in ("Main.lean", "Audit.lean"))
+    assert int(m.group(2)) >= declared > 0
