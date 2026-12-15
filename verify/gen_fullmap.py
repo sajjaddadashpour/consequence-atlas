@@ -26,7 +26,9 @@ from. Each edge has a class:
                 in this class.
     evidential  a test record bears on a claim (tests.related,
                 programs.related -> test, register our_tests)
-    thematic    related / nearest / same-topic / pattern / analogy
+    thematic    related / nearest / same-topic / pattern / analogy, and
+                attempts.explains (an attempt points at the stage, dial or
+                atlas link it offers to explain; not a causal claim)
     provenance  a card was derived from a parent card
 
 Holes are part of the map: orphan nodes, thin fields and empty field pairs
@@ -331,6 +333,12 @@ def build_fullmap(root: Path) -> dict:
                        label=b.nodes[ref].get("verdict"))
             else:
                 b.edge(d["id"], ref, "program-related", "thematic", path, "related", label=d.get("label"))
+    for kind in ("program", "test", "idea"):
+        for path, d in attempts[kind]:
+            for item in d.get("explains") or []:
+                if isinstance(item, dict) and item.get("target"):
+                    b.edge(d["id"], item["target"], "attempt-explains", "thematic", path, "explains",
+                           label=d.get("label"), note=f"basis: {item.get('basis')}")
     for path, d in attempts["test"]:
         for ref in d.get("related") or []:
             b.edge(d["id"], ref, "test-bears-on", "evidential", path, "related", label=d.get("verdict"))
@@ -501,7 +509,7 @@ def _finish(b: _Builder, root: Path) -> dict:
             "constraint": "A limits B without producing it: a crosslink typed link_type: constrains, or a dial window/condition on an atlas link. A limit rules outcomes out; it does not cause one.",
             "mathematical": "B follows from A as a mathematical consequence (link_type entails), or A and B share the same equations or universality class (link_type same-mathematics). Only those two link types land here. An untyped crosslink, even with support: mathematics, stays thematic (or causal if claim: cause). Analogy support stays thematic.",
             "evidential": "A test record bears on a claim (tests.related, programs.related to a test, register.csv our_tests). The edge label is the test verdict.",
-            "thematic": "Related, nearest, same rival set, shared meaning, co-occurrence, pattern claim or analogy. Not a causal claim.",
+            "thematic": "Related, nearest, same rival set, shared meaning, co-occurrence, pattern claim, analogy, or an attempt pointing at the stage, dial or atlas link it offers to explain (attempts.explains). Not a causal claim.",
             "field hubs": "A crosslink's two ends are free-text patterns tagged with a field. The map draws a.field -> crosslink -> b.field through one hub node per field, with the crosslink's own class. A hub is not a claim; it only says which field each end sits in.",
             "provenance": "A card was derived from a parent card.",
         },

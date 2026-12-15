@@ -8,3 +8,11 @@ sources:
 - derive.d7
 status: active
 notes: Each erased record bit costs at least k_B T ln 2 = 0.018 eV at 300 K. Always PASS; a cost, not a gate.
+plain:
+  summary: Erasing a bit of memory always costs a minimum amount of energy; this is a cost on records, not a gate.
+  says: This link joins 'laws that predict' to 'records and memory'. Wiping one bit of a record costs at least a fixed small amount of energy, about 0.018 eV at room temperature. It never blocks the step; it says what records cost.
+  evidence: Landauer's 1961 principle, plus our own check of the number (derive.d7).
+  result: Always passes. It adds a cost, not a condition.
+  would_change_mind: A way to erase information with less energy than this bound, which no accepted experiment has shown.
+  why_matters: It ties records and memory to energy and heat, which matters for life and minds further down the chain.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

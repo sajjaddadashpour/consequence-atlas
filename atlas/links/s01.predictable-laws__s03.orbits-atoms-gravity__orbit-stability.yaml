@@ -7,3 +7,11 @@ sources:
 - derive.d1
 status: active
 notes: 'PASS n = 3 (circular orbit at a minimum of the effective potential). FAIL n = 4 (no extremum), n = 5 (only a maximum, at r = 3 test units), n = 1 (no sideways direction). WEAK n = 2 (log potential orbits stable, but see gravity link). PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits FAILs in the same stage.'
+plain:
+  summary: A planet can circle a star in a stable orbit only in 3 space dimensions; in 1, 4 or 5 the orbit is lost.
+  says: This link checks whether a body can circle another and stay there if nudged. In 3 space dimensions the circular orbit sits in a dip of energy, so small nudges die away. In 4 there is no such dip, in 5 there is only a peak, and in 1 there is no sideways direction to orbit in.
+  evidence: Our own calculation (derive.d1) using the standard effective-potential method. 2 dimensions gives stable orbits, but see the gravity link.
+  result: Passes in 3, fails in 1, 4 and 5, weak in 2. It never decides a verdict alone, because the gravity-and-orbits link already fails at every value other than 3.
+  would_change_mind: An error in the calculation or a missing force that stabilises orbits in other dimensions.
+  why_matters: Stable orbits are what give planets steady climates later in the chain.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

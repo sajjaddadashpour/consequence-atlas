@@ -67,3 +67,31 @@ def test_test_record_needs_lock_and_locked_verdict(tmp_path: Path):
 def test_open_is_not_a_test_verdict(tmp_path: Path):
     text = BASE.replace("kind: program", "kind: hypothesis")
     assert _write(tmp_path, text)
+
+
+def _write_with_spine(tmp_path: Path, text: str) -> list[str]:
+    (tmp_path / "dials").mkdir()
+    (tmp_path / "dials" / "alpha.yaml").write_text(
+        "id: alpha\nname: Fine-structure constant\nsymbol: a\nunits: dimensionless\nours: 0.0073\n"
+        "range: [1.0e-06, 1.0]\nscale: log\nsources: []\n",
+        encoding="utf-8",
+    )
+    return _write(tmp_path, text)
+
+
+EXPLAINS = "explains:\n- target: {t}\n  how: Ties the coupling to one unified value.\n  basis: guess\n"
+
+
+def test_explains_a_dial_is_valid(tmp_path: Path):
+    issues = _write_with_spine(tmp_path, BASE + EXPLAINS.format(t="alpha"))
+    assert not any("explains" in m for m in issues), issues
+
+
+def test_explains_target_must_be_on_the_spine(tmp_path: Path):
+    issues = _write_with_spine(tmp_path, BASE + EXPLAINS.format(t="a.prog.other"))
+    assert any("not a stage, dial or atlas link id" in m for m in issues)
+
+
+def test_explains_needs_a_basis(tmp_path: Path):
+    text = BASE + "explains:\n- target: alpha\n  how: Ties the coupling to one unified value.\n"
+    assert _write_with_spine(tmp_path, text)

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://consequence-atlas.org/schema/v0/attempt.schema.json",
   "title": "Atlas attempt record",
-  "description": "One attempt at (part of) a theory of everything, in atlas/attempts/<group>/<slug>.yaml. kind=test-record: a locked test we ran (verdict copied as locked, never relabelled). kind=program: an outside research program or hypothesis from the literature. kind=hypothesis: a proposal we hold but have not run. Killed attempts are kept and shown as killed. label is the evidence grade of the attempt's own claim (one of the four cross labels; there is no CONTESTED label: contested goes in status). Rival sets are NOT expressed here: they are crosslink cards (rival_set / rival_role / rivals / relation, checked by _rival_set_rules) whose a.refs/b.refs point at attempt ids. verify/validate.py adds: cited source ids must exist; status=contested needs a rival-set crosslink pointing at the attempt; a test-record needs test.lock and verdict_as_locked; OPEN is not allowed on test-records or hypotheses; fringe entries cannot be ESTABLISHED or MAINSTREAM-HYPOTHESIS.",
+  "description": "One attempt at (part of) a theory of everything, in atlas/attempts/<group>/<slug>.yaml. kind=test-record: a locked test we ran (verdict copied as locked, never relabelled). kind=program: an outside research program or hypothesis from the literature. kind=hypothesis: a proposal we hold but have not run. Killed attempts are kept and shown as killed. label is the evidence grade of the attempt's own claim (one of the four cross labels; there is no CONTESTED label: contested goes in status). Rival sets are NOT expressed here: they are crosslink cards (rival_set / rival_role / rivals / relation, checked by _rival_set_rules) whose a.refs/b.refs point at attempt ids. verify/validate.py adds: cited source ids must exist; status=contested needs a rival-set crosslink pointing at the attempt; a test-record needs test.lock and verdict_as_locked; OPEN is not allowed on test-records or hypotheses; fringe entries cannot be ESTABLISHED or MAINSTREAM-HYPOTHESIS. explains: optional pointers to the stages, dials and atlas links the attempt offers to explain (each marked in-record or guess); checked by verify/validate.py and drawn in the full map as attempt-explains (thematic).",
   "type": "object",
   "required": [
     "id",
@@ -193,6 +193,39 @@
         "type": "string"
       },
       "description": "Ids on other unmerged branches (not checked)."
+    },
+    "explains": {
+      "type": "array",
+      "description": "Where this attempt touches the causal spine: the stages (s*), dials and atlas links (l.*) whose value or existence it offers to explain, or that it would fix. This is a pointer for the map, not a claim that the attempt succeeds: the attempt's own label and verdict still say how well it is supported. verify/validate.py checks that each target is a stage, dial or atlas link id.",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "how",
+          "basis"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{2,90}$",
+            "description": "A stage id (s00.rules), a dial id (alpha) or an atlas link id (l.s05.hydrogen-stable)."
+          },
+          "how": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 300,
+            "description": "One plain sentence: what the attempt says about this target."
+          },
+          "basis": {
+            "enum": [
+              "in-record",
+              "guess"
+            ],
+            "description": "in-record: the attempt's own statement, changes_if or notes in this repo already says it. guess: added from general knowledge of the program and not yet checked against a source; a reviewer should confirm or drop it."
+          }
+        }
+      }
     },
     "sources": {
       "type": "array",

@@ -299,6 +299,12 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
         if isinstance(doc.document, dict) and isinstance(doc.document.get("id"), str)
     } | known_ids
     attempts = [doc for doc in documents if doc.kind == "attempt"]
+    link_ids = {
+        doc.document["id"]
+        for doc in documents
+        if doc.kind == "link" and isinstance(doc.document.get("id"), str)
+    }
+    spine_ids = stage_ids | dial_ids | link_ids
     in_rival_set: set[str] = set()
     for doc in documents:
         if doc.kind == "crosslink" and isinstance(doc.document.get("rival_set"), str):
@@ -313,7 +319,7 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
             if aid in seen_attempts:
                 issues.append(Issue(doc.path, f"attempt id {aid!r} also used by {seen_attempts[aid]}"))
             seen_attempts[aid] = doc.path
-        a_issues, a_warnings = _attempt_rules(doc, source_ids, known_atlas_ids, in_rival_set)
+        a_issues, a_warnings = _attempt_rules(doc, source_ids, known_atlas_ids, in_rival_set, spine_ids)
         issues.extend(a_issues)
         warnings.extend(a_warnings)
     return issues, warnings
@@ -710,7 +716,11 @@ def _source_identifier_rules(doc: LoadedDocument) -> tuple[list[Issue], list[Iss
 
 
 def _attempt_rules(
-    doc: LoadedDocument, source_ids: set[str], known_ids: set[str], in_rival_set: set[str]
+    doc: LoadedDocument,
+    source_ids: set[str],
+    known_ids: set[str],
+    in_rival_set: set[str],
+    spine_ids: set[str] | None = None,
 ) -> tuple[list[Issue], list[Issue]]:
     """Rules for atlas/attempts/ that a schema cannot express.
 
@@ -720,7 +730,8 @@ def _attempt_rules(
       must be pointed at (a.refs or b.refs) by a crosslink that sits in a rival_set;
     - a test-record needs test.lock and verdict_as_locked (the locked wording, never relabelled);
     - fringe entries cannot be graded above CONJECTURE;
-    - related ids that are not in this tree are warnings (they may live on another branch).
+    - related ids that are not in this tree are warnings (they may live on another branch);
+    - each explains.target must be a stage, dial or atlas link id (the causal spine), named once.
     """
     data = doc.document
     who = data.get("id") if isinstance(data.get("id"), str) else doc.path
@@ -748,6 +759,18 @@ def _attempt_rules(
     for ref in data.get("related") or []:
         if isinstance(ref, str) and ref not in known_ids:
             warnings.append(Issue(doc.path, f"attempt {who!r} relates to {ref!r}, which is not in this tree"))
+    seen_targets: set[str] = set()
+    for item in data.get("explains") or []:
+        target = item.get("target") if isinstance(item, dict) else None
+        if not isinstance(target, str):
+            continue
+        if spine_ids is not None and target not in spine_ids:
+            issues.append(
+                Issue(doc.path, f"attempt {who!r} explains {target!r}, which is not a stage, dial or atlas link id")
+            )
+        if target in seen_targets:
+            issues.append(Issue(doc.path, f"attempt {who!r} names explains target {target!r} twice"))
+        seen_targets.add(target)
     return issues, warnings
 
 
