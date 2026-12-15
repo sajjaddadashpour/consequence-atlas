@@ -222,7 +222,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.idea.menu-46 | Test menu 46: Program steers sensor in real systems | CONJECTURE | active | PENDING |
 | a.idea.menu-47 | Test menu 47: Inner relativity of the three layers (Sajjad, 2026-11-18): for each pa | CONJECTURE | active | PENDING |
 
-## programs (275)
+## programs (285)
 
 | id | title | label | status | verdict |
 |---|---|---|---|---|
@@ -233,6 +233,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.aest | Aether-scalar-tensor (Skordis–Złośnik) | CONJECTURE | active | OPEN |
 | a.prog.aether | Luminiferous aether | CONJECTURE | active | KILLED |
 | a.prog.affleck-dine | Affleck–Dine baryogenesis | CONJECTURE | active | OPEN |
+| a.prog.agravity | Agravity (Salvio–Strumia) | CONJECTURE | active | OPEN |
 | a.prog.alpha-dipole | Spatial α dipole (Webb et al.) | CONJECTURE | contested | OPEN |
 | a.prog.amplituhedron | Amplituhedron / positive geometry | CONJECTURE | active | OPEN |
 | a.prog.analog-gravity | Analogue / emergent gravity (condensed-matter) | ANALOGY-ONLY | active | OPEN |
@@ -305,6 +306,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.entropic-gravity | Verlinde entropic gravity | CONJECTURE | active | OPEN |
 | a.prog.er-epr | ER = EPR | CONJECTURE | active | NOT-TESTABLE-YET |
 | a.prog.eternal-inflation | Eternal inflation / multiverse | CONJECTURE | active | NOT-TESTABLE-YET |
+| a.prog.euclidean-qg | Euclidean quantum gravity (Gibbons–Hawking) | CONJECTURE | active | OPEN |
 | a.prog.ewbg | Electroweak baryogenesis | CONJECTURE | active | OPEN |
 | a.prog.f-r | f(R) gravity | CONJECTURE | active | OPEN |
 | a.prog.f-theory-gut | F-theory GUTs | CONJECTURE | active | OPEN |
@@ -320,7 +322,9 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.gft | Group field theory | CONJECTURE | active | OPEN |
 | a.prog.gie-test | Gravitationally induced entanglement test (Bose–Marletto–Vedral) | MAINSTREAM-HYPOTHESIS | active | NOT-TESTABLE-YET |
 | a.prog.gravastar | Gravastars | CONJECTURE | active | OPEN |
+| a.prog.graviweak | Graviweak unification (Nesti–Percacci) | CONJECTURE | active | OPEN |
 | a.prog.grw | GRW spontaneous localization | CONJECTURE | active | OPEN |
+| a.prog.gunaydin-gursey | Octonionic quark structure (Günaydin–Gürsey) | CONJECTURE | active | OPEN |
 | a.prog.gut-baryogenesis | GUT baryogenesis | CONJECTURE | active | OPEN |
 | a.prog.hartle-hawking | Hartle–Hawking no-boundary proposal | CONJECTURE | active | NOT-TESTABLE-YET |
 | a.prog.hawking-loss | Information loss (Hawking 1976) | CONJECTURE | active | OPEN |
@@ -335,6 +339,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.hilbert-polya | Hilbert–Pólya conjecture | CONJECTURE | active | OPEN |
 | a.prog.holographic-de | Holographic dark energy | CONJECTURE | active | OPEN |
 | a.prog.holographic-principle | Holographic principle | MAINSTREAM-HYPOTHESIS | active | OPEN |
+| a.prog.holographic-spacetime | Holographic space-time (Banks–Fischler) | CONJECTURE | active | OPEN |
 | a.prog.horava | Hořava–Lifshitz gravity | CONJECTURE | active | OPEN |
 | a.prog.horndeski | Horndeski / Galileon scalar-tensor | CONJECTURE | active | OPEN |
 | a.prog.hot-dm | Hot (light-neutrino) dark matter | CONJECTURE | active | KILLED |
@@ -383,6 +388,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.monopoles | GUT magnetic monopoles | MAINSTREAM-HYPOTHESIS | active | NOT-TESTABLE-YET |
 | a.prog.mssm | Weak-scale supersymmetry (MSSM) | CONJECTURE | active | OPEN |
 | a.prog.muh | Mathematical universe hypothesis | CONJECTURE | active | NOT-TESTABLE-YET |
+| a.prog.multifractional | Multifractional spacetimes (Calcagni) | CONJECTURE | active | OPEN |
 | a.prog.muon-g2 | Muon g−2 anomaly | MAINSTREAM-HYPOTHESIS | contested | OPEN |
 | a.prog.natural-inflation | Natural inflation | CONJECTURE | active | OPEN |
 | a.prog.ncg-sm | Noncommutative geometry / spectral action | CONJECTURE | active | OPEN |
@@ -418,6 +424,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.qm-reconstruction | Operational reconstructions of quantum theory | MAINSTREAM-HYPOTHESIS | active | SURVIVED |
 | a.prog.qssc | Quasi-steady-state cosmology | CONJECTURE | active | KILLED |
 | a.prog.quadratic-gravity | Quadratic (Stelle) gravity | CONJECTURE | active | OPEN |
+| a.prog.quantum-causal-histories | Quantum causal histories (Markopoulou) | CONJECTURE | active | OPEN |
 | a.prog.quantum-darwinism | Quantum Darwinism | MAINSTREAM-HYPOTHESIS | active | OPEN |
 | a.prog.quantum-graphity | Quantum graphity | CONJECTURE | active | OPEN |
 | a.prog.quark-nuggets | Strange quark nuggets | CONJECTURE | active | OPEN |
@@ -430,6 +437,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.remnants | BH remnants | CONJECTURE | active | OPEN |
 | a.prog.retrocausality | Retrocausal quantum mechanics | CONJECTURE | active | NOT-TESTABLE-YET |
 | a.prog.rs | Warped extra dimension (Randall–Sundrum) | CONJECTURE | active | OPEN |
+| a.prog.s-matrix-bootstrap | S-matrix bootstrap (nuclear democracy) | CONJECTURE | active | KILLED |
 | a.prog.sakharov | Sakharov conditions | ESTABLISHED | active | SURVIVED |
 | a.prog.scale-relativity | Scale relativity (Nottale) | CONJECTURE | active | OPEN |
 | a.prog.schmidhuber | Schmidhuber computable universes | CONJECTURE | active | NOT-TESTABLE-YET |
@@ -461,6 +469,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.string-theory | String theory / M-theory | CONJECTURE | active | OPEN |
 | a.prog.strominger-vafa | Strominger–Vafa microstate counting | MAINSTREAM-HYPOTHESIS | active | SURVIVED |
 | a.prog.su5 | Minimal SU(5) GUT (Georgi–Glashow) | CONJECTURE | active | KILLED |
+| a.prog.sugra-11d | Eleven-dimensional supergravity (Kaluza–Klein unification) | CONJECTURE | active | KILLED |
 | a.prog.superdeterminism | Superdeterminism | CONJECTURE | active | OPEN |
 | a.prog.superfluid-dm | Superfluid dark matter | CONJECTURE | active | OPEN |
 | a.prog.superfluid-vacuum | Superfluid vacuum theory | CONJECTURE | active | NOT-TESTABLE-YET |
@@ -469,6 +478,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.swampland | Swampland conjectures | CONJECTURE | active | OPEN |
 | a.prog.technicolor | Technicolor | CONJECTURE | active | KILLED |
 | a.prog.teleparallel | Teleparallel / f(T) gravity | CONJECTURE | active | OPEN |
+| a.prog.tensor-models | Random tensor models | CONJECTURE | active | OPEN |
 | a.prog.tensor-network-spacetime | Tensor-network spacetime (MERA holography) | CONJECTURE | active | OPEN |
 | a.prog.teves | TeVeS (Bekenstein) | CONJECTURE | active | KILLED |
 | a.prog.tgd | Topological geometrodynamics (TGD) | CONJECTURE | active | NOT-TESTABLE-YET |

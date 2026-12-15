@@ -1,0 +1,49 @@
+id: x.attempt.sugra-11d
+a:
+  field: physics
+  pattern: "Open question x.attempt.unified-theory-question: What is the single unified theory of everything?"
+  refs:
+  - x.attempt.unified-theory-question
+b:
+  field: physics
+  pattern: "Rival: Eleven-dimensional supergravity (Kaluza–Klein unification). The unique supergravity in 11 dimensions was hoped to give all forces by Kaluza–Klein reduction on a 7-dimensional internal space; smooth compactifications give no chiral fermions (Witten 1981). It survives as the low-energy limit of M-theory."
+  refs:
+  - a.prog.sugra-11d
+connection: "Rival answer to x.attempt.unified-theory-question. The unique supergravity in 11 dimensions was hoped to give all forces by Kaluza–Klein reduction on a 7-dimensional internal space; smooth compactifications give no chiral fermions (Witten 1981). It survives as the low-energy limit of M-theory. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.unified-theory-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.sugra-11d holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED)."
+sources:
+- reg.sugra-11d
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-15 (Claude, first draft; field owner to check). Literature verdict: KILLED."
+relation: exclusive
+rival_set: q.physics.unified-theory
+rival_role: rival
+rivals:
+- x.attempt.unified-theory-question
+- x.attempt.discrete-computational-universe
+- x.attempt.e8-lisi
+- x.attempt.geometric-unity
+- x.attempt.heim
+- x.attempt.cfs
+- x.attempt.heisenberg-spinor
+- x.attempt.tgd
+- x.attempt.process-physics
+- x.attempt.scale-relativity
+- x.attempt.octonions
+- x.attempt.helon
+- x.attempt.s-matrix-bootstrap
+- x.attempt.sugra-11d
+- x.attempt.graviweak
+- x.attempt.unified-theory-other
+plain:
+  summary: "Eleven-dimensional supergravity was hoped to unify all forces; it could not give the handedness of real particles."
+  says: "The largest consistent supergravity lives in eleven dimensions. Curling seven of them up was meant to produce all the forces we see in four."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, the paper by Cremmer, Julia and Scherk, plus Witten's paper for the killing result, and the verdict is the state of the published literature as of the sweep of 2026-12-15."
+  result: "Killed as a realistic unification: smooth ways of curling up the extra dimensions give no left-right asymmetric particles, which the real world has. The theory itself survives as the low-energy limit of M-theory."
+  would_change_mind: "Only a repeated result that overturns the evidence which killed it would reopen it, and even then only as an open question, not as an accepted theory."
+  why_matters: "It sits on the main line from Kaluza-Klein to M-theory, and shows how a single mathematical obstacle can end an approach."
+  written_by: "Claude (first draft, 2026-12-15; field owner to check)"

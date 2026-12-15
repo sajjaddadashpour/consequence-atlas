@@ -1,0 +1,29 @@
+id: a.prog.s-matrix-bootstrap
+kind: program
+title: "S-matrix bootstrap (nuclear democracy)"
+statement: "No hadron is elementary: every strongly interacting particle is a bound state of the others, and the S-matrix is fixed by self-consistency alone (Chew, 1960s); superseded by quarks and QCD after deep inelastic scattering, though bootstrap methods returned as tools."
+field: physics
+area: unification
+origin:
+  type: outside-program
+  by: "Chew & Frautschi 1961"
+  ref: "doi:10.1103/PhysRevLett.7.394"
+label: CONJECTURE
+status: active
+verdict: KILLED
+related:
+- x.attempt.unified-theory-question
+- x.attempt.s-matrix-bootstrap
+sources:
+- reg.s-matrix-bootstrap
+changes_if: "A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED)."
+proposed_by: "Claude (systematic sweep 2026-12-15; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Chew & Frautschi 1961 (doi:10.1103/PhysRevLett.7.394). GUESS: placed in the TOE set as a theory of all strong interactions that claimed to need no elementary constituents. The modern conformal and S-matrix bootstrap is a method that does not carry the 1960s claim."
+lineage:
+- type: "killed-by"
+  basis: "standard"
+  experiment: "Deep inelastic electron-proton scattering at SLAC (1968-69) shows point-like constituents inside the proton"
+  evidence_kind: "experiment"
+  sources:
+  - reg.killer.bloom1969-dis
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). Bloom et al. report the scaling data; it does not name the bootstrap, so the edge is standard, not cited."
