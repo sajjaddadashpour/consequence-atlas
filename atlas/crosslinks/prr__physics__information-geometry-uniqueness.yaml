@@ -21,3 +21,17 @@ proposed_by: mathematician
 notes: "Forge H9 (lock 14e7826, outputs 3b8fd8d): verdict KILLED (quantum uniqueness), recorded as already decided by theorem before the run; code/h9_petz.py is an illustration and reproduced byte for byte on the box. Classical uniqueness: REDUCES-TO-KNOWN (Cencov). Pure states: REDUCES-TO-KNOWN only with IMPORTED unitary invariance. Label CONJECTURE because the PRR side is not defined; status contested because the claim as stated is killed for mixed states. Petz 1996 checked on Crossref (title, journal, volume 244, pages 81-96); the operator-monotone characterization is taken from the lock (Crossref has no abstract). Cencov's monograph: Crossref lists the AMS 2000 reprint of the 1982 translation. Files: docs/forge/2026-11-23-math-h6-h11/ (H9-LOCK.md, code/h9_petz.py, out/h9_result.json)."
 evidence_rung: 0
 model_exists: false
+plain:
+  summary: A PRR claim that the geometry of two-outcome states is unique fails for mixed quantum states;
+    it holds only in special cases.
+  says: Distances between probability distributions have a unique natural geometry, the Fisher metric
+    (Čencov; Campbell, 1986). For mixed quantum states there is a whole family of valid geometries (Petz,
+    1996). An atlas computation showed several of them really differ on mixed qubit states. For pure quantum
+    states uniqueness needs an extra symmetry assumption that PRR does not supply.
+  evidence: Theorems of Čencov, Campbell (1986) and Petz (1996), and a locked atlas computation (H9).
+  result: The uniqueness claim is KILLED for mixed quantum states; in the classical case it reduces to
+    a known result.
+  would_change_mind: The quantum result is fixed by theorem. The record changes only if PRR states which
+    kind of states its readings are and which symmetry it assumes; the matching theorem then decides.
+  why_matters: It keeps any claim that PRR fixes a unique geometry within the cases where it is true.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

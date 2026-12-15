@@ -22,3 +22,19 @@ proposed_by: mathematician
 notes: "Forge verdicts under H3-LOCK section 6: R1 KILLED (n=10^5 seeds d_s 2.147, 2.294, 2.476), R2 KILLED (2.680, 2.540, 2.581), PRR-level NOT-TESTABLE-YET. At n=10^4, R2 seeds 2 and 3 were SATURATED. The runner prints 'RULE R3: KILLED -- NO-WINDOW in 3/3 seeds'; R3 is the imported-dimension control, so the atlas reports it as NO-WINDOW and draws no PRR conclusion from it (consistent with Eichhorn and Mizera 2014, which the lock cites for nonlocal causal-set links). Files: docs/forge/2026-11-23-math-h1-h3/ (H3-LOCK.md, code/h3_run.py, out/h3_output.txt). REPORT.md calls this item H4. The forge verdict words are recorded here, not as atlas labels. H11 (H11-LOCK section 4, scored at n = 10^5): R4a seeds d_s 3.924, 3.239, 3.971 (seed 2 and halves out of band); R4b seeds 3.489, 4.485, NO-WINDOW (mean of the two OK seeds 3.987); at n = 10^4, R4a one SATURATED and two NO-WINDOW, R4b three NO-WINDOW; R5a and R5b NO-WINDOW in all 12 runs. Instruments reproduced the H3 values bit for bit. Physicist's prediction recorded at lock was all four KILLED with d_s below 3.7 (R4 about 2.9, R5 about 3.2); for R4 that was wrong, since both R4 rules landed in band on the mean. Three noisy points (R2, R4, R5) are not evidence of a trend with simplex dimension; no such trend is claimed here. Files: docs/forge/2026-11-23-math-h6-h11/ (H11-LOCK.md, code/h11_run.py, code/h3_run.py byte-identical to 218a3a9, out/h11_output.txt). Only the H11 smoke test was rerun on the box. Rung 0: no claim about a real system."
 evidence_rung: 0
 model_exists: false
+plain:
+  summary: 'Open: simple rules for growing space from +/− pairs were tested to see if they give four dimensions.
+    The first two did not.'
+  says: One test of whether a network looks four-dimensional is to watch a random walk on it; in causal
+    dynamical triangulations it comes out near 4. PRR does not yet fix how its pairs connect, so the atlas
+    tested named growth rules. Two rules that put no dimension in by hand gave about 2.3 and 2.6, outside
+    the target range of 3.7 to 4.3.
+  evidence: Locked atlas runs by the Mathematician seat (H3 and H11), checked against grids of known dimension,
+    and Ambjørn, Jurkiewicz and Loll (2005).
+  result: The two rules were KILLED. For PRR itself the question is NOT-TESTABLE-YET, because PRR has
+    no locality rule yet. Both rules make flat (planar) networks by design, which limits what their failure
+    means.
+  would_change_mind: A named PRR rule, with no dimension put in by hand, landing inside 3.7 to 4.3 on
+    all seeds at its largest locked size would become a positive result.
+  why_matters: It asks whether PRR could explain why space has the dimensions it does.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

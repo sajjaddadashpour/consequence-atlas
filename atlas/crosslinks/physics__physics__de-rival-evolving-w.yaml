@@ -42,3 +42,16 @@ strains:
   effect: mixed
   size: "Sign depends on the supernova sample. Change in the Hubble gap against LambdaCDM, in sigma (central gap in km/s/Mpc, LambdaCDM 5.33): +0.65 (DESI+CMB+DESY5; 6.76), +0.29 (+Union3; 7.59), -0.24 (+Pantheon+; 5.99), -1.32 (DESI+CMB; 9.90). The sigma strain mixes two things: a lower H0 and a wider H0 error; every row's central gap is larger than LambdaCDM's, and the two negative rows are negative only because their H0 errors are wider. In the D_M(z*)-fixed model, the first-order H0 shift along DESI's move is +0.23 (Pantheon+), -0.40 (DESY5), -1.08 (Union3) and -3.15 km/s/Mpc (DESI+CMB): small for two SN rows, large for DESI+CMB. Forge claude-hubble-gap-de-v1, DERIVED-UNDER-ASSUMPTION."
   breaks_if: "A joint DESI+CMB+SN fit that includes the local H0 prior finds w0 > -1 with no loss in the H0 likelihood."
+plain:
+  summary: 'Rival 2: dark energy really is changing over time, as DESI''s data suggest, without ever turning
+    negative.'
+  says: A dark-energy component that changes at recent times would alter the expansion rate in the direction
+    the galaxy and supernova distances prefer. DESI reports this preferred at 3.1 sigma with the microwave
+    background, and 2.8 to 4.2 sigma with supernovae. The atlas's reruns find a smaller but non-zero preference.
+  evidence: DESI DR2 (2025), Lodha and colleagues (2026) and Gialamas (2026). Atlas reruns gave 1.90,
+    2.21 and 2.67 sigma, the last unscored.
+  result: Open. Supported by the published hint, below the discovery bar.
+  would_change_mind: The next DESI release plus an independent nearby supernova sample bringing the preference
+    below about 1 sigma, or the preference traced entirely to a calibration offset in the nearest supernovae.
+  why_matters: If true, dark energy is a dynamic field, not a property of empty space.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

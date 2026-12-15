@@ -73,3 +73,18 @@ model_refs:
 - forgery-v2-lock-5a55419
 - forgery-v2-results-5ee7320
 - forgery-v2-note-3dbb83d
+plain:
+  summary: In a toy model, church marriage dispensations catch about 3% of careful parentage fakes that
+    local checks miss.
+  says: Marriage dispensations record how closely spouses were related, so they reach further than local
+    birth and marriage rules. In forgery version 2 they caught 0.030 of careful parent swaps that every
+    local rule missed, always through a link exactly two steps away. A forger who checks two steps out
+    evaded them completely.
+  evidence: This is a result inside a locked toy simulation, not a measurement on a real archive. Forgery
+    version 2, with only 8 dispensation rows.
+  result: 'The locked prediction was killed: the gain was positive, but its uncertainty range overlaps
+    the 0.05 bar. It must not be quoted as ''proven below 5%''.'
+  would_change_mind: A later model with denser dispensation data catching careful parent swaps clearly
+    above 0.05, or catching careful date fakes that version 2 missed.
+  why_matters: It measures how much long-reach records add to forgery detection.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

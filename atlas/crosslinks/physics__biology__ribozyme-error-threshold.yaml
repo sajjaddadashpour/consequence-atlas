@@ -23,3 +23,18 @@ evidence_rung: 1
 model_exists: true
 model_refs:
 - eigen1971
+plain:
+  summary: The most accurate RNA enzyme that copies RNA makes few enough errors, for its length, to pass
+    a key line for early life, with caveats.
+  says: Eigen's error threshold says a genetic sequence survives only if copying errors per copy stay
+    below a limit set by its advantage. With an assumed advantage of 100 the line is 4.6. The best published
+    RNA polymerase enzyme (Johnston, 2001, 196 nucleotides) scores about 2.2, below the line.
+  evidence: Eigen (1971) for the threshold, and published ribozyme error rates (Johnston, 2001; Attwater
+    and colleagues; Horning, Nasser and Joyce, 2026 preprint).
+  result: 'Passed, with caveats: on a different average in the same paper it would be borderline; accuracy
+    was measured on short templates; no ribozyme has copied its own full folded sequence; and newer ribozymes
+    sit above the line.'
+  would_change_mind: The best qualifying ribozyme scoring at or above 9.2 under the locked rule, or a
+    measurement of it copying its own full folded sequence giving that score.
+  why_matters: It asks whether an RNA-only early life could have copied itself accurately enough to last.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

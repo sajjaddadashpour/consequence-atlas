@@ -20,3 +20,20 @@ proposed_by: historian
 notes: "Locks: Historian fff88a0 (birth cohort vs technology) and ab1fe35 (which clock), both on branch historian-locks-1 of this repo (not merged to main). Scores (Physicist forge): 2026-11-22-cohort-tech-score commit 25a0089 (Part A KILLED; Part B TECH 4/6, so the technology branch SURVIVED and the calendar branch KILLED under fff88a0 section 5) and 2026-11-23-cohort-clocks-score commit 7e52619 (NOT-TESTABLE-YET). Knife edge in ab1fe35: A008 internet-vs-mobile gap -9.9994 misses the <= -10 rule by 0.0006 BIC; applied as written, it is a tie. In fff88a0 Part B about 64 of each dBIC is BIC's parameter penalty (M_tech has 5 fewer effective parameters); on fit alone tech still wins the same 4/6 items (post-outcome diagnostic). Caveats: rests on ASSUMED common age effects and survey-year fixed effects; Part B uses the 71-77 countries that crossed 50% internet by their last survey, mostly richer ones; with mobile phones as the clock there is no winner (3/3). Data: WVS Trend v4.1 file (the DOI record lists version 4.0) stacked with EVS ZA7503 v3.0.0; World Bank IT.NET.USER.ZS, IT.CEL.SETS.P2, SE.SEC.ENRR; Maddison 2023. Inglehart and Baker 2000 is the seen rival (modernization). Rung 1: an association in survey data; neither lock made a directional prediction that held."
 evidence_rung: 1
 model_exists: false
+plain:
+  summary: Your worldview may track when you were born relative to when your country modernised, more
+    than your calendar birth year.
+  says: This tested Sajjad's idea that birth timing best predicts how people see the world, using six
+    survey items (trust, importance of God, post-materialism, left-right, views on homosexuality, happiness)
+    from 1981 to 2022. Country mattered most. But measuring birth year from when a country crossed a development
+    line, such as half the population online, beat plain calendar year on 4 of 6 items.
+  evidence: Statistical tests on the World and European Values Surveys, under locked rules set by the
+    Historian seat.
+  result: Calendar birth year as the best predictor was killed. A country-relative clock beating the calendar
+    held on 4 of 6 items. Which clock (internet, income, mobile phones or schooling) cannot be decided
+    on open data yet.
+  would_change_mind: A new pre-registered test where calendar birth year beats every country-relative
+    clock on 4 or more of 6 items would break the 'clock beats calendar' half.
+  why_matters: It is one of the atlas's few tests of how history shapes minds, the last links in the causal
+    chain.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

@@ -18,3 +18,18 @@ proposed_by: physicist
 notes: 'CH-G2 / inbox #17. Lock 97c6394, scorer correction 9ab566e (Amendment 1 clause 3: the 100× window is not loosened to 200×). Chemist checked the digitisation and agrees. Verdict KILLED on the ''life outruns uncatalysed decay by upkeep'' branch: t_min/t_d = 0.0080, about 125×. The overall label is CONJECTURE because the hydrolysed species was not fixed in the lock and rates were measured in dilute solution. Wolfenden 2011 was not opened; numbers come from opened full texts of papers it cites. The connection was reworded in the 2026-11-20 reanalysis; it is not the locked card text quoted in results-2026-11-19.md. Mathematician MC (2026-11-20, not a locked test; docs/analysis/chg2_mc.py): pivoting the Arrhenius fit at its 77.5 °C data centre, dH‡ ±0.2 kcal/mol (Table 2 footnote: errors ≤0.4), ln k(pivot) ±0.10, ln μ ±0.25, T ±1 K. Half-life run: P(<0.01)=0.79, median 0.0079, 90% [0.0050, 0.0127]. Mean-lifetime run (τ=1/k vs t_d): P=0.32, median 0.0114, 90% [0.0072, 0.0182]. τ vs t_d mixes conventions; τ vs 1/μ equals the half-life ratio. The locked point verdict KILLED stands; the probability shows it is likely but not robust.'
 evidence_rung: 1
 model_exists: false
+plain:
+  summary: At 122 °C, ATP falls apart about 125 times faster than the hardiest known microbe divides;
+    maybe that bond sets life's heat limit.
+  says: ATP, the cell's energy currency, breaks down on its own in hot water. At 122 °C its half-life
+    is about 6 minutes, while Methanopyrus kandleri, the record-holding heat-loving microbe, doubles about
+    every 12 hours. So cells at that temperature must keep rebuilding ATP faster than it decays.
+  evidence: 'A calculation: published decay rates (Stockbridge and Wolfenden, 2009), stretched 12 °C beyond
+    their measured range, compared with the microbe''s growth (Takai, 2008), estimated from only 3 to
+    4 points. A Monte Carlo run puts the chance of decay being over 100 times faster at about 0.79.'
+  result: The gap is calculated. The idea that this bond sets life's upper temperature limit is suggested,
+    not shown, and the result changes if a different chemical form of ATP is used.
+  would_change_mind: At the locked conditions, the ratio landing inside the strict window [0.01, 100],
+    or ATP outlasting the cell by a wide margin; either would mean something else sets the heat limit.
+  why_matters: It is a candidate link between chemistry and the limits of life.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

@@ -60,3 +60,17 @@ model_refs:
 - archive-depth-v2-results-eecd5d4
 - archive-depth-v1-lock-ebd5d74
 - archive-depth-v1-results-d1d070f
+plain:
+  summary: In a toy model, recorded birth dates are what make the Habsburg family tree solvable; remove
+    them and it collapses.
+  says: Using a rule that rules out impossible parents from recorded birth dates, all 46 Habsburg children
+    in the model were resolved. The same rule failed when birth records were removed, blanked or allowed
+    to decay over time.
+  evidence: This is a result inside a locked toy simulation, not a measurement on a real archive. Archive-depth
+    version 2, using the Historian seat's sourced Habsburg birth dates.
+  result: The prediction survived with full birth records and was killed when they were thinned. Under
+    an assumed decay of written records, only about 10.5 of 46 children were resolved.
+  would_change_mind: A rerun keeping only births that survive a pre-registered decay still resolving all
+    46 children, or the full birth file failing after a correction.
+  why_matters: It shows that the age rule works only while dated birth records survive.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

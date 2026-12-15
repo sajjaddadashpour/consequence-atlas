@@ -52,3 +52,16 @@ locked_prediction:
 model_exists: true
 model_refs:
 - mehta-schwab2012
+plain:
+  summary: Erasing one bit of memory always releases at least a tiny minimum of heat, in machines and
+    in living cells alike.
+  says: Wiping one bit of information at temperature T must give off at least k_B T ln 2 of heat, about
+    0.018 eV at room temperature. The same rule applies to a cell that resets a stored state, such as
+    a receptor that forgets its last reading so it can sense again.
+  evidence: Landauer derived the bound (1961); Bérut and colleagues measured it with a tiny bead used
+    as a bit (2012); Mehta and Schwab applied it to cellular sensing (2012).
+  result: Well supported in physics and experiment.
+  would_change_mind: A measured erasure, in any system, reliably giving off less than this minimum per
+    bit with the full surroundings accounted for.
+  why_matters: It ties information to energy and sets a physical floor on what thinking and sensing cost.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)
