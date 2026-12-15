@@ -62,7 +62,8 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-function pill(label) {
+export function pill(label) {
+  if (typeof window !== "undefined" && window.AtlasMarks && label && window.AtlasMarks.MARKS[label]) return window.AtlasMarks.html(label);
   const slug = String(label || "").toLowerCase();
   return '<span class="pill pill-' + slug + '">' + escapeHtml(label || "—") + "</span>";
 }
