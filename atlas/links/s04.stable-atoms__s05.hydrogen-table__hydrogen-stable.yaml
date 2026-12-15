@@ -16,3 +16,11 @@ sources:
 - derive.d9
 status: active
 notes: m_n - m_p = Q + E*(alpha/alpha0), Q = 2.52 +/- 0.29 MeV (QCD), E = -1.00 +/- 0.16 MeV (QED) (Borsanyi et al. 2015). Hydrogen is stable against electron capture iff m_n - m_p > m_e = beta * 938.272 MeV. PASS if stable over the whole 1-sigma box, FAIL if unstable over all of it, else CONTESTED. At beta = ours the central critical alpha is 2.01 x ours (0.01466); band 1.48-2.73 x ours.
+plain:
+  summary: Hydrogen stays stable only while the neutron outweighs the proton by more than an electron's mass; a stronger electric force could break that.
+  says: This link checks that a hydrogen atom does not turn into a neutron by swallowing its electron. That needs the neutron to be heavier than the proton by more than the electron's mass. The electric part of the mass difference grows with the fine-structure constant and makes the proton heavier, so a much stronger electric force would make hydrogen unstable.
+  evidence: The mass difference split into a strong-force part and an electric part comes from a lattice calculation (Borsanyi et al. 2015). Our own step (derive.d9) assumes the electric part grows in step with the fine-structure constant and that quark masses stay fixed.
+  result: At our mass ratio, hydrogen stays stable up to about 2 times our fine-structure constant (the uncertainty band runs from about 1.5 to 2.7 times). Passes if stable across the whole band, fails if unstable across all of it, contested in between.
+  would_change_mind: A new calculation of the two parts of the neutron-proton mass difference, or a reason the electric part does not scale simply.
+  why_matters: Without stable hydrogen there are no stars of the usual kind and no water. Several other links on the fine-structure dial fail only where this one already fails.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

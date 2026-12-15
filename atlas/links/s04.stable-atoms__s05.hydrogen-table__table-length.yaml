@@ -16,3 +16,11 @@ sources:
 - rohlf1994
 status: active
 notes: 'Periodic table ends at min(relativistic limit Z ~ 1.24/alpha (Z_cr ~ 170 at our alpha, Zeldovich & Popov 1972), liquid-drop fission limit Z^2/A = 2*a_s*(1+s)/(a_c*alpha/alpha0) (Bohr & Wheeler 1939), with a_s = 17.8 MeV and a_c = 0.711 MeV (Rohlf 1994 fit)). PASS end >= 26 (iron); WEAK 8 <= end < 26 (C and O exist, heavier missing); FAIL end < 8. Z_fission(alpha, strong) = largest Z with Z^2/A(Z) below that limit, A(Z) from the valley-of-stability approximation in derive.py. Ours: relativistic 137 (Dirac) to 169 (finite nucleus), fission 134. PRE-EMPTED (slate A1, 2026-11-16): FAIL (L < 8) needs alpha > 0.075, where l.s05.hydrogen-stable already FAILs, so it never decides a verdict alone in the current dial ranges.'
+plain:
+  summary: The periodic table must reach at least iron; it ends early if the electric force is too strong or the strong force too weak.
+  says: This link checks how long the table of elements is. It ends where heavy nuclei split on their own, or where inner electrons fall into the nucleus. A stronger electric force or a weaker strong force makes it end sooner.
+  evidence: Our own calculation (derive.d5), using the liquid-drop model of nuclei (Bohr and Wheeler 1939, one fit from Rohlf 1994) and the limit from Zeldovich and Popov 1972. It ignores shell effects and islands of stability.
+  result: Passes if the table reaches iron (26), weak if it reaches only carbon and oxygen, fails below that. It never decides a verdict alone in the current dial ranges.
+  would_change_mind: A better nuclear model, or shell effects that keep heavier nuclei alive longer than the simple model allows.
+  why_matters: Life as we know it uses iron and other metals, and planets need a range of elements.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)
