@@ -1,7 +1,7 @@
 // Full map: every node and every relation already written in the atlas files.
 // Read-only and vanilla: no library, no CDN. Filters never change a stored label.
 
-const CLASS_ORDER = ["causal", "constraint", "mathematical", "evidential", "thematic", "provenance"];
+const CLASS_ORDER = ["causal", "constraint", "mathematical", "evidential", "thematic", "provenance", "lineage"];
 const CLASS_DEFAULT = new Set(["causal", "mathematical"]);
 const KIND_ORDER = ["field", "stage", "atlas-link", "dial", "crosslink", "program", "test", "idea", "card", "dead-end", "meaning"];
 const FIELD_COLORS = [
@@ -68,6 +68,7 @@ const CLASS_COLOR = {
   evidential: cssColor("--imported", "#7eb4e0"),
   thematic: "#5d5b50",
   provenance: cssColor("--known-mechanism", "#b39ee0"),
+  lineage: "#c98f5a",
 };
 
 function labelKey(node) { return node.label || "(none)"; }
@@ -288,7 +289,7 @@ function draw() {
   const near = new Set();
   if (sel) { near.add(sel); for (const e of state.adj.get(sel.id)) { near.add(e.s); near.add(e.t); } }
   // edges, thematic first so causal sits on top
-  const order = ["thematic", "provenance", "mathematical", "evidential", "constraint", "causal"];
+  const order = ["thematic", "provenance", "lineage", "mathematical", "evidential", "constraint", "causal"];
   for (const cls of order) {
     for (const e of state.visEdges) {
       if (e.class !== cls) continue;
@@ -429,12 +430,12 @@ function renderGaps() {
   };
   const orphansByKind = countBy(cov.orphans, (o) => o.kind);
   $("fm-gaps").innerHTML = `
-    <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Of these, the ${c.edges_by_class.causal + c.edges_by_class.constraint} causal and constraint edges come from ${c.typed_links.distinct_records} distinct typed links, not that many separate claims: each atlas link adds a from edge and a to edge, and each crosslink adds two field edges. The evidential, thematic and provenance edges come from other relations in the files.</p>
+    <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Of these, the ${c.edges_by_class.causal + c.edges_by_class.constraint} causal and constraint edges come from ${c.typed_links.distinct_records} distinct typed links, not that many separate claims: each atlas link adds a from edge and a to edge, and each crosslink adds two field edges. The evidential, thematic, provenance and lineage edges come from other relations in the files.</p>
     <ul>
       <li><strong>Causal</strong> (A brings about B): ${c.edges_by_class.causal} edges from ${c.typed_links.causal.total} typed links (${c.typed_links.causal.crosslinks} crosslinks, ${c.typed_links.causal.atlas_links} atlas links, ${c.typed_links.causal.stage_requires} stage requirements). ${c.causal_record_edges} edges join one record to another; the other ${c.causal_hub_edges} only place a crosslink's two ends in their fields.</li>
       <li><strong>Constraint</strong> (A limits B, does not produce it): ${c.edges_by_class.constraint} edges from ${c.typed_links.constraint.total} typed links (${c.typed_links.constraint.crosslinks} crosslinks typed <code>constrains</code>, ${c.typed_links.constraint.atlas_links_with_dial_limit} atlas links with a dial limit). ${c.constraint_record_edges} are dial limits on atlas links; ${c.constraint_hub_edges} are field edges.</li>
       <li><strong>Mathematical</strong> (B follows from A as a theorem, or A and B share the same equations; no process in time): ${c.edges_by_class.mathematical} edges from ${c.typed_links.mathematical.crosslinks} crosslinks typed <code>entails</code> or <code>same-mathematics</code>. ${c.mathematical_hub_edges} are field edges; ${c.mathematical_record_edges} join one record to another.</li>
-      <li><strong>Evidential</strong>: ${c.edges_by_class.evidential}. <strong>Thematic</strong>: ${c.edges_by_class.thematic}. <strong>Provenance</strong>: ${c.edges_by_class.provenance}.</li>
+      <li><strong>Evidential</strong>: ${c.edges_by_class.evidential}. <strong>Thematic</strong>: ${c.edges_by_class.thematic}. <strong>Provenance</strong>: ${c.edges_by_class.provenance}. <strong>Lineage</strong>: ${c.edges_by_class.lineage}.</li>
     </ul>
     <p>The map falls into ${c.components} separate pieces; the largest holds ${c.largest_component} nodes.</p>
     <p class="quiet">A crosslink's two ends are free-text patterns, not nodes. So a causal crosslink joins two fields, but it cannot yet chain into another crosslink unless its file lists refs. A draft for structured node references is in docs/fullmap/node-ref-proposal.md.</p>

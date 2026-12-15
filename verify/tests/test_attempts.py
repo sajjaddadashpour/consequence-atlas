@@ -95,3 +95,84 @@ def test_explains_target_must_be_on_the_spine(tmp_path: Path):
 def test_explains_needs_a_basis(tmp_path: Path):
     text = BASE + "explains:\n- target: alpha\n  how: Ties the coupling to one unified value.\n"
     assert _write_with_spine(tmp_path, text)
+
+
+# ---- lineage (family tree) ----------------------------------------------
+
+def _prog(slug: str, extra: str = "", verdict: str = "OPEN") -> str:
+    return BASE.replace("a.prog.demo", f"a.prog.{slug}").replace("verdict: OPEN", f"verdict: {verdict}") + extra
+
+
+def _write_many(tmp_path: Path, files: dict[str, str]) -> list[str]:
+    folder = tmp_path / "atlas" / "attempts" / "programs"
+    folder.mkdir(parents=True)
+    for slug, text in files.items():
+        (folder / f"{slug}.yaml").write_text(text, encoding="utf-8")
+    return [issue.message for issue in validate_root(tmp_path).issues]
+
+
+def test_lineage_descends_from_an_existing_attempt_is_valid(tmp_path: Path):
+    child = _prog("child", "lineage:\n- type: descends-from\n  to: a.prog.parent\n  basis: standard\n")
+    assert _write_many(tmp_path, {"parent": _prog("parent"), "child": child}) == []
+
+
+def test_lineage_target_must_exist(tmp_path: Path):
+    child = _prog("child", "lineage:\n- type: descends-from\n  to: a.prog.nobody\n  basis: guess\n")
+    assert any("no attempt with that id" in m for m in _write_many(tmp_path, {"child": child}))
+
+
+def test_lineage_no_self_edge(tmp_path: Path):
+    me = _prog("me", "lineage:\n- type: reduces-to\n  to: a.prog.me\n  basis: guess\n")
+    assert any("cannot point at itself" in m for m in _write_many(tmp_path, {"me": me}))
+
+
+def test_lineage_descends_from_cycle_is_rejected(tmp_path: Path):
+    a = _prog("aaa", "lineage:\n- type: descends-from\n  to: a.prog.bbb\n  basis: guess\n")
+    b = _prog("bbb", "lineage:\n- type: descends-from\n  to: a.prog.aaa\n  basis: guess\n")
+    assert any("has a cycle" in m for m in _write_many(tmp_path, {"aaa": a, "bbb": b}))
+
+
+def test_lineage_killed_by_needs_experiment_and_source(tmp_path: Path):
+    dead = _prog("dead", "lineage:\n- type: killed-by\n  basis: standard\n", verdict="KILLED")
+    issues = _write_many(tmp_path, {"dead": dead})
+    assert any("needs `experiment`" in m for m in issues)
+    assert any("needs `sources` or `external_refs`" in m for m in issues)
+
+
+def test_lineage_killed_by_with_experiment_and_ref_is_valid(tmp_path: Path):
+    dead = _prog(
+        "dead",
+        "lineage:\n- type: killed-by\n  experiment: A null result\n  external_refs: [arxiv:0000.00000]\n  basis: standard\n",
+        verdict="KILLED",
+    )
+    assert _write_many(tmp_path, {"dead": dead}) == []
+
+
+def test_lineage_killed_by_on_a_live_attempt_needs_part(tmp_path: Path):
+    text = "lineage:\n- type: killed-by\n  experiment: A null result\n  external_refs: [arxiv:0000.00000]\n  basis: standard\n"
+    issues = _write_many(tmp_path, {"live": _prog("live", text)})
+    assert any("say which `part` was killed" in m for m in issues)
+
+
+def test_lineage_cited_needs_a_real_source(tmp_path: Path):
+    child = _prog("child", "lineage:\n- type: descends-from\n  to: a.prog.parent\n  basis: cited\n")
+    issues = _write_many(tmp_path, {"parent": _prog("parent"), "child": child})
+    assert any("basis=cited needs `sources`" in m for m in issues)
+    child2 = child + "  sources: [no.such.source]\n"
+    issues = _write_many(tmp_path / "x", {"parent": _prog("parent"), "child": child2})
+    assert any("is not in sources/" in m for m in issues)
+
+
+def test_lineage_shares_prediction_on_one_side_only(tmp_path: Path):
+    edge = "lineage:\n- type: shares-prediction\n  to: a.prog.{o}\n  prediction: Same thing.\n  basis: guess\n"
+    a = _prog("aaa", edge.format(o="bbb"))
+    b = _prog("bbb", edge.format(o="aaa"))
+    assert any("keep it on one side" in m for m in _write_many(tmp_path, {"aaa": a, "bbb": b}))
+
+
+def test_lineage_prediction_only_on_shares_prediction(tmp_path: Path):
+    child = _prog(
+        "child", "lineage:\n- type: descends-from\n  to: a.prog.parent\n  prediction: x y z\n  basis: guess\n"
+    )
+    issues = _write_many(tmp_path, {"parent": _prog("parent"), "child": child})
+    assert any("only for shares-prediction" in m for m in issues)

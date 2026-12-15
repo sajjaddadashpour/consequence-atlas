@@ -322,6 +322,9 @@ def cross_check(documents: list[LoadedDocument]) -> tuple[list[Issue], list[Issu
         a_issues, a_warnings = _attempt_rules(doc, source_ids, known_atlas_ids, in_rival_set, spine_ids)
         issues.extend(a_issues)
         warnings.extend(a_warnings)
+    l_issues, l_warnings = _lineage_rules(attempts, source_ids)
+    issues.extend(l_issues)
+    warnings.extend(l_warnings)
     return issues, warnings
 
 
@@ -772,6 +775,142 @@ def _attempt_rules(
             issues.append(Issue(doc.path, f"attempt {who!r} names explains target {target!r} twice"))
         seen_targets.add(target)
     return issues, warnings
+
+
+LINEAGE_ACYCLIC = ("descends-from", "reduces-to")
+LINEAGE_KILL_VERDICTS = frozenset({"KILLED"})
+
+
+def _lineage_rules(attempts: list[LoadedDocument], source_ids: set[str]) -> tuple[list[Issue], list[Issue]]:
+    """Rules for the `lineage` family tree on attempts (see atlas/attempts/LINEAGE.md).
+
+    - every `to` names an attempt in this tree; no self-edges; no duplicate (type, to);
+    - descends-from and reduces-to are each acyclic;
+    - shares-prediction is undirected: declare it on one side only, with a `prediction`;
+    - killed-by names its `experiment` and at least one source (sources/ id or external_ref);
+      on an attempt whose verdict is not KILLED it must say which `part` was killed;
+    - basis=cited needs a `sources` entry; every cited source id must exist;
+    - `experiment`/`evidence_kind`/`part` only on killed-by, `prediction` only on shares-prediction.
+    One summary warning lists KILLED programs that do not yet name their killer (test records
+    are killed by their own locked run, so they are not listed).
+    """
+    issues: list[Issue] = []
+    warnings: list[Issue] = []
+    by_id: dict[str, LoadedDocument] = {}
+    for doc in attempts:
+        aid = doc.document.get("id")
+        if isinstance(aid, str):
+            by_id.setdefault(aid, doc)
+    graph: dict[str, dict[str, set[str]]] = {t: {} for t in LINEAGE_ACYCLIC}
+    shares: dict[tuple[str, str], str] = {}
+    for doc in attempts:
+        data = doc.document
+        who = data.get("id")
+        edges = data.get("lineage")
+        if not isinstance(who, str) or not isinstance(edges, list):
+            continue
+        seen: set[tuple[str, str]] = set()
+        for edge in edges:
+            if not isinstance(edge, dict):
+                continue
+            etype = edge.get("type")
+            target = edge.get("to")
+            label = f"attempt {who!r} lineage {etype}"
+            if isinstance(target, str):
+                label += f" -> {target!r}"
+                if target == who:
+                    issues.append(Issue(doc.path, f"{label}: an attempt cannot point at itself"))
+                elif target not in by_id:
+                    issues.append(Issue(doc.path, f"{label}: no attempt with that id"))
+            elif etype != "killed-by":
+                issues.append(Issue(doc.path, f"{label}: needs `to`"))
+            key = (str(etype), str(target if target is not None else edge.get("experiment")))
+            if key in seen:
+                issues.append(Issue(doc.path, f"{label}: listed twice"))
+            seen.add(key)
+            for item in edge.get("sources") or []:
+                if isinstance(item, str) and item not in source_ids:
+                    issues.append(Issue(doc.path, f"{label}: source id {item!r} is not in sources/"))
+            if edge.get("basis") == "cited" and not edge.get("sources"):
+                issues.append(Issue(doc.path, f"{label}: basis=cited needs `sources`"))
+            if etype != "killed-by":
+                for field in ("experiment", "evidence_kind", "part"):
+                    if field in edge:
+                        issues.append(Issue(doc.path, f"{label}: `{field}` is only for killed-by"))
+            if etype != "shares-prediction" and "prediction" in edge:
+                issues.append(Issue(doc.path, f"{label}: `prediction` is only for shares-prediction"))
+            if etype == "killed-by":
+                if not edge.get("experiment"):
+                    issues.append(Issue(doc.path, f"{label}: killed-by needs `experiment`"))
+                if not edge.get("sources") and not edge.get("external_refs"):
+                    issues.append(Issue(doc.path, f"{label}: killed-by needs `sources` or `external_refs`"))
+                if data.get("verdict") not in LINEAGE_KILL_VERDICTS and not edge.get("part"):
+                    issues.append(
+                        Issue(doc.path, f"{label}: verdict is {data.get('verdict')}, so say which `part` was killed")
+                    )
+            elif etype == "shares-prediction":
+                if not edge.get("prediction"):
+                    issues.append(Issue(doc.path, f"{label}: shares-prediction needs `prediction`"))
+                if isinstance(target, str):
+                    pair = (who, target)
+                    if (target, who) in shares:
+                        issues.append(
+                            Issue(doc.path, f"{label}: already declared on {target!r}; keep it on one side")
+                        )
+                    shares[pair] = doc.path
+            elif etype in graph and isinstance(target, str):
+                graph[etype].setdefault(who, set()).add(target)
+    for etype, adj in graph.items():
+        cycle = _find_cycle(adj)
+        if cycle:
+            path = by_id[cycle[0]].path if cycle[0] in by_id else "atlas/attempts"
+            issues.append(Issue(path, f"lineage {etype} has a cycle: {' -> '.join(cycle)}"))
+    unnamed = sorted(
+        doc.document["id"]
+        for doc in attempts
+        if doc.document.get("verdict") in LINEAGE_KILL_VERDICTS
+        and doc.document.get("kind") == "program"
+        and isinstance(doc.document.get("id"), str)
+        and not any(
+            isinstance(e, dict) and e.get("type") == "killed-by" for e in doc.document.get("lineage") or []
+        )
+    )
+    if unnamed:
+        warnings.append(
+            Issue(
+                "atlas/attempts",
+                f"lineage: {len(unnamed)} KILLED programs do not name their killer yet (add a killed-by edge): "
+                + ", ".join(unnamed),
+            )
+        )
+    return issues, warnings
+
+
+def _find_cycle(adj: dict[str, set[str]]) -> list[str] | None:
+    """First directed cycle in adj as [a, b, ..., a], or None."""
+    state: dict[str, int] = {}
+    stack: list[str] = []
+
+    def visit(node: str) -> list[str] | None:
+        state[node] = 1
+        stack.append(node)
+        for nxt in sorted(adj.get(node, ())):
+            if state.get(nxt) == 1:
+                return stack[stack.index(nxt):] + [nxt]
+            if nxt not in state:
+                found = visit(nxt)
+                if found:
+                    return found
+        stack.pop()
+        state[node] = 2
+        return None
+
+    for start in sorted(adj):
+        if start not in state:
+            found = visit(start)
+            if found:
+                return found
+    return None
 
 
 def yaml11_bool_issues(text: str, path: str) -> list[Issue]:

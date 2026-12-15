@@ -26,3 +26,28 @@ sources:
 changes_if: A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED).
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Georgi et al. 1974; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+lineage:
+- type: killed-by
+  to: a.prog.proton-decay
+  basis: cited
+  experiment: Super-Kamiokande proton-decay limit
+  sources:
+  - reg.proton-decay
+- type: killed-by
+  basis: cited
+  experiment: LEP gauge couplings do not meet without SUSY
+  evidence_kind: experiment
+  sources:
+  - amaldi1991
+- type: shares-prediction
+  to: a.prog.so10
+  basis: standard
+  prediction: Proton decay (p -> e+ pi0 or K+ nu) and GUT monopoles
+- type: shares-prediction
+  to: a.prog.susy-gut
+  basis: standard
+  prediction: Proton decay (p -> e+ pi0 or K+ nu) and GUT monopoles
+- type: shares-prediction
+  to: a.prog.flipped-su5
+  basis: standard
+  prediction: Proton decay (p -> e+ pi0 or K+ nu) and GUT monopoles

@@ -26,3 +26,20 @@ sources:
 changes_if: Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Fritzsch et al. 1975; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+lineage:
+- type: reduces-to
+  to: a.prog.su5
+  basis: standard
+  note: SO(10) -> SU(5) x U(1) breaking chain.
+- type: reduces-to
+  to: a.prog.pati-salam
+  basis: standard
+  note: SO(10) -> SU(4) x SU(2) x SU(2) breaking chain.
+- type: shares-prediction
+  to: a.prog.susy-gut
+  basis: standard
+  prediction: Proton decay (p -> e+ pi0 or K+ nu) and GUT monopoles
+- type: shares-prediction
+  to: a.prog.flipped-su5
+  basis: standard
+  prediction: Proton decay (p -> e+ pi0 or K+ nu) and GUT monopoles
