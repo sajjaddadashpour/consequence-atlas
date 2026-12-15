@@ -17,12 +17,13 @@
   /* Strength axis: one hue, darker = stronger, so order reads without a legend. */
   --s1: #2f5d3a; --s2: #4f7f4f; --s3: #8a6d1f; --s4: #9a5a2a; --s5: #6b6560;
   --s-ink: #fffdf8;
+  --fail-ink: #a5352a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #12141c; --paper-2: #1a1d28; --ink: #ece6da; --ink-2: #a39d92; --line: #2c3040;
     --accent: #e0b062; --accent-ink: #12141c;
-    --s1: #9fd8a8; --s2: #c3dca0; --s3: #e8cf86; --s4: #e9ab83; --s5: #b9b2a8; --s-ink: #12141c;
+    --s1: #9fd8a8; --s2: #c3dca0; --s3: #e8cf86; --s4: #e9ab83; --s5: #b9b2a8; --s-ink: #12141c; --fail-ink: #e5867d;
   }
 }
 * { box-sizing: border-box; }
@@ -91,11 +92,20 @@ h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
 .axis li { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .75rem; align-items: baseline; }
 .axis li p { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: var(--ink-2); }
 .count { font-family: var(--mono); font-size: .85rem; color: var(--ink-2); }
-/* provenance: square, outlined, monospace, all the same colour (a kind, not a rank) */
-.tag-prov { font: 500 .78rem var(--mono); letter-spacing: .02em; border: 1.5px solid var(--ink-2); color: var(--ink); border-radius: 3px; padding: .1rem .45rem; }
-/* strength: filled pill, colour and a five-step meter both show rank */
-.tag-str { font: 600 .78rem var(--sans); letter-spacing: .04em; border-radius: 999px; padding: .15rem .65rem; color: var(--s-ink); }
-.str-1 { background: var(--s1); } .str-2 { background: var(--s2); } .str-3 { background: var(--s3); } .str-4 { background: var(--s4); } .str-5 { background: var(--s5); }
+/* Confidence marks: the same grammar as styles.css. Line = how sure, words = plain English,
+   code = the stored label. Red only for failure; a guess is never a solid line. */
+.pill { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; white-space: nowrap; }
+.pill-n { font-weight: 600; font-family: var(--mono); font-size: .82rem; }
+.mark-line { display: inline-block; flex: 0 0 auto; width: 1.6em; height: 0; border-top: 2px solid currentColor; }
+.mark-heavy .mark-line { border-top-width: 4px; }
+.mark-thin .mark-line { border-top: 1.5px solid var(--ink-2); }
+.mark-double .mark-line { border-top: 5px double currentColor; }
+.mark-dashed .mark-line { border-top: 2px dashed currentColor; }
+.mark-dotted .mark-line { border-top: 2.5px dotted currentColor; }
+.mark-fail, .mark-fail-dashed { color: var(--fail-ink); }
+.mark-fail-dashed .mark-line { border-top-style: dashed; }
+.mark-words { font-weight: 600; }
+.mark-code { font-family: var(--mono); font-size: .72em; color: var(--ink-2); letter-spacing: .02em; }
 .meter { display: inline-flex; gap: 3px; }
 .meter i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
 .meter i.on { background: var(--ink-2); }

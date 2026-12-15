@@ -1,45 +1,83 @@
 /* TOE Consequences Atlas — static site. No framework. */
 :root {
-  --bg: #0c0d0a;
-  --bg-elev: #161710;
-  --bg-soft: #1c1e16;
-  --ink: #f3efe4;
-  --muted: #a8a494;
-  --faint: #737065;
-  --line: #2b2d24;
-  --accent: #e0b15a;
+  /* House style (shared with the front door, home.css): warm paper by day, ink by night,
+     one serif for headings, system sans for reading, one accent, no web fonts. */
+  --bg: #f6f1e7;
+  --bg-elev: #fffdf8;
+  --bg-soft: #efe8da;
+  --ink: #1f1d1a;
+  --muted: #5b5650;
+  --faint: #7a746b;
+  --line: #e2d9c8;
+  --accent: #8a5a1c;
+  --accent-ink: #fffdf8;
+  --accent-dim: #a8783a;
+  --focus: #8a5a1c;
+  --fail-ink: #a5352a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Vazirmatn", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 10px;
+  --shadow: 0 10px 28px rgba(60, 45, 20, 0.10);
+  --header-bg: rgba(255, 253, 248, 0.92);
+  --plate: #12141c;
+  /* Lab statuses (computed at the dials, not labels). Darker on paper so they read. */
+  --status-pass: #2f6b45;
+  --status-weak: #8a6d1f;
+  --status-open: #2f5f8a;
+  --status-contested: #9a5a2a;
+  --status-fail: #a5352a;
+  --status-blocked: #8b8478;
+  --ours-ring: var(--accent);
+  --atlas-footer-h: 2.55rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141c;
+    --bg-elev: #1a1d28;
+    --bg-soft: #222633;
+    --ink: #ece6da;
+    --muted: #a39d92;
+    --faint: #847e74;
+    --line: #2c3040;
+    --accent: #e0b062;
+    --accent-ink: #12141c;
+    --accent-dim: #b48a3a;
+    --focus: #f0d59a;
+    --fail-ink: #e5867d;
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    --header-bg: rgba(18, 20, 28, 0.9);
+    --status-pass: #3dcf8e;
+    --status-weak: #c9b44a;
+    --status-open: #7eb4e0;
+    --status-contested: #e0a14a;
+    --status-fail: #e25c6a;
+    --status-blocked: #8b9084;
+  }
+}
+/* The 3D graph and full map keep a dark stage until they are replaced by still plates. */
+body.graph-page {
+  --failed: #e07a72;
+  --bg: #12141c;
+  --bg-elev: #1a1d28;
+  --bg-soft: #222633;
+  --ink: #ece6da;
+  --muted: #a39d92;
+  --faint: #847e74;
+  --line: #2c3040;
+  --accent: #e0b062;
+  --accent-ink: #12141c;
   --accent-dim: #b48a3a;
   --focus: #f0d59a;
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius: 10px;
+  --fail-ink: #e5867d;
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  --conjecture: #e0b15a;
-  --reproduced: #6fbfa3;
-  --differs: #7eb4e0;
-  --robust: #8fd18b;
-  --known-mechanism: #b39ee0;
-  --novel-candidate: #f0c36a;
-  --failed: #e07a72;
-  --dead-end: #c4937a;
-  --inert-by-construction: #8b9084;
-  --derived: #8fd18b;
-  --derived-under-assumption: #c4c878;
-  --imported: #7eb4e0;
-  --assumed: #e0b15a;
-  --contested: #e08ab8;
+  --header-bg: rgba(18, 20, 28, 0.9);
   --status-pass: #3dcf8e;
   --status-weak: #c9b44a;
   --status-open: #7eb4e0;
   --status-contested: #e0a14a;
   --status-fail: #e25c6a;
   --status-blocked: #8b9084;
-  --ours-ring: var(--accent);
-  --established: #8fd18b;
-  --mainstream-hypothesis: #7eb4e0;
-  --analogy-only: #8b9084;
-  --atlas-footer-h: 2.55rem;
 }
 
 * { box-sizing: border-box; }
@@ -51,10 +89,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(224, 177, 90, 0.08), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(111, 191, 163, 0.05), transparent 50%),
-    var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font: 17px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -66,7 +101,7 @@ body {
   left: 1rem;
   top: -4rem;
   background: var(--accent);
-  color: #1a1408;
+  color: var(--accent-ink);
   padding: 0.4rem 0.7rem;
   border-radius: 6px;
   z-index: 20;
@@ -99,7 +134,7 @@ pre code { background: none; padding: 0; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(12, 13, 10, 0.86);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -137,7 +172,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; }
 h1 { font-size: clamp(2rem, 4.5vw, 3.15rem); margin: 0 0 1rem; max-width: 22ch; }
 h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 0.7rem; }
 h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
-.lede { font-size: 1.15rem; max-width: 62ch; color: #d8d4c8; }
+.lede { font-size: 1.15rem; max-width: 62ch; color: var(--muted); }
 .hero-stats {
   list-style: none;
   padding: 0;
@@ -161,32 +196,30 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
 .pill-label { margin: 0.4rem 0 0.35rem; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
 .pill {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.15rem 0.55rem 0.2rem;
-  font-size: 0.78rem;
-  font-family: var(--mono);
-  letter-spacing: 0.01em;
-  background: var(--bg-soft);
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.15rem;
+  font-size: 0.86rem;
+  font-family: var(--sans);
   color: var(--ink);
+  white-space: nowrap;
 }
-.pill-n { font-weight: 600; }
-.pill-conjecture, .pill-assumed { color: var(--conjecture); border-color: rgba(224,177,90,.4); }
-.pill-reproduced { color: var(--reproduced); border-color: rgba(111,191,163,.4); }
-.pill-differs, .pill-imported { color: var(--differs); border-color: rgba(126,180,224,.4); }
-.pill-robust, .pill-derived { color: var(--robust); border-color: rgba(143,209,139,.4); }
-.pill-known-mechanism { color: var(--known-mechanism); border-color: rgba(179,158,224,.4); }
-.pill-novel-candidate { color: var(--novel-candidate); border-color: rgba(240,195,106,.4); }
-.pill-failed { color: var(--failed); border-color: rgba(224,122,114,.45); }
-.pill-dead-end { color: var(--dead-end); border-color: rgba(196,147,122,.45); }
-.pill-inert-by-construction { color: var(--inert-by-construction); border-color: rgba(139,144,132,.45); }
-.pill-derived-under-assumption { color: var(--derived-under-assumption); border-color: rgba(196,200,120,.45); }
-.pill-contested { color: var(--contested); border-color: rgba(224,138,184,.45); }
-.pill-established { color: var(--established); border-color: rgba(143,209,139,.45); }
-.pill-mainstream-hypothesis { color: var(--mainstream-hypothesis); border-color: rgba(126,180,224,.45); }
-.pill-analogy-only { color: var(--analogy-only); border-color: rgba(139,144,132,.45); }
+.pill-n { font-weight: 600; font-family: var(--mono); font-size: 0.82rem; }
+
+/* Confidence marks: one grammar on every page. The line says how sure; the words say it
+   in plain English; the stored label code stays beside them. Red is used only for failure,
+   and a guess is never drawn as a solid line. Shared with home.css. */
+.mark-line { display: inline-block; flex: 0 0 auto; width: 1.6em; height: 0; border-top: 2px solid currentColor; }
+.mark-heavy .mark-line { border-top-width: 4px; }
+.mark-solid .mark-line { border-top-width: 2px; }
+.mark-thin .mark-line { border-top: 1.5px solid var(--muted); }
+.mark-double .mark-line { border-top: 5px double currentColor; }
+.mark-dashed .mark-line { border-top: 2px dashed currentColor; }
+.mark-dotted .mark-line { border-top: 2.5px dotted currentColor; }
+.mark-fail, .mark-fail-dashed { color: var(--fail-ink); }
+.mark-fail-dashed .mark-line { border-top-style: dashed; }
+.mark-code { font-family: var(--mono); font-size: 0.72em; color: var(--faint); letter-spacing: 0.02em; }
+.mark-none .mark-line { display: none; }
 
 .labels, .browse, .contribute { padding: 1.2rem 0 3rem; }
 .label-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 1.2rem; }
@@ -279,7 +312,7 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
 .kv th, .kv td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem 0.35rem 0; border-bottom: 1px solid var(--line); }
 .kv th { color: var(--faint); font-weight: 500; width: 9.5rem; }
 .kv td { word-break: break-word; }
-.notes, .assumptions { white-space: pre-wrap; color: #d8d4c8; }
+.notes, .assumptions { white-space: pre-wrap; color: var(--muted); }
 .prototype-check {
   margin: 0.6rem 0;
   padding: 0.55rem 0.7rem;
@@ -291,14 +324,14 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
 .button {
   display: inline-block;
   background: var(--accent);
-  color: #1a1408;
+  color: var(--accent-ink);
   text-decoration: none;
   font-weight: 600;
   padding: 0.55rem 0.95rem;
   border-radius: 8px;
   margin-top: 0.4rem;
 }
-.button:hover { color: #1a1408; background: var(--focus); }
+.button:hover { color: var(--accent-ink); background: var(--focus); }
 .badge-legacy {
   display: inline-block;
   margin-left: 0.35rem;
@@ -362,7 +395,7 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
   cursor: pointer;
 }
 .pg-model[aria-pressed="true"] {
-  border-color: rgba(224, 177, 90, 0.75);
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent);
   background: var(--bg-soft);
 }
 .pg-model-title { font-family: var(--serif); font-size: 1.05rem; }
@@ -397,8 +430,8 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
   cursor: pointer;
 }
 #pg-free[aria-pressed="true"] {
-  background: rgba(224, 177, 90, 0.16);
-  border-color: rgba(224, 177, 90, 0.85);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 85%, transparent);
   color: var(--accent);
 }
 .pg-runbar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.15rem 0 0.2rem; }
@@ -502,8 +535,8 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
 .pg-help { margin: 0.2rem 0 0; font-size: 0.8rem; }
 .pg-main h2 { margin-top: 0; }
 .pg-banner {
-  border: 1px dashed rgba(224, 177, 90, 0.65);
-  background: rgba(224, 177, 90, 0.08);
+  border: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   padding: 0.7rem 0.9rem;
   border-radius: var(--radius);
   margin: 0.4rem 0 0.8rem;
@@ -552,14 +585,14 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1a1408;
+  color: var(--accent-ink);
   background: var(--accent);
   border-radius: 999px;
   padding: 0.12rem 0.45rem;
   white-space: nowrap;
 }
 .pg-frame {
-  background: #10110d;
+  background: var(--plate);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -613,13 +646,13 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
 }
 .pg-stage[data-state="example-on"] {
   border-style: solid;
-  border-color: rgba(224, 177, 90, 0.7);
-  background: rgba(224, 177, 90, 0.07);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 .pg-stage[data-state="example-off"] { opacity: 0.55; }
 .pg-stage[data-state="on"] {
   border-style: solid;
-  border-color: rgba(143, 209, 139, 0.7);
+  border-color: color-mix(in srgb, var(--status-pass) 70%, transparent);
 }
 .pg-stage[data-state="off"] { opacity: 0.45; }
 .pg-transport {
@@ -697,7 +730,7 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
   grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr) minmax(16rem, 21rem);
 }
 .spine { grid-column: 1; grid-row: 1; min-height: 0; max-height: 100%; overflow: auto; }
-.spine-ours { grid-column: 3; grid-row: 1; outline: 1px solid rgba(224, 177, 90, 0.6); border-radius: 12px; padding: 0.28rem; }
+.spine-ours { grid-column: 3; grid-row: 1; outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 12px; padding: 0.28rem; }
 .map-panel { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: visible; }
 .dial-dock {
   grid-column: 1 / -1;
@@ -718,7 +751,7 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
 .map-stage { flex: 1; min-height: 0; }
 .map-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; }
 .map-frame {
-  background: #08090c;
+  background: var(--plate);
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
@@ -823,7 +856,7 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
   border-radius: 999px;
   overflow: hidden;
   cursor: pointer;
-  background: #08090c;
+  background: var(--plate);
 }
 .sens-seg { flex: 1 1 0; min-width: 0; display: block; }
 .sens-ours {
@@ -878,7 +911,7 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
 }
 #pg-compare[aria-pressed="true"] {
   background: var(--accent);
-  color: #1a1408;
+  color: var(--accent-ink);
 }
 .stage-focus-line {
   margin: 0 0 0.25rem;
@@ -928,8 +961,8 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
   align-items: stretch;
 }
 .lattice-live, .lattice-play {
-  background: #08090c;
-  border: 1px dashed rgba(224, 177, 90, 0.65);
+  background: var(--plate);
+  border: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
   border-radius: 12px;
   min-height: 24rem;
   padding: 0.75rem 0.85rem 1rem;
@@ -939,7 +972,7 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
 #run-lattice, .lattice-quiet button {
   background: transparent;
   color: var(--accent);
-  border: 1px solid rgba(224, 177, 90, 0.65);
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
   border-radius: 999px;
   padding: 0.4rem 0.9rem;
   font: inherit;
@@ -969,7 +1002,7 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
   right: 0;
   bottom: 0;
   z-index: 12;
-  background: rgba(12, 13, 10, 0.96);
+  background: var(--header-bg);
   border-top: 1px solid var(--line);
   backdrop-filter: blur(12px);
   padding: 0.15rem 0 0.18rem;
@@ -1079,14 +1112,14 @@ body:has(#first-legend:not([open])) { --atlas-top-chrome: 5.4rem; }
 .status-box { border-left: 4px solid var(--accent); background: var(--bg-soft); border-radius: 0 8px 8px 0; padding: 0.6rem 0.85rem; margin: 0 0 1rem; }
 .status-box p { margin: 0.25rem 0; font-size: 1rem; }
 .status-box p:first-child { font-weight: 600; }
-.status-established, .status-derived, .status-robust { border-left-color: var(--established); }
-.status-mainstream-hypothesis, .status-imported, .status-differs { border-left-color: var(--mainstream-hypothesis); }
-.status-conjecture, .status-assumed { border-left-color: var(--conjecture); }
-.status-analogy-only, .status-inert-by-construction { border-left-color: var(--analogy-only); }
-.status-failed { border-left-color: var(--failed); }
-.status-dead-end { border-left-color: var(--dead-end); }
-.status-contested { border-left-color: var(--contested); }
-.status-reproduced { border-left-color: var(--reproduced); }
+.status-box.mark-heavy { border-left: 5px solid var(--ink); }
+.status-box.mark-solid { border-left: 3px solid var(--ink); }
+.status-box.mark-thin { border-left: 2px solid var(--muted); }
+.status-box.mark-double { border-left: 7px double var(--ink); }
+.status-box.mark-dashed { border-left: 3px dashed var(--ink); }
+.status-box.mark-dotted { border-left: 3px dotted var(--ink); }
+.status-box.mark-fail { border-left: 3px solid var(--fail-ink); }
+.status-box.mark-fail-dashed { border-left: 3px dashed var(--fail-ink); }
 .human h4 { margin: 1rem 0 0.2rem; font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); font-weight: 600; }
 .human h4 + p { margin: 0; font-size: 1.04rem; line-height: 1.6; }
 .plain-note, .plain-missing { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
@@ -1095,3 +1128,19 @@ details.tech { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-to
 details.tech > summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
 details.tech[open] > summary { margin-bottom: 0.6rem; }
 .row .pill { align-self: start; height: fit-content; white-space: nowrap; }
+
+/* In list rows the mark shows its words; the label code stays in the tooltip and the detail panel. */
+.row .pill { white-space: normal; max-width: 10.5rem; line-height: 1.25; }
+.row .mark-code { display: none; }
+.spine-node .mark-line { width: 1.2em; }
+
+/* Dark instrument plates keep light text, whatever the page theme. */
+.pg-frame, .map-frame, .lattice-live, .lattice-play {
+  --ink: #ece6da;
+  --muted: #a39d92;
+  --faint: #847e74;
+  --line: #2c3040;
+  --bg-elev: #1b1e27;
+  --bg-soft: #20232d;
+  color: var(--ink);
+}

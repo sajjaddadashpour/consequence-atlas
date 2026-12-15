@@ -1,5 +1,5 @@
 /* Atlas presentation. Status colours and copy only. The engine stays in site/engine/. */
-import { formatNumber } from "./views.js";
+import { formatNumber, pill as markPill } from "./views.js";
 
 const STATUS_CHAR = { PASS: "P", WEAK: "W", OPEN: "O", CONTESTED: "C", FAIL: "F", BLOCKED: "B" };
 const CHAR_STATUS = { P: "PASS", W: "WEAK", O: "OPEN", C: "CONTESTED", F: "FAIL", B: "BLOCKED" };
@@ -218,7 +218,7 @@ function paintSpine(root, stages, opts) {
     button.setAttribute("aria-pressed", selected === stage.id ? "true" : "false");
     const label = dominantLabel(stage);
     const pill = label
-      ? '<span class="pill pill-' + escapeHtml(String(label).toLowerCase()) + '">' + escapeHtml(label) + "</span>"
+      ? (window.AtlasMarks && window.AtlasMarks.MARKS[label] ? window.AtlasMarks.html(label, { code: false }) : markPill(label))
       : '<span class="spine-no-pill quiet">No stored link label</span>';
     button.innerHTML =
       '<span class="spine-status">' + escapeHtml(stage.status || "—") + "</span>" +
@@ -455,7 +455,6 @@ function assumptionsFor(index, id) {
 
 function linkBlock(link, index) {
   const label = link.label || "—";
-  const slug = String(label).toLowerCase();
   const assumptions = assumptionsFor(index, link.id);
   let assume = "";
   if (assumptions === null) {
@@ -478,8 +477,7 @@ function linkBlock(link, index) {
   const reason = link.reason
     ? "<details class=\"link-fold\"><summary>Rule note</summary><p class=\"quiet\">" + escapeHtml(link.reason) + "</p></details>"
     : "";
-  return "<div class=\"link-block\"><p><span class=\"pill pill-" + slug + "\">" +
-    escapeHtml(label) + "</span> <code>" + escapeHtml(link.id) + "</code></p>" +
+  return "<div class=\"link-block\"><p>" + markPill(label) + " <code>" + escapeHtml(link.id) + "</code></p>" +
     status + assume + sources + reason + "</div>";
 }
 
@@ -508,7 +506,7 @@ function initDrawer() {
 function openStageDrawer(stage, index) {
   const parts = [
     "<p class=\"mono\" data-status=\"" + escapeHtml(stage.status || "") + "\">" + escapeHtml(stage.status || "—") + "</p>",
-    "<p class=\"quiet\">Status from the locked rules at the dials on the board. The pills are the honesty labels stored on the links. A status is not a label. Opening this does not promote a link.</p>",
+    "<p class=\"quiet\">Status from the locked rules at the dials on the board. The line marks are the honesty labels stored on the links. A status is not a label. Opening this does not promote a link.</p>",
   ];
   (stage.links || []).forEach((link) => { parts.push(linkBlock(link, index)); });
   if (!stage.links || !stage.links.length) {
@@ -608,9 +606,7 @@ function paintLinked(root, index, stageId, stageNameText, onOpen) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "linked-chip";
-    const slug = String(link.label || "").toLowerCase();
-    button.innerHTML = '<span class="pill pill-' + slug + '">' + escapeHtml(link.label || "—") +
-      '</span> <code>' + escapeHtml(link.id) + "</code>";
+    button.innerHTML = markPill(link.label) + ' <code>' + escapeHtml(link.id) + "</code>";
     button.addEventListener("click", function () { onOpen(link); });
     list.appendChild(button);
   });
@@ -619,8 +615,7 @@ function paintLinked(root, index, stageId, stageNameText, onOpen) {
 
 function openLinkDrawer(link, index) {
   const parts = [
-    "<p><span class=\"pill pill-" + String(link.label || "").toLowerCase() + "\">" + escapeHtml(link.label || "—") +
-      "</span></p>",
+    "<p>" + markPill(link.label) + "</p>",
     "<p class=\"quiet\">Label stored on the link. The map does not change it.</p>",
     "<p class=\"mono\">" + escapeHtml(link.from_name || link.from || "") + " → " + escapeHtml(link.to_name || link.to || "") + "</p>",
     linkBlock(link, index),

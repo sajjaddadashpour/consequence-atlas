@@ -22,6 +22,12 @@
     return "pill pill-" + String(label || "").toLowerCase();
   }
 
+  // Confidence mark (line + plain words + label code) from marks.js, which site/build.py writes.
+  function mark(label, opts) {
+    if (window.AtlasMarks) return window.AtlasMarks.html(label, opts);
+    return mark(label);
+  }
+
   function fmtNum(value) {
     if (value === null || value === undefined || value === "") return "—";
     if (typeof value === "number") {
@@ -203,7 +209,7 @@
       }
       const rowTitle = item.summary || item.display_name || topicOf(item) || titleOf(item);
       btn.innerHTML =
-        '<span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span>" +
+        mark(item.label) +
         '<span class="rowtext"><span class="summary' + (item.summary ? "" : " summary-none") + '">' + escapeHtml(rowTitle) + "</span>" +
         (item.summary ? "" : '<span class="nosummary">Plain-English summary not written yet</span>') +
         '<span class="id">' + escapeHtml(shortId(item.id)) + "</span></span>" +
@@ -414,7 +420,8 @@
     return '<div class="human">' +
       '<p class="human-kind"><span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span> " + escapeHtml(kindText(item)) + "</p>" +
       '<h3 class="plain-title">' + escapeHtml(recordTitle(item)) + "</h3>" +
-      '<div class="status-box status-' + escapeHtml(String(item.label || "").toLowerCase()) + '">' + sentences + "</div>" +
+      '<div class="status-box status-' + escapeHtml(String(item.label || "").toLowerCase()) +
+        (window.AtlasMarks ? " mark-" + window.AtlasMarks.style(item.label) : "") + '">' + sentences + "</div>" +
       body + "</div>";
   }
 
@@ -514,7 +521,7 @@
       const all = document.createElement("button");
       all.type = "button";
       all.dataset.label = "";
-      all.innerHTML = '<span class="pill">All colours</span>';
+      all.innerHTML = '<span class="pill">All labels</span>';
       all.addEventListener("click", function () {
         $("label").value = "";
         $("label").dispatchEvent(new Event("change"));
@@ -526,7 +533,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.label = label;
-        button.innerHTML = '<span class="' + pillClass(label) + '">' + escapeHtml(label) + "</span>";
+        button.innerHTML = mark(label);
         button.addEventListener("click", function () {
           $("label").value = label;
           $("label").dispatchEvent(new Event("change"));
