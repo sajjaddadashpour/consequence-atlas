@@ -7,3 +7,11 @@ sources:
 - derive.d2
 status: active
 notes: 'PASS n = 3: numeric E = -0.2500 test units (exact -1/4). FAIL n = 4 (1/r^2 at the collapse threshold) and n = 5 (energy falls without bound as the core shrinks). WEAK n <= 2: everything binds; chemistry unrecognisable (no source; flagged). PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n >= 4, where l.s03.gravity-orbits FAILs in the same stage.'
+plain:
+  summary: A hydrogen-like atom has a lowest, stable energy level in 3 space dimensions but collapses in 4 or 5.
+  says: This link checks whether an electron bound to a nucleus settles into a lowest energy state. In 3 space dimensions it does. In 4 it sits right at the edge of collapse, and in 5 the energy keeps falling as the electron moves inward, so there is no stable atom.
+  evidence: Our own calculation (derive.d2). In 3 dimensions it gets the exact textbook value of -1/4 in test units. The claim that 2 or fewer dimensions make chemistry unrecognisable has no source yet and is flagged.
+  result: 'Passes in 3 dimensions and fails in 4 and 5. It never decides a verdict alone: it fails only where the gravity-and-orbits link already fails.'
+  would_change_mind: An error in the calculation, or a stabilising effect missing from the simple model.
+  why_matters: It is a check we computed ourselves on a step the atlas also takes from the literature.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)
