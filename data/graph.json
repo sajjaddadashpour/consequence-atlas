@@ -2,13 +2,13 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "e8df76332c9e300239a9d2f605a9b6d291091928",
+  "source_commit": "91561f9e9eb6b35318848f18fadc8f8b209569b9",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
-    "nodes": 21,
+    "nodes": 27,
     "stages": 15,
-    "dials": 6,
+    "dials": 12,
     "edges": 25,
     "gaps": 5
   },
@@ -273,6 +273,29 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/arrow.yaml"
     },
     {
+      "id": "baryon-asymmetry",
+      "type": "dial",
+      "name": "Matter left over after antimatter",
+      "label": null,
+      "status": null,
+      "symbol": "η",
+      "units": "baryons per photon, relative to ours (eta / eta_ours); smaller means less matter survived the early annihilation",
+      "ours": 1,
+      "range": [
+        0.01,
+        100
+      ],
+      "scale": "log",
+      "sources": [
+        "planck2018",
+        "hogan2000",
+        "tarw2006"
+      ],
+      "sources_count": 3,
+      "path": "dials/baryon-asymmetry.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/baryon-asymmetry.yaml"
+    },
+    {
       "id": "beta",
       "type": "dial",
       "name": "Electron-to-proton mass ratio",
@@ -342,6 +365,94 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/dimensions.yaml"
     },
     {
+      "id": "fluctuation-amplitude",
+      "type": "dial",
+      "name": "Size of the early density ripples",
+      "label": null,
+      "status": null,
+      "symbol": "Q",
+      "units": "amplitude of the primordial density fluctuations, Q / Q_ours",
+      "ours": 1,
+      "range": [
+        0.01,
+        100
+      ],
+      "scale": "log",
+      "sources": [
+        "tegmark-rees1998",
+        "tarw2006",
+        "planck2018"
+      ],
+      "sources_count": 3,
+      "path": "dials/fluctuation-amplitude.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/fluctuation-amplitude.yaml"
+    },
+    {
+      "id": "neutrino-mass",
+      "type": "dial",
+      "name": "Neutrino masses",
+      "label": null,
+      "status": null,
+      "symbol": "Σm_ν",
+      "units": "sum of the three neutrino masses in eV; oscillations give at least 0.06, recorded as 0.06",
+      "ours": 0.06,
+      "range": [
+        0.001,
+        10
+      ],
+      "scale": "log",
+      "sources": [
+        "tegmark-vilenkin-pogosian2005",
+        "planck2018"
+      ],
+      "sources_count": 2,
+      "path": "dials/neutrino-mass.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/neutrino-mass.yaml"
+    },
+    {
+      "id": "spatial-curvature",
+      "type": "dial",
+      "name": "Curvature of space (flatness)",
+      "label": null,
+      "status": null,
+      "symbol": "Ω_k",
+      "units": "curvature density parameter Omega_k today (0 = flat, positive = open, negative = closed)",
+      "ours": 0,
+      "range": [
+        -1,
+        1
+      ],
+      "scale": "linear",
+      "sources": [
+        "planck2018",
+        "freivogel2006"
+      ],
+      "sources_count": 2,
+      "path": "dials/spatial-curvature.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/spatial-curvature.yaml"
+    },
+    {
+      "id": "strong-cp-angle",
+      "type": "dial",
+      "name": "Strong CP angle",
+      "label": null,
+      "status": null,
+      "symbol": "θ̄",
+      "units": "radians; the measured value is below about one part in ten billion and is recorded as 0",
+      "ours": 0,
+      "range": [
+        0,
+        3.14159
+      ],
+      "scale": "linear",
+      "sources": [
+        "ubaldi2010"
+      ],
+      "sources_count": 1,
+      "path": "dials/strong-cp-angle.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/strong-cp-angle.yaml"
+    },
+    {
       "id": "strong",
       "type": "dial",
       "name": "Strong-force change",
@@ -362,6 +473,28 @@
       "sources_count": 2,
       "path": "dials/strong.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/strong.yaml"
+    },
+    {
+      "id": "weak-scale",
+      "type": "dial",
+      "name": "Weak scale (Higgs vacuum value)",
+      "label": null,
+      "status": null,
+      "symbol": "v",
+      "units": "Higgs vacuum expectation value relative to ours (v / v_ours)",
+      "ours": 1,
+      "range": [
+        0.1,
+        10
+      ],
+      "scale": "log",
+      "sources": [
+        "agrawal1998",
+        "hogan2000"
+      ],
+      "sources_count": 2,
+      "path": "dials/weak-scale.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/dials/weak-scale.yaml"
     }
   ],
   "edges": [
