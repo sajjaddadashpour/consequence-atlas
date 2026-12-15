@@ -4,7 +4,7 @@ Written by Claude (first draft; field owner to check). This is a reading list fo
 
 ## What this pass changed
 
-- **25 new edges** on programs that had no lineage at all, so the programs with no family-tree edge in either direction drop from 69 to 39. Lineage edges total 279. Each new edge's `note` begins "Claude, second pass 2026-12-15".
+- **25 new edges** (23 family links and 2 killers), so the programs with no family-tree edge in either direction drop from 69 to 39. Lineage edges total 279. Each new edge's `note` begins "Claude, second pass 2026-12-15".
 - **One killer named:** `a.prog.kelvin-vortex-atom` killed-by the Geiger–Marsden and Rutherford nuclear atom (1909–1911). The DOI is in `external_refs`, not checked yet, because arXiv and Crossref were unreachable from this session.
 - **One edge removed:** `a.prog.split-susy` reduces-to `a.prog.mssm`. By `LINEAGE.md`, reduces-to points from the general theory to the specific one it contains. Split SUSY is a corner of the MSSM's parameter space, so the edge pointed the wrong way. The correct relation, split-susy descends-from mssm (standard), was already on the file.
 - **Two notes added** to guesses that had none: `thooft-ca` to `cellular-automaton-universe` and `vsl` to `varying-constants`.
