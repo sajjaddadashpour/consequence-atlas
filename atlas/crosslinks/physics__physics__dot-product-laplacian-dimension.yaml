@@ -1,0 +1,27 @@
+id: x.physics.dot-product-laplacian-dimension
+a:
+  field: physics
+  pattern: 'A positive dot product fixes a Laplacian; with it, the free scalar field law has covariance hbar(-Laplacian + m^2)^-1 in any dimension D >= 2, so this route leaves the number of dimensions open.'
+  refs:
+  - a.prog.dot-product-reconstruction
+b:
+  field: physics
+  pattern: 'The same Laplacian fixes the static force law: its Green function falls as 1/r^(n-2) in n space dimensions. With that law, stable circular orbits and a hydrogen-like ground state exist for n = 3 and fail for n >= 4 (atlas derivations d1, d2).'
+  refs:
+  - l.s03.orbit-stability
+  - l.s03.hydrogen-ground-state
+connection: 'Both sides use one object, the Laplacian of the dot product. The reconstruction on side a builds the free quantum field from it and does not choose D; the derivations on side b use its Green function and select n = 3 for stable orbits and atoms. Together they split "why quantum fields" from "why three space dimensions": the first is answered (for a free scalar) without fixing D, the second by stability under the same operator.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: 'The force laws used in d1 and d2 shown not to be Green functions of the same Laplacian (for example a different falloff in n dimensions), or the reconstruction on side a shown to fix D after all, or its Lean rebuild failing.'
+sources:
+- mostaque2026-dot-product
+- derive.d1
+- derive.d2
+depends_on:
+- a.prog.dot-product-reconstruction
+status: active
+proposed_by: claude
+notes: 'Drafted 2026-12-14 from the Board 0087 review. Side a''s field is a free massive scalar; side b''s 1/r^(n-2) is the massless static limit. The card claims a shared operator, not that the reconstruction derives the d1/d2 forces.'

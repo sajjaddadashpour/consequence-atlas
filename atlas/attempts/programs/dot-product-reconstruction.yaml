@@ -1,0 +1,23 @@
+id: a.prog.dot-product-reconstruction
+kind: program
+title: Free scalar quantum field theory from one positive dot product (Mostaque 2026)
+statement: One positive dot product in dimension D >= 2, with sum, product, equal-values and maximum-entropy rules, is argued to fix a Gaussian law with covariance hbar(-Laplacian + m^2)^-1 and, by reflection and continuation, a Fock space, unitary evolution, Poincare covariance, Born rule and Luders update; a Lean companion checks the chain.
+field: physics
+area: qm-foundations
+origin:
+  type: outside-paper
+  by: E. Mostaque 2026
+  ref: url:https://github.com/emad-ii/dot-product/tree/4ea3faa185e908199b65bc1ff08f903e593b59b8
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- a.prog.qm-reconstruction
+- a.test.dot-product-review-v1
+- x.mathematics.sum-product-composition
+- x.physics.dot-product-laplacian-dimension
+sources:
+- mostaque2026-dot-product
+changes_if: An independent rebuild of the Lean companion at 4ea3faa that fails, or a peer-reviewed objection naming a failing step, would lower or kill it; an outside rebuild that passes, with the three standalone Lean links composed into one statement, would support raising the mathematical part.
+proposed_by: Claude (intake 2026-12-14, Board 0087)
+notes: 'Not peer reviewed; no outside rebuild of the Lean code yet (author CI passed on byte-identical source). Its endpoint is the known free massive scalar field (Nelson 1973; Osterwalder-Schrader), so as physics it reconstructs known theory; m, hbar and D stay free. Our review (a.test.dot-product-review-v1) killed the headline "one axiom suffices": seven further premises do physical work. No rival set: like a.prog.qm-reconstruction, a foundations row that does not answer one question.'

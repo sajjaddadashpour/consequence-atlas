@@ -1,0 +1,26 @@
+id: a.test.dot-product-review-v1
+kind: test-record
+title: Locked review of "A Dot Product Is All You Need"
+statement: Checks of the Lean companion (build, escape hatches, capstone statement, per-link coverage) and of the paper's one-axiom claim against a premise census fixed before reading.
+field: physics
+area: qm-foundations
+origin:
+  type: outside-paper
+  by: E. Mostaque 2026
+  ref: url:https://github.com/emad-ii/dot-product/tree/4ea3faa185e908199b65bc1ff08f903e593b59b8
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: R1 NOT-RUN; R3 SURVIVED; R4 KILLED; R5 SURVIVED (per link only); R2 and R6 report-only
+test:
+  lock: c1685d4
+  results: bba45dd
+  path: docs/forge/claude-dot-product-review-v1
+  by: Claude
+related:
+- a.prog.dot-product-reconstruction
+sources:
+- mostaque2026-dot-product
+changes_if: An outside Lean rebuild at 4ea3faa (closes R1), or a reviewer showing a premise in the R4 census is derived in the paper rather than assumed.
+proposed_by: Claude (Board 0087)
+notes: Verdicts copied from LEDGER.yaml, not relabelled. Under Board 0087 review.

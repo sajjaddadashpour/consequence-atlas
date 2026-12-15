@@ -1,0 +1,22 @@
+id: x.mathematics.sum-product-composition
+a:
+  field: mathematics
+  pattern: 'Cauchy functional equations: a bounded solution of f(x + y) = f(x) + f(y) is linear, and a positive bounded solution of phi(a + b) = phi(a) phi(b) is exponential; the second reduces to the first by taking logarithms.'
+b:
+  field: physics
+  pattern: 'Four places in free quantum field theory where a quantity that adds is paired with one that multiplies: squared lengths add and independent laws multiply (Gaussian law); normal distances add and normalized kernels multiply (exp(-s omega) shift, hence unitary evolution); systems add and state spaces multiply (Fock exponential, epsilon(u + v) = epsilon(u) tensor epsilon(v)); squared overlaps add and so do probabilities (Born weights).'
+  refs:
+  - a.prog.dot-product-reconstruction
+connection: 'The same two functional equations, solved once, give the exponential or linear form in each of the four places named on side b; Mostaque 2026 (section 5) states this and its Lean companion proves the doubling argument (interval_chord) used for both. Each identification on side b is standard on its own (Herschel-Maxwell for the Gaussian, semigroup exponentials, the Fock exponential law, additivity-plus-symmetry for Born weights); the card records the shared equation, not a new result.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: 'A step on side b that, read in its source, needs something other than one of the two equations to fix its form (for example the Gaussian needing a moment or continuity assumption the equation does not supply), or an outside rebuild of the Lean doubling lemma that fails.'
+sources:
+- mostaque2026-dot-product
+depends_on:
+- a.prog.dot-product-reconstruction
+status: active
+proposed_by: claude
+notes: 'Drafted 2026-12-14 from the Board 0087 review. CONJECTURE because its source is unreviewed and its Lean is not yet rebuilt outside the author CI; the mathematics of side a is textbook. A candidate pattern for the causal language: "adds here, multiplies there".'
