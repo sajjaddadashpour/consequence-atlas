@@ -1,0 +1,41 @@
+experiment: claude-dot-product-review-v1
+data: real
+predictions:
+- id: R1
+  says: the Lean file compiles at the pinned versions with no sorry (rerun here)
+  kind: derived
+  blind: true
+  rule: {op: is, threshold: true}
+  verdict: NOT-RUN
+  note: cache.mathlib.org refused here; the author's public CI passed on byte-identical Lean source (review.json R1)
+- id: R2
+  says: no escape hatches (sorry, admit, axiom, opaque, implemented_by, extern, native_decide, unsafe, partial) in code
+  kind: derived
+  blind: true
+  value_from: {file: review.json, path: R2.escape_hatches_in_code}
+  rule: {op: '==', threshold: 0}
+  verdict: SURVIVED
+  note: text audit with comments and strings removed; '#print axioms' was not run here
+- id: R3
+  says: the capstone theorem states what the README says (12 Table-1 predicates on momentumFock)
+  kind: derived
+  blind: true
+  value_from: {file: review.json, path: R3.matches_readme}
+  rule: {op: is, threshold: true}
+  verdict: SURVIVED
+- id: R4
+  says: one axiom suffices (no premise beyond the dot product other than rules of inference or probability)
+  kind: derived
+  blind: true
+  value_from: {file: review.json, path: R4.one_axiom_claim_holds}
+  rule: {op: is, threshold: true}
+  verdict: KILLED
+  note: 7 premises tagged ASSUMED and 1 IMPORTED (review.json R4)
+- id: R5
+  says: every link of the chain has a Lean theorem
+  kind: derived
+  blind: true
+  value_from: {file: review.json, path: R5.all_links_lean}
+  rule: {op: is, threshold: true}
+  verdict: SURVIVED
+  note: per link only, read from statements; 3 links are standalone and not composed into paper1_determination; not built here

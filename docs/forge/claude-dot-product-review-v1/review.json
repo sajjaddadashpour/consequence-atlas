@@ -1,0 +1,65 @@
+{
+  "target": {
+    "repo": "https://github.com/emad-ii/dot-product",
+    "commit": "4ea3faa185e908199b65bc1ff08f903e593b59b8",
+    "lean_sha256": "c055eb192d4f43a4cc1dcbaaaacbfdeeed52b9375fede240ba81684f1b449a16",
+    "lean_lines": 43934,
+    "paper_pages": 4
+  },
+  "R1": {
+    "built_here": false,
+    "reason": "cache.mathlib.org refused by this workspace's network (HTTP 403); a full Mathlib build from source on 2 cores was not attempted",
+    "author_ci": "public GitHub Actions run for 71f9bdd (2026-11-27) reported success; lean/, scripts/check-lean.sh and .github/ are byte-identical between 71f9bdd and 4ea3faa (git diff empty)"
+  },
+  "R2": {
+    "print_axioms_run_here": false,
+    "escape_hatches_in_code": 0,
+    "counts": {"sorry": 0, "admit": 0, "axiom": 0, "opaque": 0, "implemented_by": 0, "extern": 0, "native_decide": 0, "unsafe": 0, "partial": 0},
+    "theorems": 1727,
+    "definitions": 559
+  },
+  "R3": {
+    "capstone": "DotProduct.theorem1_table1_axioms",
+    "matches_readme": true,
+    "starts_from": "a concrete, defined Fock space momentumFock(volume) with fockH built on modeDispersion m = sqrt(|k|^2 + m^2) (a definition, line 7196)",
+    "wider_theorem": "DotProduct.paper1_determination (line 42163) starts from the free-box lattice Gaussian law with given hbar, m > 0 and proves the continuum limit, Markov property, reflection = conditioning, unique Fock identification, unitary continuation, Poincare covariance, spectrum, spacelike two-point function, cyclicity, and includes the capstone"
+  },
+  "R4": {
+    "one_axiom_claim_holds": false,
+    "premises_beyond_dot_product": [
+      {"premise": "readings are a single real scalar field sampled by Schwartz tests", "tag": "ASSUMED"},
+      {"premise": "equal values: law invariant under rotations mixing independent copies (Herschel-Maxwell condition that forces the Gaussian)", "tag": "ASSUMED"},
+      {"premise": "maximum entropy with constraints chosen as site and nearest-neighbour edge-difference mean squares on a lattice graph (this choice puts the Laplacian in)", "tag": "ASSUMED"},
+      {"premise": "regime r < mean eigenvalue (readings smoother than white noise), giving hbar > 0", "tag": "ASSUMED"},
+      {"premise": "higher-degree no-go limited to local, translation- and rotation-invariant precisions with polynomial symbol", "tag": "ASSUMED"},
+      {"premise": "events are closed subspaces (projections), and weights are invariant under unitaries fixing the state", "tag": "ASSUMED"},
+      {"premise": "imaginary part of the continued normal distance is read as physical time", "tag": "ASSUMED"},
+      {"premise": "Osterwalder-Schrader reconstruction pattern (reflection positivity to Hilbert space, continuation to real time)", "tag": "IMPORTED"}
+    ],
+    "n_assumed_beyond_rules": 7,
+    "free_constants": ["m", "hbar", "D"]
+  },
+  "R5": {
+    "links": [
+      {"link": "copy-rotation invariance -> Gaussian law", "status": "LEAN", "theorem": "gaussian_of_copyRotation", "composed_into_determination": false},
+      {"link": "lattice MaxEnt -> precision aI + bL, hbar and m > 0", "status": "LEAN", "theorem": "lattice_covariance_determination", "composed_into_determination": false},
+      {"link": "lattice -> continuum Gaussian law", "status": "LEAN", "theorem": "tendsto_freeBox_schwartz_joint_law", "composed_into_determination": true},
+      {"link": "reflection positivity / Markov property", "status": "LEAN", "theorem": "massive_plane_condIndep, massive_reflection_eq_conditioning", "composed_into_determination": true},
+      {"link": "higher local degrees excluded (two pulses)", "status": "LEAN", "theorem": "positive_polynomial_two_pulses_force_affine", "composed_into_determination": false},
+      {"link": "conditioning -> plane L2 -> unique Fock space", "status": "LEAN", "theorem": "massive_spatial_fock_unique", "composed_into_determination": true},
+      {"link": "continuation -> unitary evolution, Poincare, spectrum", "status": "LEAN", "theorem": "measured_shift_continuation, continuous_fockPoincare", "composed_into_determination": true},
+      {"link": "Born weights and Luders update", "status": "LEAN", "theorem": "born_of_event_rules, table1ProjectionUpdate_holds", "composed_into_determination": true}
+    ],
+    "n_links": 8,
+    "n_lean": 8,
+    "n_not_composed": 3,
+    "all_links_lean": true,
+    "caveat": "statuses read from theorem statements; none built here (R1 NOT-RUN)"
+  },
+  "R6": {
+    "field": "free real scalar, massive, bosonic",
+    "interactions": false,
+    "spin_gauge_gravity": false,
+    "numerical_predictions": false
+  }
+}
