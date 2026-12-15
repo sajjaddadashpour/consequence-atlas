@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consequence-atlas.org/schema/v0/bench-candidate.schema.json",
+  "title": "Bench candidate files",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "title",
+          "scope"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^cand\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+          },
+          "role": {
+            "enum": [
+              "calibration",
+              "proposal"
+            ]
+          },
+          "from_attempt": {
+            "type": "string",
+            "pattern": "^a\\.(prog|test|idea)\\."
+          },
+          "title": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "gravity",
+                "spacetime",
+                "quantum",
+                "particles",
+                "cosmology"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "boolean",
+                "number",
+                "string",
+                "null"
+              ]
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fails": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "constraint id -> exact experiment text of the killed-by edge it reproduces"
+              },
+              "no_hard_fails": {
+                "const": true
+              }
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "attempt",
+          "experiment",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "type": "string"
+          },
+          "experiment": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

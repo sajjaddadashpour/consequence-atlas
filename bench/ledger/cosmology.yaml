@@ -1,0 +1,282 @@
+# Constraint ledger: cosmology and astrophysics.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check). Label starts at CONJECTURE.
+constraints:
+- id: c.cmb-blackbody
+  tier: hard
+  sector: cosmology
+  mode: structural
+  title: There is a relic microwave glow with a near-perfect thermal spectrum
+  requirement: The candidate must predict relic radiation filling space (discovered in 1965) with a thermal spectrum; COBE FIRAS limits distortions to |mu| < 9e-5 and |y| < 1.5e-5.
+  check:
+    all:
+    - {path: cosmology.relic_radiation, equals: true}
+    - {path: cosmology.cmb_blackbody, equals: true}
+  evidence_kind: observation
+  sources: [fixsen1996-firas, reg.plasma-cosmology]
+  external_refs: ['doi:10.1086/148307']
+  derived_from:
+    killed_by: [a.prog.steady-state, a.prog.plasma-cosmology]
+    rival_sets: [q.physics.cosmic-origin]
+  label: CONJECTURE
+  plain:
+    summary: Space is filled with a faint microwave glow whose spectrum is almost exactly that of a warm body, and a cosmology must explain it.
+    says: The universe glows at about three degrees above absolute zero in every direction. A hot, dense early universe gives this naturally.
+    evidence: Found by Penzias and Wilson in 1965; its spectrum was measured with great precision by the FIRAS instrument on COBE (Fixsen and colleagues). Structural check.
+    result: The steady-state universe, which has no hot past, and plasma cosmology, which does not give a clean thermal spectrum, fail.
+    would_change_mind: A clear distortion of the spectrum beyond the FIRAS limits, or a non-thermal origin shown to give the same spectrum.
+    why_matters: It is the main evidence for a hot early universe, which nearly every surviving candidate keeps.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.cmb-peaks
+  tier: hard
+  sector: cosmology
+  mode: structural
+  title: The microwave glow shows acoustic peaks
+  requirement: The candidate must give the pattern of acoustic peaks in the temperature map of the microwave background seen by WMAP and Planck.
+  check: {path: cosmology.cmb_acoustic_peaks, equals: true}
+  evidence_kind: observation
+  sources: [planck2018]
+  derived_from:
+    killed_by: [a.prog.qssc, a.prog.milne]
+    rival_sets: [q.physics.cosmic-origin]
+  label: CONJECTURE
+  plain:
+    summary: The faint ripples in the microwave glow have a regular pattern of sound-wave peaks, which a cosmology must produce.
+    says: In the early universe, sound waves rang through the hot gas. They left a regular pattern of hot and cold spots of preferred sizes.
+    evidence: Sky maps from the WMAP and Planck satellites. Structural check.
+    result: The quasi-steady-state model and the empty Milne universe fail.
+    would_change_mind: A different mechanism shown to give the same peak pattern.
+    why_matters: The peaks fix many basic numbers of the universe, so any candidate cosmology must match them.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.flat-space
+  tier: hard
+  sector: cosmology
+  mode: numeric
+  title: Space on the largest scales is very nearly flat
+  requirement: The curvature density Omega_K must lie between -0.005 and 0.005 (Planck 2018 with BAO gives 0.0007 +/- 0.0019).
+  check: {path: cosmology.omega_k, between: [-0.005, 0.005]}
+  bound_basis: generous
+  evidence_kind: observation
+  sources: [planck2018]
+  derived_from:
+    killed_by: [a.prog.milne]
+    rival_sets: [q.physics.cosmic-origin, q.physics.initial-conditions]
+  label: CONJECTURE
+  plain:
+    summary: Space on the largest scales is flat to better than about half a percent, so an empty curved universe does not fit.
+    says: Space could be curved like a ball or a saddle on huge scales. The sizes of the microwave spots and of galaxy patterns tell us how much.
+    evidence: Planck satellite data combined with galaxy surveys.
+    result: The Milne universe, which is empty and so strongly curved, fails.
+    would_change_mind: New data that find clear curvature.
+    why_matters: Flatness is one of the facts inflation was invented to explain.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.sn-time-dilation
+  tier: hard
+  sector: cosmology
+  mode: structural
+  title: Distant supernovae unfold in slow motion, as expansion predicts
+  requirement: Light curves of distant type Ia supernovae are stretched in time by (1 + z); the candidate's redshift mechanism must give this.
+  check: {path: cosmology.sn_time_dilation, equals: true}
+  evidence_kind: observation
+  sources: [reg.tired-light]
+  derived_from:
+    killed_by: [a.prog.tired-light]
+    rival_sets: [q.physics.cosmic-origin]
+  label: CONJECTURE
+  plain:
+    summary: Far-away exploding stars seem to brighten and fade more slowly, just as an expanding universe predicts, which rules out tired light.
+    says: If light from far galaxies were redder only because it lost energy on the way, events there would not look slowed down. In an expanding universe they do.
+    evidence: Supernova light-curve studies, including Goldhaber and colleagues. Structural check.
+    result: Tired-light models fail.
+    would_change_mind: Supernova data that show no stretching with distance.
+    why_matters: It is a direct test that space is expanding.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.bulk-flow
+  tier: hard
+  sector: cosmology
+  mode: numeric
+  title: No large coherent flow of galaxy clusters
+  requirement: The bulk flow of galaxy clusters on Gpc scales must be below 254 km/s (Planck, 95 percent confidence).
+  check: {path: cosmology.bulk_flow_kms, max: 254}
+  bound_basis: cited
+  evidence_kind: observation
+  sources: [reg.dark-flow]
+  derived_from:
+    killed_by: [a.prog.dark-flow]
+    rival_sets: [q.physics.anomalies-new-physics]
+  label: CONJECTURE
+  plain:
+    summary: Galaxy clusters are not all drifting together in one direction at high speed, as the dark-flow claim said.
+    says: The dark-flow claim was that clusters stream together, pulled by something beyond what we can see.
+    evidence: Planck measured cluster motions through their effect on the microwave glow and set a limit of 254 km/s.
+    result: The dark-flow claim fails.
+    would_change_mind: A repeat measurement that sees a large common flow.
+    why_matters: It is a calibration case for a reported anomaly that later data did not support.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.tensor-ratio
+  tier: hard
+  sector: cosmology
+  mode: numeric
+  title: Primordial gravitational waves are weak (r < 0.036)
+  requirement: If the candidate has inflation, the tensor-to-scalar ratio r must be below 0.036 (BICEP/Keck 2021, 95 percent confidence); chaotic inflation with a mass-squared potential gives about 0.13.
+  applies_if: {path: inflation.present, equals: true}
+  check: {path: inflation.r, max: 0.036}
+  bound_basis: cited
+  evidence_kind: observation
+  sources: [bicep-keck2021]
+  derived_from:
+    killed_by: [a.prog.chaotic-phi2]
+    rival_sets: [q.physics.cosmic-origin]
+  label: CONJECTURE
+  plain:
+    summary: Inflation must not have made strong gravitational waves; the simplest model makes too many.
+    says: Inflation shakes space itself, leaving gravitational waves that would twist the polarisation of the microwave glow. How strong they are is measured by a number called r.
+    evidence: The BICEP and Keck telescopes at the South Pole, with Planck and WMAP data.
+    result: The simplest chaotic inflation, with a mass-squared potential, gives about 0.13 and fails.
+    would_change_mind: A detection of r above the limit.
+    why_matters: It picks among inflation models, which are the leading account of the start of the hot big bang.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.spectral-index
+  tier: hard
+  sector: cosmology
+  mode: numeric
+  title: Primordial ripples are slightly stronger on large scales (n_s just below 1)
+  requirement: If the candidate has inflation, the scalar spectral index n_s must lie between 0.9565 and 0.9733 (Planck 2018 gives 0.9649 +/- 0.0042; band is about two standard deviations).
+  applies_if: {path: inflation.present, equals: true}
+  check: {path: inflation.n_s, between: [0.9565, 0.9733]}
+  bound_basis: generous
+  evidence_kind: observation
+  sources: [planck2018]
+  derived_from:
+    killed_by: [a.prog.hybrid-inflation]
+    rival_sets: [q.physics.cosmic-origin]
+  label: CONJECTURE
+  plain:
+    summary: The seed ripples of the universe are a little stronger on large scales than small ones, and inflation models must match that tilt.
+    says: Inflation stretches tiny quantum jitters into the seeds of galaxies. Their strength changes slightly with size, measured by a number called n_s.
+    evidence: Planck satellite data give 0.9649.
+    result: The simplest hybrid inflation models, which give a tilt the wrong way (above 1), fail.
+    would_change_mind: A shift of the measured tilt to 1 or above.
+    why_matters: Together with r it is the main way to test inflation models.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.graceful-exit
+  tier: hard
+  sector: cosmology
+  mode: structural
+  title: Inflation must end smoothly and reheat the universe
+  requirement: If the candidate has inflation, it must end in a way that fills the universe evenly with hot matter; in old inflation the bubbles of the new phase never join up.
+  applies_if: {path: inflation.present, equals: true}
+  check: {path: inflation.graceful_exit, equals: true}
+  evidence_kind: theorem
+  sources: [guth-weinberg1983]
+  derived_from:
+    killed_by: [a.prog.old-inflation]
+    rival_sets: [q.physics.cosmic-origin]
+  label: CONJECTURE
+  plain:
+    summary: Inflation has to stop everywhere and turn into hot matter evenly; Guth's first version could not.
+    says: In Guth's original inflation the universe escaped by forming bubbles of a new state. The space between them kept inflating, so the bubbles never merged.
+    evidence: A calculation by Guth and Weinberg in 1983. Structural check.
+    result: Old inflation fails; later versions with a slow roll do not have this problem.
+    would_change_mind: A mechanism shown to make old-inflation bubbles merge.
+    why_matters: It shows how a good idea can be removed by its own internal logic and then repaired.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.no-hot-dm
+  tier: hard
+  sector: cosmology
+  mode: structural
+  title: Dark matter is not mainly fast-moving (hot)
+  requirement: The dominant dark matter must not be hot (relativistic when galaxies began to form), because hot dark matter erases small structure and fails galaxy clustering.
+  check: {path: dark_matter.kind, not_equals: hot}
+  evidence_kind: observation
+  sources: [reg.hot-dm]
+  derived_from:
+    killed_by: [a.prog.hot-dm]
+    rival_sets: [q.physics.dark-matter-composition]
+  label: CONJECTURE
+  plain:
+    summary: Dark matter cannot be mostly light, fast particles like ordinary neutrinos, because then galaxies would not cluster as they do.
+    says: Fast-moving dark matter would smooth out small clumps, so big structures would form first and break up later. Galaxies show the opposite order.
+    evidence: Computer simulations compared with galaxy surveys (White, Frenk and Davis). Structural check.
+    result: Hot dark matter as the main component fails. A small hot share is still allowed.
+    would_change_mind: Galaxy data that need a top-down formation order.
+    why_matters: It is why cold dark matter became the standard picture.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.macho-fraction
+  tier: hard
+  sector: cosmology
+  mode: numeric
+  title: Compact dark objects make at most 8 percent of the galaxy's halo
+  requirement: If the candidate's dark matter is compact objects (MACHOs) between about 0.6e-7 and 15 solar masses, they must make less than 0.08 of the halo mass (EROS-2).
+  applies_if: {path: dark_matter.kind, equals: machos}
+  check: {path: dark_matter.macho_halo_fraction, max: 0.08}
+  bound_basis: cited
+  evidence_kind: observation
+  sources: [tisserand2007-eros2, reg.macho]
+  derived_from:
+    killed_by: [a.prog.macho]
+    rival_sets: [q.physics.dark-matter-composition]
+  label: CONJECTURE
+  plain:
+    summary: The galaxy's dark matter is not mostly dim stars or planets, because these would briefly brighten background stars and they do not do so often enough.
+    says: If the dark halo were full of compact objects, they would act as lenses and make background stars briefly brighter.
+    evidence: Years of watching millions of stars in the Magellanic Clouds by the MACHO and EROS teams.
+    result: A halo made mainly of such objects fails.
+    would_change_mind: A survey that finds many more lensing events.
+    why_matters: It pushes dark matter toward new particles.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.unified-dark-fluid
+  tier: hard
+  sector: cosmology
+  mode: numeric
+  title: A single fluid cannot be both dark matter and dark energy unless it acts just like the standard model
+  requirement: If dark matter and dark energy come from one generalized Chaplygin fluid, its parameter alpha must be tiny, |alpha| < 1e-5, which leaves only the standard cosmological model.
+  applies_if: {path: dark_energy.kind, equals: chaplygin}
+  check: {path: dark_energy.gcg_alpha, abs_max: 1.0e-5}
+  bound_basis: guess
+  bound_note: Sandvik and colleagues say 99.999 percent of the parameter space is excluded; the numeric band is from memory of the paper body and needs checking.
+  evidence_kind: observation
+  sources: [sandvik2004-unified-dm]
+  derived_from:
+    killed_by: [a.prog.chaplygin]
+    rival_sets: [q.physics.dark-energy]
+  label: CONJECTURE
+  plain:
+    summary: One exotic fluid playing both dark matter and dark energy would leave wiggles in the galaxy pattern that are not seen.
+    says: The Chaplygin gas idea was that one strange fluid behaves like matter early on and like dark energy later.
+    evidence: Galaxy clustering data analysed by Sandvik, Tegmark, Zaldarriaga and Waga. The numeric band used here is marked as a guess.
+    result: The original Chaplygin gas fails.
+    would_change_mind: Galaxy data that show the predicted wiggles.
+    why_matters: It is a warning for candidates that try to merge the dark sector into one ingredient.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.sun-fusion
+  tier: hard
+  sector: cosmology
+  mode: structural
+  title: The Sun is powered by nuclear fusion
+  requirement: The candidate must leave the Sun powered by nuclear fusion in its core, as solar neutrino measurements show.
+  check: {path: astro.sun_fusion_powered, equals: true}
+  evidence_kind: observation
+  sources: [sno2002-nc]
+  derived_from:
+    killed_by: [a.prog.electric-universe]
+    rival_sets: []
+  label: CONJECTURE
+  plain:
+    summary: Neutrinos streaming out of the Sun show that its core runs on nuclear fusion.
+    says: Fusion in the Sun's core makes a known flood of neutrinos. If the Sun were powered from outside, they would be missing.
+    evidence: The SNO detector counted all solar neutrino types in 2002 and found the expected total. Structural check.
+    result: The electric-universe idea that the Sun is powered by outside currents fails.
+    would_change_mind: A solar neutrino total far below what fusion gives.
+    why_matters: It is a basic fact any picture of the world must keep.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)

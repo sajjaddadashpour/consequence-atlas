@@ -1,0 +1,286 @@
+# Constraint ledger: particles and forces.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check). Label starts at CONJECTURE.
+constraints:
+- id: c.sm-gauge-group
+  tier: hard
+  sector: particles
+  mode: structural
+  title: At low energy the forces must be those of the Standard Model
+  requirement: The candidate's low-energy force group must contain SU(3) x SU(2) x U(1), broken to SU(3) x U(1) of electromagnetism.
+  check: {path: gauge.contains_sm, equals: true}
+  evidence_kind: experiment
+  sources: [pdg2024-review-of-particle-physics]
+  derived_from:
+    killed_by: []
+    rival_sets: [q.physics.unified-theory, q.physics.gauge-unification]
+  label: CONJECTURE
+  plain:
+    summary: A theory of everything must give back the strong, weak and electromagnetic forces with the symmetry pattern seen in experiments.
+    says: The three non-gravity forces follow a symmetry pattern written SU(3) x SU(2) x U(1). Whatever a candidate starts from, it has to end up there at everyday energies.
+    evidence: Decades of collider data summarised in the Particle Data Group review. Structural check.
+    result: No past attempt in the atlas is recorded as removed by this alone; it is a gate every candidate must pass.
+    would_change_mind: A new force carrier or pattern found at colliders, which would change the target rather than remove it.
+    why_matters: It is the minimum a unification has to reproduce.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.chiral-matter
+  tier: hard
+  sector: particles
+  mode: structural
+  title: Matter must be chiral (left- and right-handed particles feel the weak force differently)
+  requirement: The low-energy fermions must be chiral, as the weak force acts only on left-handed particles; Witten (1981) showed pure Kaluza-Klein theory on a smooth compact space cannot give this.
+  check: {path: matter.chiral, equals: true}
+  evidence_kind: theorem
+  sources: [reg.kaluza-klein]
+  derived_from:
+    killed_by: [a.prog.kaluza-klein]
+    rival_sets: [q.physics.unified-theory, q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: The weak force tells left from right, so a candidate must produce particles that are handed in the same way.
+    says: Only left-handed particles feel the weak force. A theory that makes left and right mirror images of each other cannot describe it.
+    evidence: Witten's 1981 calculation showed that pure Kaluza-Klein unification, gravity in extra dimensions with nothing added, cannot give handed particles. Structural check.
+    result: Pure Kaluza-Klein fails. Versions that add gauge fields or singular spaces, as in string theory, are not removed by this test.
+    would_change_mind: A smooth compact extra-dimension model shown to give handed particles without extra ingredients.
+    why_matters: It is why extra-dimension ideas needed new ingredients, and it shapes what a combined candidate needs.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.three-generations
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: At least three chiral generations, and exactly three light neutrinos
+  requirement: The candidate must give at least three chiral generations of quarks and leptons (CP violation in the quark mixing matrix needs three) and exactly three light neutrino species (the Z boson width gives 2.9840 +/- 0.0082).
+  check:
+    all:
+    - {path: matter.chiral_generations, min: 3}
+    - {path: matter.light_neutrino_species, equals: 3}
+  bound_basis: cited
+  evidence_kind: experiment
+  sources: [lep-slc2005-zpole, pdg2024-ckm-review, reg.e8-lisi]
+  derived_from:
+    killed_by: [a.prog.e8-lisi]
+    rival_sets: [q.physics.unified-theory]
+  label: CONJECTURE
+  plain:
+    summary: Nature has three copies of each kind of matter particle, and a candidate must make room for them.
+    says: Electrons, quarks and neutrinos come in three generations that differ only in mass. The number of light neutrinos is read off how quickly the Z boson decays.
+    evidence: Z boson measurements at LEP and SLC give 2.9840 light neutrino species; quark-mixing data need three generations to show the CP violation seen.
+    result: Lisi's E8 model fails because, by the Distler and Garibaldi theorem, E8 cannot hold three chiral generations.
+    would_change_mind: An error in the Z width analysis, or a new light neutrino that changes the count.
+    why_matters: Explaining why there are three generations is one of the open targets for any unified theory.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.light-higgs
+  tier: hard
+  sector: particles
+  mode: structural
+  title: There is a light Higgs-like particle near 125 GeV
+  requirement: The candidate must contain a scalar particle near 125 GeV with couplings close to those of the Standard Model Higgs.
+  check: {path: higgs.light_scalar_125, equals: true}
+  evidence_kind: experiment
+  sources: [atlas2012-higgs-discovery, cms2012-higgs-discovery]
+  derived_from:
+    killed_by: [a.prog.technicolor, a.prog.higgsless]
+    rival_sets: [q.physics.hierarchy]
+  label: CONJECTURE
+  plain:
+    summary: The Large Hadron Collider found a Higgs-like particle near 125 GeV, so a candidate must contain one.
+    says: The masses of the W and Z bosons and of matter particles come from a field whose particle, the Higgs boson, was found in 2012.
+    evidence: Discovery papers by the ATLAS and CMS teams in 2012. Structural check.
+    result: Classic technicolor and Higgsless models, which have no light Higgs, fail.
+    would_change_mind: A finding that the 125 GeV particle is not doing the Higgs job at all.
+    why_matters: It removed a whole family of ideas about where mass comes from.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.higgs-rate
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: The Higgs is made at about the Standard Model rate
+  requirement: If the candidate has a light Higgs, its production rate through gluon fusion divided by the Standard Model rate must lie between 0.7 and 1.3.
+  applies_if: {path: higgs.light_scalar_125, equals: true}
+  check: {path: higgs.ggf_rate_ratio, between: [0.7, 1.3]}
+  bound_basis: guess
+  bound_note: Generous band around the measured overall rate near 1; replace with the PDG Higgs review figure.
+  evidence_kind: experiment
+  sources: [reg.fourth-generation]
+  derived_from:
+    killed_by: [a.prog.fourth-generation]
+    rival_sets: [q.physics.unified-theory]
+  label: CONJECTURE
+  plain:
+    summary: The Higgs boson is made at the rate the Standard Model gives, which leaves no room for a heavy fourth family of quarks.
+    says: Higgs bosons are made mostly when gluons fuse through a loop of heavy quarks. Each heavy quark in the loop adds to the rate.
+    evidence: LHC measurements, summarised in the Particle Data Group review. The band used here is rough and marked as a guess.
+    result: A fourth Standard-Model-like generation would raise the rate about nine times and fails.
+    would_change_mind: A measured rate far from the Standard Model value.
+    why_matters: It ties the number of heavy generations to a measured rate.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.ew-precision
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: Precision electroweak data allow little new strong dynamics (S parameter)
+  requirement: The oblique parameter S must lie between -0.24 and 0.16 (about two standard deviations around S = -0.04 +/- 0.10).
+  check: {path: higgs.ew_s_parameter, between: [-0.24, 0.16]}
+  bound_basis: generous
+  bound_note: Central value and error to check against PDG 2024 section 10.
+  evidence_kind: experiment
+  sources: [pdg2024-review-of-particle-physics, peskin-takeuchi1990]
+  derived_from:
+    killed_by: [a.prog.technicolor]
+    rival_sets: [q.physics.hierarchy]
+  label: CONJECTURE
+  plain:
+    summary: Very precise measurements of the W and Z bosons leave little room for a new strong force behind the Higgs.
+    says: New heavy particles change the W and Z properties slightly through quantum loops. Peskin and Takeuchi packed these changes into a few numbers, of which S is one.
+    evidence: Electroweak fits in the Particle Data Group review. The band here is about two standard deviations and should be checked.
+    result: Classic technicolor gives a positive S that is too large and fails.
+    would_change_mind: A shift in the fitted S value.
+    why_matters: It squeezes any candidate that adds a new strongly interacting sector.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.proton-epi0
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: Protons live longer than 1.6e34 years (decay to positron and pion)
+  requirement: If the candidate lets protons decay, the partial lifetime for p -> e+ pi0 must exceed 1.6e34 years (Super-Kamiokande, 90 percent confidence).
+  applies_if: {path: baryon.proton_decays, equals: true}
+  check: {path: baryon.tau_p_epi0_years, min: 1.6e+34}
+  bound_basis: cited
+  evidence_kind: experiment
+  sources: [reg.proton-decay]
+  derived_from:
+    killed_by: [a.prog.su5]
+    rival_sets: [q.physics.gauge-unification]
+  label: CONJECTURE
+  plain:
+    summary: Protons have not been seen to decay, so any theory that lets them decay must make them last longer than about ten thousand trillion trillion years.
+    says: Grand unified theories put quarks and leptons in one family, which lets a proton turn into a positron and a pion.
+    evidence: The Super-Kamiokande water tank in Japan watched a huge number of protons and saw no such decay.
+    result: Minimal SU(5) predicts much faster decay and fails.
+    would_change_mind: A clear proton-decay signal, which would turn this from a limit into a measurement.
+    why_matters: It is the main direct test of grand unification.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.proton-nuk
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: Protons live longer than 5.9e33 years (decay to kaon and neutrino)
+  requirement: If the candidate lets protons decay, the partial lifetime for p -> anti-neutrino K+ must exceed 5.9e33 years (Super-Kamiokande, 90 percent confidence).
+  applies_if: {path: baryon.proton_decays, equals: true}
+  check: {path: baryon.tau_p_nuk_years, min: 5.9e+33}
+  bound_basis: cited
+  evidence_kind: experiment
+  sources: [superk2014-p-nuk]
+  derived_from:
+    killed_by: []
+    rival_sets: [q.physics.gauge-unification]
+  label: CONJECTURE
+  plain:
+    summary: The decay mode that supersymmetric unified theories favour has not been seen either.
+    says: In supersymmetric unified theories the proton tends to decay into a kaon and a neutrino rather than a positron and a pion.
+    evidence: A Super-Kamiokande search of this mode. No atlas attempt is yet recorded as removed by it, so it has no calibration case.
+    result: No decay was seen. The bench uses it to screen supersymmetric unified ingredients.
+    would_change_mind: A clear kaon-plus-neutrino decay signal.
+    why_matters: It is the second leg of the proton-decay test for unified theories.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.coupling-meeting
+  tier: hard
+  sector: particles
+  mode: structural
+  title: The three force strengths do not meet at one point with Standard Model particles alone
+  requirement: A candidate that claims the three gauge couplings unify at one scale must not run them with Standard Model particle content alone; LEP data show they miss.
+  applies_if: {path: gauge.unification_claimed, equals: true}
+  check: {path: gauge.running_content, not_equals: sm}
+  evidence_kind: experiment
+  sources: [amaldi1991]
+  derived_from:
+    killed_by: [a.prog.su5]
+    rival_sets: [q.physics.gauge-unification]
+  label: CONJECTURE
+  plain:
+    summary: With only known particles, the strengths of the three forces do not quite meet at one energy, which a simple unified theory needs.
+    says: Force strengths change with energy. A unified theory needs all three to meet at one high energy.
+    evidence: Amaldi and colleagues used LEP measurements in 1991 to show the lines miss with Standard Model particles alone but can meet with supersymmetric partners. Structural check.
+    result: Minimal non-supersymmetric SU(5) fails.
+    would_change_mind: Corrections that make the Standard Model lines meet after all.
+    why_matters: It is why many unified candidates add supersymmetry or extra particles.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.up-quark-mass
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: The up quark is not massless
+  requirement: The up quark mass must be at least 1 MeV; lattice QCD gives about 2.2 MeV (FLAG), as recorded for a.prog.massless-up.
+  check: {path: matter.m_up_mev, min: 1.0}
+  bound_basis: generous
+  evidence_kind: theorem
+  sources: [reg.massless-up]
+  derived_from:
+    killed_by: [a.prog.massless-up]
+    rival_sets: [q.physics.strong-cp]
+  label: CONJECTURE
+  plain:
+    summary: Computer calculations of the strong force show the up quark has a small but non-zero mass, so it cannot solve the strong CP puzzle by being massless.
+    says: If the up quark had no mass, a troublesome angle in the strong force would have no effect. That was a neat way out of the strong CP puzzle.
+    evidence: Lattice calculations reviewed by the FLAG group give about 2.2 MeV.
+    result: The massless up quark solution fails.
+    would_change_mind: Lattice results that move the up quark mass to zero.
+    why_matters: It narrows the solutions to the strong CP puzzle to axions and a few others.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.alpha-value
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: A theory that predicts the fine-structure constant must get 137.036, not an integer
+  requirement: If the candidate predicts the inverse fine-structure constant, the value must lie between 137.0355 and 137.0365 (measured 137.035999). Eddington claimed 136, then 137.
+  applies_if: {path: constants.alpha_predicted, equals: true}
+  check: {path: constants.inverse_alpha, between: [137.0355, 137.0365]}
+  bound_basis: generous
+  evidence_kind: experiment
+  sources: [pdg2024-review-of-particle-physics]
+  derived_from:
+    killed_by: [a.prog.eddington]
+    rival_sets: [q.physics.fine-tuning]
+  label: CONJECTURE
+  plain:
+    summary: The strength of electromagnetism is about 1/137.036, so a theory that derives it as exactly 1/137 is wrong.
+    says: The fine-structure constant sets how strongly light and charge interact. Eddington claimed to derive its inverse as 136, then 137.
+    evidence: Precision measurements summarised by the Particle Data Group.
+    result: Eddington's integer value fails.
+    would_change_mind: Nothing realistic; the measured value is known to many more digits than this band.
+    why_matters: Deriving this number is a long-standing target. The check guards against numerology.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.solar-mixing
+  tier: hard
+  sector: particles
+  mode: numeric
+  title: The solar neutrino mixing angle is large but not maximal
+  requirement: The candidate's sin^2(theta_12) must lie between 0.27 and 0.35 (about three standard deviations around 0.307 +/- 0.013).
+  applies_if: {path: matter.neutrino_mixing_predicted, equals: true}
+  check: {path: matter.sin2_theta12, between: [0.27, 0.35]}
+  bound_basis: generous
+  bound_note: Central value from the PDG neutrino review; band to check.
+  evidence_kind: experiment
+  sources: [pdg2024-neutrino-mass, he2003-zee]
+  derived_from:
+    killed_by: [a.prog.zee]
+    rival_sets: [q.physics.neutrino-mass-origin]
+  label: CONJECTURE
+  plain:
+    summary: Neutrinos from the Sun mix strongly but not completely, and a model of neutrino mass must get that angle right.
+    says: Neutrinos change type as they travel. How much depends on mixing angles, one of which is measured with solar neutrinos.
+    evidence: Oscillation data summarised by the Particle Data Group; He's 2003 analysis of the minimal Zee model.
+    result: The minimal Zee model forces this mixing close to maximal and fails.
+    would_change_mind: New oscillation data moving the angle to maximal.
+    why_matters: Neutrino masses are the clearest sign of physics beyond the Standard Model, so their pattern is a key test.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)

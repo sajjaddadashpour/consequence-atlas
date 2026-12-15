@@ -1,0 +1,72 @@
+# Constraint ledger: spacetime and relativity.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check). Label starts at CONJECTURE.
+constraints:
+- id: c.no-aether-wind
+  tier: hard
+  sector: spacetime
+  mode: structural
+  title: No detectable motion through a preferred medium (no aether wind)
+  requirement: The speed of light measured in the lab must not depend on the lab's direction or motion; the 1887 Michelson-Morley null result and its modern successors exclude an observable preferred frame.
+  check: {path: spacetime.preferred_frame_observable, equals: false}
+  evidence_kind: experiment
+  sources: [reg.aether]
+  derived_from:
+    killed_by: [a.prog.aether]
+    rival_sets: [q.physics.qg-fingerprint]
+  label: CONJECTURE
+  plain:
+    summary: Light must travel at the same speed in every direction in the lab, so no medium for light can be noticed.
+    says: Nineteenth-century physics pictured light as waves in an aether. Moving through it should have changed light's speed with direction.
+    evidence: The 1887 Michelson-Morley interferometer saw no such change; far more precise versions since then also see none. Structural check.
+    result: The classical aether fails. Theories that keep a hidden preferred frame which cannot be observed are not removed by this test alone.
+    would_change_mind: A repeatable direction-dependent change in light speed.
+    why_matters: It is the root of special relativity, so any candidate that brings back a preferred frame must hide it.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.photon-dispersion
+  tier: hard
+  sector: spacetime
+  mode: numeric
+  title: High-energy light is not slowed by a linear quantum-gravity effect below the Planck energy
+  requirement: If photon speed changes linearly with energy, the energy scale of that change must exceed 1.2 times the Planck energy (Fermi GRB 090510, as recorded in the atlas statement for a.prog.liv).
+  applies_if: {path: spacetime.lorentz_violation, equals: linear-photon}
+  check: {path: spacetime.photon_liv_scale_over_planck, min: 1.2}
+  bound_basis: cited
+  evidence_kind: observation
+  sources: [reg.liv]
+  derived_from:
+    killed_by: [a.prog.liv]
+    rival_sets: [q.physics.qg-fingerprint]
+  label: CONJECTURE
+  plain:
+    summary: High- and low-energy light from a distant burst arrived together, so a simple energy-dependent speed of light is ruled out below the Planck scale.
+    says: Some quantum-gravity ideas make space grainy, so that higher-energy light travels slightly slower. Over billions of years the delay would add up.
+    evidence: The Fermi telescope caught a short gamma-ray burst, GRB 090510, with a very energetic photon arriving almost with the rest. The 1.2 figure is the one in the atlas record.
+    result: The simplest linear version with a natural energy scale fails.
+    would_change_mind: A burst with a clear energy-ordered delay that cannot come from the source itself.
+    why_matters: It is one of the few places where quantum gravity at its natural scale meets data.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.neutrino-speed
+  tier: hard
+  sector: spacetime
+  mode: numeric
+  title: Neutrinos do not outrun light
+  requirement: The fractional neutrino speed excess (v - c)/c must lie below 1e-5 in magnitude; OPERA's 2011 claim of about 2.5e-5 was traced to a loose fibre connector and ICARUS saw arrival at the speed of light.
+  check: {path: spacetime.neutrino_speed_offset, abs_max: 1.0e-5}
+  bound_basis: guess
+  bound_note: The 1e-5 band is a placeholder that sits between zero and OPERA's withdrawn 2.5e-5; tighten it from OPERA's corrected result and ICARUS.
+  evidence_kind: experiment
+  sources: [icarus2012-nu-velocity]
+  derived_from:
+    killed_by: [a.prog.opera-ftl]
+    rival_sets: [q.physics.anomalies-new-physics]
+  label: CONJECTURE
+  plain:
+    summary: Neutrinos from CERN to Gran Sasso arrived at the speed of light, not before it.
+    says: In 2011 the OPERA team reported neutrinos arriving early. The cause turned out to be a loose cable in their timing system.
+    evidence: The ICARUS detector measured the same beam and found arrival times consistent with light speed. The numeric band here is a rough placeholder, marked as a guess.
+    result: The faster-than-light claim fails.
+    would_change_mind: A new timing measurement that sees neutrinos clearly ahead of light.
+    why_matters: It is a calibration case for an anomaly that went away, a useful reminder for any candidate built on a single surprising result.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)

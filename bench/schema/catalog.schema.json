@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consequence-atlas.org/schema/v0/bench-catalog.schema.json",
+  "title": "Bench ingredient catalog",
+  "type": "object",
+  "required": [
+    "slots",
+    "ingredients"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slot",
+          "title",
+          "from_attempts",
+          "basis",
+          "provides"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+          },
+          "slot": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "from_attempts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^a\\.(prog|test|idea)\\."
+            }
+          },
+          "basis": {
+            "enum": [
+              "cited",
+              "standard",
+              "guess"
+            ]
+          },
+          "generate": {
+            "type": "boolean",
+            "description": "false: used only for calibration, not combined by the generator."
+          },
+          "provides": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z_]+\\.[a-z0-9_]+$"
+            },
+            "additionalProperties": {
+              "type": [
+                "boolean",
+                "number",
+                "string",
+                "null"
+              ]
+            }
+          },
+          "value_notes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

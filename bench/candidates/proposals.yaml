@@ -1,0 +1,19 @@
+# Candidate proposals: combinations we want to screen. Not calibration, so no expectations.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check).
+candidates:
+- id: cand.prop.string-flipped-starobinsky
+  role: proposal
+  title: String theory UV completion with supersymmetric flipped SU(5), Starobinsky inflation and cold dark matter
+  scope: [gravity, spacetime, quantum, particles, cosmology]
+  ingredients: [i.gravity.gr, i.qg.string, i.quantum.standard, i.spacetime.lorentz, i.particles.flipped-su5-susy,
+    i.neutrino.seesaw, i.inflation.starobinsky, i.dm.cold, i.de.lambda, i.history.hot-big-bang]
+  notes: One of the highest-scoring survivors of the combination run (four of seven targets). Its proton
+    lifetimes are guesses; Hyper-Kamiokande would test them. It derives none of the constants.
+- id: cand.prop.lqg-sm-quintessence
+  role: proposal
+  title: Loop quantum gravity with the Standard Model, Starobinsky inflation and quintessence
+  scope: [gravity, spacetime, quantum, particles, cosmology]
+  ingredients: [i.gravity.gr, i.qg.lqg, i.quantum.standard, i.spacetime.lorentz, i.particles.sm,
+    i.neutrino.seesaw, i.inflation.starobinsky, i.dm.cold, i.de.quintessence, i.history.hot-big-bang]
+  notes: Survives the ledger. Whether loop quantum gravity really gives back general relativity at low
+    energy is open in that program; the ingredient takes the program's claim at face value.

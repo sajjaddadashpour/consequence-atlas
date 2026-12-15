@@ -1,0 +1,275 @@
+# Constraint ledger: gravity. Each entry is a test that any candidate theory must pass.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check). Label starts at CONJECTURE
+# (owner rule for new cards Claude drafts); a field owner raises it.
+constraints:
+- id: c.gw-speed
+  tier: hard
+  sector: gravity
+  mode: numeric
+  title: Gravitational waves travel at the speed of light
+  requirement: The fractional difference between the speed of gravitational waves and the speed of light, (v_gw - c)/c, lies between -3e-15 and +7e-16.
+  check: {path: gravity.gw_speed_offset, between: [-3.0e-15, 7.0e-16]}
+  bound_basis: cited
+  evidence_kind: observation
+  sources: [abbott2017-gw170817-grb, reg.teves, reg.horndeski]
+  derived_from:
+    killed_by: [a.prog.teves, a.prog.horndeski]
+    rival_sets: [q.physics.missing-mass, q.physics.dark-energy, q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: Gravitational waves and light must travel at the same speed, to within about one part in a thousand trillion.
+    says: In 2017 a neutron-star merger was seen both in gravitational waves and in gamma rays. The two signals arrived about two seconds apart after a trip of over a hundred million years, so any theory where gravity and light travel at different speeds is in trouble.
+    evidence: A measurement by the LIGO, Virgo, Fermi and INTEGRAL teams, written up in one paper (GW170817 and GRB 170817A). The bound in this record is the one stated in that paper's abstract.
+    result: Original TeVeS and the quartic and quintic parts of Horndeski gravity fail this test as recorded in the atlas.
+    would_change_mind: A second merger seen in both channels with a clearly different arrival gap, or a problem found in how the 2017 timing was read.
+    why_matters: It removed a large family of modified-gravity and dark-energy ideas in one night, so it is one of the sharpest filters any new candidate faces.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.light-bending
+  tier: hard
+  sector: gravity
+  mode: numeric
+  title: Light bends by the amount general relativity gives (PPN gamma = 1)
+  requirement: The post-Newtonian parameter gamma, which sets how much space curves per unit mass and so how much light bends, satisfies gamma - 1 = (2.1 +/- 2.3)e-5 (Cassini); here we require -2.5e-5 <= gamma - 1 <= 6.7e-5, about two standard deviations. The 1919 eclipse expedition was the first such test.
+  check: {path: gravity.ppn_gamma, between: [0.999975, 1.000067]}
+  bound_basis: generous
+  evidence_kind: observation
+  sources: [bertotti2003-cassini, reg.nordstrom]
+  external_refs: ['doi:10.1098/rsta.1920.0009']
+  derived_from:
+    killed_by: [a.prog.nordstrom]
+    rival_sets: [q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: A theory of gravity must bend starlight passing the Sun by the amount Einstein's theory gives, to a few parts in a hundred thousand.
+    says: Light passing a heavy body is bent. How much it bends depends on how strongly space itself is curved, which theories describe with a number called gamma. Einstein's theory has gamma equal to one.
+    evidence: Radio signals to the Cassini spacecraft were delayed as they passed the Sun, a measurement by Bertotti, Iess and Tortora. The 1919 eclipse expedition was the first, cruder version of the same test.
+    result: Nordström's scalar gravity gives no bending at all and fails, which matches the atlas record of the 1919 eclipse.
+    would_change_mind: A repeat solar-conjunction measurement that finds gamma clearly different from one.
+    why_matters: Any new gravity theory must reproduce this number before anything else it says is worth testing.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.newtonian-limit
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: Weak, slow gravity must reduce to Newton's law for many bodies
+  requirement: In the weak-field, slow-motion limit the candidate must give Newtonian gravity for N bodies, including the correct interaction between bodies.
+  check: {path: gravity.recovers_newton_nbody, equals: true}
+  evidence_kind: theorem
+  sources: [reg.yilmaz]
+  derived_from:
+    killed_by: [a.prog.yilmaz]
+    rival_sets: [q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: Any theory of gravity must give back Newton's law when gravity is weak and things move slowly, for many bodies at once.
+    says: Planets, moons and spacecraft are tracked with Newton's law plus small corrections. A theory that gets the pull between two or more bodies wrong in this everyday limit cannot describe the solar system.
+    evidence: A calculation by Misner showed that Yilmaz's theory gets the many-body Newtonian limit wrong. This check is structural, so the bench only reads whether the candidate says it passes.
+    result: Yilmaz gravity fails; Einstein's theory and its usual rivals pass.
+    would_change_mind: A corrected calculation showing that the theory in question does give the right many-body limit.
+    why_matters: It is the most basic sanity check. Calibration here tests that the bench reads records correctly, not new physics.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.position-invariance
+  tier: hard
+  sector: gravity
+  mode: numeric
+  title: Gravity does not depend on where you are in the galaxy (PPN xi near 0)
+  requirement: The Whitehead parameter xi, which measures whether local gravity depends on the position of distant masses, satisfies |xi| < 3.9e-9 (binary and solitary pulsars, 95 percent confidence). Whitehead's 1922 theory has xi = 1.
+  check: {path: gravity.ppn_xi, abs_max: 3.9e-9}
+  bound_basis: cited
+  evidence_kind: observation
+  sources: [shao-wex2013-xi, reg.whitehead]
+  derived_from:
+    killed_by: [a.prog.whitehead]
+    rival_sets: [q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: Local gravity must not change with our position relative to the rest of the galaxy, to a few parts in a billion.
+    says: Some theories make local gravity depend on where the galaxy's mass sits relative to us. That would show up as odd Earth tides and as slowly changing pulse shapes from spinning neutron stars.
+    evidence: Measurements of pulse shapes from millisecond pulsars, analysed by Shao and Wex; earlier tests used Earth-tide gravimeters.
+    result: Whitehead's 1922 theory has xi equal to one and fails, matching its record in the atlas.
+    would_change_mind: A pulsar or tide measurement that sees a position-dependent effect at this level.
+    why_matters: It rules out theories in which the background of the universe leaks into local gravity in this particular way.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.equivalence-principle
+  tier: hard
+  sector: gravity
+  mode: numeric
+  title: All bodies fall alike (weak equivalence principle)
+  requirement: The Eotvos parameter eta for titanium and platinum is (-1.5 +/- 2.3 stat +/- 1.5 syst)e-15; here we require |eta| <= 1e-14.
+  check: {path: gravity.eotvos_eta, abs_max: 1.0e-14}
+  bound_basis: generous
+  evidence_kind: experiment
+  sources: [touboul2022-microscope]
+  derived_from:
+    killed_by: []
+    rival_sets: [q.physics.classical-gravity-unification, q.physics.dark-energy]
+  label: CONJECTURE
+  plain:
+    summary: Different materials must fall at the same rate, to about one part in a hundred trillion.
+    says: Galileo's claim that everything falls alike has been tested in orbit. Many new fields proposed for dark energy or unification would pull on different materials slightly differently.
+    evidence: The MICROSCOPE satellite compared falling titanium and platinum masses (Touboul and colleagues). No past atlas attempt is recorded as killed by this yet, so it has no calibration case.
+    result: No difference was seen. Any candidate with a new long-range force must hide it below this level.
+    would_change_mind: A space or lab test that sees two materials fall differently.
+    why_matters: It squeezes every proposal that adds a new long-range field, which includes many unification and dark-energy ideas.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.constant-g
+  tier: hard
+  sector: gravity
+  mode: numeric
+  title: Newton's constant does not drift over time
+  requirement: Lunar laser ranging gives Gdot/G = (4 +/- 9)e-13 per year; here we require |Gdot/G| <= 2.2e-12 per year (about two standard deviations).
+  check: {path: gravity.gdot_over_g_per_year, abs_max: 2.2e-12}
+  bound_basis: generous
+  evidence_kind: observation
+  sources: [williams2004-llr]
+  external_refs: ['arxiv:gr-qc/0411113']
+  derived_from:
+    killed_by: [a.prog.dirac-lnh]
+    rival_sets: [q.physics.fine-tuning]
+  label: CONJECTURE
+  plain:
+    summary: The strength of gravity must not change by more than about two parts in a trillion per year.
+    says: Dirac guessed that gravity weakens as the universe ages. If it did, the Moon's orbit would slowly change in a way laser ranging would see.
+    evidence: Laser pulses bounced off reflectors left on the Moon, analysed by Williams, Turyshev and Boggs.
+    result: Dirac's large-numbers idea, with gravity falling as one over the age of the universe, predicts a drift far larger than allowed and fails.
+    would_change_mind: A ranging or pulsar result that sees gravity change with time at this level.
+    why_matters: It removes any candidate that ties gravity's strength to the age of the universe in the simplest way.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.no-gravity-drag
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: Gravity must not drag or heat orbiting bodies
+  requirement: The mechanism of gravity must not produce drag on moving bodies or heating of matter at levels excluded by planetary orbits.
+  check: {path: gravity.dissipative_mechanism, equals: false}
+  evidence_kind: theorem
+  sources: [reg.le-sage]
+  derived_from:
+    killed_by: [a.prog.le-sage]
+    rival_sets: [q.physics.gravity-emergence]
+  label: CONJECTURE
+  plain:
+    summary: A mechanism for gravity must not slow planets down or heat them up.
+    says: Le Sage pictured gravity as a push from tiny particles flying in all directions. Bodies moving through such a stream would feel a drag and absorb heat.
+    evidence: Arguments by Maxwell and Poincare, recorded in the atlas source. This check is structural; the bench reads the candidate's own claim.
+    result: Le Sage's push-gravity fails. Field theories of gravity pass.
+    would_change_mind: A version of push-gravity shown to have no drag and no heating at the levels allowed by orbits.
+    why_matters: It is a guard against mechanical pictures of gravity that sound simple but break the solar system.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.no-path-dependent-lengths
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: The size of atoms must not depend on their past path
+  requirement: Lengths and clock rates carried around a closed path must come back unchanged, so that atoms of the same kind emit the same spectral lines whatever their history.
+  check: {path: gravity.path_dependent_lengths, equals: false}
+  evidence_kind: theorem
+  sources: [reg.einstein-uft]
+  derived_from:
+    killed_by: [a.prog.weyl-1918]
+    rival_sets: [q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: Atoms of the same kind must give the same light whatever journey they have taken.
+    says: Weyl's 1918 unification let the length of a measuring rod change as it is carried around. Einstein pointed out that atoms would then remember their history and give different spectral lines.
+    evidence: Einstein's objection, recorded in the atlas history source; sharp, repeatable spectral lines are the observation behind it.
+    result: Weyl's 1918 theory fails as first written. Its idea survived in a changed form as the phase symmetry of electromagnetism.
+    would_change_mind: Finding that identical atoms with different histories give different lines.
+    why_matters: It is the first case where a beautiful unification was removed by one plain fact about atoms.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.good-asymptotics
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: Far from sources, the fields must settle down properly
+  requirement: Fields far from an isolated source must fall off in the way needed for energy and radiation to be well defined.
+  check: {path: gravity.asymptotics_well_behaved, equals: true}
+  evidence_kind: theorem
+  sources: [reg.ngt]
+  derived_from:
+    killed_by: [a.prog.ngt]
+    rival_sets: [q.physics.classical-gravity-unification]
+  label: CONJECTURE
+  plain:
+    summary: Far from a star, a theory's fields must fade away in a well-behaved way.
+    says: If gravity's fields do not fade properly far from a source, energy and gravitational radiation cannot be defined, and the theory cannot describe isolated stars or binaries.
+    evidence: A calculation by Damour, Deser and McCarthy for Moffat's nonsymmetric gravity. Structural check.
+    result: Nonsymmetric gravity fails as recorded in the atlas.
+    would_change_mind: A version of the theory shown to have proper behaviour far from sources.
+    why_matters: It is a consistency test that removes theories before any measurement is needed.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.ghost-free
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: No ghosts (no particles with negative energy) in the vacuum the theory uses
+  requirement: Around the background the candidate uses to describe our universe there must be no propagating mode with negative kinetic energy.
+  check: {path: gravity.ghost_free, equals: true}
+  evidence_kind: theorem
+  sources: [gorbunov2006]
+  external_refs: ['arxiv:0808.2208']
+  derived_from:
+    killed_by: [a.prog.dgp]
+    rival_sets: [q.physics.dark-energy]
+  label: CONJECTURE
+  plain:
+    summary: A theory must not contain particles with negative energy, which would make empty space unstable.
+    says: A so-called ghost is a mode with negative energy. If it exists, empty space can decay into ghosts plus ordinary particles without limit.
+    evidence: Calculations by Gorbunov, Koyama and Sibiryakov and others for the self-accelerating branch of DGP gravity. Structural check.
+    result: The self-accelerating branch of DGP fails. Its other branch is not removed by this test.
+    would_change_mind: A calculation showing the mode is not a ghost, or that it cannot be excited.
+    why_matters: Many modified-gravity theories built for dark energy have to pass this before data even matter.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.pure-gr-nonrenormalizable
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: Plain Einstein gravity cannot be its own finite quantum theory by perturbation
+  requirement: A candidate must not claim that perturbative quantization of pure Einstein gravity is finite on its own; at two loops it needs a new infinite counterterm.
+  check: {path: gravity.uv_claim, not_equals: perturbative-pure-gr}
+  evidence_kind: theorem
+  sources: [reg.perturbative-qg]
+  derived_from:
+    killed_by: [a.prog.perturbative-qg]
+    rival_sets: [q.physics.quantum-gravity-uv]
+  label: CONJECTURE
+  plain:
+    summary: Quantizing Einstein's gravity the straightforward way breaks down; a candidate must not rely on it being finite.
+    says: When gravity is quantized like the other forces, step by step in small corrections, infinities appear that cannot be absorbed at the second step.
+    evidence: A calculation by Goroff and Sagnotti. Structural check.
+    result: Perturbative quantum gravity as a complete theory fails. It still works as a low-energy approximation, which this check allows.
+    would_change_mind: A hidden cancellation shown to remove the two-loop divergence in pure gravity.
+    why_matters: It is why every quantum-gravity program on the atlas adds something new at high energy.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.gravity-not-mean-field
+  tier: hard
+  sector: gravity
+  mode: structural
+  title: Gravity does not follow the average of a quantum superposition
+  requirement: A candidate must not make classical gravity couple to the quantum expectation value of matter without any collapse (Page and Geilker 1981).
+  check: {path: gravity.quantum_coupling, not_equals: mean-field-no-collapse}
+  evidence_kind: experiment
+  sources: [reg.semiclassical-gravity]
+  derived_from:
+    killed_by: [a.prog.semiclassical-gravity]
+    rival_sets: [q.physics.is-gravity-quantum]
+  label: CONJECTURE
+  plain:
+    summary: When a mass is in two places at once in the quantum sense, gravity is not seen pointing to the average position.
+    says: If gravity stayed classical and simply followed the average of a quantum state, a mass split between two places would pull toward the middle.
+    evidence: Page and Geilker ran a Cavendish-style experiment tied to a quantum random choice in 1981. Structural check.
+    result: The naive version of semiclassical gravity fails. Versions with collapse are not removed by this test.
+    would_change_mind: A repeat that does see gravity following the average.
+    why_matters: It is one of very few experiments that touch the question of whether gravity is quantum.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)

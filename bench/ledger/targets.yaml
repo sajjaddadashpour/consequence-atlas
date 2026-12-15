@@ -1,0 +1,116 @@
+# Targets: what a theory of everything should achieve. Not meeting a target does not remove a
+# candidate; targets score ambition and show what is still open.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check). Label starts at CONJECTURE.
+constraints:
+- id: t.recovers-gr
+  tier: target
+  sector: gravity
+  mode: structural
+  title: Gives back general relativity at low energy
+  requirement: The candidate must reduce to general relativity at low energies and large distances.
+  check: {path: gravity.recovers_gr, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory must reduce to Einstein's gravity in the everyday and astronomical range where it works.
+    says: General relativity passes every test so far. A deeper theory must contain it as an approximation.
+    evidence: A target, not a measurement. The bench reads the candidate's own claim.
+    result: Met by most surviving gravity programs; not met by several historical rivals.
+    would_change_mind: A failure of general relativity itself in some regime.
+    why_matters: It is one of the two pillars a theory of everything must stand on.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+- id: t.recovers-qft
+  tier: target
+  sector: quantum
+  mode: structural
+  title: Gives back quantum field theory and the Standard Model at low energy
+  requirement: The candidate must reduce to relativistic quantum field theory, with the Standard Model as its low-energy content.
+  check: {path: quantum.recovers_qft, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory must reduce to the quantum theory of particles that works at colliders.
+    says: Quantum field theory and the Standard Model describe all known particles. A deeper theory must contain them.
+    evidence: A target, not a measurement. The bench reads the candidate's own claim.
+    result: Met by the Standard Model and claimed by string theory; open for most quantum-gravity programs.
+    would_change_mind: A failure of quantum field theory in a tested regime.
+    why_matters: It is the second pillar.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+- id: t.uv-complete
+  tier: target
+  sector: gravity
+  mode: structural
+  title: Quantum gravity makes sense at all energies
+  requirement: The candidate must give a consistent quantum description of gravity up to arbitrarily high energy.
+  check: {path: gravity.uv_complete, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory must keep making sense at the highest energies, where gravity becomes quantum.
+    says: Einstein's gravity breaks down when quantized at very high energies. A theory of everything has to fix this.
+    evidence: A target. Claims here are the programs' own and are not checked by the bench.
+    result: Claimed by string theory, asymptotic safety and loop quantum gravity in different senses; none is tested.
+    would_change_mind: A result showing that no such completion exists for a given program.
+    why_matters: It is the main reason a theory of everything is needed at all.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+- id: t.derives-alpha
+  tier: target
+  sector: particles
+  mode: structural
+  title: Derives the fine-structure constant rather than measuring it
+  requirement: The candidate must predict the value of the fine-structure constant from its own structure.
+  check: {path: constants.alpha_predicted, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory would ideally compute the strength of electromagnetism instead of taking it from measurement.
+    says: The Standard Model has about two dozen numbers put in by hand. Deriving even one of them would be a strong sign of a deeper theory.
+    evidence: A target. When a candidate does predict it, the hard check on the measured value applies.
+    result: No surviving candidate in the bench predicts it.
+    would_change_mind: Nothing; this is a goal.
+    why_matters: It links the bench to the alpha dial on the atlas.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+- id: t.explains-generations
+  tier: target
+  sector: particles
+  mode: structural
+  title: Explains why there are three generations
+  requirement: The candidate must give three generations as an output of its structure, not an input.
+  check: {path: matter.generations_explained, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory would ideally say why matter comes in exactly three copies.
+    says: Nothing in the Standard Model says why there are three generations. Some string compactifications tie the number to the shape of extra dimensions.
+    evidence: A target. Claims are the programs' own.
+    result: Claimed in some string constructions; open elsewhere.
+    would_change_mind: Nothing; this is a goal.
+    why_matters: It is a sharp test of any structural explanation of matter.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+- id: t.unifies-forces
+  tier: target
+  sector: particles
+  mode: structural
+  title: Puts the forces in one structure
+  requirement: The candidate must place the three gauge forces in one unified structure.
+  check: {path: gauge.unification_claimed, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory would ideally show the three particle forces as parts of one.
+    says: Grand unified theories and string theory place the strong, weak and electromagnetic forces in one structure.
+    evidence: A target. Claims are the programs' own.
+    result: Claimed by unified gauge theories and string theory.
+    would_change_mind: Nothing; this is a goal.
+    why_matters: It is the oldest aim of unification.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+- id: t.explains-lambda
+  tier: target
+  sector: cosmology
+  mode: structural
+  title: Explains the size of the cosmological constant
+  requirement: The candidate must give the observed small value of the cosmological constant from its own structure, not by fine tuning.
+  check: {path: dark_energy.lambda_explained, equals: true}
+  label: CONJECTURE
+  plain:
+    summary: A full theory would ideally explain why the energy of empty space is so small.
+    says: Estimates of the energy of empty space come out far too large. Explaining the small observed value is one of the deepest open problems.
+    evidence: A target. Claims are the programs' own.
+    result: No surviving candidate in the bench explains it.
+    would_change_mind: Nothing; this is a goal.
+    why_matters: It links the bench to the cosmological-constant dial on the atlas.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)

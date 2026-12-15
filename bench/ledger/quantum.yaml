@@ -1,0 +1,90 @@
+# Constraint ledger: quantum foundations.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check). Label starts at CONJECTURE.
+constraints:
+- id: c.bell-nonlocal
+  tier: hard
+  sector: quantum
+  mode: structural
+  title: Nature violates Bell inequalities (no local hidden variables)
+  requirement: The candidate must reproduce the violation of Bell inequalities seen in loophole-free tests; local hidden-variable models are excluded.
+  check: {path: quantum.local_hidden_variables, equals: false}
+  evidence_kind: experiment
+  sources: [hensen2015, giustina2015, shalm2015]
+  derived_from:
+    killed_by: [a.prog.local-hv]
+    rival_sets: [q.physics.quantum-measurement]
+  label: CONJECTURE
+  plain:
+    summary: Distant measurements on entangled particles are correlated more strongly than any local hidden plan allows.
+    says: Bell showed that if particles carry hidden instructions and nothing travels faster than light, correlations have a ceiling. Quantum theory predicts they break it.
+    evidence: Loophole-free experiments in Delft, Vienna and at NIST in 2015 saw the ceiling broken. Structural check.
+    result: Local hidden-variable theories fail. Non-local ones, such as Bohmian mechanics, are not removed by this test.
+    would_change_mind: A loophole shown to be open in all of those experiments at once.
+    why_matters: It sets a hard rule for any candidate's quantum layer.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.kochen-specker
+  tier: hard
+  sector: quantum
+  mode: structural
+  title: Measurement outcomes cannot all be fixed in advance independent of context
+  requirement: For systems with three or more levels, a hidden-variable model must be contextual; noncontextual hidden variables are excluded by the Kochen-Specker theorem (1967).
+  check: {path: quantum.noncontextual_hidden_variables, equals: false}
+  evidence_kind: theorem
+  sources: [reg.noncontextual-hv]
+  derived_from:
+    killed_by: [a.prog.noncontextual-hv]
+    rival_sets: [q.physics.quantum-measurement]
+  label: CONJECTURE
+  plain:
+    summary: A quantum answer cannot be a pre-set value that ignores which other questions are asked alongside it.
+    says: Kochen and Specker showed that for systems with three or more possible outcomes, you cannot assign fixed answers to every question in a way that ignores what else is measured.
+    evidence: A mathematical theorem from 1967, with later lab tests of contextuality. Structural check.
+    result: Noncontextual hidden-variable models fail.
+    would_change_mind: An error in the theorem or a failure of quantum predictions in these setups.
+    why_matters: Together with Bell it narrows what kind of deeper layer could sit under quantum theory.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.complex-amplitudes
+  tier: hard
+  sector: quantum
+  mode: structural
+  title: Quantum theory needs complex numbers
+  requirement: In the standard formalism with independent sources, real-number quantum theory makes predictions that network Bell experiments have excluded; the candidate's amplitudes must be complex.
+  check: {path: quantum.amplitudes, equals: complex}
+  evidence_kind: experiment
+  sources: [renou2021, chen2022-real-qt, li2022-real-qt]
+  derived_from:
+    killed_by: [a.prog.real-qm]
+    rival_sets: [q.physics.quantum-measurement]
+  label: CONJECTURE
+  plain:
+    summary: Quantum theory written with real numbers only gives the wrong answer in a three-party experiment, so complex numbers are needed.
+    says: Renou and colleagues found a network experiment where the real-number version of quantum theory and the usual complex version disagree.
+    evidence: Two experiments reported in 2022 (Chen and colleagues; Li and colleagues) side with complex numbers. Structural check.
+    result: Real-number quantum theory, in its standard form, fails.
+    would_change_mind: Repeat experiments with independent sources that side with the real-number version.
+    why_matters: It shows that even the number system under quantum theory can be tested.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
+
+- id: c.dp-collapse-radiation
+  tier: hard
+  sector: quantum
+  mode: structural
+  title: Gravity-driven collapse must not make matter glow more than seen underground
+  requirement: The parameter-free Diosi-Penrose collapse model predicts X-ray emission from germanium that the Gran Sasso underground search did not see; that version is excluded.
+  check: {path: quantum.collapse, not_equals: diosi-penrose-parameter-free}
+  evidence_kind: experiment
+  sources: [reg.diosi-penrose]
+  derived_from:
+    killed_by: [a.prog.diosi-penrose]
+    rival_sets: [q.physics.quantum-measurement, q.physics.is-gravity-quantum]
+  label: CONJECTURE
+  plain:
+    summary: If gravity made quantum states collapse in the simplest proposed way, matter would give off faint X-rays; an underground search saw none.
+    says: Diosi and Penrose suggested that a mass in two places at once collapses to one place because of gravity. Collapse jiggles charged particles, which then radiate.
+    evidence: An X-ray search deep under the Gran Sasso mountain, by Donadi and colleagues. Structural check; a numeric bound on the model's size parameter is in the paper body and is not yet copied here.
+    result: The parameter-free version fails. Versions with a larger smearing size are not removed by this test.
+    would_change_mind: An error in the predicted emission rate, or a background that hid the signal.
+    why_matters: It is a direct experimental cut on one of the best-known links between gravity and quantum measurement.
+    written_by: Claude (first draft, 2026-12-15; field owner to check)
