@@ -5,17 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lab · TOE Consequences Atlas</title>
   <meta name="description" content="Set the dials and see which stages the locked rules still allow, under which assumptions, and with what status. A live verdict is not a promotion of the card beside it.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://toeatlas.si/lab.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="TOE Consequences Atlas">
   <meta property="og:description" content="An atlas of consequences under stated assumptions. Every locked record keeps its honesty label. A live verdict is not a promotion of the card beside it.">
   <meta property="og:url" content="https://toeatlas.si/lab.html">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
+  <script src="marks.js?v={{ASSET_VERSION}}"></script>
 </head>
 <body>
   <a class="skip" href="#universe-map">Skip to the map</a>
@@ -39,7 +37,7 @@
 
   <details id="first-legend" class="first-legend">
     <summary><strong>Reading the atlas</strong></summary>
-    <p>Borders are engine status: PASS, WEAK, OPEN, CONTESTED, FAIL, BLOCKED. Pills are honesty labels stored on the records. Those are different. The gold ring is our universe. The map is relative consequences under the stated assumptions, not a history of our universe.</p>
+    <p>Borders are engine status: PASS, WEAK, OPEN, CONTESTED, FAIL, BLOCKED. The short lines with words are honesty labels stored on the records: a heavier solid line is surer, dashed is not yet checked, double is disputed, dotted is a likeness only, red is failed. Those are different. The gold ring is our universe. The map is relative consequences under the stated assumptions, not a history of our universe.</p>
   </details>
 
   <main id="top">
@@ -123,7 +121,7 @@
         <summary>Coverage and engine</summary>
         <p id="foot-note">{{FOOT_NOTE}}</p>
       </details>
-      <p class="quiet">Status colours are the engine. Pills are honesty labels on the stored records. <a href="registry.html">Registry</a> · <a href="registry.html#labels">Labels</a> · <a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a> · <a href="{{REPO_URL}}">GitHub</a></p>
+      <p class="quiet">Status colours are the engine. Line marks are honesty labels on the stored records. <a href="registry.html">Registry</a> · <a href="registry.html#labels">Labels</a> · <a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a> · <a href="{{REPO_URL}}">GitHub</a></p>
     </div>
   </footer>
   <dialog id="drawer" class="drawer">
