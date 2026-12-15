@@ -63,9 +63,9 @@ Experiment cards are hash-locked, so no card file was edited. The links are on t
 
 ## 4. Field pairs
 
-18 new crosslinks, one per pair, each with a verified source and a plain block. Labels are Claude's first reading; field owners should confirm or lower them.
+18 new crosslinks, one per pair, each with a verified source and a plain block. All 18 start at CONJECTURE on the owner's decision (2026-12-15). The column below is Claude's first reading; any higher label waits for a field owner to check the source.
 
-| pair | card | label |
+| pair | card | Claude's first reading |
 |---|---|---|
 | mathematics x physics | `x.mathematics.wigner-particles-as-representations` | ESTABLISHED |
 | computing x physics | `x.computing.landauer-erasure-heat` | ESTABLISHED |

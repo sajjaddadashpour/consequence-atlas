@@ -6,7 +6,7 @@ b:
   field: economics
   pattern: 'Economics: Nash equilibria exist in every finite game and are used to predict outcomes of strategic interaction.'
 connection: Daskalakis, Goldberg and Papadimitriou (2009) proved that computing a Nash equilibrium is PPAD-complete. If PPAD is hard, as most researchers expect, no efficient algorithm finds equilibria in general, which weakens the idea that markets or players reliably reach them. The hardness result is a theorem; how much it matters for real economies is debated.
-label: ESTABLISHED
+label: CONJECTURE
 support: mathematics
 claim: pattern
 link_type: constrains
@@ -19,7 +19,7 @@ proposed_by: claude
 evidence_rung: 1
 related:
 - x.economics.nash-fixed-point-equilibrium
-notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. Started at CONJECTURE on the owner's decision (2026-12-15); Claude's first reading was ESTABLISHED. Any higher label waits for a field owner to check the source. Sources were checked as Crossref records; the papers were not re-read for this card.
 plain:
   summary: An equilibrium always exists in a game, but finding it can be too hard for any computer, and perhaps for any market.
   says: Nash showed every finite game has a stable outcome. Computer scientists asked how hard it is to find one. They proved it belongs to a class of problems believed to have no fast general solution.
