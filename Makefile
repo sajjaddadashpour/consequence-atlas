@@ -4,10 +4,10 @@
 PYTHON ?= python3
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: validate test bundle site stages sources sources-online
+.PHONY: validate test bundle site stages sources sources-online bench
 
 validate:
-	cd "$(ROOT)" && $(PYTHON) -m verify && $(PYTHON) -m verify.gen_stages --check
+	cd "$(ROOT)" && $(PYTHON) -m verify && $(PYTHON) -m verify.gen_stages --check && $(PYTHON) -m bench check
 
 sources:
 	cd "$(ROOT)" && $(PYTHON) -m verify.sources_resolve
@@ -26,3 +26,6 @@ bundle:
 
 site:
 	cd "$(ROOT)" && mkdir -p dist/site && $(PYTHON) site/build.py --out dist/site --cname toeatlas.si
+
+bench:
+	cd "$(ROOT)" && $(PYTHON) -m bench check && $(PYTHON) -m bench calibrate && $(PYTHON) -m bench report

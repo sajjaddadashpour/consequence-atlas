@@ -1,0 +1,570 @@
+# Calibration candidates: past attempts described by their ingredients.
+# Killed attempts must fail the bench for the reason the atlas records (expect.fails maps each
+# expected failing constraint to the exact `experiment` text of the attempt's killed-by edge).
+# Surviving attempts must have no hard failures. Generated once from the lineage edges, then
+# hand-edited. Drafted by Claude (first draft, 2026-12-15; field owner to check).
+candidates:
+- id: cand.calib.yilmaz
+  role: calibration
+  from_attempt: a.prog.yilmaz
+  title: Yilmaz theory of gravitation
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.yilmaz
+  expect:
+    fails:
+      c.newtonian-limit: 'Misner: wrong Newtonian N-body limit'
+- id: cand.calib.nordstrom
+  role: calibration
+  from_attempt: a.prog.nordstrom
+  title: Nordström scalar gravity
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.nordstrom
+  expect:
+    fails:
+      c.light-bending: 1919 eclipse light bending
+- id: cand.calib.kaluza-klein
+  role: calibration
+  from_attempt: a.prog.kaluza-klein
+  title: Kaluza–Klein 5D unification
+  scope:
+  - spacetime
+  - particles
+  ingredients:
+  - i.spacetime.kk-pure-5d
+  expect:
+    fails:
+      c.chiral-matter: 'Witten 1981: pure Kaluza-Klein cannot give chiral fermions'
+- id: cand.calib.whitehead
+  role: calibration
+  from_attempt: a.prog.whitehead
+  title: Whitehead's theory of gravity
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.whitehead
+  expect:
+    fails:
+      c.position-invariance: Earth tides and pulsar timing
+- id: cand.calib.local-hv
+  role: calibration
+  from_attempt: a.prog.local-hv
+  title: Local hidden-variable theories
+  scope:
+  - quantum
+  ingredients:
+  - i.quantum.local-hv
+  expect:
+    fails:
+      c.bell-nonlocal: Loophole-free Bell tests (Delft, Vienna, NIST 2015)
+- id: cand.calib.steady-state
+  role: calibration
+  from_attempt: a.prog.steady-state
+  title: Steady-state cosmology
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.steady-state
+  expect:
+    fails:
+      c.cmb-blackbody: Discovery of the CMB (Penzias & Wilson 1965) and radio-source counts
+- id: cand.calib.chaotic-phi2
+  role: calibration
+  from_attempt: a.prog.chaotic-phi2
+  title: Chaotic inflation (m²φ²)
+  scope:
+  - cosmology
+  ingredients:
+  - i.inflation.phi2
+  expect:
+    fails:
+      c.tensor-ratio: BICEP/Keck B-mode limit r < 0.036 (2021)
+- id: cand.calib.noncontextual-hv
+  role: calibration
+  from_attempt: a.prog.noncontextual-hv
+  title: Noncontextual hidden variables
+  scope:
+  - quantum
+  ingredients:
+  - i.quantum.noncontextual-hv
+  expect:
+    fails:
+      c.kochen-specker: Kochen-Specker theorem
+- id: cand.calib.chaplygin
+  role: calibration
+  from_attempt: a.prog.chaplygin
+  title: Chaplygin gas
+  scope:
+  - cosmology
+  ingredients:
+  - i.de.chaplygin
+  expect:
+    fails:
+      c.unified-dark-fluid: 'Galaxy power spectrum (SDSS/2dF): no oscillations or blow-up'
+- id: cand.calib.teves
+  role: calibration
+  from_attempt: a.prog.teves
+  title: TeVeS (Bekenstein)
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.teves
+  expect:
+    fails:
+      c.gw-speed: GW170817 / GRB 170817A arrival times
+- id: cand.calib.hot-dm
+  role: calibration
+  from_attempt: a.prog.hot-dm
+  title: Hot (light-neutrino) dark matter
+  scope:
+  - cosmology
+  ingredients:
+  - i.dm.hot
+  expect:
+    fails:
+      c.no-hot-dm: N-body simulations vs CfA galaxy clustering (1983)
+- id: cand.calib.plasma-cosmology
+  role: calibration
+  from_attempt: a.prog.plasma-cosmology
+  title: Plasma cosmology (Alfvén–Klein)
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.plasma
+  expect:
+    fails:
+      c.cmb-blackbody: 'COBE FIRAS: perfect CMB blackbody spectrum'
+- id: cand.calib.dark-flow
+  role: calibration
+  from_attempt: a.prog.dark-flow
+  title: Dark flow
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.dark-flow
+  expect:
+    fails:
+      c.bulk-flow: Planck kSZ peculiar-velocity limits (2013)
+- id: cand.calib.qssc
+  role: calibration
+  from_attempt: a.prog.qssc
+  title: Quasi-steady-state cosmology
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.qssc
+  expect:
+    fails:
+      c.cmb-peaks: CMB acoustic peaks (WMAP/Planck)
+- id: cand.calib.fourth-generation
+  role: calibration
+  from_attempt: a.prog.fourth-generation
+  title: Fourth SM fermion generation
+  scope:
+  - particles
+  ingredients:
+  - i.particles.sm-fourth-generation
+  expect:
+    fails:
+      c.higgs-rate: LHC Higgs production and decay rates (gg->H would be ~9x larger)
+- id: cand.calib.horndeski
+  role: calibration
+  from_attempt: a.prog.horndeski
+  title: Horndeski / Galileon scalar-tensor
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.horndeski-quartic
+  expect:
+    fails:
+      c.gw-speed: 'GW170817: gravitational waves travel at c'
+- id: cand.calib.hybrid-inflation
+  role: calibration
+  from_attempt: a.prog.hybrid-inflation
+  title: Hybrid inflation
+  scope:
+  - cosmology
+  ingredients:
+  - i.inflation.hybrid-blue
+  expect:
+    fails:
+      c.spectral-index: Planck spectral index n_s < 1
+- id: cand.calib.liv
+  role: calibration
+  from_attempt: a.prog.liv
+  title: Linear (n=1) Planck-scale Lorentz-invariance violation
+  scope:
+  - spacetime
+  ingredients:
+  - i.spacetime.liv-linear
+  expect:
+    fails:
+      c.photon-dispersion: Fermi GRB 090510 photon arrival times
+- id: cand.calib.technicolor
+  role: calibration
+  from_attempt: a.prog.technicolor
+  title: QCD-like / classic technicolor
+  scope:
+  - particles
+  ingredients:
+  - i.particles.technicolor
+  expect:
+    fails:
+      c.light-higgs: Light 125 GeV Higgs discovery (2012)
+      c.ew-precision: Electroweak precision S parameter
+- id: cand.calib.semiclassical-gravity
+  role: calibration
+  from_attempt: a.prog.semiclassical-gravity
+  title: Semiclassical (Møller–Rosenfeld) gravity as fundamental
+  scope:
+  - gravity
+  ingredients:
+  - i.qg.semiclassical-mean-field
+  expect:
+    fails:
+      c.gravity-not-mean-field: Page & Geilker 1981 Cavendish-style test
+- id: cand.calib.tired-light
+  role: calibration
+  from_attempt: a.prog.tired-light
+  title: Tired light
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.tired-light
+  expect:
+    fails:
+      c.sn-time-dilation: Type Ia supernova light-curve time dilation
+- id: cand.calib.milne
+  role: calibration
+  from_attempt: a.prog.milne
+  title: Milne model
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.milne
+  expect:
+    fails:
+      c.cmb-peaks: SN Ia Hubble diagram and CMB acoustic peaks
+      c.flat-space: SN Ia Hubble diagram and CMB acoustic peaks
+- id: cand.calib.real-qm
+  role: calibration
+  from_attempt: a.prog.real-qm
+  title: Real-number quantum theory
+  scope:
+  - quantum
+  ingredients:
+  - i.quantum.real
+  expect:
+    fails:
+      c.complex-amplitudes: Network Bell tests (2022)
+- id: cand.calib.ngt
+  role: calibration
+  from_attempt: a.prog.ngt
+  title: Moffat nonsymmetric gravitational theory
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.ngt
+  expect:
+    fails:
+      c.good-asymptotics: 'Damour-Deser-McCarthy: unacceptable global asymptotics'
+- id: cand.calib.perturbative-qg
+  role: calibration
+  from_attempt: a.prog.perturbative-qg
+  title: Perturbative quantum GR
+  scope:
+  - gravity
+  ingredients:
+  - i.qg.perturbative-pure-gr
+  expect:
+    fails:
+      c.pure-gr-nonrenormalizable: 'Goroff-Sagnotti two-loop divergence: pure gravity needs infinitely many counterterms'
+- id: cand.calib.macho
+  role: calibration
+  from_attempt: a.prog.macho
+  title: MACHO baryonic dark matter
+  scope:
+  - cosmology
+  ingredients:
+  - i.dm.machos
+  expect:
+    fails:
+      c.macho-fraction: MACHO and EROS microlensing surveys of the LMC
+- id: cand.calib.weyl-1918
+  role: calibration
+  from_attempt: a.prog.weyl-1918
+  title: Weyl 1918 gauge unification
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.weyl-1918
+  expect:
+    fails:
+      c.no-path-dependent-lengths: 'Einstein''s objection: atomic spectral lines would depend on history'
+- id: cand.calib.eddington
+  role: calibration
+  from_attempt: a.prog.eddington
+  title: Eddington's Fundamental Theory
+  scope:
+  - particles
+  ingredients:
+  - i.particles.eddington-alpha
+  expect:
+    fails:
+      c.alpha-value: Precision measurement of alpha (1/alpha = 137.036..., not an integer)
+- id: cand.calib.higgsless
+  role: calibration
+  from_attempt: a.prog.higgsless
+  title: Higgsless electroweak breaking
+  scope:
+  - particles
+  ingredients:
+  - i.particles.higgsless
+  expect:
+    fails:
+      c.light-higgs: Discovery of a 125 GeV Higgs boson (2012)
+- id: cand.calib.dgp
+  role: calibration
+  from_attempt: a.prog.dgp
+  title: Self-accelerating DGP branch
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.dgp-self-accelerating
+  expect:
+    fails:
+      c.ghost-free: Ghost instability of the self-accelerating branch
+- id: cand.calib.aether
+  role: calibration
+  from_attempt: a.prog.aether
+  title: Luminiferous aether
+  scope:
+  - spacetime
+  ingredients:
+  - i.spacetime.aether
+  expect:
+    fails:
+      c.no-aether-wind: Michelson-Morley interferometer null result (1887)
+- id: cand.calib.zee
+  role: calibration
+  from_attempt: a.prog.zee
+  title: Zee radiative neutrino mass
+  scope:
+  - particles
+  ingredients:
+  - i.neutrino.zee-minimal
+  expect:
+    fails:
+      c.solar-mixing: Large solar mixing angle from oscillation data
+- id: cand.calib.le-sage
+  role: calibration
+  from_attempt: a.prog.le-sage
+  title: Le Sage push gravity
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.le-sage
+  expect:
+    fails:
+      c.no-gravity-drag: Drag and heating arguments (Maxwell, Poincare)
+- id: cand.calib.e8-lisi
+  role: calibration
+  from_attempt: a.prog.e8-lisi
+  title: E8 'exceptionally simple' TOE (Lisi)
+  scope:
+  - particles
+  ingredients:
+  - i.particles.e8-lisi
+  expect:
+    fails:
+      c.three-generations: 'Distler-Garibaldi no-go: E8 cannot hold three chiral generations'
+- id: cand.calib.massless-up
+  role: calibration
+  from_attempt: a.prog.massless-up
+  title: Massless up quark
+  scope:
+  - particles
+  ingredients:
+  - i.particles.sm-massless-up
+  expect:
+    fails:
+      c.up-quark-mass: 'Lattice QCD: m_u ~ 2.2 MeV, not zero (FLAG)'
+- id: cand.calib.dirac-lnh
+  role: calibration
+  from_attempt: a.prog.dirac-lnh
+  title: Dirac large numbers hypothesis
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.dirac-varying-g
+  expect:
+    fails:
+      c.constant-g: Lunar laser ranging limits on dG/dt
+- id: cand.calib.old-inflation
+  role: calibration
+  from_attempt: a.prog.old-inflation
+  title: Old inflation (Guth)
+  scope:
+  - cosmology
+  ingredients:
+  - i.inflation.old
+  expect:
+    fails:
+      c.graceful-exit: 'Guth-Weinberg: bubbles never percolate (graceful exit fails)'
+- id: cand.calib.opera-ftl
+  role: calibration
+  from_attempt: a.prog.opera-ftl
+  title: Superluminal neutrinos (OPERA)
+  scope:
+  - spacetime
+  ingredients:
+  - i.spacetime.opera-ftl
+  expect:
+    fails:
+      c.neutrino-speed: OPERA re-measurement after the loose fibre connector; ICARUS timing (2012)
+- id: cand.calib.su5
+  role: calibration
+  from_attempt: a.prog.su5
+  title: Non-supersymmetric minimal Georgi–Glashow SU(5)
+  scope:
+  - particles
+  ingredients:
+  - i.particles.su5-minimal
+  expect:
+    fails:
+      c.proton-epi0: Super-Kamiokande proton-decay limit
+      c.coupling-meeting: LEP gauge couplings do not meet without SUSY
+- id: cand.calib.diosi-penrose
+  role: calibration
+  from_attempt: a.prog.diosi-penrose
+  title: Parameter-free Diósi–Penrose collapse (E_G/ħ)
+  scope:
+  - quantum
+  ingredients:
+  - i.quantum.dp-parameter-free
+  expect:
+    fails:
+      c.dp-collapse-radiation: Gran Sasso underground X-ray search for collapse radiation (2020)
+- id: cand.calib.electric-universe
+  role: calibration
+  from_attempt: a.prog.electric-universe
+  title: Electric Universe
+  scope:
+  - cosmology
+  ingredients:
+  - i.history.electric-universe
+  expect:
+    fails:
+      c.sun-fusion: Solar neutrino flux shows the Sun is fusion-powered
+- id: cand.calib.core-theory
+  role: calibration
+  from_attempt: a.prog.lambda
+  title: Standard Model + general relativity + cosmological constant with cold dark matter (no inflation)
+  scope:
+  - gravity
+  - spacetime
+  - quantum
+  - particles
+  - cosmology
+  ingredients:
+  - i.gravity.gr
+  - i.qg.eft
+  - i.quantum.standard
+  - i.spacetime.lorentz
+  - i.particles.sm
+  - i.neutrino.seesaw
+  - i.inflation.none
+  - i.dm.cold
+  - i.de.lambda
+  - i.history.hot-big-bang
+  expect:
+    no_hard_fails: true
+- id: cand.calib.starobinsky
+  role: calibration
+  from_attempt: a.prog.starobinsky
+  title: Starobinsky R² inflation
+  scope:
+  - cosmology
+  ingredients:
+  - i.inflation.starobinsky
+  - i.history.hot-big-bang
+  - i.dm.cold
+  - i.de.lambda
+  expect:
+    no_hard_fails: true
+- id: cand.calib.flipped-su5
+  role: calibration
+  from_attempt: a.prog.flipped-su5
+  title: Flipped SU(5)
+  scope:
+  - particles
+  ingredients:
+  - i.particles.flipped-su5-susy
+  - i.neutrino.seesaw
+  expect:
+    no_hard_fails: true
+- id: cand.calib.string-theory
+  role: calibration
+  from_attempt: a.prog.string-theory
+  title: String theory / M-theory
+  scope:
+  - gravity
+  - spacetime
+  - quantum
+  ingredients:
+  - i.gravity.gr
+  - i.qg.string
+  - i.quantum.standard
+  - i.spacetime.lorentz
+  expect:
+    no_hard_fails: true
+- id: cand.calib.lqg
+  role: calibration
+  from_attempt: a.prog.lqg
+  title: Loop quantum gravity
+  scope:
+  - gravity
+  - spacetime
+  - quantum
+  ingredients:
+  - i.gravity.gr
+  - i.qg.lqg
+  - i.quantum.standard
+  - i.spacetime.lorentz
+  expect:
+    no_hard_fails: true
+- id: cand.calib.asymptotic-safety
+  role: calibration
+  from_attempt: a.prog.asymptotic-safety
+  title: Asymptotic safety
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.gr
+  - i.qg.asymptotic-safety
+  expect:
+    no_hard_fails: true
+- id: cand.calib.bohmian
+  role: calibration
+  from_attempt: a.prog.bohmian
+  title: de Broglie–Bohm pilot wave
+  scope:
+  - quantum
+  ingredients:
+  - i.quantum.bohmian
+  expect:
+    no_hard_fails: true
+- id: cand.calib.brans-dicke
+  role: calibration
+  from_attempt: a.prog.brans-dicke
+  title: Brans–Dicke scalar-tensor gravity
+  scope:
+  - gravity
+  ingredients:
+  - i.gravity.brans-dicke
+  - i.qg.eft
+  expect:
+    no_hard_fails: true

@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consequence-atlas.org/schema/v0/bench-constraint.schema.json",
+  "title": "Bench constraint (one test a candidate theory must pass, or a target it should meet)",
+  "type": "object",
+  "required": [
+    "id",
+    "tier",
+    "sector",
+    "mode",
+    "title",
+    "requirement",
+    "check",
+    "label",
+    "plain"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(c|t)\\.[a-z0-9-]+$",
+      "description": "c.* for hard constraints, t.* for targets."
+    },
+    "tier": {
+      "enum": [
+        "hard",
+        "target"
+      ],
+      "description": "hard: failing removes the candidate. target: scored, never removes."
+    },
+    "sector": {
+      "enum": [
+        "gravity",
+        "spacetime",
+        "quantum",
+        "particles",
+        "cosmology"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "numeric",
+        "structural"
+      ],
+      "description": "numeric: a measured bound against a number the candidate gives. structural: a yes/no property the candidate states; calibration on these tests the plumbing, not new physics."
+    },
+    "title": {
+      "type": "string"
+    },
+    "requirement": {
+      "type": "string",
+      "minLength": 20
+    },
+    "check": {
+      "$ref": "#/$defs/check"
+    },
+    "applies_if": {
+      "$ref": "#/$defs/check"
+    },
+    "bound_basis": {
+      "enum": [
+        "cited",
+        "generous",
+        "guess"
+      ],
+      "description": "cited: the bound is the one the source states. generous: a wider band around the source value. guess: a placeholder to check."
+    },
+    "bound_note": {
+      "type": "string"
+    },
+    "evidence_kind": {
+      "enum": [
+        "experiment",
+        "observation",
+        "theorem"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "external_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(doi:|arxiv:|isbn:|url:).+"
+      }
+    },
+    "derived_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "killed_by": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^a\\.prog\\."
+          }
+        },
+        "rival_sets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^q\\."
+          }
+        }
+      }
+    },
+    "label": {
+      "enum": [
+        "CONJECTURE",
+        "MAINSTREAM-HYPOTHESIS",
+        "ESTABLISHED"
+      ]
+    },
+    "plain": {
+      "$ref": "plain.schema.json"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tier": {
+            "const": "hard"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evidence_kind",
+          "sources",
+          "derived_from"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "numeric"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "bound_basis"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "leaf": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^[a-z_]+\\.[a-z0-9_]+$"
+        },
+        "equals": {},
+        "not_equals": {},
+        "in": {
+          "type": "array"
+        },
+        "not_in": {
+          "type": "array"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "between": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "abs_max": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "check": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/leaf"
+        },
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/check"
+              },
+              "minItems": 2
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/check"
+              },
+              "minItems": 2
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

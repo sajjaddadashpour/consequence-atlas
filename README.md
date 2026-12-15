@@ -28,6 +28,7 @@ sources/     one verified bibliography
 engine/      pinned Universe Starter headless engine + run-card CLI
 docs/        design docs (proposals/ = schemas not yet adopted)
 verify/      validator, tests, and the bundle builder
+bench/       test bench: constraint ledger, ingredients from past attempts, screening runner
 site/        static playground and registry (built; not committed under dist/)
 ```
 

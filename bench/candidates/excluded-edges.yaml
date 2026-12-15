@@ -1,0 +1,22 @@
+# Killed-by lineage edges that the bench does not encode as calibration cases, with the reason.
+# The bench check requires every killed-by edge on a program to be either calibrated or listed here.
+# Drafted by Claude (first draft, 2026-12-15; field owner to check).
+excluded:
+- attempt: a.prog.cold-fusion
+  experiment: Failed replications at Caltech, Harwell and others (1989)
+  reason: A claimed lab effect, not a candidate law of nature; there is no ingredient to combine.
+- attempt: a.prog.missing-baryons
+  experiment: FRB dispersion-measure census (2020)
+  reason: Anomaly whose new-physics reading reduced to known physics; it constrains no ingredient.
+- attempt: a.prog.proton-radius
+  experiment: PRad electron-proton scattering (2019)
+  reason: Anomaly whose new-physics reading reduced to known physics; it constrains no ingredient.
+- attempt: a.prog.b-anomalies
+  experiment: LHCb 2022 R_K / R_K* update
+  reason: Anomaly whose new-physics reading reduced to known physics; a future ledger entry could cap lepton-universality violation.
+- attempt: a.prog.pioneer
+  experiment: Thermal recoil model from telemetry
+  reason: Anomaly explained by spacecraft heat; it constrains no ingredient.
+- attempt: a.prog.dgp
+  experiment: SN + CMB + BAO + ISW growth fits
+  reason: A fit to many data sets at once, not one bound. A simple dark-energy equation-of-state band would also be unsafe while DESI results hint at evolving dark energy. Needs a likelihood-based check later.

@@ -1,0 +1,687 @@
+# Ingredient catalog: pieces taken from past attempts, so that candidates can be built by
+# combining them. Each ingredient fills one slot and sets some properties. A candidate built from
+# ingredients that set the same property to different values is incoherent and is not screened.
+#
+# basis says how sure the property values are:
+#   cited    = the value is stated in the atlas record or a source it cites;
+#   standard = textbook value, no source attached in this file;
+#   guess    = order-of-magnitude or judgement by whoever added it; check before relying on it.
+# value_notes explain individual numbers, especially guesses.
+#
+# Drafted by Claude (first draft, 2026-12-15; field owner to check).
+
+slots:
+  gravity:
+    description: Classical theory of gravity and its tested limits.
+  quantum-gravity:
+    description: What happens to gravity at high energy (how it is quantized, if at all).
+  quantum:
+    description: The quantum layer (formalism and interpretation where it changes predictions).
+  spacetime:
+    description: Relativity of the arena (Lorentz symmetry, preferred frames).
+  particles:
+    description: Force group and matter content at low energy, with its Higgs sector and proton stability.
+  neutrino:
+    description: Origin of neutrino mass and mixing.
+  inflation:
+    description: What, if anything, happened before the hot big bang.
+  dark-matter:
+    description: What the missing mass is made of.
+  dark-energy:
+    description: What drives the late speed-up of expansion.
+  history:
+    description: Overall cosmic history (hot big bang or an alternative).
+
+ingredients:
+# ---------------------------------------------------------------- gravity
+- id: i.gravity.gr
+  slot: gravity
+  title: General relativity
+  from_attempts: [a.prog.hilbert-1915]
+  basis: standard
+  provides: &gr
+    gravity.gw_speed_offset: 0.0
+    gravity.ppn_gamma: 1.0
+    gravity.ppn_xi: 0.0
+    gravity.eotvos_eta: 0.0
+    gravity.gdot_over_g_per_year: 0.0
+    gravity.recovers_newton_nbody: true
+    gravity.dissipative_mechanism: false
+    gravity.path_dependent_lengths: false
+    gravity.asymptotics_well_behaved: true
+    gravity.ghost_free: true
+    gravity.recovers_gr: true
+- id: i.gravity.brans-dicke
+  slot: gravity
+  title: Brans-Dicke scalar-tensor gravity with a large coupling (omega = 1e5)
+  from_attempts: [a.prog.brans-dicke]
+  basis: standard
+  provides:
+    <<: *gr
+    gravity.ppn_gamma: 0.99999
+  value_notes:
+    gravity.ppn_gamma: gamma = (1 + omega)/(2 + omega), about 1 - 1/omega for omega = 1e5.
+- id: i.gravity.nordstrom
+  slot: gravity
+  title: Nordstrom scalar gravity (1913)
+  from_attempts: [a.prog.nordstrom]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.ppn_gamma: -1.0
+    gravity.recovers_gr: false
+  value_notes:
+    gravity.ppn_gamma: Conformally flat metric, so no light bending; PPN gamma = -1 (standard).
+- id: i.gravity.whitehead
+  slot: gravity
+  title: Whitehead's 1922 theory of gravity
+  from_attempts: [a.prog.whitehead]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.ppn_xi: 1.0
+    gravity.recovers_gr: false
+- id: i.gravity.yilmaz
+  slot: gravity
+  title: Yilmaz exponential-metric gravity
+  from_attempts: [a.prog.yilmaz]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.recovers_newton_nbody: false
+    gravity.recovers_gr: false
+- id: i.gravity.teves
+  slot: gravity
+  title: Bekenstein TeVeS (original form)
+  from_attempts: [a.prog.teves]
+  basis: guess
+  provides:
+    <<: *gr
+    gravity.gw_speed_offset: 1.7e-8
+    gravity.recovers_gr: false
+  value_notes:
+    gravity.gw_speed_offset: 'Guess: gravitational waves and light follow different metrics; an arrival gap of order 800 days over about 1.3e8 years of travel gives an effective offset near 1.7e-8. Only the order of magnitude matters for the check.'
+- id: i.gravity.horndeski-quartic
+  slot: gravity
+  title: Horndeski gravity with quartic/quintic terms active for dark energy
+  from_attempts: [a.prog.horndeski]
+  basis: guess
+  provides:
+    <<: *gr
+    gravity.gw_speed_offset: 0.1
+  value_notes:
+    gravity.gw_speed_offset: 'Guess: when G4X or G5 matter for late-time acceleration, the tensor speed differs from c at order 0.1-1.'
+- id: i.gravity.dirac-varying-g
+  slot: gravity
+  title: GR with Dirac's G proportional to 1/t
+  from_attempts: [a.prog.dirac-lnh]
+  basis: standard
+  provides:
+    <<: *gr
+    gravity.gdot_over_g_per_year: -7.2e-11
+  value_notes:
+    gravity.gdot_over_g_per_year: G proportional to 1/t gives Gdot/G = -1/t, about -7.2e-11 per year for t = 13.8 billion years.
+- id: i.gravity.le-sage
+  slot: gravity
+  title: Le Sage push gravity
+  from_attempts: [a.prog.le-sage]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.dissipative_mechanism: true
+    gravity.recovers_gr: false
+- id: i.gravity.ngt
+  slot: gravity
+  title: Moffat nonsymmetric gravity
+  from_attempts: [a.prog.ngt]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.asymptotics_well_behaved: false
+- id: i.gravity.weyl-1918
+  slot: gravity
+  title: Weyl 1918 gauge-of-length unification
+  from_attempts: [a.prog.weyl-1918]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.path_dependent_lengths: true
+- id: i.gravity.dgp-self-accelerating
+  slot: gravity
+  title: DGP brane gravity, self-accelerating branch
+  from_attempts: [a.prog.dgp]
+  basis: cited
+  provides:
+    <<: *gr
+    gravity.ghost_free: false
+
+# ---------------------------------------------------------------- quantum gravity
+- id: i.qg.eft
+  slot: quantum-gravity
+  title: Gravity as a low-energy effective quantum field theory (no UV claim)
+  from_attempts: [a.prog.perturbative-qg]
+  basis: standard
+  provides:
+    gravity.uv_claim: eft-only
+    gravity.quantum_coupling: quantized
+    gravity.uv_complete: false
+- id: i.qg.perturbative-pure-gr
+  slot: quantum-gravity
+  title: Perturbative quantum GR claimed as a complete theory
+  from_attempts: [a.prog.perturbative-qg]
+  basis: cited
+  provides:
+    gravity.uv_claim: perturbative-pure-gr
+    gravity.quantum_coupling: quantized
+    gravity.uv_complete: true
+- id: i.qg.string
+  slot: quantum-gravity
+  title: String theory as the UV completion
+  from_attempts: [a.prog.string-theory]
+  basis: standard
+  provides:
+    gravity.uv_claim: string
+    gravity.quantum_coupling: quantized
+    gravity.uv_complete: true
+  value_notes:
+    gravity.uv_complete: The program's own claim; not checked by the bench.
+- id: i.qg.lqg
+  slot: quantum-gravity
+  title: Loop quantum gravity
+  from_attempts: [a.prog.lqg]
+  basis: standard
+  provides:
+    gravity.uv_claim: lqg
+    gravity.quantum_coupling: quantized
+    gravity.uv_complete: true
+  value_notes:
+    gravity.uv_complete: The program's own claim; recovering GR at low energy is still open in this program.
+- id: i.qg.asymptotic-safety
+  slot: quantum-gravity
+  title: Asymptotic safety (UV fixed point)
+  from_attempts: [a.prog.asymptotic-safety]
+  basis: standard
+  provides:
+    gravity.uv_claim: asymptotic-safety
+    gravity.quantum_coupling: quantized
+    gravity.uv_complete: true
+  value_notes:
+    gravity.uv_complete: The program's own claim; the fixed point is found in truncations.
+- id: i.qg.semiclassical-mean-field
+  slot: quantum-gravity
+  title: Classical gravity sourced by the quantum expectation value, no collapse
+  from_attempts: [a.prog.semiclassical-gravity]
+  basis: cited
+  provides:
+    gravity.uv_claim: none
+    gravity.quantum_coupling: mean-field-no-collapse
+    gravity.uv_complete: false
+
+# ---------------------------------------------------------------- quantum
+- id: i.quantum.standard
+  slot: quantum
+  title: Standard complex quantum theory, no collapse modification
+  from_attempts: [a.prog.copenhagen, a.prog.many-worlds]
+  basis: standard
+  provides: &qm
+    quantum.amplitudes: complex
+    quantum.local_hidden_variables: false
+    quantum.noncontextual_hidden_variables: false
+    quantum.collapse: none
+- id: i.quantum.bohmian
+  slot: quantum
+  title: Bohmian mechanics (non-local, contextual hidden variables)
+  from_attempts: [a.prog.bohmian]
+  basis: standard
+  provides:
+    <<: *qm
+- id: i.quantum.grw-csl
+  slot: quantum
+  title: Spontaneous collapse (GRW/CSL)
+  from_attempts: [a.prog.grw, a.prog.csl]
+  basis: standard
+  provides:
+    <<: *qm
+    quantum.collapse: grw-csl
+  value_notes:
+    quantum.collapse: Collapse-model parameter bounds are not yet in the ledger, so this passes by default.
+- id: i.quantum.real
+  slot: quantum
+  title: Real-number quantum theory
+  from_attempts: [a.prog.real-qm]
+  basis: cited
+  provides:
+    <<: *qm
+    quantum.amplitudes: real
+- id: i.quantum.local-hv
+  slot: quantum
+  title: Local hidden variables
+  from_attempts: [a.prog.local-hv]
+  basis: cited
+  provides:
+    <<: *qm
+    quantum.local_hidden_variables: true
+- id: i.quantum.noncontextual-hv
+  slot: quantum
+  title: Noncontextual hidden variables
+  from_attempts: [a.prog.noncontextual-hv]
+  basis: cited
+  provides:
+    <<: *qm
+    quantum.noncontextual_hidden_variables: true
+- id: i.quantum.dp-parameter-free
+  slot: quantum
+  title: Diosi-Penrose gravitational collapse, parameter-free version
+  from_attempts: [a.prog.diosi-penrose]
+  basis: cited
+  provides:
+    <<: *qm
+    quantum.collapse: diosi-penrose-parameter-free
+
+# ---------------------------------------------------------------- spacetime
+- id: i.spacetime.lorentz
+  slot: spacetime
+  title: Exact local Lorentz symmetry
+  from_attempts: [a.prog.sme]
+  basis: standard
+  provides: &lorentz
+    spacetime.preferred_frame_observable: false
+    spacetime.lorentz_violation: none
+    spacetime.neutrino_speed_offset: 0.0
+- id: i.spacetime.aether
+  slot: spacetime
+  title: Luminiferous aether (observable preferred frame)
+  from_attempts: [a.prog.aether]
+  basis: cited
+  provides:
+    <<: *lorentz
+    spacetime.preferred_frame_observable: true
+- id: i.spacetime.liv-linear
+  slot: spacetime
+  title: Linear-in-energy photon dispersion at the Planck scale
+  from_attempts: [a.prog.liv]
+  basis: guess
+  provides:
+    <<: *lorentz
+    spacetime.lorentz_violation: linear-photon
+    spacetime.photon_liv_scale_over_planck: 1.0
+  value_notes:
+    spacetime.photon_liv_scale_over_planck: 'Guess: the natural choice, scale equal to the Planck energy.'
+- id: i.spacetime.opera-ftl
+  slot: spacetime
+  title: Superluminal neutrinos as first reported by OPERA (2011)
+  from_attempts: [a.prog.opera-ftl]
+  basis: standard
+  generate: false
+  provides:
+    <<: *lorentz
+    spacetime.neutrino_speed_offset: 2.48e-5
+  value_notes:
+    spacetime.neutrino_speed_offset: OPERA's withdrawn 2011 figure (about 60 ns early over 730 km).
+- id: i.spacetime.kk-pure-5d
+  slot: spacetime
+  title: Pure five-dimensional Kaluza-Klein (gravity only, smooth circle)
+  from_attempts: [a.prog.kaluza-klein]
+  basis: cited
+  generate: false
+  provides:
+    <<: *lorentz
+    matter.chiral: false
+    gauge.contains_sm: false
+
+# ---------------------------------------------------------------- particles
+- id: i.particles.sm
+  slot: particles
+  title: Standard Model (three generations, elementary Higgs)
+  from_attempts: [a.prog.ckm-cp-violation]
+  basis: standard
+  provides: &sm
+    gauge.contains_sm: true
+    gauge.unification_claimed: false
+    gauge.running_content: sm
+    matter.chiral: true
+    matter.chiral_generations: 3
+    matter.light_neutrino_species: 3
+    matter.m_up_mev: 2.2
+    matter.generations_explained: false
+    higgs.light_scalar_125: true
+    higgs.ggf_rate_ratio: 1.0
+    higgs.ew_s_parameter: 0.0
+    baryon.proton_decays: false
+    constants.alpha_predicted: false
+    quantum.recovers_qft: true
+  value_notes:
+    matter.m_up_mev: Measured input (lattice), not predicted.
+- id: i.particles.sm-fourth-generation
+  slot: particles
+  title: Standard Model plus a fourth sequential generation (heavy neutrino)
+  from_attempts: [a.prog.fourth-generation]
+  basis: cited
+  provides:
+    <<: *sm
+    matter.chiral_generations: 4
+    higgs.ggf_rate_ratio: 9.0
+    higgs.ew_s_parameter: null
+  value_notes:
+    higgs.ggf_rate_ratio: About nine times the Standard Model rate, as recorded on the atlas killed-by edge.
+    higgs.ew_s_parameter: Depends on the mass splitting; left undecided.
+- id: i.particles.su5-minimal
+  slot: particles
+  title: Minimal (non-supersymmetric) Georgi-Glashow SU(5)
+  from_attempts: [a.prog.su5]
+  basis: guess
+  provides:
+    <<: *sm
+    gauge.unification_claimed: true
+    gauge.running_content: sm
+    baryon.proton_decays: true
+    baryon.tau_p_epi0_years: 1.0e+31
+  value_notes:
+    baryon.tau_p_epi0_years: 'Guess within the standard 1e29-1e31 year range predicted for minimal SU(5).'
+- id: i.particles.susy-su5-minimal
+  slot: particles
+  title: Minimal supersymmetric SU(5)
+  from_attempts: [a.prog.susy-gut, a.prog.mssm]
+  basis: guess
+  provides:
+    <<: *sm
+    gauge.unification_claimed: true
+    gauge.running_content: mssm
+    baryon.proton_decays: true
+    baryon.tau_p_epi0_years: 1.0e+35
+    baryon.tau_p_nuk_years: 1.0e+32
+  value_notes:
+    baryon.tau_p_nuk_years: 'Guess: dimension-five operators make p -> anti-nu K+ fast in the minimal model (Murayama and Pierce 2002 argued it is excluded); not yet a cited figure.'
+    baryon.tau_p_epi0_years: 'Guess: heavier unification scale with superpartners.'
+- id: i.particles.flipped-su5-susy
+  slot: particles
+  title: Supersymmetric flipped SU(5) x U(1)
+  from_attempts: [a.prog.flipped-su5]
+  basis: guess
+  provides:
+    <<: *sm
+    gauge.unification_claimed: true
+    gauge.running_content: mssm
+    baryon.proton_decays: true
+    baryon.tau_p_epi0_years: 1.0e+35
+    baryon.tau_p_nuk_years: 1.0e+36
+  value_notes:
+    baryon.tau_p_epi0_years: 'Guess within the 1e35-1e36 year range often quoted; Hyper-K reach.'
+    baryon.tau_p_nuk_years: 'Guess: the missing-partner mechanism suppresses dimension-five decay.'
+- id: i.particles.so10-susy
+  slot: particles
+  title: Supersymmetric SO(10)
+  from_attempts: [a.prog.so10]
+  basis: standard
+  provides:
+    <<: *sm
+    gauge.unification_claimed: true
+    gauge.running_content: mssm
+    baryon.proton_decays: true
+  value_notes:
+    baryon.proton_decays: Lifetimes depend on the model; left undecided.
+- id: i.particles.e8-lisi
+  slot: particles
+  title: Lisi E8 embedding of one generation plus gravity
+  from_attempts: [a.prog.e8-lisi]
+  basis: cited
+  provides:
+    gauge.contains_sm: true
+    gauge.unification_claimed: true
+    matter.chiral: true
+    matter.chiral_generations: 1
+    matter.light_neutrino_species: 1
+    matter.generations_explained: false
+    constants.alpha_predicted: false
+  value_notes:
+    matter.chiral_generations: Distler and Garibaldi show E8 cannot hold three chiral generations; one is the most the embedding gives.
+- id: i.particles.technicolor
+  slot: particles
+  title: Classic QCD-like technicolor (no elementary Higgs)
+  from_attempts: [a.prog.technicolor]
+  basis: guess
+  provides:
+    <<: *sm
+    higgs.light_scalar_125: false
+    higgs.ggf_rate_ratio: null
+    higgs.ew_s_parameter: 0.3
+  value_notes:
+    higgs.ew_s_parameter: 'Guess: order 0.3 or more for QCD-like technicolor in the Peskin-Takeuchi estimate.'
+- id: i.particles.higgsless
+  slot: particles
+  title: Higgsless electroweak breaking (boundary conditions in extra dimensions)
+  from_attempts: [a.prog.higgsless]
+  basis: cited
+  provides:
+    <<: *sm
+    higgs.light_scalar_125: false
+    higgs.ggf_rate_ratio: null
+    higgs.ew_s_parameter: null
+- id: i.particles.sm-massless-up
+  slot: particles
+  title: Standard Model with a massless up quark (strong CP fix)
+  from_attempts: [a.prog.massless-up]
+  basis: cited
+  generate: false
+  provides:
+    <<: *sm
+    matter.m_up_mev: 0.0
+- id: i.particles.eddington-alpha
+  slot: particles
+  title: Eddington's derived fine-structure constant (1/alpha = 137 exactly)
+  from_attempts: [a.prog.eddington]
+  basis: cited
+  generate: false
+  provides:
+    constants.alpha_predicted: true
+    constants.inverse_alpha: 137.0
+
+# ---------------------------------------------------------------- neutrino
+- id: i.neutrino.seesaw
+  slot: neutrino
+  title: Type-I seesaw with mixing fitted to data
+  from_attempts: [a.prog.seesaw-1]
+  basis: standard
+  provides:
+    matter.neutrino_mixing_predicted: false
+  value_notes:
+    matter.neutrino_mixing_predicted: Angles are fitted, so the mixing check does not apply.
+- id: i.neutrino.zee-minimal
+  slot: neutrino
+  title: Minimal Zee model (zero diagonal mass matrix)
+  from_attempts: [a.prog.zee]
+  basis: cited
+  provides:
+    matter.neutrino_mixing_predicted: true
+    matter.sin2_theta12: 0.5
+  value_notes:
+    matter.sin2_theta12: The zero-diagonal texture forces nearly maximal solar mixing (He 2003).
+
+# ---------------------------------------------------------------- inflation
+- id: i.inflation.none
+  slot: inflation
+  title: No inflation
+  from_attempts: []
+  basis: standard
+  provides:
+    inflation.present: false
+- id: i.inflation.phi2
+  slot: inflation
+  title: Chaotic inflation with a mass-squared potential
+  from_attempts: [a.prog.chaotic-phi2]
+  basis: standard
+  provides:
+    inflation.present: true
+    inflation.r: 0.133
+    inflation.n_s: 0.967
+    inflation.graceful_exit: true
+    cosmology.omega_k: 0.0
+  value_notes:
+    inflation.r: r = 8/N and n_s = 1 - 2/N for N = 60 e-folds.
+- id: i.inflation.starobinsky
+  slot: inflation
+  title: Starobinsky R^2 inflation
+  from_attempts: [a.prog.starobinsky]
+  basis: standard
+  provides:
+    inflation.present: true
+    inflation.r: 0.0033
+    inflation.n_s: 0.965
+    inflation.graceful_exit: true
+    cosmology.omega_k: 0.0
+  value_notes:
+    inflation.r: r = 12/N^2 and n_s about 1 - 2/N for N near 57-60.
+- id: i.inflation.hybrid-blue
+  slot: inflation
+  title: Simplest hybrid inflation (blue tilt)
+  from_attempts: [a.prog.hybrid-inflation]
+  basis: guess
+  provides:
+    inflation.present: true
+    inflation.r: 0.0
+    inflation.n_s: 1.02
+    inflation.graceful_exit: true
+    cosmology.omega_k: 0.0
+  value_notes:
+    inflation.n_s: 'Guess: any value above 1 stands for the blue tilt recorded on the atlas edge.'
+- id: i.inflation.old
+  slot: inflation
+  title: Guth's old inflation (first-order tunnelling exit)
+  from_attempts: [a.prog.old-inflation]
+  basis: cited
+  provides:
+    inflation.present: true
+    inflation.graceful_exit: false
+    cosmology.omega_k: 0.0
+
+# ---------------------------------------------------------------- dark matter
+- id: i.dm.cold
+  slot: dark-matter
+  title: Cold dark matter particle (WIMP, axion or similar)
+  from_attempts: [a.prog.wimp, a.prog.axion-dm]
+  basis: standard
+  provides:
+    dark_matter.kind: cold
+- id: i.dm.hot
+  slot: dark-matter
+  title: Hot dark matter (light neutrinos)
+  from_attempts: [a.prog.hot-dm]
+  basis: cited
+  provides:
+    dark_matter.kind: hot
+- id: i.dm.machos
+  slot: dark-matter
+  title: Compact halo objects (MACHOs) as all the dark matter
+  from_attempts: [a.prog.macho]
+  basis: cited
+  provides:
+    dark_matter.kind: machos
+    dark_matter.macho_halo_fraction: 1.0
+
+# ---------------------------------------------------------------- dark energy
+- id: i.de.lambda
+  slot: dark-energy
+  title: Cosmological constant
+  from_attempts: [a.prog.lambda]
+  basis: standard
+  provides:
+    dark_energy.kind: lambda
+    dark_energy.lambda_explained: false
+- id: i.de.quintessence
+  slot: dark-energy
+  title: Quintessence scalar field
+  from_attempts: [a.prog.quintessence]
+  basis: standard
+  provides:
+    dark_energy.kind: quintessence
+    dark_energy.lambda_explained: false
+- id: i.de.chaplygin
+  slot: dark-energy
+  title: Original Chaplygin gas (unified dark fluid)
+  from_attempts: [a.prog.chaplygin]
+  basis: cited
+  provides:
+    dark_energy.kind: chaplygin
+    dark_energy.gcg_alpha: 1.0
+  value_notes:
+    dark_energy.gcg_alpha: The original Chaplygin gas is the generalized model with alpha = 1.
+
+# ---------------------------------------------------------------- history
+- id: i.history.hot-big-bang
+  slot: history
+  title: Hot big bang
+  from_attempts: [a.prog.lambda]
+  basis: standard
+  provides: &hbb
+    cosmology.relic_radiation: true
+    cosmology.cmb_blackbody: true
+    cosmology.cmb_acoustic_peaks: true
+    cosmology.sn_time_dilation: true
+    cosmology.bulk_flow_kms: 0
+    astro.sun_fusion_powered: true
+  value_notes:
+    cosmology.bulk_flow_kms: Standard cosmology expects no large anomalous flow on Gpc scales; 0 stands for that.
+- id: i.history.steady-state
+  slot: history
+  title: Steady-state universe
+  from_attempts: [a.prog.steady-state]
+  basis: standard
+  provides:
+    <<: *hbb
+    cosmology.relic_radiation: false
+    cosmology.cmb_blackbody: false
+    cosmology.cmb_acoustic_peaks: false
+- id: i.history.qssc
+  slot: history
+  title: Quasi-steady-state cosmology
+  from_attempts: [a.prog.qssc]
+  basis: guess
+  provides:
+    <<: *hbb
+    cosmology.cmb_acoustic_peaks: false
+  value_notes:
+    cosmology.cmb_acoustic_peaks: 'Guess-level edge on the atlas (thermalised starlight gives no acoustic peaks).'
+- id: i.history.milne
+  slot: history
+  title: Milne (empty, expanding) universe
+  from_attempts: [a.prog.milne]
+  basis: standard
+  provides:
+    <<: *hbb
+    cosmology.cmb_acoustic_peaks: false
+    cosmology.omega_k: 1.0
+- id: i.history.tired-light
+  slot: history
+  title: Static universe with tired-light redshift
+  from_attempts: [a.prog.tired-light]
+  basis: cited
+  provides:
+    <<: *hbb
+    cosmology.sn_time_dilation: false
+- id: i.history.plasma
+  slot: history
+  title: Plasma cosmology
+  from_attempts: [a.prog.plasma-cosmology]
+  basis: standard
+  provides:
+    <<: *hbb
+    cosmology.cmb_blackbody: false
+- id: i.history.electric-universe
+  slot: history
+  title: Electric universe (externally powered Sun)
+  from_attempts: [a.prog.electric-universe]
+  basis: guess
+  generate: false
+  provides:
+    astro.sun_fusion_powered: false
+- id: i.history.dark-flow
+  slot: history
+  title: Hot big bang plus the claimed dark flow of clusters
+  from_attempts: [a.prog.dark-flow]
+  basis: guess
+  generate: false
+  provides:
+    <<: *hbb
+    cosmology.bulk_flow_kms: 800
+  value_notes:
+    cosmology.bulk_flow_kms: 'Guess within the 600-1000 km/s range of the original claim.'
