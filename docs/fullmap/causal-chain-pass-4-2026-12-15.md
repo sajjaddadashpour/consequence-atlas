@@ -40,3 +40,19 @@ The chain has no node for these, so forcing a pointer would mislabel them.
 3. **An expansion-rate (H0) dial** for the Hubble-tension programs.
 
 Each would be a schema and engine change, so they are left for the field owners.
+
+## Holes in the map, second pass
+
+The map had 25 separate pieces before this pass and has 12 after it. There are still 0 orphans. Thirteen `related` ids were added, each resting on what the record already says:
+
+| added to | ids | why |
+|---|---|---|
+| `a.prog.cosmic-strings` | c.v3o.013.chirality-seed, c.v3o.014.gauge-crystallization, c.v3o.071.gauge-fitness | Each card's `novelty.known_mechanism` names Kibble-Zurek defect formation, the mechanism behind cosmic strings. The program already relates to c.v3o.011.kibble-quench. |
+| `a.prog.cellular-automaton-universe` | c.v3o.021, 035, 062, 080, 093 (Wolfram CA classes in `known_mechanism`), c.v3o.024.reversible-boot (seed: "the world booted as a reversible computer"), c.v3o.028.replicator-dawn (a HighLife CA rule) | They are toy cellular-automaton universes. The program already relates to c.v3o.097 and c.v3o.098. |
+| `a.prog.past-hypothesis` | c.v3o.053.noisy-reversible | `known_mechanism`: relaxation from a low-entropy start. |
+| `a.prog.quantum-darwinism` | c.v3o.045.quantum-handoff | Seed: "coherent early, classical late: dephasing switched on". This is a guess: the card is about decoherence, not about redundant records. |
+| `a.test.audit-48` | a.test.audit-35 | audit-48's formula uses ħ_top, which audit-35 defines. |
+
+No card file was edited. Experiment cards are gate-checked records, so the links sit on the attempt side.
+
+The 11 small pieces that remain are the project's own tests and cards from other fields (alignment checkers, forge readbacks, two PRR meanings, the glitch-universe and entanglement-split card families). Joining them needs their owners to say what they relate to. `docs/fullmap/GAPS.md` is regenerated.
