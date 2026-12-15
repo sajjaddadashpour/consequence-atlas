@@ -71,3 +71,19 @@ rivals:
 - x.hist.missing-records-recoverability
 - x.hist.treewidth-loops-hardness
 - x.hist.archive-recoverability-other
+plain:
+  summary: In a toy model of family trees, missing records, not tangled families, are what make the past
+    hard to recover.
+  says: A deduction rule was run on simulated family trees with a share of records missing. With complete
+    records, all 172 cases were solved. The unsolved share rose to 0.040 with 10% missing, 0.191 with
+    25% missing and 1.000 with half missing. Across levels of family tangledness it only drifted from
+    about 0.09 to about 0.14–0.21.
+  evidence: This is a result inside a locked toy simulation, not a measurement on a real archive. Truth-matrix
+    version 5. The real Spanish Habsburg tree gave no unique case even with complete records, so it neither
+    supports nor refutes the result.
+  result: Open. Clear in the toy, with only 8 scored cases at the highest missing share.
+  would_change_mind: A locked rerun finding the unsolved share no longer follows missing records once
+    tangledness is held fixed, or complete-record cases not being routinely solvable.
+  why_matters: It suggests that what survives in archives matters more than how complicated the families
+    were.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

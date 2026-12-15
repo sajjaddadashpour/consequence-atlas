@@ -40,3 +40,18 @@ shares_mechanism:
 - ref: x.physics.numass-rival-bao-cmb-omegam
   mechanism: "One BAO-CMB matter-density offset: DESI DR2 BAO distances prefer an omega_m about 2 sigma below the Planck-ACT LCDM value, and w0 > -1, wa < 0 can absorb it (Efstathiou 2026, efstathiou2026; the omega_m offset is reproduced in forge 2026-12-01-0100-efstathiou-bao-rotation, which tests no neutrino claim). CONJECTURE, unmeasured: the numass-rival card proposes that in LCDM the same offset could instead be absorbed by a smaller, formally negative, neutrino-mass sum; no cited source or forge run has measured that share."
   breaks_if: "A joint fit shows the w0wa preference and the negative-mass pull respond to different data (removing the parallel-BAO omega_m information removes one but not the other), the omega_m offset vanishes in the next DESI release while one of the two signals persists, or the neutrino-mass share of the offset is measured and found to be zero."
+plain:
+  summary: 'Rival 3: nothing is wrong with a constant dark energy; small data tensions and systematics
+    can mimic the hint of change.'
+  says: Efstathiou (2026) argues that DESI's distances agree with the standard model geometrically, but
+    prefer a matter density about 2 sigma below Planck and ACT's value. Supernova samples also differ
+    at the nearest distances, and small effects in the microwave background analysis can each look like
+    evolving dark energy. The extra freedom of a changing dark energy can soak up these differences.
+  evidence: Efstathiou (2026) and DESI DR2 (2025). The atlas reproduced the central claims from public
+    data and found small table errors that do not change the conclusion.
+  result: Open and contested; no answer is agreed.
+  would_change_mind: A new independent nearby supernova sample and the next DESI release showing the geometric
+    distances departing from the standard model, or the matter-density offset vanishing while the hint
+    stays, or the systematics pinned and the hint persisting above 3 sigma.
+  why_matters: It is the ordinary explanation that must be ruled out before claiming new physics.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

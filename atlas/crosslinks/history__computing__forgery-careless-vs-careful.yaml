@@ -70,3 +70,17 @@ model_refs:
 - forgery-v1-results-0969da4
 - forgery-v1-note-8994b97
 - forgery-v2-results-5ee7320
+plain:
+  summary: In a toy archive, sloppy forgeries are caught almost always, but a forger who checks one step
+    around the record is never caught by internal rules.
+  says: In a simulated 72-person archive, randomly invented marriages were caught 95 to 98% of the time
+    by consistency rules. A forger who checked every rule one step around the fake was never caught for
+    re-dated births or invented marriages, because all the rules reach only one step.
+  evidence: This is a result inside a locked toy simulation, not a measurement on a real archive. Forgery
+    version 1, with no false alarms on 9,666 true records. How real forgeries like the Donation of Constantine
+    were caught (style, handwriting, anachronism) is not in the model.
+  result: The zero catch follows from how the rules were built, not from a fact about real archives.
+  would_change_mind: A later model whose rules reach further catching careful fakes clearly above zero,
+    or random marriages being caught well below 95–98% with the same rules.
+  why_matters: It shows that an archive's own consistency checks only go so far; other channels are needed.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

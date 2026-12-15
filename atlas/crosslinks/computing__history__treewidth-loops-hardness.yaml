@@ -58,3 +58,18 @@ rivals:
 model_refs:
 - truth-matrix-v5-lock-ee62729
 - truth-matrix-v5-results-0daed0b
+plain:
+  summary: In a toy model, more tangled family trees were predicted to be harder to reconstruct; most
+    predictions failed.
+  says: 'This rival says families with more loops and intermarriage (higher treewidth) make a unique past
+    harder or costlier to recover. Three locked predictions tested it: two were killed and one was mixed.
+    Search cost tracked population size, not tangledness.'
+  evidence: This is a result inside a locked toy simulation, not a measurement on a real archive. Same
+    truth-matrix version 5 run as the missing-records card.
+  result: 'Mostly failed: one prediction killed at 0.913 solved where 0.95 was required, the top tangledness
+    bin reached 0.139 against a 0.20 bar, and population size explained search cost far better.'
+  would_change_mind: A later run with tangledness and population size less correlated, and more high-tangledness
+    cases, finding a steady rise that clears the pre-registered bar.
+  why_matters: It is kept as its own card so a mostly failed idea is not quietly folded into the winning
+    one.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

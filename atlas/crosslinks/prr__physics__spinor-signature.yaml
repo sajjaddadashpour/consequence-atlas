@@ -30,3 +30,18 @@ proposed_by: mathematician
 notes: "Forge H10 (lock 14e7826, outputs 3b8fd8d), a derivation audit locked so the verdict cannot drift: 'forces 3+1' KILLED; 'compatible' REDUCES-TO-KNOWN / ANALOGY-ONLY. out/h10_output.txt reproduces the p + q = 4 table (real 4x4 representations only for Cl(2,2) and Cl(3,1)); the q = 1, p <= 10 enumeration giving p in {1, 3, 9} is DERIVED in H10-LOCK (p - 1 mod 8 in {0, 2}) and is not printed by the code. Convention per Lounesto 2001 and Berg et al. 2001; under the opposite convention the labels swap but the physics statement does not. Tegmark 1997 cited via the existing arXiv source (gr-qc/9702052; journal Class. Quantum Grav. 14, L69, Crossref-checked). H10 reproduced on the box. The forge verdict words are recorded here, not as atlas labels."
 evidence_rung: 0
 model_exists: false
+plain:
+  summary: 'Analogy only: the +/− sign choice plus a demand for real spinors does not force 3+1 spacetime;
+    it only allows it, among others.'
+  says: Clifford algebras, built from directions that square to +1 or −1, allow real spinors only for
+    some combinations. With one time dimension and up to 10 space dimensions, this allows 1+1, 3+1 and
+    9+1. So the claim that PRR forces 3+1 was KILLED. Choosing 3 space dimensions needs Tegmark's separate
+    arguments, which are imported, not derived.
+  evidence: The standard classification of Clifford algebras (Berg, DeWitt-Morette and colleagues, 2001)
+    and Tegmark (1997).
+  result: 'Analogy only: compatible with 3+1, not forcing it. The criterion was chosen after seeing it
+    picks 3+1, so it is after the fact.'
+  would_change_mind: The 'forces' result is fixed by the classification. The record changes only if PRR
+    derives, from its own rules and locked before checking, an argument ruling out 1+1 and 9+1.
+  why_matters: It keeps PRR's dimension claim to what the maths actually allows.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

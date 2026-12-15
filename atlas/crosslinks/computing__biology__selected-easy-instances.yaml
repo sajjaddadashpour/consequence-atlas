@@ -16,3 +16,20 @@ sources:
 status: active
 proposed_by: biologist
 notes: "Gap card, added 2026-12-01 per Sajjad's rule that new information with no atlas card means the atlas is incomplete. Came from the 2026-11-28 P vs NP poster discussion. Both DOIs Crossref-checked. The broader reading 'life persists by choosing or shaping problems it can solve' is CONJECTURE and is not this card's claim."
+plain:
+  summary: Folding proteins is hard in general, but evolution kept only proteins that fold easily, so
+    cells avoid the hard cases.
+  says: Finding a protein's lowest-energy shape is a computationally hard (NP-complete) problem in general.
+    Yet natural proteins fold in microseconds to seconds, because evolution kept sequences whose energy
+    landscapes funnel toward one shape. Most random sequences do not fold well. Biology sidesteps the
+    hard cases instead of solving them.
+  evidence: Computer science (Berger and Leighton, 1998, on worst-case hardness) and protein physics (Bryngelson
+    and colleagues, 1995, on funnels). The atlas's own toy run found a similar effect only for annealing,
+    and only weakly.
+  result: The worst-case hardness is a mathematical theorem; the evolutionary filter is the mainstream
+    view.
+  would_change_mind: A natural protein family shown to fold reliably without a funnel, or random unselected
+    sequences folding to one shape as fast as natural proteins.
+  why_matters: 'It shows one way biology handles problems that look impossibly hard: by only ever facing
+    the easy ones.'
+  written_by: Claude (first draft, 2026-12-15; field owner to check)
