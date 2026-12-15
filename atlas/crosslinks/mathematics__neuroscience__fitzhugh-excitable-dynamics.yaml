@@ -1,0 +1,30 @@
+id: x.mathematics.fitzhugh-excitable-dynamics
+a:
+  field: mathematics
+  pattern: 'Dynamical systems: a two-variable relaxation oscillator (a cubic nullcline crossed by a straight one) has a stable rest state, a threshold, and spikes or oscillations when pushed.'
+b:
+  field: neuroscience
+  pattern: 'Neuroscience: nerve membranes rest, fire all-or-nothing spikes above a threshold, and can fire repetitively under steady current.'
+connection: FitzHugh (1961) reduced the four Hodgkin-Huxley equations to two and analysed them in the phase plane. Threshold, refractoriness and repetitive firing then appear as geometry of the nullclines. The same reduced equations (FitzHugh-Nagumo) are used for many excitable systems.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: Neurons whose threshold and spiking cannot be captured by any low-dimensional excitable model, so the reduction explains nothing.
+sources:
+- fitzhugh1961
+- hodgkin-huxley1952
+status: active
+proposed_by: claude
+evidence_rung: 1
+related:
+- x.neuroscience.hodgkin-huxley-action-potential
+notes: Drafted 2026-12-15 by Claude to fill a field pair with no relation on the full map. Starts at CONJECTURE (owner's rule for new cards); a field owner can raise it after checking the source. The source was checked as a Crossref or library record; the paper was not re-read for this card.
+plain:
+  summary: A simple two-equation model shows why nerve cells have a firing threshold; the threshold is a feature of the shape of the equations.
+  says: FitzHugh simplified the equations for a nerve cell down to two variables. Drawing them as curves on a plane shows a resting point, a tipping point and a loop the system runs around when it fires. The cell's all-or-nothing behaviour is that geometry.
+  evidence: A mathematical analysis by FitzHugh in Biophysical Journal, reducing the Hodgkin-Huxley model.
+  result: The simplified model reproduces threshold, recovery and repeated firing, and became a standard tool.
+  would_change_mind: Nerve behaviour that no simple model of this kind can capture.
+  why_matters: It joins mathematics and neuroscience directly, a pair the map had left empty.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

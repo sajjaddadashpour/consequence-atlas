@@ -1,0 +1,21 @@
+id: weak-scale
+name: Weak scale (Higgs vacuum value)
+symbol: v
+units: Higgs vacuum expectation value relative to ours (v / v_ours)
+ours: 1
+range:
+- 0.1
+- 10
+scale: log
+sources:
+- agrawal1998
+- hogan2000
+notes: 'Added 2026-12-15 by the causal-chain pass. No atlas link uses this dial yet, so the chain has no window for it: the engine and the playground ignore it. It exists so that attempts which explain this quantity have a target. Agrawal et al. find complex nuclei need v below 5 times ours (for the sign of the Higgs mass term we have). Proposed links with a window on this dial: l.s05.weak-scale-nuclei (docs/proposals/links-dials-2026-12-15/, not live).'
+plain:
+  summary: The strength of the Higgs field in empty space, which sets the masses of the electron, the quarks and the W and Z particles.
+  says: The Higgs field gives the electron, the quarks and the W and Z particles their masses. Its value in empty space is far smaller than the scale where gravity becomes strong, and nobody knows why. That is the hierarchy problem. This dial changes the Higgs value while keeping other things fixed.
+  evidence: Agrawal, Barr, Donoghue and Seckel calculated what happens to nuclei and atoms if the Higgs value changes. Hogan reviews the same question.
+  result: Agrawal and colleagues find complex nuclei stop being stable if the Higgs value is more than 5 times ours. No live atlas link uses this dial yet; links with a window on it are proposed for review.
+  would_change_mind: A recalculation with modern nuclear physics that moves that bound, or a link that turns it into a window on the chain.
+  why_matters: Supersymmetry, composite Higgs, extra dimensions and the relaxion all claim to explain this value. Before, they could only point at the electron-to-proton mass ratio as a guess.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

@@ -1,0 +1,29 @@
+id: x.economics.nash-fixed-point-equilibrium
+a:
+  field: economics
+  pattern: 'Economics and game theory: in any game with finitely many players and strategies, there is a set of strategies (possibly mixed) where no player gains by changing alone (a Nash equilibrium).'
+b:
+  field: mathematics
+  pattern: 'Topology: fixed-point theorems (Kakutani, Brouwer) guarantee that certain continuous maps of a compact convex set have a point that maps to itself.'
+connection: Nash (1950) proved existence by writing the best-response map as a map with a fixed point. The economic concept exists because of the topological theorem; the theorem says nothing about whether real people play the equilibrium.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: An error in the proof (none known), or a finite game shown to have no equilibrium in mixed strategies.
+sources:
+- nash1950
+status: active
+proposed_by: claude
+evidence_rung: 1
+related:
+- x.computing.nash-equilibrium-hardness
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. Started at CONJECTURE on the owner's decision (2026-12-15); Claude's first reading was ESTABLISHED. Any higher label waits for a field owner to check the source. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Every finite game has at least one stable outcome where nobody gains by changing alone; a theorem from topology guarantees it.
+  says: In any game with a finite number of players and choices, there is at least one combination of strategies where no one can do better by changing their own choice. Nash showed this using a theorem from topology about points that stay put.
+  evidence: A short mathematical argument by Nash, part of standard economics teaching.
+  result: Such an equilibrium always exists. Whether people actually reach it is a separate question.
+  would_change_mind: A flaw in the argument, which would surprise both fields.
+  why_matters: It is the backbone of game theory in economics, biology and computing, and fills the empty economics and mathematics pair.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

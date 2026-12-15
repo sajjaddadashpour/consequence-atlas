@@ -1,0 +1,31 @@
+id: x.computing.landauer-erasure-heat
+a:
+  field: computing
+  pattern: 'Computation: erasing a bit (resetting a memory cell to a fixed state whatever it held) is a logically irreversible operation.'
+b:
+  field: physics
+  pattern: 'Thermodynamics: a logically irreversible operation must dump at least kT ln 2 of heat per erased bit into the surroundings.'
+connection: Landauer (1961) argued that losing information in a computer has a minimum heat cost, because the lost distinctions must go somewhere as entropy. Bérut et al. (2012) erased one bit held by a colloidal particle in a double-well trap and measured heat approaching the bound in the slow limit. The atlas link l.s10.landauer already uses the same principle for records.
+label: CONJECTURE
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: A bit erased reliably, in a cycle, with average heat below kT ln 2, with the measurement surviving independent repetition.
+sources:
+- landauer1961
+- berut2012
+status: active
+proposed_by: claude
+evidence_rung: 2
+rung_basis: Bérut et al. 2012 set the erasure protocol and its speed themselves (an intervention) and measured the heat released.
+related:
+- l.s10.landauer
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. Started at CONJECTURE on the owner's decision (2026-12-15); Claude's first reading was ESTABLISHED. Any higher label waits for a field owner to check the source. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Wiping a bit of memory must release a small, fixed minimum of heat; information has a physical cost.
+  says: When a computer forgets something, for example by resetting a memory cell, the lost information has to go somewhere. It leaves as heat. There is a smallest amount of heat per bit, set by the temperature.
+  evidence: A theoretical argument by Landauer, and a laboratory test by Bérut and colleagues who erased one bit held by a tiny bead in a light trap and measured the heat.
+  result: The measured heat came close to the predicted minimum when the erasure was done slowly.
+  would_change_mind: A repeated experiment that erases bits reliably while releasing less heat than the minimum.
+  why_matters: It joins computing to physics directly, and the atlas uses the same principle to say why lasting records cost energy.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

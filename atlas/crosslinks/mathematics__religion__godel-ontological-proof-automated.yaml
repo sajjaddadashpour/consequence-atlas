@@ -1,0 +1,27 @@
+id: x.mathematics.godel-ontological-proof-automated
+a:
+  field: mathematics
+  pattern: 'Higher-order modal logic and automated theorem proving: computer provers can check whether a conclusion follows from stated axioms.'
+b:
+  field: religion
+  pattern: 'Philosophy of religion: ontological arguments try to show God exists from the concept of God alone; Gödel left a modal-logic version.'
+connection: Benzmüller and Woltzenlogel Paleo (2014) encoded Gödel's ontological argument and checked it with automated provers. They found it valid in modal logic S5 from its axioms, found Gödel's original axioms inconsistent without a later correction, and confirmed that the axioms imply modal collapse (everything true is necessarily true). The logic checks the argument; it does not show the axioms are true.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: A bug in the encoding or the provers that reverses the validity or the modal-collapse results when checked independently.
+sources:
+- benzmuller-paleo2014
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. Started at CONJECTURE on the owner's decision (2026-12-15); Claude's first reading was ESTABLISHED. Any higher label waits for a field owner to check the source. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: "Computers checked Gödel's logical argument for God: it follows from its starting assumptions, but those assumptions carry a heavy cost."
+  says: Gödel wrote a short argument, in a special logic of possibility and necessity, that God exists. Researchers fed it to computer checking programs. The conclusion does follow from Gödel's assumptions, but the assumptions also imply that nothing could have been otherwise, which most people reject.
+  evidence: Machine-checked derivations by Benzmüller and Woltzenlogel Paleo, presented at a conference on artificial intelligence.
+  result: The argument is valid given its axioms; the axioms themselves remain the open question.
+  would_change_mind: An independent check showing the computer encoding was wrong.
+  why_matters: It joins mathematics and religion with a precise result, and shows logic can test an argument without settling belief.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

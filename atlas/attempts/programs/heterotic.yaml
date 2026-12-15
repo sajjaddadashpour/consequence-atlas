@@ -15,8 +15,23 @@ related:
 - x.attempt.quantum-gravity-uv-question
 - x.attempt.string-theory
 - x.attempt.heterotic
+explains:
+- target: s00.rules
+  how: A string theory whose compactified extra dimensions were meant to give the particles and forces we see as the bottom rules.
+  basis: guess
+- target: dimensions
+  how: Starts in ten dimensions and curls six up on a Calabi-Yau shape, leaving the three space dimensions we see.
+  basis: in-record
 sources:
 - reg.heterotic
 changes_if: "No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
 proposed_by: "Claude (systematic sweep 2026-12-15; first draft, field owner to check)"
 notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Gross et al. 1985 (doi:10.1103/PhysRevLett.54.502)."
+lineage:
+- type: descends-from
+  to: a.prog.string-theory
+  basis: standard
+- type: reduces-to
+  to: a.prog.e6-gut
+  basis: standard
+  note: Calabi-Yau compactifications of the E8 x E8 heterotic string break one E8 to E6, the classic route to E6 grand unification.

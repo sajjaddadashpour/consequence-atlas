@@ -1,0 +1,24 @@
+id: l.s05.weak-scale-nuclei
+from: s04.stable-atoms
+to: s05.hydrogen-table
+label: IMPORTED
+condition: weak_scale < 5
+assumptions:
+- Quarks get their masses from the Higgs, so the neutron-proton mass difference grows with v; above about 5 v_ours the neutron excess exceeds nuclear binding and no nucleus is stable (Agrawal, Barr, Donoghue and Seckel 1998, section 3).
+- The strong-force scale and the Yukawa couplings are held at ours.
+- 'A tighter deuteron-based cut (1.2 to 1.4 v_ours) is not used: the authors call it not airtight.'
+window:
+  dial: weak-scale
+  hi: 5
+sources:
+- agrawal1998
+status: active
+notes: 'No lower cut: the authors see no reason values below ours could not support life, though nucleosynthesis there is not reliably estimated.'
+plain:
+  summary: If the Higgs field were more than about five times stronger, neutrons inside nuclei would decay and no element beyond hydrogen would last.
+  says: This link joins stable atoms to the periodic table. The Higgs field sets how much heavier the neutron is than the proton. Make it about five times stronger and that gap outgrows the energy holding nuclei together, so every nucleus falls apart into protons.
+  evidence: A published calculation by Agrawal, Barr, Donoghue and Seckel, read from the paper this session.
+  result: 'Proposed window: passes below about five times our Higgs value, fails above. The authors find no lower limit.'
+  would_change_mind: A modern nuclear calculation that moves the bound, or the deuteron argument being made reliable (it would tighten the cut).
+  why_matters: It is the first limit on the weak-scale dial, which supersymmetry, composite Higgs and the relaxion claim to explain.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

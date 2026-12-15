@@ -1,0 +1,25 @@
+id: l.s07.q-cooling
+from: s07g.galaxies
+to: s07.stars
+label: IMPORTED
+condition: fluctuation_amplitude > 0.05
+assumptions:
+- Q_ours = 2.0e-5 (Tegmark, Aguirre, Rees and Wilczek 2006, Table 1), so the published cut Q of about 1e-6 is 0.05 in dial units.
+- Gas in a halo must cool within a Hubble time to form stars (Tegmark and Rees 1998, section 3, eq. 11; TARW 2006 Table 4 row "cooling within a Hubble time").
+- alpha, beta, the dark-matter density per photon and the baryon density per photon are held at ours; the cut moves with them (TARW give it as a combination Q^3 xi_b^2 / xi^2).
+window:
+  dial: fluctuation-amplitude
+  lo: 0.05
+sources:
+- tegmark-rees1998
+- tarw2006
+status: active
+notes: Order-of-magnitude cut from the two papers; they also give weaker cuts (Q above about 1e-8 for line cooling to work at all). Takes up the cooling cut the Physicist named as a candidate in links batch 1 (l.s07.gas-cooling, PR 10).
+plain:
+  summary: Stars form only if the early density ripples were at least about a twentieth of ours; smoother universes make galaxies too thin to cool.
+  says: This link joins galaxies to stars. Gas in a galaxy has to cool and sink before it can collapse into stars. If the early ripples were much smaller than ours, galaxies form late and thin, and their gas never cools in time.
+  evidence: Published estimates by Tegmark and Rees and by Tegmark, Aguirre, Rees and Wilczek, read from the papers this session; no calculation of our own.
+  result: 'Proposed window: passes above about a twentieth of our ripple size, fails below. It is an order-of-magnitude cut.'
+  would_change_mind: A cooling route that works in much smoother universes, or a detailed simulation that moves the cut by a large factor.
+  why_matters: It is the first place the ripple-size dial would limit the chain, and it fills the galaxies-to-stars gap noted in links batch 1.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)
