@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://consequence-atlas.org/schema/v0/attempt.schema.json",
   "title": "Atlas attempt record",
-  "description": "One attempt at (part of) a theory of everything, in atlas/attempts/<group>/<slug>.yaml. kind=test-record: a locked test we ran (verdict copied as locked, never relabelled). kind=program: an outside research program or hypothesis from the literature. kind=hypothesis: a proposal we hold but have not run. Killed attempts are kept and shown as killed. label is the evidence grade of the attempt's own claim (one of the four cross labels; there is no CONTESTED label: contested goes in status). Rival sets are NOT expressed here: they are crosslink cards (rival_set / rival_role / rivals / relation, checked by _rival_set_rules) whose a.refs/b.refs point at attempt ids. verify/validate.py adds: cited source ids must exist; status=contested needs a rival-set crosslink pointing at the attempt; a test-record needs test.lock and verdict_as_locked; OPEN is not allowed on test-records or hypotheses; fringe entries cannot be ESTABLISHED or MAINSTREAM-HYPOTHESIS.",
+  "description": "One attempt at (part of) a theory of everything, in atlas/attempts/<group>/<slug>.yaml. kind=test-record: a locked test we ran (verdict copied as locked, never relabelled). kind=program: an outside research program or hypothesis from the literature. kind=hypothesis: a proposal we hold but have not run. Killed attempts are kept and shown as killed. label is the evidence grade of the attempt's own claim (one of the four cross labels; there is no CONTESTED label: contested goes in status). Rival sets are NOT expressed here: they are crosslink cards (rival_set / rival_role / rivals / relation, checked by _rival_set_rules) whose a.refs/b.refs point at attempt ids. verify/validate.py adds: cited source ids must exist; status=contested needs a rival-set crosslink pointing at the attempt; a test-record needs test.lock and verdict_as_locked; OPEN is not allowed on test-records or hypotheses; fringe entries cannot be ESTABLISHED or MAINSTREAM-HYPOTHESIS. Lineage (the family tree between attempts) lives in `lineage`: typed edges descends-from, reduces-to, killed-by, shares-prediction; verify/validate.py checks that targets exist, that descends-from and reduces-to have no cycles, that shares-prediction is declared on one side only, and that killed-by names its experiment and a source.",
   "type": "object",
   "required": [
     "id",
@@ -34,6 +34,78 @@
         "OPEN"
       ],
       "description": "Display bucket. SURVIVED/KILLED/INCONCLUSIVE/REDUCES-TO-KNOWN/NOT-TESTABLE-YET as in the forge rules; MIXED when locked sub-claims got different verdicts (see parts); PENDING = locked or proposed but not yet scored; OPEN = an outside program with no decisive test yet (programs only). The exact locked wording is in verdict_as_locked."
+    },
+    "lineageEdge": {
+      "type": "object",
+      "required": [
+        "type",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "description": "One typed edge from this attempt to another attempt (or, for killed-by, to the experiment that killed it). descends-from: this attempt grew out of `to` (historically later, built on it). reduces-to: `to` is recovered from this attempt in a limit, a special case, a symmetry-breaking chain or an equivalence (general -> specific). killed-by: this attempt (or the `part` named) was excluded by `experiment`; `to` is optional and names the killing result when the atlas has its own record of it. shares-prediction: this attempt and `to` make the same `prediction` (undirected; declare it on one side only).",
+      "properties": {
+        "type": {
+          "enum": [
+            "descends-from",
+            "reduces-to",
+            "killed-by",
+            "shares-prediction"
+          ]
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^a\\.[a-z0-9][a-z0-9._-]{2,88}$"
+        },
+        "basis": {
+          "enum": [
+            "cited",
+            "standard",
+            "guess"
+          ],
+          "description": "cited = a source in `sources` states this link directly (checked to exist). standard = textbook history of physics, no checked source attached yet (external_refs may name one, unverified). guess = a judgement call by whoever added the edge; needs review before anyone relies on it."
+        },
+        "experiment": {
+          "type": "string",
+          "minLength": 3,
+          "description": "killed-by only: the experiment, observation or no-go theorem that did the killing."
+        },
+        "evidence_kind": {
+          "enum": [
+            "experiment",
+            "observation",
+            "theorem"
+          ],
+          "description": "killed-by only: what kind of evidence did the killing. Default experiment."
+        },
+        "part": {
+          "type": "string",
+          "minLength": 3,
+          "description": "killed-by only: the version or sector that was killed, when the attempt as a whole is not (needed unless verdict is KILLED)."
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 3,
+          "description": "shares-prediction only: the observable both attempts predict."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "external_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "arXiv/doi strings not yet in sources/ (unverified)."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   },
   "properties": {
@@ -193,6 +265,13 @@
         "type": "string"
       },
       "description": "Ids on other unmerged branches (not checked)."
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lineageEdge"
+      },
+      "description": "The attempt's family tree: typed edges to other attempts (see $defs.lineageEdge and atlas/attempts/LINEAGE.md)."
     },
     "sources": {
       "type": "array",
