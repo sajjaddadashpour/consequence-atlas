@@ -45,7 +45,7 @@
     "hash": "sha256:87cf3be6cd8e0135b2532302c68291c41daa750b5e1b86e780dd59e278514161",
     "server_timestamp": "2026-11-14T19:18:15Z"
   },
-  "label": "CONJECTURE",
+  "label": "DIFFERS",
   "runs": [
     {
       "seed": 1,
@@ -270,5 +270,130 @@
     ],
     "known_mechanism": "Known mechanism: attraction-driven clustering. No new mechanism claimed."
   },
-  "notes": "Single-factor child of c.v3o.019.sticky-symmetry: the control is the parent's test with only 'attract' reset to the family-baseline value. Best measure clustering (Bonferroni k = 3); null arm z = 1.79; BH q = 0 in starter-3.0.0/attract. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign."
+  "notes": "Single-factor child of c.v3o.019.sticky-symmetry: the control is the parent's test with only 'attract' reset to the family-baseline value. Best measure clustering (Bonferroni k = 3); null arm z = 1.79; BH q = 0 in starter-3.0.0/attract. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign.",
+  "label_set_by": "verify",
+  "gate": {
+    "checker": "verify/gate (consequence-atlas gate-sign workflow)",
+    "key_id": "gate-2026",
+    "payload": {
+      "card_id": "c.v3o.019.sticky-symmetry.sf-attract",
+      "lock_hash": "sha256:87cf3be6cd8e0135b2532302c68291c41daa750b5e1b86e780dd59e278514161",
+      "engine_sha256": "sha256:8487a8d2b8c7cfdd28a5487c32d7fac93c29e57b8f8bcd108a7141767264667d",
+      "label": "DIFFERS",
+      "result": {
+        "measure": "clustering",
+        "full": {
+          "measure": "clustering",
+          "mean_a": 4.93840830449827,
+          "mean_b": 1.0088427527873896,
+          "effect": 3.9295655517108807,
+          "se": 0.09219835568569712,
+          "z": 42.62077693778741,
+          "deterministic": false,
+          "differs": true,
+          "p": 0.0
+        },
+        "half": {
+          "measure": "clustering",
+          "mean_a": 4.714494425221069,
+          "mean_b": 0.9547097270280661,
+          "effect": 3.759784698193003,
+          "se": 0.1632172138275629,
+          "z": 23.03546672574115,
+          "deterministic": false,
+          "differs": true,
+          "p": 2.0572910357151845e-117
+        },
+        "null_full": {
+          "measure": "clustering",
+          "mean_a": 1.0678969627066512,
+          "mean_b": 1.0088427527873896,
+          "effect": 0.05905420991926169,
+          "se": 0.06421155359052617,
+          "z": 0.9196819982872148,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.35773896251975473
+        },
+        "null_half": {
+          "measure": "clustering",
+          "mean_a": 0.9251826220684353,
+          "mean_b": 0.9547097270280661,
+          "effect": -0.029527104959630845,
+          "se": 0.13831942124468008,
+          "z": -0.2134704200894456,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.8309600587263299
+        },
+        "null_full_confirm": null,
+        "null_half_confirm": null,
+        "null_confirmed": null,
+        "q": 0.0,
+        "repro": [
+          25,
+          25
+        ],
+        "repro_tolerance": 0,
+        "status": "ok"
+      },
+      "seeds": {
+        "test:full": [
+          560172527,
+          1147049987,
+          390767269,
+          3105789869,
+          2013236177
+        ],
+        "test:half": [
+          3966723276,
+          1859288569,
+          2273380360,
+          1791748421,
+          2068234912
+        ],
+        "control:full": [
+          4004128856,
+          2806373787,
+          2961365663,
+          734136092,
+          2185915378
+        ],
+        "control:half": [
+          3985584653,
+          2451129262,
+          1207455661,
+          4213578229,
+          3495604373
+        ],
+        "null:full": [
+          3450594640,
+          2242361550,
+          231759882,
+          454412118,
+          3065506560
+        ],
+        "null:half": [
+          3516222131,
+          2093287869,
+          951709777,
+          1617987251,
+          281143065
+        ]
+      },
+      "n_seeds": 5,
+      "timestamp": "2026-12-15T02:26:32Z",
+      "card_sha256": "sha256:cdfa2fbd07ab238a5975aef6bf6a991f1393458d08ca4907f0cc11ec1a706622",
+      "outputs_sha256": "sha256:7433f80c82512ca632d4f0922e34ea0b4d4bd8996bfe6f5092f76710f84e5df1",
+      "gate_code_sha256": "sha256:d34aa546869ace1c8b21bed95a1421b6c49e7f760d0a110a52d5e3ed230005ee",
+      "rules_sha256": "sha256:a7e02295b6db8af19e7b058b762b4d7c8051b902b0c60a2a4fb9e9dcea495a70",
+      "repro_rel_tol": 1e-09,
+      "repro_tolerance_fields": [],
+      "repro_max_rel_dev": 0.0,
+      "runtime": "node v24.22.1",
+      "key_id": "gate-2026",
+      "authoritative": true
+    },
+    "signature": "Z1USqnOAdNUlI1rTbw5an/eOv0+hRQ18r4b80152cSsd/6rRqhrjPh0OFAo1OatDLNvaL8AxoIYKICG9794MDw=="
+  }
 }

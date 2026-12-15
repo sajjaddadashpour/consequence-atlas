@@ -47,7 +47,7 @@
     "hash": "sha256:d5d17523a4c688c52634d66350641a7a9428dd6614099f87cd031bd6bb16d87b",
     "server_timestamp": "2026-11-14T19:18:15Z"
   },
-  "label": "CONJECTURE",
+  "label": "DIFFERS",
   "runs": [
     {
       "seed": 1,
@@ -272,5 +272,130 @@
     ],
     "known_mechanism": "Known mechanism: pair creation rate sets the steady-state density. No new mechanism claimed."
   },
-  "notes": "Single-factor child of c.v3o.038.vacuum-fluctuation: the control is the parent's test with only 'pc' reset to the family-baseline value. Best measure density (Bonferroni k = 3); null arm z = 0.63; BH q = 0 in starter-3.0.0/pc. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign."
+  "notes": "Single-factor child of c.v3o.038.vacuum-fluctuation: the control is the parent's test with only 'pc' reset to the family-baseline value. Best measure density (Bonferroni k = 3); null arm z = 0.63; BH q = 0 in starter-3.0.0/pc. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign.",
+  "label_set_by": "verify",
+  "gate": {
+    "checker": "verify/gate (consequence-atlas gate-sign workflow)",
+    "key_id": "gate-2026",
+    "payload": {
+      "card_id": "c.v3o.038.vacuum-fluctuation.sf-pc",
+      "lock_hash": "sha256:d5d17523a4c688c52634d66350641a7a9428dd6614099f87cd031bd6bb16d87b",
+      "engine_sha256": "sha256:8487a8d2b8c7cfdd28a5487c32d7fac93c29e57b8f8bcd108a7141767264667d",
+      "label": "DIFFERS",
+      "result": {
+        "measure": "density",
+        "full": {
+          "measure": "density",
+          "mean_a": 0.12861328125,
+          "mean_b": 0.00087890625,
+          "effect": 0.12773437499999998,
+          "se": 0.0022850310462495292,
+          "z": 55.90049868672602,
+          "deterministic": false,
+          "differs": true,
+          "p": 0.0
+        },
+        "half": {
+          "measure": "density",
+          "mean_a": 0.12734375,
+          "mean_b": 0.0,
+          "effect": 0.12734375,
+          "se": 0.0034609463177088574,
+          "z": 36.794488648498145,
+          "deterministic": false,
+          "differs": true,
+          "p": 2.2616923684643924e-296
+        },
+        "null_full": {
+          "measure": "density",
+          "mean_a": 0.00087890625,
+          "mean_b": 0.00087890625,
+          "effect": 0.0,
+          "se": 0.00013810679320049756,
+          "z": 0.0,
+          "deterministic": false,
+          "differs": false,
+          "p": 1.0
+        },
+        "null_half": {
+          "measure": "density",
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "effect": 0.0,
+          "se": 0.0,
+          "z": null,
+          "deterministic": true,
+          "differs": false,
+          "p": 1.0
+        },
+        "null_full_confirm": null,
+        "null_half_confirm": null,
+        "null_confirmed": null,
+        "q": 0.0,
+        "repro": [
+          25,
+          25
+        ],
+        "repro_tolerance": 0,
+        "status": "ok"
+      },
+      "seeds": {
+        "test:full": [
+          3226282434,
+          2765503344,
+          1922898733,
+          4229935791,
+          3122458585
+        ],
+        "test:half": [
+          51692074,
+          442900833,
+          2960313400,
+          3761278135,
+          2966453175
+        ],
+        "control:full": [
+          1578317170,
+          4221794618,
+          3565840652,
+          669028343,
+          3339932890
+        ],
+        "control:half": [
+          1884141331,
+          450030585,
+          2648922118,
+          2726620995,
+          4152371190
+        ],
+        "null:full": [
+          2295108248,
+          599767187,
+          2182744487,
+          2129879043,
+          680432817
+        ],
+        "null:half": [
+          3310013139,
+          2571254135,
+          419874191,
+          3677819100,
+          616915212
+        ]
+      },
+      "n_seeds": 5,
+      "timestamp": "2026-12-15T02:26:32Z",
+      "card_sha256": "sha256:9e8eb8ff8c949b4c87edc562bddb91e52444d43ad6cfc4a297cd090adc92ecb8",
+      "outputs_sha256": "sha256:f9d6fac2b253cc32ca149e24ee28a1d4b88eda38ef8bcc7e759ec063740e5e96",
+      "gate_code_sha256": "sha256:d34aa546869ace1c8b21bed95a1421b6c49e7f760d0a110a52d5e3ed230005ee",
+      "rules_sha256": "sha256:a7e02295b6db8af19e7b058b762b4d7c8051b902b0c60a2a4fb9e9dcea495a70",
+      "repro_rel_tol": 1e-09,
+      "repro_tolerance_fields": [],
+      "repro_max_rel_dev": 0.0,
+      "runtime": "node v24.22.1",
+      "key_id": "gate-2026",
+      "authoritative": true
+    },
+    "signature": "PjvJKZHS/X2UwSxvCFeAd6CeYzeIpKX7AvTxNEuamVu5wtGC5M4sihzRaFCrQUsqR9Eivjqa3smHSDwIwUXcAw=="
+  }
 }
