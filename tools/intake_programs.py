@@ -32,7 +32,7 @@ REG_MD = ROOT / "atlas/attempts/REGISTER.md"
 README = ROOT / "atlas/attempts/README.md"
 
 DATE = "2026-12-15"
-PROPOSER = f"Physicist (systematic sweep {DATE})"
+PROPOSER = f"Claude (systematic sweep {DATE}; first draft, field owner to check)"
 
 REOPEN = "A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED)."
 TOE = "Must reproduce the SM + GR and predict something new and checkable; most wholesale proposals currently fail reproduction or make no novel prediction."
@@ -198,7 +198,7 @@ def write_card(e, members: list[str]) -> None:
                 f"The attempt entry a.prog.{slug} holds the checked source and the literature verdict.")
     else:
         conn = f"Rival answer to {qid}. {stmt} {VERDICT_TEXT[verdict]} {set_tail(base)} The attempt entry a.prog.{slug} holds the checked source and the literature verdict."
-    cnotes = f"Rival card from the systematic sweep of {DATE} (Physicist). Literature verdict: {verdict}."
+    cnotes = f"Rival card from the systematic sweep of {DATE} (Claude, first draft; field owner to check). Literature verdict: {verdict}."
     if fringe:
         cnotes += " Fringe proposal (not peer-reviewed or rejected by mainstream review); listed so the atlas is complete."
     lines = [
@@ -207,7 +207,7 @@ def write_card(e, members: list[str]) -> None:
         "b:", "  field: physics", f"  pattern: {q(f'Rival: {title}. {stmt}')}", "  refs:", f"  - a.prog.{slug}",
         f"connection: {q(conn)}", "label: CONJECTURE", "support: mechanism", "claim: cause",
         f"breaks_if: {q(breaks)}", "sources:", f"- {src}",
-        f"status: {'active' if refines else 'contested'}", "proposed_by: physicist", f"notes: {q(cnotes)}",
+        f"status: {'active' if refines else 'contested'}", "proposed_by: claude", f"notes: {q(cnotes)}",
     ]
     if refines:
         lines += ["related:", f"- {refines}", f"- {qid}"]
