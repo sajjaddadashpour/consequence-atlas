@@ -19,3 +19,23 @@ sources:
 changes_if: w(z) and growth-rate fσ8(z) from DESI/Euclid/LSST; GW speed c_T=c (GW170817); screening tests in the lab and solar system. Result cards owned by the 2026-12-01-backfill job.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Ezquiaga et al. 2017; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+lineage:
+- type: reduces-to
+  to: a.prog.brans-dicke
+  basis: standard
+- type: reduces-to
+  to: a.prog.quintessence
+  basis: standard
+- type: reduces-to
+  to: a.prog.k-essence
+  basis: standard
+- type: reduces-to
+  to: a.prog.f-r
+  basis: standard
+- type: killed-by
+  basis: cited
+  experiment: 'GW170817: gravitational waves travel at c'
+  evidence_kind: observation
+  part: quartic and quintic sectors (G4X, G5)
+  sources:
+  - reg.horndeski

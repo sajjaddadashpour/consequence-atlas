@@ -272,3 +272,15 @@ def test_fullmap_js_and_html_know_the_mathematical_class():
     html = (REPO / "site" / "templates" / "fullmap.html").read_text(encoding="utf-8")
     assert '"mathematical"' in js and "mathematical:" in js and "mathematical_hub_edges" in js
     assert "mathematical edge" in html
+
+
+def test_lineage_edges_come_from_the_lineage_field():
+    doc = _map()
+    lineage = [e for e in doc["edges"] if e["class"] == "lineage"]
+    assert lineage, "attempt lineage should appear on the map"
+    for edge in lineage:
+        assert edge["relation"] in {
+            "lineage-descends-from", "lineage-reduces-to", "lineage-killed-by", "lineage-shares-prediction"
+        }
+        assert edge["label"] in {"cited", "standard", "guess"}
+        assert all(src["field"] == "lineage" for src in edge["sources"])
