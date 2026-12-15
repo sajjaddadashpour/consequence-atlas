@@ -28,6 +28,10 @@ from. Each edge has a class:
                 programs.related -> test, register our_tests)
     thematic    related / nearest / same-topic / pattern / analogy
     provenance  a card was derived from a parent card
+    lineage     the family tree of attempts (programs.lineage): descends-from,
+                reduces-to, killed-by (when the killer has its own record),
+                shares-prediction. The edge label is the edge's basis
+                (cited / standard / guess).
 
 Holes are part of the map: orphan nodes, thin fields and empty field pairs
 are listed in "coverage" and are not hidden.
@@ -54,7 +58,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main"
 FORMAT = "consequence-atlas-fullmap"
 FORMAT_VERSION = "0.1.0"
-CLASSES = ("causal", "constraint", "mathematical", "evidential", "thematic", "provenance")
+CLASSES = ("causal", "constraint", "mathematical", "evidential", "thematic", "provenance", "lineage")
 NOTE = (
     "Every node and every relation already written in the repository files. "
     "No edge is inferred. Orphans, thin fields and empty field pairs are the "
@@ -331,6 +335,14 @@ def build_fullmap(root: Path) -> dict:
                        label=b.nodes[ref].get("verdict"))
             else:
                 b.edge(d["id"], ref, "program-related", "thematic", path, "related", label=d.get("label"))
+    for kind in ("program", "test", "idea"):
+        for path, d in attempts[kind]:
+            for e in d.get("lineage") or []:
+                if not isinstance(e, dict) or not e.get("to"):
+                    continue
+                note = e.get("prediction") or e.get("experiment") or e.get("note")
+                b.edge(d["id"], e["to"], f"lineage-{e.get('type')}", "lineage", path, "lineage",
+                       label=e.get("basis"), note=note)
     for path, d in attempts["test"]:
         for ref in d.get("related") or []:
             b.edge(d["id"], ref, "test-bears-on", "evidential", path, "related", label=d.get("verdict"))
@@ -504,6 +516,7 @@ def _finish(b: _Builder, root: Path) -> dict:
             "thematic": "Related, nearest, same rival set, shared meaning, co-occurrence, pattern claim or analogy. Not a causal claim.",
             "field hubs": "A crosslink's two ends are free-text patterns tagged with a field. The map draws a.field -> crosslink -> b.field through one hub node per field, with the crosslink's own class. A hub is not a claim; it only says which field each end sits in.",
             "provenance": "A card was derived from a parent card.",
+            "lineage": "The family tree of attempts, from the lineage field of atlas/attempts files: descends-from (A grew out of B), reduces-to (B is recovered from A in a limit or special case), killed-by (A was excluded by B, drawn only when the killing result has its own record) and shares-prediction (A and B predict the same observable). The edge label is the basis: cited, standard or guess.",
         },
         "counts": counts,
         "constraint_crosslinks": constraint_crosslinks,

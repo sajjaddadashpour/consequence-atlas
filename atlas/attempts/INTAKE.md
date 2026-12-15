@@ -25,6 +25,7 @@ Any of these:
    - `status: active`, or `contested` only once a rival-set crosslink points at it (step 5). There is no CONTESTED label.
    - verdict: the state in the literature (OPEN, KILLED, SURVIVED, REDUCES-TO-KNOWN, NOT-TESTABLE-YET). If unknown, use OPEN and write "verdict to be checked" in notes.
    - `changes_if`: the observation that would change it.
+   - `lineage`: its parents (`descends-from`), and if it is dead its killer (`killed-by`, with the experiment and a source). Mark anything unsure as `basis: guess`. See [LINEAGE.md](LINEAGE.md).
    - `related`: the question crosslink of its rival set (for example `x.attempt.dark-matter-composition-question` or `x.physics.dark-energy-question`) and its own `x.attempt.<slug>` rival card.
 5. **Place it in a rival set** (the room's one rival system, Mathematician 9cadb2e).
    - Add a crosslink card `atlas/crosslinks/physics__physics__attempt-<slug>.yaml` with `rival_set: q.*`, `rival_role: rival`, `relation`, and `rivals`, plus `b.refs: [a.prog.<slug>]`.
