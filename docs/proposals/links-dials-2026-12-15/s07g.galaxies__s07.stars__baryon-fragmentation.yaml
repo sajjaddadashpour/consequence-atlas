@@ -1,0 +1,25 @@
+id: l.s07.baryon-fragmentation
+from: s07g.galaxies
+to: s07.stars
+label: DERIVED-UNDER-ASSUMPTION
+condition: baryon_asymmetry > 0.0536
+assumptions:
+- 'TARW 2006 Table 4 row "need disk instability": xi_c / xi_b below about 100, so a gas disk is heavy enough to fragment into stars (section III B 2).'
+- Dark matter per photon held at ours; ours xi_b / xi_c = 0.187 (Planck 2018), so the cut is 1 / (100 x 0.187) = 0.0536 in dial units.
+- The Table 4 row was read from extracted PDF text with garbled inequality signs; the direction follows the section text. Check against the printed table before locking.
+window:
+  dial: baryon-asymmetry
+  lo: 0.0536
+sources:
+- tarw2006
+- planck2018
+status: active
+notes: 'Guess-level on the exact threshold: the paper gives it as an order of magnitude, and the table text was extracted, not read from the printed page.'
+plain:
+  summary: If far less matter had survived, below about a twentieth of ours, galaxy disks would hold too little gas to break up into stars.
+  says: This link joins galaxies to stars. A galaxy's gas settles into a spinning disk. If the gas is a tiny fraction of the galaxy's mass, the disk is too light to break into clumps, and stars do not form.
+  evidence: A published order-of-magnitude constraint by Tegmark, Aguirre, Rees and Wilczek, converted with Planck densities. The table was read from extracted text, so the threshold needs checking.
+  result: 'Proposed window: passes above about 0.0536 times our matter excess, fails below.'
+  would_change_mind: A star-formation route that works in gas-poor galaxies, or a reading of the table that gives a different threshold.
+  why_matters: With the Silk-damping link it gives the matter-excess dial both ends.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

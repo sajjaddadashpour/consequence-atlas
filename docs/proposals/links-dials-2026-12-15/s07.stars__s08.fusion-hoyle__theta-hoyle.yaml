@@ -1,0 +1,24 @@
+id: l.s08.theta-hoyle
+from: s07.stars
+to: s08.fusion-hoyle
+label: IMPORTED
+condition: strong_cp_angle < 0.19
+assumptions:
+- The triple-alpha resonance (Hoyle state) must lie above the three-alpha threshold, which Ubaldi finds needs cos(theta) > 0.982, i.e. theta below 11 degrees = 0.19 rad (section 3.2).
+- Other dials at ours; the nuclear force is modelled through a theta-dependent pion-nucleon coupling.
+- Tighter cuts (2 to 4.5 degrees) follow if a tenfold to thousandfold change in carbon and oxygen yields is fatal; that is a judgement, not used here.
+window:
+  dial: strong-cp-angle
+  hi: 0.19
+sources:
+- ubaldi2010
+status: active
+notes: The deuteron and diproton barely move (10 percent binding change only near 130 degrees), so the carbon step sets the cut.
+plain:
+  summary: If the strong CP angle were more than about eleven degrees, the nuclear resonance that lets stars make carbon would disappear.
+  says: This link joins stars to the fusion step that makes carbon. Carbon forms when three helium nuclei meet at just the right energy. A nonzero strong CP angle shifts that energy. Above about eleven degrees the resonance falls below the threshold and the step stops working.
+  evidence: A published calculation by Ubaldi using a model of the nuclear force, read from the paper this session.
+  result: 'Proposed window: passes below 0.19 radians, fails above. Much smaller angles already change how much carbon and oxygen stars make.'
+  would_change_mind: A better nuclear-force model that moves the resonance differently, such as lattice studies of the angle's effect on light nuclei.
+  why_matters: 'It would make the strong CP problem part of the chain: the angle could not be large without losing carbon.'
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

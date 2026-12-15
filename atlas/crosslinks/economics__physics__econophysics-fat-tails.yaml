@@ -1,0 +1,27 @@
+id: x.economics.econophysics-fat-tails
+a:
+  field: economics
+  pattern: 'Financial markets: price changes of a stock index have fat tails (large moves are far more common than a bell curve allows) and scaling across time windows.'
+b:
+  field: physics
+  pattern: 'Statistical physics: scaling laws and Lévy-stable distributions describe many systems with many interacting parts.'
+connection: Mantegna and Stanley (1995) studied the S&P 500 index and found the centre of the distribution of price changes fits a Lévy stable law with scaling across time scales, with a cutoff in the far tails. The tools are shared; the economic mechanism behind the tails is not claimed by this card.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: Index returns that, measured with modern high-frequency data, fit a thin-tailed distribution with no scaling across time windows.
+sources:
+- mantegna-stanley1995
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. Started at CONJECTURE on the owner's decision (2026-12-15); Claude's first reading was MAINSTREAM-HYPOTHESIS. Any higher label waits for a field owner to check the source. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Stock market swings follow the same scaling laws physicists use for crowds of interacting particles; big crashes are more common than a bell curve says.
+  says: If price changes followed a bell curve, huge swings would almost never happen. They happen far more often. Physicists found that the pattern of swings has the same scaling shape they see in systems of many interacting parts.
+  evidence: An analysis of the S&P 500 index by Mantegna and Stanley, published in Nature.
+  result: The swings fit a scaling law over a range of time windows, with the largest swings cut off. Why markets behave this way is not settled.
+  would_change_mind: Better data showing price changes fit a thin-tailed curve with no scaling.
+  why_matters: It opened the field of econophysics and fills the empty economics and physics pair.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

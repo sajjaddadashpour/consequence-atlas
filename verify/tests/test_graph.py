@@ -27,8 +27,8 @@ def test_graph_matches_locked_registry():
     assert graph["format"] == "consequence-atlas-graph"
     assert graph["note"] == GRAPH_NOTE
     assert graph["counts"]["stages"] == 15
-    assert graph["counts"]["dials"] == 6
-    assert graph["counts"]["nodes"] == 21
+    assert graph["counts"]["dials"] == 12  # 6 with chain windows + 6 open dials added 2026-12-15
+    assert graph["counts"]["nodes"] == 27
     assert graph["counts"]["edges"] == 25
     assert graph["counts"]["nodes"] == graph["counts"]["stages"] + graph["counts"]["dials"]
     assert all(gap["label"] == GAP_LABEL for gap in graph["gaps"])

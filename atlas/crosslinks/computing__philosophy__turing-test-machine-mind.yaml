@@ -1,0 +1,27 @@
+id: x.computing.turing-test-machine-mind
+a:
+  field: computing
+  pattern: 'Computing: a digital computer can be programmed to imitate any discrete-state machine, including one that holds a conversation.'
+b:
+  field: philosophy
+  pattern: 'Philosophy of mind: whether machines can think, and what would count as evidence.'
+connection: 'Turing (1950) proposed replacing "Can machines think?" with an imitation game: can a machine converse so that an interrogator cannot tell it from a person? He answered objections in advance. The proposal is a criterion, contested by later philosophers (for example the Chinese room argument); this card records the link, not a verdict.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: General agreement that conversational indistinguishability is irrelevant to having a mind, so the criterion no longer shapes the question.
+sources:
+- turing1950
+status: active
+proposed_by: claude
+evidence_rung: 0
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Turing proposed judging whether a machine thinks by whether it can hold a conversation like a person; philosophers still argue about it.
+  says: 'Instead of arguing about what thinking is, Turing suggested a test: if a machine can chat so well that you cannot tell it from a person, we should treat it as thinking. The idea joined computers to the old philosophical question of what a mind is.'
+  evidence: A philosophical paper by Turing in the journal Mind; it is a proposal, not an experiment.
+  result: The test shaped the debate but is not accepted as settling it.
+  would_change_mind: Wide agreement that passing such a test tells us nothing about minds.
+  why_matters: It is where computing and philosophy of mind first met, and the map had no link between them.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

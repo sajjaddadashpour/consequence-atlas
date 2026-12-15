@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import re
 
-PLAIN_KINDS = ("crosslink", "card", "link")
+PLAIN_KINDS = ("crosslink", "card", "link", "dial")
 PLAIN_FIELDS = ("summary", "says", "evidence", "result", "would_change_mind", "why_matters")
 
 CROSS_LABELS = ("ESTABLISHED", "MAINSTREAM-HYPOTHESIS", "CONJECTURE", "ANALOGY-ONLY")
