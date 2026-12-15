@@ -8,7 +8,7 @@ Values: `review.json`. Ledger: `LEDGER.yaml`. Ids: R1 R2 R3 R4 R5 R6.
 | id | question | verdict |
 |---|---|---|
 | R1 | Lean builds here with no sorry | NOT-RUN |
-| R2 | no escape hatches in code | SURVIVED (0 found; `#print axioms` not run here) |
+| R2 | no escape hatches in code | reported, not graded: 0 found (the lock set no numeric threshold; `#print axioms` not run here) |
 | R3 | capstone states what the README says | SURVIVED |
 | R4 | "one axiom suffices" | KILLED (7 ASSUMED premises, 1 IMPORTED) |
 | R5 | every link of the chain has a Lean theorem | SURVIVED, per link only (3 links not composed) |

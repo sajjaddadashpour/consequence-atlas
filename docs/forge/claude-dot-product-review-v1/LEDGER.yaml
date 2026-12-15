@@ -1,5 +1,9 @@
 experiment: claude-dot-product-review-v1
 data: real
+lock_sha256: c49f7111d0083ac5ebc60675b7c29701bbbf7117222082ad37d9ff08102d868c
+report_only:
+  R2: "the lock fixed what to count but wrote no numeric threshold; result (0 escape hatches) is reported in RESULTS.md, not graded"
+  R6: "scope description, not a test"
 lock_commit: c1685d4e6285a4909469d14ed0e0a38d53afae41
 predictions:
 - id: R1
@@ -9,14 +13,6 @@ predictions:
   rule: {op: is, threshold: true}
   verdict: NOT-RUN
   note: cache.mathlib.org refused here; the author's public CI passed on byte-identical Lean source (review.json R1)
-- id: R2
-  says: no escape hatches (sorry, admit, axiom, opaque, implemented_by, extern, native_decide, unsafe, partial) in code
-  kind: derived
-  blind: true
-  value_from: {file: review.json, path: R2.escape_hatches_in_code}
-  rule: {op: '==', threshold: 0}
-  verdict: SURVIVED
-  note: text audit with comments and strings removed; '#print axioms' was not run here
 - id: R3
   says: the capstone theorem states what the README says (12 Table-1 predicates on momentumFock)
   kind: derived
