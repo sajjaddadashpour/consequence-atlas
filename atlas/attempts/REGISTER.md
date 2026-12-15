@@ -1,6 +1,6 @@
 # Phase 2 master register of outside attempts (2026-12-01)
 
-Rows: **247**, in **21** rival groups. CSV twin: register.csv (same rows, sorted by citation count; Semantic Scholar counts, fetched 2026-12-01).
+Rows: **275**, in **21** rival groups. CSV twin: register.csv (same rows, sorted by citation count; Semantic Scholar counts, fetched 2026-12-01).
 
 ## Coverage
 
@@ -8,6 +8,8 @@ Rows: **247**, in **21** rival groups. CSV twin: register.csv (same rows, sorted
 - **With branch physicist/attempts-2026-12-01-v2: 247/247 = 100%** of register rows have their own `a.prog.*` entry. 20 of the 21 groups are expressed as rival sets in the room's one rival system (Mathematician 9cadb2e: crosslink cards with rival_set / rival_role / rivals / relation, one question card, at least one 'other / not yet proposed' card); dark energy joins the backfill set q.physics.dark-energy instead of making a second one. The 'foundations' group is not a rival set (its rows do not answer one question).
 - 15 rows are linked to our own locked runs (Phase 1 test records).
 - Caveat: 100% is coverage of *this register*, not of all physics. The register is built from the surveys below; INTAKE.md is the process for anything still missing.
+
+- Intake 2026-12-15: rows added from a systematic sweep (classical UFT history, TOE and quantum-gravity lists) by tools/intake_programs.py, appended at the end of the table (no citation counts).
 
 ## Surveys used (each row has one checked source; titles confirmed via arXiv API / Crossref / page fetch on 2026-12-01)
 
@@ -50,20 +52,20 @@ relation=combinable means the deciding test measures how much each member contri
 
 | verdict | n |
 |---|---|
-| OPEN | 159 |
-| KILLED | 40 |
-| NOT-TESTABLE-YET | 36 |
+| OPEN | 175 |
+| KILLED | 49 |
+| NOT-TESTABLE-YET | 39 |
 | SURVIVED | 8 |
 | REDUCES-TO-KNOWN | 4 |
 
 | label | n |
 |---|---|
-| CONJECTURE | 202 |
+| CONJECTURE | 230 |
 | MAINSTREAM-HYPOTHESIS | 29 |
 | ESTABLISHED | 15 |
 | ANALOGY-ONLY | 1 |
 
-Fringe rows: 12. Contested (status) rows: 10.
+Fringe rows: 14. Contested (status) rows: 10.
 
 ## Rows (most cited first)
 
@@ -318,3 +320,31 @@ name,field,one_line,status_label,checked_source,in_atlas,card_id,rivals_relation
 | Dark flow | physics/cosmology | Coherent bulk flow of clusters from kSZ claimed pull from beyond the horizon; not confirmed by Planck. | CONJECTURE | KILLED | arxiv:1303.5090 |  | NO | a.prog.dark-flow |  | rival | combinable (q.physics.anomalies-new-physics; evidence/constraint, not a member) |
 | Weyl curvature hypothesis (Penrose) | physics/cosmology | The initial singularity had zero Weyl curvature, explaining the low-entropy start. | CONJECTURE | NOT-TESTABLE-YET | url:https://en.wikipedia.org/wiki/Weyl_curvature_hypothesis |  | NO | a.prog.weyl-curvature |  | rival | exclusive (q.physics.cosmic-origin; evidence/constraint, not a member) |
 | Noncontextual hidden variables | physics/quantum-foundations | Measurement outcomes pre-exist independent of context; excluded by the Kochen–Specker theorem and contextuality tests. | CONJECTURE | KILLED | doi:10.1512/iumj.1968.17.17004 |  | NO | a.prog.noncontextual-hv | a.test.forge-0100-willow-contextuality | rival | exclusive (q.physics.quantum-measurement; member x.attempt.noncontextual-hv) |
+| Kelvin vortex atom | physics/unification | Atoms are knotted vortex rings in a perfect-fluid aether, chemical species being knot types; abandoned once the aether and the electron/nucleus picture of the atom went the other way. | CONJECTURE | KILLED | doi:10.1080/14786446708639836 |  | NO | a.prog.kelvin-vortex-atom |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.kelvin-vortex-atom) |
+| Mie nonlinear electrodynamics | physics/unification | The electron as a stable lump of a nonlinear electromagnetic field (first field theory of matter, 1912); no stable charged solutions with the right properties, gravity not unified. | CONJECTURE | KILLED | doi:10.12942/lrr-2004-2 |  | NO | a.prog.mie-1912 |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.mie-1912) |
+| Hilbert's 1915 foundations of physics | physics/unification | One variational principle combining Einstein's gravity with Mie's electrodynamics was meant to derive all of physics; the gravity half survives as GR, the matter half failed with Mie. | CONJECTURE | KILLED | doi:10.12942/lrr-2004-2 |  | NO | a.prog.hilbert-1915 |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.hilbert-1915) |
+| Born–Infeld unitarian field theory | physics/unification | Nonlinear electrodynamics with a maximal field strength makes the electron's self-energy finite, as a field theory of the electron; failed as a theory of matter (no spin, no quanta) but survives as the D-brane effective action. | CONJECTURE | KILLED | doi:10.1098/rspa.1934.0059 |  | NO | a.prog.born-infeld |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.born-infeld) |
+| Einstein–Rosen bridge particle model | physics/unification | Particles as 'bridges' joining two sheets of a regularised Schwarzschild / Reissner–Nordström geometry, to get matter from pure field; no atomistic or quantum account followed. | CONJECTURE | KILLED | doi:10.1103/PhysRev.48.73 |  | NO | a.prog.einstein-rosen-particle |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.einstein-rosen-particle) |
+| Wheeler geometrodynamics | physics/unification | Mass, charge and particles as pure geometry: 'mass without mass' (geons) and 'charge without charge' (field lines threading wormholes); the program did not accommodate spin-1/2 matter and was given up. | CONJECTURE | KILLED | doi:10.1016/0003-4916(57)90049-0 |  | NO | a.prog.geometrodynamics |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.geometrodynamics) |
+| Schrödinger purely affine unified field theory | physics/unification | Gravity, electromagnetism and a meson field from one non-symmetric affine connection (1943–1951); loudly announced in 1947, gave no new physics, abandoned. | CONJECTURE | KILLED | doi:10.12942/lrr-2014-5 |  | NO | a.prog.schrodinger-affine |  | rival | exclusive (q.physics.classical-gravity-unification; member x.attempt.schrodinger-affine) |
+| Heisenberg nonlinear spinor theory | physics/unification | All particles from one nonlinear self-interacting spinor field equation with a fundamental length ('Weltformel', 1958); Pauli withdrew, no working mass spectrum, superseded by quarks and gauge theories. | CONJECTURE | KILLED | doi:10.1007/978-3-7091-5566-0_2 |  | NO | a.prog.heisenberg-spinor |  | rival | exclusive (q.physics.unified-theory; member x.attempt.heisenberg-spinor) |
+| Topological geometrodynamics (TGD) *(fringe)* | physics/unification | Spacetime is a 4-surface in M4 × CP2; particle families from surface topology, with p-adic physics and a theory of consciousness attached; mostly self-published. | CONJECTURE | NOT-TESTABLE-YET | arxiv:hep-ph/9510361 |  | NO | a.prog.tgd |  | rival | exclusive (q.physics.unified-theory; member x.attempt.tgd) |
+| Process Physics (Cahill) *(fringe)* | physics/unification | Space and quantum matter emerge from a stochastic, self-referential information network; claims absolute motion is seen in Michelson–Morley-type data. | CONJECTURE | OPEN | arxiv:gr-qc/0110117 |  | NO | a.prog.process-physics |  | rival | exclusive (q.physics.unified-theory; member x.attempt.process-physics) |
+| Scale relativity (Nottale) | physics/unification | Relativity extended to changes of scale: spacetime is continuous but fractal (non-differentiable), from which quantum mechanics and gauge fields are claimed to follow. | CONJECTURE | OPEN | arxiv:0812.3857 |  | NO | a.prog.scale-relativity |  | rival | exclusive (q.physics.unified-theory; member x.attempt.scale-relativity) |
+| Division-algebra (octonion) unification | physics/unification | The SM gauge group and one generation's charges from ladder operators of the complex octonions C⊗O (Dixon, Furey, Gresnigt and others); no dynamics or masses yet. | CONJECTURE | OPEN | arxiv:1806.00612 |  | NO | a.prog.octonions |  | rival | exclusive (q.physics.unified-theory; member x.attempt.octonions) |
+| Bilson-Thompson helon (braid) model | physics/unification | SM fermions and bosons as braids of three twisted ribbons (topological preons), later proposed as excitations of LQG spin networks. | CONJECTURE | OPEN | arxiv:hep-ph/0503213 |  | NO | a.prog.helon |  | rival | exclusive (q.physics.unified-theory; member x.attempt.helon) |
+| Schmidhuber computable universes | physics/unification | Our universe is one output of a short program that computes all computable universes; predicts simple laws and no truly random (non-computable) quantum outcomes. | CONJECTURE | NOT-TESTABLE-YET | arxiv:quant-ph/9904050 |  | NO | a.prog.schmidhuber |  | related | related to x.attempt.discrete-computational-universe |
+| Regge calculus / quantum Regge calculus | physics/quantum-gravity | GR on piecewise-flat simplicial manifolds with curvature on hinges; quantised by summing over edge lengths (Hamber, Williams); ancestor of CDT and spin foams. | CONJECTURE | OPEN | doi:10.1007/BF02733251 |  | NO | a.prog.regge-calculus |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.regge-calculus) |
+| Snyder noncommutative spacetime | physics/quantum-gravity | Spacetime coordinates as non-commuting operators with a minimal length that keeps Lorentz invariance (1947); ancestor of NCG, DSR and kappa-Minkowski. | CONJECTURE | OPEN | doi:10.1103/PhysRev.71.38 |  | NO | a.prog.snyder |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.snyder) |
+| Canonical quantum geometrodynamics (Wheeler–DeWitt) | physics/quantum-gravity | Quantise GR's constraints in metric variables, giving the timeless equation HΨ = 0; ill-defined beyond minisuperspace and largely superseded by connection variables (LQG). | CONJECTURE | NOT-TESTABLE-YET | doi:10.1103/PhysRev.160.1113 |  | NO | a.prog.wheeler-dewitt |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.wheeler-dewitt) |
+| Perturbative quantum GR | physics/quantum-gravity | Quantise GR as a spin-2 field on flat space (Feynman, DeWitt); the two-loop divergence shows it is non-renormalisable, so not a UV completion, though it survives as a low-energy effective theory. | CONJECTURE | KILLED | doi:10.1016/0550-3213(86)90193-8 |  | NO | a.prog.perturbative-qg |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.perturbative-qg) |
+| Vasiliev higher-spin gravity | physics/quantum-gravity | Gravity inside a consistent interacting theory of infinitely many massless higher-spin gauge fields on (A)dS; conjectured tensionless limit of string theory. | CONJECTURE | OPEN | doi:10.1016/0370-2693(90)91400-6 |  | NO | a.prog.higher-spin |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.higher-spin) |
+| Heterotic string | physics/quantum-gravity | Closed string with a 26D bosonic left-moving and a 10D superstring right-moving sector, giving E8×E8 or SO(32); Calabi–Yau compactifications gave the first semi-realistic string particle physics. | CONJECTURE | OPEN | doi:10.1103/PhysRevLett.54.502 |  | NO | a.prog.heterotic |  | related | related to x.attempt.string-theory |
+| IKKT matrix model | physics/quantum-gravity | Non-perturbative definition of type IIB superstrings as a 10D zero-dimensional matrix model; spacetime emerges from the matrices' eigenvalues. | CONJECTURE | OPEN | arxiv:hep-th/9612115 |  | NO | a.prog.ikkt |  | related | related to x.attempt.string-theory |
+| Tensor-network spacetime (MERA holography) | physics/quantum-gravity | Bulk geometry is the network of entanglement renormalisation (MERA) or a holographic code for a boundary state; Ryu–Takayanagi entropy as minimal cuts. | CONJECTURE | OPEN | arxiv:0905.1317 |  | NO | a.prog.tensor-network-spacetime |  | related | related to x.attempt.entanglement-spacetime |
+| Invariant set theory (Palmer) | physics/quantum-foundations | States of the world lie on a fractal invariant set in state space; counterfactual settings off the set are undefined, giving a superdeterministic reading of Bell tests. | CONJECTURE | OPEN | arxiv:0812.1148 |  | NO | a.prog.invariant-set |  | related | related to x.attempt.superdeterminism |
+| Adler trace dynamics | physics/quantum-foundations | Quantum theory as the statistical thermodynamics of an underlying classical matrix dynamics; fluctuations around equilibrium drive state-vector reduction. | CONJECTURE | OPEN | arxiv:hep-th/0206120 |  | NO | a.prog.trace-dynamics |  | rival | exclusive (q.physics.quantum-measurement; member x.attempt.trace-dynamics) |
+| Many interacting worlds | physics/quantum-foundations | A large finite set of classical worlds with a repulsive inter-world force reproduces quantum effects, deviating from QM when the number of worlds is finite. | CONJECTURE | OPEN | arxiv:1402.6144 |  | NO | a.prog.many-interacting-worlds |  | rival | exclusive (q.physics.quantum-measurement; member x.attempt.many-interacting-worlds) |
+| Stochastic electrodynamics | physics/quantum-foundations | Classical electrodynamics plus a real Lorentz-invariant zero-point radiation field explains quantum phenomena; works for the oscillator and Casimir/van der Waals forces, struggles with nonlinear systems such as hydrogen. | CONJECTURE | OPEN | doi:10.1103/PhysRevD.11.790 |  | NO | a.prog.sed |  | rival | exclusive (q.physics.quantum-measurement; member x.attempt.sed) |
+| Trinification SU(3)^3 | physics/unification | Quarks, antiquarks and leptons fill a 27 of SU(3)_C×SU(3)_L×SU(3)_R with a cyclic Z3; no gauge-boson-mediated proton decay at tree level; an E6 subgroup. | CONJECTURE | OPEN | arxiv:hep-ph/0302168 |  | NO | a.prog.trinification |  | rival | exclusive (q.physics.gauge-unification; member x.attempt.trinification) |
+| E6 grand unification | physics/unification | One generation in the 27 of E6, with extra exotic fermions; arises naturally in heterotic-string compactifications. | CONJECTURE | OPEN | doi:10.1016/0370-2693(76)90417-2 |  | NO | a.prog.e6-gut |  | rival | exclusive (q.physics.gauge-unification; member x.attempt.e6-gut) |
