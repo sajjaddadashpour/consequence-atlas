@@ -35,8 +35,8 @@ The first pass listed quantities that programs explain but that had no stage or 
 
 | dial | what | sources (checked on arXiv) |
 |---|---|---|
-| `baryon-asymmetry` | matter left over after antimatter, eta / eta_ours | planck2018, hogan2000, tarw2006 |
-| `fluctuation-amplitude` | size of the early density ripples, Q / Q_ours | tegmark-rees1998 (new), tarw2006, planck2018 |
+| `baryon-asymmetry` | matter left over after antimatter, eta / eta_ours | planck2018, hogan2000, tegmark2006 (new) |
+| `fluctuation-amplitude` | size of the early density ripples, Q / Q_ours | tegmark-rees1998 (new), tegmark2006, planck2018 |
 | `spatial-curvature` | Omega_k (flatness) | planck2018, freivogel2006 (new) |
 | `strong-cp-angle` | theta-bar | ubaldi2010 (new) |
 | `weak-scale` | Higgs vacuum value, v / v_ours | agrawal1998 (new), hogan2000 |
@@ -67,23 +67,23 @@ Experiment cards are hash-locked, so no card file was edited. The links are on t
 
 | pair | card | Claude's first reading |
 |---|---|---|
-| mathematics x physics | `x.mathematics.wigner-particles-as-representations` | CONJECTURE |
-| computing x physics | `x.computing.landauer-erasure-heat` | CONJECTURE |
-| computing x mathematics | `x.computing.turing-undecidability` | CONJECTURE |
-| mathematics x philosophy | `x.mathematics.godel-incompleteness-formalism` | CONJECTURE |
-| biology x mathematics | `x.biology.turing-patterns-development` | CONJECTURE |
-| climate x mathematics | `x.climate.lorenz-chaos-predictability` | CONJECTURE |
-| computing x climate | `x.computing.nwp-computing-skill` | CONJECTURE |
-| chemistry x climate | `x.chemistry.cfc-ozone-depletion` | CONJECTURE |
-| economics x mathematics | `x.economics.nash-fixed-point-equilibrium` | CONJECTURE |
-| biology x economics | `x.biology.evolutionary-game-theory` | CONJECTURE |
-| chemistry x neuroscience | `x.chemistry.chemical-neurotransmission` | CONJECTURE |
-| neuroscience x physics | `x.neuroscience.hodgkin-huxley-action-potential` | CONJECTURE |
-| computing x neuroscience (was thin) | `x.computing.dopamine-td-error` | CONJECTURE |
-| economics x physics | `x.economics.econophysics-fat-tails` | CONJECTURE |
+| mathematics x physics | `x.mathematics.wigner-particles-as-representations` | ESTABLISHED |
+| computing x physics | `x.computing.landauer-erasure-heat` | ESTABLISHED |
+| computing x mathematics | `x.computing.turing-undecidability` | ESTABLISHED |
+| mathematics x philosophy | `x.mathematics.godel-incompleteness-formalism` | ESTABLISHED |
+| biology x mathematics | `x.biology.turing-patterns-development` | MAINSTREAM-HYPOTHESIS |
+| climate x mathematics | `x.climate.lorenz-chaos-predictability` | ESTABLISHED |
+| computing x climate | `x.computing.nwp-computing-skill` | MAINSTREAM-HYPOTHESIS |
+| chemistry x climate | `x.chemistry.cfc-ozone-depletion` | ESTABLISHED |
+| economics x mathematics | `x.economics.nash-fixed-point-equilibrium` | ESTABLISHED |
+| biology x economics | `x.biology.evolutionary-game-theory` | MAINSTREAM-HYPOTHESIS |
+| chemistry x neuroscience | `x.chemistry.chemical-neurotransmission` | ESTABLISHED |
+| neuroscience x physics | `x.neuroscience.hodgkin-huxley-action-potential` | ESTABLISHED |
+| computing x neuroscience (was thin) | `x.computing.dopamine-td-error` | MAINSTREAM-HYPOTHESIS |
+| economics x physics | `x.economics.econophysics-fat-tails` | MAINSTREAM-HYPOTHESIS |
 | computing x philosophy | `x.computing.turing-test-machine-mind` | CONJECTURE |
-| mathematics x religion | `x.mathematics.godel-ontological-proof-automated` | CONJECTURE |
-| computing x economics | `x.computing.nash-equilibrium-hardness` | CONJECTURE |
-| chemistry x mathematics | `x.chemistry.cayley-trees-isomers` | CONJECTURE |
+| mathematics x religion | `x.mathematics.godel-ontological-proof-automated` | ESTABLISHED |
+| computing x economics | `x.computing.nash-equilibrium-hardness` | ESTABLISHED |
+| chemistry x mathematics | `x.chemistry.cayley-trees-isomers` | ESTABLISHED |
 
 Still empty (15): biology x religion, chemistry x religion, climate x neuroscience, climate x philosophy, climate x prr, computing x religion, economics x prr, history x mathematics, history x neuroscience, mathematics x neuroscience, neuroscience x prr, neuroscience x religion, philosophy x prr, philosophy x religion, prr x religion. Most involve religion or PRR; a crosslink there should come from a real mechanism or source, not to fill a cell.
