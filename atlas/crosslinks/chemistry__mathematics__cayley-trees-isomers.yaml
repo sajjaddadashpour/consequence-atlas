@@ -1,0 +1,27 @@
+id: x.chemistry.cayley-trees-isomers
+a:
+  field: chemistry
+  pattern: 'Organic chemistry: alkanes with the same formula can have different structures (isomers), and the number of isomers grows quickly with the number of carbon atoms.'
+b:
+  field: mathematics
+  pattern: 'Graph theory: trees (connected graphs without cycles) can be counted with generating functions.'
+connection: Cayley (1875) represented alkanes as trees with carbon atoms as nodes of degree at most four and counted them, giving the numbers of possible isomers. The chemistry is the same object as the mathematics; counting trees counts candidate molecules.
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: A stable alkane isomer whose bonding cannot be drawn as a tree of carbon atoms of degree at most four.
+sources:
+- cayley1875
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Counting branching diagrams in mathematics counts the possible shapes of simple fuel molecules in chemistry.
+  says: Molecules such as butane and octane are chains and branches of carbon atoms. Cayley saw that their shapes are what mathematicians call trees, and used tree-counting to work out how many different molecules share a formula.
+  evidence: A mathematical paper by Cayley in a chemistry journal; the counts match isomers chemists have made.
+  result: The counting method works and grew into the mathematics of chemical graphs.
+  would_change_mind: A simple carbon-hydrogen chain molecule whose shape cannot be drawn as such a tree.
+  why_matters: It is one of the earliest uses of mathematics to predict chemistry, and fills the empty chemistry and mathematics pair.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

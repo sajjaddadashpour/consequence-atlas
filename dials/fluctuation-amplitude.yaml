@@ -1,0 +1,22 @@
+id: fluctuation-amplitude
+name: Size of the early density ripples
+symbol: Q
+units: amplitude of the primordial density fluctuations, Q / Q_ours
+ours: 1
+range:
+- 0.01
+- 100
+scale: log
+sources:
+- tegmark-rees1998
+- tegmark2006
+- planck2018
+notes: 'Added 2026-12-15 by the causal-chain pass. No atlas link uses this dial yet, so the chain has no window for it: the engine and the playground ignore it. It exists so that attempts which explain this quantity have a target. Test slate B (a.test.slateb) already ran Q as an offline dial and recorded a window for it in absolute units; that window is not wired into the engine or any atlas link.'
+plain:
+  summary: How lumpy the young universe was, compared with ours; the seeds that later grew into galaxies.
+  says: The young universe was almost perfectly smooth, with tiny ripples in density. Gravity grew those ripples into galaxies, stars and planets. This dial sets the size of the ripples compared with ours.
+  evidence: 'Our value is measured from the cosmic microwave background (Planck). Tegmark and Rees worked out what happens if the ripples were smaller or larger: too small and gas never cools into galaxies; too large and matter collapses into dense clumps and black holes.'
+  result: No atlas link uses this dial yet. An offline run (test slate B) tried it as a dial and recorded a window, but that is not in the live engine. The galaxies link holds it at our value.
+  would_change_mind: A worked derivation turning the Tegmark-Rees argument into an atlas link would give this dial a window; a finding that galaxies form across a much wider range would weaken its role.
+  why_matters: Inflation, bounces and other starting-condition programs all claim to explain the size of these ripples. Without this dial they could point only at galaxies in general.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

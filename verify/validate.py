@@ -378,7 +378,7 @@ def _plain_warnings(documents: list[LoadedDocument]) -> list[Issue]:
                 "count them with: python3 -m verify.plain_report --pairs)",
             )
         )
-    names = {"crosslink": "cross-field links", "card": "experiment cards and dead-ends", "link": "atlas links"}
+    names = {"crosslink": "cross-field links", "card": "experiment cards and dead-ends", "link": "atlas links", "dial": "dials"}
     for kind, (total, missing) in counts.items():
         if missing:
             warnings.append(

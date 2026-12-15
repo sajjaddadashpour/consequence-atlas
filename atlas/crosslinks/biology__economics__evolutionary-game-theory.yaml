@@ -1,0 +1,30 @@
+id: x.biology.evolutionary-game-theory
+a:
+  field: biology
+  pattern: 'Animal behaviour: contests between animals of the same species are often ritualised, with few fights to the death.'
+b:
+  field: economics
+  pattern: 'Game theory from economics: strategies are scored by payoffs, and stable outcomes are those no alternative can beat.'
+connection: Maynard Smith and Price (1973) applied game theory to animal conflict, with payoffs read as reproductive success, and defined an evolutionarily stable strategy. Their model shows how restrained fighting can be stable. It is the same mathematics with a different meaning for payoff.
+label: MAINSTREAM-HYPOTHESIS
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: Field studies showing contest behaviour that persists although a rival strategy would invade under the measured payoffs.
+sources:
+- maynard-smith-price1973
+- nash1950
+status: active
+proposed_by: claude
+evidence_rung: 1
+related:
+- x.economics.nash-fixed-point-equilibrium
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: 'The mathematics of games from economics explains why animals often fight with restraint: restraint can be a stable strategy.'
+  says: Maynard Smith and Price took the game theory economists used for buyers and sellers and applied it to animals fighting over mates or food. Payoffs became offspring. They showed that holding back can be a strategy that no all-out fighter can beat.
+  evidence: A mathematical model with simulated contests, published in Nature, later tested in many field studies.
+  result: Restrained fighting can be stable. How well each species fits depends on measured payoffs.
+  would_change_mind: Animals that keep a behaviour that a different strategy should easily replace, given measured costs and benefits.
+  why_matters: It is the bridge through which game theory became part of evolutionary biology, filling the empty biology and economics pair.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

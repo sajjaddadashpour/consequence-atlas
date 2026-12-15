@@ -397,6 +397,8 @@ def load_dials(root: Path) -> list[dict]:
                 "range": [rng[0], rng[1]] if isinstance(rng, (list, tuple)) and len(rng) >= 2 else [],
                 "scale": data.get("scale"),
                 "sources": data.get("sources") or [],
+                "notes": data.get("notes"),
+                "plain": data.get("plain"),
                 "path": rel,
                 "github": f"{GITHUB_BLOB}/{rel}",
             }

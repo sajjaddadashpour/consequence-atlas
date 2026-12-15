@@ -1,0 +1,27 @@
+id: x.mathematics.godel-incompleteness-formalism
+a:
+  field: mathematics
+  pattern: 'Mathematical logic: any consistent, effectively axiomatised theory strong enough for arithmetic contains true statements it cannot prove, and cannot prove its own consistency.'
+b:
+  field: philosophy
+  pattern: "Philosophy of mathematics: Hilbert's formalist programme hoped to put all of mathematics on a finite axiom system proved consistent by finitary means."
+connection: Gödel (1931) proved the incompleteness theorems. They rule out the strong form of Hilbert's programme and feed debates on whether mathematical truth outruns proof. The theorem constrains the philosophy; it does not settle which philosophy of mathematics is right.
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: An error in the proof, or a consistent axiom system for arithmetic that proves its own consistency by finitary means.
+sources:
+- godel1931
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: No consistent rule book for arithmetic can prove every true statement, which ended the hope of putting all mathematics on one proven-safe foundation.
+  says: Gödel showed that any consistent set of rules strong enough to do arithmetic leaves some true statements unprovable, and cannot even show that it is free of contradiction. Philosophers who hoped to reduce mathematics to a safe rule book had to give up the strong version of that hope.
+  evidence: A mathematical proof, checked many times, including by computer proof assistants.
+  result: The strong formalist programme cannot work. What the theorem means for the nature of mathematical truth is still argued over.
+  would_change_mind: A flaw in the proof, or a rule system for arithmetic that proves itself consistent with only finite methods.
+  why_matters: Some argue it limits any final theory of physics written as axioms; the atlas can now show that pair, which had no link before.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

@@ -1,0 +1,28 @@
+id: x.biology.turing-patterns-development
+a:
+  field: biology
+  pattern: 'Developmental biology: regularly spaced structures such as hair follicles form from an initially uniform skin.'
+b:
+  field: mathematics
+  pattern: 'Mathematics of reaction-diffusion: two interacting substances that diffuse at different rates can make a uniform state unstable and settle into a regular pattern (a Turing instability).'
+connection: Turing (1952) showed the instability on paper. Sick et al. (2006) found that the signalling molecules WNT and its inhibitor DKK set hair-follicle spacing in mice, and that a reaction-diffusion model fits how the spacing changes when the molecules are changed. The pattern is the same mathematics; that this particular tissue runs on it is the biological claim.
+label: MAINSTREAM-HYPOTHESIS
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: Follicle spacing shown to be set by a pre-pattern or cell-intrinsic timer that does not depend on WNT and DKK diffusion.
+sources:
+- turing1952
+- sick2006
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Simple equations for two spreading chemicals can make spots and stripes; mouse skin seems to use them to space its hairs.
+  says: Turing showed that two chemicals that react and spread at different speeds can turn a smooth mixture into regular spots or stripes. Biologists later found two signalling molecules in mouse skin that behave this way and seem to set where hairs grow.
+  evidence: A mathematical model by Turing, and experiments and modelling by Sick and colleagues on mouse skin, changing the levels of the two molecules.
+  result: The model matched how the spacing changed in the experiments. Whether every biological pattern works this way is not claimed.
+  would_change_mind: Finding that the spacing is fixed by something else, such as a timer inside each cell, with the two molecules only following along.
+  why_matters: It is a classic case of one set of equations explaining patterns in living things, and it fills the empty biology and mathematics pair.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

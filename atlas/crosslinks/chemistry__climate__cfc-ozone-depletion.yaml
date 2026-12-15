@@ -1,0 +1,29 @@
+id: x.chemistry.cfc-ozone-depletion
+a:
+  field: chemistry
+  pattern: 'Atmospheric chemistry: chlorofluorocarbons (CFCs) are broken apart by ultraviolet light in the stratosphere, releasing chlorine atoms that destroy ozone in a catalytic cycle.'
+b:
+  field: climate
+  pattern: 'The atmosphere: the stratospheric ozone layer thinned, with a deep seasonal hole over Antarctica each spring.'
+connection: Molina and Rowland (1974) predicted the chlorine cycle from CFCs. Farman, Gardiner and Shanklin (1985) reported large springtime ozone losses over Antarctica. Later work tied the hole to chlorine chemistry on polar clouds, and the Montreal Protocol cut CFCs.
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Ozone loss that continues to track something other than stratospheric chlorine after CFC levels fall, or a chlorine budget that cannot account for the measured loss.
+sources:
+- molina-rowland1974
+- farman1985
+status: active
+proposed_by: claude
+evidence_rung: 2
+rung_basis: 'The Montreal Protocol was a large intervention: CFC emissions were cut, and stratospheric chlorine and then ozone loss responded as the mechanism predicts.'
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Man-made CFC gases release chlorine high in the sky, and the chlorine eats the ozone layer; cutting CFCs is letting it recover.
+  says: CFCs, once used in fridges and spray cans, drift up to the stratosphere. Sunlight breaks them apart and frees chlorine, which destroys ozone over and over. The ozone layer, which blocks harmful ultraviolet light, thinned, most of all over Antarctica in spring.
+  evidence: A prediction by Molina and Rowland, measurements over Antarctica by Farman and colleagues, and the response after CFCs were banned worldwide.
+  result: The mechanism is accepted; banning CFCs was followed by falling chlorine and early signs of ozone recovery.
+  would_change_mind: Ozone loss that does not follow chlorine levels as CFCs disappear.
+  why_matters: It is the textbook case of chemistry changing the climate system, and of an intervention testing the cause.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

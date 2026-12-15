@@ -1,0 +1,29 @@
+id: x.computing.nwp-computing-skill
+a:
+  field: computing
+  pattern: 'Computing: growth in supercomputer power and data assimilation methods.'
+b:
+  field: climate
+  pattern: 'Weather forecasting: forecast skill for a given lead time has improved steadily for decades.'
+connection: Bauer, Thorpe and Brunet (2015) review numerical weather prediction and attribute its steady gain in skill, about a day of lead time per decade, to better models, better use of observations and the computing power that makes finer grids and ensembles possible. Computing is one of several causes, not the only one.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: Forecast skill shown to stall while computing keeps growing, or a detailed attribution showing observations alone explain the gain.
+sources:
+- bauer2015-nwp
+status: active
+proposed_by: claude
+evidence_rung: 1
+related:
+- x.climate.lorenz-chaos-predictability
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: Weather forecasts have become steadily more accurate, partly because computers became fast enough to run finer models.
+  says: Weather forecasts are made by computer models of the atmosphere. As computers got faster, the models could use smaller grid boxes and run many versions at once. Together with better observations, that has made forecasts steadily better.
+  evidence: A review article in Nature by Bauer, Thorpe and Brunet, drawing on forecast records from weather centres.
+  result: Skill has improved by about a day of lead time each decade; computing is one of several reasons.
+  would_change_mind: Forecasts that stop improving while computers keep getting faster, or a study crediting the gain entirely to observations.
+  why_matters: It links computing to climate science through a concrete, measured effect, a pair the map had left empty.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

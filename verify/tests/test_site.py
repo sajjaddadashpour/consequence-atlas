@@ -38,6 +38,13 @@ def test_site_build_copies_dials_and_pages(tmp_path: Path):
         "cosmological-constant",
         "dimensions",
         "arrow",
+        # open dials (no atlas link yet), added by the 2026-12-15 causal-chain pass
+        "baryon-asymmetry",
+        "fluctuation-amplitude",
+        "spatial-curvature",
+        "strong-cp-angle",
+        "weak-scale",
+        "neutrino-mass",
     }
     html = (out / "lab.html").read_text(encoding="utf-8")
     registry = (out / "registry.html").read_text(encoding="utf-8")

@@ -14,8 +14,28 @@ verdict: OPEN
 related:
 - x.attempt.gauge-unification-question
 - x.attempt.e6-gut
+explains:
+- target: alpha
+  how: Puts the three forces in one E6 group, so their strengths meet at a high energy and the fine-structure constant follows from one coupling and its running.
+  basis: guess
+- target: strong
+  how: Ties the strong-force strength to the other forces through one unified coupling.
+  basis: guess
 sources:
 - reg.e6-gut
 changes_if: "Proton decay lifetimes (Super-K, Hyper-K, DUNE), gauge-coupling running with or without new states, magnetic-monopole searches."
 proposed_by: "Physicist (systematic sweep 2026-12-15)"
 notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Gürsey, Ramond & Sikivie 1976 (doi:10.1016/0370-2693(76)90417-2)."
+lineage:
+- type: reduces-to
+  to: a.prog.so10
+  basis: standard
+  note: E6 breaks to SO(10) x U(1); one E6 family (27) holds one SO(10) family (16) plus extra states.
+- type: reduces-to
+  to: a.prog.trinification
+  basis: standard
+  note: SU(3) x SU(3) x SU(3) is a maximal subgroup of E6.
+- type: shares-prediction
+  to: a.prog.so10
+  basis: standard
+  prediction: Proton decay mediated by heavy gauge bosons and GUT monopoles

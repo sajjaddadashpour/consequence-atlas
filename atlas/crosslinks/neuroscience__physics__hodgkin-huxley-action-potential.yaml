@@ -1,0 +1,28 @@
+id: x.neuroscience.hodgkin-huxley-action-potential
+a:
+  field: neuroscience
+  pattern: 'Neuroscience: nerve cells send all-or-nothing electrical pulses (action potentials) along their fibres.'
+b:
+  field: physics
+  pattern: 'Physics of electric circuits and ion flow: a membrane acts as a capacitor, and channels act as voltage-dependent conductances driven by ion concentration differences.'
+connection: Hodgkin and Huxley (1952) measured sodium and potassium currents in the squid giant axon under voltage clamp and wrote circuit equations for them. The equations reproduce the shape and speed of the action potential. The pulse is ions moving through voltage-gated channels in an electrical circuit.
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: An action potential that keeps its shape when the sodium and potassium channels are blocked, or circuit equations that fail to reproduce the measured pulse with measured parameters.
+sources:
+- hodgkin-huxley1952
+status: active
+proposed_by: claude
+evidence_rung: 2
+rung_basis: 'Voltage clamp: Hodgkin and Huxley set the membrane voltage themselves and measured the currents that followed.'
+notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. The label is Claude's first reading; the field owners should confirm, lower or drop it. Sources were checked as Crossref records; the papers were not re-read for this card.
+plain:
+  summary: 'A nerve impulse is electricity: charged atoms flowing through gates in the cell wall, described by circuit equations.'
+  says: A nerve signal is a short pulse of voltage that races along the nerve fibre. Hodgkin and Huxley showed it comes from sodium and potassium atoms flowing in and out through gates that open and close with the voltage, like parts of an electric circuit.
+  evidence: Measurements on a squid nerve, with the voltage held fixed by the experimenters, and equations fitted to those currents.
+  result: The equations reproduce the shape and speed of the real pulse.
+  would_change_mind: A nerve pulse that carries on unchanged when those gates are blocked.
+  why_matters: It ties brain signalling to basic physics, a pair the map had left empty.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)
