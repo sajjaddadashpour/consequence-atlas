@@ -335,9 +335,9 @@ function linksOf(d) {
       : "FAIL ripples below about 1/20 of ours: galaxies form late and thin, and their gas never cools into stars (Tegmark & Rees 1998).");
 
   add("l.s07g.baryon-silk", "s03.orbits-atoms-gravity", "s07g.galaxies", "DERIVED-UNDER-ASSUMPTION", ["tarw2006", "planck2018"],
-    eta < BARYON_SILK ? "PASS" : "FAIL",
-    eta < BARYON_SILK ? "PASS matter excess below about 5.4x ours: dark matter still outweighs ordinary matter, so the seeds of galaxies survive."
-      : "FAIL matter excess 5.4x ours or more: ordinary matter outweighs dark matter and Silk damping wipes out the seeds of galaxies (TARW 2006).");
+    eta < BARYON_SILK ? "PASS" : "CONTESTED",
+    eta < BARYON_SILK ? "PASS matter excess below about five times ours: dark matter still outweighs ordinary matter, so the seeds of galaxies survive."
+      : "CONTESTED matter excess about five times ours or more: ordinary matter outweighs dark matter, and Silk damping may wipe out the seeds of galaxies (TARW 2006 says it may suppress galaxy formation, not that it must).");
 
   add("l.s07g.lambda-galaxies", "s03.orbits-atoms-gravity", "s07g.galaxies", "DERIVED-UNDER-ASSUMPTION",
     ["weinberg1987", "msw1998", "planck2018", "derive.d10"],

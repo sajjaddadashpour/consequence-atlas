@@ -93,7 +93,7 @@ Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS 
 | l.s07.q-cooling (2026-12-15a) | fluctuation_amplitude>0.05 | | | ≤0.05 | |
 | l.s05.weak-scale-nuclei (2026-12-15a) | weak_scale<5 | | | ≥5 | |
 | l.s08.theta-hoyle (2026-12-15a) | strong_cp_angle<0.19 | | | ≥0.19 | |
-| l.s07g.baryon-silk (2026-12-16a) | baryon_asymmetry<5.36 | | | ≥5.36 | |
+| l.s07g.baryon-silk (2026-12-16a; soft since 2026-12-16b) | baryon_asymmetry<5.36 | | ≥5.36 | | |
 | l.s09.q-encounters (2026-12-16a) | fluctuation_amplitude<5 | | ≥5 | | |
 | l.s11.life, l.s11.water-carbon, l.s11.star-elements (2026-12-16), l.s12.minds, l.s13.carers | | | | | OPEN |
 | l.s01b.outcomes, l.s07b.black-holes (2026-12-16, science check: placeholders so these steps are not graded as worked out) | | | | | OPEN |

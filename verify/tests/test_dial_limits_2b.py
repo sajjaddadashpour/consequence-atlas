@@ -15,15 +15,16 @@ def test_p1_ours_passes_both_new_links():
     assert OURS["baryon_asymmetry"] == 1
 
 
-def test_p3_silk_cut():
+def test_p3_silk_cut_is_soft():
+    # LOCKED_DIAL_LIMITS_2C.md (atlas@locked-2026-12-16b) replaces the hard cut of 2B's P3.
     assert evaluate({"baryon_asymmetry": 5.35})["links"]["l.s07g.baryon-silk"] == "PASS"
-    assert evaluate({"baryon_asymmetry": 5.36})["links"]["l.s07g.baryon-silk"] == "FAIL"
+    assert evaluate({"baryon_asymmetry": 5.36})["links"]["l.s07g.baryon-silk"] == "CONTESTED"
+    ours = evaluate({})
     ev = evaluate({"baryon_asymmetry": 6})
-    assert ev["stages"]["s07g.galaxies"] == "FAIL"
-    for sid in ("s07.stars", "s08.fusion-hoyle", "s06.chemistry", "s09.planets", "s11.life"):
-        assert ev["stages"][sid] == "BLOCKED", sid
-    assert ev["stages"]["s04.stable-atoms"] == "PASS"
-    assert ev["stages"]["s10.records"] == "PASS"
+    assert ev["links"]["l.s07g.baryon-silk"] == "CONTESTED"
+    assert ev["stages"]["s07g.galaxies"] == "CONTESTED"
+    for sid in ("s07.stars", "s08.fusion-hoyle", "s06.chemistry", "s09.planets", "s11.life", "s04.stable-atoms", "s10.records"):
+        assert ev["stages"][sid] == ours["stages"][sid], sid
 
 
 def test_p4_encounters_cut_is_soft():

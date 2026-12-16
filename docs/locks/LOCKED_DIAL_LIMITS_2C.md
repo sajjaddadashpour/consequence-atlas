@@ -20,5 +20,9 @@ planets and life are no longer BLOCKED and keep the status they have at ours; at
 P4. Python and JS parity on the 3151-point grid: 0 mismatches.
 P5. `make validate` valid; full pytest passes; site builds.
 
-## Results
-To be filled in after the run.
+## Results (run 2026-12-16 after the lock commit)
+- P1 HELD: at ours the link PASSes and every stage keeps its status.
+- P2 HELD: 5.35 PASS; 5.36 and 6 CONTESTED, in Python and JS.
+- P3 HELD: at 6, s07g CONTESTED; stars PASS and life OPEN, as at ours; atoms and records unchanged.
+- P4 HELD: run_atlas_parity on 3151 grid points, Python vs JS 0 mismatches.
+- P5 HELD: `make validate` valid; full pytest 405 passed, 33 skipped.

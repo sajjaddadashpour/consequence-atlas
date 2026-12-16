@@ -197,7 +197,7 @@ def links_of(d):
     add("l.s07.coulomb-barrier", "PASS" if a * a * b >= BARRIER else "FAIL")
     add("l.s07.star-mass-window", "PASS" if xstar >= 1 / 100 else ("FAIL" if xstar < K_ADAMS else "CONTESTED"))
     add("l.s07.q-cooling", "PASS" if q > Q_COOLING else "FAIL")
-    add("l.s07g.baryon-silk", "PASS" if eta < BARYON_SILK else "FAIL")
+    add("l.s07g.baryon-silk", "PASS" if eta < BARYON_SILK else "CONTESTED")
     add("l.s07g.lambda-galaxies", "PASS" if L < LAMBDA_GALAXY else "FAIL")
     add("l.s05.carbon-nuclei", "PASS" if 0.1 * (1 + s) >= 0.3 * math.sqrt(a) else "FAIL")
     add("l.s05.hydrogen-stable", "PASS" if lo > me else ("FAIL" if hi < me else "CONTESTED"))

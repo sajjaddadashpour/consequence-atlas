@@ -183,7 +183,7 @@ const params = [
     unit: "η / η_ours (dark matter held at ours)",
     type: "number",
     scale: "log",
-    help: "How much matter survived the early annihilation, as a multiple of ours. Above about 5.4x ours, ordinary matter outweighs dark matter and the seeds of galaxies are smoothed away.",
+    help: "How much matter survived the early annihilation, as a multiple of ours. Above about five times ours, ordinary matter outweighs dark matter and the seeds of galaxies may be smoothed away.",
   },
 ];
 
