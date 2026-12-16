@@ -589,6 +589,10 @@ def render_html(template: str, index: dict) -> str:
         "{{PREVIEW_JSON}}": json.dumps(index.get("_preview") or {}, separators=(",", ":")).replace("<", "\\u003c"),
         "{{FOOT_NOTE}}": _escape(index.get("_foot") or ""),
     }
+    if index.get("_front"):
+        from front import render_front_parts
+
+        replacements.update(render_front_parts(index["_front"], GITHUB_REPO))
     html = template
     for key, value in replacements.items():
         html = html.replace(key, value)
@@ -704,6 +708,9 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     preview = build_preview()
     index["_preview"] = preview
     index["_foot"] = foot_note(preview)
+    from front import build_front, front_json
+
+    index["_front"] = build_front(root, index)
     out.mkdir(parents=True, exist_ok=True)
     (out / "data").mkdir(exist_ok=True)
     template = (SITE_DIR / "templates" / "index.html").read_text(encoding="utf-8")
@@ -720,6 +727,9 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     (out / "marks.js").write_text(marks_js(), encoding="utf-8")
+    (out / "front.js").write_text((SITE_DIR / "static" / "front.js").read_text(encoding="utf-8"), encoding="utf-8")
+    front = index.pop("_front")
+    (out / "data" / "front.json").write_text(front_json(front), encoding="utf-8")
     copy_models(out)
     copy_engine(out)
     preview = index.pop("_preview", None)
