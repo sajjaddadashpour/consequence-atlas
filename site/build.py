@@ -119,6 +119,7 @@ def load_stages(root: Path) -> dict[str, dict]:
                 "id": data["id"],
                 "name": data.get("name") or data["id"],
                 "order": data.get("order"),
+                "requires": list(data.get("requires") or []),
                 "path": str(path.relative_to(root)).replace("\\", "/"),
             }
     return stages
@@ -543,6 +544,53 @@ def _escape(text: str) -> str:
     )
 
 
+# One header and one footer for every page. Four pages in the menu, so a visitor never has to choose
+# between near-duplicates; the 3D chain view stays reachable from the footer.
+SITE_NAV = (
+    ("index", "./", "The chain"),
+    ("lab", "lab.html", "Build a universe"),
+    ("fullmap", "fullmap.html", "Map of fields"),
+    ("registry", "registry.html", "All cards"),
+)
+FAMILY = (
+    ("https://toeatlas.si/", "TOE Atlas"),
+    ("https://chronoglobe.si/", "Chronoglobe"),
+    ("https://serai.one/", "Serai"),
+    ("https://theagora.one/", "Agora"),
+    ("https://civilcompass.one/", "Civil Compass"),
+)
+
+
+def site_header(page: str) -> str:
+    cur = ' aria-current="page"'
+    fam = "".join(f'<a href="{href}"{cur if name == "TOE Atlas" else ""}>{name}</a>' for href, name in FAMILY)
+    nav = "".join(f'<a href="{href}"{cur if key == page else ""}>{name}</a>' for key, href, name in SITE_NAV)
+    check = "#check" if page == "index" else "./#check"
+    return (
+        '<nav class="family" aria-label="Sister projects" data-family-strip>'
+        f'<div class="wrap family-inner">{fam}</div></nav>\n'
+        '<header class="top"><div class="wrap bar">'
+        '<a class="brand" href="./"><img src="favicon.svg" width="24" height="24" alt="">TOE Atlas</a>'
+        f'<nav class="main-nav" aria-label="Site">{nav}<a class="check-link" href="{check}">Check our work</a></nav>'
+        "</div></header>"
+    )
+
+
+def site_footer(commit_short: str) -> str:
+    repo = GITHUB_REPO
+    return (
+        '<footer class="foot wrap">'
+        '<p class="review"><strong>Reviewed by an AI team, not externally human-refereed.</strong> '
+        "Read it as a carefully labelled working map, not peer-reviewed science. "
+        "Plain-English texts are first drafts for field owners to check.</p>"
+        f"<span>TOE Consequences Atlas · code MIT, data CC BY 4.0 · built from commit <code>{_escape(commit_short)}</code></span>"
+        f'<span><a href="{repo}/issues/new">Report a problem</a> · <a href="{repo}/blob/main/CONTRIBUTING.md">Contribute</a> · '
+        '<a href="graph.html">3D view of the chain</a> · <a href="data/index.json">Data</a> · '
+        f'<a href="llms.txt">llms.txt</a> · <a href="{repo}">GitHub</a></span>'
+        "</footer>"
+    )
+
+
 def render_html(template: str, index: dict) -> str:
     card_order = [name for name, _ in CARD_LABEL_MEANINGS]
     link_order = [name for name, _ in LINK_LABEL_MEANINGS]
@@ -589,9 +637,15 @@ def render_html(template: str, index: dict) -> str:
         "{{PREVIEW_JSON}}": json.dumps(index.get("_preview") or {}, separators=(",", ":")).replace("<", "\\u003c"),
         "{{FOOT_NOTE}}": _escape(index.get("_foot") or ""),
     }
+    if index.get("_front"):
+        from front import render_front_parts
+
+        replacements.update(render_front_parts(index["_front"], GITHUB_REPO))
     html = template
     for key, value in replacements.items():
         html = html.replace(key, value)
+    html = re.sub(r"\{\{SITE_HEADER:(\w+)\}\}", lambda m: site_header(m.group(1)), html)
+    html = html.replace("{{SITE_FOOTER}}", site_footer(short))
     return html
 
 
@@ -704,6 +758,9 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     preview = build_preview()
     index["_preview"] = preview
     index["_foot"] = foot_note(preview)
+    from front import build_front, front_json
+
+    index["_front"] = build_front(root, index)
     out.mkdir(parents=True, exist_ok=True)
     (out / "data").mkdir(exist_ok=True)
     template = (SITE_DIR / "templates" / "index.html").read_text(encoding="utf-8")
@@ -716,10 +773,16 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     (out / "graph.html").write_text(render_html(graph_page, index), encoding="utf-8")
     fullmap_page = (SITE_DIR / "templates" / "fullmap.html").read_text(encoding="utf-8")
     (out / "fullmap.html").write_text(render_html(fullmap_page, index), encoding="utf-8")
-    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css"):
+    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css", "cards.css", "builder.js", "builder-path.js", "builder.css"):
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     (out / "marks.js").write_text(marks_js(), encoding="utf-8")
+    (out / "front.js").write_text((SITE_DIR / "static" / "front.js").read_text(encoding="utf-8"), encoding="utf-8")
+    front = index.pop("_front")
+    (out / "data" / "front.json").write_text(front_json(front), encoding="utf-8")
+    from builder_data import build_builder, builder_json
+
+    (out / "data" / "builder.json").write_text(builder_json(build_builder(root, index)), encoding="utf-8")
     copy_models(out)
     copy_engine(out)
     preview = index.pop("_preview", None)

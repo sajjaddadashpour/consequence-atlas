@@ -120,8 +120,9 @@ def test_front_door_for_humans(tmp_path: Path):
     for stage in index["stages"]:
         assert stage["id"] in html
     assert 'location.replace("lab.html"' in html  # old shared playground links still open
-    css = (out / "home.css").read_text(encoding="utf-8")
+    css = (out / "site.css").read_text(encoding="utf-8")
     assert "--mono" in css and "prefers-color-scheme: dark" in css
+    assert 'href="site.css' in html and 'href="home.css' in html
     assert "fonts.googleapis.com" not in html
 
 
@@ -211,3 +212,29 @@ def test_registry_counts_track_repository_files(tmp_path: Path):
     assert "x.hist.gibrat-explains-zipf" in json.dumps(index["crosslinks"])
     app = (out / "app.js").read_text(encoding="utf-8")
     assert "index.crosslinks" in app
+
+
+def test_front_page_metro_dots_and_check_panel(tmp_path: Path):
+    """The front page redraws the records: one dot per rival in the register, every stage and dial on the metro,
+    every station's links taken from atlas/links, and a tappable zero that tells outside experts how to check."""
+    import csv
+
+    out = tmp_path / "site"
+    subprocess.check_call([sys.executable, "site/build.py", "--out", str(out)], cwd=REPO)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    front = json.loads((out / "data" / "front.json").read_text(encoding="utf-8"))
+    index = json.loads((out / "data" / "index.json").read_text(encoding="utf-8"))
+    with (REPO / "atlas" / "attempts" / "register.csv").open(encoding="utf-8") as fh:
+        rivals = [row["card_id"] for row in csv.DictReader(fh) if row["role"] == "rival"]
+    assert html.count('class="dot ') == len(rivals) + 5  # one per rival, plus five in the key
+    for cid in rivals:
+        assert f'data-id="{cid}"' in html and cid in front["cards"]
+    for stage in index["stages"]:
+        assert f'data-id="{stage["id"]}"' in html
+        assert len(front["stations"][stage["id"]]["links"]) == sum(1 for l in index["links"] if l["to"] == stage["id"])
+    for dial in index["dials"]:
+        assert f'data-id="{dial["id"]}"' in html
+    assert 'id="check-open"' in html and 'id="check"' in html and "/issues/new" in html
+    assert (out / "front.js").exists()
+    # Every attempt shown has plain text, from its own block or its x.attempt card.
+    assert all(card["plain"] for card in front["cards"].values())

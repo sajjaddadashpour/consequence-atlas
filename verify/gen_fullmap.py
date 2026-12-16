@@ -68,12 +68,15 @@ NOTE = (
 )
 # Fields are taken from the files. Where a kind has no field in its file,
 # this default is used and the node says so (field_source: kind-default).
+# Cards and dead-ends with no field are the atlas's own toy-universe engine
+# runs (the starter experiments), so they count as `engine`, not as PRR.
+# Meanings with no field are the PRR lens's own terms.
 KIND_DEFAULT_FIELD = {
     "stage": "chain",
     "atlas-link": "chain",
     "dial": "chain",
-    "card": "prr",
-    "dead-end": "prr",
+    "card": "engine",
+    "dead-end": "engine",
     "meaning": "prr",
 }
 CAUSAL_LINK_TYPES = frozenset({"causes"})
@@ -595,7 +598,8 @@ def gaps_markdown(doc: dict) -> str:
         f"## Field pairs with no relation at all ({len(empty)})",
         "",
         "Pairs with the pseudo-field `chain` (stages, dials, atlas links) are left out. "
-        "Cards, dead-ends and meanings count as field `prr` unless their file says otherwise.",
+        "Cards and dead-ends count as field `engine` (the atlas's own toy-universe runs), "
+        "and meanings as field `prr`, unless their file says otherwise.",
         "",
     ]
     out.append(", ".join(f"{a} × {b}" for a, b in (p["fields"] for p in empty)) or "None.")

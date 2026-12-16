@@ -1,13 +1,26 @@
 /* Draw atlas.js and starter.js results. Wiring follows site/engine/demo.html. */
 
+// Fallback fills for a white page. Where the lab CSS is loaded, the class r-<region> on each
+// shape repaints it from the page tokens, so dark mode follows the theme.
 const COL = {
-  ok: "#3dcf8e",
-  weak: "#c9b44a",
-  open: "#7eb4e0",
-  contested: "#e0a14a",
-  fail: "#e25c6a",
-  blocked: "#8b9084",
+  ok: "#00a05a",
+  weak: "#ffb400",
+  open: "#dfe2e6",
+  contested: "#f6b8b3",
+  fail: "#111111",
+  blocked: "#9aa0a8",
 };
+
+function cssVar(name, fallback) {
+  if (typeof document !== "undefined" && typeof getComputedStyle === "function") {
+    const node = document.body || document.documentElement;
+    if (node) {
+      const value = getComputedStyle(node).getPropertyValue(name).trim();
+      if (value) return value;
+    }
+  }
+  return fallback;
+}
 
 const STATUS_REGION = {
   PASS: "ok",
@@ -70,8 +83,8 @@ function paintMap(body, grid, readout) {
     rect.setAttribute("y", y);
     rect.setAttribute("width", cw + 0.4);
     rect.setAttribute("height", ch + 0.4);
-    rect.setAttribute("fill", COL[cell.region] || "#333");
-    rect.setAttribute("fill-opacity", "0.88");
+    rect.setAttribute("fill", COL[cell.region] || COL.blocked);
+    rect.setAttribute("class", "cell r-" + (cell.region || "blocked"));
     const sources = (cell.governing && (cell.governing.sources_display || cell.governing.sources)) || [];
     rect.setAttribute("data-i", String(cell.i));
     rect.setAttribute("data-j", String(cell.j));
@@ -89,15 +102,16 @@ function paintMap(body, grid, readout) {
     dot.setAttribute("cy", y + ch / 2);
     dot.setAttribute("r", "4.5");
     dot.setAttribute("fill", "none");
-    dot.setAttribute("stroke", "#f3efe4");
-    dot.setAttribute("stroke-width", "1.6");
+    dot.setAttribute("stroke", cssVar("--ours-ring", "#e6261f"));
+    dot.setAttribute("stroke-width", "2.4");
+    dot.setAttribute("class", "ours-ring");
     svg.appendChild(dot);
   }
   frame.appendChild(svg);
   body.appendChild(frame);
   const legend = document.createElement("p");
   legend.className = "pg-legend-line quiet";
-  legend.textContent = "ok, weak, open, contested, fail, blocked. Ring: our universe, when the other dials are at ours.";
+  legend.textContent = "Works, works weakly, not settled yet, disputed, breaks, cut off. Red ring: our universe, when the other dials are at ours.";
   body.appendChild(legend);
   const read = document.createElement("p");
   read.className = "pg-map-read";
@@ -150,7 +164,8 @@ function paintLambda(body, line) {
     rect.setAttribute("y", pad);
     rect.setAttribute("width", pw / n + 0.4);
     rect.setAttribute("height", ph);
-    rect.setAttribute("fill", COL[point.region] || "#333");
+    rect.setAttribute("fill", COL[point.region] || COL.blocked);
+    rect.setAttribute("class", "cell r-" + (point.region || "blocked"));
     svg.appendChild(rect);
   });
   const fwd = (x) => {
@@ -167,16 +182,19 @@ function paintLambda(body, line) {
     mark.setAttribute("x2", xpix(tick.x));
     mark.setAttribute("y1", pad - 4);
     mark.setAttribute("y2", pad + ph + 4);
-    mark.setAttribute("stroke", "#f3efe4");
+    mark.setAttribute("stroke", cssVar("--ink", "#111"));
     mark.setAttribute("stroke-dasharray", "3 3");
+    mark.setAttribute("class", "tick-line");
     svg.appendChild(mark);
   });
   const ours = svgEl("circle");
   ours.setAttribute("cx", xpix(1));
   ours.setAttribute("cy", pad + ph / 2);
-  ours.setAttribute("r", "4");
+  ours.setAttribute("r", "6");
   ours.setAttribute("fill", "none");
-  ours.setAttribute("stroke", "#f3efe4");
+  ours.setAttribute("stroke", cssVar("--ours-ring", "#e6261f"));
+  ours.setAttribute("stroke-width", "2.6");
+  ours.setAttribute("class", "ours-ring");
   svg.appendChild(ours);
   frame.appendChild(svg);
   body.appendChild(frame);
@@ -222,13 +240,14 @@ function paintStrips(body, strips) {
         rect.setAttribute("y", 8 + k * (rowH + 6));
         rect.setAttribute("width", (420 - pad - 8) / n + 0.4);
         rect.setAttribute("height", rowH);
-        rect.setAttribute("fill", COL[regionOfStatus(status)] || "#333");
+        rect.setAttribute("fill", COL[regionOfStatus(status)] || COL.blocked);
+        rect.setAttribute("class", "cell r-" + regionOfStatus(status));
         svg.appendChild(rect);
       }
       const text = svgEl("text");
       text.setAttribute("x", "4");
       text.setAttribute("y", 21 + k * (rowH + 6));
-      text.setAttribute("fill", "#a8a494");
+      text.setAttribute("fill", cssVar("--mute", "#5b616b"));
       text.setAttribute("font-size", "10");
       text.textContent = names[stageId];
       svg.appendChild(text);
@@ -289,14 +308,16 @@ function paintStages(body, stages) {
 
 function paintLook(canvas, look) {
   const ctx = canvas.getContext("2d");
+  // Light plate: ink and blue for the two charges, grey for neutral, amber for light,
+  // red for records. Read from the page tokens so dark mode follows.
   const pal = {
-    bg: "#06070f",
-    plus: "#ff7ab6",
-    minus: "#62d2ff",
-    neutral: "#c9b8ff",
-    light: "#fff3b0",
-    record: "#ffffff",
-    bond: "rgba(180,170,255,0.35)",
+    bg: cssVar("--panel", "#f6f7f8"),
+    plus: cssVar("--ink", "#111111"),
+    minus: cssVar("--blue", "#0a5cff"),
+    neutral: cssVar("--grey", "#b9bec6"),
+    light: cssVar("--amber", "#ffb400"),
+    record: cssVar("--red", "#e6261f"),
+    bond: cssVar("--rule", "#e3e5e8"),
   };
   ctx.fillStyle = pal.bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -338,7 +359,7 @@ function paintLook(canvas, look) {
         for (let x = 0; x < w; x++) {
           const th = phase[y * w + x];
           const hue = ((th / (2 * Math.PI)) % 1 + 1) % 1 * 360;
-          ctx.fillStyle = "hsl(" + hue + " 70% 30%)";
+          ctx.fillStyle = "hsl(" + hue + " 55% 78%)";
           ctx.fillRect(ox + x * cell, oy + y * cell, cell + 0.5, cell + 0.5);
         }
       }
@@ -371,9 +392,11 @@ function paintLook(canvas, look) {
     for (let i = 0; i < w * h; i++) {
       const v = scalar[i];
       if (v < 0.02) continue;
-      ctx.fillStyle = "rgba(255,122,182," + Math.min(1, v) + ")";
+      ctx.globalAlpha = Math.min(1, v);
+      ctx.fillStyle = pal.minus;
       ctx.fillRect(ox + (i % w) * cell, oy + Math.floor(i / w) * cell, cell, cell);
     }
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -391,7 +414,7 @@ function paintSeries(body, series, labels) {
   canvas.style.height = "auto";
   body.appendChild(canvas);
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#10110d";
+  ctx.fillStyle = cssVar("--panel", "#f6f7f8");
   ctx.fillRect(0, 0, 720, 220);
   const pad = { l: 48, r: 12, t: 16, b: 28 };
   let ymin = Infinity;
@@ -407,7 +430,7 @@ function paintSeries(body, series, labels) {
   const t = series.t;
   const xOf = (i) => pad.l + (t.length < 2 ? 0.5 : i / (t.length - 1)) * (720 - pad.l - pad.r);
   const yOf = (v) => pad.t + (1 - (v - ymin) / (ymax - ymin)) * (220 - pad.t - pad.b);
-  const colors = ["#e0b15a", "#6fbfa3", "#7eb4e0"];
+  const colors = [cssVar("--blue", "#0a5cff"), cssVar("--ink", "#111111"), cssVar("--amber", "#ffb400")];
   keys.forEach((key, k) => {
     ctx.beginPath();
     ctx.strokeStyle = colors[k % colors.length];

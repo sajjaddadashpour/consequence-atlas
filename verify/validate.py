@@ -349,6 +349,12 @@ def _plain_warnings(documents: list[LoadedDocument]) -> list[Issue]:
     warnings: list[Issue] = []
     counts: dict[str, list[int]] = {}
     for doc in documents:
+        if doc.kind == "attempt" and isinstance(doc.document.get("plain"), dict) and not doc.path.startswith("examples/"):
+            # Attempts may carry their own block (most rivals keep theirs on the x.attempt.* card); lint it, never count it missing.
+            who = doc.document.get("id") if isinstance(doc.document.get("id"), str) else doc.path
+            for message in check_block(doc.document):
+                warnings.append(Issue(doc.path, f"plain block of {who!r}: {message}"))
+            continue
         if doc.kind not in PLAIN_KINDS or doc.path.startswith("examples/"):
             continue
         has = isinstance(doc.document.get("plain"), dict)

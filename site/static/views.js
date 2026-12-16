@@ -54,6 +54,25 @@ const LABEL_COLOR = {
 
 const REAL_VIEWS = new Set(["links", "lambda"]);
 
+// Page tokens for canvas drawing, so pictures sit on the white page and follow dark mode.
+function tok(name, fallback) {
+  if (typeof document !== "undefined" && typeof getComputedStyle === "function") {
+    const node = document.body || document.documentElement;
+    if (node) {
+      const value = getComputedStyle(node).getPropertyValue(name).trim();
+      if (value) return value;
+    }
+  }
+  return fallback;
+}
+const INK = () => tok("--ink", "#111111");
+const MUTE = () => tok("--mute", "#5b616b");
+const RULE = () => tok("--rule", "#e3e5e8");
+const PANEL = () => tok("--panel", "#f6f7f8");
+const PAGE = () => tok("--bg", "#ffffff");
+const BLUE = () => tok("--blue", "#0a5cff");
+const RED = () => tok("--red", "#e6261f");
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -212,12 +231,12 @@ function paramAsDial(model, name) {
 
 function drawMap(ctx, width, height, map, xDial, yDial, api) {
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#10110d";
+  ctx.fillStyle = PANEL();
   ctx.fillRect(0, 0, width, height);
   const pad = { l: 58, r: 16, t: 16, b: 42 };
   const plot = { x: pad.l, y: pad.t, w: width - pad.l - pad.r, h: height - pad.t - pad.b };
   if (!xDial || !yDial || !(xDial.range && yDial.range)) {
-    ctx.fillStyle = "#a8a494";
+    ctx.fillStyle = MUTE();
     ctx.font = "14px sans-serif";
     ctx.fillText("Dial ranges are not loaded.", plot.x, plot.y + 24);
     return;
@@ -240,7 +259,7 @@ function drawMap(ctx, width, height, map, xDial, yDial, api) {
   ctx.clip();
   (map.regions || []).forEach(function (region, index) {
     const link = linkById(api.index, region.linkId);
-    const color = LABEL_COLOR[(link && link.label) || ""] || "#a8a494";
+    const color = LABEL_COLOR[(link && link.label) || ""] || MUTE();
     const left = px(Math.min(region.x0, region.x1));
     const right = px(Math.max(region.x0, region.x1));
     const top = py(Math.max(region.y0, region.y1));
@@ -257,16 +276,16 @@ function drawMap(ctx, width, height, map, xDial, yDial, api) {
     ctx.fillText(String(index + 1), left + 6, top + 14);
   });
   ctx.restore();
-  drawDot(ctx, px(xDial.ours), py(yDial.ours), "#f3efe4", "ours");
+  drawDot(ctx, px(xDial.ours), py(yDial.ours), RED(), "ours");
   const userX = Number(api.params[xDial.id]);
   const userY = Number(api.params[yDial.id]);
   if (userX > 0 && userY > 0) {
     const same = Math.abs(Math.log(userX) - Math.log(xDial.ours)) < 0.02 && Math.abs(Math.log(userY) - Math.log(yDial.ours)) < 0.02;
-    drawDot(ctx, px(userX), py(userY), "#e0b15a", same ? "" : "this setting");
+    drawDot(ctx, px(userX), py(userY), BLUE(), same ? "" : "this setting");
   }
-  ctx.strokeStyle = "#2b2d24";
+  ctx.strokeStyle = RULE();
   ctx.strokeRect(plot.x, plot.y, plot.w, plot.h);
-  ctx.fillStyle = "#a8a494";
+  ctx.fillStyle = MUTE();
   ctx.font = "12px sans-serif";
   ctx.textAlign = "center";
   ctx.fillText((xDial.symbol || xDial.name || "x") + "  (log)", plot.x + plot.w / 2, height - 14);
@@ -284,7 +303,7 @@ function drawDot(ctx, x, y, color, label) {
   ctx.fillStyle = color;
   ctx.fill();
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "#0c0d0a";
+  ctx.strokeStyle = PAGE();
   ctx.stroke();
   if (label) {
     ctx.fillStyle = color;
@@ -418,7 +437,7 @@ function paintLambda(body, api) {
 
 function drawLambda(ctx, width, height, dial, param, api) {
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#10110d";
+  ctx.fillStyle = PANEL();
   ctx.fillRect(0, 0, width, height);
   const padL = 16;
   const padR = 16;
@@ -430,7 +449,7 @@ function drawLambda(ctx, width, height, dial, param, api) {
     const t = (toSlider(scaleParam, value) - s0) / (s1 - s0);
     return padL + Math.min(1, Math.max(0, t)) * (width - padL - padR);
   }
-  ctx.strokeStyle = "#2b2d24";
+  ctx.strokeStyle = RULE();
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(padL, axisY);
@@ -448,18 +467,18 @@ function drawLambda(ctx, width, height, dial, param, api) {
     ctx.textAlign = "center";
     ctx.fillText(label, x, above ? axisY - 22 : axisY + 32);
   }
-  tick(Number(dial.ours), "#f3efe4", "ours", true);
+  tick(Number(dial.ours), RED(), "ours", true);
   lambdaMarks(api.index).forEach(function (mark, index) {
-    const color = LABEL_COLOR[mark.link.label] || "#a8a494";
+    const color = LABEL_COLOR[mark.link.label] || MUTE();
     tick(mark.value, color, mark.side + " " + formatNumber(mark.value), index % 2 === 1);
   });
   const current = Number(api.params["cosmological-constant"]);
   const x = xOf(current);
-  ctx.fillStyle = "#e0b15a";
+  ctx.fillStyle = BLUE();
   ctx.beginPath();
   ctx.arc(x, axisY, 6, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "#a8a494";
+  ctx.fillStyle = MUTE();
   ctx.textAlign = "left";
   ctx.font = "12px sans-serif";
   ctx.fillText(formatNumber(dial.range[0]), padL, height - 18);
@@ -507,7 +526,7 @@ function paintLinks(body, api) {
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       path.setAttribute("d", "M " + x1 + " " + y1 + " C " + c + " " + y1 + ", " + c + " " + y2 + ", " + x2 + " " + y2);
       path.setAttribute("fill", "none");
-      path.setAttribute("stroke", LABEL_COLOR[link.label] || "#a8a494");
+      path.setAttribute("stroke", LABEL_COLOR[link.label] || MUTE());
       path.setAttribute("stroke-width", "1.6");
       const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
       title.textContent = link.label + " · " + link.id;
@@ -520,7 +539,7 @@ function paintLinks(body, api) {
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("x", "8");
     text.setAttribute("y", String(y + 4));
-    text.setAttribute("fill", "#f3efe4");
+    text.setAttribute("fill", INK());
     text.setAttribute("font-size", "12");
     const full = stage.name || stage.id;
     text.textContent = full.length > 34 ? full.slice(0, 32) + "…" : full;
@@ -586,10 +605,10 @@ function paintLattice(body, api) {
   const cssW = cell * lattice.w;
   const cssH = lattice.h === 1 ? 56 : cell * lattice.h;
   const ctx = fitCanvas(canvas, cssW, cssH);
-  ctx.fillStyle = "#10110d";
+  ctx.fillStyle = PANEL();
   ctx.fillRect(0, 0, cssW, cssH);
   if (cell >= 8 && lattice.h > 1) {
-    ctx.strokeStyle = "rgba(243,239,228,0.06)";
+    ctx.strokeStyle = RULE();
     ctx.lineWidth = 1;
     for (let x = 0; x <= lattice.w; x += 1) {
       ctx.beginPath();
@@ -616,7 +635,7 @@ function paintLattice(body, api) {
     else minus += 1;
     const x = i % lattice.w;
     const y = Math.floor(i / lattice.w);
-    ctx.fillStyle = q > 0 ? "#e0b15a" : "#6fbfa3";
+    ctx.fillStyle = q > 0 ? INK() : BLUE();
     if (cell >= 9) ctx.fillText(q > 0 ? "+" : "−", (x + 0.5) * cell, (y + 0.5) * cell);
     else ctx.fillRect(x * cell + 1, y * cell + 1, Math.max(2, cell - 2), Math.max(2, cell - 2));
   }
@@ -659,7 +678,7 @@ function paintPhase(body, api) {
     const x = i % phase.w;
     const y = Math.floor(i / phase.w);
     const hue = (bytes[i] / 255) * 360;
-    ctx.fillStyle = "hsl(" + hue + " 42% 42%)";
+    ctx.fillStyle = "hsl(" + hue + " 55% 78%)";
     ctx.fillRect(x * cell, y * cell, cell, cell);
   }
   const marks = (phase.vortices && phase.vortices[frameIndex]) || [];
@@ -672,9 +691,9 @@ function paintPhase(body, api) {
     ctx.beginPath();
     ctx.arc(x, y, Math.max(7, cell * 0.9), 0, Math.PI * 2);
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#f3efe4";
+    ctx.strokeStyle = INK();
     ctx.stroke();
-    ctx.fillStyle = "#f3efe4";
+    ctx.fillStyle = INK();
     ctx.fillText(mark.sign < 0 ? "−" : "+", x, y);
   });
 }
@@ -697,9 +716,9 @@ function paintSpacetime(body, api) {
   frame.appendChild(canvas);
   body.appendChild(frame);
   const ctx = fitCanvas(canvas, cssW, cssH);
-  ctx.fillStyle = "#14150f";
+  ctx.fillStyle = PANEL();
   ctx.fillRect(0, 0, cssW, cssH);
-  ctx.fillStyle = "#e0b15a";
+  ctx.fillStyle = INK();
   for (let i = 0; i < grid.cells.length; i += 1) {
     if (!grid.cells[i]) continue;
     const x = i % grid.w;
@@ -736,7 +755,7 @@ function paintSeries(body, api) {
   drawSeries(ctx, cssW, cssH, series, keys, api);
   const legend = body.querySelector(".pg-legend");
   const labels = (api.result && api.result.seriesLabels) || {};
-  const colors = ["#e0b15a", "#6fbfa3", "#7eb4e0", "#c4c878"];
+  const colors = [BLUE(), INK(), tok("--amber", "#ffb400"), MUTE()];
   legend.innerHTML = keys.map(function (key, i) {
     const name = labels[key] || key;
     return '<li><span class="pg-swatch" style="background:' + colors[i % colors.length] + '"></span>' + escapeHtml(name) + "</li>";
@@ -745,7 +764,7 @@ function paintSeries(body, api) {
 
 function drawSeries(ctx, width, height, series, keys, api) {
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#10110d";
+  ctx.fillStyle = PANEL();
   ctx.fillRect(0, 0, width, height);
   const pad = { l: 44, r: 12, t: 12, b: 28 };
   const plotW = width - pad.l - pad.r;
@@ -771,9 +790,9 @@ function drawSeries(ctx, width, height, series, keys, api) {
   function yOf(v) {
     return pad.t + plotH - ((v - ymin) / (ymax - ymin)) * plotH;
   }
-  ctx.strokeStyle = "#2b2d24";
+  ctx.strokeStyle = RULE();
   ctx.strokeRect(pad.l, pad.t, plotW, plotH);
-  ctx.fillStyle = "#737065";
+  ctx.fillStyle = MUTE();
   ctx.font = "11px sans-serif";
   ctx.textAlign = "right";
   ctx.fillText(formatNumber(ymax), pad.l - 6, pad.t + 8);
@@ -782,7 +801,7 @@ function drawSeries(ctx, width, height, series, keys, api) {
   ctx.fillText(formatNumber(t0), pad.l, height - 8);
   ctx.textAlign = "right";
   ctx.fillText(formatNumber(t1), pad.l + plotW, height - 8);
-  const colors = ["#e0b15a", "#6fbfa3", "#7eb4e0", "#c4c878"];
+  const colors = [BLUE(), INK(), tok("--amber", "#ffb400"), MUTE()];
   keys.forEach(function (key, k) {
     ctx.beginPath();
     ctx.strokeStyle = colors[k % colors.length];
@@ -798,7 +817,7 @@ function drawSeries(ctx, width, height, series, keys, api) {
   const n = t.length;
   if (n > 1 && api.frame !== undefined && frameCount(api.result) === n) {
     const i = Math.min(n - 1, Math.max(0, api.frame || 0));
-    ctx.strokeStyle = "rgba(243,239,228,0.45)";
+    ctx.strokeStyle = MUTE();
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(xOf(i), pad.t);

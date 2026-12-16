@@ -1,0 +1,125 @@
+/* Build a universe (lab.html). One calm column on top of site.css and the lab colours in styles.css.
+   Blue = things to tap, red = our universe, status colours from styles.css (--r). */
+.b-main > :not(.b-more) { max-width: 48rem; }
+.b-more > .b-say, .b-more > .b-row { max-width: 48rem; }
+.builder .b-main h1 { margin-bottom: .6rem; }
+.b-badge { margin: .6rem 0 0; color: var(--mute); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.b-step { margin-top: 2.6rem; scroll-margin-top: 1rem; }
+.b-step:focus { outline: none; }
+.builder .b-step h2 { display: flex; align-items: center; gap: .65rem; margin: 0 0 .5rem; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.b-num {
+  display: inline-grid; place-items: center; flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--ink); color: var(--bg); font-size: 1rem; font-weight: 800;
+}
+.b-say { margin: 0 0 .8rem; color: var(--ink); }
+.b-quiet { color: var(--mute); font-size: .9rem; }
+.b-fine { font-size: .8rem; margin: .4rem 0 0; }
+.b-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: .9rem 0 0; }
+.b-btn {
+  background: var(--blue); color: #fff; border: 2px solid var(--blue); border-radius: 999px;
+  padding: .4rem 1rem; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+}
+.b-btn-quiet { background: transparent; color: var(--blue); }
+.b-btn:hover { filter: brightness(1.08); }
+
+/* step 1 */
+.b-start-list { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.b-start-row { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .1rem 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+.b-start-row dt { margin: 0; font-weight: 700; }
+.b-start-row dd { margin: 0; grid-column: 2; font-size: .93rem; }
+.b-start-row .b-ours { color: var(--mute); font-size: .85rem; }
+.b-start-row .b-ours b { color: var(--red); font-family: var(--mono); font-weight: 600; }
+.b-sym { color: var(--mute); font-weight: 600; }
+@media (max-width: 560px) {
+  .b-start-row { grid-template-columns: 1fr; }
+  .b-start-row dd { grid-column: 1; }
+}
+
+/* step 2 */
+.b-eras { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .5rem; counter-reset: era; }
+.b-eras li { background: var(--panel); border-radius: 8px; padding: .55rem .7rem; display: grid; gap: .15rem; font-size: .92rem; }
+.b-eras li .b-quiet { font-size: .8rem; line-height: 1.35; }
+.b-limit { margin: 0 0 1rem; padding: .6rem .8rem; border-left: 4px solid var(--blue); background: var(--panel); border-radius: 0 8px 8px 0; font-size: .92rem; }
+.b-presets { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; }
+.b-presets > span:last-child { display: contents; }
+.b-chip {
+  background: transparent; color: var(--blue); border: 1.5px solid var(--blue); border-radius: 999px;
+  padding: .25rem .75rem; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+}
+.b-chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.b-preset-note { margin: .4rem 0 0; min-height: 1.2em; }
+.b-dials { display: grid; gap: .7rem; margin-top: 1rem; }
+.b-dial { margin: 0; border: 1px solid var(--rule); border-radius: 8px; padding: .55rem .85rem .75rem; min-width: 0; }
+.b-dial.is-changed { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.b-dial legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .75rem; width: 100%; padding: 0; float: left; margin-bottom: .35rem; }
+.b-dial legend + * { clear: both; }
+.b-dial-name { font-weight: 800; }
+.b-mode { display: inline-flex; border: 1.5px solid var(--blue); border-radius: 999px; overflow: hidden; }
+.b-mode button { background: transparent; color: var(--blue); border: 0; padding: .2rem .65rem; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.b-mode button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.b-ctl { display: grid; grid-template-columns: 1fr; gap: .1rem; font-size: .88rem; }
+.b-ctl-label { color: var(--mute); font-weight: 600; font-size: .8rem; }
+.b-ctl select { background: var(--bg); color: var(--ink); border: 1.5px solid var(--blue); border-radius: 6px; padding: .3rem .45rem; font: inherit; max-width: 100%; }
+.b-slider { position: relative; display: block; padding: .35rem 0; }
+.b-slider::after {
+  content: ""; position: absolute; top: .05rem; bottom: .05rem; width: 3px; border-radius: 2px;
+  left: calc(var(--ours) * (100% - 1.1rem) / 100 + .55rem - 1.5px); background: var(--red); pointer-events: none; opacity: .85;
+}
+.b-slider input { width: 100%; margin: 0; accent-color: var(--blue); position: relative; z-index: 1; background: transparent; }
+.b-out { font-family: var(--mono); font-size: .82rem; color: var(--ink); }
+.b-path { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem .9rem; }
+
+/* step 3 */
+.b-summary { font-size: 1.1rem; font-weight: 600; margin: 0 0 .7rem; min-height: 1.5em; }
+.b-key { list-style: none; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; color: var(--mute); }
+.b-key li { display: inline-flex; align-items: center; gap: .35rem; }
+.b-key .sw, .b-status .sw { width: .9rem; height: .9rem; border-radius: 3px; background: var(--r); }
+.b-key [data-status="OPEN"] .sw, .b-status[data-status="OPEN"] .sw { box-shadow: inset 0 0 0 1px var(--grey); }
+.b-era { margin: 1.1rem 0 0; }
+.builder .b-era h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.b-era > .b-quiet { margin: .1rem 0 .35rem; font-size: .85rem; }
+.b-stages { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 3px solid var(--red); }
+.b-stage details { margin: 0; }
+.b-stage summary {
+  list-style: none; display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) auto; align-items: center; gap: .1rem .6rem;
+  padding: .4rem .3rem; border-bottom: 1px solid var(--rule); color: var(--ink); font-weight: 400; cursor: pointer;
+}
+.b-stage summary::-webkit-details-marker { display: none; }
+.b-stage summary:hover { background: var(--panel); }
+.b-stage details[open] > summary { background: var(--panel); }
+.b-status { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.b-stage-name { font-weight: 600; }
+.b-diff { color: var(--mute); font-size: .78rem; white-space: nowrap; }
+.b-stage details > :not(summary) { margin-left: .3rem; margin-right: .3rem; }
+.b-stage details > p { font-size: .9rem; margin: .5rem .3rem; }
+.b-reasons { list-style: none; margin: .4rem 0; padding: 0; display: grid; gap: .55rem; }
+.b-reasons li { border-left: 4px solid var(--r); padding: .2rem 0 .2rem .65rem; font-size: .9rem; }
+.b-reasons li p { margin: .2rem 0 0; }
+.b-found { font-size: .85rem; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .b-stage summary { grid-template-columns: 1fr auto; }
+  .b-stage summary .b-status { grid-column: 1 / -1; }
+}
+
+/* step 4 */
+.b-toolbox { display: grid; gap: .4rem; }
+.b-group { margin: 0; border: 1px solid var(--rule); border-radius: 8px; padding: .55rem .85rem; }
+.b-group > summary { font-size: 1.02rem; font-weight: 700; }
+.b-group[open] > summary { margin-bottom: .5rem; }
+.b-group h4 { margin: .9rem 0 .2rem; font-size: .95rem; text-transform: capitalize; }
+.b-count { display: inline-block; min-width: 1.6rem; padding: 0 .4rem; border-radius: 999px; background: var(--panel); color: var(--mute); font-size: .78rem; font-weight: 700; text-align: center; }
+.b-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; font-size: .92rem; }
+.b-list p { margin: .15rem 0 0; }
+.b-list .pill { font-size: .8rem; }
+.b-pieces { gap: .2rem; }
+.b-basis { font-size: .78rem; font-weight: 700; color: var(--mute); white-space: nowrap; }
+.b-basis-cited { color: var(--green); }
+.b-basis-guess { color: var(--fail-ink); }
+
+/* more tools */
+.b-more { margin-top: 3rem; border-top: 3px solid var(--ink); padding-top: .8rem; }
+.b-more > summary { font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+.b-more[open] > summary { margin-bottom: .6rem; }
+.b-more .b-row select { background: var(--bg); color: var(--ink); border: 1.5px solid var(--blue); border-radius: 6px; padding: .3rem .45rem; font: inherit; max-width: 100%; }
+.b-more .lab-key { margin-top: 1rem; }
+.b-sub { margin: .2rem 0 0; padding-left: 1.1rem; display: grid; gap: .2rem; }
