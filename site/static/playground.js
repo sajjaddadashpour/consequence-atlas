@@ -81,6 +81,7 @@ function escapeHtml(value) {
 }
 
 function pill(label) {
+  if (window.AtlasMarks && label && window.AtlasMarks.MARKS[label]) return window.AtlasMarks.html(label);
   const slug = String(label || "").toLowerCase();
   return '<span class="pill pill-' + slug + '">' + escapeHtml(label || "—") + "</span>";
 }
@@ -374,7 +375,7 @@ function knownStage(id) {
 }
 
 function spineHeading() {
-  return state.compare ? "These dials" : "Stages";
+  return state.compare ? "The chain at these dials" : "The chain";
 }
 
 function onStage(id) {
@@ -405,7 +406,7 @@ function paintStageChrome() {
     if (state.compare) {
       const lockedStages = (state.preview && state.preview.stages) || [];
       paintSpine(ours, lockedStages, {
-        heading: "Ours",
+        heading: "The chain in ours",
         selectedId: state.stageId,
         onSelect: onStage,
       });
@@ -420,7 +421,7 @@ function paintStageChrome() {
   if (focus) {
     if (selected) {
       focus.hidden = false;
-      focus.textContent = "Focus: " + (selected.name || selected.id) + ". The map and dial bars show this stage.";
+      focus.textContent = "Showing one step: " + (selected.name || selected.id) + ". Tap it again to show all.";
     } else {
       focus.hidden = true;
       focus.textContent = "";
@@ -590,13 +591,13 @@ function renderDials() {
     const live = activeParam(param);
     const value = state.params[param.name];
     const off = !valuesEqual(param, value, param.locked) || outsideLocked(param, value);
-    const symbol = param.symbol ? '<span class="pg-symbol">' + escapeHtml(param.symbol) + "</span> " : "";
+    const symbol = param.symbol ? ' <span class="pg-symbol">' + escapeHtml(param.symbol) + "</span>" : "";
     const ours = typeof param.locked === "number" || typeof param.locked === "string"
       ? '<span class="ours-tag" title="ours: ' + escapeHtml(formatParam(param, param.locked)) + '">ours <span class="mono">' + escapeHtml(compactParam(param, param.locked)) + "</span></span>"
       : "";
     row.innerHTML =
       '<div class="pg-dial-top"><button type="button" class="dial-name" id="name-' + escapeHtml(param.name) + '">' +
-      symbol + escapeHtml(param.label) + "</button>" + ours +
+      escapeHtml(param.label) + symbol + "</button>" + ours +
       '<output id="out-' + escapeHtml(param.name) + '" class="' + (off ? "pg-offlock" : "") + '">' +
       escapeHtml(compactParam(param, value)) + "</output></div>";
     let control;
@@ -1124,7 +1125,7 @@ function paintInitial() {
   } else if (state.preview) {
     paintSpine($("spine"), state.preview.stages.map(function (stage) {
       return { id: stage.id, name: stage.name, status: "" };
-    }), { heading: "Stages", selectedId: null, onSelect: onStage });
+    }), { heading: "The chain", selectedId: null, onSelect: onStage });
   }
   paintAxesNow();
   setFoot(null);
