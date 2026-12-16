@@ -26,6 +26,10 @@ export const LAMBDA_GALAXY = 189; // was 57.5 until atlas@locked-2026-11-16a (do
 export const LAMBDA_LIFE = -7.09;
 export const LAMBDA_LIFE_LOOSE = -53.9;
 export const LAMBDA_T0 = 36.7; // Gyr, t = 36.7 / sqrt(|x|) for x < 0
+// Dial limits made live in atlas@locked-2026-12-15a (docs/locks/LOCKED_DIAL_LIMITS_3.md).
+export const WEAK_SCALE_MAX = 5; // v / v_ours, Agrawal et al. 1998 sec. 3
+export const THETA_HOYLE = 0.19; // rad, Ubaldi 2010 sec. 3.2 (cos theta > 0.982)
+export const Q_COOLING = 0.05; // Q / Q_ours, Q ~ 1e-6 with Q_ours = 2.0e-5 (Tegmark & Rees 1998; TARW 2006)
 export const KB = 1.380649e-23;
 export const QE = 1.602176634e-19;
 
@@ -36,6 +40,9 @@ export const OURS = Object.freeze({
   strong: 0,
   arrow: 1,
   cosmological_constant: 1,
+  weak_scale: 1,
+  strong_cp_angle: 0,
+  fluctuation_amplitude: 1,
 });
 
 export const DIAL_DEFS = [
@@ -44,6 +51,9 @@ export const DIAL_DEFS = [
   { id: "strong", name: "Strong-force change", symbol: "s", units: "fractional change of the strong coupling (0 = ours)", range: [-0.2, 0.6], scale: "linear", default: 0, locked: false, sources: ["barnes2012", "adams2019"] },
   { id: "cosmological_constant", name: "Cosmological constant", symbol: "Λ", units: "rho_Lambda / rho_Lambda,ours (signed; negative = negative vacuum energy; UIs should use a symmetric-log axis)", range: [-1000, 1000], scale: "symlog", default: 1, locked: false, sources: ["weinberg1987", "msw1998", "planck2018", "barrow-tipler1986", "peacock2007"] },
   { id: "dimensions", name: "Number of space dimensions", symbol: "n", units: "count (one time dimension fixed in v0)", range: [1, 5], scale: "discrete", default: 3, locked: false, sources: ["tegmark1997", "barrow1983"] },
+  { id: "weak_scale", name: "Weak scale (Higgs vacuum value)", symbol: "v/v_ours", units: "ratio to our Higgs vacuum value (Yukawa couplings and strong scale held fixed)", range: [0.1, 10], scale: "log", default: 1, locked: false, sources: ["agrawal1998", "hogan2000"] },
+  { id: "strong_cp_angle", name: "Strong CP angle", symbol: "θ", units: "radians (ours is below 1e-10, taken as 0)", range: [0, 3.14159], scale: "linear", default: 0, locked: false, sources: ["ubaldi2010"] },
+  { id: "fluctuation_amplitude", name: "Early ripple size", symbol: "Q/Q_ours", units: "ratio to our primordial fluctuation amplitude Q = 2.0e-5", range: [0.01, 100], scale: "log", default: 1, locked: false, sources: ["tegmark-rees1998", "tarw2006", "planck2018"] },
   { id: "arrow", name: "Arrow of time and records", symbol: "arrow", units: "0 = reversible laws, equilibrium start; 1 = reversible laws, low-entropy start (ours); 2 = irreversible laws", range: [0, 2], scale: "discrete", default: 1, locked: false, sources: ["rovelli2020", "wolpert1992"] },
 ];
 export const dials = DIAL_DEFS;
@@ -98,6 +108,9 @@ export function normalizeDials(raw) {
   const s = r.strong ?? r.s ?? OURS.strong;
   const arrow = r.arrow ?? OURS.arrow;
   const L = r.cosmological_constant ?? r["cosmological-constant"] ?? r.lambda ?? r.Lambda ?? OURS.cosmological_constant;
+  const v = r.weak_scale ?? r["weak-scale"] ?? OURS.weak_scale;
+  const th = r.strong_cp_angle ?? r["strong-cp-angle"] ?? r.theta ?? OURS.strong_cp_angle;
+  const q = r.fluctuation_amplitude ?? r["fluctuation-amplitude"] ?? r.Q ?? OURS.fluctuation_amplitude;
   return {
     dimensions: Math.round(Number(n)),
     alpha: Number(a),
@@ -105,6 +118,9 @@ export function normalizeDials(raw) {
     strong: Number(s),
     arrow: Math.round(Number(arrow)),
     cosmological_constant: Number(L),
+    weak_scale: Number(v),
+    strong_cp_angle: Number(th),
+    fluctuation_amplitude: Number(q),
   };
 }
 
@@ -233,6 +249,7 @@ export function lambdaLifetimeGyr(x) {
 // ---- link tests (LOCKED §3) ----
 function linksOf(d) {
   const n = d.dimensions, a = d.alpha, b = d.beta, s = d.strong, arr = d.arrow, L = d.cosmological_constant;
+  const v = d.weak_scale ?? OURS.weak_scale, th = d.strong_cp_angle ?? OURS.strong_cp_angle, q = d.fluctuation_amplitude ?? OURS.fluctuation_amplitude;
   const box = hydrogenBox(a, b);
   const tab = table(a, s);
   const Ltab = tab.L;
@@ -296,6 +313,11 @@ function linksOf(d) {
       : xstar < K_ADAMS ? "FAIL below 10^(-8/3): the smallest hydrogen-burning star would outweigh the largest stable one."
         : "CONTESTED between 10^(-8/3) ~ 1/464 and 1/100.");
 
+  add("l.s07.q-cooling", "s07g.galaxies", "s07.stars", "IMPORTED", ["tegmark-rees1998", "tarw2006"],
+    q > Q_COOLING ? "PASS" : "FAIL",
+    q > Q_COOLING ? "PASS early ripples above about 1/20 of ours (Q > 1e-6): gas in galaxies cools within a Hubble time."
+      : "FAIL ripples below about 1/20 of ours: galaxies form late and thin, and their gas never cools into stars (Tegmark & Rees 1998).");
+
   add("l.s07g.lambda-galaxies", "s03.orbits-atoms-gravity", "s07g.galaxies", "DERIVED-UNDER-ASSUMPTION",
     ["weinberg1987", "msw1998", "planck2018", "derive.d10"],
     L < LAMBDA_GALAXY ? "PASS" : "FAIL",
@@ -321,6 +343,11 @@ function linksOf(d) {
     `Periodic table ends at L = ${Ltab} (Z_cr = ${tab.Z_cr}, Z_fis = ${tab.Z_fis}). ` +
       (Ltab >= 26 ? "PASS end >= 26 (iron)." : Ltab >= 8 ? "WEAK 8 <= end < 26 (C and O exist, heavier missing)." : "FAIL end < 8."));
 
+  add("l.s05.weak-scale-nuclei", "s04.stable-atoms", "s05.hydrogen-table", "IMPORTED", ["agrawal1998"],
+    v < WEAK_SCALE_MAX ? "PASS" : "FAIL",
+    v < WEAK_SCALE_MAX ? "PASS Higgs value below about 5x ours: nuclei beyond hydrogen are stable (Agrawal et al. 1998)."
+      : "FAIL Higgs value 5x ours or more: the neutron-proton gap outgrows nuclear binding and every nucleus falls apart.");
+
   add("l.s06.nuclei-still", "s05.hydrogen-table", "s06.chemistry", "IMPORTED", ["tegmark1998", "barnes2012", "adams2019"],
     b < 1 / 81 ? "PASS" : b > 81 ? "CONTESTED" : "FAIL",
     b < 1 / 81 ? "PASS beta^(1/4) < 1/3: nuclei sit still inside molecules."
@@ -345,6 +372,11 @@ function linksOf(d) {
     s > 0.06 ? "CONTESTED s > 0.06 (diproton may bind; edge +6% square well to +17% Yukawa, Adams 2019). Classic papers: fatal. MacDonald & Mullan 2009: hydrogen survives."
       : s < -0.04 ? "CONTESTED s < -0.04 (deuteron may unbind; edge -4% square well to -6% Yukawa, Adams 2019). Classic papers: no pp chain. Adams & Grohs 2017: stars still work."
         : "PASS: deuteron bound, diproton unbound.");
+
+  add("l.s08.theta-hoyle", "s07.stars", "s08.fusion-hoyle", "IMPORTED", ["ubaldi2010"],
+    th < THETA_HOYLE ? "PASS" : "FAIL",
+    th < THETA_HOYLE ? "PASS strong CP angle below 0.19 rad (11 degrees): the Hoyle resonance stays above the three-alpha threshold (Ubaldi 2010)."
+      : "FAIL angle 0.19 rad or more: the Hoyle resonance drops below threshold and stars make no carbon.");
 
   add("l.s09.planet-orbits", "s07.stars", "s09.planets", "IMPORTED", ["tegmark1997", "adams2019"],
     n === 3 ? "PASS" : "FAIL",
@@ -428,6 +460,9 @@ export function windowsAt(d) {
       lambda_galaxy: LAMBDA_GALAXY,
       lambda_lifetime: LAMBDA_LIFE,
       lambda_lifetime_loose: LAMBDA_LIFE_LOOSE,
+      weak_scale_max: WEAK_SCALE_MAX,
+      strong_cp_angle_max: THETA_HOYLE,
+      fluctuation_amplitude_min: Q_COOLING,
     },
   };
 }
@@ -539,7 +574,7 @@ export function symlogspace(lo, hi, n, include, linthresh = 1) {
 }
 
 function axisSamples(dialId, n, includeExtra) {
-  const def = DIAL_DEFS.find((x) => x.id === dialId || (dialId === "cosmological-constant" && x.id === "cosmological_constant"));
+  const def = DIAL_DEFS.find((x) => x.id === String(dialId).replace(/-/g, "_"));
   if (!def) throw new Error("unknown dial " + dialId);
   const id = def.id;
   if (def.scale === "discrete") {
@@ -590,7 +625,7 @@ function summarise(ev, featured) {
 }
 
 function isOursOthers(hold, xId, yId) {
-  const keys = ["dimensions", "alpha", "beta", "strong", "arrow", "cosmological_constant"];
+  const keys = ["dimensions", "alpha", "beta", "strong", "arrow", "cosmological_constant", "weak_scale", "strong_cp_angle", "fluctuation_amplitude"];
   for (const k of keys) {
     if (k === xId || k === yId) continue;
     if (hold[k] !== OURS[k]) return false;

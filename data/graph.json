@@ -2,15 +2,15 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "db3eea7a3e725d719727d70bf484d949520b0542",
+  "source_commit": "5397af7701a29ba54a1141618084a1718003b985",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
     "nodes": 27,
     "stages": 15,
     "dials": 12,
-    "edges": 25,
-    "gaps": 5
+    "edges": 28,
+    "gaps": 4
   },
   "nodes": [
     {
@@ -897,6 +897,35 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05.hydrogen-table__table-length.yaml"
     },
     {
+      "id": "l.s05.weak-scale-nuclei",
+      "source": "s04.stable-atoms",
+      "target": "s05.hydrogen-table",
+      "from": "s04.stable-atoms",
+      "to": "s05.hydrogen-table",
+      "from_name": "Non-relativistic, stable atoms",
+      "to_name": "Hydrogen and a periodic table with C and O",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "weak_scale < 5",
+      "assumptions": [
+        "Quarks get their masses from the Higgs, so the neutron-proton mass difference grows with v; above about 5 v_ours the neutron excess exceeds nuclear binding and no nucleus is stable (Agrawal, Barr, Donoghue and Seckel 1998, section 3).",
+        "The strong-force scale and the Yukawa couplings are held at ours.",
+        "A tighter deuteron-based cut (1.2 to 1.4 v_ours) is not used: the authors call it not airtight."
+      ],
+      "window": {
+        "dial": "weak-scale",
+        "hi": 5
+      },
+      "sources": [
+        "agrawal1998"
+      ],
+      "sources_count": 1,
+      "status": "active",
+      "notes": "No lower cut: the authors see no reason values below ours could not support life, though nucleosynthesis there is not reliably estimated.",
+      "path": "atlas/links/s04.stable-atoms__s05.hydrogen-table__weak-scale-nuclei.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05.hydrogen-table__weak-scale-nuclei.yaml"
+    },
+    {
       "id": "l.s06.nuclei-still",
       "source": "s05.hydrogen-table",
       "target": "s06.chemistry",
@@ -998,6 +1027,35 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s08.fusion-hoyle__pp-chain.yaml"
     },
     {
+      "id": "l.s08.theta-hoyle",
+      "source": "s07.stars",
+      "target": "s08.fusion-hoyle",
+      "from": "s07.stars",
+      "to": "s08.fusion-hoyle",
+      "from_name": "Stars",
+      "to_name": "Fusion chain and carbon/oxygen (Hoyle)",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "strong_cp_angle < 0.19",
+      "assumptions": [
+        "The triple-alpha resonance (Hoyle state) must lie above the three-alpha threshold, which Ubaldi finds needs cos(theta) > 0.982, i.e. theta below 11 degrees = 0.19 rad (section 3.2).",
+        "Other dials at ours; the nuclear force is modelled through a theta-dependent pion-nucleon coupling.",
+        "Tighter cuts (2 to 4.5 degrees) follow if a tenfold to thousandfold change in carbon and oxygen yields is fatal; that is a judgement, not used here."
+      ],
+      "window": {
+        "dial": "strong-cp-angle",
+        "hi": 0.19
+      },
+      "sources": [
+        "ubaldi2010"
+      ],
+      "sources_count": 1,
+      "status": "active",
+      "notes": "The deuteron and diproton barely move (10 percent binding change only near 130 degrees), so the carbon step sets the cut.",
+      "path": "atlas/links/s07.stars__s08.fusion-hoyle__theta-hoyle.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s08.fusion-hoyle__theta-hoyle.yaml"
+    },
+    {
       "id": "l.s09.planet-orbits",
       "source": "s07.stars",
       "target": "s09.planets",
@@ -1019,6 +1077,36 @@
       "notes": "Stable orbits around long-lived stars only for n = 3. PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits already FAILs and S9 is BLOCKED.",
       "path": "atlas/links/s07.stars__s09.planets__planet-orbits.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s09.planets__planet-orbits.yaml"
+    },
+    {
+      "id": "l.s07.q-cooling",
+      "source": "s07g.galaxies",
+      "target": "s07.stars",
+      "from": "s07g.galaxies",
+      "to": "s07.stars",
+      "from_name": "Galaxies (gravitationally bound structures)",
+      "to_name": "Stars",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "fluctuation_amplitude > 0.05",
+      "assumptions": [
+        "Q_ours = 2.0e-5 (Tegmark, Aguirre, Rees and Wilczek 2006, Table 1), so the published cut Q of about 1e-6 is 0.05 in dial units.",
+        "Gas in a halo must cool within a Hubble time to form stars (Tegmark and Rees 1998, section 3, eq. 11; TARW 2006 Table 4 row \"cooling within a Hubble time\").",
+        "alpha, beta, the dark-matter density per photon and the baryon density per photon are held at ours; the cut moves with them (TARW give it as a combination Q^3 xi_b^2 / xi^2)."
+      ],
+      "window": {
+        "dial": "fluctuation-amplitude",
+        "lo": 0.05
+      },
+      "sources": [
+        "tegmark-rees1998",
+        "tarw2006"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Order-of-magnitude cut from the two papers; they also give weaker cuts (Q above about 1e-8 for line cooling to work at all). Takes up the cooling cut the Physicist named as a candidate in links batch 1 (l.s07.gas-cooling, PR 10).",
+      "path": "atlas/links/s07g.galaxies__s07.stars__q-cooling.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07g.galaxies__s07.stars__q-cooling.yaml"
     },
     {
       "id": "l.s11.lambda-lifetime",
@@ -1134,16 +1222,6 @@
       "to": "s07g.galaxies",
       "from_name": "Ordered chemistry (molecules, water)",
       "to_name": "Galaxies (gravitationally bound structures)",
-      "label": "no link recorded",
-      "kind": "gap"
-    },
-    {
-      "source": "s07g.galaxies",
-      "target": "s07.stars",
-      "from": "s07g.galaxies",
-      "to": "s07.stars",
-      "from_name": "Galaxies (gravitationally bound structures)",
-      "to_name": "Stars",
       "label": "no link recorded",
       "kind": "gap"
     },

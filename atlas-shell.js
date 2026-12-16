@@ -637,7 +637,7 @@ function initLegend() {
 }
 
 function stripById(strips, paramName) {
-  const id = paramName === "cosmological-constant" ? "cosmological_constant" : paramName;
+  const id = String(paramName).replace(/-/g, "_");
   return (strips || []).find((strip) => strip.id === id) || null;
 }
 

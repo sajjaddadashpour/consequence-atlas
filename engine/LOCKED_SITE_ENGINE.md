@@ -60,7 +60,7 @@ Tolerance for a numeric compare: relative `1e-9` when both sides are nonzero; ab
 
 ## 3. `evaluate(dials)` (stage graph = repo, not the v0 page alone)
 
-Dials in: `{ dimensions|n, alpha, beta, strong|s, arrow, cosmological_constant|cosmological-constant }`. Missing dials default to ours.
+Dials in: `{ dimensions|n, alpha, beta, strong|s, arrow, cosmological_constant|cosmological-constant }`. Since atlas@locked-2026-12-15a also `weak_scale|weak-scale`, `strong_cp_angle|strong-cp-angle` and `fluctuation_amplitude|fluctuation-amplitude` (docs/locks/LOCKED_DIAL_LIMITS_3.md). Missing dials default to ours.
 
 Stages, ids, names, `requires`, and link ids, labels, and source ids: exactly `atlas/stages/*.yaml` and `atlas/links/*.yaml`. Stage order is the yaml `order` field (s00=0 … s07g=7, s07=8, … s13=14).
 
@@ -90,6 +90,9 @@ Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS 
 | l.s10.landauer | always | | | | |
 | l.s10.past-traces | arrow≥1 | | | arrow=0 | |
 | l.s10.toy-arrow | arrow≥1 | | | arrow=0 | |
+| l.s07.q-cooling (2026-12-15a) | fluctuation_amplitude>0.05 | | | ≤0.05 | |
+| l.s05.weak-scale-nuclei (2026-12-15a) | weak_scale<5 | | | ≥5 | |
+| l.s08.theta-hoyle (2026-12-15a) | strong_cp_angle<0.19 | | | ≥0.19 | |
 | l.s11.life, l.s12.minds, l.s13.carers | | | | | OPEN |
 
 Hydrogen 1-σ box (evaluate, not D9 table): four corners with the yaml/page rounded errors `dQ=0.294`, `dE=0.157`, and `r=alpha/A0_DIAL`; `lo=min`, `hi=max` of `Q+E*r`; compare to `m_e=beta*938.272`. (D9 reported critical alphas stay on the derive.py hypot + A0_DERIVE path.)
