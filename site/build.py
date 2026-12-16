@@ -772,7 +772,7 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     (out / "graph.html").write_text(render_html(graph_page, index), encoding="utf-8")
     fullmap_page = (SITE_DIR / "templates" / "fullmap.html").read_text(encoding="utf-8")
     (out / "fullmap.html").write_text(render_html(fullmap_page, index), encoding="utf-8")
-    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css"):
+    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css", "cards.css"):
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     (out / "marks.js").write_text(marks_js(), encoding="utf-8")

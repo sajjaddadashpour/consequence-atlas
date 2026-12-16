@@ -1,0 +1,94 @@
+/* TOE Atlas "All cards" page (registry.html) only. The shared look is in site.css.
+   Blue = things to tap, red = a finding you have opened, grey = not written yet. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cards-page h1 { max-width: 24ch; }
+
+/* the small number row */
+.nums { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 2rem; padding: 0; margin: 1.2rem 0 0; color: var(--mute); font-size: .95rem; }
+.nums li { display: flex; align-items: baseline; gap: .35rem; flex-wrap: wrap; }
+.nums strong { color: var(--ink); font-size: 1.35rem; font-weight: 800; }
+.nums small { flex-basis: 100%; font-size: .8rem; }
+
+/* search and filters */
+.finder { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .75rem; align-items: end; margin: 1.6rem 0 0; }
+.finder label { display: grid; gap: .25rem; }
+.finder label > span { font-size: .8rem; font-weight: 700; color: var(--mute); }
+.finder input, .finder select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--rule); border-radius: 6px; padding: .5rem .65rem; max-width: 100%; }
+.finder input:focus, .finder select:focus { border-color: var(--blue); outline: none; }
+.finder .search input { width: 100%; font-size: 1.1rem; padding: .7rem .9rem; border-color: var(--ink); }
+.finder select { min-width: 10rem; }
+.more-filters { grid-column: 1 / -1; margin: 0; }
+.more-filters summary { font-size: .95rem; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; margin-top: .6rem; }
+.more-grid select { width: 100%; }
+@media (max-width: 720px) {
+  .finder { grid-template-columns: 1fr 1fr; }
+  .finder .search { grid-column: 1 / -1; }
+  .finder select { min-width: 0; width: 100%; }
+}
+
+/* the list */
+.list-status { color: var(--mute); font-size: .9rem; margin: 1.2rem 0 .4rem; }
+.results { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.item { border-bottom: 1px solid var(--rule); }
+.item.empty { padding: 1rem 0; color: var(--mute); }
+.row { all: unset; box-sizing: border-box; display: grid; gap: .3rem; width: 100%; padding: .85rem 2rem .85rem 0; cursor: pointer; position: relative; }
+.row::after { content: "+"; position: absolute; right: .3rem; top: .7rem; color: var(--blue); font-weight: 800; font-size: 1.3rem; line-height: 1; }
+.row[aria-expanded="true"]::after { content: "\2212"; }
+.row:hover .row-sum { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; }
+.row:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+.row-sum { font-size: 1.05rem; font-weight: 600; line-height: 1.35; max-width: 75ch; }
+.row-none { font-size: .82rem; color: var(--mute); border-left: 3px dashed var(--grey); padding-left: .5rem; }
+.row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; font-size: .85rem; color: var(--mute); }
+.row-meta .pill { font-size: .85rem; color: var(--ink); }
+.row-name { font-style: italic; }
+
+/* an opened card */
+.item.open { border-left: 4px solid var(--red); padding-left: 1rem; margin-left: -1.25rem; }
+@media (max-width: 720px) { .item.open { margin-left: 0; padding-left: .75rem; } }
+.card-open { padding: 0 0 1.4rem; max-width: 72ch; }
+.sure { background: var(--panel); border-radius: 8px; padding: .8rem 1rem; }
+.sure .pill { font-size: .95rem; }
+.sure p { margin: .35rem 0 0; font-size: .95rem; }
+.plain { margin: 1rem 0 0; }
+.plain dt { font-weight: 800; margin-top: .9rem; }
+.plain dd { margin: .15rem 0 0; font-size: 1.02rem; }
+.credit, .plain-missing { color: var(--mute); font-size: .85rem; margin: 1rem 0 0; }
+.plain-missing { border-left: 3px dashed var(--grey); padding-left: .6rem; }
+.prototype-check { border-left: 3px solid var(--amber); padding-left: .6rem; font-size: .9rem; margin: .8rem 0 0; }
+.related { font-size: .9rem; margin-top: 1rem; }
+.related p { margin: .3rem 0 0; }
+
+/* the small print under a card */
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .9rem; margin: 1.2rem 0 0; padding-top: .8rem; border-top: 1px solid var(--rule); font-size: .82rem; color: var(--mute); }
+.facts dt { font-weight: 600; margin: 0; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.badge-legacy { font-size: .75rem; border: 1px solid var(--rule); border-radius: 10px; padding: 0 .45rem; }
+.tech { font-size: .82rem; margin-top: .8rem; }
+.tech summary { font-size: .85rem; }
+.tech h4 { margin: .9rem 0 .2rem; font-size: .85rem; }
+.kv { border-collapse: collapse; width: 100%; margin-top: .5rem; }
+.kv th, .kv td { text-align: left; vertical-align: top; padding: .25rem .6rem .25rem 0; border-bottom: 1px solid var(--rule); }
+.kv th { font-weight: 600; color: var(--mute); white-space: nowrap; width: 1%; }
+.kv td { overflow-wrap: anywhere; }
+.notes { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.assumptions { margin: 0; padding-left: 1.2rem; }
+.more-row { margin: 1rem 0 0; }
+.more-row button { font: inherit; cursor: pointer; }
+
+/* folded sections lower down */
+.fold { margin-top: 2.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.fold > summary { font-size: 1.15rem; }
+.fold .sub { color: var(--mute); max-width: 68ch; }
+.counts { margin-top: .6rem; }
+.pill-label { font-size: .8rem; font-weight: 700; color: var(--mute); margin: .9rem 0 .2rem; }
+.pills { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: 0; margin: 0; }
+.label-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.label-grid h3 { font-size: 1.05rem; margin: 0; }
+.meanings dt { margin-top: .75rem; }
+.meanings dd { font-size: .9rem; color: var(--mute); }
+.caveat { border-left: 3px solid var(--grey); padding-left: .8rem; font-size: .9rem; max-width: 72ch; }
+.fold .actions { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+.nested summary { font-size: .95rem; }
+.fold pre { background: var(--panel); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: .85rem; }
+.meta { color: var(--mute); font-size: .82rem; margin-top: 2.5rem; max-width: 72ch; }

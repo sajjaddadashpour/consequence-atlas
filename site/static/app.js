@@ -1,4 +1,6 @@
-/* TOE Consequences Atlas browse UI. No framework. */
+/* TOE Consequences Atlas, "All cards" page (registry.html). Find any card and read it in plain English.
+   No framework. A row shows the plain summary first, then the name and the confidence mark; tapping it
+   opens the full plain-English block in place, with the stored record smaller below. */
 (function () {
   "use strict";
 
@@ -9,23 +11,26 @@
     "INERT-BY-CONSTRUCTION", "DERIVED", "DERIVED-UNDER-ASSUMPTION",
     "IMPORTED", "ASSUMED", "CONTESTED"
   ];
+  const PAGE = 40;
+  const TYPE_ORDER = ["link", "crosslink", "card"];
 
   const state = {
     index: null,
     items: [],
     selected: null,
+    shown: PAGE,
   };
 
   const $ = (id) => document.getElementById(id);
 
-  function pillClass(label) {
-    return "pill pill-" + String(label || "").toLowerCase();
-  }
-
   // Confidence mark (line + plain words + label code) from marks.js, which site/build.py writes.
   function mark(label, opts) {
     if (window.AtlasMarks) return window.AtlasMarks.html(label, opts);
-    return mark(label);
+    return '<span class="pill"><span class="mark-code">' + escapeHtml(label || "") + "</span></span>";
+  }
+
+  function markWords(label) {
+    return window.AtlasMarks ? window.AtlasMarks.words(label) : String(label || "");
   }
 
   function fmtNum(value) {
@@ -47,8 +52,13 @@
       .replace(/"/g, "&quot;");
   }
 
-  function shortId(id) {
-    return String(id || "");
+  function safeUrl(u) {
+    return /^https:\/\/github\.com\//.test(u || "") ? u : "#";
+  }
+
+  function cap(text) {
+    text = String(text || "");
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
   }
 
   function topicOf(item) {
@@ -56,10 +66,21 @@
     return item.factor || item.family || "";
   }
 
-  function titleOf(item) {
-    if (item.type === "link") return (item.from_name || item.from) + " → " + (item.to_name || item.to);
-    if (item.type === "crosslink") return item.topic || item.id;
+  // The name of a record in words: the display name, the two stages of a link, or the two fields of a cross-field link.
+  function nameOf(item) {
+    if (item.display_name) return item.display_name;
+    if (item.type === "link") return "From " + (item.from_name || item.from) + " to " + (item.to_name || item.to);
+    if (item.type === "crosslink") {
+      if (item.a_field && item.b_field) return item.a_field === item.b_field ? cap(item.a_field) : cap(item.a_field) + " and " + item.b_field;
+      return topicOf(item) || item.id;
+    }
     return item.id;
+  }
+
+  function kindWords(item) {
+    if (item.type === "crosslink") return "Cross-field link";
+    if (item.type === "link") return "Step of the chain";
+    return item.kind === "dead-end" ? "Abandoned experiment" : "Experiment card";
   }
 
   function recordView(item) {
@@ -107,7 +128,7 @@
     if (topic) params.set("topic", topic);
     if (stage) params.set("stage", stage);
     if (engine) params.set("engine", engine);
-    if (sort && sort !== "id") params.set("sort", sort);
+    if (sort && sort !== "plain") params.set("sort", sort);
     return params;
   }
 
@@ -115,12 +136,14 @@
     $("q").value = params.get("q") || "";
     $("kind").value = params.get("kind") || "";
     $("label").value = params.get("label") || "";
-    if (params.get("topic")) $("topic").value = params.get("topic");
+    $("topic").value = params.get("topic") || "";
     if ($("stage")) $("stage").value = params.get("stage") || "";
     if ($("engine")) $("engine").value = params.get("engine") || "";
     if ($("plain")) $("plain").value = params.get("plain") || "";
-    $("sort").value = params.get("sort") || "id";
-    syncLabelChips();
+    $("sort").value = params.get("sort") || "plain";
+    // Open "More filters" when one of the filters inside it is set, so a shared address shows why the list is short.
+    const more = document.querySelector(".more-filters");
+    if (more && ["topic", "stage", "engine", "plain"].some(function (k) { return params.get(k); })) more.open = true;
   }
 
   function matches(item, q, kind, label, topic, stage, engine, plain) {
@@ -138,18 +161,20 @@
       if (item.engine !== engine) return false;
     }
     if (!q) return true;
-    const hay = [
-      item.id, item.label, item.kind, item.path, item.notes,
-      item.author, item.engine, item.family, item.factor, item.measure,
-      item.from, item.to, item.from_name, item.to_name, item.condition,
-      item.a_field, item.b_field, item.a_pattern, item.b_pattern, item.connection,
-      item.support, item.claim, item.breaks_if, item.proposed_by,
-      item.status, item.dead_end_reason, (item.sources || []).join(" "),
-      (item.assumptions || []).join(" "), (item.parents || []).join(" "),
-      (item.model_refs || []).join(" "),
-      item.summary, item.display_name, plainText(item),
-    ].join(" ").toLowerCase();
-    return hay.includes(q);
+    if (!item._hay) {
+      item._hay = [
+        item.id, item.label, markWords(item.label), item.kind, kindWords(item), item.path, item.notes,
+        item.author, item.engine, item.family, item.factor, item.measure,
+        item.from, item.to, item.from_name, item.to_name, item.condition,
+        item.a_field, item.b_field, item.a_pattern, item.b_pattern, item.connection,
+        item.support, item.claim, item.breaks_if, item.proposed_by,
+        item.status, item.dead_end_reason, (item.sources || []).join(" "),
+        (item.assumptions || []).join(" "), (item.parents || []).join(" "),
+        (item.model_refs || []).join(" "),
+        item.summary, item.display_name, nameOf(item), plainText(item),
+      ].join(" ").toLowerCase();
+    }
+    return item._hay.includes(q);
   }
 
   function plainText(item) {
@@ -172,14 +197,23 @@
         const za = Math.abs((a.result && a.result.z) || 0);
         const zb = Math.abs((b.result && b.result.z) || 0);
         if (za !== zb) return zb - za;
+      } else if (sort === "plain") {
+        // Default: cards with a plain-English text first, the steps of the chain before the rest.
+        const pa = a.plain ? 0 : 1, pb = b.plain ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        const ta = TYPE_ORDER.indexOf(a.type), tb = TYPE_ORDER.indexOf(b.type);
+        if (ta !== tb) return ta - tb;
       }
       return String(a.id).localeCompare(String(b.id));
     });
     return copy;
   }
 
-  function renderList() {
-    if (!state.index) return;
+  function isSelected(item) {
+    return !!state.selected && state.selected.id === item.id && state.selected.type === item.type;
+  }
+
+  function currentFiltered() {
     const q = $("q").value.trim().toLowerCase();
     const kind = $("kind").value;
     const label = $("label").value;
@@ -187,45 +221,75 @@
     const stage = $("stage") ? $("stage").value : "";
     const engine = $("engine") ? $("engine").value : "";
     const plain = $("plain") ? $("plain").value : "";
-    const sort = $("sort").value;
-    const filtered = sortItems(
+    return sortItems(
       state.items.filter(function (item) { return matches(item, q, kind, label, topic, stage, engine, plain); }),
-      sort
+      $("sort").value
     );
-    const status = $("status");
-    const withPlain = state.items.filter(function (item) { return item.plain; }).length;
-    status.textContent = filtered.length + " of " + state.items.length + " records. " +
-      withPlain + " have a plain-English summary so far; the rest show only their technical record.";
+  }
+
+  function rowHtml(item) {
+    const name = nameOf(item);
+    const lead = item.summary
+      ? '<span class="row-sum">' + escapeHtml(item.summary) + "</span>"
+      : '<span class="row-sum">' + escapeHtml(name) + '</span><span class="row-none">Plain-English summary not written yet</span>';
+    return lead +
+      '<span class="row-meta">' + mark(item.label) +
+      '<span class="row-kind">' + escapeHtml(kindWords(item)) + (item.legacy ? " · legacy" : "") + "</span>" +
+      (item.summary ? '<span class="row-name">' + escapeHtml(name) + "</span>" : "") +
+      "</span>";
+  }
+
+  function renderList() {
+    if (!state.index) return;
+    const filtered = currentFiltered();
+    const total = state.items.length;
+    if (state.selected) {
+      const at = filtered.findIndex(isSelected);
+      if (at >= state.shown) state.shown = Math.ceil((at + 1) / PAGE) * PAGE;
+    }
+    const visible = filtered.slice(0, state.shown);
+    $("status").textContent = filtered.length === total
+      ? total.toLocaleString("en") + " cards. Tap one to read it."
+      : filtered.length.toLocaleString("en") + " of " + total.toLocaleString("en") + " cards match.";
+
     const frag = document.createDocumentFragment();
-    filtered.forEach(function (item) {
+    visible.forEach(function (item) {
       const li = document.createElement("li");
+      li.className = "item";
+      const open = isSelected(item);
+      if (open) li.classList.add("open");
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "row";
       btn.dataset.type = item.type;
       btn.dataset.id = item.id;
-      if (state.selected && state.selected.id === item.id && state.selected.type === item.type) {
-        btn.setAttribute("aria-current", "true");
-      }
-      const rowTitle = item.summary || item.display_name || topicOf(item) || titleOf(item);
-      btn.innerHTML =
-        mark(item.label) +
-        '<span class="rowtext"><span class="summary' + (item.summary ? "" : " summary-none") + '">' + escapeHtml(rowTitle) + "</span>" +
-        (item.summary ? "" : '<span class="nosummary">Plain-English summary not written yet</span>') +
-        '<span class="id">' + escapeHtml(shortId(item.id)) + "</span></span>" +
-        '<span class="kind">' + escapeHtml(item.kind) + (item.legacy ? " · legacy" : "") + "</span>";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) btn.setAttribute("aria-current", "true");
+      btn.innerHTML = rowHtml(item);
       btn.addEventListener("click", function () {
-        writeHash(recordView(item), item.id, filterParams());
+        if (isSelected(item)) writeHash("browse", null, filterParams());
+        else writeHash(recordView(item), item.id, filterParams());
       });
       li.appendChild(btn);
+      if (open) {
+        const block = document.createElement("div");
+        block.className = "card-open";
+        block.id = "detail";
+        block.innerHTML = renderRecord(item);
+        li.appendChild(block);
+      }
       frag.appendChild(li);
     });
     const results = $("results");
     results.innerHTML = "";
     results.appendChild(frag);
     if (!filtered.length) {
-      results.innerHTML = '<li class="row" style="cursor:default">No records match these filters.</li>';
+      results.innerHTML = '<li class="item empty">No cards match. Try fewer words, or clear a filter.</li>';
     }
+    const more = $("more");
+    const left = filtered.length - visible.length;
+    more.hidden = left <= 0;
+    more.textContent = "Show " + Math.min(PAGE, left) + " more (" + left.toLocaleString("en") + " left)";
   }
 
   function row(label, valueHtml) {
@@ -238,10 +302,6 @@
     if (Array.isArray(value)) return row(label, escapeHtml(value.join(", ")));
     if (typeof value === "object") return row(label, "<code>" + escapeHtml(JSON.stringify(value)) + "</code>");
     return row(label, escapeHtml(String(value)));
-  }
-
-  function sourcesRow(item) {
-    return textRow("Sources", item.sources_display || item.sources);
   }
 
   function linkToItem(type, id) {
@@ -269,25 +329,17 @@
       ". The label on this card is " + escapeHtml(item.label) + ", the value stored in the card file.</p>";
   }
 
+  // Full stored fields, folded under "Every stored field". Kept close to the files.
   function renderCard(item) {
     const result = item.result || {};
     const lock = item.lock || {};
     const novelty = item.novelty || {};
     const parents = (item.parents || []).map(function (id) { return linkToItem("card", id); }).join(", ");
-    const github = '<a href="' + escapeHtml(item.github) + '" rel="noopener">Open ' + escapeHtml(item.path) + " on GitHub</a>";
-    const legacy = item.legacy
-      ? '<span class="badge-legacy">legacy, unverified</span>'
-      : "";
     return (
-      "<h3>" + escapeHtml(item.id) + legacy + "</h3>" +
-      '<p class="lead"><span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span> · " +
-      escapeHtml(item.kind) + (item.family ? " · " + escapeHtml(item.family) : "") + "</p>" +
-      '<p class="quiet">Label stored in the card file.</p>' +
-      prototypeCallout(item) +
       '<table class="kv"><tbody>' +
-      row("Source path", "<code>" + escapeHtml(item.path) + "</code><br>" + github) +
       textRow("Author", item.author) +
       textRow("Engine", item.engine + (item.engine_version ? " " + item.engine_version : "")) +
+      textRow("Family", item.family) +
       textRow("Changed factor", item.factor) +
       textRow("Measure", item.measure + (item.direction ? " · " + item.direction : "")) +
       textRow("Sizes", item.sizes) +
@@ -326,20 +378,15 @@
   }
 
   function renderLink(item) {
-    const github = '<a href="' + escapeHtml(item.github) + '" rel="noopener">Open ' + escapeHtml(item.path) + " on GitHub</a>";
     const assumptions = (item.assumptions || []).map(function (line) {
       return "<li>" + escapeHtml(line) + "</li>";
     }).join("");
     return (
-      "<h3>" + escapeHtml(item.id) + "</h3>" +
-      '<p class="lead"><span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span> · atlas link</p>" +
       '<table class="kv"><tbody>' +
-      row("Source path", "<code>" + escapeHtml(item.path) + "</code><br>" + github) +
       row("From", escapeHtml(item.from_name || item.from) + " (<code>" + escapeHtml(item.from) + "</code>)") +
       row("To", escapeHtml(item.to_name || item.to) + " (<code>" + escapeHtml(item.to) + "</code>)") +
       textRow("Condition", item.condition) +
       textRow("Status", item.status) +
-      sourcesRow(item) +
       textRow("Window", item.window) +
       "</tbody></table>" +
       (assumptions ? '<h4>Assumptions</h4><ul class="assumptions">' + assumptions + "</ul>" : "") +
@@ -348,13 +395,9 @@
   }
 
   function renderCrosslink(item) {
-    const github = '<a href="' + escapeHtml(item.github) + '" rel="noopener">Open ' + escapeHtml(item.path) + " on GitHub</a>";
     return (
-      "<h3>" + escapeHtml(item.id) + "</h3>" +
-      '<p class="lead"><span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span> · cross-field link</p>" +
-      '<p class="quiet">Label stored in the crosslink file. This is not a stage-to-stage atlas link.</p>' +
+      '<p class="sub">Label stored in the crosslink file. This is not a stage-to-stage atlas link.</p>' +
       '<table class="kv"><tbody>' +
-      row("Source path", "<code>" + escapeHtml(item.path) + "</code><br>" + github) +
       textRow("From field", item.a_field) +
       textRow("From pattern", item.a_pattern) +
       textRow("To field", item.b_field) +
@@ -366,7 +409,6 @@
       textRow("Breaks if", item.breaks_if) +
       textRow("Evidence rung", item.evidence_rung) +
       textRow("Status", item.status) +
-      sourcesRow(item) +
       textRow("Proposed by", item.proposed_by) +
       textRow("Model exists", item.model_exists === true ? "yes" : item.model_exists === false ? "no" : "") +
       textRow("Model refs", item.model_refs) +
@@ -377,98 +419,98 @@
 
   const PLAIN_SECTIONS = [
     ["says", "What it says"],
-    ["evidence", "How it was tested, or what the evidence is"],
+    ["evidence", "How we know"],
     ["result", "What came out"],
     ["would_change_mind", "What would change our mind"],
-    ["why_matters", "Why it matters to the whole picture"],
+    ["why_matters", "Why it matters"],
   ];
-
-  function kindText(item) {
-    if (item.type === "crosslink") return "Cross-field link" + (item.a_field && item.b_field ? ": " + item.a_field + " and " + item.b_field : "");
-    if (item.type === "link") return "Link between two stages of the atlas";
-    return item.kind === "dead-end" ? "Experiment card (dead-end), toy simulation" : "Experiment card, toy simulation";
-  }
-
-  function recordTitle(item) {
-    if (item.summary) return item.summary;
-    if (item.display_name) return item.display_name;
-    if (item.type === "link") return (item.from_name || item.from) + " \u2192 " + (item.to_name || item.to);
-    if (item.type === "crosslink") return "Cross-field link: " + topicOf(item);
-    return item.id;
-  }
 
   function anyLink(id) {
     const hit = state.items.find(function (item) { return item.id === id; });
     return hit ? linkToItem(hit.type, id) : "<code>" + escapeHtml(id) + "</code>";
   }
 
-  function humanTop(item) {
-    const sentences = (item.status_sentences || []).map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
-    let body;
-    if (item.plain) {
-      body = PLAIN_SECTIONS.map(function (pair) {
-        const text = item.plain[pair[0]];
-        return text ? "<h4>" + escapeHtml(pair[1]) + "</h4><p>" + escapeHtml(text) + "</p>" : "";
-      }).join("") +
-        '<p class="plain-note">Written in plain words from this record and its cited sources' +
-        (item.plain.written_by ? " by " + escapeHtml(item.plain.written_by) : "") +
-        ". If this text and the technical record below ever disagree, the technical record is right.</p>";
-    } else {
-      body = '<p class="plain-missing">There is no plain-English summary for this record yet, so only its technical record is shown below. ' +
-        "We are writing these, a few at a time.</p>";
+  // Who wrote the plain text. A first draft for a field owner to check says so, as on the front page.
+  function creditLine(plain) {
+    const wb = plain.written_by || "";
+    const tail = " If this text and the stored record ever disagree, the record is right.";
+    if (/field owner to check/.test(wb)) {
+      const flag = wb.match(/;\s*((?:thin source|check closely)[^)]*)\)/);
+      const who = /^Claude/.test(wb) ? "Claude" : wb.replace(/\s*\(.*$/, "");
+      return '<p class="credit">First draft by ' + escapeHtml(who) + "; a field expert has not checked it yet" +
+        (flag ? " (" + escapeHtml(flag[1]) + ")" : "") + "." + tail + "</p>";
     }
-    return '<div class="human">' +
-      '<p class="human-kind"><span class="' + pillClass(item.label) + '">' + escapeHtml(item.label) + "</span> " + escapeHtml(kindText(item)) + "</p>" +
-      '<h3 class="plain-title">' + escapeHtml(recordTitle(item)) + "</h3>" +
-      '<div class="status-box status-' + escapeHtml(String(item.label || "").toLowerCase()) +
-        (window.AtlasMarks ? " mark-" + window.AtlasMarks.style(item.label) : "") + '">' + sentences + "</div>" +
-      body + "</div>";
+    return '<p class="credit">' + (wb ? "Written in plain words by " + escapeHtml(wb) + "." : "Written in plain words from this record and its sources.") + tail + "</p>";
+  }
+
+  function plainBlock(item) {
+    if (!item.plain) {
+      return '<p class="plain-missing">The plain-English text for this card is not written yet. Its stored record is below.</p>';
+    }
+    const rows = PLAIN_SECTIONS.map(function (pair) {
+      const text = item.plain[pair[0]];
+      return text ? "<dt>" + escapeHtml(pair[1]) + "</dt><dd>" + escapeHtml(text) + "</dd>" : "";
+    }).join("");
+    return '<dl class="plain">' + rows + "</dl>" + creditLine(item.plain);
   }
 
   function relatedBlock(item) {
     const bits = [];
     if (item.rival_set) bits.push("<p><strong>Open question it belongs to:</strong> " + anyLink(item.rival_set) + (item.rival_role ? " (role: " + escapeHtml(item.rival_role) + (item.relation ? ", " + escapeHtml(item.relation) : "") + ")" : "") + "</p>");
-    if (item.related && item.related.length) bits.push("<p><strong>Linked records:</strong> " + item.related.map(anyLink).join(", ") + "</p>");
-    return bits.join("");
+    if (item.related && item.related.length) bits.push("<p><strong>Linked cards:</strong> " + item.related.map(anyLink).join(", ") + "</p>");
+    return bits.length ? '<div class="related">' + bits.join("") + "</div>" : "";
+  }
+
+  // The small print: stored id, label code, kind, sources and the file on GitHub.
+  function factsBlock(item) {
+    const sources = item.sources_display || item.sources || [];
+    return '<dl class="facts">' +
+      "<dt>Stored id</dt><dd><code>" + escapeHtml(item.id) + "</code></dd>" +
+      "<dt>Label in the file</dt><dd><code>" + escapeHtml(item.label || "") + "</code>" +
+        (item.legacy ? ' <span class="badge-legacy">legacy, unverified</span>' : "") + "</dd>" +
+      "<dt>Kind</dt><dd>" + escapeHtml(kindWords(item)) + " (<code>" + escapeHtml(item.kind || "") + "</code>)</dd>" +
+      (sources.length ? "<dt>Sources</dt><dd>" + escapeHtml(sources.join(", ")) + "</dd>" : "") +
+      '<dt>File</dt><dd><a href="' + escapeHtml(safeUrl(item.github)) + '" target="_blank" rel="noopener">' + escapeHtml(item.path || "") + " on GitHub</a></dd>" +
+      "</dl>";
   }
 
   function renderRecord(item) {
+    const sentences = (item.status_sentences || []).map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
     const tech = item.type === "link" ? renderLink(item) : item.type === "crosslink" ? renderCrosslink(item) : renderCard(item);
-    return humanTop(item) +
-      '<details class="tech"' + (item.plain ? "" : " open") + "><summary>Technical record: id, fields, sources, links, notes</summary>" +
-      tech + relatedBlock(item) + "</details>";
-  }
-
-  function showDetail(item) {
-    const el = $("detail");
-    state.selected = item;
-    el.hidden = false;
-    if (!item) {
-      el.innerHTML = '<p class="quiet">Select a card, link or cross-field record to read its fields, label and source path.</p>';
-      return;
-    }
-    el.innerHTML = renderRecord(item);
-    el.scrollTop = 0;
-    if (window.matchMedia("(max-width: 900px)").matches) {
-      el.scrollIntoView({ block: "start" });
-    }
+    return '<div class="sure">' + mark(item.label) + sentences + "</div>" +
+      prototypeCallout(item) +
+      plainBlock(item) +
+      relatedBlock(item) +
+      factsBlock(item) +
+      '<details class="tech"' + (item.plain ? "" : " open") + "><summary>Every stored field</summary>" +
+      tech +
+      "</details>";
   }
 
   function findItem(type, id) {
     return state.items.find(function (item) { return item.type === type && item.id === id; }) || null;
   }
 
-  function onRoute() {
+  function openFold(id) {
+    const el = $(id);
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ block: "start" });
+  }
+
+  function onRoute(fromClick) {
     const route = parseHash();
+    applyParams(route.params);
     if (route.view === "card" || route.view === "link" || route.view === "crosslink") {
-      applyParams(route.params);
+      state.selected = findItem(route.view, route.id);
       renderList();
-      showDetail(findItem(route.view, route.id));
       const current = document.querySelector('.row[aria-current="true"]');
-      if (current) current.scrollIntoView({ block: "nearest" });
+      if (current) current.scrollIntoView({ block: fromClick ? "nearest" : "start" });
+      if (!state.selected) $("status").textContent = "No card has the id " + route.id + ". " + $("status").textContent;
     } else {
-      applyParams(route.params);
+      state.selected = null;
       renderList();
+      if (route.view === "labels" || route.view === "contribute") openFold(route.view);
     }
   }
 
@@ -484,7 +526,8 @@
       if (labelSel.querySelector('option[value="' + label + '"]')) return;
       const opt = document.createElement("option");
       opt.value = label;
-      opt.textContent = label;
+      const words = markWords(label);
+      opt.textContent = words && words !== label ? words + " (" + label + ")" : label;
       labelSel.appendChild(opt);
     });
     const topicSel = $("topic");
@@ -516,55 +559,26 @@
         engineSel.appendChild(opt);
       });
     }
-    const colors = $("label-colors");
-    if (colors && !colors.childElementCount) {
-      const all = document.createElement("button");
-      all.type = "button";
-      all.dataset.label = "";
-      all.innerHTML = '<span class="pill">All labels</span>';
-      all.addEventListener("click", function () {
-        $("label").value = "";
-        $("label").dispatchEvent(new Event("change"));
-      });
-      colors.appendChild(all);
-      Array.from(labels).sort(function (a, b) {
-        return LABEL_ORDER.indexOf(a) - LABEL_ORDER.indexOf(b);
-      }).forEach(function (label) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.label = label;
-        button.innerHTML = mark(label);
-        button.addEventListener("click", function () {
-          $("label").value = label;
-          $("label").dispatchEvent(new Event("change"));
-        });
-        colors.appendChild(button);
-      });
-    }
-  }
-
-  function syncLabelChips() {
-    const colors = $("label-colors");
-    if (!colors || !$("label")) return;
-    const current = $("label").value || "";
-    colors.querySelectorAll("button").forEach(function (button) {
-      button.setAttribute("aria-pressed", (button.dataset.label || "") === current ? "true" : "false");
-    });
   }
 
   function bindFilters() {
+    $("filters").addEventListener("submit", function (e) { e.preventDefault(); });
     ["q", "kind", "label", "topic", "stage", "engine", "plain", "sort"].forEach(function (id) {
       const node = $(id);
       if (!node) return;
       const ev = id === "q" ? "input" : "change";
       node.addEventListener(ev, function () {
-        if (id === "label") syncLabelChips();
         const route = parseHash();
         const view = (route.view === "card" || route.view === "link" || route.view === "crosslink") ? route.view : "browse";
         const idVal = (view === "card" || view === "link" || view === "crosslink") ? route.id : null;
+        state.shown = PAGE;
         writeHash(view, idVal, filterParams(), true);
         renderList();
       });
+    });
+    $("more").addEventListener("click", function () {
+      state.shown += PAGE;
+      renderList();
     });
   }
 
@@ -577,8 +591,10 @@
 
   function boot() {
     bindFilters();
-    window.addEventListener("hashchange", onRoute);
-    $("status").textContent = "Loading index…";
+    window.addEventListener("hashchange", function () { onRoute(true); });
+    const route = parseHash();
+    if (route.view === "labels" || route.view === "contribute") openFold(route.view);
+    $("status").textContent = "Loading the cards…";
     fetch("data/index.json?v=" + encodeURIComponent(dataVersion()), { credentials: "same-origin", cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("Could not load data/index.json (" + res.status + ")");
@@ -588,10 +604,10 @@
         state.index = index;
         state.items = (index.cards || []).concat(index.links || []).concat(index.crosslinks || []);
         populateFilters(index);
-        onRoute();
+        onRoute(false);
       })
       .catch(function (err) {
-        $("status").textContent = "The index failed to load. " + err.message;
+        $("status").textContent = "The cards failed to load. " + err.message;
       });
   }
 
