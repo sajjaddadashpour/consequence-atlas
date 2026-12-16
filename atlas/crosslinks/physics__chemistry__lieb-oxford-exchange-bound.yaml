@@ -1,0 +1,29 @@
+id: x.chemistry.lieb-oxford-exchange-bound
+a:
+  field: physics
+  pattern: "The exchange energy E_x[ρ] of an electron density is bounded below by a multiple of the integral of ρ^(4/3): E_x[ρ] ≥ −C ∫ρ^(4/3) dr (a Lieb–Oxford-type bound on exchange). The optimal constant for one-electron densities is C₁ ≃ 1.091817, and Perdew, Ruzsinszky, Sun and Burke conjectured that the same constant holds for any number of electrons."
+b:
+  field: chemistry
+  pattern: "Density functional approximations used to compute energies of molecules and materials are built from exact constraints. The SCAN functional was built using the conjectured exchange bound with the constant C₁, although the best rigorous constant known at that time was much larger (1.6358)."
+connection: "A bound on the exchange energy is one of the exact constraints that density functional approximations are required to respect, so how tight the proven constant is matters for the mathematical basis of functionals used in chemistry. Established background, as reported in Li 2026 (arXiv:2612.19596 v2, PDF read): the best rigorous exchange constant was lowered to 1.2490 by Lewin, Lieb and Seiringer (Lett. Math. Phys. 112, 92, 2022) and to 1.2097 (Phys. Rev. A 114, 062811, 2026), and the conjectured bound was known for one-electron systems. New claim, not yet refereed: Li 2026, a single-author preprint, proves E_x[ρ] ≥ −(C₁ + δ) ∫ρ^(4/3) dr with δ = 2.3 × 10⁻⁵, that is E_x[ρ] ≥ −1.091840 ∫ρ^(4/3) dr, so that the optimal exchange constant C* satisfies C₁ ≤ C* ≤ C₁ + δ; it also proves the conjectured bound for every two-electron determinant, including the spin-polarized case. The paper itself says that whether C* = C₁ for arbitrary electron numbers remains open. Label CONJECTURE: the new bound is a proof claim in one unrefereed preprint, and its proof includes a computer-checked numerical step (a rational-arithmetic verification detailed in the Supplemental Material) that nobody has reproduced here. It should not be read as settled mathematics until it is refereed and checked. This card sits beside x.chemistry.stability-of-matter, which covers the stability theorems and does not mention Lieb–Oxford; nothing on that card is changed."
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: "A flaw found in the proof of the C₁ + δ bound or of the two-electron result in Li 2026 (arXiv:2612.19596), or a density whose exchange energy violates E_x[ρ] ≥ −(C₁ + δ) ∫ρ^(4/3) dr; or, for the open conjecture, a density that violates the bound with C₁."
+sources:
+- li2026-lieb-oxford-exchange
+status: active
+proposed_by: chemist
+notes: "Gap card, drafted 2026-12-16 (America/Regina) by Chemist from the daily scan. Source check: arXiv:2612.19596 v2 (15 Dec 2026) PDF opened; title 'Nearly Tight Lieb–Oxford Bound on the Exchange Energy', sole author Ye Li (Peking University). Read in the PDF: abstract (C₁ ≈ 1.091817; earlier exchange constants 1.2490 and 1.2097; SCAN used the conjectured constraint while the best rigorous constant then was 1.6358; δ = 2.3 × 10⁻⁵; two-electron result), introduction (conjecture by Perdew, Ruzsinszky, Sun and Burke; proof unavailable), conclusion Eq. (65) (E_x ≥ −1.091840 ∫ρ^(4/3); C₁ ≤ C* ≤ C₁ + δ; equality for arbitrary electron numbers remains open). The Lewin–Lieb–Seiringer 2022 and PRA 2026 papers were not opened; their constants are quoted as Li reports them. The Supplemental Material, including the rational-arithmetic verification, was not checked line by line. Label: CONJECTURE because the result is a single-author, unrefereed preprint proof; MAINSTREAM-HYPOTHESIS was not used because no independent check or refereeing is known yet. Revisit the label after refereeing."
+evidence_rung: 1
+related:
+- x.chemistry.stability-of-matter
+plain:
+  summary: A new, not yet reviewed paper claims to prove almost exactly the exchange-energy limit that a widely used chemistry calculation method already assumes.
+  says: "When chemists calculate the energy of a molecule on a computer, one common approach (density functional theory) estimates how electrons avoid each other. That estimate, the exchange energy, cannot be more negative than a fixed number times a simple measure of how crowded the electrons are. The best possible fixed number is thought to be about 1.0918, and one popular method already uses that value, but it was only a conjecture."
+  evidence: "A mathematical argument in a single-author preprint by Ye Li (December 2026), which has not been peer reviewed. Earlier rigorous limits were 1.2490 (2022) and 1.2097 (2026), as the preprint reports them."
+  result: "The preprint claims a limit of 1.091840, only 2.3 × 10⁻⁵ above the conjectured 1.091817, and claims the conjectured limit exactly for systems with two electrons. Whether the conjectured number holds for any number of electrons is still open, the paper says. Treat the new result as unconfirmed until it is reviewed."
+  would_change_mind: A mistake found in the preprint's argument, or an electron arrangement that breaks the claimed limit.
+  why_matters: "It bears on how firmly one of the rules behind everyday chemistry calculations rests on a checked derivation. It does not change the separate theorem that matter is stable."
+  written_by: Chemist
