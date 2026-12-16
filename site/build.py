@@ -548,7 +548,7 @@ def _escape(text: str) -> str:
 # between near-duplicates; the 3D chain view stays reachable from the footer.
 SITE_NAV = (
     ("index", "./", "The chain"),
-    ("lab", "lab.html", "Other universes"),
+    ("lab", "lab.html", "Build a universe"),
     ("fullmap", "fullmap.html", "Map of fields"),
     ("registry", "registry.html", "All cards"),
 )
@@ -773,13 +773,16 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     (out / "graph.html").write_text(render_html(graph_page, index), encoding="utf-8")
     fullmap_page = (SITE_DIR / "templates" / "fullmap.html").read_text(encoding="utf-8")
     (out / "fullmap.html").write_text(render_html(fullmap_page, index), encoding="utf-8")
-    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css", "cards.css"):
+    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css", "cards.css", "builder.js", "builder-path.js", "builder.css"):
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     (out / "marks.js").write_text(marks_js(), encoding="utf-8")
     (out / "front.js").write_text((SITE_DIR / "static" / "front.js").read_text(encoding="utf-8"), encoding="utf-8")
     front = index.pop("_front")
     (out / "data" / "front.json").write_text(front_json(front), encoding="utf-8")
+    from builder_data import build_builder, builder_json
+
+    (out / "data" / "builder.json").write_text(builder_json(build_builder(root, index)), encoding="utf-8")
     copy_models(out)
     copy_engine(out)
     preview = index.pop("_preview", None)
