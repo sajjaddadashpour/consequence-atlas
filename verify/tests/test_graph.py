@@ -26,22 +26,26 @@ def test_graph_matches_locked_registry():
     assert_matches_registry(graph, REPO)
     assert graph["format"] == "consequence-atlas-graph"
     assert graph["note"] == GRAPH_NOTE
-    assert graph["counts"]["stages"] == 15
+    assert graph["counts"]["stages"] == 16  # s01a.arrow split out of s10.records (2026-12-16)
     assert graph["counts"]["dials"] == 12  # 9 with chain windows + 3 open dials (2026-12-15a)
-    assert graph["counts"]["nodes"] == 27
-    assert graph["counts"]["edges"] == 28
+    assert graph["counts"]["nodes"] == 28
+    assert graph["counts"]["edges"] == 30  # + l.s11.water-carbon, l.s11.star-elements (2026-12-16)
     assert graph["counts"]["nodes"] == graph["counts"]["stages"] + graph["counts"]["dials"]
     assert all(gap["label"] == GAP_LABEL for gap in graph["gaps"])
     assert all(gap.get("kind") == "gap" for gap in graph["gaps"])
-    # Four consecutive-order pairs currently have no recorded link (galaxies -> stars closed by l.s07.q-cooling, 2026-12-15a).
+    # Consecutive-order pairs with no recorded link, after the 2026-12-16 time-order reshuffle.
+    # Several are side branches (sharp signals, the arrow) rather than missing physics;
+    # fusion -> chemistry is a real gap: chemistry requires s08 but no link carries it yet.
     gap_pairs = {(gap["source"], gap["target"]) for gap in graph["gaps"]}
     assert gap_pairs == {
+        ("s01a.arrow", "s02.sharp-signals"),
         ("s02.sharp-signals", "s03.orbits-atoms-gravity"),
-        ("s06.chemistry", "s07g.galaxies"),
-        ("s08.fusion-hoyle", "s09.planets"),
+        ("s05.hydrogen-table", "s07g.galaxies"),
+        ("s08.fusion-hoyle", "s06.chemistry"),
+        ("s06.chemistry", "s09.planets"),
         ("s09.planets", "s10.records"),
     }
-    assert graph["counts"]["gaps"] == 4
+    assert graph["counts"]["gaps"] == 6
 
 
 def test_graph_does_not_invent_edges():

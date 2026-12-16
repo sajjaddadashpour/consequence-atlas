@@ -1,0 +1,19 @@
+id: l.s01a.past-traces
+from: s01.predictable-laws
+to: s01a.arrow
+label: IMPORTED
+condition: arrow >= 1
+sources:
+- rovelli2020
+- wolpert1992
+- landauer1961
+status: active
+notes: 'arrow = 1: low-entropy past + separated systems + slow thermalisation leave traces of the past (Rovelli 2020). arrow = 0: no entropy gradient, no traces. arrow = 2: records form, but the past cannot be recovered even in principle. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.toy-arrow (ids were l.s10.past-traces and l.s10.toy-arrow before the 2026-12-16 split) (arrow >= 1); either one alone never decides a verdict, the pair does.'
+plain:
+  summary: Traces of the past, like footprints or memories, form only when the universe started in a low-entropy, orderly state.
+  says: This link joins 'laws that predict' to 'a low-entropy start'. With an orderly start, separated systems and slow mixing, the world keeps traces of what happened. With no orderly start there is no direction of time and no traces. With laws that are themselves one-way, records form but the past cannot be fully recovered.
+  evidence: 'Taken from published work: Rovelli 2020 on why traces point to the past, Wolpert 1992 on memory and the arrow of time, and Landauer 1961. Nothing is calculated here.'
+  result: Passes when the arrow dial is 1 or 2 and fails at 0. It always agrees with the toy-arrow link, so the pair decides together.
+  would_change_mind: A way for reliable records of the past to form without an orderly start.
+  why_matters: The low-entropy start sits near the top of the chain because every one-way process after it, from gas cooling to records and memory, runs along the arrow of time.
+  written_by: Claude (first draft, 2026-12-15; field owner to check)

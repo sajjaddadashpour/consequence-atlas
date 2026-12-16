@@ -50,19 +50,20 @@ VERDICT_OF = {"PASS": "ok", "OPEN": "ok", "WEAK": "ok", "CONTESTED": "CONTESTED"
 STAGES = [
     ("s00.rules", 0, []),
     ("s01.predictable-laws", 1, ["s00.rules"]),
-    ("s02.sharp-signals", 2, ["s01.predictable-laws"]),
-    ("s03.orbits-atoms-gravity", 3, ["s01.predictable-laws"]),
-    ("s04.stable-atoms", 4, ["s03.orbits-atoms-gravity"]),
-    ("s05.hydrogen-table", 5, ["s04.stable-atoms"]),
-    ("s06.chemistry", 6, ["s05.hydrogen-table"]),
+    ("s01a.arrow", 2, ["s01.predictable-laws"]),
+    ("s02.sharp-signals", 3, ["s01.predictable-laws"]),
+    ("s03.orbits-atoms-gravity", 4, ["s01.predictable-laws"]),
+    ("s04.stable-atoms", 5, ["s03.orbits-atoms-gravity"]),
+    ("s05.hydrogen-table", 6, ["s04.stable-atoms"]),
     ("s07g.galaxies", 7, ["s03.orbits-atoms-gravity"]),
     ("s07.stars", 8, ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"]),
     ("s08.fusion-hoyle", 9, ["s07.stars"]),
-    ("s09.planets", 10, ["s03.orbits-atoms-gravity", "s07.stars"]),
-    ("s10.records", 11, ["s01.predictable-laws", "s04.stable-atoms"]),
-    ("s11.life", 12, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
-    ("s12.minds", 13, ["s11.life"]),
-    ("s13.carers", 14, ["s12.minds"]),
+    ("s06.chemistry", 10, ["s05.hydrogen-table", "s08.fusion-hoyle"]),
+    ("s09.planets", 11, ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"]),
+    ("s10.records", 12, ["s01a.arrow", "s04.stable-atoms"]),
+    ("s11.life", 13, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
+    ("s12.minds", 14, ["s11.life"]),
+    ("s13.carers", 15, ["s12.minds"]),
 ]
 # END GENERATED STAGES
 
@@ -209,9 +210,11 @@ def links_of(d):
         ll = "FAIL"
     add("l.s11.lambda-lifetime", ll)
     add("l.s10.landauer", "PASS")
-    add("l.s10.past-traces", "PASS" if arr >= 1 else "FAIL")
-    add("l.s10.toy-arrow", "PASS" if arr >= 1 else "FAIL")
+    add("l.s01a.past-traces", "PASS" if arr >= 1 else "FAIL")
+    add("l.s01a.toy-arrow", "PASS" if arr >= 1 else "FAIL")
     add("l.s11.life", "OPEN")
+    add("l.s11.water-carbon", "OPEN")
+    add("l.s11.star-elements", "OPEN")
     add("l.s12.minds", "OPEN")
     add("l.s13.carers", "OPEN")
     return out, tab, (lo, hi, me)
@@ -241,9 +244,11 @@ LINK_TO = {
     "l.s09.planet-orbits": "s09.planets",
     "l.s11.lambda-lifetime": "s11.life",
     "l.s10.landauer": "s10.records",
-    "l.s10.past-traces": "s10.records",
-    "l.s10.toy-arrow": "s10.records",
+    "l.s01a.past-traces": "s01a.arrow",
+    "l.s01a.toy-arrow": "s01a.arrow",
     "l.s11.life": "s11.life",
+    "l.s11.water-carbon": "s11.life",
+    "l.s11.star-elements": "s11.life",
     "l.s12.minds": "s12.minds",
     "l.s13.carers": "s13.carers",
 }
