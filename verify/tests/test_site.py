@@ -45,6 +45,8 @@ def test_site_build_copies_dials_and_pages(tmp_path: Path):
         "strong-cp-angle",
         "weak-scale",
         "neutrino-mass",
+        # open dial added 2026-12-16 for the Hubble-tension programs
+        "hubble-rate",
     }
     html = (out / "lab.html").read_text(encoding="utf-8")
     registry = (out / "registry.html").read_text(encoding="utf-8")

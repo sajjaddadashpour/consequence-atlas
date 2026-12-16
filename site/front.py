@@ -27,7 +27,7 @@ DSHORT = {
     "alpha": "Electric strength α", "beta": "Mass ratio β", "strong": "Strong force", "arrow": "Arrow of time",
     "cosmological-constant": "Dark energy Λ", "dimensions": "Dimensions", "baryon-asymmetry": "Matter left over",
     "fluctuation-amplitude": "Early ripples", "spatial-curvature": "Flatness", "strong-cp-angle": "Strong CP angle",
-    "weak-scale": "Weak scale", "neutrino-mass": "Neutrino masses",
+    "weak-scale": "Weak scale", "neutrino-mass": "Neutrino masses", "hubble-rate": "Expansion rate H0",
 }
 # Names a dial goes by inside a link's condition.
 DIAL_VARS = {"cosmological_constant": "cosmological-constant"}
@@ -35,7 +35,7 @@ DIAL_VARS = {"cosmological_constant": "cosmological-constant"}
 RANK = {"DERIVED": 0, "IMPORTED": 0, "DERIVED-UNDER-ASSUMPTION": 1, "CONTESTED": 2, "CONJECTURE": 3}
 STATE_OF_RANK = {0: "solid", 1: "solid", 2: "disputed", 3: "guess"}
 WORD = {"start": "Starting point", "solid": "Worked out", "disputed": "Disputed", "guess": "A guess so far",
-        "unmapped": "Not in the atlas yet"}
+        "named": "Named, no link card yet", "unmapped": "Not in the atlas yet"}
 LINK_WORD = {"DERIVED": "Worked out here", "IMPORTED": "Taken from published work",
              "DERIVED-UNDER-ASSUMPTION": "Worked out, with an assumption", "CONTESTED": "Disputed",
              "CONJECTURE": "A guess so far", "ASSUMED": "Assumed"}
@@ -208,10 +208,13 @@ def build_front(root: Path, index: dict) -> dict:
     for link in links:
         into[link["to"]].append(link)
 
+    by_sid = {s["id"]: s for s in stages}
+
     def state(sid: str) -> str:
         ls = into.get(sid)
         if not ls:
-            return "start"
+            # A step with earlier steps but no link card into it is named on the chain but not worked out.
+            return "named" if by_sid[sid].get("requires") else "start"
         return STATE_OF_RANK[min(RANK.get(l["label"], 3) for l in ls)]
 
     dial_ids = {d["id"] for d in dials}
@@ -244,7 +247,7 @@ def build_front(root: Path, index: dict) -> dict:
     for s in stages:
         ls = into.get(s["id"], [])
         best = min(ls, key=lambda l: RANK.get(l["label"], 3)) if ls else None
-        summ = ((best or {}).get("plain") or {}).get("summary") or ""
+        summ = ((best or {}).get("plain") or {}).get("summary") or str(s.get("summary") or "")
         st = state(s["id"])
         lines = defaultdict(list)
         for l in ls:
@@ -287,11 +290,13 @@ def build_front(root: Path, index: dict) -> dict:
     def plain_name(d: dict) -> str:
         return re.sub(r"\s*\(.*?\)", "", d["full"]).strip()
 
-    first_weak = next((i for i, d in enumerate(chain) if d["state"] != "solid"), None)
+    named = [plain_name(d).lower() for d in chain if d["state"] == "named"]
+    first_weak = next((i for i, d in enumerate(chain) if d["state"] not in ("solid", "named")), None)
     if first_weak is None:
         head = "Every step from the first rules to beings who can care is worked out."
     else:
-        last = plain_name(chain[first_weak - 1]).lower() if first_weak > 0 else "the rules"
+        prev = [d for d in chain[:first_weak] if d["state"] != "named"]
+        last = plain_name(prev[-1]).lower() if prev else "the rules"
         weak = []
         dnames = [plain_name(d).lower() for d in chain if d["state"] == "disputed"]
         gnames = [plain_name(d).lower() for d in chain if d["state"] == "guess"]
@@ -301,12 +306,16 @@ def build_front(root: Path, index: dict) -> dict:
             weak.append(_join(gnames) + (" is still a guess" if len(gnames) == 1 else " are still guesses"))
         tail = ", and ".join(weak)
         head = f"Physics is worked out from the first rules up to {last}. {tail[0].upper() + tail[1:]}."
+    if named:
+        head += f" {_join(named)[0].upper() + _join(named)[1:]} {'is' if len(named) == 1 else 'are'} named on the chain, with no link card yet."
 
     weak_bits = []
     if disputed:
         weak_bits.append(f"{len(disputed)} disputed")
     if guesses:
         weak_bits.append(f"{len(guesses)} guess" + ("" if len(guesses) == 1 else "es"))
+    if named:
+        weak_bits.append(f"{len(named)} named only")
     figs = [
         {"big": f"{n_solid} of {n_steps}", "what": "steps worked out", "more": ", ".join(weak_bits)},
         {"big": str(len(every)), "what": "theories and attempts",
@@ -512,7 +521,7 @@ def _metro_html(order: list[str], edges: list[tuple[str, str, str]], data: dict,
                  f'aria-label="{_attr(label)}">{line}<path class="hit" d="{d}" stroke="#000" stroke-opacity="0" stroke-width="20"/></g>')
     for s in order:
         x, y = pos[s]
-        col = "#9aa1ad" if data[s]["state"] == "unmapped" else RED
+        col = "#9aa1ad" if data[s]["state"] in ("unmapped", "named") else RED
         o.append(f'<circle class="stop" data-id="{_attr(s)}" cx="{x}" cy="{y}" r="9" fill="#fff" stroke="{col}" stroke-width="4.5"/>')
     svg = (f'<svg class="lanes" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
            f'fill="none" stroke-linejoin="round" role="group" aria-label="The lines between the steps">{"".join(o)}</svg>')
@@ -521,7 +530,7 @@ def _metro_html(order: list[str], edges: list[tuple[str, str, str]], data: dict,
     for s in order:
         d = data[s]
         k = len(d["att"])
-        bits = [f"{k} theor{'y' if k == 1 else 'ies'}"] if k else ([d["word"]] if d["state"] == "unmapped" else [])
+        bits = [f"{k} theor{'y' if k == 1 else 'ies'}"] if k else ([d["word"]] if d["state"] in ("unmapped", "named") else [])
         dots = "".join(f'<i class="dd" data-d="{_attr(dd)}" title="{_attr(data[dd]["name"])}"></i>'
                        for dd, ss in sorted(touch) if ss == s)
         rows.append(f'<li><button class="st {d["state"]}" data-id="{_attr(s)}">'

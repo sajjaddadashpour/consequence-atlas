@@ -122,6 +122,8 @@ def load_stages(root: Path) -> dict[str, dict]:
                 "requires": list(data.get("requires") or []),
                 "path": str(path.relative_to(root)).replace("\\", "/"),
             }
+            if data.get("summary"):
+                stages[data["id"]]["summary"] = str(data["summary"])
     return stages
 
 

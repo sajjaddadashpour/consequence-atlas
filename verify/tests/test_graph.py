@@ -26,9 +26,9 @@ def test_graph_matches_locked_registry():
     assert_matches_registry(graph, REPO)
     assert graph["format"] == "consequence-atlas-graph"
     assert graph["note"] == GRAPH_NOTE
-    assert graph["counts"]["stages"] == 21  # s01a.arrow (2026-12-16); + quarks, nucleons, first elements, atoms table, heavy elements (elements pass 2026-12-16)
-    assert graph["counts"]["dials"] == 12  # 9 with chain windows + 3 open dials (2026-12-15a)
-    assert graph["counts"]["nodes"] == 33
+    assert graph["counts"]["stages"] == 23  # s01a.arrow (2026-12-16); + quarks, nucleons, first elements, atoms table, heavy elements (elements pass 2026-12-16); + definite outcomes, black holes (2026-12-16)
+    assert graph["counts"]["dials"] == 13  # 9 with chain windows + 4 open dials (hubble-rate added 2026-12-16)
+    assert graph["counts"]["nodes"] == 36
     assert graph["counts"]["edges"] == 42  # + l.s11.water-carbon, l.s11.star-elements; + 12 elements-pass links (2026-12-16)
     assert graph["counts"]["nodes"] == graph["counts"]["stages"] + graph["counts"]["dials"]
     assert all(gap["label"] == GAP_LABEL for gap in graph["gaps"])
@@ -39,16 +39,19 @@ def test_graph_matches_locked_registry():
     # by l.s06.stardust.
     gap_pairs = {(gap["source"], gap["target"]) for gap in graph["gaps"]}
     assert gap_pairs == {
-        ("s01a.arrow", "s02.sharp-signals"),
+        ("s01a.arrow", "s01b.outcomes"),
+        ("s01b.outcomes", "s02.sharp-signals"),
         ("s02.sharp-signals", "s03.orbits-atoms-gravity"),
         ("s03.orbits-atoms-gravity", "s03q.quarks"),
         ("s03n.nucleons", "s04.stable-atoms"),
         ("s05b.atoms-table", "s07g.galaxies"),
+        ("s07.stars", "s07b.black-holes"),
+        ("s07b.black-holes", "s08.fusion-hoyle"),
         ("s08a.heavy-elements", "s06.chemistry"),
         ("s06.chemistry", "s09.planets"),
         ("s09.planets", "s10.records"),
     }
-    assert graph["counts"]["gaps"] == 8
+    assert graph["counts"]["gaps"] == 11  # + definite outcomes and black holes, named steps with no link card yet (2026-12-16)
 
 
 def test_graph_does_not_invent_edges():
