@@ -67,9 +67,13 @@ def latest(confirmed: object) -> dict | None:
 
 
 def badge(confirmed: object, names: dict[str, str]) -> dict | None:
-    """What the site shows: {'team': display name, 'date': 'YYYY-MM-DD'} or None (not yet confirmed)."""
+    """What the site shows: {'team', 'date', 'checked'} from the latest entry, or None (not checked yet).
+
+    The site reads it as "Checked by <team> <date>: <checked>", so a check of sources alone never
+    reads as a check of the whole claim."""
     entry = latest(confirmed)
     if entry is None:
         return None
     team = str(entry.get("team") or "")
-    return {"team": names.get(team, team), "date": str(entry.get("date") or "")}
+    checked = [str(c) for c in entry.get("checked") or [] if isinstance(c, str)]
+    return {"team": names.get(team, team), "date": str(entry.get("date") or ""), "checked": checked}

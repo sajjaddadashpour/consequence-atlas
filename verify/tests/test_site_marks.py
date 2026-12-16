@@ -34,12 +34,14 @@ def test_guesses_are_never_solid_and_red_is_only_failure():
     assert red == {"FAILED", "DEAD-END"}
 
 
-def test_conjecture_reads_untested_idea_and_keeps_its_code():
-    # "Not yet checked" clashed with the gardener mark "Not yet confirmed"; the stored code is unchanged.
-    assert build.MARKS["CONJECTURE"] == ("Untested idea", "dashed")
+def test_conjecture_reads_guess_and_keeps_its_code():
+    # "Not yet checked" clashed with the gardener mark; "untested" was false for cited and ruled-out
+    # guesses (Board 0007, Mathematician and Philosopher). The stored code is unchanged.
+    assert build.MARKS["CONJECTURE"] == ("Guess", "dashed")
     html = build.mark_html("CONJECTURE")
-    assert "Untested idea" in html and '<span class="mark-code">CONJECTURE</span>' in html
+    assert "Guess" in html and '<span class="mark-code">CONJECTURE</span>' in html
     assert "Not yet checked" not in build.marks_js()
+    assert "untested" not in build.marks_js().lower()
 
 
 def test_mark_html_keeps_the_stored_label_code():
@@ -67,4 +69,4 @@ def test_built_pages_load_marks(tmp_path: Path):
     assert all("cf" in c for c in front["cards"].values())
     for script in ("app.js", "front.js"):
         js = (out / script).read_text(encoding="utf-8")
-        assert "Not yet confirmed" in js and "Confirmed by " in js
+        assert "Not checked yet" in js and "Checked by " in js and "checked.join" in js

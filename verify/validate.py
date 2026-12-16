@@ -194,6 +194,13 @@ def validate_root(root: Path) -> Report:
     return report
 
 
+def _today_utc() -> str:
+    # One day of slack, so a check written late in the day in any time zone still passes.
+    from datetime import datetime, timedelta, timezone
+
+    return (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
+
+
 def _confirmed_rules(root: Path, documents: list[LoadedDocument]) -> list[Issue]:
     """Every confirmed[].team must be a team id in TEAMS.yaml. The list itself is optional."""
     with_list = [doc for doc in documents if isinstance(doc.document, dict) and "confirmed" in doc.document]
@@ -220,10 +227,13 @@ def _confirmed_rules(root: Path, documents: list[LoadedDocument]) -> list[Issue]
                         f"(known: {', '.join(sorted(known))}); add the team there first",
                     )
                 )
-            if entry.get("date") is not None and not isinstance(entry.get("date"), str):
+            date = entry.get("date")
+            if date is not None and not isinstance(date, str):
                 issues.append(
                     Issue(doc.path, f"confirmed[{i}].date must be quoted text, e.g. date: '2026-12-16'")
                 )
+            elif isinstance(date, str) and date > _today_utc():
+                issues.append(Issue(doc.path, f"confirmed[{i}].date {date!r} is in the future"))
     return issues
 
 

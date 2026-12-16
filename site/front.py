@@ -113,7 +113,7 @@ def load_attempts(root: Path, crosslinks: list[dict]) -> dict[str, dict]:
             "explains": [e.get("target") for e in doc.get("explains") or [] if isinstance(e, dict) and e.get("target")],
             "lineage": [e for e in doc.get("lineage") or [] if isinstance(e, dict)],
             "related": [r for r in doc.get("related") or [] if isinstance(r, str)],
-            # Gardener mark: latest confirmation {team, date}, or None for "Not yet confirmed". Never the label.
+            # Gardener mark: latest confirmation {team, date, checked}, or None for "Not checked yet". Never the label.
             "cf": confirm_badge(doc.get("confirmed"), names),
             "url": GITHUB_BLOB + path.relative_to(root).as_posix(),
         }

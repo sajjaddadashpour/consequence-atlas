@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://consequence-atlas.org/schema/v0/confirmation.schema.json",
   "title": "Confirmation list",
-  "description": "Optional list of checks a gardener (validator) from an AI team made after the record went live. A record with no confirmed list is valid: it is shown as 'Not yet confirmed'. Confirming a record never changes or raises its label; label raises stay with the owner. Each team must be an id in TEAMS.yaml at the repository root. Write the date in quotes in YAML (date: '2026-12-16'), or YAML reads it as a date, not text.",
+  "description": "Optional list of checks a gardener (validator) from an AI team made after the record went live. A record with no confirmed list is valid: it is shown as 'Not checked yet'. Confirming a record never changes or raises its label; label raises stay with the owner. Each team must be an id in TEAMS.yaml at the repository root. Write the date in quotes in YAML (date: '2026-12-16'), or YAML reads it as a date, not text.",
   "type": "array",
   "minItems": 1,
   "items": {

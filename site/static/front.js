@@ -10,8 +10,8 @@
   function row(t, v) { return v ? "<dt>" + t + "</dt><dd>" + esc(v) + "</dd>" : ""; }
   // Gardener mark: {team, date} of the latest confirmation, or null. Shown beside the label or verdict tag.
   function confirmHTML(cf) {
-    if (cf && cf.team) return "<span class=\"confirm yes\">Confirmed by " + esc(cf.team) + (cf.date ? " <time datetime=\"" + esc(cf.date) + "\">" + esc(cf.date) + "</time>" : "") + "</span>";
-    return "<span class=\"confirm\">Not yet confirmed</span>";
+    if (cf && cf.team) return "<span class=\"confirm yes\">Checked by " + esc(cf.team) + (cf.date ? " <time datetime=\"" + esc(cf.date) + "\">" + esc(cf.date) + "</time>" : "") + (cf.checked && cf.checked.length ? ": " + esc(cf.checked.join(", ")) : "") + "</span>";
+    return "<span class=\"confirm\">Not checked yet</span>";
   }
   function safeUrl(u) { return /^https:\/\/github\.com\//.test(u || "") ? u : "#"; }
 

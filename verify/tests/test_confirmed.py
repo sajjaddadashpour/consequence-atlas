@@ -104,7 +104,7 @@ def test_badge_uses_the_latest_entry_and_display_name():
         {"team": "grok", "by": "physicist", "date": "2026-12-20", "checked": ["numbers"]},
         {"team": "claude", "by": "gardening", "date": "2026-12-10", "checked": ["sources"]},
     ]
-    assert teams.badge(entries, names) == {"team": "Grok", "date": "2026-12-20"}
+    assert teams.badge(entries, names) == {"team": "Grok", "date": "2026-12-20", "checked": ["numbers"]}
     assert teams.badge(None, names) is None
     assert teams.badge([], names) is None
 
@@ -148,3 +148,9 @@ def test_garden_queue_runs_on_the_repository():
     rows = garden_queue.collect(REPO)
     assert rows
     assert {r["kind"] for r in rows} == {"link", "crosslink", "attempt", "question", "card"}
+
+
+def test_a_check_dated_in_the_future_is_an_error(tmp_path):
+    root = _tree(tmp_path)
+    _add(root, "physics__chemistry__li-a.yaml", CONFIRMED.format(team="claude", date="'2099-01-01'"))
+    assert "confirmed[0].date '2099-01-01' is in the future" in _errors(root)

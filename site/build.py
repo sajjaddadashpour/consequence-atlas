@@ -305,7 +305,7 @@ def load_links(root: Path, stages: dict[str, dict]) -> list[dict]:
 def attach_confirmed(records: list[dict], names: dict[str, str]) -> None:
     """Add the gardener mark: the latest confirmation (team display name from TEAMS.yaml, date), or None.
 
-    None is shown as "Not yet confirmed". This reads the confirmed list only; it never touches the label.
+    None is shown as "Not checked yet". This reads the confirmed list only; it never touches the label.
     """
     for item in records:
         item["confirmed_badge"] = confirm_badge(item.get("confirmed"), names)
@@ -449,14 +449,14 @@ def render_meaning_list(pairs: list[tuple[str, str]], css: str) -> str:
 
 # Confidence marks: one visual grammar for every label on every page (Board 0006 follow-up,
 # presentation plan PR 1). Words are plain English for the stored label; the label code is
-# always shown beside them. Line styles: heavy > solid > thin; double = disputed; dashed = an
-# untested idea; dotted = likeness only; red only for failure. A guess is never a solid line.
+# always shown beside them. Line styles: heavy > solid > thin; double = disputed; dashed = a
+# guess; dotted = likeness only; red only for failure. A guess is never a solid line.
 MARKS: dict[str, tuple[str, str]] = {
     # cross-field evidence strength
     "ESTABLISHED": ("Strongly supported", "heavy"),
     "MAINSTREAM-HYPOTHESIS": ("Leading view", "solid"),
     "CONTESTED": ("Disputed", "double"),
-    "CONJECTURE": ("Untested idea", "dashed"),
+    "CONJECTURE": ("Guess", "dashed"),
     "ANALOGY-ONLY": ("Likeness only", "dotted"),
     # how a chain step was obtained
     "DERIVED": ("Worked out", "solid"),

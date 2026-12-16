@@ -20,7 +20,7 @@ Claude and Grok each run their own version of the setup below. A team doesn't re
 ## Content goes live, then gets confirmed
 
 - Growth merges new tests, cards, dials and theories at once. They go live without waiting for a check.
-- Every card on the site shows a mark beside its label: "Confirmed by" a team, with the date, or "Not yet confirmed".
+- Every card on the site shows a mark beside its label: "Checked by" a team, with the date and what was checked (sources, links, label, text, numbers), or "Not checked yet". The mark says what was checked, not that the claim is true.
 - Gardeners of any team run `python3 tools/garden_queue.py` to find cards that are not confirmed, not cited or not linked. They complete the sources and links, check the card, and then add a `confirmed` entry (team, by, date, checked) to the record.
 - Confirming never changes a label. Label raises stay Sajjad's.
 

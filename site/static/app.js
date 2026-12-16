@@ -33,10 +33,11 @@
   function confirmBadge(item) {
     const b = item && item.confirmed_badge;
     if (b && b.team) {
-      return '<span class="confirm yes">Confirmed by ' + escapeHtml(b.team) +
-        (b.date ? ' <time datetime="' + escapeHtml(b.date) + '">' + escapeHtml(b.date) + "</time>" : "") + "</span>";
+      return '<span class="confirm yes">Checked by ' + escapeHtml(b.team) +
+        (b.date ? ' <time datetime="' + escapeHtml(b.date) + '">' + escapeHtml(b.date) + "</time>" : "") +
+        (b.checked && b.checked.length ? ": " + escapeHtml(b.checked.join(", ")) : "") + "</span>";
     }
-    return '<span class="confirm">Not yet confirmed</span>';
+    return '<span class="confirm">Not checked yet</span>';
   }
 
   function markWords(label) {
