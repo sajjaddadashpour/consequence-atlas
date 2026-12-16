@@ -2,15 +2,15 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "7126de6e96b363c2a564f61b1ad5b06e2e786634",
+  "source_commit": "89022624b70331b756a7a4219d752d75359c7384",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
-    "nodes": 28,
-    "stages": 16,
+    "nodes": 33,
+    "stages": 21,
     "dials": 12,
-    "edges": 30,
-    "gaps": 6
+    "edges": 42,
+    "gaps": 8
   },
   "nodes": [
     {
@@ -82,12 +82,40 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s03.orbits-atoms-gravity.yaml"
     },
     {
+      "id": "s03q.quarks",
+      "type": "stage",
+      "name": "Quarks and gluons (six flavours, three colours)",
+      "label": null,
+      "status": null,
+      "order": 5,
+      "requires": [
+        "s01.predictable-laws"
+      ],
+      "notes": "Added 2026-12-16 (elements and chemistry pass). The building blocks of protons and neutrons: six kinds (flavours) of quark, each in three colours, held by gluons. All six are observed, none ever alone: up and down in electron scattering (Breidenbach et al. 1969), strange in kaons (Rochester and Butler 1947), charm in the J/psi (Aubert et al. 1974), bottom in the Upsilon (Herb et al. 1977), top in its decays (CDF and D0 1995). Masses are the Particle Data Group values (PDG 2024). Why there are six, and why their masses differ so much, is open: that is a question for unified theories, not for this stage.",
+      "path": "atlas/stages/s03q.quarks.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s03q.quarks.yaml"
+    },
+    {
+      "id": "s03n.nucleons",
+      "type": "stage",
+      "name": "Quarks locked into protons and neutrons",
+      "label": null,
+      "status": null,
+      "order": 6,
+      "requires": [
+        "s03q.quarks"
+      ],
+      "notes": "Added 2026-12-16 (elements and chemistry pass). About ten millionths of a second after the start, the hot soup of quarks and gluons cooled and the quarks were confined in threes into protons (uud) and neutrons (udd). Confinement is computed, not proved: lattice QCD reproduces the proton and neutron masses (Durr et al. 2008), and the neutron-proton mass gap (Borsanyi et al. 2015), but a mathematical proof that confinement must happen is still one of the Clay Millennium problems (Yang-Mills mass gap).",
+      "path": "atlas/stages/s03n.nucleons.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s03n.nucleons.yaml"
+    },
+    {
       "id": "s04.stable-atoms",
       "type": "stage",
       "name": "Non-relativistic, stable atoms",
       "label": null,
       "status": null,
-      "order": 5,
+      "order": 7,
       "requires": [
         "s03.orbits-atoms-gravity"
       ],
@@ -101,13 +129,43 @@
       "name": "Hydrogen, carbon and oxygen nuclei can hold together",
       "label": null,
       "status": null,
-      "order": 6,
+      "order": 8,
       "requires": [
+        "s03n.nucleons",
         "s04.stable-atoms"
       ],
-      "notes": "This stage tests whether these nuclei are stable under the dial settings, not where they are made. Hydrogen and helium were made in the first ~3 minutes (Fields, Molaro and Sarkar, PDG 2025 review); carbon and oxygen are made in stars (s08.fusion-hoyle).",
+      "notes": "This stage tests whether these nuclei are stable under the dial settings, not where they are made. Hydrogen and helium were made in the first ~3 minutes (Fields, Molaro and Sarkar, PDG 2025 review; since 2026-12-16 their own stage, s05a.first-elements); carbon and oxygen are made in stars (s08.fusion-hoyle). Requires s03n.nucleons since 2026-12-16: nuclei are built from protons and neutrons.",
       "path": "atlas/stages/s05.hydrogen-table.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s05.hydrogen-table.yaml"
+    },
+    {
+      "id": "s05a.first-elements",
+      "type": "stage",
+      "name": "Hydrogen and helium made in the first minutes",
+      "label": null,
+      "status": null,
+      "order": 9,
+      "requires": [
+        "s05.hydrogen-table"
+      ],
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Big Bang nucleosynthesis: in the first few minutes almost every free neutron ended up in helium-4, leaving about three quarters hydrogen and one quarter helium by mass, with traces of deuterium, helium-3 and lithium-7, and essentially nothing heavier (Fields, Olive, Yeh and Young 2020). It stopped at light nuclei because no stable nucleus has mass 5 or 8 and the universe thinned out too fast. The measured light-element amounts agree with the matter density read from the cosmic microwave background (Planck 2018), except lithium-7 (see x.physics.lithium-problem-rivals).",
+      "path": "atlas/stages/s05a.first-elements.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s05a.first-elements.yaml"
+    },
+    {
+      "id": "s05b.atoms-table",
+      "type": "stage",
+      "name": "Neutral atoms and the periodic table",
+      "label": null,
+      "status": null,
+      "order": 10,
+      "requires": [
+        "s04.stable-atoms",
+        "s05a.first-elements"
+      ],
+      "notes": "Added 2026-12-16 (elements and chemistry pass). About 380,000 years after the start the universe cooled enough for electrons to stay on nuclei: the first neutral atoms (recombination, Peebles 1968; Planck 2018). Each element's chemistry comes from how its electrons fill shells, and shells fill the way they do because no two electrons can share a state (Pauli 1925). That is why the periodic table repeats. For heavy elements, relativity bends the pattern (Pyykko 2012: gold's colour, mercury being liquid).",
+      "path": "atlas/stages/s05b.atoms-table.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s05b.atoms-table.yaml"
     },
     {
       "id": "s07g.galaxies",
@@ -115,7 +173,7 @@
       "name": "Dark-matter clumps (first halos)",
       "label": null,
       "status": null,
-      "order": 7,
+      "order": 11,
       "requires": [
         "s03.orbits-atoms-gravity"
       ],
@@ -129,7 +187,7 @@
       "name": "Stars",
       "label": null,
       "status": null,
-      "order": 8,
+      "order": 12,
       "requires": [
         "s03.orbits-atoms-gravity",
         "s04.stable-atoms",
@@ -145,7 +203,7 @@
       "name": "Fusion chain and carbon/oxygen (Hoyle)",
       "label": null,
       "status": null,
-      "order": 9,
+      "order": 13,
       "requires": [
         "s07.stars"
       ],
@@ -154,14 +212,29 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s08.fusion-hoyle.yaml"
     },
     {
+      "id": "s08a.heavy-elements",
+      "type": "stage",
+      "name": "Elements beyond iron, and the radioactive ones",
+      "label": null,
+      "status": null,
+      "order": 14,
+      "requires": [
+        "s08.fusion-hoyle"
+      ],
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Fusion stops paying at iron and nickel. Heavier nuclei are built by neutron capture: slowly in late giant stars (the s-process, about half of the elements from copper to bismuth, Kappeler et al. 2011) and rapidly in neutron-star mergers and perhaps rare supernovae (the r-process, Cowan et al. 2021; the GW170817 kilonova, Kasen et al. 2017). Many of the nuclei made this way are unstable and decay (alpha, beta, gamma); the long-lived ones, uranium, thorium and potassium-40, still heat planets today.",
+      "path": "atlas/stages/s08a.heavy-elements.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s08a.heavy-elements.yaml"
+    },
+    {
       "id": "s06.chemistry",
       "type": "stage",
       "name": "Chemistry with water and carbon",
       "label": null,
       "status": null,
-      "order": 10,
+      "order": 15,
       "requires": [
         "s05.hydrogen-table",
+        "s05b.atoms-table",
         "s08.fusion-hoyle"
       ],
       "notes": "Requires s08.fusion-hoyle since 2026-12-16: water and carbon chemistry need oxygen and carbon made in stars. The simplest molecules (HeH+, then H2) formed before any star (Gusten et al. 2019, Nature 568), but they are not the chemistry this stage stands for.",
@@ -174,7 +247,7 @@
       "name": "Planets in stable orbits",
       "label": null,
       "status": null,
-      "order": 11,
+      "order": 16,
       "requires": [
         "s03.orbits-atoms-gravity",
         "s07.stars",
@@ -190,7 +263,7 @@
       "name": "Records and memory",
       "label": null,
       "status": null,
-      "order": 12,
+      "order": 17,
       "requires": [
         "s01a.arrow",
         "s04.stable-atoms"
@@ -205,7 +278,7 @@
       "name": "Life",
       "label": null,
       "status": null,
-      "order": 13,
+      "order": 18,
       "requires": [
         "s06.chemistry",
         "s08.fusion-hoyle",
@@ -222,7 +295,7 @@
       "name": "Minds",
       "label": null,
       "status": null,
-      "order": 14,
+      "order": 19,
       "requires": [
         "s11.life"
       ],
@@ -236,7 +309,7 @@
       "name": "Beings who can care",
       "label": null,
       "status": null,
-      "order": 15,
+      "order": 20,
       "requires": [
         "s12.minds"
       ],
@@ -672,6 +745,57 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s03.orbits-atoms-gravity__orbit-stability.yaml"
     },
     {
+      "id": "l.s03q.six-quarks",
+      "source": "s01.predictable-laws",
+      "target": "s03q.quarks",
+      "from": "s01.predictable-laws",
+      "to": "s03q.quarks",
+      "from_name": "Predictable laws",
+      "to_name": "Quarks and gluons (six flavours, three colours)",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "pdg2024-quark-summary",
+        "breidenbach1969-dis",
+        "rochester-butler1947",
+        "aubert1974-j",
+        "herb1977-upsilon",
+        "cdf1995-top",
+        "d0-1995-top"
+      ],
+      "sources_count": 7,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine: it happened in our universe, and how it would change with the dials is not modelled. Never decides a verdict. QUARK STATUS (masses and charges from the PDG 2024 quark summary table; u, d, s are MS-bar masses at 2 GeV, c and b at their own mass, t from direct measurement): up, charge +2/3, 2.16 MeV, seen inside the proton in electron scattering (Breidenbach et al. 1969). Down, -1/3, 4.70 MeV, same experiments. Strange, -1/3, 93.5 MeV, first seen in kaons in cosmic rays (Rochester and Butler 1947). Charm, +2/3, 1.2730 GeV, J/psi (Aubert et al. 1974). Bottom, -1/3, 4.183 GeV, Upsilon (Herb et al. 1977). Top, +2/3, 172.57 GeV, seen at the Tevatron (CDF and D0 1995); it decays before it can join any hadron. All six are observed; none has ever been seen alone (confinement, l.s03n.confinement). Ordinary matter uses only up and down. OPEN QUESTIONS (not settled by this link): why three generations, and why the masses span five orders of magnitude. DIAL TIES: the up and down masses come from the Higgs field, so they scale with the weak-scale dial (cited: Agrawal et al. 1998; Hall, Pinner and Ruderman 2014 find catastrophic edges when up, down or the weak scale alone are raised by factors of about 1.4, 1.3 and 5). The atlas has no separate quark-mass dial.",
+      "path": "atlas/links/s01.predictable-laws__s03q.quarks__six-quarks.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s03q.quarks__six-quarks.yaml"
+    },
+    {
+      "id": "l.s03q.three-colours",
+      "source": "s01.predictable-laws",
+      "target": "s03q.quarks",
+      "from": "s01.predictable-laws",
+      "to": "s03q.quarks",
+      "from_name": "Predictable laws",
+      "to_name": "Quarks and gluons (six flavours, three colours)",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "greenberg1964-color",
+        "pdg2024-quark-summary"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. Colour is a charge of the strong force with three values (named red, green and blue, nothing to do with real colour). Greenberg 1964 introduced the extra label so that three identical quarks can sit in one particle (the Delta++, three up quarks with aligned spins) without breaking the Pauli rule. Independent checks that the number is three, as summarised by the PDG: the rate of electron-positron collisions into hadrons (the R ratio is about three times the one-colour value), the neutral pion decay rate into two photons, W boson decay fractions, and the cancellation of quantum anomalies in the Standard Model, which needs quark and lepton charges to balance with three colours. DIAL TIES: none in the atlas; the number of colours is fixed in the Standard Model, and theories with another number do not match these measurements.",
+      "path": "atlas/links/s01.predictable-laws__s03q.quarks__three-colours.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s03q.quarks__three-colours.yaml"
+    },
+    {
       "id": "l.s10.landauer",
       "source": "s01.predictable-laws",
       "target": "s10.records",
@@ -829,6 +953,53 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03.orbits-atoms-gravity__s07g.galaxies__lambda-galaxies.yaml"
     },
     {
+      "id": "l.s05.nuclear-force",
+      "source": "s03n.nucleons",
+      "target": "s05.hydrogen-table",
+      "from": "s03n.nucleons",
+      "to": "s05.hydrogen-table",
+      "from_name": "Quarks locked into protons and neutrons",
+      "to_name": "Hydrogen, carbon and oxygen nuclei can hold together",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "epelbaum-hammer-meissner2009"
+      ],
+      "sources_count": 1,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for whether nuclei hold together are the other links into s05.hydrogen-table (carbon-nuclei, hydrogen-stable, table-length, weak-scale-nuclei). This link records where the binding comes from: protons and neutrons attract through a leftover of the strong force between colour-neutral particles, short-ranged and carried mainly by pion exchange, now derived systematically from QCD symmetries (chiral effective field theory, Epelbaum, Hammer and Meissner 2009). DIAL TIES: strong (sourced through the existing links).",
+      "path": "atlas/links/s03n.nucleons__s05.hydrogen-table__nuclear-force.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03n.nucleons__s05.hydrogen-table__nuclear-force.yaml"
+    },
+    {
+      "id": "l.s03n.confinement",
+      "source": "s03q.quarks",
+      "target": "s03n.nucleons",
+      "from": "s03q.quarks",
+      "to": "s03n.nucleons",
+      "from_name": "Quarks and gluons (six flavours, three colours)",
+      "to_name": "Quarks locked into protons and neutrons",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "gross-wilczek1973",
+        "politzer1973",
+        "durr2008-hadron-masses",
+        "borsanyi2015"
+      ],
+      "sources_count": 4,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. The strong force gets weaker at short distance (asymptotic freedom, Gross and Wilczek 1973; Politzer 1973) and stronger at long distance, so quarks are never pulled free: pulling makes new quark-antiquark pairs instead. As the early universe cooled, quarks were locked in threes into protons (uud) and neutrons (udd). Most of the proton's mass is strong-force energy, not quark mass: lattice QCD gets the proton and neutron masses from the theory (Durr et al. 2008) and the neutron-proton mass gap that keeps hydrogen stable (Borsanyi et al. 2015, used by l.s05.hydrogen-stable). Confinement itself is computed, not derived as a theorem: the Yang-Mills mass gap is an open Clay Millennium problem. DIAL TIES: the strong dial sets the confinement scale and so the proton mass (standard); the neutron-proton gap depends on alpha and the quark masses, so on the weak-scale dial (cited: Borsanyi et al. 2015; Agrawal et al. 1998). Those effects are already gated by l.s05.hydrogen-stable and l.s05.weak-scale-nuclei.",
+      "path": "atlas/links/s03q.quarks__s03n.nucleons__confinement.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03q.quarks__s03n.nucleons__confinement.yaml"
+    },
+    {
       "id": "l.s05.carbon-nuclei",
       "source": "s04.stable-atoms",
       "target": "s05.hydrogen-table",
@@ -942,6 +1113,56 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05.hydrogen-table__weak-scale-nuclei.yaml"
     },
     {
+      "id": "l.s05b.shells",
+      "source": "s04.stable-atoms",
+      "target": "s05b.atoms-table",
+      "from": "s04.stable-atoms",
+      "to": "s05b.atoms-table",
+      "from_name": "Non-relativistic, stable atoms",
+      "to_name": "Neutral atoms and the periodic table",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "pauli1925-exclusion",
+        "pauli1940-spin-statistics",
+        "pyykko2012-relativistic-chemistry"
+      ],
+      "sources_count": 3,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. No two electrons can be in the same quantum state (Pauli 1925; tied to electron spin by Pauli 1940), so the electrons of a heavier atom cannot all drop into the lowest shell; they stack into shells and subshells. The outer shell decides how an element bonds, and because shells fill in a repeating pattern, so does chemistry: that is the periodic table. For heavy elements, inner electrons move fast enough for relativity to matter, which shifts the pattern (Pyykko 2012: why gold is yellow and mercury is liquid). DIAL TIES: alpha (the size of relativistic effects grows with alpha times the nuclear charge; the end of the table at large alpha is already gated by l.s05.table-length); dimensions (shell structure as we know it needs 3 space dimensions; gated by l.s03.hydrogen-ground-state). The x.physics.pauli-shell-capacity card holds the shell counting.",
+      "path": "atlas/links/s04.stable-atoms__s05b.atoms-table__shells.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05b.atoms-table__shells.yaml"
+    },
+    {
+      "id": "l.s05a.bbn",
+      "source": "s05.hydrogen-table",
+      "target": "s05a.first-elements",
+      "from": "s05.hydrogen-table",
+      "to": "s05a.first-elements",
+      "from_name": "Hydrogen, carbon and oxygen nuclei can hold together",
+      "to_name": "Hydrogen and helium made in the first minutes",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "fields2020-bbn",
+        "planck2018",
+        "macdonald-mullan2009",
+        "harnik-kribs-perez2006",
+        "hall-pinner-ruderman2014"
+      ],
+      "sources_count": 5,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine: it happened in our universe (the light-element amounts are measured), and how it changes with the dials is not modelled here. Never decides a verdict. Standard picture (Fields, Olive, Yeh and Young 2020): at about one second the weak reactions that swap neutrons and protons froze out at about 1 neutron per 6, falling to about 1 per 7 by the time deuterium could survive; within a few minutes almost every neutron was in helium-4, giving about 75 percent hydrogen and 25 percent helium by mass, traces of deuterium, helium-3 and lithium-7, and essentially no carbon. The baryon density that fits the deuterium agrees with the one read from the cosmic microwave background (Planck 2018); lithium-7 does not: old stars show about three times less than predicted (Fields et al. 2020: 4.72e-10 predicted against 1.6e-10 observed), or about 3.8 times less on the newer numbers in x.physics.lithium-problem-rivals. DIAL TIES: baryon-asymmetry sets the deuterium and helium amounts (cited: Fields et al. 2020); no paper read gives a cut where the chain breaks, so no window is drafted. strong: the old worry that a slightly stronger strong force would bind two protons and burn all hydrogen in the first minutes is not borne out; substantial hydrogen survives for coupling increases up to about 50 percent (cited: MacDonald and Mullan 2009), which is beyond the dial range in the atlas's own units (s = G^2 - 1 = 1.25 > 0.6). weak-scale: a universe with no weak force at all still makes light elements and stars (cited: Harnik, Kribs and Perez 2006); raising the weak scale alone by about 5 times pushes the universe towards all-helium or unstable nuclei (cited: Hall, Pinner and Ruderman 2014, abstract only), which matches the live cut l.s05.weak-scale-nuclei (weak-scale < 5) and so adds no new window.",
+      "path": "atlas/links/s05.hydrogen-table__s05a.first-elements__bbn.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05.hydrogen-table__s05a.first-elements__bbn.yaml"
+    },
+    {
       "id": "l.s06.nuclei-still",
       "source": "s05.hydrogen-table",
       "target": "s06.chemistry",
@@ -989,6 +1210,52 @@
       "notes": "PASS: water energetics shift well under 10%. WEAK alpha > 10 x ours: O-H bond weakens (about 7 kcal/mol at 7x), roughly a 10% shift (Adams 2019 benchmark). CH-G1 P1 (Physicist, 2026-11-19, lock 97c6394, repo 8d40dfd): an independent locked CCSD(T) rerun gave ΔD_e(α×7)−ΔD_e(α×1) = −7.07 kcal/mol, SURVIVED / REDUCES-TO-KNOWN relative to that −7 value. P2 (H-bond/O–H ratio through 10×) is NOT-TESTABLE-YET (compute budget).",
       "path": "atlas/links/s05.hydrogen-table__s06.chemistry__water.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05.hydrogen-table__s06.chemistry__water.yaml"
+    },
+    {
+      "id": "l.s05b.recombination",
+      "source": "s05a.first-elements",
+      "target": "s05b.atoms-table",
+      "from": "s05a.first-elements",
+      "to": "s05b.atoms-table",
+      "from_name": "Hydrogen and helium made in the first minutes",
+      "to_name": "Neutral atoms and the periodic table",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "peebles1968-recombination",
+        "planck2018"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. For the first 380,000 years or so the universe was a glowing plasma: any electron caught by a nucleus was knocked off again by light. When it had cooled to about 3000 K, hydrogen and helium captured their electrons and the light flew free; that light is the cosmic microwave background (Peebles 1968 worked out the process; Planck 2018 measures the time). Before this, and in every star core at millions of degrees, matter is ionised: there are nuclei and free electrons but no atoms with shells. DIAL TIES: alpha and beta set the hydrogen binding energy and so the temperature of recombination (standard atomic physics, not worked out in the atlas).",
+      "path": "atlas/links/s05a.first-elements__s05b.atoms-table__recombination.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05a.first-elements__s05b.atoms-table__recombination.yaml"
+    },
+    {
+      "id": "l.s06.shells-bonds",
+      "source": "s05b.atoms-table",
+      "target": "s06.chemistry",
+      "from": "s05b.atoms-table",
+      "to": "s06.chemistry",
+      "from_name": "Neutral atoms and the periodic table",
+      "to_name": "Chemistry with water and carbon",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "pauli1925-exclusion",
+        "pyykko2012-relativistic-chemistry"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Bonds form when atoms share or trade their outer electrons to fill shells; carbon with four outer electrons makes four bonds, oxygen two, hydrogen one. That is how the shell pattern of s05b.atoms-table becomes the chemistry of water and carbon. DIAL TIES: alpha and beta, through the existing chemistry links.",
+      "path": "atlas/links/s05b.atoms-table__s06.chemistry__shells-bonds.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05b.atoms-table__s06.chemistry__shells-bonds.yaml"
     },
     {
       "id": "l.s11.water-carbon",
@@ -1145,6 +1412,77 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07g.galaxies__s07.stars__q-cooling.yaml"
     },
     {
+      "id": "l.s06.stardust",
+      "source": "s08.fusion-hoyle",
+      "target": "s06.chemistry",
+      "from": "s08.fusion-hoyle",
+      "to": "s06.chemistry",
+      "from_name": "Fusion chain and carbon/oxygen (Hoyle)",
+      "to_name": "Chemistry with water and carbon",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "mcguire2022-molecule-census",
+        "zinner1998-presolar"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass); fills the fusion -> chemistry gap noted in verify/tests/test_graph.py. Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Stars return the carbon, nitrogen and oxygen they make to space through winds and explosions; in cold clouds these atoms form molecules. 241 molecules made of 19 elements had been found in space by 2021, from two to seventy atoms (McGuire 2022). Grains of stardust in meteorites carry the isotope fingerprints of the stars that made them (Zinner 1998; x.chemistry.presolar-grains-nucleosynthesis). DIAL TIES: through s08.fusion-hoyle (strong, alpha, strong-cp-angle via the Hoyle links).",
+      "path": "atlas/links/s08.fusion-hoyle__s06.chemistry__stardust.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08.fusion-hoyle__s06.chemistry__stardust.yaml"
+    },
+    {
+      "id": "l.s08a.r-process",
+      "source": "s08.fusion-hoyle",
+      "target": "s08a.heavy-elements",
+      "from": "s08.fusion-hoyle",
+      "to": "s08a.heavy-elements",
+      "from_name": "Fusion chain and carbon/oxygen (Hoyle)",
+      "to_name": "Elements beyond iron, and the radioactive ones",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "cowan2021-r-process",
+        "kasen2017-kilonova",
+        "abbott2017-gw170817-grb",
+        "burbidge1957-b2fh"
+      ],
+      "sources_count": 4,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. In the rapid process (r-process) neutrons are so dense that a nucleus catches many before it can decay, overshooting into very neutron-rich unstable nuclei that then decay back toward stability; this makes about half of the heavy elements, including all of the uranium and thorium (Cowan et al. 2021). Where it happens is partly open. Neutron-star mergers do it: the merger GW170817 (Abbott et al. 2017) was followed by a kilonova whose light fits the decay of freshly made heavy nuclei (Kasen et al. 2017). Whether rare supernovae, collapsars or disk outflows add a large share is debated (Cowan et al. 2021). The Big Bang never did this: its expansion was global, its neutron excess modest, and its density fell too fast (see l.s05a.bbn). DIAL TIES: none worked out.",
+      "path": "atlas/links/s08.fusion-hoyle__s08a.heavy-elements__r-process.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08.fusion-hoyle__s08a.heavy-elements__r-process.yaml"
+    },
+    {
+      "id": "l.s08a.s-process",
+      "source": "s08.fusion-hoyle",
+      "target": "s08a.heavy-elements",
+      "from": "s08.fusion-hoyle",
+      "to": "s08a.heavy-elements",
+      "from_name": "Fusion chain and carbon/oxygen (Hoyle)",
+      "to_name": "Elements beyond iron, and the radioactive ones",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "kappeler2011-s-process",
+        "burbidge1957-b2fh"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. Fusion releases energy only up to iron and nickel; beyond that, nuclei are built by catching neutrons. In the slow process (s-process) a nucleus catches a neutron, usually beta-decays before the next one arrives, and so walks up the valley of stable nuclei. It runs in the helium-burning layers of late-stage (AGB) giant stars and in massive stars, and makes about half of the solar-system amounts of the elements from copper to bismuth (Kappeler et al. 2011). The framework is Burbidge, Burbidge, Fowler and Hoyle 1957. DIAL TIES: none worked out. Neutron capture and beta decay rates depend on the strong and weak forces (standard), but no paper read gives a dial window.",
+      "path": "atlas/links/s08.fusion-hoyle__s08a.heavy-elements__s-process.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08.fusion-hoyle__s08a.heavy-elements__s-process.yaml"
+    },
+    {
       "id": "l.s11.star-elements",
       "source": "s08.fusion-hoyle",
       "target": "s11.life",
@@ -1163,6 +1501,28 @@
       "notes": "OPEN. Added 2026-12-16 (science check) so the data shows that life needs the carbon and oxygen made in stars, which s11.life already requires. Whether life could use other elements is not settled by physics. Never decides a verdict.",
       "path": "atlas/links/s08.fusion-hoyle__s11.life__star-elements.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08.fusion-hoyle__s11.life__star-elements.yaml"
+    },
+    {
+      "id": "l.s09.radiogenic-heat",
+      "source": "s08a.heavy-elements",
+      "target": "s09.planets",
+      "from": "s08a.heavy-elements",
+      "to": "s09.planets",
+      "from_name": "Elements beyond iron, and the radioactive ones",
+      "to_name": "Planets in stable orbits",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "kamland2011-geoneutrinos"
+      ],
+      "sources_count": 1,
+      "status": "active",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer; the planet windows are l.s09.planet-orbits and the stage requirements. Unstable nuclei decay on their own (alpha decay sheds a helium-4 nucleus; beta decay turns a neutron into a proton or back; gamma decay sheds a photon). For any one nucleus the moment is random; a large sample halves at a fixed rate (the half-life). The long-lived ones made in stars and mergers, uranium-238, thorium-232 and potassium-40, still heat the Earth today. KamLAND measured the antineutrinos these decays give off and found that uranium-238 and thorium-232 decay supply 20.0 TW (+8.8/-8.6), potassium-40 a further 4 TW, out of a total heat flow of 44.2 +/- 1.0 TW: about half (KamLAND 2011, abstract read via the Duke scholars record). Potassium is made by fusion in massive stars, not by neutron capture, so this link only partly runs through s08a. DIAL TIES: alpha decay half-lives are extremely sensitive to the electric force and nuclear energies (guess: Gamow tunnelling, standard but not worked out here). Whether a planet needs radioactive heat (for plate tectonics or a magnetic field) is not settled and is not claimed.",
+      "path": "atlas/links/s08a.heavy-elements__s09.planets__radiogenic-heat.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08a.heavy-elements__s09.planets__radiogenic-heat.yaml"
     },
     {
       "id": "l.s11.lambda-lifetime",
@@ -1282,21 +1642,41 @@
       "kind": "gap"
     },
     {
-      "source": "s05.hydrogen-table",
+      "source": "s03.orbits-atoms-gravity",
+      "target": "s03q.quarks",
+      "from": "s03.orbits-atoms-gravity",
+      "to": "s03q.quarks",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
+      "to_name": "Quarks and gluons (six flavours, three colours)",
+      "label": "no link recorded",
+      "kind": "gap"
+    },
+    {
+      "source": "s03n.nucleons",
+      "target": "s04.stable-atoms",
+      "from": "s03n.nucleons",
+      "to": "s04.stable-atoms",
+      "from_name": "Quarks locked into protons and neutrons",
+      "to_name": "Non-relativistic, stable atoms",
+      "label": "no link recorded",
+      "kind": "gap"
+    },
+    {
+      "source": "s05b.atoms-table",
       "target": "s07g.galaxies",
-      "from": "s05.hydrogen-table",
+      "from": "s05b.atoms-table",
       "to": "s07g.galaxies",
-      "from_name": "Hydrogen, carbon and oxygen nuclei can hold together",
+      "from_name": "Neutral atoms and the periodic table",
       "to_name": "Dark-matter clumps (first halos)",
       "label": "no link recorded",
       "kind": "gap"
     },
     {
-      "source": "s08.fusion-hoyle",
+      "source": "s08a.heavy-elements",
       "target": "s06.chemistry",
-      "from": "s08.fusion-hoyle",
+      "from": "s08a.heavy-elements",
       "to": "s06.chemistry",
-      "from_name": "Fusion chain and carbon/oxygen (Hoyle)",
+      "from_name": "Elements beyond iron, and the radioactive ones",
       "to_name": "Chemistry with water and carbon",
       "label": "no link recorded",
       "kind": "gap"
