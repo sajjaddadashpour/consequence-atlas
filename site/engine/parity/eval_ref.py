@@ -53,17 +53,22 @@ STAGES = [
     ("s01a.arrow", 2, ["s01.predictable-laws"]),
     ("s02.sharp-signals", 3, ["s01.predictable-laws"]),
     ("s03.orbits-atoms-gravity", 4, ["s01.predictable-laws"]),
-    ("s04.stable-atoms", 5, ["s03.orbits-atoms-gravity"]),
-    ("s05.hydrogen-table", 6, ["s04.stable-atoms"]),
-    ("s07g.galaxies", 7, ["s03.orbits-atoms-gravity"]),
-    ("s07.stars", 8, ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"]),
-    ("s08.fusion-hoyle", 9, ["s07.stars"]),
-    ("s06.chemistry", 10, ["s05.hydrogen-table", "s08.fusion-hoyle"]),
-    ("s09.planets", 11, ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"]),
-    ("s10.records", 12, ["s01a.arrow", "s04.stable-atoms"]),
-    ("s11.life", 13, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
-    ("s12.minds", 14, ["s11.life"]),
-    ("s13.carers", 15, ["s12.minds"]),
+    ("s03q.quarks", 5, ["s01.predictable-laws"]),
+    ("s03n.nucleons", 6, ["s03q.quarks"]),
+    ("s04.stable-atoms", 7, ["s03.orbits-atoms-gravity"]),
+    ("s05.hydrogen-table", 8, ["s03n.nucleons", "s04.stable-atoms"]),
+    ("s05a.first-elements", 9, ["s05.hydrogen-table"]),
+    ("s05b.atoms-table", 10, ["s04.stable-atoms", "s05a.first-elements"]),
+    ("s07g.galaxies", 11, ["s03.orbits-atoms-gravity"]),
+    ("s07.stars", 12, ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"]),
+    ("s08.fusion-hoyle", 13, ["s07.stars"]),
+    ("s08a.heavy-elements", 14, ["s08.fusion-hoyle"]),
+    ("s06.chemistry", 15, ["s05.hydrogen-table", "s05b.atoms-table", "s08.fusion-hoyle"]),
+    ("s09.planets", 16, ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"]),
+    ("s10.records", 17, ["s01a.arrow", "s04.stable-atoms"]),
+    ("s11.life", 18, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
+    ("s12.minds", 19, ["s11.life"]),
+    ("s13.carers", 20, ["s12.minds"]),
 ]
 # END GENERATED STAGES
 
@@ -212,6 +217,18 @@ def links_of(d):
     add("l.s10.landauer", "PASS")
     add("l.s01a.past-traces", "PASS" if arr >= 1 else "FAIL")
     add("l.s01a.toy-arrow", "PASS" if arr >= 1 else "FAIL")
+    add("l.s03q.six-quarks", "OPEN")
+    add("l.s03q.three-colours", "OPEN")
+    add("l.s03n.confinement", "OPEN")
+    add("l.s05.nuclear-force", "PASS")
+    add("l.s05a.bbn", "OPEN")
+    add("l.s05b.recombination", "OPEN")
+    add("l.s05b.shells", "OPEN")
+    add("l.s08a.s-process", "OPEN")
+    add("l.s08a.r-process", "OPEN")
+    add("l.s06.stardust", "PASS")
+    add("l.s06.shells-bonds", "PASS")
+    add("l.s09.radiogenic-heat", "PASS")
     add("l.s11.life", "OPEN")
     add("l.s11.water-carbon", "OPEN")
     add("l.s11.star-elements", "OPEN")
@@ -246,6 +263,18 @@ LINK_TO = {
     "l.s10.landauer": "s10.records",
     "l.s01a.past-traces": "s01a.arrow",
     "l.s01a.toy-arrow": "s01a.arrow",
+    "l.s03q.six-quarks": "s03q.quarks",
+    "l.s03q.three-colours": "s03q.quarks",
+    "l.s03n.confinement": "s03n.nucleons",
+    "l.s05.nuclear-force": "s05.hydrogen-table",
+    "l.s05a.bbn": "s05a.first-elements",
+    "l.s05b.recombination": "s05b.atoms-table",
+    "l.s05b.shells": "s05b.atoms-table",
+    "l.s08a.s-process": "s08a.heavy-elements",
+    "l.s08a.r-process": "s08a.heavy-elements",
+    "l.s06.stardust": "s06.chemistry",
+    "l.s06.shells-bonds": "s06.chemistry",
+    "l.s09.radiogenic-heat": "s09.planets",
     "l.s11.life": "s11.life",
     "l.s11.water-carbon": "s11.life",
     "l.s11.star-elements": "s11.life",

@@ -1,0 +1,18 @@
+id: l.s06.stardust
+from: s08.fusion-hoyle
+to: s06.chemistry
+label: IMPORTED
+condition: "true"
+sources:
+- mcguire2022-molecule-census
+- zinner1998-presolar
+status: active
+notes: 'Added 2026-12-16 (elements and chemistry pass); fills the fusion -> chemistry gap noted in verify/tests/test_graph.py. Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Stars return the carbon, nitrogen and oxygen they make to space through winds and explosions; in cold clouds these atoms form molecules. 241 molecules made of 19 elements had been found in space by 2021, from two to seventy atoms (McGuire 2022). Grains of stardust in meteorites carry the isotope fingerprints of the stars that made them (Zinner 1998; x.chemistry.presolar-grains-nucleosynthesis). DIAL TIES: through s08.fusion-hoyle (strong, alpha, strong-cp-angle via the Hoyle links).'
+plain:
+  summary: Stars throw the carbon, nitrogen and oxygen they make back into space, where it forms molecules; hundreds of kinds have been found there.
+  says: The carbon and oxygen made inside stars does not stay there. Winds from giant stars and exploding stars spread it into space. In cold clouds the atoms meet and join into molecules, from water and carbon monoxide to chains of dozens of atoms. New stars and planets form from these clouds, so they start with this chemistry already in them.
+  evidence: Taken from a 2021 count of all molecules found in space by McGuire (published 2022), and from Zinner's 1998 review of stardust grains in meteorites, whose isotopes match the stars they came from.
+  result: 241 different molecules built from 19 elements had been found in space by 2021. This link always passes in the map; whether chemistry works under other dials is tested by the other links into this step.
+  would_change_mind: Evidence that the carbon and oxygen in our solar system did not come from earlier stars.
+  why_matters: It closes the gap between stars making elements and chemistry using them.
+  written_by: Claude (first draft, 2026-12-16; field owner to check)
