@@ -79,6 +79,19 @@ NEW_SOURCES = [
     ("reg.sed", "Random electrodynamics: The theory of classical electrodynamics with classical electromagnetic zero-point radiation", 1975, "doi:10.1103/PhysRevD.11.790", ["Timothy H. Boyer"]),
     ("reg.trinification", "Triplicated Trinification", 2003, "arxiv:hep-ph/0302168", ["S. Willenbrock"]),
     ("reg.e6-gut", "A universal gauge theory model based on E6", 1976, "doi:10.1016/0370-2693(76)90417-2", ["F. Gürsey", "P. Ramond", "P. Sikivie"]),
+    # Second sweep, same day (Claude): title and authors checked against Crossref or arXiv.
+    ("reg.s-matrix-bootstrap", "Principle of Equivalence for all Strongly Interacting Particles within the S-Matrix Framework", 1961, "doi:10.1103/PhysRevLett.7.394", ["Geoffrey F. Chew", "Steven C. Frautschi"]),
+    ("reg.sugra-11d", "Supergravity theory in 11 dimensions", 1978, "doi:10.1016/0370-2693(78)90894-8", ["E. Cremmer", "B. Julia", "J. Scherk"]),
+    ("reg.gunaydin-gursey", "Quark structure and octonions", 1973, "doi:10.1063/1.1666240", ["M. Günaydin", "F. Gürsey"]),
+    ("reg.graviweak", "Chirality in unified theories of gravity", 2009, "arxiv:0909.4537", ["F. Nesti", "R. Percacci"]),
+    ("reg.agravity", "Agravity", 2014, "arxiv:1403.4226", ["Alberto Salvio", "Alessandro Strumia"]),
+    ("reg.euclidean-qg", "Action integrals and partition functions in quantum gravity", 1977, "doi:10.1103/PhysRevD.15.2752", ["G. W. Gibbons", "S. W. Hawking"]),
+    ("reg.tensor-models", "The 1/N expansion of colored tensor models", 2010, "arxiv:1011.2726", ["Razvan Gurau"]),
+    ("reg.multifractional", "Fractal universe and quantum gravity", 2009, "arxiv:0912.3142", ["Gianluca Calcagni"]),
+    ("reg.quantum-causal-histories", "Quantum causal histories", 1999, "arxiv:hep-th/9904009", ["Fotini Markopoulou"]),
+    ("reg.holographic-spacetime", "M-theory observables for cosmological space-times", 2001, "arxiv:hep-th/0102077", ["T. Banks", "W. Fischler"]),
+    ("reg.killer.witten1981-kk", "Search for a realistic Kaluza-Klein theory", 1981, "doi:10.1016/0550-3213(81)90021-3", ["Edward Witten"]),
+    ("reg.killer.bloom1969-dis", "High-Energy Inelastic e-p Scattering at 6° and 10°", 1969, "doi:10.1103/PhysRevLett.23.930", ["E. D. Bloom", "D. H. Coward", "H. DeStaebler", "J. Drees", "G. Miller", "L. W. Mo", "R. E. Taylor", "M. Breidenbach", "J. I. Friedman", "G. C. Hartmann", "H. W. Kendall"]),
 ]
 
 # slug, title, statement, area, set, refines (card id or None), verdict, source id, by, changes_if, fringe, note
@@ -133,7 +146,103 @@ INTAKE = [
     ("trinification", "Trinification SU(3)^3", "Quarks, antiquarks and leptons fill a 27 of SU(3)_C×SU(3)_L×SU(3)_R with a cyclic Z3; no gauge-boson-mediated proton decay at tree level; an E6 subgroup.", "unification", "gut", None, "OPEN", "reg.trinification", "Willenbrock 2003", GUT, False,
      "Original proposal (de Rújula, Georgi & Glashow 1984, workshop proceedings) is an external ref without a checked identifier."),
     ("e6-gut", "E6 grand unification", "One generation in the 27 of E6, with extra exotic fermions; arises naturally in heterotic-string compactifications.", "unification", "gut", None, "OPEN", "reg.e6-gut", "Gürsey, Ramond & Sikivie 1976", GUT, False, ""),
+    # --- second sweep, 2026-12-15 (Claude) -----------------------------------------------------
+    ("s-matrix-bootstrap", "S-matrix bootstrap (nuclear democracy)", "No hadron is elementary: every strongly interacting particle is a bound state of the others, and the S-matrix is fixed by self-consistency alone (Chew, 1960s); superseded by quarks and QCD after deep inelastic scattering, though bootstrap methods returned as tools.", "unification", "toe", None, "KILLED", "reg.s-matrix-bootstrap", "Chew & Frautschi 1961", REOPEN, False,
+     "GUESS: placed in the TOE set as a theory of all strong interactions that claimed to need no elementary constituents. The modern conformal and S-matrix bootstrap is a method that does not carry the 1960s claim."),
+    ("sugra-11d", "Eleven-dimensional supergravity (Kaluza–Klein unification)", "The unique supergravity in 11 dimensions was hoped to give all forces by Kaluza–Klein reduction on a 7-dimensional internal space; smooth compactifications give no chiral fermions (Witten 1981). It survives as the low-energy limit of M-theory.", "unification", "toe", None, "KILLED", "reg.sugra-11d", "Cremmer, Julia & Scherk 1978", REOPEN, False,
+     "KILLED as a realistic four-dimensional unification only; as M-theory's low-energy limit it is standard (see a.prog.string-theory)."),
+    ("gunaydin-gursey", "Octonionic quark structure (Günaydin–Gürsey)", "Quark colour SU(3) as the subgroup of the octonions' automorphism group G2 that fixes one imaginary unit; the first use of octonions for Standard-Model structure (1973).", "unification", "toe", "x.attempt.octonions", "OPEN", "reg.gunaydin-gursey", "Günaydin & Gürsey 1973", TOE, False, ""),
+    ("graviweak", "Graviweak unification (Nesti–Percacci)", "The Lorentz group of gravity and the gauge group of the forces sit in one larger group, e.g. SO(3,11) containing SO(3,1)×SO(10), with the chirality of one generation coming out of the symmetry breaking.", "unification", "toe", None, "OPEN", "reg.graviweak", "Nesti & Percacci 2009", TOE, False, ""),
+    ("agravity", "Agravity (Salvio–Strumia)", "Gravity with only dimensionless couplings (quadratic in curvature, no Planck mass in the action); the Planck mass and the weak scale are generated dynamically and the theory is renormalisable, at the price of a ghost-like spin-2 state.", "quantum-gravity", "qg", None, "OPEN", "reg.agravity", "Salvio & Strumia 2014", QG, False, ""),
+    ("euclidean-qg", "Euclidean quantum gravity (Gibbons–Hawking)", "Quantum gravity as a path integral over Riemannian (imaginary-time) geometries; reproduces black-hole entropy from the classical action, but the conformal factor makes the action unbounded below.", "quantum-gravity", "qg", None, "OPEN", "reg.euclidean-qg", "Gibbons & Hawking 1977", QG, False,
+     "Its cosmological use is a.prog.hartle-hawking."),
+    ("tensor-models", "Random tensor models", "Quantum gravity in three or more dimensions as a sum over random geometries generated by tensor Feynman graphs, generalising the matrix models of 2D gravity; the 1/N expansion is led by melonic graphs (Gurau).", "quantum-gravity", "qg", "x.attempt.gft", "OPEN", "reg.tensor-models", "Gurau 2010", QG, False, ""),
+    ("multifractional", "Multifractional spacetimes (Calcagni)", "The dimension of spacetime changes with scale through a measure that is fractal at short distances, a field-theory form of the 'dimensional flow' seen in several quantum-gravity approaches.", "quantum-gravity", "qg", None, "OPEN", "reg.multifractional", "Calcagni 2009", QG, False, ""),
+    ("quantum-causal-histories", "Quantum causal histories (Markopoulou)", "Causal sets with a Hilbert space on each event and quantum maps along the causal links, giving locally causal quantum evolution of a discrete spacetime.", "quantum-gravity", "qg", None, "OPEN", "reg.quantum-causal-histories", "Markopoulou 1999", QG, False, ""),
+    ("holographic-spacetime", "Holographic space-time (Banks–Fischler)", "Each observer's causal diamond carries a finite-dimensional Hilbert space set by its holographic area bound; spacetime and cosmology are built from the consistency of overlapping diamonds.", "quantum-gravity", "qg", None, "OPEN", "reg.holographic-spacetime", "Banks & Fischler 2001", QG, False, ""),
 ]
+
+# Lineage written into new program files only (second sweep onward). Every edge is a first draft.
+C2 = "Claude, second sweep 2026-12-15 (first draft; field owner to check). "
+LINEAGE = {
+    "s-matrix-bootstrap": [
+        {"type": "killed-by", "basis": "standard", "experiment": "Deep inelastic electron-proton scattering at SLAC (1968-69) shows point-like constituents inside the proton", "evidence_kind": "experiment", "sources": ["reg.killer.bloom1969-dis"], "note": C2 + "Bloom et al. report the scaling data; it does not name the bootstrap, so the edge is standard, not cited."},
+    ],
+    "sugra-11d": [
+        {"type": "descends-from", "to": "a.prog.kaluza-klein", "basis": "standard", "note": C2 + "The program is Kaluza-Klein reduction from 11 to 4 dimensions."},
+        {"type": "reduces-to", "to": "a.prog.supergravity-n8", "basis": "standard", "note": C2 + "Reduction on a seven-torus gives four-dimensional N=8 supergravity."},
+        {"type": "killed-by", "basis": "cited", "experiment": "Witten's 1981 no-go: smooth compactifications of 11D supergravity give no chiral fermions", "evidence_kind": "theorem", "part": "11D supergravity as a realistic 4D unification", "sources": ["reg.killer.witten1981-kk"], "note": C2 + "Witten 1981 states the obstruction directly."},
+    ],
+    "gunaydin-gursey": [],
+    "graviweak": [
+        {"type": "descends-from", "to": "a.prog.so10", "basis": "guess", "note": C2 + "The internal part of the unifying group is the SO(10) of grand unification; treating that as descent is the guess."},
+    ],
+    "agravity": [
+        {"type": "descends-from", "to": "a.prog.quadratic-gravity", "basis": "standard", "note": C2 + "Agravity is Stelle's quadratic gravity with the Einstein term generated dynamically."},
+    ],
+    "euclidean-qg": [],
+    "tensor-models": [
+        {"type": "descends-from", "to": "a.prog.gft", "basis": "standard", "note": C2 + "Colored tensor models grew out of group field theory, which is a tensor model with group-valued indices."},
+    ],
+    "multifractional": [
+        {"type": "shares-prediction", "to": "a.prog.cdt", "basis": "standard", "prediction": "The effective dimension of spacetime falls at short distances (dimensional flow)", "note": C2 + "Calcagni built the model to capture the dimensional flow reported in CDT and other approaches."},
+    ],
+    "quantum-causal-histories": [
+        {"type": "descends-from", "to": "a.prog.causal-sets", "basis": "standard", "note": C2 + "It puts quantum structure on the events and links of a causal set."},
+    ],
+    "holographic-spacetime": [
+        {"type": "descends-from", "to": "a.prog.holographic-principle", "basis": "standard", "note": C2 + "The finite Hilbert space of each diamond is set by the holographic area bound."},
+    ],
+}
+
+# Plain-English blocks for the second-sweep cards (docs/PLAIN.md rules; no numbers beyond the record).
+W = "Claude (first draft, 2026-12-15; field owner to check)"
+EV = "The atlas did not test this itself. The entry rests on one checked source{s}, and the verdict is the state of the published literature as of the sweep of 2026-12-15."
+WCM_KILLED = "Only a repeated result that overturns the evidence which killed it would reopen it, and even then only as an open question, not as an accepted theory."
+WCM_QG = "There is no direct test at the scale where quantum gravity matters; indirect signs such as tiny departures from relativity in high-energy light, or features in the early-universe record, could favour or count against it."
+WCM_TOE = "It would need to reproduce the known particles and gravity and then predict something new that is checked; failing either would count against it."
+PLAIN = {
+    "s-matrix-bootstrap": ("The 1960s bootstrap idea that no strongly interacting particle is elementary; quarks replaced it.",
+        "Chew and others proposed that every particle feeling the strong force is made of the others, and that the rules of scattering alone fix everything, with no deepest building blocks.",
+        EV.format(s=", the paper by Chew and Frautschi"), "Killed as a theory of all strong interactions: electron-proton scattering found point-like parts inside the proton, and quarks and QCD took over. Bootstrap methods live on as tools.", WCM_KILLED,
+        "It is one of the boldest attempts to explain matter without fundamental parts, and its ideas fed into early string theory."),
+    "sugra-11d": ("Eleven-dimensional supergravity was hoped to unify all forces; it could not give the handedness of real particles.",
+        "The largest consistent supergravity lives in eleven dimensions. Curling seven of them up was meant to produce all the forces we see in four.",
+        EV.format(s=", the paper by Cremmer, Julia and Scherk, plus Witten's paper for the killing result"), "Killed as a realistic unification: smooth ways of curling up the extra dimensions give no left-right asymmetric particles, which the real world has. The theory itself survives as the low-energy limit of M-theory.", WCM_KILLED,
+        "It sits on the main line from Kaluza-Klein to M-theory, and shows how a single mathematical obstacle can end an approach."),
+    "gunaydin-gursey": ("Günaydin and Gürsey found quark colour inside the symmetries of the octonions, the root of later octonion unification.",
+        "The octonions are an eight-dimensional number system. Their symmetries contain a copy of the colour symmetry of quarks, which Günaydin and Gürsey pointed out.",
+        EV.format(s=", their paper"), "Nothing yet in the sense of a test: it is a structural match, not a dynamical theory, and it predicts no new measurement on its own.", WCM_TOE,
+        "It started the line of work that tries to read the Standard Model's structure off the octonions."),
+    "graviweak": ("Graviweak unification puts gravity's symmetry and the forces' symmetry into one larger group.",
+        "Nesti and Percacci place the symmetry behind gravity together with the symmetry of the other forces in one bigger group, and get the handedness of one family of particles from how that group breaks.",
+        EV.format(s=", their paper"), "Nothing yet: no measurement has tested it.", WCM_TOE,
+        "It is one of the few attempts to unify gravity with the other forces as one symmetry, a goal shared with several entries in this set."),
+    "agravity": ("Agravity is a version of gravity with no built-in mass scale, where the Planck mass is generated.",
+        "Salvio and Strumia write gravity using only pure-number couplings, with terms squared in curvature. The strength of gravity and the weak scale then arise from the dynamics instead of being put in.",
+        EV.format(s=", their paper"), "Nothing yet: the theory can be calculated at all energies, but it carries an extra spin-2 state whose physical meaning is debated.", WCM_QG,
+        "It is a concrete answer to how gravity could be a well-behaved quantum theory and also explain why the forces have such different strengths."),
+    "euclidean-qg": ("Euclidean quantum gravity sums over curved geometries in imaginary time; it gets black-hole entropy right.",
+        "Gibbons and Hawking treat quantum gravity as a sum over all geometries, using imaginary time to make the sum better behaved.",
+        EV.format(s=", their paper"), "Partial: it reproduces the entropy of black holes from the classical action, but the sum itself is not well defined because one part of the geometry makes the action unbounded.", WCM_QG,
+        "It is the basis of the no-boundary proposal for the birth of the universe and of many black-hole entropy calculations."),
+    "tensor-models": ("Random tensor models build quantum spacetime from sums over random networks of simple pieces.",
+        "In two dimensions, sums over random matrices describe quantum gravity. Tensor models extend this to three or more dimensions, and Gurau found how to organise their sums.",
+        EV.format(s=", Gurau's paper"), "Nothing yet in observation: the main results are mathematical, and the leading contributions so far describe tree-like geometries, not a smooth four-dimensional spacetime.", WCM_QG,
+        "It is one of the routes in which spacetime emerges from a sum over discrete building blocks, alongside group field theory and triangulations."),
+    "multifractional": ("Multifractional spacetimes let the number of dimensions change with the scale you look at.",
+        "Calcagni builds field theories on a spacetime whose effective dimension shrinks at very short distances, as several quantum-gravity approaches suggest.",
+        EV.format(s=", Calcagni's paper"), "Nothing decisive yet: some versions are limited by precision measurements, but no departure has been seen.", WCM_QG,
+        "It turns a pattern shared by several approaches, fewer dimensions at small scales, into something that can be tested."),
+    "quantum-causal-histories": ("Quantum causal histories give each event in a discrete spacetime its own quantum state space.",
+        "Markopoulou starts from a causal set, a network of events ordered by cause and effect, and attaches quantum systems to the events and quantum maps to the links between them.",
+        EV.format(s=", Markopoulou's paper"), "Nothing yet: it is a framework without a measured prediction.", WCM_QG,
+        "It is a step from causal sets toward a fully quantum, locally causal picture of spacetime."),
+    "holographic-spacetime": ("Holographic space-time builds the universe from finite quantum systems, one for each observer's view.",
+        "Banks and Fischler give each observer's region of possible cause and effect a quantum system whose size is fixed by the area of its boundary, and build spacetime from how these regions fit together.",
+        EV.format(s=", their paper"), "Nothing yet: no measurement has tested it.", WCM_QG,
+        "It takes the holographic idea, that a region's content is limited by its boundary area, as the starting point for all of spacetime."),
+}
 
 VERDICT_TEXT = {
     "KILLED": "KILLED in the literature (kept in the set, shown as killed; reason in b.pattern).",
@@ -183,6 +292,21 @@ def write_program(e) -> None:
     if note:
         notes += " " + note
     lines.append(f"notes: {q(notes)}")
+    edges = LINEAGE.get(slug) or []
+    if edges:
+        lines.append("lineage:")
+        for edge in edges:
+            first = True
+            for key in ("type", "to", "basis", "part", "experiment", "evidence_kind", "prediction", "sources", "note"):
+                if key not in edge:
+                    continue
+                pre = "- " if first else "  "
+                first = False
+                if isinstance(edge[key], list):
+                    lines.append(f"{pre}{key}:")
+                    lines += [f"  - {x}" for x in edge[key]]
+                else:
+                    lines.append(f"{pre}{key}: {q(edge[key])}")
     (PROG / f"{slug}.yaml").write_text("\n".join(lines) + "\n")
 
 
@@ -214,6 +338,11 @@ def write_card(e, members: list[str]) -> None:
     else:
         rel = re.search(r"^relation: (\w+)", (XL / f"physics__physics__attempt-{base}-question.yaml").read_text(), re.M).group(1)
         lines += [f"relation: {rel}", f"rival_set: {rival_set}", "rival_role: rival", "rivals:"] + [f"- {m}" for m in members]
+    if slug in PLAIN:
+        keys = ("summary", "says", "evidence", "result", "would_change_mind", "why_matters")
+        lines.append("plain:")
+        lines += [f"  {k}: {q(v)}" for k, v in zip(keys, PLAIN[slug])]
+        lines.append(f"  written_by: {q(W)}")
     (XL / f"physics__physics__attempt-{slug}.yaml").write_text("\n".join(lines) + "\n")
 
 
@@ -325,12 +454,17 @@ def main() -> None:
             write_program(e)
         if e[5] is None:
             by_set.setdefault(SETS[e[4]][1], []).append(e)
+    # Cards that already exist are left alone: later PRs added plain blocks and edits to them.
+    def card_exists(e) -> bool:
+        return (XL / f"physics__physics__attempt-{e[0]}.yaml").exists()
+
     for base, es in by_set.items():
         members = add_members(base, [f"x.attempt.{e[0]}" for e in es])
         for e in es:
-            write_card(e, members)
+            if not card_exists(e):
+                write_card(e, members)
     for e in INTAKE:
-        if e[5] is not None:
+        if e[5] is not None and not card_exists(e):
             write_card(e, [])
     update_docs()
 

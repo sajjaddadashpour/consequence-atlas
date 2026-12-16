@@ -1,0 +1,33 @@
+id: a.prog.agravity
+kind: program
+title: "Agravity (Salvio–Strumia)"
+statement: "Gravity with only dimensionless couplings (quadratic in curvature, no Planck mass in the action); the Planck mass and the weak scale are generated dynamically and the theory is renormalisable, at the price of a ghost-like spin-2 state."
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-program
+  by: "Salvio & Strumia 2014"
+  ref: "arxiv:1403.4226"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.quantum-gravity-uv-question
+- x.attempt.agravity
+explains:
+- target: s03.orbits-atoms-gravity
+  how: "Would be the quantum completion of gravity, the theory that general relativity approximates at everyday scales."
+  basis: in-record
+- target: weak-scale
+  how: "Generates the weak scale dynamically, together with the Planck mass, instead of putting it in."
+  basis: in-record
+sources:
+- reg.agravity
+changes_if: "No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
+proposed_by: "Claude (systematic sweep 2026-12-15; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Salvio & Strumia 2014 (arxiv:1403.4226)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.quadratic-gravity"
+  basis: "standard"
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). Agravity is Stelle's quadratic gravity with the Einstein term generated dynamically."

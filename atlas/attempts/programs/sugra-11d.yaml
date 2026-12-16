@@ -1,0 +1,45 @@
+id: a.prog.sugra-11d
+kind: program
+title: "Eleven-dimensional supergravity (Kaluza–Klein unification)"
+statement: "The unique supergravity in 11 dimensions was hoped to give all forces by Kaluza–Klein reduction on a 7-dimensional internal space; smooth compactifications give no chiral fermions (Witten 1981). It survives as the low-energy limit of M-theory."
+field: physics
+area: unification
+origin:
+  type: outside-program
+  by: "Cremmer, Julia & Scherk 1978"
+  ref: "doi:10.1016/0370-2693(78)90894-8"
+label: CONJECTURE
+status: active
+verdict: KILLED
+related:
+- x.attempt.unified-theory-question
+- x.attempt.sugra-11d
+explains:
+- target: dimensions
+  how: "Starts from eleven dimensions and curls seven up, so the four large ones would be an output of how they curl."
+  basis: in-record
+- target: s00.rules
+  how: "Aimed to derive all the forces from one theory instead of choosing them."
+  basis: guess
+sources:
+- reg.sugra-11d
+changes_if: "A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED)."
+proposed_by: "Claude (systematic sweep 2026-12-15; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Cremmer, Julia & Scherk 1978 (doi:10.1016/0370-2693(78)90894-8). KILLED as a realistic four-dimensional unification only; as M-theory's low-energy limit it is standard (see a.prog.string-theory)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.kaluza-klein"
+  basis: "standard"
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). The program is Kaluza-Klein reduction from 11 to 4 dimensions."
+- type: "reduces-to"
+  to: "a.prog.supergravity-n8"
+  basis: "standard"
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). Reduction on a seven-torus gives four-dimensional N=8 supergravity."
+- type: "killed-by"
+  basis: "cited"
+  part: "11D supergravity as a realistic 4D unification"
+  experiment: "Witten's 1981 no-go: smooth compactifications of 11D supergravity give no chiral fermions"
+  evidence_kind: "theorem"
+  sources:
+  - reg.killer.witten1981-kk
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). Witten 1981 states the obstruction directly."
