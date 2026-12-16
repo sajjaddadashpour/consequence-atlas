@@ -162,13 +162,14 @@ def attempt_links(root: Path, attempts: dict[str, dict], crosslinks: list[dict])
                 continue
             if kind not in LINEAGE_WORD or to not in attempts:
                 continue
-            a["tie"].append(f'{LINEAGE_WORD[kind]}: {attempts[to]["n"]}')
+            guess = " (guess)" if str(e.get("basis") or "").strip() == "guess" else ""
+            a["tie"].append(f'{LINEAGE_WORD[kind]}{guess}: {attempts[to]["n"]}')
             if kind == "descends-from":
-                attempts[to]["tie"].append(f'Led to: {a["n"]}')
+                attempts[to]["tie"].append(f'Led to{guess}: {a["n"]}')
             elif kind == "shares-prediction":
-                attempts[to]["tie"].append(f'Shares a prediction with: {a["n"]}')
+                attempts[to]["tie"].append(f'Shares a prediction with{guess}: {a["n"]}')
             elif kind == "reduces-to":
-                attempts[to]["tie"].append(f'Comes out of: {a["n"]}')
+                attempts[to]["tie"].append(f'Comes out of{guess}: {a["n"]}')
     for a in attempts.values():
         a["tie"] = list(dict.fromkeys(a["tie"]))
 
@@ -316,10 +317,11 @@ def build_front(root: Path, index: dict) -> dict:
         weak_bits.append(f"{len(guesses)} guess" + ("" if len(guesses) == 1 else "es"))
     if named:
         weak_bits.append(f"{len(named)} named only")
+    rcount = Counter(a["v"] for a in rivals)
     figs = [
         {"big": f"{n_solid} of {n_steps}", "what": "steps worked out", "more": ", ".join(weak_bits)},
         {"big": str(len(every)), "what": "theories and attempts",
-         "more": f"{len(rivals)} rival answers, {vcount.get('KILLED', 0)} ruled out, {vcount.get('SURVIVED', 0)} survive every test"},
+         "more": f"{len(rivals)} rival answers: {rcount.get('KILLED', 0)} ruled out, {rcount.get('SURVIVED', 0)} survive every test"},
     ]
     bench = bench_numbers(root)
     if bench:

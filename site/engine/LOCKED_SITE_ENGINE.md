@@ -96,6 +96,7 @@ Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS 
 | l.s07g.baryon-silk (2026-12-16a) | baryon_asymmetry<5.36 | | | ≥5.36 | |
 | l.s09.q-encounters (2026-12-16a) | fluctuation_amplitude<5 | | ≥5 | | |
 | l.s11.life, l.s11.water-carbon, l.s11.star-elements (2026-12-16), l.s12.minds, l.s13.carers | | | | | OPEN |
+| l.s01b.outcomes, l.s07b.black-holes (2026-12-16, science check: placeholders so these steps are not graded as worked out) | | | | | OPEN |
 | l.s03q.six-quarks, l.s03q.three-colours, l.s03n.confinement, l.s05a.bbn, l.s05b.recombination, l.s05b.shells, l.s08a.s-process, l.s08a.r-process (2026-12-16, elements and chemistry pass; happened in ours, dial dependence not modelled) | | | | | OPEN |
 | l.s05.nuclear-force, l.s06.stardust, l.s06.shells-bonds, l.s09.radiogenic-heat (2026-12-16; mechanism, not a gate, like l.s10.landauer) | always | | | | |
 

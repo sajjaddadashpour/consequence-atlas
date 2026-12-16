@@ -29,7 +29,7 @@ def test_graph_matches_locked_registry():
     assert graph["counts"]["stages"] == 23  # s01a.arrow (2026-12-16); + quarks, nucleons, first elements, atoms table, heavy elements (elements pass 2026-12-16); + definite outcomes, black holes (2026-12-16)
     assert graph["counts"]["dials"] == 13  # 9 with chain windows + 4 open dials (hubble-rate added 2026-12-16)
     assert graph["counts"]["nodes"] == 36
-    assert graph["counts"]["edges"] == 44  # + l.s11.water-carbon, l.s11.star-elements; + 12 elements-pass links (2026-12-16); + l.s07g.baryon-silk, l.s09.q-encounters (atlas@locked-2026-12-16a)
+    assert graph["counts"]["edges"] == 46  # + l.s11.water-carbon, l.s11.star-elements; + 12 elements-pass links; + l.s01b.outcomes, l.s07b.black-holes (2026-12-16); + l.s07g.baryon-silk, l.s09.q-encounters (atlas@locked-2026-12-16a)
     assert graph["counts"]["nodes"] == graph["counts"]["stages"] + graph["counts"]["dials"]
     assert all(gap["label"] == GAP_LABEL for gap in graph["gaps"])
     assert all(gap.get("kind") == "gap" for gap in graph["gaps"])
@@ -45,13 +45,12 @@ def test_graph_matches_locked_registry():
         ("s03.orbits-atoms-gravity", "s03q.quarks"),
         ("s03n.nucleons", "s04.stable-atoms"),
         ("s05b.atoms-table", "s07g.galaxies"),
-        ("s07.stars", "s07b.black-holes"),
         ("s07b.black-holes", "s08.fusion-hoyle"),
         ("s08a.heavy-elements", "s06.chemistry"),
         ("s06.chemistry", "s09.planets"),
         ("s09.planets", "s10.records"),
     }
-    assert graph["counts"]["gaps"] == 11  # + definite outcomes and black holes, named steps with no link card yet (2026-12-16)
+    assert graph["counts"]["gaps"] == 10  # + definite outcomes and black holes, named steps (2026-12-16); stars -> black holes now has a link card
 
 
 def test_graph_does_not_invent_edges():
