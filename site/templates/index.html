@@ -13,6 +13,7 @@
   <meta property="og:description" content="{{FRONT_HEAD}}">
   <meta property="og:url" content="https://toeatlas.si/">
   <meta property="og:type" content="website">
+  <link rel="stylesheet" href="site.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="home.css?v={{ASSET_VERSION}}">
   <script>
     // Old shared playground links were addresses like toeatlas.si/#...; the playground now lives at lab.html.
@@ -25,29 +26,7 @@
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Family strip: one shared bar across the sites. Serai Designer tunes it once for all of them. -->
-  <nav class="family" aria-label="Sister projects" data-family-strip>
-    <div class="wrap family-inner">
-      <a href="https://toeatlas.si/" aria-current="page">TOE Atlas</a>
-      <a href="https://chronoglobe.si/">Chronoglobe</a>
-      <a href="https://serai.one/">Serai</a>
-      <a href="https://theagora.one/">Agora</a>
-      <a href="https://civilcompass.one/">Civil Compass</a>
-    </div>
-  </nav>
-
-  <header class="top">
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="favicon.svg" width="24" height="24" alt="">TOE Atlas</a>
-      <nav class="main-nav" aria-label="Site">
-        <a href="lab.html">Lab</a>
-        <a href="registry.html">Registry</a>
-        <a href="fullmap.html">Full map</a>
-        <a href="graph.html">Graph</a>
-        <a href="{{REPO_URL}}">GitHub</a>
-      </nav>
-    </div>
-  </header>
+  {{SITE_HEADER:index}}
 
   <main id="main" class="wrap">
     <h1>{{FRONT_HEAD}}</h1>
@@ -110,10 +89,7 @@
     </details>
   </main>
 
-  <footer class="foot wrap">
-    <span>TOE Consequences Atlas · code MIT, data CC BY 4.0 · built from commit <code>{{SOURCE_COMMIT_SHORT}}</code> · plain-English texts are first drafts for field owners to check</span>
-    <span><a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a> · <a href="{{REPO_URL}}">GitHub</a></span>
-  </footer>
+  {{SITE_FOOTER}}
   <script src="front.js?v={{ASSET_VERSION}}" defer></script>
 </body>
 </html>
