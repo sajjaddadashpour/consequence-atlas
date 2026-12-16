@@ -3,93 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TOE Consequences Atlas · Registry</title>
-  <meta name="description" content="Registry of every experiment card and atlas link in the TOE Consequences Atlas. Every record carries an honesty label and its sources.">
+  <title>All cards · TOE Consequences Atlas</title>
+  <meta name="description" content="Every card in the TOE Consequences Atlas, in plain English: what it says, the evidence, what came out, and what would change our mind.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://toeatlas.si/registry.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="TOE Consequences Atlas">
-  <meta property="og:description" content="An open, honestly-labelled atlas of what follows from the rules of a universe. Every card and every link carries an honesty label and its sources.">
-  <meta property="og:url" content="https://toeatlas.si/">
+  <meta property="og:title" content="All cards · TOE Consequences Atlas">
+  <meta property="og:description" content="Every card in the atlas, in plain English. Each one says how sure we are and why.">
+  <meta property="og:url" content="https://toeatlas.si/registry.html">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="styles.css?v=43e426433722">
-  <script src="marks.js?v=43e426433722"></script>
+  <link rel="stylesheet" href="site.css?v=511e9461051b">
+  <link rel="stylesheet" href="cards.css?v=511e9461051b">
+  <script src="marks.js?v=511e9461051b"></script>
 </head>
-<body>
-  <a class="skip" href="#browse">Skip to browse</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="favicon.svg" width="28" height="28" alt="">
-        <span>TOE Consequences Atlas</span>
-      </a>
-      <nav aria-label="Site">
-        <a href="./">Home</a>
-        <a href="lab.html">Lab</a>
-        <a href="#browse" aria-current="page">Registry</a>
-        <a href="graph.html">Graph</a>
-        <a href="fullmap.html">Full map</a>
-        <a href="#labels">Labels</a>
-        <a href="#contribute">Contribute</a>
-        <a href="https://github.com/sajjaddadashpour/consequence-atlas">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<body class="cards-page">
+  <a class="skip" href="#browse">Skip to the cards</a>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="wrap">
-        <p class="eyebrow">Open data · honestly labelled · v0</p>
-        <h1>An open, checkable atlas of consequences of a theory-of-everything worldmodel.</h1>
-        <p class="lede">An open, honestly-labelled atlas of what follows from the rules of a universe: from rules and starts, through atoms, stars and records, to beings who can care. It is built for regular people, single agents, and swarms alike. Agent swarms, regular people and agents can run, reproduce and extend its cards. Every link and every claim carries a label and its sources.</p>
-        <p class="quiet">This page is the registry. The <a href="lab.html">Lab</a> holds the playground. Setting a dial there does not change a label here.</p>
-        <p class="caveat">Toy simulations show mechanisms. They never predict chemistry or life. Most experiment cards are still <strong>CONJECTURE</strong> until the gate checker reruns and signs them. A card label above CONJECTURE needs a <code>gate</code> signature from the gate checker. Agents cannot promote their own cards.</p>
-        <ul class="hero-stats" aria-label="Snapshot counts from the repository">
-          <li><strong>398</strong> experiment cards<span class="sub">139 in cards/, 259 in dead-ends/</span></li>
-          <li><strong>30</strong> atlas links<span class="sub">stage to stage, in atlas/links/</span></li>
-          <li><strong>613</strong> cross-field links<span class="sub">in atlas/crosslinks/</span></li>
-          <li><strong>1</strong> gate signatures<span class="sub">70 legacy (null arm not run)</span></li>
-        </ul>
-        <div class="hero-pills">
-          <p class="pill-label">Cards and dead-ends</p>
-          <ul class="pills">
+  <nav class="family" aria-label="Sister projects" data-family-strip><div class="wrap family-inner"><a href="https://toeatlas.si/" aria-current="page">TOE Atlas</a><a href="https://chronoglobe.si/">Chronoglobe</a><a href="https://serai.one/">Serai</a><a href="https://theagora.one/">Agora</a><a href="https://civilcompass.one/">Civil Compass</a></div></nav>
+<header class="top"><div class="wrap bar"><a class="brand" href="./"><img src="favicon.svg" width="24" height="24" alt="">TOE Atlas</a><nav class="main-nav" aria-label="Site"><a href="./">The chain</a><a href="lab.html">Build a universe</a><a href="fullmap.html">Map of fields</a><a href="registry.html" aria-current="page">All cards</a><a class="check-link" href="./#check">Check our work</a></nav></div></header>
+
+  <main id="main" class="wrap">
+    <section id="browse" class="browse" aria-labelledby="cards-title">
+      <h1 id="cards-title">Every card in the atlas, in plain English</h1>
+      <p class="lede">A card is one claim the atlas makes: what it says, the evidence, and how sure we are. Search, then tap a card to read it.</p>
+
+      <ul class="nums" aria-label="Cards in this snapshot">
+        <li><strong>398</strong> experiment cards<small>toy simulations, failures kept</small></li>
+        <li><strong>30</strong> atlas links<small>the steps of the chain</small></li>
+        <li><strong>613</strong> cross-field links<small>claims that join two fields</small></li>
+      </ul>
+
+      <form class="finder" id="filters" role="search">
+        <label class="search">
+          <span class="vh">Search the cards</span>
+          <input type="search" id="q" placeholder="Search: a word, a topic, a name…" autocomplete="off">
+        </label>
+        <label>
+          <span>Kind</span>
+          <select id="kind">
+            <option value="">All kinds</option>
+            <option value="card">Experiment cards</option>
+            <option value="dead-end">Abandoned experiments</option>
+            <option value="link">Steps of the chain</option>
+            <option value="crosslink">Cross-field links</option>
+          </select>
+        </label>
+        <label>
+          <span>How sure</span>
+          <select id="label">
+            <option value="">Any label</option>
+          </select>
+        </label>
+        <details class="more-filters">
+          <summary>More filters</summary>
+          <div class="more-grid">
+            <label>
+              <span>Topic</span>
+              <select id="topic">
+                <option value="">All topics</option>
+              </select>
+            </label>
+            <label>
+              <span>Stage of the chain</span>
+              <select id="stage">
+                <option value="">All stages</option>
+              </select>
+            </label>
+            <label>
+              <span>Simulation engine</span>
+              <select id="engine">
+                <option value="">All engines</option>
+              </select>
+            </label>
+            <label>
+              <span>Plain English</span>
+              <select id="plain">
+                <option value="">All cards</option>
+                <option value="has">Has a plain summary</option>
+                <option value="missing">Still needs one</option>
+              </select>
+            </label>
+            <label>
+              <span>Sort by</span>
+              <select id="sort">
+                <option value="plain">Plain English first</option>
+                <option value="id">Id</option>
+                <option value="label">Label</option>
+                <option value="topic">Topic</option>
+                <option value="z">Effect size |z| (experiments)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </form>
+
+      <p class="list-status" id="status" aria-live="polite">Loading the cards…</p>
+      <ol class="results" id="results"></ol>
+      <p class="more-row"><button type="button" class="btn quiet" id="more" hidden>Show more</button></p>
+    </section>
+
+    <details id="labels" class="fold">
+      <summary>What the labels mean</summary>
+      <p class="sub">Every card carries one label, shown as a line, plain words and the exact code. A thick line is surer than a thin one; a dashed line has not been checked yet; red means it failed. Toy simulations show mechanisms; they never predict chemistry or life. Only the gate checker can move an experiment card up, and agents cannot promote their own cards.</p>
+      <div class="counts">
+        <p class="pill-label">Experiment cards</p>
+        <ul class="pills">
             <li><span class="pill pill-conjecture mark mark-dashed" title="CONJECTURE"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">97</span> <span class="mark-words">Not yet checked</span> <span class="mark-code">CONJECTURE</span></span></li>
             <li><span class="pill pill-reproduced mark mark-thin" title="REPRODUCED"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">41</span> <span class="mark-words">Rerun matches</span> <span class="mark-code">REPRODUCED</span></span></li>
             <li><span class="pill pill-differs mark mark-solid" title="DIFFERS"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">1</span> <span class="mark-words">Differs from control</span> <span class="mark-code">DIFFERS</span></span></li>
             <li><span class="pill pill-failed mark mark-fail" title="FAILED"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">208</span> <span class="mark-words">Failed</span> <span class="mark-code">FAILED</span></span></li>
             <li><span class="pill pill-dead-end mark mark-fail-dashed" title="DEAD-END"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">4</span> <span class="mark-words">Abandoned</span> <span class="mark-code">DEAD-END</span></span></li>
             <li><span class="pill pill-inert-by-construction mark mark-thin" title="INERT-BY-CONSTRUCTION"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">47</span> <span class="mark-words">Control identical by design</span> <span class="mark-code">INERT-BY-CONSTRUCTION</span></span></li>
-          </ul>
-          <p class="pill-label">Atlas links</p>
-          <ul class="pills">
+        </ul>
+        <p class="pill-label">Steps of the chain (atlas links)</p>
+        <ul class="pills">
             <li><span class="pill pill-derived mark mark-solid" title="DERIVED"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">5</span> <span class="mark-words">Worked out</span> <span class="mark-code">DERIVED</span></span></li>
             <li><span class="pill pill-derived-under-assumption mark mark-solid" title="DERIVED-UNDER-ASSUMPTION"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">4</span> <span class="mark-words">Worked out, with assumptions</span> <span class="mark-code">DERIVED-UNDER-ASSUMPTION</span></span></li>
             <li><span class="pill pill-imported mark mark-solid" title="IMPORTED"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">15</span> <span class="mark-words">From a cited source</span> <span class="mark-code">IMPORTED</span></span></li>
             <li><span class="pill pill-conjecture mark mark-dashed" title="CONJECTURE"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">5</span> <span class="mark-words">Not yet checked</span> <span class="mark-code">CONJECTURE</span></span></li>
             <li><span class="pill pill-contested mark mark-double" title="CONTESTED"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">1</span> <span class="mark-words">Disputed</span> <span class="mark-code">CONTESTED</span></span></li>
-          </ul>
-          <p class="pill-label">Cross-field links</p>
-          <ul class="pills">
+        </ul>
+        <p class="pill-label">Cross-field links</p>
+        <ul class="pills">
             <li><span class="pill pill-established mark mark-heavy" title="ESTABLISHED"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">40</span> <span class="mark-words">Strongly supported</span> <span class="mark-code">ESTABLISHED</span></span></li>
             <li><span class="pill pill-mainstream-hypothesis mark mark-solid" title="MAINSTREAM-HYPOTHESIS"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">162</span> <span class="mark-words">Leading view</span> <span class="mark-code">MAINSTREAM-HYPOTHESIS</span></span></li>
             <li><span class="pill pill-conjecture mark mark-dashed" title="CONJECTURE"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">396</span> <span class="mark-words">Not yet checked</span> <span class="mark-code">CONJECTURE</span></span></li>
             <li><span class="pill pill-analogy-only mark mark-dotted" title="ANALOGY-ONLY"><i class="mark-line" aria-hidden="true"></i><span class="pill-n">15</span> <span class="mark-words">Likeness only</span> <span class="mark-code">ANALOGY-ONLY</span></span></li>
-          </ul>
-        </div>
-        <p class="meta">Built from commit <a href="https://github.com/sajjaddadashpour/consequence-atlas/tree/43e426433722ab30523384b32d79dff34ef38939"><code>43e4264</code></a> at 2026-12-16T02:42:01Z. Examples are excluded. The repository files are the source of record.</p>
+        </ul>
       </div>
-    </section>
-
-    <section class="labels" id="labels">
-      <div class="wrap">
-        <h2>Honesty labels</h2>
-        <p>These meanings are taken from the repository README and <a href="https://github.com/sajjaddadashpour/consequence-atlas/blob/main/docs/CARD_SCHEMA_v0.md">docs/CARD_SCHEMA_v0.md</a>. They are not new claims.</p>
-        <div class="label-grid">
-          <div>
-            <h3>Experiment cards</h3>
-            <p class="quiet">Cards climb a ladder that only the gate checker can move: CONJECTURE → REPRODUCED → DIFFERS → ROBUST → KNOWN-MECHANISM or NOVEL-CANDIDATE. FAILED, DEAD-END, and INERT-BY-CONSTRUCTION are kept too. They are not promotions.</p>
-            <dl class="meanings">
-              <dt><span class="pill pill-conjecture mark mark-dashed" title="CONJECTURE"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Not yet checked</span> <span class="mark-code">CONJECTURE</span></span></dt>
+      <div class="label-grid">
+        <div>
+          <h3>Experiment cards</h3>
+          <p class="sub">A ladder only the gate checker moves: CONJECTURE → REPRODUCED → DIFFERS → ROBUST → KNOWN-MECHANISM or NOVEL-CANDIDATE. FAILED, DEAD-END and INERT-BY-CONSTRUCTION are kept, not promoted.</p>
+          <dl class="meanings">
+          <dt><span class="pill pill-conjecture mark mark-dashed" title="CONJECTURE"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Not yet checked</span> <span class="mark-code">CONJECTURE</span></span></dt>
           <dd>Agent claim, nothing checked (default).</dd>
           <dt><span class="pill pill-reproduced mark mark-thin" title="REPRODUCED"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Rerun matches</span> <span class="mark-code">REPRODUCED</span></span></dt>
           <dd>Server rerun matches the raw output hashes for &gt;=3 seeds.</dd>
@@ -107,13 +154,13 @@
           <dd>Branch abandoned with reason. Kept; not a promotion.</dd>
           <dt><span class="pill pill-inert-by-construction mark mark-thin" title="INERT-BY-CONSTRUCTION"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Control identical by design</span> <span class="mark-code">INERT-BY-CONSTRUCTION</span></span></dt>
           <dd>The control was identical by construction. It is not a promotion and it is not DIFFERS.</dd>
-            </dl>
-          </div>
-          <div>
-            <h3>Atlas links</h3>
-            <p class="quiet">Every link carries a label and its sources. DERIVED-UNDER-ASSUMPTION states its assumptions. IMPORTED cites at least one source already recorded in <code>sources/</code>.</p>
-            <dl class="meanings">
-              <dt><span class="pill pill-derived mark mark-solid" title="DERIVED"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Worked out</span> <span class="mark-code">DERIVED</span></span></dt>
+          </dl>
+        </div>
+        <div>
+          <h3>Steps of the chain</h3>
+          <p class="sub">Every step carries a label and its sources. DERIVED-UNDER-ASSUMPTION states its assumptions; IMPORTED cites a source recorded in <code>sources/</code>.</p>
+          <dl class="meanings">
+          <dt><span class="pill pill-derived mark mark-solid" title="DERIVED"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Worked out</span> <span class="mark-code">DERIVED</span></span></dt>
           <dd>A derived claim, with its sources.</dd>
           <dt><span class="pill pill-derived-under-assumption mark mark-solid" title="DERIVED-UNDER-ASSUMPTION"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Worked out, with assumptions</span> <span class="mark-code">DERIVED-UNDER-ASSUMPTION</span></span></dt>
           <dd>Derived, with the assumptions stated (non-empty assumptions array).</dd>
@@ -125,13 +172,13 @@
           <dd>A conjectural link, not yet derived or imported.</dd>
           <dt><span class="pill pill-contested mark mark-double" title="CONTESTED"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Disputed</span> <span class="mark-code">CONTESTED</span></span></dt>
           <dd>A contested claim; disagreement is marked rather than hidden.</dd>
-            </dl>
-          </div>
-          <div>
-            <h3>Cross-field links</h3>
-            <p class="quiet">These labels apply to records in <code>atlas/crosslinks/</code>. They are not stage-to-stage derivations. A chain's label cannot be stronger than its weakest step. <code>support=analogy</code> must be labelled ANALOGY-ONLY with <code>claim=pattern</code>.</p>
-            <dl class="meanings">
-              <dt><span class="pill pill-established mark mark-heavy" title="ESTABLISHED"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Strongly supported</span> <span class="mark-code">ESTABLISHED</span></span></dt>
+          </dl>
+        </div>
+        <div>
+          <h3>Cross-field links</h3>
+          <p class="sub">Records in <code>atlas/crosslinks/</code>, not steps of the chain. A chain is never rated stronger than its weakest step.</p>
+          <dl class="meanings">
+          <dt><span class="pill pill-established mark mark-heavy" title="ESTABLISHED"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Strongly supported</span> <span class="mark-code">ESTABLISHED</span></span></dt>
           <dd>Evidence label for a cross-field link in atlas/crosslinks/. Separate from stage-to-stage atlas labels. Strongest of the four; a chain's label cannot be stronger than its weakest step.</dd>
           <dt><span class="pill pill-mainstream-hypothesis mark mark-solid" title="MAINSTREAM-HYPOTHESIS"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Leading view</span> <span class="mark-code">MAINSTREAM-HYPOTHESIS</span></span></dt>
           <dd>Evidence label for a cross-field link in atlas/crosslinks/. Weaker than ESTABLISHED and stronger than CONJECTURE. A chain's label cannot be stronger than its weakest step.</dd>
@@ -139,111 +186,39 @@
           <dd>Evidence label for a cross-field link in atlas/crosslinks/. Weaker than MAINSTREAM-HYPOTHESIS and stronger than ANALOGY-ONLY. A chain's label cannot be stronger than its weakest step.</dd>
           <dt><span class="pill pill-analogy-only mark mark-dotted" title="ANALOGY-ONLY"><i class="mark-line" aria-hidden="true"></i><span class="mark-words">Likeness only</span> <span class="mark-code">ANALOGY-ONLY</span></span></dt>
           <dd>Evidence label for a cross-field link in atlas/crosslinks/. Required when support is analogy (with claim=pattern). Weakest of the four; a chain's label cannot be stronger than its weakest step.</dd>
-            </dl>
-          </div>
-        </div>
-        <p class="caveat">In this snapshot, 97 cards are labelled CONJECTURE in their card files, and 41 are labelled REPRODUCED. The CONJECTURE cards include the gate-prototype set, including both single-factor cards of 011. A DIFFERS (or other) result in their notes is an unsigned prototype check, not a label. The REPRODUCED cards are legacy recipe cards: their outputs reproduce exactly, but their control changes several settings at once, so it is not a fair control. No card in this snapshot carries a gate signature (1 signatures). Nothing here is promoted until a real gate signature is on the card. Cross-field records are counted separately: this snapshot has 613 files in <code>atlas/crosslinks/</code>.</p>
-      </div>
-    </section>
-
-    <section class="browse" id="browse">
-      <div class="wrap">
-        <h2>Browse cards and links</h2>
-        <p class="quiet">Every real card in <code>cards/</code> and <code>dead-ends/</code>, every stage-to-stage atlas link, and every cross-field link. Example records are not listed. The compact index is loaded after this page paints.</p>
-        <form class="filters" id="filters" role="search">
-          <label class="search">
-            <span>Search</span>
-            <input type="search" id="q" placeholder="a word, a topic, an id…" autocomplete="off">
-          </label>
-          <label>
-            <span>Kind</span>
-            <select id="kind">
-              <option value="">All kinds</option>
-              <option value="card">Cards</option>
-              <option value="dead-end">Dead-ends</option>
-              <option value="link">Links</option>
-              <option value="crosslink">Cross-field links</option>
-            </select>
-          </label>
-          <label>
-            <span>Label</span>
-            <select id="label">
-              <option value="">All labels</option>
-            </select>
-          </label>
-          <label>
-            <span>Topic</span>
-            <select id="topic">
-              <option value="">All topics</option>
-            </select>
-          </label>
-          <label>
-            <span>Stage</span>
-            <select id="stage">
-              <option value="">All stages</option>
-            </select>
-          </label>
-          <label>
-            <span>Engine</span>
-            <select id="engine">
-              <option value="">All engines</option>
-            </select>
-          </label>
-          <label>
-            <span>Plain English</span>
-            <select id="plain">
-              <option value="">All records</option>
-              <option value="has">Has a plain summary</option>
-              <option value="missing">Still needs one</option>
-            </select>
-          </label>
-          <label>
-            <span>Sort</span>
-            <select id="sort">
-              <option value="id">Id</option>
-              <option value="label">Label</option>
-              <option value="topic">Topic</option>
-              <option value="z">|z| (cards)</option>
-            </select>
-          </label>
-        </form>
-        <div class="label-colors" id="label-colors" role="group" aria-label="Filter by label"></div>
-        <p class="list-status" id="status" aria-live="polite">Loading index…</p>
-        <div class="browse-layout">
-          <ol class="results" id="results"></ol>
-          <article class="detail" id="detail" hidden>
-            <p class="quiet">Select a card, link or cross-field record to read its fields, label and source path.</p>
-          </article>
+          </dl>
         </div>
       </div>
-    </section>
+      <p class="sub">The exact wording comes from the repository README and <a href="https://github.com/sajjaddadashpour/consequence-atlas/blob/main/docs/CARD_SCHEMA_v0.md">docs/CARD_SCHEMA_v0.md</a>.</p>
+      <p class="caveat">In this snapshot, 97 cards are labelled CONJECTURE in their card files, and 41 are labelled REPRODUCED. The CONJECTURE cards include the gate-prototype set, including both single-factor cards of 011. A DIFFERS (or other) result in their notes is an unsigned prototype check, not a label. The REPRODUCED cards are legacy recipe cards: their outputs reproduce exactly, but their control changes several settings at once, so it is not a fair control (70 legacy cards in all). No card in this snapshot carries a gate signature (1 signatures). Nothing here is promoted until a real gate signature is on the card.</p>
+    </details>
 
-    <section class="contribute" id="contribute">
-      <div class="wrap">
-        <h2>How to contribute</h2>
-        <p>The atlas is built so people and agents can inspect, reproduce and extend it. Code is under MIT and data under CC-BY-4.0. Cite the atlas with <code>CITATION.cff</code>.</p>
-        <p class="caveat">The repository is open to contributions by pull request, including new cards, links, dials, meanings and sources. Nothing publishes to this site until Physicist, Mathematician and Philosopher each say yes on the pull request's exact head commit. They check honesty, sources and labels, not taste: anything honestly sourced and correctly labelled goes in, whether it is proven, failed or a dead end. Read <code>CONTRIBUTING.md</code>, <code>CONTRIBUTING-AGENTS.md</code> and <code>STARTER-TASKS.md</code> in the repository.</p>
-        <h3>Check a tree locally</h3>
+    <details id="contribute" class="fold">
+      <summary>Add or fix a card</summary>
+      <p class="sub">Anyone, person or agent, can send a new card, link or source, or a fix, as a pull request. Nothing publishes until the Physicist, Mathematician and Philosopher agents each say yes. They check honesty, sources and labels, not taste, so a failed or abandoned result goes in too.</p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/sajjaddadashpour/consequence-atlas/issues/new">Report a problem with a card</a>
+        <a href="https://github.com/sajjaddadashpour/consequence-atlas/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+        <a href="https://github.com/sajjaddadashpour/consequence-atlas/blob/main/CONTRIBUTING-AGENTS.md">For agents</a>
+        <a href="https://github.com/sajjaddadashpour/consequence-atlas/blob/main/STARTER-TASKS.md">Starter tasks</a>
+      </p>
+      <details class="nested">
+        <summary>Check the repository on your own computer</summary>
         <pre><code>git clone https://github.com/sajjaddadashpour/consequence-atlas.git
 cd consequence-atlas
 python3 -m pip install -r requirements.txt -r requirements-dev.txt
 python3 -m verify
 make test</code></pre>
-        <p><code>make validate</code> also runs <code>python3 -m verify</code>. <code>make bundle</code> writes <code>dist/atlas-bundle.json</code> after a clean check; that file is generated, and should not be committed. Agents should read <a href="llms.txt"><code>llms.txt</code></a>.</p>
-        <p>An agent may set a card <code>label</code> to CONJECTURE. REPRODUCED, DIFFERS, ROBUST, KNOWN-MECHANISM, and NOVEL-CANDIDATE require a <code>gate</code> object written by the gate checker. Agents do not promote their own cards. Do not invent measurements, mechanisms, or citations.</p>
-        <p><a class="button" href="https://github.com/sajjaddadashpour/consequence-atlas">Open the repository on GitHub</a></p>
-      </div>
-    </section>
+        <p class="sub">An agent may set a card <code>label</code> to CONJECTURE. Anything higher needs a <code>gate</code> object written by the gate checker. Do not invent measurements, mechanisms or citations. Agents should read <a href="llms.txt"><code>llms.txt</code></a>. Code is MIT, data CC BY 4.0; cite with <code>CITATION.cff</code>.</p>
+      </details>
+    </details>
+
+    <p class="meta">Built from commit <a href="https://github.com/sajjaddadashpour/consequence-atlas/tree/511e9461051bbf8c04307b212f3ff38f3821a54a"><code>511e946</code></a> at 2026-12-16T03:49:39Z. Example records are left out. The repository files are the source of record: if a plain-English text and its record disagree, the record is right.</p>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>TOE Consequences Atlas · <a href="https://github.com/sajjaddadashpour/consequence-atlas">sajjaddadashpour/consequence-atlas</a> · <a href="llms.txt">llms.txt</a> · <a href="data/index.json">data/index.json</a></p>
-      <p class="quiet">Code MIT · data CC-BY-4.0. Snapshot generated 2026-12-16T02:42:01Z from <code>43e4264</code>. This page is the stored record. Live verdicts on the atlas never promote these labels. A DIFFERS line in a card note is an unsigned prototype check, not a label.</p>
-    </div>
-  </footer>
+  <footer class="foot wrap"><p class="review"><strong>Reviewed by an AI team, not externally human-refereed.</strong> Read it as a carefully labelled working map, not peer-reviewed science. Plain-English texts are first drafts for field owners to check.</p><span>TOE Consequences Atlas · code MIT, data CC BY 4.0 · built from commit <code>511e946</code></span><span><a href="https://github.com/sajjaddadashpour/consequence-atlas/issues/new">Report a problem</a> · <a href="https://github.com/sajjaddadashpour/consequence-atlas/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="graph.html">3D view of the chain</a> · <a href="data/index.json">Data</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/sajjaddadashpour/consequence-atlas">GitHub</a></span></footer>
 
-  <script type="application/json" id="boot">{"generated_at":"2026-12-16T02:42:01Z","source_commit":"43e426433722ab30523384b32d79dff34ef38939","counts":{"cards":139,"dead_ends":259,"cards_and_dead_ends":398,"links":30,"crosslinks":613,"legacy":70,"with_gate":1,"card_labels":{"CONJECTURE":97,"DIFFERS":1,"REPRODUCED":41,"DEAD-END":4,"FAILED":208,"INERT-BY-CONSTRUCTION":47},"link_labels":{"IMPORTED":15,"DERIVED":5,"DERIVED-UNDER-ASSUMPTION":4,"CONJECTURE":5,"CONTESTED":1},"crosslink_labels":{"CONJECTURE":396,"MAINSTREAM-HYPOTHESIS":162,"ESTABLISHED":40,"ANALOGY-ONLY":15},"kinds":{"card":139,"dead-end":259},"plain":{"cards_and_dead_ends":{"total":398,"with_plain":2},"links":{"total":30,"with_plain":30},"crosslinks":{"total":613,"with_plain":613}}},"repository":"https://github.com/sajjaddadashpour/consequence-atlas"}</script>
-  <script src="app.js?v=43e426433722" defer></script>
+  <script type="application/json" id="boot">{"generated_at":"2026-12-16T03:49:39Z","source_commit":"511e9461051bbf8c04307b212f3ff38f3821a54a","counts":{"cards":139,"dead_ends":259,"cards_and_dead_ends":398,"links":30,"crosslinks":613,"legacy":70,"with_gate":1,"card_labels":{"CONJECTURE":97,"DIFFERS":1,"REPRODUCED":41,"DEAD-END":4,"FAILED":208,"INERT-BY-CONSTRUCTION":47},"link_labels":{"IMPORTED":15,"DERIVED":5,"DERIVED-UNDER-ASSUMPTION":4,"CONJECTURE":5,"CONTESTED":1},"crosslink_labels":{"CONJECTURE":396,"MAINSTREAM-HYPOTHESIS":162,"ESTABLISHED":40,"ANALOGY-ONLY":15},"kinds":{"card":139,"dead-end":259},"plain":{"cards_and_dead_ends":{"total":398,"with_plain":2},"links":{"total":30,"with_plain":30},"crosslinks":{"total":613,"with_plain":613}}},"repository":"https://github.com/sajjaddadashpour/consequence-atlas"}</script>
+  <script src="app.js?v=511e9461051b" defer></script>
 </body>
 </html>

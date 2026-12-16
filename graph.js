@@ -49,20 +49,31 @@ function cssColor(name, fallback) {
   return value || fallback;
 }
 
+// Few colours, each with one meaning (site.css): red = the chain, blue = the dials, grey = no link
+// recorded yet. How sure a link is shows in its line (solid or dashed), as in the mark grammar.
 function palette() {
+  const red = cssColor("--red", "#e6261f");
   return {
-    CONJECTURE: cssColor("--conjecture", "#e0b15a"),
-    ASSUMED: cssColor("--assumed", "#e0b15a"),
-    DERIVED: cssColor("--derived", "#8fd18b"),
-    "DERIVED-UNDER-ASSUMPTION": cssColor("--derived-under-assumption", "#c4c878"),
-    IMPORTED: cssColor("--imported", "#7eb4e0"),
-    CONTESTED: cssColor("--contested", "#e08ab8"),
-    FAILED: cssColor("--failed", "#e07a72"),
-    "DEAD-END": cssColor("--dead-end", "#c4937a"),
-    gap: cssColor("--faint", "#737065"),
-    stage: "#f0e6cc",
-    dial: "#b39ee0",
+    CONJECTURE: red,
+    ASSUMED: red,
+    DERIVED: red,
+    "DERIVED-UNDER-ASSUMPTION": red,
+    IMPORTED: red,
+    CONTESTED: red,
+    FAILED: cssColor("--fail-ink", "#a5352a"),
+    "DEAD-END": cssColor("--fail-ink", "#a5352a"),
+    gap: cssColor("--grey", "#b9bec6"),
+    stage: red,
+    dial: cssColor("--blue", "#0a5cff"),
+    ink: cssColor("--ink", "#111"),
+    mute: cssColor("--mute", "#5b616b"),
+    bg: cssColor("--bg", "#ffffff"),
+    sans: cssColor("--sans", "system-ui, sans-serif"),
   };
+}
+
+function words(label) {
+  return window.AtlasMarks ? window.AtlasMarks.words(label) : label;
 }
 
 function esc(value) {
@@ -92,17 +103,20 @@ function loadScript(src) {
 
 function makeSprite(text, options = {}) {
   const size = options.size || 42;
+  const colors = palette();
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
-  ctx.font = `600 ${size}px "Source Sans 3", sans-serif`;
+  ctx.font = `700 ${size}px ${colors.sans}`;
   const width = Math.ceil(ctx.measureText(text).width) + 24;
   canvas.width = width;
   canvas.height = size + 20;
   const draw = canvas.getContext("2d");
-  draw.font = `600 ${size}px "Source Sans 3", sans-serif`;
-  draw.fillStyle = "rgba(12, 13, 10, 0.72)";
+  draw.font = `700 ${size}px ${colors.sans}`;
+  draw.globalAlpha = 0.82;
+  draw.fillStyle = colors.bg;
   draw.fillRect(0, 0, canvas.width, canvas.height);
-  draw.fillStyle = options.color || "#f3efe4";
+  draw.globalAlpha = 1;
+  draw.fillStyle = options.color || colors.ink;
   draw.textBaseline = "middle";
   draw.fillText(text, 12, canvas.height / 2);
   const texture = new THREE.CanvasTexture(canvas);
@@ -129,7 +143,7 @@ function shortName(node) {
 function linkColor(link) {
   const colors = palette();
   if (link.kind === "gap") return colors.gap;
-  return colors[link.label] || "#a8a494";
+  return colors[link.label] || colors.mute;
 }
 
 function isDashed(link) {
@@ -239,28 +253,59 @@ function statusText() {
 
 function pill(label) {
   if (!label) return "—";
+  if (window.AtlasMarks) return window.AtlasMarks.html(label);
   const slug = String(label).toLowerCase().replaceAll("_", "-");
   return `<span class="pill pill-${slug}">${esc(label)}</span>`;
+}
+
+// Plain-English summaries: stages and dials from data/front.json, links from data/index.json.
+// Read once, the first time something is tapped; the panel works without them.
+const plain = { map: new Map(), front: null, index: null };
+function fetchJson(url) {
+  return fetch(`${url}?v=${encodeURIComponent(dataVersion())}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+}
+function loadSummaries(item) {
+  const isLink = item && item.source !== undefined && item.kind !== "gap";
+  const again = () => { if (state.pinned === item) renderPanel(item); };
+  if (!isLink && !plain.front) {
+    plain.front = fetchJson("data/front.json").then((doc) => {
+      for (const [id, x] of Object.entries((doc && doc.stations) || {})) if (x.s) plain.map.set(id, x.s);
+      again();
+    });
+  }
+  if (isLink && !plain.index) {
+    plain.index = fetchJson("data/index.json").then((doc) => {
+      for (const x of (doc && doc.links) || []) if (x.plain && x.plain.summary) plain.map.set(x.id, x.plain.summary);
+      again();
+    });
+  }
+}
+function say(id) {
+  const text = plain.map.get(id);
+  return text ? `<p class="say">${esc(text)}</p>` : "";
 }
 
 function renderPanel(item) {
   const panel = document.getElementById("graph-panel");
   if (!item) {
-    panel.innerHTML = `<p class="quiet">Hover or click a node or a link to read the stored registry record. This view does not change any label.</p>`;
+    panel.innerHTML = `<p class="note">Tap a stage, a dial or a line to read its stored record. This view does not change any label.</p>`;
     return;
   }
+  loadSummaries(item);
   if (item.kind === "gap") {
     const source = typeof item.source === "object" ? item.source.id : item.source;
     const target = typeof item.target === "object" ? item.target.id : item.target;
     panel.innerHTML = `
-      <p class="eyebrow">Missing connection</p>
-      <h2>${esc(GAP_LABEL)}</h2>
-      <p class="quiet">This is not a stored link. Consecutive stages <code>${esc(source)}</code> and <code>${esc(target)}</code> have no atlas link recorded.</p>
+      <p class="kicker">Missing link</p>
+      <h3>${esc(item.from_name)} → ${esc(item.to_name)}</h3>
+      <p class="say">These two stages are next to each other in the chain, but no atlas link between them is recorded yet. This ghost line is not a link.</p>
+      <span class="tag unmapped">${esc(GAP_LABEL)}</span>
+      <details><summary>The stored ends</summary>
       <dl>
         <dt>source</dt><dd>${esc(source)} — ${esc(item.from_name)}</dd>
         <dt>target</dt><dd>${esc(target)} — ${esc(item.to_name)}</dd>
         <dt>label</dt><dd>${esc(GAP_LABEL)}</dd>
-      </dl>`;
+      </dl></details>`;
     return;
   }
   if (item.type === "stage" || item.type === "dial") {
@@ -285,18 +330,23 @@ function renderPanel(item) {
     }
     rows.push(["path", item.github ? `<a href="${esc(item.github)}">${esc(item.path)}</a>` : esc(item.path)]);
     panel.innerHTML = `
-      <p class="eyebrow">${esc(item.type)}</p>
-      <h2>${esc(item.name || item.id)}</h2>
-      <dl>${rows.map(([key, value]) => `<dt>${key}</dt><dd>${value}</dd>`).join("")}</dl>`;
+      <p class="kicker">${item.type === "stage" ? `Stage ${esc(item.order)} of the chain` : "Dial"}</p>
+      <h3>${esc(item.name || item.id)}</h3>
+      ${say(item.id)}
+      <details><summary>The stored record</summary>
+      <dl>${rows.map(([key, value]) => `<dt>${key}</dt><dd>${value}</dd>`).join("")}</dl></details>`;
     return;
   }
   const source = typeof item.source === "object" ? item.source.id : item.source;
   const target = typeof item.target === "object" ? item.target.id : item.target;
   const windowText = item.window ? esc(JSON.stringify(item.window)) : "—";
   panel.innerHTML = `
-    <p class="eyebrow">Atlas link</p>
-    <h2>${esc(item.id)}</h2>
-    <p>${pill(item.label)}</p>
+    <p class="kicker">Link in the chain</p>
+    <h3>${esc(item.from_name)} → ${esc(item.to_name)}</h3>
+    ${say(item.id)}
+    <p style="margin:.7rem 0 0">${pill(item.label)}</p>
+    <a class="more" href="registry.html#link/${esc(item.id)}">Open its card →</a>
+    <details><summary>The stored record</summary>
     <dl>
       <dt>id</dt><dd>${esc(item.id)}</dd>
       <dt>from</dt><dd>${esc(source)} — ${esc(item.from_name)}</dd>
@@ -310,19 +360,18 @@ function renderPanel(item) {
       <dt>sources_count</dt><dd>${esc(item.sources_count)}</dd>
       <dt>notes</dt><dd>${esc(item.notes)}</dd>
       <dt>path</dt><dd>${item.github ? `<a href="${esc(item.github)}">${esc(item.path)}</a>` : esc(item.path)}</dd>
-    </dl>`;
+    </dl></details>`;
 }
 
 function renderLegend() {
-  const colors = palette();
-  const items = LABEL_ORDER.filter((label) => label !== "FAILED" || [...state.graphDoc.edges].some((edge) => edge.label === "FAILED")).map((label) => {
-    const dashed = !SOLID_LABELS.has(label);
-    return `<li style="color:${colors[label]}"><span class="swatch${dashed ? " dashed" : ""}"></span>${esc(label)}</li>`;
-  });
-  items.push(`<li><span class="swatch ghost"></span>${esc(GAP_LABEL)}</li>`);
-  items.push(`<li><span class="node-swatch" style="background:${colors.stage}"></span>stage</li>`);
-  items.push(`<li><span class="node-swatch dial" style="background:${colors.dial}"></span>dial</li>`);
-  document.getElementById("graph-legend").innerHTML = `<h2>Legend</h2><ul>${items.join("")}</ul>`;
+  const failed = state.graphDoc.edges.some((edge) => edge.label === "FAILED");
+  document.getElementById("graph-legend").innerHTML = `
+    <span class="k red"><i class="dotk"></i>stage of the chain</span>
+    <span class="k blue"><i class="dotk dia"></i>dial</span>
+    <span class="k red"><i class="sw"></i>link: worked out, or taken from a source</span>
+    <span class="k red"><i class="sw dash"></i>link: assumed, guessed or contested</span>
+    ${failed ? `<span class="k fail"><i class="sw dash"></i>link: failed</span>` : ""}
+    <span class="k grey"><i class="sw dash"></i>${esc(GAP_LABEL)} (shown with “Show missing links”)</span>`;
 }
 
 function renderFilters() {
@@ -333,9 +382,8 @@ function renderFilters() {
   labelBox.querySelectorAll("label").forEach((el) => el.remove());
   typeBox.querySelectorAll("label").forEach((el) => el.remove());
   for (const label of labels) {
-    const colors = palette();
     const item = document.createElement("label");
-    item.innerHTML = `<input type="checkbox" data-label="${esc(label)}" ${state.labels.has(label) ? "checked" : ""}><span style="color:${colors[label]}">${esc(label)}</span>`;
+    item.innerHTML = `<input type="checkbox" data-label="${esc(label)}" ${state.labels.has(label) ? "checked" : ""}><span title="${esc(label)}">${esc(words(label))}</span>`;
     item.querySelector("input").addEventListener("change", (event) => {
       if (event.target.checked) state.labels.add(label);
       else state.labels.delete(label);
@@ -345,7 +393,7 @@ function renderFilters() {
   }
   for (const type of ["stage", "dial"]) {
     const item = document.createElement("label");
-    item.innerHTML = `<input type="checkbox" data-type="${type}" ${state.types.has(type) ? "checked" : ""}><span>${type}s</span>`;
+    item.innerHTML = `<input type="checkbox" data-type="${type}" ${state.types.has(type) ? "checked" : ""}><span>${type === "stage" ? "Stages" : "Dials"}</span>`;
     item.querySelector("input").addEventListener("change", (event) => {
       if (event.target.checked) state.types.add(type);
       else state.types.delete(type);
@@ -504,7 +552,7 @@ function linkObject(link) {
   line.computeLineDistances();
   group.add(line);
   if (link.kind === "gap") {
-    const sprite = makeSprite(GAP_LABEL, { size: 28, scale: 6.5, offsetY: 0, color: "#c4c0b4" });
+    const sprite = makeSprite(GAP_LABEL, { size: 28, scale: 6.5, offsetY: 0, color: palette().mute });
     group.add(sprite);
     group.__sprite = sprite;
   }
@@ -539,17 +587,41 @@ function defaultCamera() {
   state.graph.cameraPosition({ x: 0, y: 20, z: 260 }, { x: 0, y: 0, z: 0 }, 600);
 }
 
+function hasWebGL() {
+  try {
+    const probe = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext && (probe.getContext("webgl2") || probe.getContext("webgl") || probe.getContext("experimental-webgl")));
+  } catch (error) {
+    return false;
+  }
+}
+
+// When the browser cannot draw in 3D, say so plainly and point to the same chain drawn flat.
+function showFallback(why) {
+  const element = document.getElementById("graph");
+  element.innerHTML = `<div class="g-fallback" role="note">
+      <b>This browser can't draw the 3D view.</b>
+      <p>${esc(why)} The same chain, stage by stage, is drawn flat on the front page, and every link can still be read there.</p>
+      <a class="btn" href="./#chain">See the chain on the front page</a>
+    </div>`;
+  document.getElementById("graph-status").textContent = "";
+}
+
 async function start() {
   const status = document.getElementById("graph-status");
-  status.textContent = "Loading locked graph…";
+  if (!hasWebGL()) {
+    showFallback("It needs WebGL, which is turned off or missing here.");
+    return;
+  }
+  status.textContent = "Loading the chain…";
   try {
     await loadScript(GRAPH_LIB_URL);
   } catch (error) {
-    status.textContent = `Could not load the 3D library from the pinned CDN (${GRAPH_LIB_URL}).`;
-    throw error;
+    showFallback("The 3D drawing library could not be loaded.");
+    return;
   }
   if (typeof ForceGraph3D !== "function") {
-    status.textContent = "The 3D library loaded but ForceGraph3D was not available.";
+    showFallback("The 3D drawing library did not start.");
     return;
   }
   const response = await fetch(`${GRAPH_DATA_URL}?v=${encodeURIComponent(dataVersion())}`, { cache: "no-cache" });
@@ -575,8 +647,16 @@ async function start() {
   ];
   const element = document.getElementById("graph");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const graph = ForceGraph3D({ controlType: "orbit", extraRenderers: [] })(element)
-    .backgroundColor("#0a0b08")
+  let graph;
+  try {
+    graph = ForceGraph3D({ controlType: "orbit", extraRenderers: [] })(element);
+  } catch (error) {
+    showFallback("It could not start WebGL here.");
+    console.warn(error);
+    return;
+  }
+  graph
+    .backgroundColor(palette().bg)
     .showNavInfo(false)
     .graphData({ nodes, links })
     .nodeId("id")
@@ -682,6 +762,7 @@ async function start() {
 }
 
 start().catch((error) => {
-  document.getElementById("graph-status").textContent = error.message || String(error);
+  if (/webgl/i.test(String(error && error.message))) showFallback("It could not start WebGL here.");
+  else document.getElementById("graph-status").textContent = error.message || String(error);
   console.error(error);
 });

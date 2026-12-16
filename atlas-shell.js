@@ -13,22 +13,45 @@ const REGION_VAR = {
   fail: "--status-fail",
   blocked: "--status-blocked",
 };
+// White page: green works, amber works weakly, light red disputed, black breaks,
+// mid grey cut off by an earlier break, light grey not settled yet. The page CSS repaints
+// these through classes, so dark mode follows the theme; these are the fallbacks.
 const REGION_FALLBACK = {
-  ok: "#3dcf8e",
-  weak: "#c9b44a",
-  open: "#7eb4e0",
-  contested: "#e0a14a",
-  fail: "#e25c6a",
-  blocked: "#8b9084",
+  ok: "#00a05a",
+  weak: "#ffb400",
+  open: "#dfe2e6",
+  contested: "#f6b8b3",
+  fail: "#111111",
+  blocked: "#9aa0a8",
 };
+// Plain words first; the stored status code stays beside them, small.
+const STATUS_WORDS = {
+  PASS: "Works",
+  WEAK: "Works, weakly",
+  OPEN: "Not settled yet",
+  CONTESTED: "Disputed",
+  FAIL: "Breaks",
+  BLOCKED: "Cut off",
+};
+
+function statusWords(status) {
+  return STATUS_WORDS[status] || (status ? String(status) : "No status");
+}
+
+function cssVar(name, fallback) {
+  if (typeof document !== "undefined") {
+    const node = document.body || document.documentElement;
+    if (node && typeof getComputedStyle === "function") {
+      const value = getComputedStyle(node).getPropertyValue(name).trim();
+      if (value) return value;
+    }
+  }
+  return fallback;
+}
 
 function regionColor(region) {
   const key = REGION_VAR[region];
-  if (key && typeof document !== "undefined" && document.documentElement) {
-    const value = getComputedStyle(document.documentElement).getPropertyValue(key).trim();
-    if (value) return value;
-  }
-  return REGION_FALLBACK[region] || "#333";
+  return (key && cssVar(key, "")) || REGION_FALLBACK[region] || "#9aa0a8";
 }
 
 const LEGEND_KEY = "toeatlas.legend.dismissed.v1";
@@ -219,10 +242,13 @@ function paintSpine(root, stages, opts) {
     const label = dominantLabel(stage);
     const pill = label
       ? (window.AtlasMarks && window.AtlasMarks.MARKS[label] ? window.AtlasMarks.html(label, { code: false }) : markPill(label))
-      : '<span class="spine-no-pill quiet">No stored link label</span>';
+      : '<span class="spine-no-pill">No stored link label</span>';
+    button.title = statusWords(stage.status) + (stage.status ? " (" + stage.status + ")" : "") + ". Tap to colour the map by this step and open its records.";
     button.innerHTML =
-      '<span class="spine-status">' + escapeHtml(stage.status || "—") + "</span>" +
+      '<i class="spine-dot" aria-hidden="true"></i>' +
       '<span class="spine-name">' + escapeHtml(stage.name || stage.id) + "</span>" +
+      '<span class="spine-status">' + escapeHtml(stage.status ? statusWords(stage.status) : "—") +
+      (stage.status ? ' <code class="st-code">' + escapeHtml(stage.status) + "</code>" : "") + "</span>" +
       pill;
     button.addEventListener("click", function () { onSelect(stage.id); });
     li.appendChild(button);
@@ -234,8 +260,8 @@ function paintSpine(root, stages, opts) {
 function paintAxes(root, dials, xId, yId, onX, onY) {
   if (!root) return;
   root.innerHTML = "";
-  root.appendChild(axisSelect("Horizontal", "pg-axis-x", dials, xId, onX));
-  root.appendChild(axisSelect("Vertical", "pg-axis-y", dials, yId, onY));
+  root.appendChild(axisSelect("Across", "pg-axis-x", dials, xId, onX));
+  root.appendChild(axisSelect("Up", "pg-axis-y", dials, yId, onY));
 }
 
 function axisSelect(caption, id, dials, value, onChange) {
@@ -249,7 +275,7 @@ function axisSelect(caption, id, dials, value, onChange) {
   (dials || []).forEach((dial) => {
     const option = document.createElement("option");
     option.value = dial.id;
-    option.textContent = dial.symbol ? dial.symbol + "  " + dial.label : dial.label;
+    option.textContent = dial.symbol ? dial.label + " (" + dial.symbol + ")" : dial.label;
     if (dial.id === value) option.selected = true;
     select.appendChild(option);
   });
@@ -273,12 +299,12 @@ function paintMap(host, grid, opts) {
   const svg = svgEl("svg");
   svg.setAttribute("viewBox", "0 0 640 560");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Possible universes. Colour is stage status under the locked rules. The ring marks our universe when the other dials are at ours.");
+  svg.setAttribute("aria-label", "Possible universes. Each square is one setting of the two dials on the axes. Green works, amber works weakly, light red is disputed, black breaks, grey is cut off by an earlier break, light grey is not settled yet. The red ring marks our universe when the other dials are at ours. Colour is stage status under the locked rules, not a prediction.");
   svg.classList.add("map-svg");
-  const padL = 54;
-  const padB = 42;
-  const padT = 18;
-  const padR = 16;
+  const padL = 74;
+  const padB = 34;
+  const padT = 10;
+  const padR = 10;
   const W = 640;
   const H = 560;
   const pw = W - padL - padR;
@@ -300,56 +326,72 @@ function paintMap(host, grid, opts) {
     rect.setAttribute("width", cw + 0.35);
     rect.setAttribute("height", ch + 0.35);
     rect.setAttribute("fill", regionColor(cell.region));
+    rect.setAttribute("class", "cell r-" + (cell.region || "blocked"));
     svg.appendChild(rect);
   });
+  const edge = svgEl("rect");
+  edge.setAttribute("x", padL);
+  edge.setAttribute("y", padT);
+  edge.setAttribute("width", pw);
+  edge.setAttribute("height", ph);
+  edge.setAttribute("fill", "none");
+  edge.setAttribute("class", "map-edge");
+  svg.appendChild(edge);
   if (grid.ours && grid.ours.on_plane) {
     const xi = nearest(xs, grid.ours.x);
     const yi = nearest(ys, grid.ours.y);
     const [x, y] = pos(xi, yi);
     const cx = x + cw / 2;
     const cy = y + ch / 2;
-    const ring = svgEl("circle");
-    ring.setAttribute("cx", cx);
-    ring.setAttribute("cy", cy);
-    ring.setAttribute("r", String(Math.max(7, Math.min(cw, ch) * 0.72)));
-    ring.setAttribute("fill", "none");
-    ring.setAttribute("stroke", getComputedStyle(document.documentElement).getPropertyValue("--ours-ring").trim() || "#e0b15a");
-    ring.setAttribute("stroke-width", "2.6");
-    svg.appendChild(ring);
+    const r = Math.max(8, Math.min(cw, ch) * 0.8);
     const halo = svgEl("circle");
     halo.setAttribute("cx", cx);
     halo.setAttribute("cy", cy);
-    halo.setAttribute("r", String(Math.max(11, Math.min(cw, ch) * 1.15)));
+    halo.setAttribute("r", String(r));
     halo.setAttribute("fill", "none");
-    halo.setAttribute("stroke", "#f3efe4");
-    halo.setAttribute("stroke-width", "1.2");
+    halo.setAttribute("stroke", cssVar("--bg", "#fff"));
+    halo.setAttribute("stroke-width", "6");
+    halo.setAttribute("class", "ours-halo");
     svg.appendChild(halo);
+    const ring = svgEl("circle");
+    ring.setAttribute("cx", cx);
+    ring.setAttribute("cy", cy);
+    ring.setAttribute("r", String(r));
+    ring.setAttribute("fill", "none");
+    ring.setAttribute("stroke", cssVar("--ours-ring", "#e6261f"));
+    ring.setAttribute("stroke-width", "3");
+    ring.setAttribute("class", "ours-ring");
+    svg.appendChild(ring);
     const label = svgEl("text");
-    const labelX = cx + 52 > padL + pw ? cx - 40 : cx + 14;
-    label.setAttribute("x", labelX);
-    label.setAttribute("y", cy - 12);
-    label.setAttribute("fill", "#e0b15a");
-    label.setAttribute("font-size", "13");
-    label.setAttribute("font-family", "IBM Plex Mono, ui-monospace, monospace");
+    const right = cx + r + 52 < padL + pw;
+    label.setAttribute("x", right ? cx + r + 6 : cx - r - 6);
+    label.setAttribute("y", cy + 5);
+    label.setAttribute("text-anchor", right ? "start" : "end");
+    label.setAttribute("fill", cssVar("--ink", "#111"));
+    label.setAttribute("font-size", "15");
+    label.setAttribute("font-weight", "800");
+    label.setAttribute("class", "ours-label");
     label.textContent = "ours";
     svg.appendChild(label);
   }
-  const axis = svgEl("text");
-  axis.setAttribute("x", padL);
-  axis.setAttribute("y", H - 12);
-  axis.setAttribute("fill", "#a8a494");
-  axis.setAttribute("font-size", "12");
-  axis.setAttribute("font-family", "IBM Plex Mono, ui-monospace, monospace");
-  axis.textContent = (grid.x.symbol || grid.x.id) + "  " + formatNumber(xs[0]) + " … " + formatNumber(xs[xs.length - 1]);
-  svg.appendChild(axis);
-  const yAxis = svgEl("text");
-  yAxis.setAttribute("x", 8);
-  yAxis.setAttribute("y", padT + 12);
-  yAxis.setAttribute("fill", "#a8a494");
-  yAxis.setAttribute("font-size", "12");
-  yAxis.setAttribute("font-family", "IBM Plex Mono, ui-monospace, monospace");
-  yAxis.textContent = grid.y.symbol || grid.y.id;
-  svg.appendChild(yAxis);
+  const axisInk = cssVar("--mute", "#5b616b");
+  const axisText = function (x, y, text, anchor) {
+    const node = svgEl("text");
+    node.setAttribute("x", x);
+    node.setAttribute("y", y);
+    node.setAttribute("fill", axisInk);
+    node.setAttribute("font-size", "13");
+    node.setAttribute("class", "axis-text");
+    if (anchor) node.setAttribute("text-anchor", anchor);
+    node.textContent = text;
+    svg.appendChild(node);
+  };
+  axisText(padL, H - 14, formatNumber(xs[0]));
+  axisText(padL + pw, H - 14, formatNumber(xs[xs.length - 1]), "end");
+  axisText(padL + pw / 2, H - 14, (grid.x.symbol || grid.x.id) + " →", "middle");
+  axisText(padL - 6, padT + ph, formatNumber(ys[0]), "end");
+  axisText(padL - 6, padT + 12, formatNumber(ys[ys.length - 1]), "end");
+  axisText(padL - 6, padT + ph / 2, (grid.y.symbol || grid.y.id) + " ↑", "end");
   frame.appendChild(svg);
   host.appendChild(frame);
 
@@ -364,7 +406,7 @@ function paintMap(host, grid, opts) {
   }
 
   const standing = (grid.lockedSample ? "Locked sample " : "Live sample ") + grid.sample +
-    ". The ring is our universe when the other dials are at ours. Colour is stage status under the locked rules, not a prediction.";
+    ". Point at a square to read it; tap it for the records. The red ring is ours when the other dials are at ours.";
   if (readout) readout.textContent = standing;
 
   svg.addEventListener("pointermove", function (event) {
@@ -374,7 +416,7 @@ function paintMap(host, grid, opts) {
     if (readout) {
       readout.textContent = (grid.x.symbol || grid.x.id) + " " + formatNumber(cell.x) +
         " · " + (grid.y.symbol || grid.y.id) + " " + formatNumber(cell.y) +
-        " · " + (cell.status || cell.region);
+        " · " + (cell.status ? statusWords(cell.status) + " (" + cell.status + ")" : cell.region);
     }
   });
   svg.addEventListener("pointerleave", function () {
@@ -425,8 +467,7 @@ function paintStripBar(host, strip, stageId, stages, onOpen) {
       return CHAR_STATUS[strip.codes[i * stride + s]];
     });
     const seg = document.createElement("span");
-    seg.className = "sens-seg";
-    seg.style.background = regionColor(REGION_OF[worstStatus(statuses)]);
+    seg.className = "sens-seg r-" + (REGION_OF[worstStatus(statuses)] || "blocked");
     button.appendChild(seg);
   }
   const tick = document.createElement("span");
@@ -505,7 +546,7 @@ function initDrawer() {
 
 function openStageDrawer(stage, index) {
   const parts = [
-    "<p class=\"mono\" data-status=\"" + escapeHtml(stage.status || "") + "\">" + escapeHtml(stage.status || "—") + "</p>",
+    "<p class=\"drawer-status\" data-status=\"" + escapeHtml(stage.status || "") + "\"><i class=\"spine-dot\" aria-hidden=\"true\"></i>" + escapeHtml(statusWords(stage.status)) + " <code>" + escapeHtml(stage.status || "—") + "</code></p>",
     "<p class=\"quiet\">Status from the locked rules at the dials on the board. The line marks are the honesty labels stored on the links. A status is not a label. Opening this does not promote a link.</p>",
   ];
   (stage.links || []).forEach((link) => { parts.push(linkBlock(link, index)); });
@@ -526,7 +567,7 @@ function openCellDrawer(cell, ev, stageId, featured, index, axes) {
   const ids = stageId ? [stageId] : (featured || []);
   const stages = (ev && ev.stages || []).filter((stage) => !ids.length || ids.indexOf(stage.id) >= 0);
   stages.forEach((stage) => {
-    parts.push("<h3 class=\"drawer-h\">" + escapeHtml(stage.name) + " <span class=\"mono\">" + escapeHtml(stage.status) + "</span></h3>");
+    parts.push("<h3 class=\"drawer-h\" data-status=\"" + escapeHtml(stage.status || "") + "\"><i class=\"spine-dot\" aria-hidden=\"true\"></i>" + escapeHtml(stage.name) + " <span class=\"drawer-words\">" + escapeHtml(statusWords(stage.status)) + " <code>" + escapeHtml(stage.status) + "</code></span></h3>");
     (stage.links || []).forEach((link) => { parts.push(linkBlock(link, index)); });
   });
   openDrawer("This cell", parts.join(""));
@@ -628,9 +669,10 @@ function initLegend() {
   const el = document.getElementById("first-legend");
   if (!el || el.dataset.bound) return;
   el.dataset.bound = "1";
-  let seen = false;
-  try { seen = window.localStorage.getItem(LEGEND_KEY) === "1"; } catch (err) { seen = false; }
-  el.open = !seen;
+  // Folded by default on the white page; it opens again only if the visitor left it open.
+  let kept = false;
+  try { kept = window.localStorage.getItem(LEGEND_KEY) === "0"; } catch (err) { kept = false; }
+  el.open = kept;
   el.addEventListener("toggle", function () {
     try { window.localStorage.setItem(LEGEND_KEY, el.open ? "0" : "1"); } catch (err) { /* session only */ }
   });
@@ -662,4 +704,5 @@ export {
   dominantLabel,
   coverageOf,
   regionColor,
+  statusWords,
 };
