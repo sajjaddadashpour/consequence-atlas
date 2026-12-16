@@ -231,6 +231,8 @@ def links_of(d):
     add("l.s06.stardust", "PASS")
     add("l.s06.shells-bonds", "PASS")
     add("l.s09.radiogenic-heat", "PASS")
+    add("l.s01b.outcomes", "OPEN")
+    add("l.s07b.black-holes", "OPEN")
     add("l.s11.life", "OPEN")
     add("l.s11.water-carbon", "OPEN")
     add("l.s11.star-elements", "OPEN")
@@ -277,6 +279,8 @@ LINK_TO = {
     "l.s06.stardust": "s06.chemistry",
     "l.s06.shells-bonds": "s06.chemistry",
     "l.s09.radiogenic-heat": "s09.planets",
+    "l.s01b.outcomes": "s01b.outcomes",
+    "l.s07b.black-holes": "s07b.black-holes",
     "l.s11.life": "s11.life",
     "l.s11.water-carbon": "s11.life",
     "l.s11.star-elements": "s11.life",

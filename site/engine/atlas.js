@@ -450,6 +450,12 @@ function linksOf(d) {
   add("l.s09.radiogenic-heat", "s08a.heavy-elements", "s09.planets", "IMPORTED", ["kamland2011-geoneutrinos"], "PASS",
     "U, Th and K-40 decay supply about half of Earth's heat flow. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
 
+  add("l.s01b.outcomes", "s01.predictable-laws", "s01b.outcomes", "CONJECTURE", [], "OPEN",
+    "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Whether every measurement ends in one definite result is the measurement problem: the rules of quantum theory do not settle it, and the rival answers (collapse models, many worlds, hidden variables and others) are cards in the atlas. Never decides a verdict.");
+
+  add("l.s07b.black-holes", "s07.stars", "s07b.black-holes", "CONJECTURE", [], "OPEN",
+    "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Heavy stars collapse into black holes, and black holes are observed; what happens to what falls in, and whether its information comes back out, is not settled. No dial window is drafted yet. Never decides a verdict.");
+
   add("l.s11.life", "s10.records", "s11.life", "CONJECTURE", [], "OPEN",
     "OPEN. Requires S6, S8, S9, S10. Whether life follows from chemistry, stars, C/O (or substitutes), planets and records is not settled by physics.");
 
