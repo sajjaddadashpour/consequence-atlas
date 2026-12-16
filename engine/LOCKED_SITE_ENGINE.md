@@ -60,7 +60,7 @@ Tolerance for a numeric compare: relative `1e-9` when both sides are nonzero; ab
 
 ## 3. `evaluate(dials)` (stage graph = repo, not the v0 page alone)
 
-Dials in: `{ dimensions|n, alpha, beta, strong|s, arrow, cosmological_constant|cosmological-constant }`. Since atlas@locked-2026-12-15a also `weak_scale|weak-scale`, `strong_cp_angle|strong-cp-angle` and `fluctuation_amplitude|fluctuation-amplitude` (docs/locks/LOCKED_DIAL_LIMITS_3.md). Missing dials default to ours.
+Dials in: `{ dimensions|n, alpha, beta, strong|s, arrow, cosmological_constant|cosmological-constant }`. Since atlas@locked-2026-12-15a also `weak_scale|weak-scale`, `strong_cp_angle|strong-cp-angle` and `fluctuation_amplitude|fluctuation-amplitude` (docs/locks/LOCKED_DIAL_LIMITS_3.md). Since atlas@locked-2026-12-16a also `baryon_asymmetry|baryon-asymmetry` (docs/locks/LOCKED_DIAL_LIMITS_2B.md). Missing dials default to ours.
 
 Stages, ids, names, `requires`, and link ids, labels, and source ids: exactly `atlas/stages/*.yaml` and `atlas/links/*.yaml`. Stage order is the yaml `order` field (s00=0, s01=1, s01a=2, s02=3 … s07g=7, s07=8, s08=9, s06=10, s09=11, s10=12 … s13=15; reordered 2026-12-16 so chemistry and planets come after stars and fusion and the arrow of time sits right after the laws). Since 2026-12-16 (elements and chemistry pass) the order is s00=0, s01=1, s01a=2, s02=3, s03=4, s03q=5, s03n=6, s04=7, s05=8, s05a=9, s05b=10, s07g=11, s07=12, s08=13, s08a=14, s06=15, s09=16, s10=17 … s13=20: quarks, nucleons, the first elements, neutral atoms and heavy elements are their own stages.
 
@@ -93,6 +93,8 @@ Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS 
 | l.s07.q-cooling (2026-12-15a) | fluctuation_amplitude>0.05 | | | ≤0.05 | |
 | l.s05.weak-scale-nuclei (2026-12-15a) | weak_scale<5 | | | ≥5 | |
 | l.s08.theta-hoyle (2026-12-15a) | strong_cp_angle<0.19 | | | ≥0.19 | |
+| l.s07g.baryon-silk (2026-12-16a; soft since 2026-12-16b) | baryon_asymmetry<5.36 | | ≥5.36 | | |
+| l.s09.q-encounters (2026-12-16a) | fluctuation_amplitude<5 | | ≥5 | | |
 | l.s11.life, l.s11.water-carbon, l.s11.star-elements (2026-12-16), l.s12.minds, l.s13.carers | | | | | OPEN |
 | l.s01b.outcomes, l.s07b.black-holes (2026-12-16, science check: placeholders so these steps are not graded as worked out) | | | | | OPEN |
 | l.s03q.six-quarks, l.s03q.three-colours, l.s03n.confinement, l.s05a.bbn, l.s05b.recombination, l.s05b.shells, l.s08a.s-process, l.s08a.r-process (2026-12-16, elements and chemistry pass; happened in ours, dial dependence not modelled) | | | | | OPEN |

@@ -2,14 +2,14 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "84f55afaab4bb28f557da8c435ec486ce9d88837",
+  "source_commit": "3c450b940e79bcfd40ca7d376e32cccbc00f4a26",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
     "nodes": 36,
     "stages": 23,
     "dials": 13,
-    "edges": 44,
+    "edges": 46,
     "gaps": 10
   },
   "nodes": [
@@ -991,6 +991,36 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03.orbits-atoms-gravity__s07.stars__star-mass-window.yaml"
     },
     {
+      "id": "l.s07g.baryon-silk",
+      "source": "s03.orbits-atoms-gravity",
+      "target": "s07g.galaxies",
+      "from": "s03.orbits-atoms-gravity",
+      "to": "s07g.galaxies",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
+      "to_name": "Dark-matter clumps (first halos)",
+      "label": "DERIVED-UNDER-ASSUMPTION",
+      "style": "solid",
+      "condition": "baryon_asymmetry < 5.36",
+      "assumptions": [
+        "TARW 2006 Table 4 row \"avoid severe Silk damping\": baryon fraction f_b = xi_b / (xi_b + xi_c) below about 1/2, i.e. xi_b below xi_c.",
+        "Dark matter per photon xi_c held at ours, so xi_b scales with the dial (eta / eta_ours).",
+        "Ours xi_b / xi_c = Omega_b h^2 / Omega_c h^2 = 0.0224 / 0.120 = 0.187 (Planck 2018), so the cut is 1 / 0.187 = 5.36 in dial units."
+      ],
+      "window": {
+        "dial": "baryon-asymmetry",
+        "hi": 5.36
+      },
+      "sources": [
+        "tarw2006",
+        "planck2018"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md); CONTESTED rather than FAIL past the cut since atlas@locked-2026-12-16b (docs/locks/LOCKED_DIAL_LIMITS_2C.md), because TARW 2006 Fig. 6 says only that it may suppress galaxy formation; TARW 2006 Table 4 re-read on 2026-12-16 (f_b below about 1/2). The conversion to dial units is ours (one division) and assumes the dark-matter density is not tied to the baryon excess; in asymmetric dark matter models it would be, and the cut would change.",
+      "path": "atlas/links/s03.orbits-atoms-gravity__s07g.galaxies__baryon-silk.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03.orbits-atoms-gravity__s07g.galaxies__baryon-silk.yaml"
+    },
+    {
       "id": "l.s07g.lambda-galaxies",
       "source": "s03.orbits-atoms-gravity",
       "target": "s07g.galaxies",
@@ -1472,6 +1502,35 @@
       "notes": "Stable orbits around long-lived stars only for n = 3. PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits already FAILs and S9 is BLOCKED.",
       "path": "atlas/links/s07.stars__s09.planets__planet-orbits.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s09.planets__planet-orbits.yaml"
+    },
+    {
+      "id": "l.s09.q-encounters",
+      "source": "s07.stars",
+      "target": "s09.planets",
+      "from": "s07.stars",
+      "to": "s09.planets",
+      "from_name": "Stars",
+      "to_name": "Planets in stable orbits",
+      "label": "CONJECTURE",
+      "style": "dashed",
+      "condition": "fluctuation_amplitude < 5",
+      "assumptions": [
+        "Q_ours = 2.0e-5; the published cut Q of about 1e-4 is 5 in dial units.",
+        "Lumpier universes make denser galaxies, where passing stars disrupt planetary orbits too often (Tegmark and Rees 1998, section 4.1, eq. 19).",
+        "Other dials held at ours."
+      ],
+      "window": {
+        "dial": "fluctuation-amplitude",
+        "hi": 5
+      },
+      "sources": [
+        "tegmark-rees1998"
+      ],
+      "sources_count": 1,
+      "status": "active",
+      "notes": "Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md). Above the cut the engine marks the link CONTESTED, not FAIL, because the authors call this the more uncertain of their limits, hence also the CONJECTURE label. The paper takes our Q as of order 1e-5; with that value the cut would be 10 instead of 5. Their black-hole limit (Q about 0.1, eq. 20) is far weaker and depends on the spectral index being exactly 1.",
+      "path": "atlas/links/s07.stars__s09.planets__q-encounters.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s09.planets__q-encounters.yaml"
     },
     {
       "id": "l.s07.q-cooling",

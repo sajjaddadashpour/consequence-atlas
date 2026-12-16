@@ -20,7 +20,7 @@ const ARROW_WORD = {
   1: "1: ours (laws run both ways, low-entropy start)",
   2: "2: laws that only run one way",
 };
-const LOG_DIALS = new Set(["alpha", "beta", "weak_scale", "fluctuation_amplitude"]);
+const LOG_DIALS = new Set(["alpha", "beta", "weak_scale", "fluctuation_amplitude", "baryon_asymmetry"]);
 
 const PRESETS = [
   {
@@ -176,7 +176,7 @@ function oursWords(d) {
   if (d.id === "cosmological_constant") return "1 (our value is the unit)";
   if (d.id === "strong") return "0 (no change)";
   if (d.id === "strong_cp_angle") return "0";
-  if (d.id === "weak_scale" || d.id === "fluctuation_amplitude") return "1 (our value is the unit)";
+  if (d.id === "weak_scale" || d.id === "fluctuation_amplitude" || d.id === "baryon_asymmetry") return "1 (our value is the unit)";
   return fmt(o);
 }
 
@@ -537,7 +537,8 @@ function windowLines() {
     ["Dark energy Λ", "Above " + fmt(t.lambda_lifetime) + " × ours the universe lasts 13.8 billion years. Down to " + fmt(t.lambda_lifetime_loose) + " it lasts 5 billion years (disputed)."],
     ["Weak scale", "Below " + fmt(t.weak_scale_max) + " × ours nuclei beyond hydrogen are stable."],
     ["Strong CP angle", "Below " + fmt(t.strong_cp_angle_max) + " radians stars still make carbon."],
-    ["Early ripples", "Above " + fmt(t.fluctuation_amplitude_min) + " × ours gas in galaxies cools into stars."],
+    ["Early ripples", "Above " + fmt(t.fluctuation_amplitude_min) + " × ours gas in galaxies cools into stars; above " + fmt(t.fluctuation_amplitude_max) + " × ours passing stars may disturb planets (uncertain)."],
+    ["Matter left over", "Below " + fmt(t.baryon_asymmetry_max) + " × ours dark matter outweighs ordinary matter, so the seeds of galaxies survive."],
   ];
 }
 
