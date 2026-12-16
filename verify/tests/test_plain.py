@@ -105,7 +105,7 @@ def test_crosslink_schema_accepts_six_link_types_only():
 def test_status_sentences_follow_the_label_and_never_overstate():
     x = {"type": "crosslink", "label": "CONJECTURE", "claim": "pattern", "a_field": "physics", "b_field": "biology", "status": "killed"}
     text = " ".join(status_sentences(x))
-    assert "guess we have not confirmed" in text and "did not hold up" in text
+    assert "idea nobody has tested yet" in text and "did not hold up" in text
     x["link_type"] = "entails"
     assert "follows mathematically from" in " ".join(status_sentences(x))
     x["link_type"] = "co-occurs"
@@ -130,7 +130,7 @@ def test_site_index_carries_plain_and_sentences(tmp_path: Path):
     index = json.loads((out / "data" / "index.json").read_text())
     x = next(c for c in index["crosslinks"] if c["id"] == "x.chemistry.hoyle-state-fine-tuning-reading")
     assert x["plain"]["summary"] == x["summary"]
-    assert any("guess we have not confirmed" in s for s in x["status_sentences"])
+    assert any("idea nobody has tested yet" in s for s in x["status_sentences"])
     assert index["counts"]["plain"]["crosslinks"]["with_plain"] >= 1
     assert all("status_sentences" in r for r in index["cards"] + index["links"] + index["crosslinks"])
     assert 'id="plain"' in (out / "registry.html").read_text()

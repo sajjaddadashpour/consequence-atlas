@@ -17,7 +17,7 @@ from __future__ import annotations
 CROSSLINK_STATUS = {
     "ESTABLISHED": "This is treated as established. Published sources listed on this card back it, and it holds only as far as the card states.",
     "MAINSTREAM-HYPOTHESIS": "This is a hypothesis that appears in the mainstream scientific literature. It is not settled.",
-    "CONJECTURE": "This is a guess we have not confirmed. It is here so it can be tested or ruled out.",
+    "CONJECTURE": "This is an idea nobody has tested yet. It is here so it can be tested or ruled out.",
     "ANALOGY-ONLY": "This is a resemblance between two things, not an explanation. Nothing here says one causes the other.",
 }
 
