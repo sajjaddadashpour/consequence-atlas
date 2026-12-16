@@ -1048,6 +1048,7 @@ function exampleClaim(a, b) {
 }
 
 function renderBridges() {
+  const c = state.doc.counts;
   const top = bridgePairs();
   if (top.length) {
     const t = top[0];
@@ -1064,7 +1065,17 @@ function renderBridges() {
           <span>${p.causal ? `${fmt(p.causal)} cause${p.causal === 1 ? "" : "s"} · ` : ""}${fmt(p.total)} relation${p.total === 1 ? "" : "s"}</span></button>
         ${ex ? `<a class="fm-bridge-ex" href="#${encodeURIComponent(ex.id)}" data-id="${esc(ex.id)}">For example: ${esc(say)}</a>` : ""}
       </li>`;
-    }).join("")}</ol>`;
+    }).join("")}</ol>
+    <details class="fm-full"><summary>How the lines are counted</summary>
+        <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Of these, the ${c.edges_by_class.causal + c.edges_by_class.constraint} causal and constraint edges come from ${c.typed_links.distinct_records} distinct typed links, not that many separate claims: each atlas link adds a from edge and a to edge, and each crosslink adds two field edges. The evidential, thematic, provenance and lineage edges come from other relations in the files.</p>
+    <ul>
+      <li><strong>Causes</strong> (causal: A brings about B): ${c.edges_by_class.causal} edges from ${c.typed_links.causal.total} typed links (${c.typed_links.causal.crosslinks} crosslinks, ${c.typed_links.causal.atlas_links} atlas links, ${c.typed_links.causal.stage_requires} stage requirements). ${c.causal_record_edges} edges join one record to another; the other ${c.causal_hub_edges} only place a crosslink's two ends in their fields.</li>
+      <li><strong>Limits</strong> (constraint: A limits B, does not produce it): ${c.edges_by_class.constraint} edges from ${c.typed_links.constraint.total} typed links (${c.typed_links.constraint.crosslinks} crosslinks typed <code>constrains</code>, ${c.typed_links.constraint.atlas_links_with_dial_limit} atlas links with a dial limit). ${c.constraint_record_edges} are dial limits on atlas links; ${c.constraint_hub_edges} are field edges.</li>
+      <li><strong>Same maths</strong> (mathematical: B follows from A as a theorem, or A and B share the same equations; no process in time): ${c.edges_by_class.mathematical} edges from ${c.typed_links.mathematical.crosslinks} crosslinks typed <code>entails</code> or <code>same-mathematics</code>. ${c.mathematical_hub_edges} are field edges; ${c.mathematical_record_edges} join one record to another.</li>
+      <li><strong>Tests</strong> (evidential): ${c.edges_by_class.evidential}. <strong>Related</strong> (thematic): ${c.edges_by_class.thematic}. <strong>Derived from</strong> (provenance): ${c.edges_by_class.provenance}. <strong>Family tree</strong> (lineage): ${c.edges_by_class.lineage}.</li>
+    </ul>
+    <p class="note">A crosslink's two ends are free-text patterns, not nodes. So a causal crosslink joins two fields, but it cannot yet chain into another crosslink unless its file lists refs. A draft for structured node references is in docs/fullmap/node-ref-proposal.md.</p>
+    </details>`;
   const toMap = () => {
     const el = state.mode === "records" && !state.web ? $("fm-panel") : $("fullmap");
     if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
