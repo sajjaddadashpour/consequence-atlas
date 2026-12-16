@@ -1,6 +1,8 @@
 id: s09.planets
-name: Planets with long stable climates
-order: 10
+name: Planets in stable orbits
+order: 11
 requires:
 - s03.orbits-atoms-gravity
 - s07.stars
+- s08.fusion-hoyle
+notes: 'Requires s08.fusion-hoyle since 2026-12-16: rocky planets are built from elements made in stars; small planets form around stars with a wide range of metallicities, giant planets prefer metal-rich stars (Buchhave et al. 2012, Nature 486, 375). Renamed from "Planets with long stable climates": no link tests climate yet.'

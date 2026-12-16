@@ -62,7 +62,7 @@ Tolerance for a numeric compare: relative `1e-9` when both sides are nonzero; ab
 
 Dials in: `{ dimensions|n, alpha, beta, strong|s, arrow, cosmological_constant|cosmological-constant }`. Since atlas@locked-2026-12-15a also `weak_scale|weak-scale`, `strong_cp_angle|strong-cp-angle` and `fluctuation_amplitude|fluctuation-amplitude` (docs/locks/LOCKED_DIAL_LIMITS_3.md). Missing dials default to ours.
 
-Stages, ids, names, `requires`, and link ids, labels, and source ids: exactly `atlas/stages/*.yaml` and `atlas/links/*.yaml`. Stage order is the yaml `order` field (s00=0 … s07g=7, s07=8, … s13=14).
+Stages, ids, names, `requires`, and link ids, labels, and source ids: exactly `atlas/stages/*.yaml` and `atlas/links/*.yaml`. Stage order is the yaml `order` field (s00=0, s01=1, s01a=2, s02=3 … s07g=7, s07=8, s08=9, s06=10, s09=11, s10=12 … s13=15; reordered 2026-12-16 so chemistry and planets come after stars and fusion and the arrow of time sits right after the laws).
 
 Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS / WEAK / CONTESTED / FAIL / OPEN mapping is the one already written in the link notes and (for pre-Λ rules) the v0 page. Locked mapping:
 
@@ -88,12 +88,12 @@ Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS 
 | l.s09.planet-orbits | n=3 | | | n≠3 | |
 | l.s11.lambda-lifetime | Λ≥−7.09 (so every Λ≥0) | | −53.9≤Λ<−7.09 (the two stated benchmarks disagree) | Λ<−53.9 (fails both stated benchmarks) | |
 | l.s10.landauer | always | | | | |
-| l.s10.past-traces | arrow≥1 | | | arrow=0 | |
-| l.s10.toy-arrow | arrow≥1 | | | arrow=0 | |
+| l.s01a.past-traces (was l.s10.past-traces, 2026-12-16) | arrow≥1 | | | arrow=0 | |
+| l.s01a.toy-arrow (was l.s10.toy-arrow, 2026-12-16) | arrow≥1 | | | arrow=0 | |
 | l.s07.q-cooling (2026-12-15a) | fluctuation_amplitude>0.05 | | | ≤0.05 | |
 | l.s05.weak-scale-nuclei (2026-12-15a) | weak_scale<5 | | | ≥5 | |
 | l.s08.theta-hoyle (2026-12-15a) | strong_cp_angle<0.19 | | | ≥0.19 | |
-| l.s11.life, l.s12.minds, l.s13.carers | | | | | OPEN |
+| l.s11.life, l.s11.water-carbon, l.s11.star-elements (2026-12-16), l.s12.minds, l.s13.carers | | | | | OPEN |
 
 Hydrogen 1-σ box (evaluate, not D9 table): four corners with the yaml/page rounded errors `dQ=0.294`, `dE=0.157`, and `r=alpha/A0_DIAL`; `lo=min`, `hi=max` of `Q+E*r`; compare to `m_e=beta*938.272`. (D9 reported critical alphas stay on the derive.py hypot + A0_DERIVE path.)
 

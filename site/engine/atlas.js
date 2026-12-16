@@ -81,19 +81,20 @@ export const D2_TABLE = {
 export const STAGES = [
   { id: "s00.rules", name: "Chosen rules (dial settings)", order: 0, requires: [] },
   { id: "s01.predictable-laws", name: "Predictable laws", order: 1, requires: ["s00.rules"] },
-  { id: "s02.sharp-signals", name: "Sharp signals (light, sound)", order: 2, requires: ["s01.predictable-laws"] },
-  { id: "s03.orbits-atoms-gravity", name: "Stable orbits, atoms and gravity", order: 3, requires: ["s01.predictable-laws"] },
-  { id: "s04.stable-atoms", name: "Non-relativistic, stable atoms", order: 4, requires: ["s03.orbits-atoms-gravity"] },
-  { id: "s05.hydrogen-table", name: "Hydrogen and a periodic table with C and O", order: 5, requires: ["s04.stable-atoms"] },
-  { id: "s06.chemistry", name: "Ordered chemistry (molecules, water)", order: 6, requires: ["s05.hydrogen-table"] },
-  { id: "s07g.galaxies", name: "Galaxies (gravitationally bound structures)", order: 7, requires: ["s03.orbits-atoms-gravity"] },
+  { id: "s01a.arrow", name: "A low-entropy start (arrow of time)", order: 2, requires: ["s01.predictable-laws"] },
+  { id: "s02.sharp-signals", name: "Sharp signals (light, sound)", order: 3, requires: ["s01.predictable-laws"] },
+  { id: "s03.orbits-atoms-gravity", name: "Gravity and stable orbits (3 space dimensions)", order: 4, requires: ["s01.predictable-laws"] },
+  { id: "s04.stable-atoms", name: "Non-relativistic, stable atoms", order: 5, requires: ["s03.orbits-atoms-gravity"] },
+  { id: "s05.hydrogen-table", name: "Hydrogen, carbon and oxygen nuclei can hold together", order: 6, requires: ["s04.stable-atoms"] },
+  { id: "s07g.galaxies", name: "Dark-matter clumps (first halos)", order: 7, requires: ["s03.orbits-atoms-gravity"] },
   { id: "s07.stars", name: "Stars", order: 8, requires: ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"] },
   { id: "s08.fusion-hoyle", name: "Fusion chain and carbon/oxygen (Hoyle)", order: 9, requires: ["s07.stars"] },
-  { id: "s09.planets", name: "Planets with long stable climates", order: 10, requires: ["s03.orbits-atoms-gravity", "s07.stars"] },
-  { id: "s10.records", name: "Records and memory (arrow of time)", order: 11, requires: ["s01.predictable-laws", "s04.stable-atoms"] },
-  { id: "s11.life", name: "Life", order: 12, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
-  { id: "s12.minds", name: "Minds", order: 13, requires: ["s11.life"] },
-  { id: "s13.carers", name: "Beings who can care", order: 14, requires: ["s12.minds"] },
+  { id: "s06.chemistry", name: "Chemistry with water and carbon", order: 10, requires: ["s05.hydrogen-table", "s08.fusion-hoyle"] },
+  { id: "s09.planets", name: "Planets in stable orbits", order: 11, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
+  { id: "s10.records", name: "Records and memory", order: 12, requires: ["s01a.arrow", "s04.stable-atoms"] },
+  { id: "s11.life", name: "Life", order: 13, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
+  { id: "s12.minds", name: "Minds", order: 14, requires: ["s11.life"] },
+  { id: "s13.carers", name: "Beings who can care", order: 15, requires: ["s12.minds"] },
 ];
 // END GENERATED STAGES
 
@@ -393,13 +394,13 @@ function linksOf(d) {
   add("l.s10.landauer", "s01.predictable-laws", "s10.records", "DERIVED", ["landauer1961", "derive.d7"], "PASS",
     "Each erased record bit costs at least k_B T ln 2 = 0.018 eV at 300 K. Always PASS; a cost, not a gate.");
 
-  add("l.s10.past-traces", "s01.predictable-laws", "s10.records", "IMPORTED", ["rovelli2020", "wolpert1992", "landauer1961"],
+  add("l.s01a.past-traces", "s01.predictable-laws", "s01a.arrow", "IMPORTED", ["rovelli2020", "wolpert1992", "landauer1961"],
     arr >= 1 ? "PASS" : "FAIL",
     arr === 1 ? "arrow = 1: low-entropy past + separated systems + slow thermalisation leave traces of the past (Rovelli 2020)."
       : arr === 0 ? "arrow = 0: no entropy gradient, no traces."
         : "arrow = 2: records form, but the past cannot be recovered even in principle.");
 
-  add("l.s10.toy-arrow", "s01.predictable-laws", "s10.records", "DERIVED", ["derive.us27"],
+  add("l.s01a.toy-arrow", "s01.predictable-laws", "s01a.arrow", "DERIVED", ["derive.us27"],
     arr >= 1 ? "PASS" : "FAIL",
     arr === 1 ? "Toy (lattice gas, 5 seeds): low-entropy start S 0.84 -> 3.26 of max 3.74 with an exact backward echo."
       : arr === 0 ? "Toy: equilibrium start stays at 1.965 (its maximum)."
@@ -407,6 +408,12 @@ function linksOf(d) {
 
   add("l.s11.life", "s10.records", "s11.life", "CONJECTURE", [], "OPEN",
     "OPEN. Requires S6, S8, S9, S10. Whether life follows from chemistry, stars, C/O (or substitutes), planets and records is not settled by physics.");
+
+  add("l.s11.water-carbon", "s06.chemistry", "s11.life", "CONJECTURE", [], "OPEN",
+    "OPEN. Added 2026-12-16 (science check) so the data shows that life needs chemistry, which s11.life already requires. Known life uses carbon chemistry in liquid water; whether every form of life must is not settled by physics. Never decides a verdict.");
+
+  add("l.s11.star-elements", "s08.fusion-hoyle", "s11.life", "CONJECTURE", [], "OPEN",
+    "OPEN. Added 2026-12-16 (science check) so the data shows that life needs the carbon and oxygen made in stars, which s11.life already requires. Whether life could use other elements is not settled by physics. Never decides a verdict.");
 
   add("l.s12.minds", "s11.life", "s12.minds", "CONJECTURE", ["rovelli2020"], "OPEN",
     arr === 2
