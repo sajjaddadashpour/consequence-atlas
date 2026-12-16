@@ -351,7 +351,7 @@ function status() {
   if (!state.doc) return;
   if (state.mode === "fields") {
     const linked = state.fpairs.filter((p) => p.total > 0).length;
-    $("fm-status").textContent = `${state.fnodes.length} fields · ${state.fpairs.length} pairs of fields: ${linked} linked by at least one written relation, ${state.fpairs.length - linked} not yet.`;
+    $("fm-status").textContent = `${state.fnodes.length} fields · ${linked} pairs of fields linked by at least one written relation.`;
     return;
   }
   if (!state.web) { $("fm-status").textContent = ""; return; }
