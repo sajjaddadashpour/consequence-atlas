@@ -13,11 +13,11 @@ const id = "atlas";
 const title = "Consequence atlas";
 const family = "atlas";
 const boardTitle = "Dials";
-const summary = "Six recorded dials. The map, strips, and stage lights are the locked atlas rules.";
+const summary = "Nine recorded dials. The map, strips, and stage lights are the locked atlas rules.";
 const cardIds = [];
 const lockNote = "Locked values are the ours fields in dials/*.yaml. Link labels and sources are the atlas records. This page does not promote them.";
 const fidelity = "engine";
-const engine = { name: "atlas", version: "locked-2026-11-16a" };
+const engine = { name: "atlas", version: "locked-2026-12-15a" };
 
 const LABEL = {
   alpha: "Fine-structure constant",
@@ -26,6 +26,9 @@ const LABEL = {
   "cosmological-constant": "Cosmological constant",
   dimensions: "Number of space dimensions",
   arrow: "Arrow of time and records",
+  "weak-scale": "Weak scale (Higgs value)",
+  "strong-cp-angle": "Strong CP angle",
+  "fluctuation-amplitude": "Early ripple size",
 };
 
 const params = [
@@ -122,6 +125,50 @@ const params = [
       { value: 2, label: "2 — irreversible laws" },
     ],
   },
+  {
+    name: "weak-scale",
+    label: LABEL["weak-scale"],
+    symbol: "v",
+    min: 0.1,
+    max: 10,
+    free: { min: 0.01, max: 100 },
+    step: null,
+    default: OURS.weak_scale,
+    locked: OURS.weak_scale,
+    unit: "v / v_ours",
+    type: "number",
+    scale: "log",
+    help: "Higgs vacuum value as a multiple of ours. Above about 5 no nucleus beyond hydrogen is stable.",
+  },
+  {
+    name: "strong-cp-angle",
+    label: LABEL["strong-cp-angle"],
+    symbol: "θ",
+    min: 0,
+    max: 3.14159,
+    step: 0.005,
+    default: OURS.strong_cp_angle,
+    locked: OURS.strong_cp_angle,
+    unit: "radians",
+    type: "number",
+    scale: "linear",
+    help: "Ours is below 1e-10. Above about 0.19 the Hoyle resonance is lost and stars make no carbon.",
+  },
+  {
+    name: "fluctuation-amplitude",
+    label: LABEL["fluctuation-amplitude"],
+    symbol: "Q",
+    min: 0.01,
+    max: 100,
+    free: { min: 0.001, max: 1000 },
+    step: null,
+    default: OURS.fluctuation_amplitude,
+    locked: OURS.fluctuation_amplitude,
+    unit: "Q / Q_ours (Q_ours = 2.0e-5)",
+    type: "number",
+    scale: "log",
+    help: "Size of the early density ripples. Below about 1/20 of ours, galaxy gas never cools into stars.",
+  },
 ];
 
 const views = ["map", "lambda", "strips", "dimensions", "stages"];
@@ -134,18 +181,21 @@ function holdOf(params) {
     dimensions: params.dimensions,
     arrow: params.arrow,
     cosmological_constant: params["cosmological-constant"],
+    weak_scale: params["weak-scale"],
+    strong_cp_angle: params["strong-cp-angle"],
+    fluctuation_amplitude: params["fluctuation-amplitude"],
   };
 }
 
 function axisCount(dialId, n) {
-  const def = DIAL_DEFS.find((d) => d.id === dialId || (dialId === "cosmological_constant" && d.id === "cosmological_constant"));
+  const def = DIAL_DEFS.find((d) => d.id === String(dialId).replace(/-/g, "_"));
   if (def && def.scale === "discrete") return def.range[1] - def.range[0] + 1;
   return n;
 }
 
 function mapAt(params, xDial, yDial, n, featured) {
-  const x = xDial === "cosmological-constant" ? "cosmological_constant" : xDial;
-  const y = yDial === "cosmological-constant" ? "cosmological_constant" : yDial;
+  const x = String(xDial).replace(/-/g, "_");
+  const y = String(yDial).replace(/-/g, "_");
   const opts = {
     hold: holdOf(params),
     nx: axisCount(x, n),
@@ -176,7 +226,7 @@ const SENSITIVITY_CAVEAT =
   "Holds only while the other dials stay at the values on this board, under the locked atlas rules. A change of status is not a range that unconditionally breaks a stage. The link keeps the honesty label and the assumptions stored on that link.";
 
 function dialKey(dialId) {
-  return dialId === "cosmological-constant" ? "cosmological_constant" : dialId;
+  return String(dialId).replace(/-/g, "_");
 }
 
 function diffLinks(leftLinks, rightLinks) {

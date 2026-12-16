@@ -324,7 +324,7 @@ function axisDials() {
   return src.params.map(function (param) {
     return {
       name: param.name,
-      id: param.name === "cosmological-constant" ? "cosmological_constant" : param.name,
+      id: param.name.replace(/-/g, "_"),
       label: param.label,
       symbol: param.symbol || "",
     };
@@ -332,7 +332,7 @@ function axisDials() {
 }
 
 function paramNameForAxis(id) {
-  return id === "cosmological_constant" ? "cosmological-constant" : id;
+  return String(id).replace(/_/g, "-");
 }
 
 function atlasParams() {
@@ -361,6 +361,9 @@ function paramsMatchLocked(params) {
     "cosmological-constant": hold.cosmological_constant,
     dimensions: hold.dimensions,
     arrow: hold.arrow,
+    "weak-scale": hold.weak_scale,
+    "strong-cp-angle": hold.strong_cp_angle,
+    "fluctuation-amplitude": hold.fluctuation_amplitude,
   };
   return Object.keys(named).every(function (key) {
     const got = Number(params[key]);
@@ -1096,6 +1099,9 @@ function dialsAreOurs(query) {
     "cosmological-constant": hold.cosmological_constant,
     dimensions: hold.dimensions,
     arrow: hold.arrow,
+    "weak-scale": hold.weak_scale,
+    "strong-cp-angle": hold.strong_cp_angle,
+    "fluctuation-amplitude": hold.fluctuation_amplitude,
   };
   const keys = Object.keys(named);
   for (let i = 0; i < keys.length; i++) {
