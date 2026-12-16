@@ -1,10 +1,10 @@
 id: x.climate.lorenz-chaos-predictability
 a:
-  field: climate
-  pattern: 'Weather: forecasts lose skill after a couple of weeks however good the model, because small errors in the starting state grow.'
-b:
   field: mathematics
   pattern: 'Dynamical systems: deterministic nonlinear equations can have sensitive dependence on initial conditions and a strange attractor (chaos).'
+b:
+  field: climate
+  pattern: 'Weather: forecasts lose skill after a couple of weeks however good the model, because small errors in the starting state grow.'
 connection: Lorenz (1963) cut a convection model down to three equations and found that nearby starting states separate rapidly while staying on a bounded attractor. That property limits how far ahead the weather can be predicted, even with perfect equations. Climate statistics can still be predictable; this card is about day-to-day weather.
 label: CONJECTURE
 support: mathematics
