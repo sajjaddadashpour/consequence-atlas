@@ -1,5 +1,7 @@
 id: s06.chemistry
-name: Ordered chemistry (molecules, water)
-order: 6
+name: Chemistry with water and carbon
+order: 10
 requires:
 - s05.hydrogen-table
+- s08.fusion-hoyle
+notes: 'Requires s08.fusion-hoyle since 2026-12-16: water and carbon chemistry need oxygen and carbon made in stars. The simplest molecules (HeH+, then H2) formed before any star (Gusten et al. 2019, Nature 568), but they are not the chemistry this stage stands for.'
