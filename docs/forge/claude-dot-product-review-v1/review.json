@@ -9,14 +9,44 @@
   "R1": {
     "built_here": false,
     "reason": "cache.mathlib.org refused by this workspace's network (HTTP 403); a full Mathlib build from source on 2 cores was not attempted",
-    "author_ci": "public GitHub Actions run for 71f9bdd (2026-11-27) reported success; lean/, scripts/check-lean.sh and .github/ are byte-identical between 71f9bdd and 4ea3faa (git diff empty)"
+    "author_ci": "public GitHub Actions run for 71f9bdd (2026-11-27) reported success; lean/, scripts/check-lean.sh and .github/ are byte-identical between 71f9bdd and 4ea3faa (git diff empty)",
+    "outside_rebuild": {
+      "by": "Board Physicist seat, 0087 round-1 review (2026-12-16)",
+      "command": "scripts/check-lean.sh plane at 4ea3faa, Mathlib cache d13f23b",
+      "exit": 0,
+      "wall_minutes": 27,
+      "errors_warnings_sorry": 0,
+      "log_in_this_repo": false,
+      "note": "reported by that seat; its log is held on its own machine"
+    },
+    "other_attempt": "Board Mathematician seat, same round: cache fetched (8908/8908 files), check-lean.sh hit its 20-minute timeout (exit 124) with no output; no error, no axiom line",
+    "passes_lock_rule": true
   },
   "R2": {
     "print_axioms_run_here": false,
     "escape_hatches_in_code": 0,
-    "counts": {"sorry": 0, "admit": 0, "axiom": 0, "opaque": 0, "implemented_by": 0, "extern": 0, "native_decide": 0, "unsafe": 0, "partial": 0},
+    "counts": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "implemented_by": 0,
+      "extern": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "partial": 0
+    },
     "theorems": 1727,
-    "definitions": 559
+    "definitions": 559,
+    "print_axioms_outside": {
+      "theorem": "DotProduct.theorem1_table1_axioms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "Physicist seat rebuild above"
+    }
   },
   "R3": {
     "capstone": "DotProduct.theorem1_table1_axioms",
@@ -27,34 +57,130 @@
   "R4": {
     "one_axiom_claim_holds": false,
     "premises_beyond_dot_product": [
-      {"premise": "readings are a single real scalar field sampled by Schwartz tests", "tag": "ASSUMED"},
-      {"premise": "equal values: law invariant under rotations mixing independent copies (Herschel-Maxwell condition that forces the Gaussian)", "tag": "ASSUMED"},
-      {"premise": "maximum entropy with constraints chosen as site and nearest-neighbour edge-difference mean squares on a lattice graph (this choice puts the Laplacian in)", "tag": "ASSUMED"},
-      {"premise": "regime r < mean eigenvalue (readings smoother than white noise), giving hbar > 0", "tag": "ASSUMED"},
-      {"premise": "higher-degree no-go limited to local, translation- and rotation-invariant precisions with polynomial symbol", "tag": "ASSUMED"},
-      {"premise": "events are closed subspaces (projections), and weights are invariant under unitaries fixing the state", "tag": "ASSUMED"},
-      {"premise": "imaginary part of the continued normal distance is read as physical time", "tag": "ASSUMED"},
-      {"premise": "Osterwalder-Schrader reconstruction pattern (reflection positivity to Hilbert space, continuation to real time)", "tag": "IMPORTED"}
+      {
+        "n": 1,
+        "premise": "readings are a single real scalar field sampled by Schwartz tests",
+        "tag": "ASSUMED",
+        "kind": "physical premise outside the stated rules"
+      },
+      {
+        "n": 2,
+        "premise": "equal values: law invariant under rotations mixing independent copies (Herschel-Maxwell condition that forces the Gaussian)",
+        "tag": "ASSUMED",
+        "kind": "stated rule (equal values) applied to copies; does physical work"
+      },
+      {
+        "n": 3,
+        "premise": "maximum entropy with constraints chosen as site and nearest-neighbour edge-difference mean squares on a lattice graph (this choice puts the Laplacian and locality in; MaxEnt itself is a stated rule and is not counted)",
+        "tag": "ASSUMED",
+        "kind": "physical premise outside the stated rules (Theorem 1 lists the lattice moments separately)"
+      },
+      {
+        "n": 4,
+        "premise": "regime r < mean eigenvalue (readings smoother than white noise); its equivalence with b > 0 is DERIVED in Lean (lattice_covariance_determination, L1619), only the choice of regime is assumed",
+        "tag": "ASSUMED",
+        "kind": "regime choice"
+      },
+      {
+        "n": 5,
+        "premise": "higher-degree no-go limited to local, translation- and rotation-invariant precisions with polynomial symbol",
+        "tag": "SCOPE",
+        "kind": "scope limit of a standalone converse, not a premise of the main chain (see R6)"
+      },
+      {
+        "n": 6,
+        "premise": "events are closed subspaces (projections), and weights are invariant under unitaries fixing the state (hypothesis hinv at L19794, stronger than Gleason needs)",
+        "tag": "ASSUMED",
+        "kind": "physical premise outside the stated rules"
+      },
+      {
+        "n": 7,
+        "premise": "imaginary part of the continued normal distance is identified with physical time (identification by the Poincare group the continuation produces)",
+        "tag": "ASSUMED",
+        "kind": "identification"
+      },
+      {
+        "n": 8,
+        "premise": "Osterwalder-Schrader steps (reflection to conditioning, unique Fock space, unitary continuation)",
+        "tag": "DERIVED",
+        "kind": "proved in Lean, not cited; only the strategy is imported"
+      }
     ],
-    "n_assumed_beyond_rules": 7,
-    "free_constants": ["m", "hbar", "D"]
+    "free_constants": [
+      "m",
+      "hbar",
+      "D"
+    ],
+    "counts": {
+      "physical_premises_assumed": 5,
+      "of_which_outside_stated_rules": 3,
+      "regime_choices": 1,
+      "scope_limits": 1,
+      "derived": 1
+    },
+    "kill_rests_on": [
+      1,
+      3,
+      6
+    ],
+    "kill_rests_on_note": "premises 1, 3 and 6 are neither stated rules nor derived; the kill does not depend on counting the paper's stated rules (2) or the time identification (7)"
   },
   "R5": {
     "links": [
-      {"link": "copy-rotation invariance -> Gaussian law", "status": "LEAN", "theorem": "gaussian_of_copyRotation", "composed_into_determination": false},
-      {"link": "lattice MaxEnt -> precision aI + bL, hbar and m > 0", "status": "LEAN", "theorem": "lattice_covariance_determination", "composed_into_determination": false},
-      {"link": "lattice -> continuum Gaussian law", "status": "LEAN", "theorem": "tendsto_freeBox_schwartz_joint_law", "composed_into_determination": true},
-      {"link": "reflection positivity / Markov property", "status": "LEAN", "theorem": "massive_plane_condIndep, massive_reflection_eq_conditioning", "composed_into_determination": true},
-      {"link": "higher local degrees excluded (two pulses)", "status": "LEAN", "theorem": "positive_polynomial_two_pulses_force_affine", "composed_into_determination": false},
-      {"link": "conditioning -> plane L2 -> unique Fock space", "status": "LEAN", "theorem": "massive_spatial_fock_unique", "composed_into_determination": true},
-      {"link": "continuation -> unitary evolution, Poincare, spectrum", "status": "LEAN", "theorem": "measured_shift_continuation, continuous_fockPoincare", "composed_into_determination": true},
-      {"link": "Born weights and Luders update", "status": "LEAN", "theorem": "born_of_event_rules, table1ProjectionUpdate_holds", "composed_into_determination": true}
+      {
+        "link": "copy-rotation invariance -> Gaussian law",
+        "status": "LEAN",
+        "theorem": "gaussian_of_copyRotation (L428)",
+        "composed_into_determination": false
+      },
+      {
+        "link": "lattice MaxEnt -> precision aI + bL, hbar and m > 0",
+        "status": "LEAN",
+        "theorem": "lattice_covariance_determination (L1619)",
+        "composed_into_determination": false
+      },
+      {
+        "link": "lattice -> continuum Gaussian law",
+        "status": "LEAN",
+        "theorem": "tendsto_freeBox_schwartz_joint_law (L35316)",
+        "composed_into_determination": true
+      },
+      {
+        "link": "reflection positivity / Markov property",
+        "status": "LEAN",
+        "theorem": "massive_plane_condIndep (L37937), massive_reflection_eq_conditioning (L37383)",
+        "composed_into_determination": true
+      },
+      {
+        "link": "higher local degrees excluded (two pulses)",
+        "status": "LEAN",
+        "theorem": "positive_polynomial_two_pulses_force_affine (L6092)",
+        "composed_into_determination": false
+      },
+      {
+        "link": "conditioning -> plane L2 -> unique Fock space",
+        "status": "LEAN",
+        "theorem": "massive_spatial_fock_unique (L38133)",
+        "composed_into_determination": true
+      },
+      {
+        "link": "continuation -> unitary evolution, Poincare, spectrum",
+        "status": "LEAN",
+        "theorem": "measured_shift_continuation (L41989), continuous_fockPoincare (L39483, strong continuity only), unitaryWightmanField_covariant (Poincare covariance, fieldCovariance)",
+        "composed_into_determination": true
+      },
+      {
+        "link": "Born weights and Luders update",
+        "status": "LEAN",
+        "theorem": "born_of_event_rules (L19794) via existsUnique_event_weights (L19882), table1BornRule_holds (L33587), table1ProjectionUpdate_holds (L33596)",
+        "composed_into_determination": true
+      }
     ],
     "n_links": 8,
     "n_lean": 8,
     "n_not_composed": 3,
     "all_links_lean": true,
-    "caveat": "statuses read from theorem statements; none built here (R1 NOT-RUN)"
+    "caveat": "statuses read from theorem statements, line numbers checked by the Mathematician seat (0087 round 1); per link only, three links not composed"
   },
   "R6": {
     "field": "free real scalar, massive, bosonic",

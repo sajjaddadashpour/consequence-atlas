@@ -1,16 +1,16 @@
 id: x.physics.dot-product-laplacian-dimension
 a:
   field: physics
-  pattern: 'A positive dot product fixes a Laplacian; with it, the free scalar field law has covariance hbar(-Laplacian + m^2)^-1 in any dimension D >= 2, so this route leaves the number of dimensions open.'
+  pattern: 'A positive dot product fixes a Laplacian; with it, the free scalar field law has covariance hbar(-Laplacian + m^2)^-1 in any Euclidean spacetime dimension D >= 2 (D = n + 1 for n space dimensions), so this route leaves the number of dimensions open.'
   refs:
   - a.prog.dot-product-reconstruction
 b:
   field: physics
-  pattern: 'The same Laplacian fixes the static force law: its Green function falls as 1/r^(n-2) in n space dimensions. With that law, stable circular orbits and a hydrogen-like ground state exist for n = 3 and fail for n >= 4 (atlas derivations d1, d2).'
+  pattern: 'The same spatial Laplacian, in the massless static limit, fixes the static potential: its Green function goes as 1/r^(n-2) for n >= 3 and as log r for n = 2, so the force goes as 1/r^(n-1). With that law, stable circular orbits and a hydrogen-like ground state exist for n = 3 and fail for n >= 4 (atlas derivations d1, d2); n = 2 is only WEAK on orbit stability (log-potential orbits are stable) and is excluded by the gravity and hydrogen links.'
   refs:
   - l.s03.orbit-stability
   - l.s03.hydrogen-ground-state
-connection: 'Both sides use one object, the Laplacian of the dot product. The reconstruction on side a builds the free quantum field from it and does not choose D; the derivations on side b use its Green function and select n = 3 for stable orbits and atoms. Together they split "why quantum fields" from "why three space dimensions": the first is answered (for a free scalar) without fixing D, the second by stability under the same operator.'
+connection: 'Both sides use one object, the Laplacian of the dot product: side a uses it inside the massive operator -Laplacian + m^2 (Yukawa-type Green function), side b uses the same spatial Laplacian in the massless static limit. The reconstruction on side a builds the free quantum field from it and does not choose D; the derivations on side b use its Green function and, with the gravity and hydrogen links, select n = 3. Together they split "why quantum fields" from "why three space dimensions": the first is addressed (for a free scalar), on a reconstruction still labelled CONJECTURE, without fixing D; the second by stability under the same operator.'
 label: CONJECTURE
 support: mathematics
 claim: pattern

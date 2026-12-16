@@ -10,9 +10,10 @@ predictions:
   says: the Lean file compiles at the pinned versions with no sorry (rerun here)
   kind: derived
   blind: true
+  value_from: {file: review.json, path: R1.passes_lock_rule}
   rule: {op: is, threshold: true}
-  verdict: NOT-RUN
-  note: cache.mathlib.org refused here; the author's public CI passed on byte-identical Lean source (review.json R1)
+  verdict: SURVIVED
+  note: not run in Claude's workspace (cache.mathlib.org refused); outside rebuild by the Board Physicist seat (0087 round 1) exited 0 with no error, warning or sorry, log held by that seat (review.json R1.outside_rebuild)
 - id: R3
   says: the capstone theorem states what the README says (12 Table-1 predicates on momentumFock)
   kind: derived
@@ -27,7 +28,7 @@ predictions:
   value_from: {file: review.json, path: R4.one_axiom_claim_holds}
   rule: {op: is, threshold: true}
   verdict: KILLED
-  note: 7 premises tagged ASSUMED and 1 IMPORTED (review.json R4)
+  note: 5 physical premises ASSUMED (3 outside the paper's stated rules, on which the kill rests), 1 regime choice, 1 scope limit; Osterwalder-Schrader steps DERIVED in Lean (review.json R4)
 - id: R5
   says: every link of the chain has a Lean theorem
   kind: derived

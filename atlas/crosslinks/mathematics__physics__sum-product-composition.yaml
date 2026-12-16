@@ -1,13 +1,13 @@
 id: x.mathematics.sum-product-composition
 a:
   field: mathematics
-  pattern: 'Cauchy functional equations: a bounded solution of f(x + y) = f(x) + f(y) is linear, and a positive bounded solution of phi(a + b) = phi(a) phi(b) is exponential; the second reduces to the first by taking logarithms.'
+  pattern: 'Cauchy functional equations: a solution of f(x + y) = f(x) + f(y) that is measurable, or bounded above on some interval, is linear, and a positive solution of phi(a + b) = phi(a) phi(b) with the same regularity is exponential; the second reduces to the first by taking logarithms. (Globally bounded solutions are only the trivial ones, f = 0 and phi = 1.)'
 b:
   field: physics
-  pattern: 'Four places in free quantum field theory where a quantity that adds is paired with one that multiplies: squared lengths add and independent laws multiply (Gaussian law); normal distances add and normalized kernels multiply (exp(-s omega) shift, hence unitary evolution); systems add and state spaces multiply (Fock exponential, epsilon(u + v) = epsilon(u) tensor epsilon(v)); squared overlaps add and so do probabilities (Born weights).'
+  pattern: 'Four places in free quantum field theory where a quantity that adds is paired with one that multiplies: squared lengths add and independent laws multiply (Gaussian law); normal distances add and normalized kernels multiply (exp(-s omega) shift, hence unitary evolution); systems add and state spaces multiply (Fock exponential, epsilon(u + v) = epsilon(u) tensor epsilon(v), a homomorphism identity that is the defining property of exponential vectors, so this row is an analogy, not a solution of the equation); squared overlaps add and so do probabilities (Born weights).'
   refs:
   - a.prog.dot-product-reconstruction
-connection: 'The same two functional equations, solved once, give the exponential or linear form in each of the four places named on side b; Mostaque 2026 (section 5) states this and its Lean companion proves the doubling argument (interval_chord) used for both. Each identification on side b is standard on its own (Herschel-Maxwell for the Gaussian, semigroup exponentials, the Fock exponential law, additivity-plus-symmetry for Born weights); the card records the shared equation, not a new result.'
+connection: 'The same two functional equations, solved once, give the exponential or linear form in three of the four places named on side b (the Gaussian, the shift semigroup and the Born weights; the Gaussian also needs independence and measurability); the Fock row shares only the add-to-multiply shape, as an analogy; Mostaque 2026 (section 5) states this and its Lean companion proves the doubling argument (interval_chord) used for both (interval_chord, L141, assumes BddAbove on [0, 1] with additivity on the triangle). Each identification on side b is standard on its own (Herschel-Maxwell for the Gaussian, semigroup exponentials, the Fock exponential law, additivity-plus-symmetry for Born weights); the card records the shared equation, not a new result.'
 label: CONJECTURE
 support: mathematics
 claim: pattern

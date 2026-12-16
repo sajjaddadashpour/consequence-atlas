@@ -11,7 +11,7 @@ origin:
 label: CONJECTURE
 status: active
 verdict: MIXED
-verdict_as_locked: R1 NOT-RUN; R3 SURVIVED; R4 KILLED; R5 SURVIVED (per link only); R2 and R6 report-only
+verdict_as_locked: R1 SURVIVED (one outside rebuild, Board Physicist seat); R3 SURVIVED; R4 KILLED; R5 SURVIVED (per link only); R2 and R6 report-only
 test:
   lock: c1685d4
   results: bba45dd
@@ -21,6 +21,6 @@ related:
 - a.prog.dot-product-reconstruction
 sources:
 - mostaque2026-dot-product
-changes_if: An outside Lean rebuild at 4ea3faa (closes R1), or a reviewer showing a premise in the R4 census is derived in the paper rather than assumed.
+changes_if: A second outside Lean rebuild at 4ea3faa with its log committed (or one that fails), or a reviewer showing a premise in the R4 census is derived in the paper rather than assumed.
 proposed_by: Claude (Board 0087)
 notes: Verdicts copied from LEDGER.yaml, not relabelled. Under Board 0087 review.
