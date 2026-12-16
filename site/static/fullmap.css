@@ -164,3 +164,20 @@ a.fig:hover span { text-decoration: underline; }
 .fm-gaps .tag.thin { background: transparent; color: var(--ink); border: 2px solid var(--grey); }
 .fm-gaps button.tag:hover { border-color: var(--blue); color: var(--blue); }
 .fm-tapnote { margin-top: .8rem; color: var(--mute); }
+
+/* bridges: the field pairs joined by the most claims */
+.fm-bridges { margin-top: 2rem; }
+.fm-bridges .lede { margin-bottom: .8rem; }
+.fm-bridge-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); counter-reset: br; }
+.fm-bridge-list li { border: 1px solid var(--rule); border-radius: 10px; padding: .8rem .9rem; background: var(--bg); }
+.fm-bridge { all: unset; cursor: pointer; display: block; }
+.fm-bridge b { display: block; font-size: 1.05rem; font-weight: 800; }
+.fm-bridge span { display: block; color: var(--red); font-weight: 700; font-size: .85rem; margin-top: .15rem; }
+.fm-bridge:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.fm-bridge-ex { display: block; margin-top: .5rem; font-size: .88rem; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.fm-bridge-ex:hover { text-decoration: underline; }
+/* record list pages */
+.fm-pager { display: flex; align-items: center; gap: .6rem; margin: .5rem 0 0; font-size: .88rem; }
+.fm-pager button { font: inherit; font-weight: 700; padding: .3rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.fm-pager button[disabled] { opacity: .35; cursor: default; }
+.fm-pager span { color: var(--mute); }

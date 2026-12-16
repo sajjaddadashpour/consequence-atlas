@@ -40,7 +40,7 @@ const KIND_HINT = {
   "atlas-link": "Links between steps of the chain.",
   dial: "Settings of nature the chain depends on.",
 };
-const LIST_FIRST = 8;
+const PAGE_SIZE = 10; // rows per page in each group of the records list
 const KIND_ONE = {
   field: "Field", stage: "Stage of the chain", "atlas-link": "Link in the chain", dial: "Dial", crosslink: "Claim linking fields",
   program: "Program: a rival theory or a piece of evidence", test: "Test", idea: "Idea", card: "Experiment card", "dead-end": "Dead end", meaning: "Meaning",
@@ -109,7 +109,7 @@ const state = {
   // record list (the default way to show records; the force web is behind "Show as a web")
   web: false,
   pair: null,
-  open: new Set(),
+  open: new Map(), // group key -> page number shown (records list)
   query: "",
 };
 
@@ -489,8 +489,8 @@ function drawFields(w) {
   const sel = state.fsel;
   const touches = (p) => !sel || (sel.pair ? sel.pair === p : (p.a === sel.field || p.b === sel.field));
   const k = state.view.k;
-  // three passes: gaps (dashed grey), other relations (thin mute), causes (red) on top
-  for (const pass of ["gap", "other", "cause"]) {
+  // two passes: other relations (thin mute), then causes (red) on top
+  for (const pass of ["other", "cause"]) {
     for (const p of state.fpairs) {
       const A = state.fById.get(p.a), B = state.fById.get(p.b);
       const [x1, y1] = toScreen(A.x, A.y), [x2, y2] = toScreen(B.x, B.y);
@@ -793,13 +793,18 @@ function rowHtml(n, withKind) {
 }
 
 function groupHtml(key, title, hint, list, withKind) {
-  const open = state.open.has(key) || state.query;
-  const shown = open ? list : list.slice(0, LIST_FIRST);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const pg = Math.min(state.open.get(key) || 0, pages - 1);
+  const shown = list.slice(pg * PAGE_SIZE, pg * PAGE_SIZE + PAGE_SIZE);
   return `<section class="fm-group${key === "link" ? " fm-group-link" : ""}">
     <h3>${esc(title)} <span class="fm-n">${fmt(list.length)}</span></h3>
     ${hint ? `<p class="fm-hint">${esc(hint)}</p>` : ""}
     <ul class="fm-rows">${shown.map((n) => rowHtml(n, withKind)).join("")}</ul>
-    ${list.length > shown.length ? `<button type="button" class="fm-more-btn" data-open="${esc(key)}">Show all ${fmt(list.length)}</button>` : ""}
+    ${pages > 1 ? `<div class="fm-pager" role="group" aria-label="Pages of ${esc(title)}">
+      <button type="button" data-pg="${esc(key)}|${pg - 1}"${pg === 0 ? " disabled" : ""}>Previous</button>
+      <span>Page ${pg + 1} of ${pages}</span>
+      <button type="button" data-pg="${esc(key)}|${pg + 1}"${pg >= pages - 1 ? " disabled" : ""}>Next</button>
+    </div>` : ""}
   </section>`;
 }
 
@@ -833,7 +838,7 @@ function renderList() {
   if (state.pair) {
     html += linking.length
       ? groupHtml("link", `Records that join ${fshort(state.pair[0])} and ${fshort(state.pair[1])}`, "Shown first. Each one is written in a file and crosses from one field to the other.", linking, true)
-      : `<section class="fm-group fm-group-link"><h3>Records that join ${esc(fshort(state.pair[0]))} and ${esc(fshort(state.pair[1]))} <span class="fm-n">0</span></h3><p class="fm-hint">${q ? "None match your search." : "None yet. This pair is a gap."}</p></section>`;
+      : `<section class="fm-group fm-group-link"><h3>Records that join ${esc(fshort(state.pair[0]))} and ${esc(fshort(state.pair[1]))} <span class="fm-n">0</span></h3><p class="fm-hint">${q ? "None match your search." : "None yet."}</p></section>`;
     if (rest.length) html += `<h3 class="fm-rest">The rest of the two fields</h3>`;
   }
   for (const k of LIST_ORDER) {
@@ -843,7 +848,15 @@ function renderList() {
   if (!items.length && !state.pair) html += `<p class="note">${q ? "Nothing matches your search." : "Nothing to show. Open Filters to choose more."}</p>`;
   box.innerHTML = html;
   box.querySelectorAll("button.fm-rec").forEach((b) => b.addEventListener("click", () => select(state.byId.get(b.dataset.id), false)));
-  box.querySelectorAll("button[data-open]").forEach((b) => b.addEventListener("click", () => { state.open.add(b.dataset.open); renderList(); }));
+  box.querySelectorAll("button[data-pg]").forEach((b) => b.addEventListener("click", () => {
+    const at = b.dataset.pg.lastIndexOf("|");
+    const key = b.dataset.pg.slice(0, at);
+    state.open.set(key, Number(b.dataset.pg.slice(at + 1)));
+    renderList();
+    const sec = [...box.querySelectorAll("button[data-pg]")].find((x) => x.dataset.pg.startsWith(`${key}|`));
+    const head = sec && sec.closest(".fm-group");
+    if (head && head.scrollIntoView) head.scrollIntoView({ block: "nearest" });
+  }));
 }
 
 function markRow() {
@@ -865,6 +878,7 @@ function bindList() {
   input.addEventListener("focus", () => loadPlain());
   input.addEventListener("input", () => {
     state.query = input.value;
+    state.open.clear();
     if (state.web) { applyQueryToWeb(); draw(); } else renderList();
   });
   input.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { input.value = ""; input.dispatchEvent(new Event("input")); } });
@@ -905,7 +919,7 @@ function renderFieldPanel() {
       <p class="kicker">Two fields</p>
       <h3>${esc(fname(p.a))} and ${esc(fname(p.b))}</h3>
       ${p.total === 0
-        ? `<p class="say">No atlas file links these two fields yet. This is a gap in the map: a place where a claim could be written and checked.</p><span class="tag unmapped">not mapped yet</span>`
+        ? `<p class="say">Nothing in the atlas joins these two fields yet.</p>`
         : `<p class="say">${fmt(p.total)} relation${p.total === 1 ? " is" : "s are"} written between them${p.causal ? `; ${fmt(p.causal)} say something in one brings about something in the other` : ", none of them a cause"}.${q.crosslinks ? ` ${fmt(q.crosslinks)} of them ${q.crosslinks === 1 ? "is a claim" : "are claims"} linking the two fields.` : ""}</p>
            <div class="nums">${nums}</div>
            <button type="button" class="act" data-show="${esc(p.a)}|${esc(p.b)}">Show these records</button>`}
@@ -915,7 +929,6 @@ function renderFieldPanel() {
     const fi = f.info;
     const mine = state.fpairs.filter((p) => p.a === sel.field || p.b === sel.field);
     const linked = mine.filter((p) => p.total > 0).sort((x, y) => y.causal - x.causal || y.total - x.total);
-    const empty = mine.filter((p) => p.total === 0);
     const other = (p) => (p.a === sel.field ? p.b : p.a);
     panel.innerHTML = `
       <p class="kicker">${esc(FIELD_ABOUT[sel.field] || "Field")}</p>
@@ -927,7 +940,6 @@ function renderFieldPanel() {
       </div>
       <h4>Linked to</h4>
       <ul class="fm-pairs">${linked.map((p) => `<li><button type="button" class="t" data-pair="${esc(p.a)}|${esc(p.b)}">${esc(fname(other(p)))}</button> ${p.causal ? `<b>${fmt(p.causal)} cause${p.causal === 1 ? "" : "s"}</b> · ` : ""}${fmt(p.total)} relation${p.total === 1 ? "" : "s"}</li>`).join("") || "<li>Nothing yet.</li>"}</ul>
-      ${empty.length ? `<h4>Nothing yet with</h4><div class="fm-tags">${empty.map((p) => `<button type="button" class="tag unmapped" data-pair="${esc(p.a)}|${esc(p.b)}">${esc(fname(other(p)))}</button>`).join("")}</div>` : ""}
       <button type="button" class="act" data-show="${esc(sel.field)}">Show its records</button>`;
   }
   panel.querySelectorAll("[data-pair]").forEach((b) => b.addEventListener("click", () => {
@@ -1017,67 +1029,56 @@ function renderFigs() {
   $("fm-n-fields").textContent = fmt(cov.fields.length);
   $("fm-n-rel").textContent = fmt(c.edges);
   $("fm-n-cause").textContent = fmt(state.fpairs.filter((p) => p.causal > 0).length);
-  $("fm-n-gaps").textContent = fmt(cov.empty_cross_field_pairs.length);
 }
 
-function renderGaps() {
-  const cov = state.doc.coverage;
-  const c = state.doc.counts;
-  const fields = cov.fields.map((f) => f.field);
-  const cell = (a, b) => {
-    const p = state.pairMap.get([a, b].sort().join("|"));
-    const t = p ? p.total : 0;
-    return `<td class="${t === 0 ? "zero" : ""}" title="${esc(a)} × ${esc(b)}: ${p ? `${p.crosslinks} crosslinks, ${p.edges} other edges; causal ${p.by_class.causal}, constraint ${p.by_class.constraint}, mathematical ${p.by_class.mathematical}, evidential ${p.by_class.evidential}` : "none"}">${t}</td>`;
-  };
-  const orphansByKind = countBy(cov.orphans, (o) => o.kind);
-  const noCause = cov.fields.filter((f) => !f.causal_edges).map((f) => f.field);
-  const pairChip = (x, y, cls) => `<button type="button" class="tag ${cls}" data-pair="${esc(x)}|${esc(y)}">${esc(fshort(x))} and ${esc(fshort(y))}</button>`;
-  const thin = cov.thinnest_cross_field_pairs.filter((p) => p.total === 1);
-  $("fm-gaps").innerHTML = `
-    <p class="lede">A gap is a pair of fields that no atlas file links yet. You can help fill one: write down a claim that joins the two fields, with the source it rests on and a test that could prove it wrong.</p>
-    <h3>Pairs of fields nothing links yet <span class="fm-n">${fmt(cov.empty_cross_field_pairs.length)}</span></h3>
-    <div class="fm-tags fm-chips">${cov.empty_cross_field_pairs.map((p) => pairChip(p[0], p[1], "unmapped")).join("") || "<p>None.</p>"}</div>
-    <h3>Thinly linked pairs <span class="fm-n">${fmt(thin.length)}</span></h3>
-    <p class="note">Only one written relation joins each of these.</p>
-    <div class="fm-tags fm-chips">${thin.map((p) => pairChip(p.fields[0], p.fields[1], "thin")).join("") || "<p>None.</p>"}</div>
-    <p class="note fm-tapnote">Tap a pair to see it on the map.</p>
-    <details class="fm-full"><summary>All the numbers</summary>
-    ${noCause.length ? `<h3>Fields with no cause line at all</h3><p>${noCause.map((f) => esc(fname(f))).join(" · ")}. Nothing in the files yet says something here brings about something else.</p>` : ""}
-    <h3>Records with no relation</h3>
-    <p>${cov.orphans.length ? `${cov.orphans.length} records have no relation in any file (${[...orphansByKind].map(([k, n]) => `${esc(KIND_NAME[k] || k).toLowerCase()} ${n}`).join(", ")}).` : "None: every record has at least one relation in a file."} The map falls into ${c.components} separate pieces; the largest holds ${fmt(c.largest_component)} of the ${fmt(c.nodes)} records.</p>
+// The pairs of fields that the most written claims join, causes first, each with one
+// example claim in plain words. Only what the files say; nothing is ranked by guess.
+function bridgePairs() {
+  return state.fpairs
+    .filter((p) => p.a !== p.b && p.a !== "chain" && p.b !== "chain" && p.total > 0)
+    .sort((x, y) => y.causal - x.causal || y.total - x.total)
+    .slice(0, 6);
+}
 
-    <h3>How the lines are counted</h3>
-    <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Of these, the ${c.edges_by_class.causal + c.edges_by_class.constraint} causal and constraint edges come from ${c.typed_links.distinct_records} distinct typed links, not that many separate claims: each atlas link adds a from edge and a to edge, and each crosslink adds two field edges. The evidential, thematic, provenance and lineage edges come from other relations in the files.</p>
-    <ul>
-      <li><strong>Causes</strong> (causal: A brings about B): ${c.edges_by_class.causal} edges from ${c.typed_links.causal.total} typed links (${c.typed_links.causal.crosslinks} crosslinks, ${c.typed_links.causal.atlas_links} atlas links, ${c.typed_links.causal.stage_requires} stage requirements). ${c.causal_record_edges} edges join one record to another; the other ${c.causal_hub_edges} only place a crosslink's two ends in their fields.</li>
-      <li><strong>Limits</strong> (constraint: A limits B, does not produce it): ${c.edges_by_class.constraint} edges from ${c.typed_links.constraint.total} typed links (${c.typed_links.constraint.crosslinks} crosslinks typed <code>constrains</code>, ${c.typed_links.constraint.atlas_links_with_dial_limit} atlas links with a dial limit). ${c.constraint_record_edges} are dial limits on atlas links; ${c.constraint_hub_edges} are field edges.</li>
-      <li><strong>Same maths</strong> (mathematical: B follows from A as a theorem, or A and B share the same equations; no process in time): ${c.edges_by_class.mathematical} edges from ${c.typed_links.mathematical.crosslinks} crosslinks typed <code>entails</code> or <code>same-mathematics</code>. ${c.mathematical_hub_edges} are field edges; ${c.mathematical_record_edges} join one record to another.</li>
-      <li><strong>Tests</strong> (evidential): ${c.edges_by_class.evidential}. <strong>Related</strong> (thematic): ${c.edges_by_class.thematic}. <strong>Derived from</strong> (provenance): ${c.edges_by_class.provenance}. <strong>Family tree</strong> (lineage): ${c.edges_by_class.lineage}.</li>
-    </ul>
-    <p class="note">A crosslink's two ends are free-text patterns, not nodes. So a causal crosslink joins two fields, but it cannot yet chain into another crosslink unless its file lists refs. A draft for structured node references is in docs/fullmap/node-ref-proposal.md.</p>
-    <h3>Field by field</h3>
-    <div class="fm-matrix-wrap"><table><thead><tr><th>field</th><th>nodes</th><th>orphans</th><th>cross-field relations</th><th>causal edges</th><th>constraint edges</th><th>mathematical edges</th></tr></thead>
-    <tbody>${cov.fields.map((f) => `<tr><th>${esc(fname(f.field))}</th><td>${f.nodes}</td><td class="${f.orphans ? "zero" : ""}">${f.orphans}</td><td class="${f.cross_field_relations ? "" : "zero"}">${f.cross_field_relations}</td><td class="${f.causal_edges ? "" : "zero"}">${f.causal_edges}</td><td class="${f.constraint_edges ? "" : "zero"}">${f.constraint_edges}</td><td class="${f.mathematical_edges ? "" : "zero"}">${f.mathematical_edges}</td></tr>`).join("")}</tbody></table></div>
-    <h3>Relations between each pair of fields</h3>
-    <div class="fm-matrix-wrap"><table><thead><tr><th></th>${fields.map((f) => `<th>${esc(fshort(f))}</th>`).join("")}</tr></thead>
-    <tbody>${fields.map((a) => `<tr><th>${esc(fshort(a))}</th>${fields.map((b) => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>
-    ${cov.orphans.length ? `<h3>Orphans: ${cov.orphans.length} nodes with no relation in any file</h3>
-    <ul class="fm-orphans">${cov.orphans.map((o) => `<li><a href="#${encodeURIComponent(o.id)}" data-id="${esc(o.id)}">${esc(o.id)}</a> <span class="fm-count">${esc(fname(o.field))}</span></li>`).join("")}</ul>` : ""}
-    ${cov.unstructured.length ? `<h3>Relational text not parsed</h3><ul>${cov.unstructured.map((u) => `<li><code>${esc(u.file)}</code> ${esc(u.field)}: ${esc(u.value)}</li>`).join("")}</ul>` : ""}
-    </details>`;
+function exampleClaim(a, b) {
+  const cands = state.nodes.filter((n) => n.kind === "crosslink" && n.fields && n.fields[0] !== n.fields[1] && n.fields.includes(a) && n.fields.includes(b));
+  const causal = cands.filter((n) => n.claim_class === "causal");
+  const pick = (causal.length ? causal : cands).slice().sort((x, y) => (y.degree || 0) - (x.degree || 0))[0];
+  return pick || null;
+}
+
+function renderBridges() {
+  const top = bridgePairs();
+  if (top.length) {
+    const t = top[0];
+    $("fm-n-bridge").textContent = `${fshort(t.a)} and ${fshort(t.b)}`;
+    $("fm-n-bridge-s").textContent = t.causal ? `${fmt(t.causal)} causes written between them` : `${fmt(t.total)} relations written between them`;
+  }
+  $("fm-bridges").innerHTML = `
+    <p class="lede">These pairs of fields are joined by the most claims in the atlas. Each claim names its source. Tap a bridge to see it on the map, or a claim to read it.</p>
+    <ol class="fm-bridge-list">${top.map((p) => {
+      const ex = exampleClaim(p.a, p.b);
+      const say = ex ? cut(summaryFor(ex) || rowTitle(ex), 170) : "";
+      return `<li>
+        <button type="button" class="fm-bridge" data-pair="${esc(p.a)}|${esc(p.b)}"><b>${esc(fname(p.a))} and ${esc(fname(p.b))}</b>
+          <span>${p.causal ? `${fmt(p.causal)} cause${p.causal === 1 ? "" : "s"} · ` : ""}${fmt(p.total)} relation${p.total === 1 ? "" : "s"}</span></button>
+        ${ex ? `<a class="fm-bridge-ex" href="#${encodeURIComponent(ex.id)}" data-id="${esc(ex.id)}">For example: ${esc(say)}</a>` : ""}
+      </li>`;
+    }).join("")}</ol>`;
   const toMap = () => {
     const el = state.mode === "records" && !state.web ? $("fm-panel") : $("fullmap");
     if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
   };
-  $("fm-gaps").querySelectorAll("[data-pair]").forEach((b) => b.addEventListener("click", () => {
+  $("fm-bridges").querySelectorAll("[data-pair]").forEach((b) => b.addEventListener("click", () => {
     const [a, c2] = b.dataset.pair.split("|");
     setMode("fields");
     state.fsel = { pair: pairOf(a, c2) };
     renderFieldPanel(); draw(); toMap();
   }));
-  $("fm-gaps").querySelectorAll("a[data-id]").forEach((a) => a.addEventListener("click", (ev) => {
+  $("fm-bridges").querySelectorAll("a[data-id]").forEach((a) => a.addEventListener("click", (ev) => {
     ev.preventDefault();
     const n = state.byId.get(a.dataset.id);
+    if (!n) return;
     state.matches = new Set([n.id]);
     select(n, true);
     toMap();
@@ -1090,7 +1091,6 @@ function renderLegend() {
     $("fm-legend").innerHTML = `
       <span class="k red"><i class="sw" style="border-top-width:5px"></i>a cause is written between the two fields (thicker: more)</span>
       <span class="k mute"><i class="sw thin"></i>other relations only</span>
-      <span class="k grey"><i class="sw dash"></i>nothing yet</span>
       <span class="k ink"><i class="dotk"></i>a field (bigger: more records)</span>
       <span class="k red"><i class="dotk"></i>the chain</span>`;
     return;
@@ -1190,7 +1190,7 @@ function bindPointer() {
         canvas.title = n ? `${titleFor(n)} · ${KIND_ONE[n.kind] || n.kind}` : "";
       } else {
         const h = fieldHit(sx, sy);
-        canvas.title = !h ? "" : h.field ? fname(h.field) : (h.pair.total ? `${fname(h.pair.a)} and ${fname(h.pair.b)}: ${h.pair.total} relations, ${h.pair.causal} causes` : `${fname(h.pair.a)} and ${fname(h.pair.b)}: nothing yet`);
+        canvas.title = !h ? "" : h.field ? fname(h.field) : (h.pair.total ? `${fname(h.pair.a)} and ${fname(h.pair.b)}: ${h.pair.total} relations, ${h.pair.causal} causes` : `${fname(h.pair.a)} and ${fname(h.pair.b)}`);
       }
       return;
     }
@@ -1241,7 +1241,8 @@ async function main() {
   }
   renderFigs();
   renderFilters();
-  renderGaps();
+  renderBridges();
+  loadPlain().then(() => renderBridges());
   bindSearch();
   bindList();
   bindPointer();
@@ -1264,7 +1265,7 @@ async function main() {
   $("fm-reheat").addEventListener("click", () => { if (state.mode !== "records") setMode("records"); state.alpha = 1; start(); });
   $("fm-fit").addEventListener("click", fit);
   window.addEventListener("resize", () => { resize(); fit(); });
-  if (!ctx) $("fm-status").textContent = "This browser cannot draw the map. The gaps and numbers below still list everything.";
+  if (!ctx) $("fm-status").textContent = "This browser cannot draw the map. The bridges below and the record list still work.";
   renderLegend();
   layout();
   resize();

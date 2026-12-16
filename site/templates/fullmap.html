@@ -22,14 +22,14 @@
   {{SITE_HEADER:fullmap}}
 
   <main id="main" class="wrap">
-    <h1>How the fields of knowledge connect in the atlas, and where they don't yet.</h1>
-    <p class="lede">Each circle is a field. A red line means an atlas file says something in one field brings about something in the other: the thicker the line, the more such links. A dashed grey line joins two fields that nothing links yet. Tap a circle or a line.</p>
+    <h1>How the fields of knowledge connect in the atlas.</h1>
+    <p class="lede">Each circle is a field. A red line means an atlas file says something in one field brings about something in the other: the thicker the line, the more such links. Tap a circle or a line.</p>
 
     <div class="figs" id="fm-figs" aria-live="polite">
       <div class="fig"><b id="fm-n-fields">–</b><span>fields</span><small>including the stage chain itself</small></div>
       <div class="fig"><b id="fm-n-rel">–</b><span>relations written in the files</span><small>none inferred; each names its file</small></div>
       <div class="fig"><b id="fm-n-cause">–</b><span>pairs of fields linked by a cause</span><small>the red lines</small></div>
-      <a class="fig gap" href="#gaps"><b id="fm-n-gaps">–</b><span>pairs of fields with no link yet</span><small>the dashed lines · see the list</small></a>
+      <a class="fig" href="#bridges"><b id="fm-n-bridge">–</b><span>the strongest bridge</span><small id="fm-n-bridge-s">see the bridges below</small></a>
     </div>
 
     <div class="fm-tools" id="fm-toolbar">
@@ -95,9 +95,9 @@
     </div>
     <div class="fm-legend" id="fm-legend" aria-label="What the colours mean"></div>
 
-    <section class="fm-gaps" id="gaps" aria-labelledby="gaps-title">
-      <h2 id="gaps-title">Gaps: where the map is still empty</h2>
-      <div id="fm-gaps"><p class="note">Loading…</p></div>
+    <section class="fm-bridges" id="bridges" aria-labelledby="bridges-title">
+      <h2 id="bridges-title">The strongest bridges between fields</h2>
+      <div id="fm-bridges"><p class="note">Loading…</p></div>
       <p class="note">All of it is in <a href="data/fullmap.json">data/fullmap.json</a>. The stage chain alone is also drawn as a <a href="graph.html">3D view</a>.</p>
     </section>
   </main>
