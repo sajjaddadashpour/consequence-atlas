@@ -37,7 +37,7 @@
         <button type="button" id="fm-mode-fields" aria-pressed="true">Fields</button>
         <button type="button" id="fm-mode-records" aria-pressed="false">Every record</button>
       </div>
-      <label class="fm-search">
+      <label class="fm-search" id="fm-search-wrap">
         <span class="sr">Find a record</span>
         <input type="search" id="fm-search" placeholder="Find a record by name or id" autocomplete="off">
         <ul class="fm-results" id="fm-results" hidden></ul>
@@ -45,32 +45,50 @@
       <button type="button" class="fm-btn" id="fm-fit">Fit to screen</button>
     </div>
 
-    <details class="fm-filters" id="fm-more">
+    <div class="fm-rhead" id="fm-rhead" hidden>
+      <button type="button" class="fm-back" id="fm-back">← Back to fields</button>
+      <h2 class="fm-rtitle" id="fm-rtitle">Every record</h2>
+      <p class="fm-rsub" id="fm-rsub"></p>
+      <div class="fm-rtools">
+        <label class="fm-search fm-lsearch">
+          <span class="sr">Search these records</span>
+          <input type="search" id="fm-lsearch" placeholder="Search these records" autocomplete="off">
+        </label>
+        <button type="button" class="fm-btn" id="fm-web" aria-pressed="false">Show as a web</button>
+      </div>
+    </div>
+
+    <details class="fm-filters" id="fm-more" hidden>
       <summary>Filters</summary>
       <div class="fm-filters-inner">
-        <p class="fm-explain">These apply to <b>Every record</b>. Every line comes from a relation written in an atlas file; no line is inferred, and one written link can add several lines.
-          <b>Causes</b>: the file says A brings about B.
-          <b>Limits</b>: A rules outcomes out in B without producing one (a <code>constrains</code> link or a dial window).
-          <b>Same maths</b>: a mathematical edge says B follows from A as a theorem, or that A and B share the same equations, with no process in time.
-          <b>Tests</b>: a test bears on a claim.
-          <b>Related</b>: similar, analogous or listed together, not a cause.
-          <b>Derived from</b>: a card grew from a parent card.
-          <b>Family tree</b>: one attempt grew out of, reduces to or was ruled out by another.</p>
-        <fieldset class="fm-row" id="fm-class-filters"><legend>Lines</legend></fieldset>
         <fieldset class="fm-row" id="fm-kind-filters"><legend>Records</legend></fieldset>
         <fieldset class="fm-row" id="fm-field-filters"><legend>Fields</legend></fieldset>
         <fieldset class="fm-row" id="fm-label-filters"><legend>Labels</legend></fieldset>
-        <div class="fm-row">
-          <label><input type="checkbox" id="fm-hide-loose" checked> Hide records with no line shown</label>
-          <label><input type="checkbox" id="fm-cluster" checked> Group by field</label>
-          <button type="button" class="fm-btn" id="fm-reheat">Shake the layout</button>
+        <div class="fm-webonly">
+          <p class="fm-explain">The lines below only change the web. Every line comes from a relation written in an atlas file; no line is inferred, and one written link can add several lines.
+            <b>Causes</b>: the file says A brings about B.
+            <b>Limits</b>: A rules outcomes out in B without producing one (a <code>constrains</code> link or a dial window).
+            <b>Same maths</b>: a mathematical edge says B follows from A as a theorem, or that A and B share the same equations, with no process in time.
+            <b>Tests</b>: a test bears on a claim.
+            <b>Related</b>: similar, analogous or listed together, not a cause.
+            <b>Derived from</b>: a card grew from a parent card.
+            <b>Family tree</b>: one attempt grew out of, reduces to or was ruled out by another.</p>
+          <fieldset class="fm-row" id="fm-class-filters"><legend>Lines</legend></fieldset>
+          <div class="fm-row">
+            <label><input type="checkbox" id="fm-hide-loose" checked> Hide records with no line shown</label>
+            <label><input type="checkbox" id="fm-cluster" checked> Group by field</label>
+            <button type="button" class="fm-btn" id="fm-reheat">Shake the layout</button>
+          </div>
         </div>
       </div>
     </details>
 
     <p class="fm-status" id="fm-status" aria-live="polite"></p>
     <div class="fm-stage">
-      <div id="fullmap" tabindex="0" aria-label="Map of the fields in the atlas and the relations between them"><canvas id="fm-canvas"></canvas></div>
+      <div class="fm-left">
+        <div id="fullmap" tabindex="0" aria-label="Map of the fields in the atlas and the relations between them"><canvas id="fm-canvas"></canvas></div>
+        <section class="fm-list" id="fm-list" aria-label="Records, grouped by kind" hidden></section>
+      </div>
       <aside class="panel fm-panel" id="fm-panel" aria-live="polite">
         <p class="note">Tap a circle or a line. Drag to move the map, scroll to zoom.</p>
       </aside>
@@ -78,7 +96,7 @@
     <div class="fm-legend" id="fm-legend" aria-label="What the colours mean"></div>
 
     <section class="fm-gaps" id="gaps" aria-labelledby="gaps-title">
-      <h2 id="gaps-title">Gaps: what the map is missing</h2>
+      <h2 id="gaps-title">Gaps: where the map is still empty</h2>
       <div id="fm-gaps"><p class="note">Loading…</p></div>
       <p class="note">All of it is in <a href="data/fullmap.json">data/fullmap.json</a>. The stage chain alone is also drawn as a <a href="graph.html">3D view</a>.</p>
     </section>
