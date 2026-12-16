@@ -23,12 +23,6 @@ GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/"
 # review, so this is the one number kept by hand: raise it when a named outside expert signs a card.
 OUTSIDE_CHECKS = 0
 
-SHORT = {
-    "s00.rules": "Rules", "s01.predictable-laws": "Laws", "s02.sharp-signals": "Light & sound",
-    "s03.orbits-atoms-gravity": "Gravity", "s04.stable-atoms": "Atoms", "s05.hydrogen-table": "Elements",
-    "s06.chemistry": "Chemistry", "s07g.galaxies": "Galaxies", "s07.stars": "Stars", "s08.fusion-hoyle": "Carbon",
-    "s09.planets": "Planets", "s10.records": "Memory", "s11.life": "Life", "s12.minds": "Minds", "s13.carers": "Care",
-}
 DSHORT = {
     "alpha": "Electric strength α", "beta": "Mass ratio β", "strong": "Strong force", "arrow": "Arrow of time",
     "cosmological-constant": "Dark energy Λ", "dimensions": "Dimensions", "baryon-asymmetry": "Matter left over",
@@ -54,7 +48,7 @@ VERDICTS = [
 ]
 VERDICT_WORD = dict(VERDICTS)
 ENDS = {
-    "math": {"name": "Math / zero", "full": "Mathematics, or nothing at all",
+    "math": {"name": "Math, or zero", "full": "Mathematics, or nothing at all",
              "s": "The atlas starts at the rules a universe could have. How those rules come from mathematics, or from nothing, is not mapped yet."},
     "beyond": {"name": "Beyond", "full": "What comes after beings who care",
                "s": "What beings who care go on to build, such as societies and a shared future, is not mapped yet."},
@@ -140,7 +134,7 @@ def build_front(root: Path, index: dict) -> dict:
     links = index["links"]
     attempts = load_attempts(root, index.get("crosslinks") or [])
 
-    names: dict[str, str] = {s["id"]: SHORT.get(s["id"], s["name"]) for s in stages}
+    names: dict[str, str] = {s["id"]: s["name"] for s in stages}
     names.update({d["id"]: DSHORT.get(d["id"], d["name"]) for d in dials})
     names.update({k: v["name"] for k, v in ENDS.items()})
 
@@ -170,7 +164,7 @@ def build_front(root: Path, index: dict) -> dict:
             if did in dial_ids and re.search(rf"\b{re.escape(var)}\b", str(link.get("condition") or "")) and did not in used:
                 used.append(did)
         return {
-            "id": link["id"], "from": names.get(link["from"], link["from"]), "to": names.get(link["to"], link["to"]),
+            "id": link["id"], "fid": link["from"], "from": names.get(link["from"], link["from"]), "to": names.get(link["to"], link["to"]),
             "label": link["label"], "word": LINK_WORD.get(link["label"], link["label"]),
             "sum": p.get("summary") or link.get("notes") or "", "says": p.get("says") or "", "ev": p.get("evidence") or "",
             "res": p.get("result") or "", "chg": p.get("would_change_mind") or "",
@@ -191,8 +185,13 @@ def build_front(root: Path, index: dict) -> dict:
         best = min(ls, key=lambda l: RANK.get(l["label"], 3)) if ls else None
         summ = ((best or {}).get("plain") or {}).get("summary") or ""
         st = state(s["id"])
+        lines = defaultdict(list)
+        for l in ls:
+            lines[l["from"]].append(RANK.get(l["label"], 3))
         data[s["id"]] = {"name": names[s["id"]], "full": s["name"], "kind": "stage", "state": st, "word": WORD[st], "s": summ,
-                         "att": att.get(s["id"], []), "links": [e for l, e in zip(links, entries) if l["to"] == s["id"]]}
+                         "att": att.get(s["id"], []), "links": [e for l, e in zip(links, entries) if l["to"] == s["id"]],
+                         "lines": {f: STATE_OF_RANK[min(r)] for f, r in lines.items()},
+                         "needs": [{"id": r, "name": names.get(r, r)} for r in s.get("requires") or [] if r not in lines]}
     for d in dials:
         data[d["id"]] = {"name": names[d["id"]], "full": d["name"], "kind": "dial", "state": "dial",
                          "word": "A number that tunes the chain", "s": (d.get("plain") or {}).get("summary") or "",
@@ -201,7 +200,17 @@ def build_front(root: Path, index: dict) -> dict:
         data[k] = {"name": v["name"], "full": v["full"], "kind": "stage", "state": "unmapped", "word": WORD["unmapped"],
                    "s": v["s"], "att": [], "links": []}
 
-    svg = _metro_svg(stages, dials, data, touch)
+    ids = [s["id"] for s in stages]
+    edges: list[tuple[str, str, str]] = [("math", ids[0], "end")]
+    for s in stages:
+        for f in data[s["id"]]["lines"]:
+            if f in data and f in ids:
+                edges.append((f, s["id"], "link"))
+        for n in data[s["id"]]["needs"]:
+            if n["id"] in ids:
+                edges.append((n["id"], s["id"], "need"))
+    edges.append((ids[-1], "beyond", "end"))
+    svg = _metro_html(["math", *ids, "beyond"], edges, data, touch) + _key_html() + _dials_html(dials, data)
 
     rivals = sorted((a for a in attempts.values() if a["role"] == "rival"),
                     key=lambda a: ([k for k, _ in VERDICTS].index(a["v"]), a["n"].lower()))
@@ -266,91 +275,205 @@ def _join(items: list[str]) -> str:
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def _metro_svg(stages: list[dict], dials: list[dict], data: dict, touch: set) -> str:
-    font = "var(--sans)"
-    W, H = 1200, 540
-    order = ["math"] + [s["id"] for s in stages] + ["beyond"]
-    half = (len(order) + 1) // 2
-    r1, r2 = order[:half], order[half:]
-    x0, x1, y1, y2 = 80, 1120, 100, 260
-    pts: dict[str, tuple[float, float]] = {}
-    step1 = (x1 - x0 - 40) / max(len(r1) - 1, 1)
-    for i, s in enumerate(r1):
-        pts[s] = (x0 + i * step1, y1)
-    step2 = (x1 - x0 - 40) / max(len(r2) - 0.5, 1)
-    for i, s in enumerate(r2):
-        pts[s] = (x1 - 40 - i * step2, y2)
-    dl = [d["id"] for d in dials]
-    dy = 440
-    for i, d in enumerate(dl):
-        pts[d] = (x0 + i * (x1 - x0) / max(len(dl) - 1, 1), dy)
+def _lanes(rows: list[str], edges: list[tuple[str, str, str]]) -> dict[str, int]:
+    """Give each station a lane (column) so no line runs through a station it does not stop at.
+
+    Stations sit one per row, in the records' own order. A line from a to b runs down the higher of the two
+    lanes, as branches do in a git graph. Lanes are chosen greedily, a parent's lane first, so the main line
+    stays straight.
+    """
+    row = {s: i for i, s in enumerate(rows)}
+    lane: dict[str, int] = {}
+    placed: list[tuple[int, int, int, str, str]] = []  # lane, top row, bottom row, from, to
+    parents: dict[str, list[tuple[str, str]]] = {}
+    for a, b, kind in edges:
+        parents.setdefault(b, []).append((a, kind))
+
+    def vert(a: str, b: str, lb: int) -> tuple[int, int, int]:
+        la = lane[a]
+        if lb > la:
+            return lb, row[a] + 1, row[b]
+        if lb < la:
+            return la, row[a], row[b] - 1
+        return la, row[a], row[b]
+
+    def free(lb: int, b: str) -> bool:
+        r = row[b]
+        for ln, y0, y1, a, c in placed:
+            if ln == lb and y0 <= r <= y1 and r not in (row[a], row[c]):
+                return False
+        for a, _ in parents.get(b, []):
+            if a not in lane:
+                continue
+            ln, y0, y1 = vert(a, b, lb)
+            for s, ls in lane.items():
+                if ls == ln and s != a and y0 <= row[s] <= y1:
+                    return False
+            for ln2, t0, t1, a2, _ in placed:
+                if ln2 == ln and a2 != a and min(y1, t1) - max(y0, t0) > 0:
+                    return False
+        return True
+
+    # The main line: the longest run of recorded links from the first row to the last keeps lane 0.
+    best: dict[str, tuple[int, str | None]] = {rows[0]: (0, None)}
+    for b in rows[1:]:
+        opts = [(best[a][0] + (2 if k != "need" else 1), a) for a, k in parents.get(b, []) if a in best]
+        if opts:
+            best[b] = max(opts)
+    main, cur = set(), rows[-1]
+    while cur is not None and cur in best:
+        main.add(cur)
+        cur = best[cur][1]
+
+    for b in rows:
+        prefs = [lane[a] for a, k in sorted(parents.get(b, []), key=lambda p: p[1] == "need") if a in lane]
+        lanes = [0] if b in main else [c for c in dict.fromkeys(prefs + list(range(len(rows)))) if c > 0]
+        lb = next((c for c in lanes if free(c, b)), None)
+        if lb is None:
+            lb = next(c for c in range(1, len(rows) + 1) if free(c, b))
+        lane[b] = lb
+        for a, _ in parents.get(b, []):
+            if a in lane:
+                placed.append((*vert(a, b, lb), a, b))
+    return lane
+
+
+def _clear(rows: list[str], lane: dict[str, int], drawn: list[tuple[str, str, str]], a: str, b: str) -> bool:
+    """True when a line from a to b would pass no station and run beside no other line from a different stop."""
+    row = {s: i for i, s in enumerate(rows)}
+
+    def vert(x: str, y: str) -> tuple[int, int, int]:
+        lx, ly = lane[x], lane[y]
+        if ly > lx:
+            return ly, row[x] + 1, row[y]
+        if ly < lx:
+            return lx, row[x], row[y] - 1
+        return lx, row[x], row[y]
+
+    ln, y0, y1 = vert(a, b)
+    if any(lane[s] == ln and s not in (a, b) and y0 <= row[s] <= y1 for s in rows):
+        return False
+    for x, y, _ in drawn:
+        l2, t0, t1 = vert(x, y)
+        if l2 == ln and x != a and min(y1, t1) - max(y0, t0) > 0:
+            return False
+    return True
+
+
+def _route(rows: list[str], lane: dict[str, int], edges: list[tuple[str, str, str]]) -> dict[tuple[str, str], int | None]:
+    """Lines for links keep their lanes. A "needed first" line that would cross a station takes a spare lane
+    to the right instead (the value is that lane). At most one extra lane is used, shortest lines first; a
+    dependency that still has no room is left off the drawing and named in its station's panel instead."""
+    row = {s: i for i, s in enumerate(rows)}
+    drawn = [e for e in edges if e[2] != "need"]
+
+    def vert(x: str, y: str) -> tuple[int, int, int]:
+        lx, ly = lane[x], lane[y]
+        if ly > lx:
+            return ly, row[x] + 1, row[y]
+        if ly < lx:
+            return lx, row[x], row[y] - 1
+        return lx, row[x], row[y]
+
+    busy: list[tuple[int, int, int]] = [vert(a, b) for a, b, _ in drawn]
+    out: dict[tuple[str, str], int | None] = {}
+    cap = max(lane.values()) + 1
+    for a, b, kind in sorted(edges, key=lambda e: (e[2] == "need", row[e[1]] - row[e[0]])):
+        if kind != "need":
+            out[(a, b)] = None
+            continue
+        if _clear(rows, lane, drawn, a, b):
+            out[(a, b)] = None
+            drawn.append((a, b, kind))
+            busy.append(vert(a, b))
+            continue
+        y0, y1 = row[a] + 1, row[b] - 1
+        for ln in range(max(lane[a], lane[b]) + 1, cap + 1):
+            if any(lane[s] == ln and y0 <= row[s] <= y1 for s in rows):
+                continue
+            if any(l2 == ln and min(y1, t1) - max(y0, t0) >= 0 for l2, t0, t1 in busy):
+                continue
+            out[(a, b)] = ln
+            busy.append((ln, y0, y1))
+            break
+    return out
+
+
+def _metro_html(order: list[str], edges: list[tuple[str, str, str]], data: dict, touch: set) -> str:
+    """The chain as a branching line: lanes drawn in SVG, one readable HTML row per station beside them."""
+    R, G, X0 = 72, 24, 16  # row height and lane gap in CSS pixels; first lane's x
+    lane = _lanes(order, [e for e in edges if e[2] != "need"])
+    route = _route(order, lane, edges)
+    nl = max([*lane.values(), *(v for v in route.values() if v is not None)]) + 1
+    W, H = X0 * 2 + (nl - 1) * G, R * len(order)
+    pos = {s: (X0 + lane[s] * G, R * i + R // 2) for i, s in enumerate(order)}
+
+    def path(a: str, b: str, via: int | None) -> str:
+        (xa, ya), (xb, yb) = pos[a], pos[b]
+        if via is not None:
+            xv = X0 + via * G
+            return (f"M{xa} {ya} C{xa} {ya + R * .55} {xv} {ya + R * .45} {xv} {ya + R} V{yb - R} "
+                    f"C{xv} {yb - R * .45} {xb} {yb - R * .55} {xb} {yb}")
+        if xb > xa:
+            return f"M{xa} {ya} C{xa} {ya + R * .55} {xb} {ya + R * .45} {xb} {ya + R} V{yb}"
+        if xb < xa:
+            return f"M{xa} {ya} V{yb - R} C{xa} {yb - R * .45} {xb} {yb - R * .55} {xb} {yb}"
+        return f"M{xa} {ya} V{yb}"
 
     o: list[str] = []
-
-    def segpath(a: str, b: str) -> str:
-        (xa, ya), (xb, yb) = pts[a], pts[b]
-        if ya != yb:
-            return f"M{xa:.1f} {ya} H{x1 + 10} l40 40 V{yb - 40} l-40 40 H{xb:.1f}"
-        return f"M{xa:.1f} {ya} H{xb:.1f}"
-
-    o.append(f'<text class="cap" x="{x0 - 20}" y="{y1 - 62}" font-size="13" fill="{MUTE}">The chain, from mathematics to us and beyond. Tap a station or a line.</text>')
-    o.append(f'<text class="cap" x="{x0 - 20}" y="{dy - 62}" font-size="13" fill="{MUTE}">The dials: numbers that tune the chain. Thin threads show which steps each one shapes.</text>')
-    for dd, ss in sorted(touch):
-        (xa, ya), (xb, yb) = pts[dd], pts[ss]
-        o.append(f'<path class="th" data-d="{dd}" data-s="{ss}" d="M{xa:.1f} {ya} C{xa:.1f} {ya - 110} {xb:.1f} {yb + 120} {xb:.1f} {yb}" fill="none" stroke="{BLUE}" stroke-width="1.6" stroke-opacity="0.32"/>')
-    for a, b in zip(order, order[1:]):
-        sa, sb = data[a]["state"], data[b]["state"]
-        st = "unmapped" if "unmapped" in (sa, sb) else (sb if sb != "start" else "solid")
-        d = segpath(a, b)
-        if st == "disputed":
-            line = f'<path class="ln red" d="{d}" fill="none" stroke="{RED}" stroke-width="14" stroke-linejoin="round"/><path class="ln gap" d="{d}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>'
-        elif st == "unmapped":
-            line = f'<path class="ln grey" d="{d}" fill="none" stroke="{GREY}" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"/>'
-        elif st == "guess":
-            line = f'<path class="ln red" d="{d}" fill="none" stroke="{RED}" stroke-width="12" stroke-dasharray="12 10" stroke-linejoin="round"/>'
+    drawn = [e for e in edges if (e[0], e[1]) in route]
+    for a, b, kind in sorted(drawn, key=lambda e: {"need": 0, "end": 1, "link": 2}[e[2]]):
+        d = path(a, b, route[(a, b)])
+        if kind == "link":
+            st = data[b]["lines"][a]
+            if st == "disputed":
+                line = (f'<path class="ln red" d="{d}" stroke="{RED}" stroke-width="9"/>'
+                        f'<path class="ln gap" d="{d}" stroke="#fff" stroke-width="3.5"/>')
+            elif st == "guess":
+                line = f'<path class="ln red" d="{d}" stroke="{RED}" stroke-width="8" stroke-dasharray="8 7"/>'
+            else:
+                line = f'<path class="ln red" d="{d}" stroke="{RED}" stroke-width="8" stroke-linecap="round"/>'
+        elif kind == "need":
+            line = f'<path class="ln need" d="{d}" stroke="{GREY}" stroke-width="3" stroke-dasharray="5 5"/>'
         else:
-            line = f'<path class="ln red" d="{d}" fill="none" stroke="{RED}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
-        label = f"How we get from {data[a]['name']} to {data[b]['name']}".replace("&", "and")
-        o.append(f'<g class="seg" data-to="{b}" data-from="{a}" tabindex="0" role="button" aria-label="{_attr(label)}">{line}'
-                 f'<path class="hit" d="{d}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="30"/></g>')
-    o.append(f'<path class="ln blue" d="M{pts[dl[0]][0]:.1f} {dy} H{pts[dl[-1]][0]:.1f}" stroke="{BLUE}" stroke-width="12" stroke-linecap="round"/>')
+            line = f'<path class="ln grey" d="{d}" stroke="{GREY}" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>'
+        label = f"From {data[a]['name']} to {data[b]['name']}"
+        o.append(f'<g class="seg" data-to="{_attr(b)}" data-from="{_attr(a)}" data-kind="{kind}" tabindex="0" role="button" '
+                 f'aria-label="{_attr(label)}">{line}<path class="hit" d="{d}" stroke="#000" stroke-opacity="0" stroke-width="20"/></g>')
+    for s in order:
+        x, y = pos[s]
+        col = "#9aa1ad" if data[s]["state"] == "unmapped" else RED
+        o.append(f'<circle class="stop" data-id="{_attr(s)}" cx="{x}" cy="{y}" r="9" fill="#fff" stroke="{col}" stroke-width="4.5"/>')
+    svg = (f'<svg class="lanes" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+           f'fill="none" stroke-linejoin="round" role="group" aria-label="The lines between the steps">{"".join(o)}</svg>')
 
-    def station(sid: str, below: bool) -> str:
-        x, y = pts[sid]
-        k = len(data[sid]["att"])
-        r = 10 + math.sqrt(k) * 3.2
-        cls = "dial" if data[sid]["kind"] == "dial" else ("unmapped" if data[sid]["state"] == "unmapped" else "stage")
-        col = {"dial": BLUE, "unmapped": "#9aa1ad", "stage": RED}[cls]
-        ly = y + r + 22 if below else y - r - 12
-        name = data[sid]["name"]
-        aria = f"{name}, {k} theories".replace("&", "and")
-        return (f'<g class="st {cls}" id="st-{_attr(sid)}" data-id="{_attr(sid)}" tabindex="0" role="button" aria-label="{_attr(aria)}">'
-                f'<circle cx="{x:.1f}" cy="{y}" r="{r:.1f}" fill="#fff" stroke="{col}" stroke-width="5"/>'
-                f'<text class="n" x="{x:.1f}" y="{y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="{INK}">{k or ""}</text>'
-                f'<text class="lab" x="{x:.1f}" y="{ly:.1f}" text-anchor="middle" font-size="14" font-weight="700" fill="{INK}">{html.escape(name)}</text></g>')
+    rows = []
+    for s in order:
+        d = data[s]
+        k = len(d["att"])
+        bits = [f"{k} theor{'y' if k == 1 else 'ies'}"] if k else ([d["word"]] if d["state"] == "unmapped" else [])
+        dots = "".join(f'<i class="dd" data-d="{_attr(dd)}" title="{_attr(data[dd]["name"])}"></i>'
+                       for dd, ss in sorted(touch) if ss == s)
+        rows.append(f'<li><button class="st {d["state"]}" data-id="{_attr(s)}">'
+                    f'<b>{html.escape(d["name"])}</b><small>{html.escape(" · ".join(bits))}{dots}</small></button></li>')
+    return f'<div class="metro" id="metro" style="--row:{R}px">{svg}<ol class="rows">{"".join(rows)}</ol></div>'
 
-    for s in r1:
-        o.append(station(s, False))
-    for s in r2:
-        o.append(station(s, True))
-    for i, d in enumerate(dl):
-        o.append(station(d, bool(i % 2)))
 
-    kx, ky = 80, 520
-    def key(x: int, mark: str, text: str) -> str:
-        return mark + f'<text class="cap" x="{x + 56}" y="{ky + 5}" font-size="13" fill="{MUTE}">{text}</text>'
-    o.append(key(kx, f'<path class="ln red" d="M{kx} {ky} h44" stroke="{RED}" stroke-width="10" stroke-linecap="round"/>', "worked out"))
-    kx += 180
-    o.append(key(kx, f'<path class="ln red" d="M{kx} {ky} h44" stroke="{RED}" stroke-width="12"/><path class="ln gap" d="M{kx} {ky} h44" stroke="#fff" stroke-width="5"/>', "disputed"))
-    kx += 160
-    o.append(key(kx, f'<path class="ln red" d="M{kx} {ky} h44" stroke="{RED}" stroke-width="10" stroke-dasharray="10 8"/>', "a guess so far"))
-    kx += 170
-    o.append(key(kx, f'<path class="ln grey" d="M{kx} {ky} h44" stroke="{GREY}" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/>', "not mapped yet"))
-    kx += 170
-    o.append(f'<circle class="keyc" cx="{kx + 10}" cy="{ky}" r="9" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-             f'<text class="cap" x="{kx + 28}" y="{ky + 5}" font-size="13" fill="{MUTE}">bigger circle = more theories that try to explain it</text>')
-    return (f'<svg id="metro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{font}" '
-            f'role="group" aria-label="The atlas chain drawn as a metro line, with the dials below">{"".join(o)}</svg>')
+def _key_html() -> str:
+    def mark(attrs: str) -> str:
+        return f'<svg width="34" height="10" aria-hidden="true"><path d="M3 5h28" fill="none" {attrs}/></svg>'
+    items = [
+        (mark(f'stroke="{RED}" stroke-width="7" stroke-linecap="round"'), "worked out"),
+        (mark(f'stroke="{RED}" stroke-width="8"') .replace("/></svg>", f'/><path d="M3 5h28" stroke="#fff" stroke-width="3"/></svg>'), "disputed"),
+        (mark(f'stroke="{RED}" stroke-width="7" stroke-dasharray="7 6"'), "a guess so far"),
+        (mark(f'stroke="{GREY}" stroke-width="3" stroke-dasharray="5 5"'), "needed first, no link card yet"),
+        (mark(f'stroke="{GREY}" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"'), "not mapped yet"),
+    ]
+    return '<p class="mkey">' + "".join(f"<span>{m} {t}</span>" for m, t in items) + "</p>"
+
+
+def _dials_html(dials: list[dict], data: dict) -> str:
+    return '<div class="dials" id="dials"><p class="cap">The dials: numbers that tune the chain. Tap one to light up the steps it shapes; the small blue dots beside a step are its dials.</p>' + "".join(f'<button class="dial" data-id="{_attr(d["id"])}"><i></i>{html.escape(data[d["id"]]["name"])}</button>' for d in dials) + "</div>"
 
 
 def render_front_parts(front: dict, repo_url: str) -> dict[str, str]:

@@ -33,20 +33,24 @@
       "<a class=\"more\" href=\"" + esc(safeUrl(l.url)) + "\" target=\"_blank\" rel=\"noopener\">Open the full link card</a></details></div>";
   }
 
-  function highlight(test) {
-    metro.classList.toggle("hl", !!test);
-    metro.querySelectorAll("path.th").forEach(function (p) { p.classList.toggle("hi", !!test && test(p)); });
+  function light(dialId) {
+    metro.classList.toggle("hl", !!dialId);
+    metro.querySelectorAll("i.dd").forEach(function (i) { i.classList.toggle("hi", !!dialId && i.dataset.d === dialId); });
+    metro.querySelectorAll("button.st").forEach(function (b) { b.classList.toggle("lit", !!dialId && !!b.querySelector('i.dd[data-d="' + dialId + '"]')); });
   }
   function mark(sel) {
-    metro.querySelectorAll("g.st, g.seg").forEach(function (g) { g.classList.remove("on"); });
-    if (sel) metro.querySelectorAll(sel).forEach(function (g) { g.classList.add("on"); });
+    document.querySelectorAll("#metro .on, #dials .on").forEach(function (g) { g.classList.remove("on"); });
+    if (sel) document.querySelectorAll(sel).forEach(function (g) { g.classList.add("on"); });
+  }
+  function reveal(byUser) {
+    if (byUser && window.matchMedia && window.matchMedia("(max-width: 860px)").matches && sp.scrollIntoView) sp.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
-  function showStation(id) {
+  function showStation(id, byUser) {
     var d = D[id];
     if (!d) return;
-    mark('g.st[data-id="' + id + '"]');
-    highlight(d.kind === "dial" ? function (p) { return p.dataset.d === id; } : function (p) { return p.dataset.s === id; });
+    mark('#metro [data-id="' + id + '"], #dials [data-id="' + id + '"]');
+    light(d.kind === "dial" ? id : null);
     var n = d.att.length, c = {};
     d.att.forEach(function (a) { c[a.v] = (c[a.v] || 0) + 1; });
     var ks = Object.keys(V).filter(function (k) { return c[k]; });
@@ -60,6 +64,7 @@
       var ds = [];
       d.links.forEach(function (l) { l.dials.forEach(function (x) { if (ds.indexOf(x) < 0) ds.push(x); }); });
       if (ds.length) html += "<p class=\"note\">Dials that shape it: " + esc(ds.join(", ")) + "</p>";
+      if (d.needs && d.needs.length) html += "<p class=\"note\">Also needs, first: " + esc(d.needs.map(function (x) { return x.name; }).join(", ")) + ". No link card says how yet.</p>";
     }
     if (n) {
       html += "<p style=\"font-weight:700;margin:1rem 0 0\">" + n + " theor" + (n === 1 ? "y tries" : "ies try") + " to explain it</p>" +
@@ -70,20 +75,25 @@
       html += "<p class=\"note\">No theory points here yet.</p>";
     }
     sp.innerHTML = html;
+    reveal(byUser);
   }
 
-  function showLine(to, from) {
+  function showLine(to, from, kind, byUser) {
     var d = D[to], f = D[from];
     if (!d || !f) return;
-    mark('g.seg[data-to="' + to + '"]');
-    highlight(null);
-    if (d.state === "unmapped" || f.state === "unmapped") {
-      sp.innerHTML = "<h3>From " + esc(f.name) + " to " + esc(d.name) + "</h3><span class=\"tag unmapped\">Not in the atlas yet</span><p style=\"margin:.2rem 0 0;max-width:70ch\">" + esc((d.state === "unmapped" ? d : f).s) + "</p>";
-      return;
+    mark('#metro g.seg[data-to="' + to + '"][data-from="' + from + '"]');
+    light(null);
+    var head = "<h3>From " + esc(f.name) + " to " + esc(d.name) + "</h3>";
+    if (kind === "end" || d.state === "unmapped" || f.state === "unmapped") {
+      sp.innerHTML = head + "<span class=\"tag unmapped\">Not in the atlas yet</span><p style=\"margin:.2rem 0 0;max-width:70ch\">" + esc((d.state === "unmapped" ? d : f).s) + "</p>";
+    } else if (kind === "need") {
+      sp.innerHTML = head + "<span class=\"tag unmapped\">Needed first, no link card yet</span><p style=\"margin:.2rem 0 0;max-width:70ch\">The atlas lists " + esc(f.name) + " as needed before " + esc(d.name) + ", but no link card yet says how one leads to the other. It is a gap anyone can help fill.</p>";
+    } else {
+      var ls = d.links.filter(function (l) { return l.fid === from; });
+      sp.innerHTML = head + "<p style=\"margin:.2rem 0 0;max-width:70ch\">" + (ls.length > 1 ? ls.length + " links say" : "This link says") + " what must be true for this step to happen.</p>" +
+        ls.map(function (l) { return linkHTML(l, ls.length === 1); }).join("");
     }
-    var ls = d.links;
-    sp.innerHTML = "<h3>How we get to " + esc(d.name) + "</h3><p style=\"margin:.2rem 0 0;max-width:70ch\">" + ls.length + " link" + (ls.length > 1 ? "s lead" : " leads") + " here. Each one says what must be true for " + esc(d.name.toLowerCase()) + " to happen.</p>" +
-      ls.map(function (l) { return linkHTML(l, ls.length === 1); }).join("");
+    reveal(byUser);
   }
 
   function showDot(btn) {
@@ -97,8 +107,9 @@
   }
 
   function wire() {
-    metro.querySelectorAll("g.st").forEach(function (g) { activate(g, function () { showStation(g.dataset.id); }); });
-    metro.querySelectorAll("g.seg").forEach(function (g) { activate(g, function () { showLine(g.dataset.to, g.dataset.from); }); });
+    metro.querySelectorAll("button.st, circle.stop").forEach(function (g) { g.addEventListener("click", function () { showStation(g.dataset.id, true); }); });
+    document.querySelectorAll("#dials button.dial").forEach(function (b) { b.addEventListener("click", function () { showStation(b.dataset.id, true); }); });
+    metro.querySelectorAll("g.seg").forEach(function (g) { activate(g, function () { showLine(g.dataset.to, g.dataset.from, g.dataset.kind, true); }); });
     sp.addEventListener("click", function (e) {
       var b = e.target.closest("button.t");
       if (!b) return;
@@ -134,6 +145,6 @@
     D = j.stations; C = j.cards; V = j.verdicts;
     wire();
   }).catch(function () {
-    sp.innerHTML = "<p class=\"note\">The details could not load. The full records are on <a href=\"registry.html\">the Registry</a>.</p>";
+    sp.innerHTML = "<p class=\"note\">The details could not load. The full records are on the <a href=\"registry.html\">All cards</a> page.</p>";
   });
 })();

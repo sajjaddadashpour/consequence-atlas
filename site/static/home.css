@@ -12,17 +12,40 @@ a.fig:hover span, button.fig:hover span { text-decoration: underline; }
 a.fig:focus-visible, button.fig:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .review-mark { font-size: .88rem; color: var(--mute); margin: .4rem 0 0; }
 
-/* metro */
-.scroll { overflow-x: auto; margin-top: .5rem; }
-#metro { display: block; width: 100%; min-width: 55rem; height: auto; }
-#metro g.st, #metro g.seg { cursor: pointer; }
-#metro g.st:focus, #metro g.seg:focus { outline: none; }
-#metro g.st.on circle, #metro g.st:focus-visible circle { stroke-width: 8; }
-#metro g.seg.on path.ln, #metro g.seg:focus-visible path.ln { filter: drop-shadow(0 0 4px rgba(230, 38, 31, .75)); }
-#metro path.th { pointer-events: none; }
-#metro.hl path.th { stroke-opacity: .07; }
-#metro.hl path.th.hi { stroke-opacity: .95; stroke-width: 3; }
-#metro path.hit { pointer-events: stroke; }
+/* the chain: lanes on the left, one readable row per step, the panel beside it (below it on phones) */
+.chainwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: .8rem; }
+.chainwrap #sp { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+@media (max-width: 860px) { .chainwrap { grid-template-columns: minmax(0, 1fr); } .chainwrap #sp { position: static; max-height: none; } }
+.metro { display: flex; align-items: flex-start; }
+.metro svg.lanes { flex: none; display: block; }
+.metro ol.rows { list-style: none; margin: 0; padding: 0 0 0 .5rem; flex: 1; min-width: 0; }
+.metro .rows li { height: var(--row); display: flex; align-items: center; }
+.metro button.st { all: unset; cursor: pointer; display: block; width: 100%; padding: .1rem .3rem; border-radius: 6px; line-height: 1.2; box-sizing: border-box; }
+.metro button.st b { display: block; font-size: 1.02rem; font-weight: 700; }
+.metro button.st small { display: block; color: var(--mute); font-size: .82rem; margin-top: .1rem; }
+.metro button.st.unmapped b { color: var(--mute); }
+.metro button.st:hover b, .metro button.st.on b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.metro button.st:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.metro i.dd { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); opacity: .45; margin-left: 4px; vertical-align: middle; }
+.metro.hl i.dd { opacity: .12; }
+.metro.hl i.dd.hi { opacity: 1; transform: scale(1.35); }
+.metro.hl button.st.lit b { color: var(--blue); }
+.metro g.seg { cursor: pointer; }
+.metro g.seg:focus { outline: none; }
+.metro g.seg.on path.ln, .metro g.seg:focus-visible path.ln { filter: drop-shadow(0 0 3px rgba(230, 38, 31, .8)); }
+.metro g.seg.on path.need { stroke: var(--ink); }
+.metro circle.stop { cursor: pointer; }
+.metro circle.stop.on { stroke-width: 7; }
+.metro path.hit { pointer-events: stroke; }
+.mkey { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .85rem; color: var(--mute); margin: 1rem 0 0; }
+.mkey span { display: inline-flex; align-items: center; gap: .35rem; }
+.dials { margin-top: 1.1rem; }
+.dials .cap { color: var(--mute); font-size: .9rem; margin: 0 0 .45rem; }
+button.dial { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--blue); color: var(--blue); border-radius: 999px; padding: .2rem .7rem; margin: 0 .35rem .45rem 0; font-size: .9rem; font-weight: 600; }
+button.dial i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+button.dial.on { background: var(--blue); color: #fff; }
+button.dial.on i { background: #fff; }
+button.dial:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
 /* rival dots */
 .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.75rem; align-items: start; margin-top: 1.1rem; }

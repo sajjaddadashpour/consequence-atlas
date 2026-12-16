@@ -119,6 +119,7 @@ def load_stages(root: Path) -> dict[str, dict]:
                 "id": data["id"],
                 "name": data.get("name") or data["id"],
                 "order": data.get("order"),
+                "requires": list(data.get("requires") or []),
                 "path": str(path.relative_to(root)).replace("\\", "/"),
             }
     return stages

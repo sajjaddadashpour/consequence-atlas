@@ -12,10 +12,8 @@
 @media (prefers-color-scheme: dark) {
   :root { --bg: #111418; --ink: #eceef1; --mute: #a3a9b3; --rule: #2a2f37; --panel: #1b1f25; --killed: #eceef1; --fail-ink: #e5867d; }
   #metro circle { fill: var(--bg); }
-  #metro text { fill: var(--ink); }
-  #metro text.cap { fill: var(--mute); }
   #metro path.gap { stroke: var(--bg); }
-  #metro circle.keyc { stroke: var(--ink); }
+  .mkey path[stroke="#fff"] { stroke: var(--bg); }
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }

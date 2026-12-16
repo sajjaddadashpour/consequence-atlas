@@ -120,8 +120,9 @@ def test_front_door_for_humans(tmp_path: Path):
     for stage in index["stages"]:
         assert stage["id"] in html
     assert 'location.replace("lab.html"' in html  # old shared playground links still open
-    css = (out / "home.css").read_text(encoding="utf-8")
+    css = (out / "site.css").read_text(encoding="utf-8")
     assert "--mono" in css and "prefers-color-scheme: dark" in css
+    assert 'href="site.css' in html and 'href="home.css' in html
     assert "fonts.googleapis.com" not in html
 
 
