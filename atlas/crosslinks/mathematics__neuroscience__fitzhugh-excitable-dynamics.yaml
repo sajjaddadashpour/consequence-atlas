@@ -5,7 +5,7 @@ a:
 b:
   field: neuroscience
   pattern: 'Neuroscience: nerve membranes rest, fire all-or-nothing spikes above a threshold, and can fire repetitively under steady current.'
-connection: FitzHugh (1961) reduced the four Hodgkin-Huxley equations to two and analysed them in the phase plane. Threshold, refractoriness and repetitive firing then appear as geometry of the nullclines. The same reduced equations (FitzHugh-Nagumo) are used for many excitable systems.
+connection: FitzHugh (1961) generalised van der Pol's relaxation oscillator into a two-variable model (the BVP model) as a simple representative of excitable systems that include the four-variable Hodgkin-Huxley model, and showed that a chosen projection of the Hodgkin-Huxley phase space onto a plane gives a similar diagram. Threshold, refractoriness and repetitive firing then appear as geometry of the nullclines. The same reduced equations (FitzHugh-Nagumo) are used for many excitable systems.
 label: CONJECTURE
 support: mathematics
 claim: pattern
@@ -22,8 +22,8 @@ related:
 notes: Drafted 2026-12-15 by Claude to fill a field pair with no relation on the full map. Starts at CONJECTURE (owner's rule for new cards); a field owner can raise it after checking the source. The source was checked as a Crossref or library record; the paper was not re-read for this card.
 plain:
   summary: A simple two-equation model shows why nerve cells have a firing threshold; the threshold is a feature of the shape of the equations.
-  says: FitzHugh simplified the equations for a nerve cell down to two variables. Drawing them as curves on a plane shows a resting point, a tipping point and a loop the system runs around when it fires. The cell's all-or-nothing behaviour is that geometry.
-  evidence: A mathematical analysis by FitzHugh in Biophysical Journal, reducing the Hodgkin-Huxley model.
+  says: FitzHugh built a two-variable model, generalised from van der Pol's oscillator, as a simple stand-in for nerve equations such as the four-variable Hodgkin-Huxley model. Drawing them as curves on a plane shows a resting point, a tipping point and a loop the system runs around when it fires. The cell's all-or-nothing behaviour is that geometry.
+  evidence: FitzHugh's 1961 Biophysical Journal paper. It generalises van der Pol's equation into a two-variable model and shows that a chosen projection of the Hodgkin-Huxley phase space gives a similar diagram.
   result: The simplified model reproduces threshold, recovery and repeated firing, and became a standard tool.
   would_change_mind: Nerve behaviour that no simple model of this kind can capture.
   why_matters: It joins mathematics and neuroscience directly, a pair the map had left empty.
