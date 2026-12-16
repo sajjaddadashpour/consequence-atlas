@@ -42,5 +42,15 @@ D5. fluctuation_amplitude = 0.01: l.s07.q-cooling FAIL; s07 FAIL; s08, s09, s11,
 D6. Python and JS agree on D3 to D5 and on the boundary points (weak_scale 4.99 / 5, angle 0.189 / 0.19, ripples 0.05 / 0.051).
 D7. `python3 -m verify` valid; graph counts edges 25 → 28; full pytest passes; site builds.
 
-## Results
-(filled in after the run)
+## Results (run 2026-12-15 after the lock commit e837f1e)
+- D1 HELD: at ours all three links PASS; every stage keeps its status (s11 to s13 OPEN, the rest PASS).
+- D2 HELD: on the parity grid (3151 points; the checked-in report still said 3150 from before PR #19 and is refreshed here),
+  main's eval_ref.py and the new one give identical stages, links, tables and boxes apart from the three new rows, which
+  PASS everywhere. run_atlas_parity: Python vs JS 0 mismatches (stages, verdicts, links, tables, box).
+- D3 HELD: weak_scale 6 gives s05 FAIL, s06 BLOCKED, s11 to s13 BLOCKED; s07, s08, s09 PASS.
+- D4 HELD: strong_cp_angle 0.3 gives s08 FAIL, s11 to s13 BLOCKED; s05, s07, s09 PASS.
+- D5 HELD: fluctuation_amplitude 0.01 gives s07 FAIL, s08 and s09 BLOCKED, s11 to s13 BLOCKED; s07g PASS.
+- D6 HELD: Python and JS agree at all ten checked points, including both sides of each cut.
+- D7 HELD: `python3 -m verify` valid (1617 files, 79 warnings, unchanged); graph edges 28, and the consecutive-stage gap
+  galaxies -> stars is now closed (gaps 5 -> 4); full pytest 397 passed, 34 skipped; site builds with 28 links; the Lab shows
+  the three new dials as sliders with no console errors.

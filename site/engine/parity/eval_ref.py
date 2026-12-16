@@ -21,10 +21,14 @@ LAMBDA_GALAXY = 189  # was 57.5 until atlas@locked-2026-11-16a
 LAMBDA_LIFE = -7.09
 LAMBDA_LIFE_LOOSE = -53.9
 LAMBDA_T0 = 36.7
+WEAK_SCALE_MAX = 5
+THETA_HOYLE = 0.19
+Q_COOLING = 0.05
 KB = 1.380649e-23
 QE = 1.602176634e-19
 
-OURS = dict(dimensions=3, alpha=A0_DIAL, beta=B0_DIAL, strong=0, arrow=1, cosmological_constant=1)
+OURS = dict(dimensions=3, alpha=A0_DIAL, beta=B0_DIAL, strong=0, arrow=1, cosmological_constant=1,
+            weak_scale=1, strong_cp_angle=0, fluctuation_amplitude=1)
 
 D1_TABLE = {
     "1": {"extrema": [["min", 1.0]], "stable_circular_orbit": True},
@@ -158,6 +162,9 @@ def lambda_lifetime_gyr(x):
 
 def links_of(d):
     n, a, b, s, arr, L = d["dimensions"], d["alpha"], d["beta"], d["strong"], d["arrow"], d["cosmological_constant"]
+    v = d.get("weak_scale", 1)
+    th = d.get("strong_cp_angle", 0)
+    q = d.get("fluctuation_amplitude", 1)
     lo, hi, me = hydrogen_box(a, b)
     tab = table(a, s)
     Ltab = tab["L"]
@@ -178,10 +185,12 @@ def links_of(d):
     add("l.s04.nonrelativistic-atoms", "PASS" if a < 0.2 else ("CONTESTED" if a < 1 / 3 else "FAIL"))
     add("l.s07.coulomb-barrier", "PASS" if a * a * b >= BARRIER else "FAIL")
     add("l.s07.star-mass-window", "PASS" if xstar >= 1 / 100 else ("FAIL" if xstar < K_ADAMS else "CONTESTED"))
+    add("l.s07.q-cooling", "PASS" if q > Q_COOLING else "FAIL")
     add("l.s07g.lambda-galaxies", "PASS" if L < LAMBDA_GALAXY else "FAIL")
     add("l.s05.carbon-nuclei", "PASS" if 0.1 * (1 + s) >= 0.3 * math.sqrt(a) else "FAIL")
     add("l.s05.hydrogen-stable", "PASS" if lo > me else ("FAIL" if hi < me else "CONTESTED"))
     add("l.s05.table-length", "PASS" if Ltab >= 26 else ("WEAK" if Ltab >= 8 else "FAIL"))
+    add("l.s05.weak-scale-nuclei", "PASS" if v < WEAK_SCALE_MAX else "FAIL")
     add("l.s06.nuclei-still", "PASS" if b < 1 / 81 else ("CONTESTED" if b > 81 else "FAIL"))
     add("l.s06.water", "PASS" if a <= 10 * A0_DIAL else "WEAK")
     add("l.s08.hoyle-window", "PASS" if ds <= 0.005 and da <= 0.02 else "CONTESTED")
@@ -190,6 +199,7 @@ def links_of(d):
     else:
         pp = "PASS"
     add("l.s08.pp-chain", pp)
+    add("l.s08.theta-hoyle", "PASS" if th < THETA_HOYLE else "FAIL")
     add("l.s09.planet-orbits", "PASS" if n == 3 else "FAIL")
     if L >= LAMBDA_LIFE:
         ll = "PASS"
@@ -217,14 +227,17 @@ LINK_TO = {
     "l.s04.nonrelativistic-atoms": "s04.stable-atoms",
     "l.s07.coulomb-barrier": "s07.stars",
     "l.s07.star-mass-window": "s07.stars",
+    "l.s07.q-cooling": "s07.stars",
     "l.s07g.lambda-galaxies": "s07g.galaxies",
     "l.s05.carbon-nuclei": "s05.hydrogen-table",
     "l.s05.hydrogen-stable": "s05.hydrogen-table",
     "l.s05.table-length": "s05.hydrogen-table",
+    "l.s05.weak-scale-nuclei": "s05.hydrogen-table",
     "l.s06.nuclei-still": "s06.chemistry",
     "l.s06.water": "s06.chemistry",
     "l.s08.hoyle-window": "s08.fusion-hoyle",
     "l.s08.pp-chain": "s08.fusion-hoyle",
+    "l.s08.theta-hoyle": "s08.fusion-hoyle",
     "l.s09.planet-orbits": "s09.planets",
     "l.s11.lambda-lifetime": "s11.life",
     "l.s10.landauer": "s10.records",
