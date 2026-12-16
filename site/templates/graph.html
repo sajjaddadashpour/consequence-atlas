@@ -3,87 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TOE Consequences Atlas · Graph</title>
+  <title>TOE Consequences Atlas · The chain in 3D</title>
   <meta name="description" content="A 3D view of locked atlas links between stages and dials. Sparse regions show missing or weak connections. Live runs do not add or promote links.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://toeatlas.si/graph.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="TOE Consequences Atlas · Graph">
+  <meta property="og:title" content="TOE Consequences Atlas · The chain in 3D">
   <meta property="og:description" content="A 3D view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.">
   <meta property="og:url" content="https://toeatlas.si/graph.html">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
-  <script src="marks.js?v={{ASSET_VERSION}}"></script>
+  <link rel="stylesheet" href="site.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="graph.css?v={{ASSET_VERSION}}">
+  <script src="marks.js?v={{ASSET_VERSION}}"></script>
 </head>
-<body class="graph-page">
-  <a class="skip" href="#graph">Skip to the graph</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="favicon.svg" width="28" height="28" alt="">
-        <span>TOE Consequences Atlas</span>
-      </a>
-      <nav aria-label="Site">
-        <a href="./">Home</a>
-        <a href="lab.html">Lab</a>
-        <a href="registry.html">Registry</a>
-        <a href="graph.html" aria-current="page">Graph</a>
-        <a href="fullmap.html">Full map</a>
-        <a href="registry.html#labels">Labels</a>
-        <a href="{{REPO_URL}}">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<body class="graphpage">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main class="graph-shell">
-    <p class="graph-note" role="note">This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links. This graph shows only the locked stage chain; <a href="fullmap.html">the full map</a> shows every card, crosslink, program and test.</p>
-    <div class="graph-toolbar" id="graph-toolbar">
-      <fieldset class="graph-filters" id="label-filters">
-        <legend>Honesty label</legend>
-      </fieldset>
-      <fieldset class="graph-filters" id="type-filters">
-        <legend>Node type</legend>
-      </fieldset>
-      <label class="graph-select">
-        <span>Stage</span>
-        <select id="stage-filter"></select>
-      </label>
-      <label class="graph-select">
-        <span>Dial</span>
-        <select id="dial-filter"></select>
-      </label>
-      <label class="graph-check">
-        <input type="checkbox" id="gaps-mode">
-        <span>Gaps mode</span>
-      </label>
-      <label class="graph-check">
-        <input type="checkbox" id="axis-mode" checked>
-        <span>Order stages along an axis</span>
-      </label>
-      <span class="graph-actions">
-        <button type="button" id="reheat">Reheat</button>
-        <button type="button" id="reset-view">Reset view</button>
-        <button type="button" id="copy-link" class="pg-text-button">Copy link</button>
-      </span>
+  {{SITE_HEADER:fullmap}}
+
+  <main id="main" class="wrap">
+    <h1>The chain from rules to us, in 3D.</h1>
+    <p class="lede">Each red ball is a stage of the chain and each blue diamond is a dial. A red line is a locked link between two stages: solid when worked out or taken from a source, dashed when assumed or guessed. Drag to turn it, scroll to zoom, tap anything to read it.</p>
+    <p class="note g-note" role="note">This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links. It shows only the stage chain; <a href="fullmap.html">the map of fields</a> shows every card, crosslink, program and test.</p>
+
+    <div class="g-tools" id="graph-toolbar">
+      <label class="g-check"><input type="checkbox" id="gaps-mode"> Show missing links</label>
+      <button type="button" class="g-btn" id="reset-view">Reset view</button>
+      <button type="button" class="g-btn" id="copy-link">Copy link</button>
     </div>
-    <p class="graph-status" id="graph-status" aria-live="polite"></p>
-    <div class="graph-stage">
+    <details class="g-filters">
+      <summary>Filters</summary>
+      <div class="g-filters-inner">
+        <fieldset class="g-row" id="label-filters"><legend>How sure</legend></fieldset>
+        <fieldset class="g-row" id="type-filters"><legend>Show</legend></fieldset>
+        <div class="g-row">
+          <label class="g-select"><span>Stage</span> <select id="stage-filter"></select></label>
+          <label class="g-select"><span>Dial</span> <select id="dial-filter"></select></label>
+          <label class="g-check"><input type="checkbox" id="axis-mode" checked> Order stages along an axis</label>
+          <button type="button" class="g-btn" id="reheat">Shake the layout</button>
+        </div>
+      </div>
+    </details>
+    <p class="g-status" id="graph-status" aria-live="polite"></p>
+    <div class="g-stage">
       <div id="graph" tabindex="0" aria-label="3D force-directed graph of locked atlas links"></div>
-      <aside class="graph-legend" id="graph-legend" aria-label="Honesty colour legend"></aside>
-      <article class="graph-panel" id="graph-panel" aria-live="polite">
-        <p class="quiet">Hover or click a node or a link to read the stored registry record. This view does not change any label.</p>
-      </article>
+      <aside class="panel g-panel" id="graph-panel" aria-live="polite">
+        <p class="note">Tap a stage, a dial or a line to read its stored record. This view does not change any label.</p>
+      </aside>
     </div>
+    <div class="g-legend" id="graph-legend" aria-label="What the colours and lines mean"></div>
+    <p class="note">The locked records are at <a href="data/graph.json">data/graph.json</a> and <a href="data/index.json">data/index.json</a>. Line colour and style come from stored labels; ghost lines are not links.</p>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>TOE Consequences Atlas · <a href="{{REPO_URL}}">sajjaddadashpour/consequence-atlas</a> · <a href="registry.html">Registry</a> · <a href="data/graph.json">data/graph.json</a> · <a href="data/index.json">data/index.json</a></p>
-      <p class="quiet">Code MIT · data CC-BY-4.0. Snapshot generated {{GENERATED_AT}} from <code>{{SOURCE_COMMIT_SHORT}}</code>. Edge colours come from stored honesty labels. Ghost edges are not links.</p>
-    </div>
-  </footer>
-  <noscript><p class="wrap">This graph needs JavaScript. The locked records are at <a href="data/graph.json">data/graph.json</a> and <a href="data/index.json">data/index.json</a>.</p></noscript>
+  {{SITE_FOOTER}}
+  <noscript><p class="wrap">This graph needs JavaScript. The same chain is drawn on the <a href="./#chain">front page</a>, and the locked records are at <a href="data/graph.json">data/graph.json</a>.</p></noscript>
   <script type="application/json" id="boot">{{BOOT_JSON}}</script>
   <script type="module" src="graph.js?v={{ASSET_VERSION}}"></script>
 </body>

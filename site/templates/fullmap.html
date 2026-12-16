@@ -3,84 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TOE Consequences Atlas · Full map</title>
-  <meta name="description" content="Every node and every relation written in the atlas files: stages, dials, cards, dead-ends, crosslinks, programs and tests. Holes are shown, not hidden.">
-  <meta name="color-scheme" content="dark">
+  <title>TOE Consequences Atlas · Map of fields</title>
+  <meta name="description" content="How the fields of knowledge connect in the atlas, and where they do not yet. Every line comes from a relation written in an atlas file; gaps are shown, not hidden.">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://toeatlas.si/fullmap.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="TOE Consequences Atlas · Full map">
-  <meta property="og:description" content="Every relation written in the atlas files, by field and by class: causal, constraint, mathematical, evidential, thematic. Orphans and empty field pairs are listed.">
+  <meta property="og:title" content="TOE Consequences Atlas · Map of fields">
+  <meta property="og:description" content="How the fields of knowledge connect in the atlas, and where the gaps are. Every relation comes from the atlas files: causal, constraint, mathematical, evidential, thematic.">
   <meta property="og:url" content="https://toeatlas.si/fullmap.html">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
-  <script src="marks.js?v={{ASSET_VERSION}}"></script>
-  <link rel="stylesheet" href="graph.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="site.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="fullmap.css?v={{ASSET_VERSION}}">
+  <script src="marks.js?v={{ASSET_VERSION}}"></script>
 </head>
-<body class="graph-page fullmap-page">
-  <a class="skip" href="#fullmap">Skip to the map</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="favicon.svg" width="28" height="28" alt="">
-        <span>TOE Consequences Atlas</span>
-      </a>
-      <nav aria-label="Site">
-        <a href="./">Home</a>
-        <a href="lab.html">Lab</a>
-        <a href="registry.html">Registry</a>
-        <a href="graph.html">Graph</a>
-        <a href="fullmap.html" aria-current="page">Full map</a>
-        <a href="registry.html#labels">Labels</a>
-        <a href="{{REPO_URL}}">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<body class="mappage">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main class="graph-shell">
-    <p class="graph-note" role="note">Every node and every relation already written in the atlas files. No edge is inferred. A causal edge is one the file states as bringing something about; a constraint edge is a limit (link type constrains, or a dial window); a mathematical edge says B follows from A as a theorem or that A and B share the same equations (link type entails or same-mathematics), with no process in time; evidential means a test bears on a claim; thematic means related, similar or analogous. An edge is not a claim: one typed link adds several edges. Orphans and empty field pairs are the missing parts of the map. They are listed below the map.</p>
-    <div class="graph-toolbar" id="fm-toolbar">
-      <fieldset class="graph-filters" id="fm-class-filters"><legend>Edge class</legend></fieldset>
-      <fieldset class="graph-filters" id="fm-kind-filters"><legend>Node kind</legend></fieldset>
-      <label class="graph-select fm-search">
-        <span>Search</span>
-        <input type="search" id="fm-search" placeholder="id or name" autocomplete="off">
+  {{SITE_HEADER:fullmap}}
+
+  <main id="main" class="wrap">
+    <h1>How the fields of knowledge connect in the atlas, and where they don't yet.</h1>
+    <p class="lede">Each circle is a field. A red line means an atlas file says something in one field brings about something in the other: the thicker the line, the more such links. A dashed grey line joins two fields that nothing links yet. Tap a circle or a line.</p>
+
+    <div class="figs" id="fm-figs" aria-live="polite">
+      <div class="fig"><b id="fm-n-fields">–</b><span>fields</span><small>including the stage chain itself</small></div>
+      <div class="fig"><b id="fm-n-rel">–</b><span>relations written in the files</span><small>none inferred; each names its file</small></div>
+      <div class="fig"><b id="fm-n-cause">–</b><span>pairs of fields linked by a cause</span><small>the red lines</small></div>
+      <a class="fig gap" href="#gaps"><b id="fm-n-gaps">–</b><span>pairs of fields with no link yet</span><small>the dashed lines · see the list</small></a>
+    </div>
+
+    <div class="fm-tools" id="fm-toolbar">
+      <div class="fm-mode" role="group" aria-label="What the map shows">
+        <button type="button" id="fm-mode-fields" aria-pressed="true">Fields</button>
+        <button type="button" id="fm-mode-records" aria-pressed="false">Every record</button>
+      </div>
+      <label class="fm-search">
+        <span class="sr">Find a record</span>
+        <input type="search" id="fm-search" placeholder="Find a record by name or id" autocomplete="off">
         <ul class="fm-results" id="fm-results" hidden></ul>
       </label>
-      <label class="graph-check"><input type="checkbox" id="fm-hide-loose" checked><span>Hide nodes with no shown edge</span></label>
-      <label class="graph-check"><input type="checkbox" id="fm-cluster" checked><span>Group by field</span></label>
-      <span class="graph-actions">
-        <button type="button" id="fm-reheat">Reheat</button>
-        <button type="button" id="fm-fit">Fit</button>
-      </span>
+      <button type="button" class="fm-btn" id="fm-fit">Fit to screen</button>
     </div>
-    <details class="fm-more" id="fm-more">
-      <summary>Field and label filters</summary>
-      <div class="fm-more-inner">
-        <fieldset class="graph-filters" id="fm-field-filters"><legend>Field</legend></fieldset>
-        <fieldset class="graph-filters" id="fm-label-filters"><legend>Label</legend></fieldset>
+
+    <details class="fm-filters" id="fm-more">
+      <summary>Filters</summary>
+      <div class="fm-filters-inner">
+        <p class="fm-explain">These apply to <b>Every record</b>. Every line comes from a relation written in an atlas file; no line is inferred, and one written link can add several lines.
+          <b>Causes</b>: the file says A brings about B.
+          <b>Limits</b>: A rules outcomes out in B without producing one (a <code>constrains</code> link or a dial window).
+          <b>Same maths</b>: a mathematical edge says B follows from A as a theorem, or that A and B share the same equations, with no process in time.
+          <b>Tests</b>: a test bears on a claim.
+          <b>Related</b>: similar, analogous or listed together, not a cause.
+          <b>Derived from</b>: a card grew from a parent card.
+          <b>Family tree</b>: one attempt grew out of, reduces to or was ruled out by another.</p>
+        <fieldset class="fm-row" id="fm-class-filters"><legend>Lines</legend></fieldset>
+        <fieldset class="fm-row" id="fm-kind-filters"><legend>Records</legend></fieldset>
+        <fieldset class="fm-row" id="fm-field-filters"><legend>Fields</legend></fieldset>
+        <fieldset class="fm-row" id="fm-label-filters"><legend>Labels</legend></fieldset>
+        <div class="fm-row">
+          <label><input type="checkbox" id="fm-hide-loose" checked> Hide records with no line shown</label>
+          <label><input type="checkbox" id="fm-cluster" checked> Group by field</label>
+          <button type="button" class="fm-btn" id="fm-reheat">Shake the layout</button>
+        </div>
       </div>
     </details>
-    <p class="graph-status" id="fm-status" aria-live="polite"></p>
-    <div class="graph-stage">
-      <div id="fullmap" tabindex="0" aria-label="Force-directed map of every relation in the atlas files"><canvas id="fm-canvas"></canvas></div>
-      <aside class="graph-legend" id="fm-legend" aria-label="Colour legend"></aside>
-      <article class="graph-panel" id="fm-panel" aria-live="polite">
-        <p class="quiet">Click a node to read its stored record and its edges. Drag to pan, scroll to zoom, drag a node to move it. Nothing here changes a label.</p>
-      </article>
+
+    <p class="fm-status" id="fm-status" aria-live="polite"></p>
+    <div class="fm-stage">
+      <div id="fullmap" tabindex="0" aria-label="Map of the fields in the atlas and the relations between them"><canvas id="fm-canvas"></canvas></div>
+      <aside class="panel fm-panel" id="fm-panel" aria-live="polite">
+        <p class="note">Tap a circle or a line. Drag to move the map, scroll to zoom.</p>
+      </aside>
     </div>
-    <section class="wrap fm-gaps" id="gaps" aria-labelledby="gaps-title">
+    <div class="fm-legend" id="fm-legend" aria-label="What the colours mean"></div>
+
+    <section class="fm-gaps" id="gaps" aria-labelledby="gaps-title">
       <h2 id="gaps-title">Gaps: what the map is missing</h2>
-      <div id="fm-gaps"><p class="quiet">Loading…</p></div>
+      <div id="fm-gaps"><p class="note">Loading…</p></div>
+      <p class="note">All of it is in <a href="data/fullmap.json">data/fullmap.json</a>. The stage chain alone is also drawn as a <a href="graph.html">3D view</a>.</p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>TOE Consequences Atlas · <a href="{{REPO_URL}}">sajjaddadashpour/consequence-atlas</a> · <a href="graph.html">Locked graph</a> · <a href="data/fullmap.json">data/fullmap.json</a></p>
-      <p class="quiet">Code MIT · data CC-BY-4.0. Snapshot generated {{GENERATED_AT}} from <code>{{SOURCE_COMMIT_SHORT}}</code>. Edges come from the files; every edge names its source file.</p>
-    </div>
-  </footer>
+  {{SITE_FOOTER}}
   <noscript><p class="wrap">This map needs JavaScript. The data is at <a href="data/fullmap.json">data/fullmap.json</a>.</p></noscript>
   <script type="application/json" id="boot">{{BOOT_JSON}}</script>
   <script type="module" src="fullmap.js?v={{ASSET_VERSION}}"></script>
