@@ -26,6 +26,21 @@ const KIND_NAME = {
   field: "Fields", stage: "Chain stages", "atlas-link": "Chain links", dial: "Dials", crosslink: "Claims linking fields",
   program: "Programs", test: "Tests", idea: "Ideas", card: "Experiments", "dead-end": "Dead ends", meaning: "Meanings",
 };
+// The order of the groups in the record list, and one short line on what each kind is.
+const LIST_ORDER = ["crosslink", "program", "test", "idea", "card", "dead-end", "meaning", "stage", "atlas-link", "dial"];
+const KIND_HINT = {
+  crosslink: "Each says something in one field bears on something in another.",
+  program: "Rival theories, and the evidence they rest on.",
+  test: "Checks that bear on a claim.",
+  idea: "Ideas written down, not yet checked.",
+  card: "Runs of the atlas's own toy universe.",
+  "dead-end": "Runs and attempts that failed, kept on record.",
+  meaning: "Terms of the PRR lens and what they mean.",
+  stage: "Steps of the chain.",
+  "atlas-link": "Links between steps of the chain.",
+  dial: "Settings of nature the chain depends on.",
+};
+const LIST_FIRST = 8;
 const KIND_ONE = {
   field: "Field", stage: "Stage of the chain", "atlas-link": "Link in the chain", dial: "Dial", crosslink: "Claim linking fields",
   program: "Program: a rival theory or a piece of evidence", test: "Test", idea: "Idea", card: "Experiment card", "dead-end": "Dead end", meaning: "Meaning",
@@ -91,10 +106,15 @@ const state = {
   // plain-English summaries, read lazily from data/index.json and data/front.json
   plain: null,
   plainLoading: null,
+  // record list (the default way to show records; the force web is behind "Show as a web")
+  web: false,
+  pair: null,
+  open: new Set(),
+  query: "",
 };
 
 function esc(value) {
-  if (value === null || value === undefined || value === "") return "—";
+  if (value === null || value === undefined || value === "") return "";
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
@@ -237,6 +257,7 @@ function loadPlain() {
     }
     state.plain = m;
     if (state.selected) renderPanel(state.selected);
+    if (state.mode === "records" && !state.web) renderList();
     return m;
   });
   return state.plainLoading;
@@ -291,7 +312,7 @@ function renderFilters() {
   const kinds = countBy(state.nodes, (n) => n.kind);
   checkboxRow($("fm-kind-filters"), KIND_ORDER.filter((k) => kinds.has(k)).map((k) => [k, kinds.get(k)]), state.kinds, refresh, (k) => KIND_NAME[k]);
   const fields = countBy(state.nodes, (n) => n.field);
-  checkboxRow($("fm-field-filters"), [...fields.keys()].sort().map((f) => [f, fields.get(f)]), state.fields, () => { state.reach = false; refresh(); }, fname);
+  checkboxRow($("fm-field-filters"), [...fields.keys()].sort().map((f) => [f, fields.get(f)]), state.fields, () => { state.reach = false; state.pair = null; state.open.clear(); refresh(); }, fname);
   const labels = countBy(state.nodes, labelKey);
   const words = (l) => (window.AtlasMarks && l !== "(none)" ? `${window.AtlasMarks.words(l)}` : l);
   checkboxRow($("fm-label-filters"), [...labels.keys()].sort().map((l) => [l, labels.get(l)]), state.labels, refresh, words);
@@ -333,6 +354,7 @@ function status() {
     $("fm-status").textContent = `${state.fnodes.length} fields · ${state.fpairs.length} pairs of fields: ${linked} linked by at least one written relation, ${state.fpairs.length - linked} not yet.`;
     return;
   }
+  if (!state.web) { $("fm-status").textContent = ""; return; }
   const cls = CLASS_ORDER.filter((k) => state.classes.has(k)).map((k) => CLASS_NAME[k].toLowerCase()).join(", ") || "none";
   const allFields = new Set(state.nodes.map((n) => n.field)).size;
   const where = state.fields.size < allFields ? ` in ${[...state.fields].sort().map(fname).join(" and ")}${state.reach ? " and what they link to" : ""}` : "";
@@ -344,6 +366,7 @@ function refresh() {
   if (state.mode !== "records") { setMode("records"); return; }
   computeVisible();
   renderLegend();
+  renderList();
   state.alpha = Math.max(state.alpha, 0.6);
   start();
 }
@@ -403,10 +426,10 @@ function step() {
 }
 
 function start() {
-  if (state.running || state.mode !== "records") return;
+  if (state.running || state.mode !== "records" || !state.web) return;
   state.running = true;
   const tick = () => {
-    if (state.mode !== "records") { state.running = false; return; }
+    if (state.mode !== "records" || !state.web) { state.running = false; return; }
     if (state.alpha > 0.02) { step(); step(); }
     draw();
     if (state.alpha > 0.02) requestAnimationFrame(tick);
@@ -447,6 +470,7 @@ function toWorld(sx, sy) {
 
 function draw() {
   if (!state.doc || !ctx) return;
+  if (state.mode === "records" && !state.web) return;
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.width / dpr, h = canvas.height / dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -625,44 +649,231 @@ function centerOn(n) {
 }
 
 // ---------- modes ----------
+// Show or hide the parts of the page that belong to each way of looking.
+function layout() {
+  const rec = state.mode === "records";
+  const list = rec && !state.web;
+  $("fullmap").hidden = list;
+  $("fm-list").hidden = !list;
+  $("fm-rhead").hidden = !rec;
+  $("fm-more").hidden = !rec;
+  $("fm-search-wrap").hidden = rec;
+  $("fm-fit").hidden = list;
+  $("fm-legend").hidden = list;
+  document.querySelectorAll(".fm-webonly").forEach((el) => { el.hidden = !state.web; });
+  const web = $("fm-web");
+  web.textContent = state.web ? "Show as a list" : "Show as a web";
+  web.setAttribute("aria-pressed", String(state.web));
+}
+
 function setMode(mode) {
-  if (state.mode === mode && (mode === "fields" || state.warmed)) { draw(); return; }
+  if (state.mode === mode && (mode === "fields" || state.warmed || !state.web)) { layout(); if (mode === "records" && !state.web) renderList(); else draw(); return; }
   state.mode = mode;
   $("fm-mode-fields").setAttribute("aria-pressed", String(mode === "fields"));
   $("fm-mode-records").setAttribute("aria-pressed", String(mode === "records"));
+  layout();
   renderLegend();
   if (mode === "records") {
     computeVisible();
-    if (!state.warmed) { for (let i = 0; i < 120; i++) step(); state.warmed = true; }
-    fit();
-    state.alpha = Math.max(state.alpha, 0.3);
-    start();
+    if (state.web) showWeb();
+    else renderList();
     if (!state.selected) renderPanel(null);
   } else {
     state.selected = null;
     state.matches = new Set();
     status();
+    resize();
     fit();
     renderFieldPanel();
   }
 }
 
+// The force web: kept for people who want it, drawn only when asked for.
+function showWeb() {
+  computeVisible();
+  if (!state.warmed) { for (let i = 0; i < 120; i++) step(); state.warmed = true; }
+  resize();
+  fit();
+  state.alpha = Math.max(state.alpha, 0.3);
+  start();
+}
+
+function setWeb(on) {
+  state.web = on;
+  layout();
+  renderLegend();
+  status();
+  if (state.mode !== "records") return;
+  if (on) { applyQueryToWeb(); showWeb(); if (state.selected) { centerOn(state.selected); draw(); } }
+  else { state.matches = new Set(); renderList(); }
+  if (!state.selected) renderPanel(null);
+}
+
 function showRecordsFor(fields) {
   setTo(state.fields, fields);
   state.reach = true;
+  state.pair = fields.length === 2 ? [...fields] : null;
+  state.open.clear();
+  state.query = "";
+  $("fm-lsearch").value = "";
   state.selected = null;
+  state.matches = new Set();
   state.alpha = 1;
   if (fields.length <= 2) {
     // a small default for one field or one pair: every typed link, but not the loose "related" lines
     setTo(state.classes, ["causal", "constraint", "mathematical", "evidential"]);
   }
   syncFilterBoxes();
-  setMode("records");
-  computeVisible();
-  for (let i = 0; i < 60; i++) step();
-  fit();
-  start();
+  if (state.mode === "records") { layout(); computeVisible(); if (state.web) showWeb(); else renderList(); }
+  else setMode("records");
+  if (state.web) { for (let i = 0; i < 60; i++) step(); fit(); start(); }
   renderPanel(null);
+  const head = $("fm-rhead");
+  if (head.scrollIntoView) head.scrollIntoView({ block: "start" });
+}
+
+// ---------- the record list ----------
+function summaryFor(n) {
+  const p = state.plain && state.plain.get(n.id);
+  return p && p.summary ? p.summary : "";
+}
+
+// The name a row shows. A claim linking fields has no title of its own, so it reads its plain summary.
+function rowTitle(n) {
+  if (n.kind === "crosslink") return cut(summaryFor(n) || n.name || n.id, 150);
+  return cut(titleFor(n), 150);
+}
+
+function fieldsOf(n) {
+  if (n.kind === "crosslink" && n.fields) return n.fields[0] === n.fields[1] ? fname(n.fields[0]) : n.fields.map(fname).join(" → ");
+  return fname(n.field);
+}
+
+function inList(n) {
+  if (n.kind === "field") return false;
+  if (!state.kinds.has(n.kind) || !state.labels.has(labelKey(n))) return false;
+  if (state.fields.has(n.field)) return true;
+  return !!(n.fields && n.fields.some((f) => state.fields.has(f)));
+}
+
+// For a pair of fields: the records that join the two (claims linking them, and records with a
+// written relation that crosses from one to the other).
+function linkingIds(a, b) {
+  const ids = new Set();
+  for (const n of state.nodes) {
+    if (n.kind === "crosslink" && n.fields && n.fields[0] !== n.fields[1] && n.fields.includes(a) && n.fields.includes(b)) ids.add(n.id);
+  }
+  for (const e of state.edges) {
+    if (e.s.kind === "field" || e.t.kind === "field") continue;
+    const fs = e.s.field, ft = e.t.field;
+    if ((fs === a && ft === b) || (fs === b && ft === a)) { ids.add(e.s.id); ids.add(e.t.id); }
+  }
+  return ids;
+}
+
+function matchesQuery(n, q) {
+  if (!q) return true;
+  const hay = [n.id, n.name, titleFor(n), summaryFor(n), KIND_NAME[n.kind], fieldsOf(n),
+    n.label && window.AtlasMarks ? window.AtlasMarks.words(n.label) : n.label].join(" ").toLowerCase();
+  return q.split(/\s+/).every((w) => hay.includes(w));
+}
+
+function rowOrder(x, y) {
+  const cross = (n) => (n.kind === "crosslink" && n.fields && n.fields[0] !== n.fields[1] ? 0 : 1);
+  return cross(x) - cross(y) || (y.degree || 0) - (x.degree || 0) || rowTitle(x).localeCompare(rowTitle(y));
+}
+
+function rowHtml(n, withKind) {
+  const mark = n.label && window.AtlasMarks ? window.AtlasMarks.html(n.label, { code: false }) : (n.label ? `<span class="fm-lab">${esc(n.label)}</span>` : "");
+  const sel = state.selected === n ? ' aria-current="true"' : "";
+  return `<li><button type="button" class="fm-rec" data-id="${esc(n.id)}"${sel}>
+    <span class="fm-rec-t">${esc(rowTitle(n))}</span>
+    <span class="fm-rec-m">${withKind ? `<span class="fm-rec-k">${esc(KIND_ONE[n.kind] || n.kind)}</span>` : ""}${mark}<span class="fm-rec-f">${esc(fieldsOf(n))}</span></span>
+  </button></li>`;
+}
+
+function groupHtml(key, title, hint, list, withKind) {
+  const open = state.open.has(key) || state.query;
+  const shown = open ? list : list.slice(0, LIST_FIRST);
+  return `<section class="fm-group${key === "link" ? " fm-group-link" : ""}">
+    <h3>${esc(title)} <span class="fm-n">${fmt(list.length)}</span></h3>
+    ${hint ? `<p class="fm-hint">${esc(hint)}</p>` : ""}
+    <ul class="fm-rows">${shown.map((n) => rowHtml(n, withKind)).join("")}</ul>
+    ${list.length > shown.length ? `<button type="button" class="fm-more-btn" data-open="${esc(key)}">Show all ${fmt(list.length)}</button>` : ""}
+  </section>`;
+}
+
+function scopeName() {
+  const all = new Set(state.nodes.map((n) => n.field));
+  if (state.pair) return `${fname(state.pair[0])} and ${fname(state.pair[1])}`;
+  if (state.fields.size >= all.size) return "Every record";
+  if (state.fields.size === 0) return "No field chosen";
+  return [...state.fields].sort().map(fname).join(", ");
+}
+
+function renderList() {
+  if (!state.doc || state.mode !== "records" || state.web) return;
+  const box = $("fm-list");
+  const q = state.query.trim().toLowerCase();
+  const all = state.nodes.filter(inList);
+  const items = all.filter((n) => matchesQuery(n, q));
+  const link = state.pair ? linkingIds(state.pair[0], state.pair[1]) : null;
+  const linking = link ? items.filter((n) => link.has(n.id)).sort(rowOrder) : [];
+  const rest = link ? items.filter((n) => !link.has(n.id)) : items;
+  const byKind = new Map();
+  for (const n of rest) { if (!byKind.has(n.kind)) byKind.set(n.kind, []); byKind.get(n.kind).push(n); }
+  $("fm-rtitle").textContent = scopeName();
+  const linkAll = link ? all.filter((n) => link.has(n.id)).length : 0;
+  let sub = state.pair
+    ? `${fmt(linkAll)} record${linkAll === 1 ? " joins" : "s join"} the two fields. ${fmt(all.length - linkAll)} more sit in one of them.`
+    : `${fmt(all.length)} records, grouped by kind.`;
+  if (q) sub += ` ${fmt(items.length)} match your search.`;
+  $("fm-rsub").textContent = `${sub} Tap one to read it.`;
+  let html = "";
+  if (state.pair) {
+    html += linking.length
+      ? groupHtml("link", `Records that join ${fshort(state.pair[0])} and ${fshort(state.pair[1])}`, "Shown first. Each one is written in a file and crosses from one field to the other.", linking, true)
+      : `<section class="fm-group fm-group-link"><h3>Records that join ${esc(fshort(state.pair[0]))} and ${esc(fshort(state.pair[1]))} <span class="fm-n">0</span></h3><p class="fm-hint">${q ? "None match your search." : "None yet. This pair is a gap."}</p></section>`;
+    if (rest.length) html += `<h3 class="fm-rest">The rest of the two fields</h3>`;
+  }
+  for (const k of LIST_ORDER) {
+    const list = byKind.get(k);
+    if (list && list.length) html += groupHtml(k, KIND_NAME[k], KIND_HINT[k], list.sort(rowOrder), false);
+  }
+  if (!items.length && !state.pair) html += `<p class="note">${q ? "Nothing matches your search." : "Nothing to show. Open Filters to choose more."}</p>`;
+  box.innerHTML = html;
+  box.querySelectorAll("button.fm-rec").forEach((b) => b.addEventListener("click", () => select(state.byId.get(b.dataset.id), false)));
+  box.querySelectorAll("button[data-open]").forEach((b) => b.addEventListener("click", () => { state.open.add(b.dataset.open); renderList(); }));
+}
+
+function markRow() {
+  $("fm-list").querySelectorAll("button.fm-rec").forEach((b) => {
+    if (state.selected && b.dataset.id === state.selected.id) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  });
+}
+
+// The list search also lights up the matching records when the web is shown.
+function applyQueryToWeb() {
+  const q = state.query.trim().toLowerCase();
+  state.matches = q ? new Set(state.nodes.filter((n) => inList(n) && matchesQuery(n, q)).slice(0, 60).map((n) => n.id)) : new Set();
+  computeVisible();
+}
+
+function bindList() {
+  const input = $("fm-lsearch");
+  input.addEventListener("focus", () => loadPlain());
+  input.addEventListener("input", () => {
+    state.query = input.value;
+    if (state.web) { applyQueryToWeb(); draw(); } else renderList();
+  });
+  input.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { input.value = ""; input.dispatchEvent(new Event("input")); } });
+  $("fm-web").addEventListener("click", () => setWeb(!state.web));
+  $("fm-back").addEventListener("click", () => {
+    setMode("fields");
+    const top = $("fm-toolbar");
+    if (top.scrollIntoView) top.scrollIntoView({ block: "start" });
+  });
 }
 
 // ---------- panels ----------
@@ -729,17 +940,25 @@ function renderFieldPanel() {
 function select(n, center) {
   if (n && state.mode !== "records") setMode("records");
   state.selected = n;
-  if (n && !state.visNodes.includes(n)) computeVisible();
-  if (n && center) centerOn(n);
+  if (state.web) {
+    if (n && !state.visNodes.includes(n)) computeVisible();
+    if (n && center) centerOn(n);
+  }
   renderPanel(n);
+  markRow();
   if (n) history.replaceState(null, "", `#${encodeURIComponent(n.id)}`);
   draw();
+  // On a phone the panel sits under the list: bring it into view.
+  const panel = $("fm-panel");
+  if (n && !state.web && window.innerWidth <= 900 && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderPanel(n) {
   const panel = $("fm-panel");
   if (!n) {
-    panel.innerHTML = `<p class="note">Tap a record to read what it says and what it connects to. Drag to move the map, drag a record to move it, scroll to zoom. Nothing here changes a label.</p>`;
+    panel.innerHTML = state.web
+      ? `<p class="note">Tap a record to read what it says and what it connects to. Drag to move the map, drag a record to move it, scroll to zoom. Nothing here changes a label.</p>`
+      : `<p class="note">Tap a record in the list to read what it says, what it links to, and to open its card.</p>`;
     return;
   }
   if (!state.plain) loadPlain();
@@ -779,7 +998,13 @@ function renderPanel(n) {
       <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       <p class="note"><a href="${esc(state.doc.github_blob + "/" + n.path)}" target="_blank" rel="noopener">${esc(n.path)}</a></p>
     </details>`;
+  if (!state.web) panel.insertAdjacentHTML("afterbegin", `<button type="button" class="fm-tolist" data-tolist="1">↑ Back to the list</button>`);
   panel.querySelectorAll("button[data-id]").forEach((b) => b.addEventListener("click", () => select(state.byId.get(b.dataset.id), true)));
+  panel.querySelectorAll("button[data-tolist]").forEach((b) => b.addEventListener("click", () => {
+    const row = $("fm-list").querySelector(`button.fm-rec[data-id="${typeof CSS !== "undefined" && CSS.escape ? CSS.escape(n.id) : n.id}"]`) || $("fm-rhead");
+    if (row.scrollIntoView) row.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (row.focus) row.focus();
+  }));
   panel.querySelectorAll("button[data-fieldview]").forEach((b) => b.addEventListener("click", () => {
     setMode("fields"); state.fsel = { field: b.dataset.fieldview }; renderFieldPanel(); draw();
   }));
@@ -806,15 +1031,22 @@ function renderGaps() {
   };
   const orphansByKind = countBy(cov.orphans, (o) => o.kind);
   const noCause = cov.fields.filter((f) => !f.causal_edges).map((f) => f.field);
+  const pairChip = (x, y, cls) => `<button type="button" class="tag ${cls}" data-pair="${esc(x)}|${esc(y)}">${esc(fshort(x))} and ${esc(fshort(y))}</button>`;
+  const thin = cov.thinnest_cross_field_pairs.filter((p) => p.total === 1);
   $("fm-gaps").innerHTML = `
-    <p class="lede">${cov.empty_cross_field_pairs.length} pairs of fields have no relation in any atlas file yet. Each is a place where a claim could be written and checked. Tap one to see it on the map.</p>
-    <div class="fm-tags">${cov.empty_cross_field_pairs.map((p) => `<button type="button" class="tag unmapped" data-pair="${esc(p[0])}|${esc(p[1])}">${esc(p.join(" × "))}</button>`).join("") || "None."}</div>
-    <h3>Joined by a single relation</h3>
-    <p>${cov.thinnest_cross_field_pairs.filter((p) => p.total === 1).map((p) => `<button type="button" class="t" data-pair="${esc(p.fields[0])}|${esc(p.fields[1])}">${esc(p.fields.join(" × "))}</button>`).join(" · ") || "None."}</p>
-    ${noCause.length ? `<h3>Fields with no cause line at all</h3><p>${noCause.map(esc).join(" · ")}. Nothing in the files yet says something here brings about something else.</p>` : ""}
+    <p class="lede">A gap is a pair of fields that no atlas file links yet. You can help fill one: write down a claim that joins the two fields, with the source it rests on and a test that could prove it wrong.</p>
+    <h3>Pairs of fields nothing links yet <span class="fm-n">${fmt(cov.empty_cross_field_pairs.length)}</span></h3>
+    <div class="fm-tags fm-chips">${cov.empty_cross_field_pairs.map((p) => pairChip(p[0], p[1], "unmapped")).join("") || "<p>None.</p>"}</div>
+    <h3>Thinly linked pairs <span class="fm-n">${fmt(thin.length)}</span></h3>
+    <p class="note">Only one written relation joins each of these.</p>
+    <div class="fm-tags fm-chips">${thin.map((p) => pairChip(p.fields[0], p.fields[1], "thin")).join("") || "<p>None.</p>"}</div>
+    <p class="note fm-tapnote">Tap a pair to see it on the map.</p>
+    <details class="fm-full"><summary>All the numbers</summary>
+    ${noCause.length ? `<h3>Fields with no cause line at all</h3><p>${noCause.map((f) => esc(fname(f))).join(" · ")}. Nothing in the files yet says something here brings about something else.</p>` : ""}
     <h3>Records with no relation</h3>
     <p>${cov.orphans.length ? `${cov.orphans.length} records have no relation in any file (${[...orphansByKind].map(([k, n]) => `${esc(KIND_NAME[k] || k).toLowerCase()} ${n}`).join(", ")}).` : "None: every record has at least one relation in a file."} The map falls into ${c.components} separate pieces; the largest holds ${fmt(c.largest_component)} of the ${fmt(c.nodes)} records.</p>
-    <details class="fm-full"><summary>The numbers in full</summary>
+
+    <h3>How the lines are counted</h3>
     <p>${c.nodes} nodes and ${c.edges} edges (${c.relations_in_files} relation mentions across the files). Of these, the ${c.edges_by_class.causal + c.edges_by_class.constraint} causal and constraint edges come from ${c.typed_links.distinct_records} distinct typed links, not that many separate claims: each atlas link adds a from edge and a to edge, and each crosslink adds two field edges. The evidential, thematic, provenance and lineage edges come from other relations in the files.</p>
     <ul>
       <li><strong>Causes</strong> (causal: A brings about B): ${c.edges_by_class.causal} edges from ${c.typed_links.causal.total} typed links (${c.typed_links.causal.crosslinks} crosslinks, ${c.typed_links.causal.atlas_links} atlas links, ${c.typed_links.causal.stage_requires} stage requirements). ${c.causal_record_edges} edges join one record to another; the other ${c.causal_hub_edges} only place a crosslink's two ends in their fields.</li>
@@ -827,13 +1059,16 @@ function renderGaps() {
     <div class="fm-matrix-wrap"><table><thead><tr><th>field</th><th>nodes</th><th>orphans</th><th>cross-field relations</th><th>causal edges</th><th>constraint edges</th><th>mathematical edges</th></tr></thead>
     <tbody>${cov.fields.map((f) => `<tr><th>${esc(fname(f.field))}</th><td>${f.nodes}</td><td class="${f.orphans ? "zero" : ""}">${f.orphans}</td><td class="${f.cross_field_relations ? "" : "zero"}">${f.cross_field_relations}</td><td class="${f.causal_edges ? "" : "zero"}">${f.causal_edges}</td><td class="${f.constraint_edges ? "" : "zero"}">${f.constraint_edges}</td><td class="${f.mathematical_edges ? "" : "zero"}">${f.mathematical_edges}</td></tr>`).join("")}</tbody></table></div>
     <h3>Relations between each pair of fields</h3>
-    <div class="fm-matrix-wrap"><table><thead><tr><th></th>${fields.map((f) => `<th>${esc(f)}</th>`).join("")}</tr></thead>
-    <tbody>${fields.map((a) => `<tr><th>${esc(a)}</th>${fields.map((b) => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="fm-matrix-wrap"><table><thead><tr><th></th>${fields.map((f) => `<th>${esc(fshort(f))}</th>`).join("")}</tr></thead>
+    <tbody>${fields.map((a) => `<tr><th>${esc(fshort(a))}</th>${fields.map((b) => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>
     ${cov.orphans.length ? `<h3>Orphans: ${cov.orphans.length} nodes with no relation in any file</h3>
     <ul class="fm-orphans">${cov.orphans.map((o) => `<li><a href="#${encodeURIComponent(o.id)}" data-id="${esc(o.id)}">${esc(o.id)}</a> <span class="fm-count">${esc(fname(o.field))}</span></li>`).join("")}</ul>` : ""}
     ${cov.unstructured.length ? `<h3>Relational text not parsed</h3><ul>${cov.unstructured.map((u) => `<li><code>${esc(u.file)}</code> ${esc(u.field)}: ${esc(u.value)}</li>`).join("")}</ul>` : ""}
     </details>`;
-  const toMap = () => { const el = $("fullmap"); if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  const toMap = () => {
+    const el = state.mode === "records" && !state.web ? $("fm-panel") : $("fullmap");
+    if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
   $("fm-gaps").querySelectorAll("[data-pair]").forEach((b) => b.addEventListener("click", () => {
     const [a, c2] = b.dataset.pair.split("|");
     setMode("fields");
@@ -1008,16 +1243,19 @@ async function main() {
   renderFilters();
   renderGaps();
   bindSearch();
+  bindList();
   bindPointer();
   $("fm-mode-fields").addEventListener("click", () => setMode("fields"));
   $("fm-mode-records").addEventListener("click", () => {
     if (state.reach) {
       // back to the whole atlas after looking at one field or one pair
       state.reach = false;
+      state.pair = null;
+      state.open.clear();
       setTo(state.fields, state.nodes.map((n) => n.field));
       setTo(state.classes, CLASS_DEFAULT);
       syncFilterBoxes();
-      if (state.mode === "records") { refresh(); fit(); renderLegend(); return; }
+      if (state.mode === "records") { refresh(); if (state.web) fit(); renderLegend(); renderPanel(state.selected); return; }
     }
     setMode("records");
   });
@@ -1028,6 +1266,7 @@ async function main() {
   window.addEventListener("resize", () => { resize(); fit(); });
   if (!ctx) $("fm-status").textContent = "This browser cannot draw the map. The gaps and numbers below still list everything.";
   renderLegend();
+  layout();
   resize();
   status();
   fit();
@@ -1037,6 +1276,9 @@ async function main() {
     state.matches = new Set([hashId]);
     select(state.byId.get(hashId), true);
   } else if (hashId === "records") {
+    setMode("records");
+  } else if (hashId === "web") {
+    state.web = true;
     setMode("records");
   }
   // Read the plain-English summaries in the background, so the first tap reads at once.
