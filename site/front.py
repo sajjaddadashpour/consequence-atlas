@@ -308,10 +308,11 @@ def build_front(root: Path, index: dict) -> dict:
         weak_bits.append(f"{len(disputed)} disputed")
     if guesses:
         weak_bits.append(f"{len(guesses)} guess" + ("" if len(guesses) == 1 else "es"))
+    rcount = Counter(a["v"] for a in rivals)
     figs = [
         {"big": f"{n_solid} of {n_steps}", "what": "steps worked out", "more": ", ".join(weak_bits)},
         {"big": str(len(every)), "what": "theories and attempts",
-         "more": f"{len(rivals)} rival answers, {vcount.get('KILLED', 0)} ruled out, {vcount.get('SURVIVED', 0)} survive every test"},
+         "more": f"{len(rivals)} rival answers: {rcount.get('KILLED', 0)} ruled out, {rcount.get('SURVIVED', 0)} survive every test"},
     ]
     bench = bench_numbers(root)
     if bench:
