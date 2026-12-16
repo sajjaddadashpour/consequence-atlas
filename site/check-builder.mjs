@@ -22,7 +22,11 @@ const ids = [...STAGES].sort((a, b) => a.order - b.order).map((s) => s.id);
 const partitions = [
   [{ id: "all", stages: ids }],
   ids.map((id) => ({ id, stages: [id] })),
-  [{ id: "a", stages: ids.slice(0, 5) }, { id: "b", stages: ids.slice(5, 7) }, { id: "c", stages: ids.slice(7, 10) }, { id: "d", stages: ids.slice(10) }],
+  // Four eras cut where the builder's eras start (site/builder_data.py), found by id so new stages keep the cut.
+  (() => {
+    const [b, c, d] = ["s03q.quarks", "s07g.galaxies", "s06.chemistry"].map((id) => ids.indexOf(id));
+    return [{ id: "a", stages: ids.slice(0, b) }, { id: "b", stages: ids.slice(b, c) }, { id: "c", stages: ids.slice(c, d) }, { id: "d", stages: ids.slice(d) }];
+  })(),
 ];
 const builderJson = process.argv[2];
 if (builderJson) {

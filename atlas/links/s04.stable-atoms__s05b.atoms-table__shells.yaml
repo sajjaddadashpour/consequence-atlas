@@ -1,0 +1,19 @@
+id: l.s05b.shells
+from: s04.stable-atoms
+to: s05b.atoms-table
+label: IMPORTED
+condition: "true"
+sources:
+- pauli1925-exclusion
+- pauli1940-spin-statistics
+- pyykko2012-relativistic-chemistry
+status: active
+notes: 'Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. No two electrons can be in the same quantum state (Pauli 1925; tied to electron spin by Pauli 1940), so the electrons of a heavier atom cannot all drop into the lowest shell; they stack into shells and subshells. The outer shell decides how an element bonds, and because shells fill in a repeating pattern, so does chemistry: that is the periodic table. For heavy elements, inner electrons move fast enough for relativity to matter, which shifts the pattern (Pyykko 2012: why gold is yellow and mercury is liquid). DIAL TIES: alpha (the size of relativistic effects grows with alpha times the nuclear charge; the end of the table at large alpha is already gated by l.s05.table-length); dimensions (shell structure as we know it needs 3 space dimensions; gated by l.s03.hydrogen-ground-state). The x.physics.pauli-shell-capacity card holds the shell counting.'
+plain:
+  summary: Electrons cannot all crowd into the same state, so they stack in shells, and the repeating way shells fill is why the periodic table repeats.
+  says: An atom's electrons sit in shells around the nucleus. Two electrons can never be in exactly the same state, so each shell holds only so many and the rest must go further out. The outermost electrons decide how an atom bonds. Because the shells fill in a repeating pattern, elements in the same column of the periodic table behave alike.
+  evidence: Taken from Pauli's exclusion rule (1925) and his later link of it to electron spin (1940), and from Pyykko's 2012 review of how relativity bends the pattern for heavy elements.
+  result: The pattern of the table follows. For heavy atoms relativity matters, which is why gold is yellow and mercury is a liquid.
+  would_change_mind: An element whose chemistry breaks the shell pattern in a way relativity cannot explain.
+  why_matters: This is the bridge from physics to chemistry; every bond in every molecule follows from it.
+  written_by: Claude (first draft, 2026-12-16; field owner to check)
