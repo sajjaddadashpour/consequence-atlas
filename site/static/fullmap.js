@@ -30,6 +30,21 @@ const KIND_ONE = {
   field: "Field", stage: "Stage of the chain", "atlas-link": "Link in the chain", dial: "Dial", crosslink: "Claim linking fields",
   program: "Program: a rival theory or a piece of evidence", test: "Test", idea: "Idea", card: "Experiment card", "dead-end": "Dead end", meaning: "Meaning",
 };
+// Field ids stay as the files write them; these are the names people read.
+const FIELD_NAME = {
+  chain: "The chain",
+  engine: "Atlas engine experiments",
+  prr: "PRR (Prismatic Reflective Relativity)",
+};
+const FIELD_SHORT = { chain: "The chain", engine: "Engine experiments", prr: "PRR" };
+const FIELD_ABOUT = {
+  chain: "The chain itself: stages, links and dials",
+  engine: "The atlas's own toy-universe runs and the dead ends they reached",
+  prr: "An optional lens: its terms, and the records that name it",
+};
+const cap = (f) => (f ? f[0].toUpperCase() + f.slice(1) : f);
+const fname = (f) => FIELD_NAME[f] || cap(f);
+const fshort = (f) => FIELD_SHORT[f] || cap(f);
 const KILLED = new Set(["KILLED", "FAILED", "DEAD-END"]);
 
 const boot = (() => {
@@ -276,7 +291,7 @@ function renderFilters() {
   const kinds = countBy(state.nodes, (n) => n.kind);
   checkboxRow($("fm-kind-filters"), KIND_ORDER.filter((k) => kinds.has(k)).map((k) => [k, kinds.get(k)]), state.kinds, refresh, (k) => KIND_NAME[k]);
   const fields = countBy(state.nodes, (n) => n.field);
-  checkboxRow($("fm-field-filters"), [...fields.keys()].sort().map((f) => [f, fields.get(f)]), state.fields, () => { state.reach = false; refresh(); });
+  checkboxRow($("fm-field-filters"), [...fields.keys()].sort().map((f) => [f, fields.get(f)]), state.fields, () => { state.reach = false; refresh(); }, fname);
   const labels = countBy(state.nodes, labelKey);
   const words = (l) => (window.AtlasMarks && l !== "(none)" ? `${window.AtlasMarks.words(l)}` : l);
   checkboxRow($("fm-label-filters"), [...labels.keys()].sort().map((l) => [l, labels.get(l)]), state.labels, refresh, words);
@@ -320,7 +335,7 @@ function status() {
   }
   const cls = CLASS_ORDER.filter((k) => state.classes.has(k)).map((k) => CLASS_NAME[k].toLowerCase()).join(", ") || "none";
   const allFields = new Set(state.nodes.map((n) => n.field)).size;
-  const where = state.fields.size < allFields ? ` in ${[...state.fields].sort().join(" and ")}${state.reach ? " and what they link to" : ""}` : "";
+  const where = state.fields.size < allFields ? ` in ${[...state.fields].sort().map(fname).join(" and ")}${state.reach ? " and what they link to" : ""}` : "";
   $("fm-status").textContent =
     `Showing ${fmt(state.visNodes.length)} of ${fmt(state.nodes.length)} records${where}, and ${fmt(state.visEdges.length)} lines (${cls}). Change this under Filters.`;
 }
@@ -493,7 +508,7 @@ function drawFields(w) {
     ctx.fillStyle = P.ink;
     ctx.font = `800 ${small ? 12 : 15}px ${P.sans}`;
     const dy = ctx.textBaseline === "bottom" && !small ? -14 : 0;
-    ctx.fillText(n.name, lx, ly + dy);
+    ctx.fillText(fshort(n.field), lx, ly + dy);
     if (small) continue;
     ctx.fillStyle = P.mute;
     ctx.font = `12px ${P.sans}`;
@@ -573,7 +588,7 @@ function drawRecords(w, h) {
   }
   ctx.globalAlpha = 1;
   for (const [n, x, y, r] of labels) {
-    const text = n.kind === "field" ? n.name : cut(titleFor(n), 40);
+    const text = n.kind === "field" ? fshort(n.field) : cut(titleFor(n), 40);
     ctx.font = n.kind === "field" ? `800 15px ${P.sans}` : `600 12px ${P.sans}`;
     ctx.lineWidth = 4; ctx.strokeStyle = P.bg; ctx.strokeText(text, x + r + 4, y + 4);
     ctx.fillStyle = n === sel ? P.blue : P.ink;
@@ -653,7 +668,8 @@ function showRecordsFor(fields) {
 // ---------- panels ----------
 function titleFor(n) {
   const p = state.plain && state.plain.get(n.id);
-  if (n.kind === "crosslink" && n.fields) return n.fields.join(" → ");
+  if (n.kind === "field") return fname(n.field);
+  if (n.kind === "crosslink" && n.fields) return n.fields.map(fname).join(" → ");
   if (p && p.title) return p.title;
   const name = String(n.name || "");
   if (!name || name.startsWith("{")) return n.id;
@@ -676,13 +692,13 @@ function renderFieldPanel() {
     const nums = CLASS_ORDER.filter((c) => bc[c]).map((c) => `<div class="${c === "causal" ? "red" : ""}"><b>${fmt(bc[c])}</b><span>${esc(CLASS_NAME[c])}</span></div>`).join("");
     panel.innerHTML = `
       <p class="kicker">Two fields</p>
-      <h3>${esc(p.a)} and ${esc(p.b)}</h3>
+      <h3>${esc(fname(p.a))} and ${esc(fname(p.b))}</h3>
       ${p.total === 0
         ? `<p class="say">No atlas file links these two fields yet. This is a gap in the map: a place where a claim could be written and checked.</p><span class="tag unmapped">not mapped yet</span>`
         : `<p class="say">${fmt(p.total)} relation${p.total === 1 ? " is" : "s are"} written between them${p.causal ? `; ${fmt(p.causal)} say something in one brings about something in the other` : ", none of them a cause"}.${q.crosslinks ? ` ${fmt(q.crosslinks)} of them ${q.crosslinks === 1 ? "is a claim" : "are claims"} linking the two fields.` : ""}</p>
            <div class="nums">${nums}</div>
            <button type="button" class="act" data-show="${esc(p.a)}|${esc(p.b)}">Show these records</button>`}
-      <p class="note" style="margin-top:1rem"><button type="button" class="t" data-field="${esc(p.a)}">About ${esc(p.a)}</button> · <button type="button" class="t" data-field="${esc(p.b)}">About ${esc(p.b)}</button></p>`;
+      <p class="note" style="margin-top:1rem"><button type="button" class="t" data-field="${esc(p.a)}">About ${esc(fname(p.a))}</button> · <button type="button" class="t" data-field="${esc(p.b)}">About ${esc(fname(p.b))}</button></p>`;
   } else {
     const f = state.fById.get(sel.field);
     const fi = f.info;
@@ -691,16 +707,16 @@ function renderFieldPanel() {
     const empty = mine.filter((p) => p.total === 0);
     const other = (p) => (p.a === sel.field ? p.b : p.a);
     panel.innerHTML = `
-      <p class="kicker">${sel.field === "chain" ? "The chain itself: stages, links and dials" : "Field"}</p>
-      <h3>${esc(sel.field)}</h3>
+      <p class="kicker">${esc(FIELD_ABOUT[sel.field] || "Field")}</p>
+      <h3>${esc(fname(sel.field))}</h3>
       <div class="nums">
         <div><b>${fmt(fi.nodes)}</b><span>records</span></div>
         <div><b>${fmt(fi.cross_field_relations)}</b><span>relations with other fields</span></div>
         <div class="red"><b>${fmt(fi.causal_edges)}</b><span>cause lines</span></div>
       </div>
       <h4>Linked to</h4>
-      <ul class="fm-pairs">${linked.map((p) => `<li><button type="button" class="t" data-pair="${esc(p.a)}|${esc(p.b)}">${esc(other(p))}</button> ${p.causal ? `<b>${fmt(p.causal)} cause${p.causal === 1 ? "" : "s"}</b> · ` : ""}${fmt(p.total)} relation${p.total === 1 ? "" : "s"}</li>`).join("") || "<li>Nothing yet.</li>"}</ul>
-      ${empty.length ? `<h4>Nothing yet with</h4><div class="fm-tags">${empty.map((p) => `<button type="button" class="tag unmapped" data-pair="${esc(p.a)}|${esc(p.b)}">${esc(other(p))}</button>`).join("")}</div>` : ""}
+      <ul class="fm-pairs">${linked.map((p) => `<li><button type="button" class="t" data-pair="${esc(p.a)}|${esc(p.b)}">${esc(fname(other(p)))}</button> ${p.causal ? `<b>${fmt(p.causal)} cause${p.causal === 1 ? "" : "s"}</b> · ` : ""}${fmt(p.total)} relation${p.total === 1 ? "" : "s"}</li>`).join("") || "<li>Nothing yet.</li>"}</ul>
+      ${empty.length ? `<h4>Nothing yet with</h4><div class="fm-tags">${empty.map((p) => `<button type="button" class="tag unmapped" data-pair="${esc(p.a)}|${esc(p.b)}">${esc(fname(other(p)))}</button>`).join("")}</div>` : ""}
       <button type="button" class="act" data-show="${esc(sel.field)}">Show its records</button>`;
   }
   panel.querySelectorAll("[data-pair]").forEach((b) => b.addEventListener("click", () => {
@@ -732,7 +748,7 @@ function renderPanel(n) {
   const edges = state.adj.get(n.id) || [];
   const groups = CLASS_ORDER.map((cls) => [cls, edges.filter((e) => e.class === cls)]).filter(([, l]) => l.length);
   const rows = [
-    ["id", n.id], ["kind", n.kind], ["field", n.field + (n.field_source === "kind-default" ? " (default for this kind)" : "")],
+    ["id", n.id], ["kind", n.kind], ["field", fname(n.field) + (n.field_source === "kind-default" ? " (default for this kind)" : "")],
     ["name", n.name], ["label", n.label], ["verdict", n.verdict], ["status", n.status],
     ["fields (a → b)", n.fields ? n.fields.join(" → ") : null], ["claim", n.claim ? `${n.claim} (${n.claim_class}, ${n.claim_class_basis})` : null],
     ["support", n.support], ["rival set", n.rival_set], ["A side", n.a_pattern], ["B side", n.b_pattern],
@@ -740,7 +756,7 @@ function renderPanel(n) {
   ].filter(([, v]) => v !== null && v !== undefined && v !== "");
   const openLabel = n.page ? "Open its card" : "Open the source file";
   const mark = n.label && window.AtlasMarks ? window.AtlasMarks.html(n.label) : (n.label ? `<code>${esc(n.label)}</code>` : "");
-  const kicker = `${KIND_ONE[n.kind] || n.kind}${n.kind === "crosslink" || n.field === "chain" || n.kind === "field" ? "" : ` · ${n.field}`}`;
+  const kicker = `${KIND_ONE[n.kind] || n.kind}${n.kind === "crosslink" || n.field === "chain" || n.kind === "field" ? "" : ` · ${fname(n.field)}`}`;
   const lead = summary
     ? `<p class="say">${esc(summary)}</p>`
     : (state.plain ? (n.kind === "crosslink" || n.kind === "program" ? `<p class="say">${esc(cut(n.name, 240))}</p>` : "") : `<p class="note">Loading its plain-English summary…</p>`);
@@ -749,7 +765,7 @@ function renderPanel(n) {
     <h3>${esc(titleFor(n))}</h3>
     ${lead}
     ${mark ? `<p style="margin:.7rem 0 0">${mark}</p>` : ""}
-    ${n.kind === "field" ? `<button type="button" class="act" data-fieldview="${esc(n.field)}">How ${esc(n.field)} links to other fields</button>` : `<a class="open" href="${esc(pageFor(n))}" ${n.page ? "" : 'target="_blank" rel="noopener"'}>${openLabel} →</a>`}
+    ${n.kind === "field" ? `<button type="button" class="act" data-fieldview="${esc(n.field)}">How ${esc(fname(n.field))} links to other fields</button>` : `<a class="open" href="${esc(pageFor(n))}" ${n.page ? "" : 'target="_blank" rel="noopener"'}>${openLabel} →</a>`}
     ${n.degree === 0 ? `<p class="note">No relation in any file touches this record. It is a hole in the map.</p>` : ""}
     ${groups.length ? `<h4>Connected to (${edges.length})</h4>` : ""}
     ${groups.map(([cls, list]) => `
@@ -809,12 +825,12 @@ function renderGaps() {
     <p class="note">A crosslink's two ends are free-text patterns, not nodes. So a causal crosslink joins two fields, but it cannot yet chain into another crosslink unless its file lists refs. A draft for structured node references is in docs/fullmap/node-ref-proposal.md.</p>
     <h3>Field by field</h3>
     <div class="fm-matrix-wrap"><table><thead><tr><th>field</th><th>nodes</th><th>orphans</th><th>cross-field relations</th><th>causal edges</th><th>constraint edges</th><th>mathematical edges</th></tr></thead>
-    <tbody>${cov.fields.map((f) => `<tr><th>${esc(f.field)}</th><td>${f.nodes}</td><td class="${f.orphans ? "zero" : ""}">${f.orphans}</td><td class="${f.cross_field_relations ? "" : "zero"}">${f.cross_field_relations}</td><td class="${f.causal_edges ? "" : "zero"}">${f.causal_edges}</td><td class="${f.constraint_edges ? "" : "zero"}">${f.constraint_edges}</td><td class="${f.mathematical_edges ? "" : "zero"}">${f.mathematical_edges}</td></tr>`).join("")}</tbody></table></div>
+    <tbody>${cov.fields.map((f) => `<tr><th>${esc(fname(f.field))}</th><td>${f.nodes}</td><td class="${f.orphans ? "zero" : ""}">${f.orphans}</td><td class="${f.cross_field_relations ? "" : "zero"}">${f.cross_field_relations}</td><td class="${f.causal_edges ? "" : "zero"}">${f.causal_edges}</td><td class="${f.constraint_edges ? "" : "zero"}">${f.constraint_edges}</td><td class="${f.mathematical_edges ? "" : "zero"}">${f.mathematical_edges}</td></tr>`).join("")}</tbody></table></div>
     <h3>Relations between each pair of fields</h3>
     <div class="fm-matrix-wrap"><table><thead><tr><th></th>${fields.map((f) => `<th>${esc(f)}</th>`).join("")}</tr></thead>
     <tbody>${fields.map((a) => `<tr><th>${esc(a)}</th>${fields.map((b) => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>
     ${cov.orphans.length ? `<h3>Orphans: ${cov.orphans.length} nodes with no relation in any file</h3>
-    <ul class="fm-orphans">${cov.orphans.map((o) => `<li><a href="#${encodeURIComponent(o.id)}" data-id="${esc(o.id)}">${esc(o.id)}</a> <span class="fm-count">${esc(o.field)}</span></li>`).join("")}</ul>` : ""}
+    <ul class="fm-orphans">${cov.orphans.map((o) => `<li><a href="#${encodeURIComponent(o.id)}" data-id="${esc(o.id)}">${esc(o.id)}</a> <span class="fm-count">${esc(fname(o.field))}</span></li>`).join("")}</ul>` : ""}
     ${cov.unstructured.length ? `<h3>Relational text not parsed</h3><ul>${cov.unstructured.map((u) => `<li><code>${esc(u.file)}</code> ${esc(u.field)}: ${esc(u.value)}</li>`).join("")}</ul>` : ""}
     </details>`;
   const toMap = () => { const el = $("fullmap"); if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
@@ -939,7 +955,7 @@ function bindPointer() {
         canvas.title = n ? `${titleFor(n)} · ${KIND_ONE[n.kind] || n.kind}` : "";
       } else {
         const h = fieldHit(sx, sy);
-        canvas.title = !h ? "" : h.field ? h.field : (h.pair.total ? `${h.pair.a} and ${h.pair.b}: ${h.pair.total} relations, ${h.pair.causal} causes` : `${h.pair.a} and ${h.pair.b}: nothing yet`);
+        canvas.title = !h ? "" : h.field ? fname(h.field) : (h.pair.total ? `${fname(h.pair.a)} and ${fname(h.pair.b)}: ${h.pair.total} relations, ${h.pair.causal} causes` : `${fname(h.pair.a)} and ${fname(h.pair.b)}: nothing yet`);
       }
       return;
     }
