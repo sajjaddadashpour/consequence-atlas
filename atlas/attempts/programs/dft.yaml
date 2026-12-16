@@ -1,0 +1,31 @@
+id: a.prog.dft
+kind: program
+title: "Double field theory"
+statement: "String theory's T-duality made manifest by doubling the coordinates of spacetime, one set for momentum and one for winding, with a constraint that removes the extra ones; extended to exceptional field theory for M-theory."
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-program
+  by: "Hull & Zwiebach 2009"
+  ref: "arxiv:0904.4664"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.quantum-gravity-uv-question
+- x.attempt.string-theory
+- x.attempt.dft
+explains:
+- target: dimensions
+  how: "Doubles the coordinates of spacetime and then removes half by a constraint."
+  basis: in-record
+sources:
+- reg.dft
+changes_if: "No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Hull & Zwiebach 2009 (arxiv:0904.4664)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.string-theory"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). It is the field theory of string T-duality."

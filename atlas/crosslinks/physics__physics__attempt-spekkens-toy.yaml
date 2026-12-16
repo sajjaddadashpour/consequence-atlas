@@ -1,0 +1,51 @@
+id: x.attempt.spekkens-toy
+a:
+  field: physics
+  pattern: "Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?"
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: "Rival: Epistemic view of quantum states (Spekkens toy theory). A quantum state is a state of knowledge about an underlying reality; a toy theory with a limit on what can be known reproduces many quantum effects (no-cloning, teleportation, interference)."
+  refs:
+  - a.prog.spekkens-toy
+connection: "Rival answer to x.attempt.quantum-measurement-question. A quantum state is a state of knowledge about an underlying reality; a toy theory with a limit on what can be known reproduces many quantum effects (no-cloning, teleportation, interference). Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.quantum-measurement-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.spekkens-toy holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
+sources:
+- reg.spekkens-toy
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: exclusive
+rival_set: q.physics.quantum-measurement
+rival_role: rival
+rivals:
+- x.attempt.quantum-measurement-question
+- x.attempt.copenhagen
+- x.attempt.many-worlds
+- x.attempt.bohmian
+- x.attempt.objective-collapse
+- x.attempt.qbism
+- x.attempt.relational-qm
+- x.attempt.nelson-stochastic
+- x.attempt.ensemble
+- x.attempt.consciousness-collapse
+- x.attempt.retrocausality
+- x.attempt.trace-dynamics
+- x.attempt.many-interacting-worlds
+- x.attempt.sed
+- x.attempt.montevideo
+- x.attempt.thermal-interpretation
+- x.attempt.spekkens-toy
+- x.attempt.quantum-measurement-other
+plain:
+  summary: "The epistemic view says a quantum state is knowledge about reality, not reality itself."
+  says: "Spekkens builds a toy theory where there is a limit on what can be known, and many quantum effects appear, such as no-cloning and teleportation."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, Spekkens' paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: the toy theory reproduces many quantum effects but not all, and later theorems limit how far this view can go."
+  would_change_mind: "Most readings of quantum theory predict the same results; it would gain or lose ground through tests where it differs from standard quantum theory, if any can be found, or through how well it handles open puzzles."
+  why_matters: "It shows how much of quantum strangeness can come from limited knowledge alone."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

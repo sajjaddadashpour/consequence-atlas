@@ -1,0 +1,31 @@
+id: a.prog.everpresent-lambda
+kind: program
+title: "Everpresent Lambda (causal sets)"
+statement: "In causal set theory the cosmological constant fluctuates around zero with a size set by the number of spacetime elements, so at every epoch it is about as large as the matter density."
+field: physics
+area: dark-energy
+origin:
+  type: outside-program
+  by: "Ahmed et al. 2002"
+  ref: "arxiv:astro-ph/0209274"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.physics.dark-energy-question
+- x.physics.de-rival-evolving-w
+- x.attempt.everpresent-lambda
+explains:
+- target: cosmological-constant
+  how: "Makes the constant a fluctuating quantity whose size tracks the matter density at every epoch."
+  basis: in-record
+sources:
+- reg.everpresent-lambda
+changes_if: "The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Ahmed et al. 2002 (arxiv:astro-ph/0209274)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.causal-sets"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). Ahmed, Dodelson, Greene and Sorkin derive it from causal set theory."

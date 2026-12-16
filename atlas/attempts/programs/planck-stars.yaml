@@ -1,0 +1,26 @@
+id: a.prog.planck-stars
+kind: program
+title: "Planck stars (Rovelli–Vidotto)"
+statement: "Collapsing matter in a black hole stops at Planck density and bounces, by loop quantum gravity effects; seen from outside, the black hole later turns into a white hole and releases what fell in."
+field: physics
+area: black-holes
+origin:
+  type: outside-program
+  by: "Rovelli & Vidotto 2014"
+  ref: "arxiv:1401.6562"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.bh-information-question
+- x.attempt.planck-stars
+sources:
+- reg.planck-stars
+changes_if: "Gravitational-wave echoes or ringdown departures from general relativity, and any calculation that settles whether information escapes in Hawking radiation."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Rovelli & Vidotto 2014 (arxiv:1401.6562)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.lqc-bounce"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). The bounce at Planck density is the loop-cosmology bounce applied to a collapsing star."

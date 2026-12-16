@@ -1,0 +1,31 @@
+id: a.prog.coupled-quintessence
+kind: program
+title: "Coupled quintessence (interacting dark energy)"
+statement: "Dark energy is a scalar field that exchanges energy with dark matter, so the two dark components do not evolve independently."
+field: physics
+area: dark-energy
+origin:
+  type: outside-program
+  by: "Amendola 1999"
+  ref: "arxiv:astro-ph/9908023"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.physics.dark-energy-question
+- x.attempt.quintessence
+- x.attempt.coupled-quintessence
+explains:
+- target: cosmological-constant
+  how: "Replaces the constant with a field that also trades energy with dark matter."
+  basis: in-record
+sources:
+- reg.coupled-quintessence
+changes_if: "The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Amendola 1999 (arxiv:astro-ph/9908023)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.quintessence"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). Quintessence with a coupling to dark matter."

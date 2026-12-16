@@ -1,6 +1,6 @@
 # Phase 2 master register of outside attempts (2026-12-01)
 
-Rows: **285**, in **21** rival groups. CSV twin: register.csv (same rows, sorted by citation count; Semantic Scholar counts, fetched 2026-12-01).
+Rows: **310**, in **21** rival groups. CSV twin: register.csv (same rows, sorted by citation count; Semantic Scholar counts, fetched 2026-12-01).
 
 ## Coverage
 
@@ -10,6 +10,8 @@ Rows: **285**, in **21** rival groups. CSV twin: register.csv (same rows, sorted
 - Caveat: 100% is coverage of *this register*, not of all physics. The register is built from the surveys below; INTAKE.md is the process for anything still missing.
 
 - Intake 2026-12-15: rows added from a systematic sweep (classical UFT history, TOE and quantum-gravity lists) by tools/intake_programs.py, appended at the end of the table (no citation counts).
+
+- Intake 2026-12-16: rows added from a systematic sweep (classical UFT history, TOE and quantum-gravity lists) by tools/intake_programs.py, appended at the end of the table (no citation counts).
 
 ## Surveys used (each row has one checked source; titles confirmed via arXiv API / Crossref / page fetch on 2026-12-01)
 
@@ -52,15 +54,15 @@ relation=combinable means the deciding test measures how much each member contri
 
 | verdict | n |
 |---|---|
-| OPEN | 183 |
+| OPEN | 206 |
 | KILLED | 51 |
-| NOT-TESTABLE-YET | 39 |
+| NOT-TESTABLE-YET | 41 |
 | SURVIVED | 8 |
 | REDUCES-TO-KNOWN | 4 |
 
 | label | n |
 |---|---|
-| CONJECTURE | 240 |
+| CONJECTURE | 265 |
 | MAINSTREAM-HYPOTHESIS | 29 |
 | ESTABLISHED | 15 |
 | ANALOGY-ONLY | 1 |
@@ -358,3 +360,28 @@ name,field,one_line,status_label,checked_source,in_atlas,card_id,rivals_relation
 | Multifractional spacetimes (Calcagni) | physics/quantum-gravity | The dimension of spacetime changes with scale through a measure that is fractal at short distances, a field-theory form of the 'dimensional flow' seen in several quantum-gravity approaches. | CONJECTURE | OPEN | arxiv:0912.3142 |  | NO | a.prog.multifractional |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.multifractional) |
 | Quantum causal histories (Markopoulou) | physics/quantum-gravity | Causal sets with a Hilbert space on each event and quantum maps along the causal links, giving locally causal quantum evolution of a discrete spacetime. | CONJECTURE | OPEN | arxiv:hep-th/9904009 |  | NO | a.prog.quantum-causal-histories |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.quantum-causal-histories) |
 | Holographic space-time (Banks–Fischler) | physics/quantum-gravity | Each observer's causal diamond carries a finite-dimensional Hilbert space set by its holographic area bound; spacetime and cosmology are built from the consistency of overlapping diamonds. | CONJECTURE | OPEN | arxiv:hep-th/0102077 |  | NO | a.prog.holographic-spacetime |  | rival | combinable (q.physics.quantum-gravity-uv; member x.attempt.holographic-spacetime) |
+| Autodidactic universe | physics/unification | The laws of physics are not fixed but are learned: the universe updates its own laws by a process like machine learning, mapped onto matrix models of gauge fields and gravity. | CONJECTURE | NOT-TESTABLE-YET | arxiv:2104.03902 |  | NO | a.prog.autodidactic |  | rival | exclusive (q.physics.unified-theory; member x.attempt.autodidactic) |
+| E11 symmetry of M-theory (West) | physics/quantum-gravity | M-theory is governed by the very large Kac-Moody symmetry E11, from which eleven-dimensional supergravity and the other maximal supergravities follow as non-linear realisations. | CONJECTURE | OPEN | arxiv:hep-th/0104081 |  | NO | a.prog.e11 |  | related | related to x.attempt.string-theory |
+| Double field theory | physics/quantum-gravity | String theory's T-duality made manifest by doubling the coordinates of spacetime, one set for momentum and one for winding, with a constraint that removes the extra ones; extended to exceptional field theory for M-theory. | CONJECTURE | OPEN | arxiv:0904.4664 |  | NO | a.prog.dft |  | related | related to x.attempt.string-theory |
+| Two-time physics (Bars) | physics/unification | The world is a shadow of a deeper theory with two time dimensions and four space dimensions; a gauge symmetry in phase space removes the extra dimensions and links many apparently different one-time systems. | CONJECTURE | OPEN | arxiv:hep-th/0008164 |  | NO | a.prog.two-time |  | rival | exclusive (q.physics.unified-theory; member x.attempt.two-time) |
+| Spinor gravity (Wetterich) | physics/quantum-gravity | Spacetime's metric is not fundamental but a composite of fermion (spinor) fields; gravity emerges from a theory of spinors alone. | CONJECTURE | OPEN | arxiv:hep-th/0307145 |  | NO | a.prog.spinor-gravity |  | rival | combinable (q.physics.gravity-emergence; member x.attempt.spinor-gravity) |
+| Gauge-Higgs unification | physics/bsm | The Higgs field is the extra-dimensional part of a gauge field, so its mass is protected by gauge symmetry and generated by the Hosotani mechanism of Wilson lines around compact dimensions. | CONJECTURE | OPEN | doi:10.1016/0370-2693(83)90170-3 |  | NO | a.prog.gauge-higgs |  | rival | combinable (q.physics.hierarchy; member x.attempt.gauge-higgs) |
+| Multiple point principle (Froggatt–Nielsen) | physics/bsm | Nature chooses couplings so that the Higgs potential has two degenerate vacua; with no new physics up to the Planck scale this fixes the top and Higgs masses. | CONJECTURE | OPEN | arxiv:hep-ph/9511371 |  | NO | a.prog.mpp |  | rival | combinable (q.physics.fine-tuning; member x.attempt.mpp) |
+| Classical scale invariance (conformal Standard Model) | physics/bsm | The Standard Model plus a few fields has no mass terms at all; the weak scale appears by quantum effects (dimensional transmutation), which removes the hierarchy problem's quadratic sensitivity. | CONJECTURE | OPEN | arxiv:hep-th/0612165 |  | NO | a.prog.classical-scale-invariance |  | rival | combinable (q.physics.hierarchy; member x.attempt.classical-scale-invariance) |
+| Clockwork mechanism | physics/bsm | A chain of fields with nearest-neighbour couplings produces exponentially small couplings, and so large scale hierarchies, from parameters of order one. | CONJECTURE | OPEN | arxiv:1610.07962 |  | NO | a.prog.clockwork |  | rival | combinable (q.physics.hierarchy; member x.attempt.clockwork) |
+| Nnaturalness | physics/bsm | Many copies of the Standard Model exist with different Higgs mass terms; a reheaton field mostly heats the sector with the lightest Higgs, which is ours. | CONJECTURE | OPEN | arxiv:1607.06821 |  | NO | a.prog.nnaturalness |  | rival | combinable (q.physics.hierarchy; member x.attempt.nnaturalness) |
+| Mirror matter dark matter | physics/dark-matter | Every Standard Model particle has a mirror partner with opposite handedness; mirror atoms, interacting with us mainly through gravity and kinetic mixing, are the dark matter. | CONJECTURE | OPEN | arxiv:astro-ph/0407623 |  | NO | a.prog.mirror-dm |  | rival | combinable (q.physics.dark-matter-composition; member x.attempt.mirror-dm) |
+| Strongly interacting massive particles (SIMP) | physics/dark-matter | Dark matter freezes out through three-to-two self-annihilations inside a strongly coupled hidden sector, which points to masses well below the weak scale and strong self-interactions. | CONJECTURE | OPEN | arxiv:1402.5143 |  | NO | a.prog.simp |  | rival | combinable (q.physics.dark-matter-composition; member x.attempt.simp) |
+| Timescape cosmology (Wiltshire) | physics/dark-energy | Clocks in dense galaxies and in empty voids tick at different rates; averaging over this lumpiness makes the expansion only appear to accelerate, with no dark energy. | CONJECTURE | OPEN | arxiv:gr-qc/0702082 |  | NO | a.prog.timescape |  | related | related to x.attempt.backreaction |
+| Coupled quintessence (interacting dark energy) | physics/dark-energy | Dark energy is a scalar field that exchanges energy with dark matter, so the two dark components do not evolve independently. | CONJECTURE | OPEN | arxiv:astro-ph/9908023 |  | NO | a.prog.coupled-quintessence |  | related | related to x.attempt.quintessence |
+| Everpresent Lambda (causal sets) | physics/dark-energy | In causal set theory the cosmological constant fluctuates around zero with a size set by the number of spacetime elements, so at every epoch it is about as large as the matter density. | CONJECTURE | OPEN | arxiv:astro-ph/0209274 |  | NO | a.prog.everpresent-lambda |  | related | related to x.physics.de-rival-evolving-w |
+| Running vacuum model | physics/dark-energy | The vacuum energy density is not constant but runs slowly with the expansion rate, as quantum corrections in curved spacetime suggest. | CONJECTURE | OPEN | arxiv:1306.1527 |  | NO | a.prog.running-vacuum |  | related | related to x.physics.de-rival-evolving-w |
+| Warm inflation | physics/cosmology | The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed. | CONJECTURE | OPEN | arxiv:astro-ph/9509049 |  | NO | a.prog.warm-inflation |  | rival | exclusive (q.physics.initial-conditions; member x.attempt.warm-inflation) |
+| Axion monodromy inflation | physics/cosmology | In string theory an axion's potential unwinds over many turns, giving large-field inflation with a controlled potential and a sizeable primordial gravitational-wave signal. | CONJECTURE | OPEN | arxiv:0803.3085 |  | NO | a.prog.axion-monodromy |  | rival | exclusive (q.physics.initial-conditions; member x.attempt.axion-monodromy) |
+| Planck stars (Rovelli–Vidotto) | physics/black-holes | Collapsing matter in a black hole stops at Planck density and bounces, by loop quantum gravity effects; seen from outside, the black hole later turns into a white hole and releases what fell in. | CONJECTURE | OPEN | arxiv:1401.6562 |  | NO | a.prog.planck-stars |  | rival | combinable (q.physics.bh-information; member x.attempt.planck-stars) |
+| Black-hole final-state proposal (Horowitz–Maldacena) | physics/black-holes | A boundary condition at the black-hole singularity acts like a quantum teleportation step, so information that falls in is carried out in the Hawking radiation without breaking unitarity outside. | CONJECTURE | OPEN | arxiv:hep-th/0310281 |  | NO | a.prog.bh-final-state |  | rival | combinable (q.physics.bh-information; member x.attempt.bh-final-state) |
+| Nonviolent nonlocality (Giddings) | physics/black-holes | Information leaves a black hole through gentle nonlocal couplings that reach beyond the horizon, without a firewall or large deviations from the classical geometry. | CONJECTURE | OPEN | arxiv:1211.7070 |  | NO | a.prog.nonviolent-nonlocality |  | rival | combinable (q.physics.bh-information; member x.attempt.nonviolent-nonlocality) |
+| Spontaneous inflation and two-headed time (Carroll–Chen) | physics/cosmology | Baby universes nucleate from a high-entropy de Sitter background in both time directions, so the arrow of time needs no special low-entropy start; it points away from the nucleation in each direction. | CONJECTURE | NOT-TESTABLE-YET | arxiv:hep-th/0410270 |  | NO | a.prog.carroll-chen |  | rival | exclusive (q.physics.initial-conditions; member x.attempt.carroll-chen) |
+| Montevideo interpretation | physics/quantum-foundations | Measurements need real physical clocks and rulers; their limited accuracy, set by gravity, makes interference between macroscopic alternatives undetectable in principle, giving definite outcomes. | CONJECTURE | OPEN | arxiv:0905.4402 |  | NO | a.prog.montevideo |  | rival | exclusive (q.physics.quantum-measurement; member x.attempt.montevideo) |
+| Thermal interpretation (Neumaier) | physics/quantum-foundations | Quantum expectation values are the real properties of a system, as in thermodynamics; measurement results are uncertain readings of these values, and Born's rule holds only in idealised cases. | CONJECTURE | OPEN | arxiv:1902.10778 |  | NO | a.prog.thermal-interpretation |  | rival | exclusive (q.physics.quantum-measurement; member x.attempt.thermal-interpretation) |
+| Epistemic view of quantum states (Spekkens toy theory) | physics/quantum-foundations | A quantum state is a state of knowledge about an underlying reality; a toy theory with a limit on what can be known reproduces many quantum effects (no-cloning, teleportation, interference). | CONJECTURE | OPEN | arxiv:quant-ph/0401052 |  | NO | a.prog.spekkens-toy |  | rival | exclusive (q.physics.quantum-measurement; member x.attempt.spekkens-toy) |

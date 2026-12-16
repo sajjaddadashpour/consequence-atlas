@@ -54,6 +54,7 @@ button.dial:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px;
 .dot { all: unset; display: inline-block; width: 18px; height: 18px; border-radius: 50%; cursor: pointer; box-sizing: border-box; border: 2px solid transparent; }
 .dot.SURVIVED { background: var(--green); } .dot.REDUCES-TO-KNOWN { background: var(--amber); }
 .dot.OPEN { background: var(--bg); border-color: var(--blue); } .dot.NOT-TESTABLE-YET { background: var(--grey); } .dot.KILLED { background: var(--killed); }
+.dot.nr { border-radius: 3px; } /* not a rival answer: a clue, limit, offshoot or survey */
 button.dot:focus-visible, button.dot.on { outline: 3px solid var(--red); outline-offset: 2px; }
 .dots.filt button.dot:not(.show) { opacity: .12; }
 .keys { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin-top: 1rem; }

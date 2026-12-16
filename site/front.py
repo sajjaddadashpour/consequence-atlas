@@ -1,4 +1,4 @@
-"""The front page: one chain drawn as a metro line, the dials under it, and every rival theory as a dot.
+"""The front page: one chain drawn as a metro line, the dials under it, and every attempt in the atlas as a dot.
 
 Everything here is read from the repository at build time (stages, links, dials, attempts, the
 attempts register and the bench report). Nothing is a stored claim: the page only redraws what
@@ -108,9 +108,70 @@ def load_attempts(root: Path, crosslinks: list[dict]) -> dict[str, dict]:
             "wb": plain.get("written_by") or "",
             "plain": bool(plain),
             "explains": [e.get("target") for e in doc.get("explains") or [] if isinstance(e, dict) and e.get("target")],
+            "lineage": [e for e in doc.get("lineage") or [] if isinstance(e, dict)],
+            "related": [r for r in doc.get("related") or [] if isinstance(r, str)],
             "url": GITHUB_BLOB + path.relative_to(root).as_posix(),
         }
     return out
+
+
+# What a dot is, from the register's role column. A program not in the register yet counts as "other".
+ROLE_WORD = {
+    "rival": "A rival answer",
+    "evidence/constraint": "A clue or limit that tests the rival answers",
+    "related": "A version or offshoot of another attempt",
+    "survey": "A survey of many attempts",
+    "other": "Not sorted into a group yet",
+}
+LINEAGE_WORD = {"descends-from": "Grew out of", "reduces-to": "Reduces to", "shares-prediction": "Shares a prediction with"}
+
+
+def attempt_links(root: Path, attempts: dict[str, dict], crosslinks: list[dict]) -> None:
+    """Fill each attempt's ties to the rest of the atlas: the open questions it answers or tests (through its rival set),
+    and the other attempts it grew out of, led to, reduces to or shares a prediction with. Edits the dicts in place."""
+    y = _yaml()
+    questions = {}
+    qdir = root / "atlas" / "questions"
+    if qdir.exists():
+        for path in qdir.glob("*.yaml"):
+            doc = y.load(path.read_text(encoding="utf-8")) or {}
+            if doc.get("id"):
+                questions[doc["id"]] = str(doc.get("statement") or "").strip()
+    cx = {c["id"]: c for c in crosslinks}
+    for a in attempts.values():
+        qs = []
+        for ref in a["related"]:
+            q = (cx.get(ref) or {}).get("rival_set")
+            if q and questions.get(q) and questions[q] not in qs:
+                qs.append(questions[q])
+        a["qs"] = qs
+        a["tie"] = []
+        a["cx"] = []
+        for ref in a["related"]:
+            card = cx.get(ref)
+            if card and not ref.startswith("x.attempt.") and not card.get("rival_set"):
+                summ = str((card.get("plain") or {}).get("summary") or "").strip()
+                if summ:
+                    a["cx"].append(summ)
+    for a in attempts.values():
+        for e in a["lineage"]:
+            kind, to = e.get("type"), e.get("to")
+            if kind == "killed-by":
+                if e.get("experiment"):
+                    a["tie"].append("Ruled out by: " + str(e["experiment"]))
+                continue
+            if kind not in LINEAGE_WORD or to not in attempts:
+                continue
+            guess = " (guess)" if str(e.get("basis") or "").strip() == "guess" else ""
+            a["tie"].append(f'{LINEAGE_WORD[kind]}{guess}: {attempts[to]["n"]}')
+            if kind == "descends-from":
+                attempts[to]["tie"].append(f'Led to{guess}: {a["n"]}')
+            elif kind == "shares-prediction":
+                attempts[to]["tie"].append(f'Shares a prediction with{guess}: {a["n"]}')
+            elif kind == "reduces-to":
+                attempts[to]["tie"].append(f'Comes out of{guess}: {a["n"]}')
+    for a in attempts.values():
+        a["tie"] = list(dict.fromkeys(a["tie"]))
 
 
 def bench_numbers(root: Path) -> tuple[int, int] | None:
@@ -133,6 +194,7 @@ def build_front(root: Path, index: dict) -> dict:
     dials = index["dials"]
     links = index["links"]
     attempts = load_attempts(root, index.get("crosslinks") or [])
+    attempt_links(root, attempts, index.get("crosslinks") or [])
 
     names: dict[str, str] = {s["id"]: s["name"] for s in stages}
     names.update({d["id"]: DSHORT.get(d["id"], d["name"]) for d in dials})
@@ -212,9 +274,10 @@ def build_front(root: Path, index: dict) -> dict:
     edges.append((ids[-1], "beyond", "end"))
     svg = _metro_html(["math", *ids, "beyond"], edges, data, touch) + _key_html() + _dials_html(dials, data)
 
-    rivals = sorted((a for a in attempts.values() if a["role"] == "rival"),
-                    key=lambda a: ([k for k, _ in VERDICTS].index(a["v"]), a["n"].lower()))
-    vcount = Counter(a["v"] for a in rivals)
+    # Every attempt is a dot: rival answers, the clues and limits that test them, offshoots and surveys alike.
+    every = sorted(attempts.values(), key=lambda a: ([k for k, _ in VERDICTS].index(a["v"]), a["n"].lower()))
+    rivals = [a for a in every if a["role"] == "rival"]
+    vcount = Counter(a["v"] for a in every)
 
     chain = [data[s["id"]] for s in stages[1:]]
     n_steps = len(chain)
@@ -245,10 +308,11 @@ def build_front(root: Path, index: dict) -> dict:
         weak_bits.append(f"{len(disputed)} disputed")
     if guesses:
         weak_bits.append(f"{len(guesses)} guess" + ("" if len(guesses) == 1 else "es"))
+    rcount = Counter(a["v"] for a in rivals)
     figs = [
         {"big": f"{n_solid} of {n_steps}", "what": "steps worked out", "more": ", ".join(weak_bits)},
-        {"big": str(len(rivals)), "what": "rival theories",
-         "more": f"{vcount.get('KILLED', 0)} ruled out, {vcount.get('SURVIVED', 0)} survive every test"},
+        {"big": str(len(every)), "what": "theories and attempts",
+         "more": f"{len(rivals)} rival answers: {rcount.get('KILLED', 0)} ruled out, {rcount.get('SURVIVED', 0)} survive every test"},
     ]
     bench = bench_numbers(root)
     if bench:
@@ -261,10 +325,12 @@ def build_front(root: Path, index: dict) -> dict:
         "head": head,
         "figs": figs,
         "svg": svg,
-        "rivals": [{"id": a["id"], "n": a["n"], "v": a["v"]} for a in rivals],
+        "dots": [{"id": a["id"], "n": a["n"], "v": a["v"], "rival": a["role"] == "rival"} for a in every],
+        "n_rivals": len(rivals),
         "vcount": {k: vcount.get(k, 0) for k, _ in VERDICTS},
         "stations": data,
-        "cards": {k: {kk: vv for kk, vv in v.items() if kk not in ("explains", "role")} | {"ex": [names.get(t, t) for t in v["explains"] if t in names]}
+        "cards": {k: {kk: vv for kk, vv in v.items() if kk not in ("explains", "role", "lineage", "related")}
+                  | {"ex": [names.get(t, t) for t in v["explains"] if t in names], "role": ROLE_WORD.get(v["role"] or "other", ROLE_WORD["other"])}
                   for k, v in attempts.items()},
     }
 
@@ -494,8 +560,8 @@ def render_front_parts(front: dict, repo_url: str) -> dict[str, str]:
         else:
             figs.append(f'<div class="fig">{inner}</div>')
     dots = "".join(
-        f'<button class="dot {r["v"]}" data-id="{_attr(r["id"])}" aria-label="{_attr(r["n"])}: {_attr(VERDICT_WORD[r["v"]])}" title="{_attr(r["n"])}"></button>'
-        for r in front["rivals"]
+        f'<button class="dot {r["v"]}{"" if r["rival"] else " nr"}" data-id="{_attr(r["id"])}" aria-label="{_attr(r["n"])}: {_attr(VERDICT_WORD[r["v"]])}" title="{_attr(r["n"])}"></button>'
+        for r in front["dots"]
     )
     keys = "".join(
         f'<button class="k" data-v="{k}"><i class="dot {k}"></i><b>{front["vcount"][k]}</b> {html.escape(word)}</button>'
@@ -507,7 +573,8 @@ def render_front_parts(front: dict, repo_url: str) -> dict[str, str]:
         "{{FRONT_METRO}}": front["svg"],
         "{{FRONT_DOTS}}": dots,
         "{{FRONT_KEYS}}": keys,
-        "{{N_RIVALS}}": str(len(front["rivals"])),
+        "{{N_ATTEMPTS}}": str(len(front["dots"])),
+        "{{N_RIVALS}}": str(front["n_rivals"]),
     }
 
 

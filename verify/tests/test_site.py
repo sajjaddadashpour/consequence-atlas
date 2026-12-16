@@ -215,8 +215,9 @@ def test_registry_counts_track_repository_files(tmp_path: Path):
 
 
 def test_front_page_metro_dots_and_check_panel(tmp_path: Path):
-    """The front page redraws the records: one dot per rival in the register, every stage and dial on the metro,
-    every station's links taken from atlas/links, and a tappable zero that tells outside experts how to check."""
+    """The front page redraws the records: one dot per attempt program (rivals round, the rest square), every stage
+    and dial on the metro, every station's links taken from atlas/links, and a tappable zero that tells outside
+    experts how to check."""
     import csv
 
     out = tmp_path / "site"
@@ -226,9 +227,15 @@ def test_front_page_metro_dots_and_check_panel(tmp_path: Path):
     index = json.loads((out / "data" / "index.json").read_text(encoding="utf-8"))
     with (REPO / "atlas" / "attempts" / "register.csv").open(encoding="utf-8") as fh:
         rivals = [row["card_id"] for row in csv.DictReader(fh) if row["role"] == "rival"]
-    assert html.count('class="dot ') == len(rivals) + 5  # one per rival, plus five in the key
+    programs = sorted(p.stem for p in (REPO / "atlas" / "attempts" / "programs").glob("*.yaml"))
+    assert html.count('class="dot ') == len(programs) + 5  # one per attempt, plus five in the key
     for cid in rivals:
         assert f'data-id="{cid}"' in html and cid in front["cards"]
+        assert f'class="dot {front["cards"][cid]["v"]}" data-id="{cid}"' in html  # rivals are the round dots
+    assert html.count(" nr\" data-id=") == len(programs) - len(rivals)
+    # Every attempt is tied in somewhere: a question it answers, a chain step, another attempt, or a linked claim.
+    loose = [k for k, c in front["cards"].items() if not (c["qs"] or c["ex"] or c["tie"] or c["cx"])]
+    assert not loose, loose
     for stage in index["stages"]:
         assert f'data-id="{stage["id"]}"' in html
         assert len(front["stations"][stage["id"]]["links"]) == sum(1 for l in index["links"] if l["to"] == stage["id"])

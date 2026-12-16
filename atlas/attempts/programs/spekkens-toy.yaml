@@ -1,0 +1,27 @@
+id: a.prog.spekkens-toy
+kind: program
+title: "Epistemic view of quantum states (Spekkens toy theory)"
+statement: "A quantum state is a state of knowledge about an underlying reality; a toy theory with a limit on what can be known reproduces many quantum effects (no-cloning, teleportation, interference)."
+field: physics
+area: quantum-foundations
+origin:
+  type: outside-program
+  by: "Spekkens 2004"
+  ref: "arxiv:quant-ph/0401052"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.quantum-measurement-question
+- x.attempt.spekkens-toy
+sources:
+- reg.spekkens-toy
+changes_if: "Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Spekkens 2004 (arxiv:quant-ph/0401052). The toy theory itself is local and non-contextual, so it does not reproduce Bell violations; the card is about the epistemic view it argues for, which the PBR theorem constrains."
+lineage:
+- type: "shares-prediction"
+  to: "a.prog.qbism"
+  basis: "guess"
+  prediction: "The quantum state describes knowledge or belief, not the world itself"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). Both read the state epistemically; Spekkens assumes an underlying reality and QBism does not."
