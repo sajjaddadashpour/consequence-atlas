@@ -327,10 +327,13 @@ def _lanes(rows: list[str], edges: list[tuple[str, str, str]]) -> dict[str, int]
 
     for b in rows:
         prefs = [lane[a] for a, k in sorted(parents.get(b, []), key=lambda p: p[1] == "need") if a in lane]
-        lanes = [0] if b in main else [c for c in dict.fromkeys(prefs + list(range(len(rows)))) if c > 0]
-        lb = next((c for c in lanes if free(c, b)), None)
-        if lb is None:
-            lb = next(c for c in range(1, len(rows) + 1) if free(c, b))
+        if b in main:
+            lb = 0  # a link that cannot run straight beside the main line is given its own lane in _route
+        else:
+            lanes = [c for c in dict.fromkeys(prefs + list(range(len(rows)))) if c > 0]
+            lb = next((c for c in lanes if free(c, b)), None)
+            if lb is None:
+                lb = next(c for c in range(1, len(rows) + 1) if free(c, b))
         lane[b] = lb
         for a, _ in parents.get(b, []):
             if a in lane:
@@ -361,11 +364,12 @@ def _clear(rows: list[str], lane: dict[str, int], drawn: list[tuple[str, str, st
 
 
 def _route(rows: list[str], lane: dict[str, int], edges: list[tuple[str, str, str]]) -> dict[tuple[str, str], int | None]:
-    """Lines for links keep their lanes. A "needed first" line that would cross a station takes a spare lane
-    to the right instead (the value is that lane). At most one extra lane is used, shortest lines first; a
-    dependency that still has no room is left off the drawing and named in its station's panel instead."""
+    """A line that would run through a station it does not stop at takes a spare lane to the right instead (the
+    value is that lane; None means it runs on its own lanes). Shortest lines go first. A recorded link is always
+    drawn. A "needed first" line gets at most one extra lane; if it still has no room it is left off the drawing
+    and named in its station's panel instead."""
     row = {s: i for i, s in enumerate(rows)}
-    drawn = [e for e in edges if e[2] != "need"]
+    drawn: list[tuple[str, str, str]] = []
 
     def vert(x: str, y: str) -> tuple[int, int, int]:
         lx, ly = lane[x], lane[y]
@@ -375,27 +379,29 @@ def _route(rows: list[str], lane: dict[str, int], edges: list[tuple[str, str, st
             return lx, row[x], row[y] - 1
         return lx, row[x], row[y]
 
-    busy: list[tuple[int, int, int]] = [vert(a, b) for a, b, _ in drawn]
+    busy: list[tuple[int, int, int]] = []
     out: dict[tuple[str, str], int | None] = {}
     cap = max(lane.values()) + 1
     for a, b, kind in sorted(edges, key=lambda e: (e[2] == "need", row[e[1]] - row[e[0]])):
-        if kind != "need":
-            out[(a, b)] = None
-            continue
         if _clear(rows, lane, drawn, a, b):
             out[(a, b)] = None
             drawn.append((a, b, kind))
             busy.append(vert(a, b))
             continue
         y0, y1 = row[a] + 1, row[b] - 1
-        for ln in range(max(lane[a], lane[b]) + 1, cap + 1):
+        for ln in range(max(lane[a], lane[b]) + 1, cap + (1 if kind == "need" else 3)):
             if any(lane[s] == ln and y0 <= row[s] <= y1 for s in rows):
                 continue
             if any(l2 == ln and min(y1, t1) - max(y0, t0) >= 0 for l2, t0, t1 in busy):
                 continue
             out[(a, b)] = ln
             busy.append((ln, y0, y1))
+            drawn.append((a, b, kind))
             break
+        else:
+            if kind != "need":
+                out[(a, b)] = None  # a recorded link is always drawn, even if it has to run beside another line
+                drawn.append((a, b, kind))
     return out
 
 
