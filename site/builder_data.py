@@ -36,10 +36,10 @@ ENGINE_DIALS = (
 ERAS = (
     ("laws", "s00.rules", "First moments and laws",
      "The rules are chosen. Laws, the arrow of time, signals and gravity come first."),
-    ("atoms", "s04.stable-atoms", "Atoms and nuclei",
-     "Electrons settle into atoms. Nuclei hold together."),
+    ("atoms", "s03q.quarks", "Quarks, nuclei and atoms",
+     "Quarks lock into protons and neutrons. Nuclei hold together, the first hydrogen and helium form, then electrons settle into atoms."),
     ("stars", "s07g.galaxies", "First structures and stars",
-     "Matter clumps into halos. Stars light up and forge carbon and oxygen."),
+     "Matter clumps into halos. Stars light up and forge carbon, oxygen and the heavier elements."),
     ("life", "s06.chemistry", "Planets, chemistry, life and minds",
      "Chemistry, planets, memory, then life and minds."),
 )

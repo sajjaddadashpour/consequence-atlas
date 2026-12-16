@@ -84,17 +84,22 @@ export const STAGES = [
   { id: "s01a.arrow", name: "A low-entropy start (arrow of time)", order: 2, requires: ["s01.predictable-laws"] },
   { id: "s02.sharp-signals", name: "Sharp signals (light, sound)", order: 3, requires: ["s01.predictable-laws"] },
   { id: "s03.orbits-atoms-gravity", name: "Gravity and stable orbits (3 space dimensions)", order: 4, requires: ["s01.predictable-laws"] },
-  { id: "s04.stable-atoms", name: "Non-relativistic, stable atoms", order: 5, requires: ["s03.orbits-atoms-gravity"] },
-  { id: "s05.hydrogen-table", name: "Hydrogen, carbon and oxygen nuclei can hold together", order: 6, requires: ["s04.stable-atoms"] },
-  { id: "s07g.galaxies", name: "Dark-matter clumps (first halos)", order: 7, requires: ["s03.orbits-atoms-gravity"] },
-  { id: "s07.stars", name: "Stars", order: 8, requires: ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"] },
-  { id: "s08.fusion-hoyle", name: "Fusion chain and carbon/oxygen (Hoyle)", order: 9, requires: ["s07.stars"] },
-  { id: "s06.chemistry", name: "Chemistry with water and carbon", order: 10, requires: ["s05.hydrogen-table", "s08.fusion-hoyle"] },
-  { id: "s09.planets", name: "Planets in stable orbits", order: 11, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
-  { id: "s10.records", name: "Records and memory", order: 12, requires: ["s01a.arrow", "s04.stable-atoms"] },
-  { id: "s11.life", name: "Life", order: 13, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
-  { id: "s12.minds", name: "Minds", order: 14, requires: ["s11.life"] },
-  { id: "s13.carers", name: "Beings who can care", order: 15, requires: ["s12.minds"] },
+  { id: "s03q.quarks", name: "Quarks and gluons (six flavours, three colours)", order: 5, requires: ["s01.predictable-laws"] },
+  { id: "s03n.nucleons", name: "Quarks locked into protons and neutrons", order: 6, requires: ["s03q.quarks"] },
+  { id: "s04.stable-atoms", name: "Non-relativistic, stable atoms", order: 7, requires: ["s03.orbits-atoms-gravity"] },
+  { id: "s05.hydrogen-table", name: "Hydrogen, carbon and oxygen nuclei can hold together", order: 8, requires: ["s03n.nucleons", "s04.stable-atoms"] },
+  { id: "s05a.first-elements", name: "Hydrogen and helium made in the first minutes", order: 9, requires: ["s05.hydrogen-table"] },
+  { id: "s05b.atoms-table", name: "Neutral atoms and the periodic table", order: 10, requires: ["s04.stable-atoms", "s05a.first-elements"] },
+  { id: "s07g.galaxies", name: "Dark-matter clumps (first halos)", order: 11, requires: ["s03.orbits-atoms-gravity"] },
+  { id: "s07.stars", name: "Stars", order: 12, requires: ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"] },
+  { id: "s08.fusion-hoyle", name: "Fusion chain and carbon/oxygen (Hoyle)", order: 13, requires: ["s07.stars"] },
+  { id: "s08a.heavy-elements", name: "Elements beyond iron, and the radioactive ones", order: 14, requires: ["s08.fusion-hoyle"] },
+  { id: "s06.chemistry", name: "Chemistry with water and carbon", order: 15, requires: ["s05.hydrogen-table", "s05b.atoms-table", "s08.fusion-hoyle"] },
+  { id: "s09.planets", name: "Planets in stable orbits", order: 16, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
+  { id: "s10.records", name: "Records and memory", order: 17, requires: ["s01a.arrow", "s04.stable-atoms"] },
+  { id: "s11.life", name: "Life", order: 18, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
+  { id: "s12.minds", name: "Minds", order: 19, requires: ["s11.life"] },
+  { id: "s13.carers", name: "Beings who can care", order: 20, requires: ["s12.minds"] },
 ];
 // END GENERATED STAGES
 
@@ -405,6 +410,43 @@ function linksOf(d) {
     arr === 1 ? "Toy (lattice gas, 5 seeds): low-entropy start S 0.84 -> 3.26 of max 3.74 with an exact backward echo."
       : arr === 0 ? "Toy: equilibrium start stays at 1.965 (its maximum)."
         : "Toy with 2% noise: S reaches 3.74 and the echo misses 21.6% of sites.");
+
+  // Elements and chemistry pass (2026-12-16): steps from quarks to heavy elements. No dial windows yet.
+  add("l.s03q.six-quarks", "s01.predictable-laws", "s03q.quarks", "IMPORTED", ["pdg2024-quark-summary", "breidenbach1969-dis", "rochester-butler1947", "aubert1974-j", "herb1977-upsilon", "cdf1995-top", "d0-1995-top"], "OPEN",
+    "Six quarks (u, d, s, c, b, t), all observed, none alone. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s03q.three-colours", "s01.predictable-laws", "s03q.quarks", "IMPORTED", ["greenberg1964-color", "pdg2024-quark-summary"], "OPEN",
+    "Three colours, counted several independent ways. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s03n.confinement", "s03q.quarks", "s03n.nucleons", "IMPORTED", ["gross-wilczek1973", "politzer1973", "durr2008-hadron-masses", "borsanyi2015"], "OPEN",
+    "Quarks confined into protons and neutrons. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s05.nuclear-force", "s03n.nucleons", "s05.hydrogen-table", "IMPORTED", ["epelbaum-hammer-meissner2009"], "PASS",
+    "Residual strong force binds nucleons. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
+
+  add("l.s05a.bbn", "s05.hydrogen-table", "s05a.first-elements", "IMPORTED", ["fields2020-bbn", "planck2018", "macdonald-mullan2009", "harnik-kribs-perez2006", "hall-pinner-ruderman2014"], "OPEN",
+    "First minutes: about 75% hydrogen, 25% helium by mass. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s05b.recombination", "s05a.first-elements", "s05b.atoms-table", "IMPORTED", ["peebles1968-recombination", "planck2018"], "OPEN",
+    "First neutral atoms after about 380,000 years. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s05b.shells", "s04.stable-atoms", "s05b.atoms-table", "IMPORTED", ["pauli1925-exclusion", "pauli1940-spin-statistics", "pyykko2012-relativistic-chemistry"], "OPEN",
+    "Pauli exclusion stacks electrons in shells: the periodic table. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s08a.s-process", "s08.fusion-hoyle", "s08a.heavy-elements", "IMPORTED", ["kappeler2011-s-process", "burbidge1957-b2fh"], "OPEN",
+    "Slow neutron capture in giant stars: about half of the elements from copper to bismuth. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s08a.r-process", "s08.fusion-hoyle", "s08a.heavy-elements", "IMPORTED", ["cowan2021-r-process", "kasen2017-kilonova", "abbott2017-gw170817-grb", "burbidge1957-b2fh"], "OPEN",
+    "Rapid neutron capture in neutron-star mergers and perhaps rare supernovae. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
+
+  add("l.s06.stardust", "s08.fusion-hoyle", "s06.chemistry", "IMPORTED", ["mcguire2022-molecule-census", "zinner1998-presolar"], "PASS",
+    "Star-made C, N, O form molecules in space. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
+
+  add("l.s06.shells-bonds", "s05b.atoms-table", "s06.chemistry", "IMPORTED", ["pauli1925-exclusion", "pyykko2012-relativistic-chemistry"], "PASS",
+    "Bonds fill outer shells. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
+
+  add("l.s09.radiogenic-heat", "s08a.heavy-elements", "s09.planets", "IMPORTED", ["kamland2011-geoneutrinos"], "PASS",
+    "U, Th and K-40 decay supply about half of Earth's heat flow. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
 
   add("l.s11.life", "s10.records", "s11.life", "CONJECTURE", [], "OPEN",
     "OPEN. Requires S6, S8, S9, S10. Whether life follows from chemistry, stars, C/O (or substitutes), planets and records is not settled by physics.");

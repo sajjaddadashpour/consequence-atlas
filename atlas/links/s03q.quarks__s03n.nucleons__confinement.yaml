@@ -1,0 +1,20 @@
+id: l.s03n.confinement
+from: s03q.quarks
+to: s03n.nucleons
+label: IMPORTED
+condition: "true"
+sources:
+- gross-wilczek1973
+- politzer1973
+- durr2008-hadron-masses
+- borsanyi2015
+status: active
+notes: 'Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. The strong force gets weaker at short distance (asymptotic freedom, Gross and Wilczek 1973; Politzer 1973) and stronger at long distance, so quarks are never pulled free: pulling makes new quark-antiquark pairs instead. As the early universe cooled, quarks were locked in threes into protons (uud) and neutrons (udd). Most of the proton''s mass is strong-force energy, not quark mass: lattice QCD gets the proton and neutron masses from the theory (Durr et al. 2008) and the neutron-proton mass gap that keeps hydrogen stable (Borsanyi et al. 2015, used by l.s05.hydrogen-stable). Confinement itself is computed, not derived as a theorem: the Yang-Mills mass gap is an open Clay Millennium problem. DIAL TIES: the strong dial sets the confinement scale and so the proton mass (standard); the neutron-proton gap depends on alpha and the quark masses, so on the weak-scale dial (cited: Borsanyi et al. 2015; Agrawal et al. 1998). Those effects are already gated by l.s05.hydrogen-stable and l.s05.weak-scale-nuclei.'
+plain:
+  summary: Quarks can never be pulled apart, so they are locked in threes into protons and neutrons; most of a proton's mass is the energy of that binding.
+  says: The strong force acts like a band that gets tighter the further you stretch it. Pull a quark out and the energy makes new quarks instead of freeing it. So when the young universe cooled, its quarks were packed into protons, two ups and a down, and neutrons, one up and two downs. The quarks themselves weigh little; most of the proton's weight is binding energy.
+  evidence: The theory behind this was published by Gross and Wilczek and by Politzer in 1973. Large computer calculations of the theory (Durr and colleagues, Borsanyi and colleagues) reproduce the proton and neutron masses and the small gap between them.
+  result: In our universe it happened, and the calculations match the measured masses. That confinement must happen is computed, not proved as a theorem; the proof is an open prize problem in mathematics.
+  would_change_mind: A free quark seen in an experiment, or a lattice result that fails to reproduce the proton mass.
+  why_matters: Protons and neutrons are the raw material of every element, and their exact masses decide whether hydrogen is stable.
+  written_by: Claude (first draft, 2026-12-16; field owner to check)

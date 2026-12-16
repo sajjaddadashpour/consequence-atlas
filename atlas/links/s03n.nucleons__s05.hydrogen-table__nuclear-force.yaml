@@ -1,0 +1,17 @@
+id: l.s05.nuclear-force
+from: s03n.nucleons
+to: s05.hydrogen-table
+label: IMPORTED
+condition: "true"
+sources:
+- epelbaum-hammer-meissner2009
+status: active
+notes: 'Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for whether nuclei hold together are the other links into s05.hydrogen-table (carbon-nuclei, hydrogen-stable, table-length, weak-scale-nuclei). This link records where the binding comes from: protons and neutrons attract through a leftover of the strong force between colour-neutral particles, short-ranged and carried mainly by pion exchange, now derived systematically from QCD symmetries (chiral effective field theory, Epelbaum, Hammer and Meissner 2009). DIAL TIES: strong (sourced through the existing links).'
+plain:
+  summary: Protons and neutrons stick together in nuclei through a short-range leftover of the strong force that holds quarks together.
+  says: Protons and neutrons are colour-neutral, but the strong force still leaks out a little, a bit like the way neutral atoms still attract each other. That leftover pull is strong but reaches only across about the width of a proton. It is what holds nuclei together against the electric push between protons.
+  evidence: Taken from a review by Epelbaum, Hammer and Meissner (2009) of how nuclear forces are now worked out from the theory of quarks and gluons.
+  result: This link always passes in the map; it carries no window of its own. Whether nuclei survive when the dials change is tested by the other links into this step.
+  would_change_mind: A nuclear force that cannot be traced back to quarks and gluons.
+  why_matters: It joins the quark level to the nucleus level, so the chain runs from quarks to elements without a gap.
+  written_by: Claude (first draft, 2026-12-16; field owner to check)

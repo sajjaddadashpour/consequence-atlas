@@ -1,6 +1,7 @@
 id: s05.hydrogen-table
 name: Hydrogen, carbon and oxygen nuclei can hold together
-order: 6
+order: 8
 requires:
+- s03n.nucleons
 - s04.stable-atoms
-notes: This stage tests whether these nuclei are stable under the dial settings, not where they are made. Hydrogen and helium were made in the first ~3 minutes (Fields, Molaro and Sarkar, PDG 2025 review); carbon and oxygen are made in stars (s08.fusion-hoyle).
+notes: 'This stage tests whether these nuclei are stable under the dial settings, not where they are made. Hydrogen and helium were made in the first ~3 minutes (Fields, Molaro and Sarkar, PDG 2025 review; since 2026-12-16 their own stage, s05a.first-elements); carbon and oxygen are made in stars (s08.fusion-hoyle). Requires s03n.nucleons since 2026-12-16: nuclei are built from protons and neutrons.'
