@@ -1,4 +1,4 @@
-// Front page: open panels for the stations, lines and dials of the metro, and for the rival-theory dots.
+// Front page: open panels for the stations, lines and dials of the metro, and for the dots, one per attempt.
 // The drawing is in the HTML; the texts come from data/front.json, built from the records.
 (function () {
   "use strict";
@@ -20,7 +20,11 @@
       (r.plain ? "" : "<p class=\"note\">Plain-English text for this card is not written yet.</p>") +
       (draft ? "<p class=\"note\">First draft by Claude; a field expert has not checked it yet" + (flag ? " (" + esc(flag[1]) + ")" : "") + ".</p>" : "") +
       "<dl>" + row("What it says", r.says) + row("How we know", r.ev) + row("Where it stands", r.res) + row("What would change our mind", r.chg) +
-      (r.ex && r.ex.length ? "<dt>Tries to explain</dt><dd>" + esc(r.ex.join(", ")) + "</dd>" : "") + "</dl>" +
+      row("What kind of entry", r.role) +
+      (r.qs && r.qs.length ? "<dt>The question it takes on</dt><dd>" + esc(r.qs.join(" · ")) + "</dd>" : "") +
+      (r.ex && r.ex.length ? "<dt>Where it sits in the chain</dt><dd>" + esc(r.ex.join(", ")) + "</dd>" : "") +
+      (r.tie && r.tie.length ? "<dt>Tied to other attempts</dt><dd>" + r.tie.map(esc).join("<br>") + "</dd>" : "") +
+      (r.cx && r.cx.length ? "<dt>Linked claims in other fields</dt><dd>" + r.cx.map(esc).join("<br>") + "</dd>" : "") + "</dl>" +
       "<a class=\"more\" href=\"" + esc(safeUrl(r.url)) + "\" target=\"_blank\" rel=\"noopener\">Open the full card</a>";
   }
 
