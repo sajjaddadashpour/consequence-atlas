@@ -42,6 +42,7 @@
       "description": "Id of the rival_role=other crosslink: the 'other / not yet proposed' answer, so the list of answers is never treated as complete."
     },
     "proposed_by": {"type": "string"},
-    "notes": {"type": "string"}
+    "notes": {"type": "string"},
+    "confirmed": {"$ref": "confirmation.schema.json", "description": "Optional gardener confirmations (schema/confirmation.schema.json). A question has no label; confirming checks its text and links."}
   }
 }

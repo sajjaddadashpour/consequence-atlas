@@ -343,6 +343,10 @@
     },
     "plain": {
       "$ref": "plain.schema.json"
+    },
+    "confirmed": {
+      "$ref": "confirmation.schema.json",
+      "description": "Optional gardener confirmations (schema/confirmation.schema.json). Separate from label: confirming never changes the label."
     }
   },
   "allOf": [

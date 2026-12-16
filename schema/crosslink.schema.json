@@ -434,6 +434,10 @@
         }
       },
       "description": "Cross-question tension: adopting this answer changes how hard another question is. Does not pass weakness. The weakest-link report lists every strain next to the unifier clusters, so favoured answers that strain each other can be seen; it computes no joint consistency."
+    },
+    "confirmed": {
+      "$ref": "confirmation.schema.json",
+      "description": "Optional gardener confirmations (schema/confirmation.schema.json). Separate from label: confirming never changes the label."
     }
   },
   "allOf": [

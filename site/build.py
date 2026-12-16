@@ -28,6 +28,9 @@ REPO_ROOT = SITE_DIR.parent
 if str(SITE_DIR) not in sys.path:
     sys.path.insert(0, str(SITE_DIR))
 from plain_display import display_name, status_sentences
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from verify.teams import badge as confirm_badge, team_names as load_team_names
 from source_display import format_source_labels, load_source_catalog
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main"
 GITHUB_REPO = "https://github.com/sajjaddadashpour/consequence-atlas"
@@ -201,6 +204,7 @@ def load_cards(root: Path) -> list[dict]:
                     "schema_version": data.get("schema_version"),
                     "n_runs": len(data.get("runs") or []),
                     "plain": data.get("plain"),
+                    "confirmed": data.get("confirmed") or [],
                 }
             )
     return records
@@ -253,6 +257,7 @@ def load_crosslinks(root: Path) -> list[dict]:
                 "rival_role": data.get("rival_role"),
                 "relation": data.get("relation"),
                 "related": data.get("related") or [],
+                "confirmed": data.get("confirmed") or [],
             }
         )
     return records
@@ -291,9 +296,19 @@ def load_links(root: Path, stages: dict[str, dict]) -> list[dict]:
                 "status": data.get("status"),
                 "notes": data.get("notes"),
                 "plain": data.get("plain"),
+                "confirmed": data.get("confirmed") or [],
             }
         )
     return records
+
+
+def attach_confirmed(records: list[dict], names: dict[str, str]) -> None:
+    """Add the gardener mark: the latest confirmation (team display name from TEAMS.yaml, date), or None.
+
+    None is shown as "Not checked yet". This reads the confirmed list only; it never touches the label.
+    """
+    for item in records:
+        item["confirmed_badge"] = confirm_badge(item.get("confirmed"), names)
 
 
 def attach_plain_display(records: list[dict]) -> None:
@@ -334,6 +349,9 @@ def build_index(root: Path) -> dict:
     attach_plain_display(cards)
     attach_plain_display(links)
     attach_plain_display(crosslinks)
+    team_names = load_team_names(root)
+    for records in (cards, links, crosslinks):
+        attach_confirmed(records, team_names)
     attach_source_display(crosslinks, catalog)
     attach_source_display(dials, catalog)
     generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -431,14 +449,14 @@ def render_meaning_list(pairs: list[tuple[str, str]], css: str) -> str:
 
 # Confidence marks: one visual grammar for every label on every page (Board 0006 follow-up,
 # presentation plan PR 1). Words are plain English for the stored label; the label code is
-# always shown beside them. Line styles: heavy > solid > thin; double = disputed; dashed = not
-# yet checked; dotted = likeness only; red only for failure. A guess is never a solid line.
+# always shown beside them. Line styles: heavy > solid > thin; double = disputed; dashed = a
+# guess; dotted = likeness only; red only for failure. A guess is never a solid line.
 MARKS: dict[str, tuple[str, str]] = {
     # cross-field evidence strength
     "ESTABLISHED": ("Strongly supported", "heavy"),
     "MAINSTREAM-HYPOTHESIS": ("Leading view", "solid"),
     "CONTESTED": ("Disputed", "double"),
-    "CONJECTURE": ("Not yet checked", "dashed"),
+    "CONJECTURE": ("Guess", "dashed"),
     "ANALOGY-ONLY": ("Likeness only", "dotted"),
     # how a chain step was obtained
     "DERIVED": ("Worked out", "solid"),
