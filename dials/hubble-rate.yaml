@@ -1,0 +1,21 @@
+id: hubble-rate
+name: Expansion rate today (Hubble rate)
+symbol: H0
+units: the expansion rate of the universe today, relative to ours (H0 / H0_ours); larger means faster expansion now
+ours: 1
+range:
+- 0.5
+- 2
+scale: log
+sources:
+- planck2018
+- freedman2019-cchp-trgb-h0
+notes: 'Added 2026-12-16 (Claude, first draft; field owner to check), following proposal 3 of docs/fullmap/causal-chain-pass-4-2026-12-15.md. Open dial: no atlas link uses it, so the chain has no window for it and the engine and the playground ignore it. It exists so that the Hubble-tension programs (early dark energy and others) have a target on the chain. Ours is set to 1 on purpose: early-universe and local measurements disagree on the value by several percent (the Hubble tension), and this dial does not pick a side. Unlike the other dials it is not a constant of nature; it changes with cosmic time and follows from the matter and dark-energy content and the age of the universe.'
+plain:
+  summary: How fast the universe is expanding today, compared with ours; two ways of measuring it disagree.
+  says: Distant galaxies move away from us faster the farther they are. The rate today is called the Hubble constant. It follows from what the universe contains and how old it is, so it is not a constant of nature in the way the strength of electricity is.
+  evidence: The pattern of the cosmic microwave background (Planck) gives one value if the standard model of cosmology holds. Measuring distances to nearby galaxies with stars of known brightness gives a higher one. The Freedman team's red-giant method lies between them.
+  result: No atlas link uses this dial yet, so the map does not say which values allow stars, planets or life. It is here so that the programs that try to explain the disagreement have something to point at.
+  would_change_mind: If the two kinds of measurement come to agree after better checks of their methods, the disagreement would go away and the programs built to explain it would lose their reason.
+  why_matters: The disagreement may be the first sign that the standard picture of the early universe is missing something, which is why many new proposals aim at it.
+  written_by: Claude (first draft, 2026-12-16; field owner to check)

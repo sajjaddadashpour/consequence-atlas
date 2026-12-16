@@ -82,24 +82,26 @@ export const STAGES = [
   { id: "s00.rules", name: "Chosen rules (dial settings)", order: 0, requires: [] },
   { id: "s01.predictable-laws", name: "Predictable laws", order: 1, requires: ["s00.rules"] },
   { id: "s01a.arrow", name: "A low-entropy start (arrow of time)", order: 2, requires: ["s01.predictable-laws"] },
-  { id: "s02.sharp-signals", name: "Sharp signals (light, sound)", order: 3, requires: ["s01.predictable-laws"] },
-  { id: "s03.orbits-atoms-gravity", name: "Gravity and stable orbits (3 space dimensions)", order: 4, requires: ["s01.predictable-laws"] },
-  { id: "s03q.quarks", name: "Quarks and gluons (six flavours, three colours)", order: 5, requires: ["s01.predictable-laws"] },
-  { id: "s03n.nucleons", name: "Quarks locked into protons and neutrons", order: 6, requires: ["s03q.quarks"] },
-  { id: "s04.stable-atoms", name: "Non-relativistic, stable atoms", order: 7, requires: ["s03.orbits-atoms-gravity"] },
-  { id: "s05.hydrogen-table", name: "Hydrogen, carbon and oxygen nuclei can hold together", order: 8, requires: ["s03n.nucleons", "s04.stable-atoms"] },
-  { id: "s05a.first-elements", name: "Hydrogen and helium made in the first minutes", order: 9, requires: ["s05.hydrogen-table"] },
-  { id: "s05b.atoms-table", name: "Neutral atoms and the periodic table", order: 10, requires: ["s04.stable-atoms", "s05a.first-elements"] },
-  { id: "s07g.galaxies", name: "Dark-matter clumps (first halos)", order: 11, requires: ["s03.orbits-atoms-gravity"] },
-  { id: "s07.stars", name: "Stars", order: 12, requires: ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"] },
-  { id: "s08.fusion-hoyle", name: "Fusion chain and carbon/oxygen (Hoyle)", order: 13, requires: ["s07.stars"] },
-  { id: "s08a.heavy-elements", name: "Elements beyond iron, and the radioactive ones", order: 14, requires: ["s08.fusion-hoyle"] },
-  { id: "s06.chemistry", name: "Chemistry with water and carbon", order: 15, requires: ["s05.hydrogen-table", "s05b.atoms-table", "s08.fusion-hoyle"] },
-  { id: "s09.planets", name: "Planets in stable orbits", order: 16, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
-  { id: "s10.records", name: "Records and memory", order: 17, requires: ["s01a.arrow", "s04.stable-atoms"] },
-  { id: "s11.life", name: "Life", order: 18, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
-  { id: "s12.minds", name: "Minds", order: 19, requires: ["s11.life"] },
-  { id: "s13.carers", name: "Beings who can care", order: 20, requires: ["s12.minds"] },
+  { id: "s01b.outcomes", name: "Definite outcomes (each measurement has one result)", order: 3, requires: ["s01.predictable-laws"] },
+  { id: "s02.sharp-signals", name: "Sharp signals (light, sound)", order: 4, requires: ["s01.predictable-laws"] },
+  { id: "s03.orbits-atoms-gravity", name: "Gravity and stable orbits (3 space dimensions)", order: 5, requires: ["s01.predictable-laws"] },
+  { id: "s03q.quarks", name: "Quarks and gluons (six flavours, three colours)", order: 6, requires: ["s01.predictable-laws"] },
+  { id: "s03n.nucleons", name: "Quarks locked into protons and neutrons", order: 7, requires: ["s03q.quarks"] },
+  { id: "s04.stable-atoms", name: "Non-relativistic, stable atoms", order: 8, requires: ["s03.orbits-atoms-gravity"] },
+  { id: "s05.hydrogen-table", name: "Hydrogen, carbon and oxygen nuclei can hold together", order: 9, requires: ["s03n.nucleons", "s04.stable-atoms"] },
+  { id: "s05a.first-elements", name: "Hydrogen and helium made in the first minutes", order: 10, requires: ["s05.hydrogen-table"] },
+  { id: "s05b.atoms-table", name: "Neutral atoms and the periodic table", order: 11, requires: ["s04.stable-atoms", "s05a.first-elements"] },
+  { id: "s07g.galaxies", name: "Dark-matter clumps (first halos)", order: 12, requires: ["s03.orbits-atoms-gravity"] },
+  { id: "s07.stars", name: "Stars", order: 13, requires: ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"] },
+  { id: "s07b.black-holes", name: "Black holes (and what happens to what falls in)", order: 14, requires: ["s03.orbits-atoms-gravity", "s07.stars"] },
+  { id: "s08.fusion-hoyle", name: "Fusion chain and carbon/oxygen (Hoyle)", order: 15, requires: ["s07.stars"] },
+  { id: "s08a.heavy-elements", name: "Elements beyond iron, and the radioactive ones", order: 16, requires: ["s08.fusion-hoyle"] },
+  { id: "s06.chemistry", name: "Chemistry with water and carbon", order: 17, requires: ["s05.hydrogen-table", "s05b.atoms-table", "s08.fusion-hoyle"] },
+  { id: "s09.planets", name: "Planets in stable orbits", order: 18, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
+  { id: "s10.records", name: "Records and memory", order: 19, requires: ["s01a.arrow", "s01b.outcomes", "s04.stable-atoms"] },
+  { id: "s11.life", name: "Life", order: 20, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
+  { id: "s12.minds", name: "Minds", order: 21, requires: ["s11.life"] },
+  { id: "s13.carers", name: "Beings who can care", order: 22, requires: ["s12.minds"] },
 ];
 // END GENERATED STAGES
 
@@ -447,6 +449,12 @@ function linksOf(d) {
 
   add("l.s09.radiogenic-heat", "s08a.heavy-elements", "s09.planets", "IMPORTED", ["kamland2011-geoneutrinos"], "PASS",
     "U, Th and K-40 decay supply about half of Earth's heat flow. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
+
+  add("l.s01b.outcomes", "s01.predictable-laws", "s01b.outcomes", "CONJECTURE", [], "OPEN",
+    "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Whether every measurement ends in one definite result is the measurement problem: the rules of quantum theory do not settle it, and the rival answers (collapse models, many worlds, hidden variables and others) are cards in the atlas. Never decides a verdict.");
+
+  add("l.s07b.black-holes", "s07.stars", "s07b.black-holes", "CONJECTURE", [], "OPEN",
+    "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Heavy stars collapse into black holes, and black holes are observed; what happens to what falls in, and whether its information comes back out, is not settled. No dial window is drafted yet. Never decides a verdict.");
 
   add("l.s11.life", "s10.records", "s11.life", "CONJECTURE", [], "OPEN",
     "OPEN. Requires S6, S8, S9, S10. Whether life follows from chemistry, stars, C/O (or substitutes), planets and records is not settled by physics.");

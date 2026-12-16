@@ -51,24 +51,26 @@ STAGES = [
     ("s00.rules", 0, []),
     ("s01.predictable-laws", 1, ["s00.rules"]),
     ("s01a.arrow", 2, ["s01.predictable-laws"]),
-    ("s02.sharp-signals", 3, ["s01.predictable-laws"]),
-    ("s03.orbits-atoms-gravity", 4, ["s01.predictable-laws"]),
-    ("s03q.quarks", 5, ["s01.predictable-laws"]),
-    ("s03n.nucleons", 6, ["s03q.quarks"]),
-    ("s04.stable-atoms", 7, ["s03.orbits-atoms-gravity"]),
-    ("s05.hydrogen-table", 8, ["s03n.nucleons", "s04.stable-atoms"]),
-    ("s05a.first-elements", 9, ["s05.hydrogen-table"]),
-    ("s05b.atoms-table", 10, ["s04.stable-atoms", "s05a.first-elements"]),
-    ("s07g.galaxies", 11, ["s03.orbits-atoms-gravity"]),
-    ("s07.stars", 12, ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"]),
-    ("s08.fusion-hoyle", 13, ["s07.stars"]),
-    ("s08a.heavy-elements", 14, ["s08.fusion-hoyle"]),
-    ("s06.chemistry", 15, ["s05.hydrogen-table", "s05b.atoms-table", "s08.fusion-hoyle"]),
-    ("s09.planets", 16, ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"]),
-    ("s10.records", 17, ["s01a.arrow", "s04.stable-atoms"]),
-    ("s11.life", 18, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
-    ("s12.minds", 19, ["s11.life"]),
-    ("s13.carers", 20, ["s12.minds"]),
+    ("s01b.outcomes", 3, ["s01.predictable-laws"]),
+    ("s02.sharp-signals", 4, ["s01.predictable-laws"]),
+    ("s03.orbits-atoms-gravity", 5, ["s01.predictable-laws"]),
+    ("s03q.quarks", 6, ["s01.predictable-laws"]),
+    ("s03n.nucleons", 7, ["s03q.quarks"]),
+    ("s04.stable-atoms", 8, ["s03.orbits-atoms-gravity"]),
+    ("s05.hydrogen-table", 9, ["s03n.nucleons", "s04.stable-atoms"]),
+    ("s05a.first-elements", 10, ["s05.hydrogen-table"]),
+    ("s05b.atoms-table", 11, ["s04.stable-atoms", "s05a.first-elements"]),
+    ("s07g.galaxies", 12, ["s03.orbits-atoms-gravity"]),
+    ("s07.stars", 13, ["s03.orbits-atoms-gravity", "s04.stable-atoms", "s07g.galaxies"]),
+    ("s07b.black-holes", 14, ["s03.orbits-atoms-gravity", "s07.stars"]),
+    ("s08.fusion-hoyle", 15, ["s07.stars"]),
+    ("s08a.heavy-elements", 16, ["s08.fusion-hoyle"]),
+    ("s06.chemistry", 17, ["s05.hydrogen-table", "s05b.atoms-table", "s08.fusion-hoyle"]),
+    ("s09.planets", 18, ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"]),
+    ("s10.records", 19, ["s01a.arrow", "s01b.outcomes", "s04.stable-atoms"]),
+    ("s11.life", 20, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
+    ("s12.minds", 21, ["s11.life"]),
+    ("s13.carers", 22, ["s12.minds"]),
 ]
 # END GENERATED STAGES
 
@@ -229,6 +231,8 @@ def links_of(d):
     add("l.s06.stardust", "PASS")
     add("l.s06.shells-bonds", "PASS")
     add("l.s09.radiogenic-heat", "PASS")
+    add("l.s01b.outcomes", "OPEN")
+    add("l.s07b.black-holes", "OPEN")
     add("l.s11.life", "OPEN")
     add("l.s11.water-carbon", "OPEN")
     add("l.s11.star-elements", "OPEN")
@@ -275,6 +279,8 @@ LINK_TO = {
     "l.s06.stardust": "s06.chemistry",
     "l.s06.shells-bonds": "s06.chemistry",
     "l.s09.radiogenic-heat": "s09.planets",
+    "l.s01b.outcomes": "s01b.outcomes",
+    "l.s07b.black-holes": "s07b.black-holes",
     "l.s11.life": "s11.life",
     "l.s11.water-carbon": "s11.life",
     "l.s11.star-elements": "s11.life",

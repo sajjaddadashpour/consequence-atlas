@@ -23,7 +23,7 @@ a.fig:focus-visible, button.fig:focus-visible { outline: 3px solid var(--blue); 
 .metro button.st { all: unset; cursor: pointer; display: block; width: 100%; padding: .1rem .3rem; border-radius: 6px; line-height: 1.2; box-sizing: border-box; }
 .metro button.st b { display: block; font-size: 1.02rem; font-weight: 700; }
 .metro button.st small { display: block; color: var(--mute); font-size: .82rem; margin-top: .1rem; }
-.metro button.st.unmapped b { color: var(--mute); }
+.metro button.st.unmapped b, .metro button.st.named b { color: var(--mute); }
 .metro button.st:hover b, .metro button.st.on b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .metro button.st:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
 .metro i.dd { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); opacity: .45; margin-left: 4px; vertical-align: middle; }

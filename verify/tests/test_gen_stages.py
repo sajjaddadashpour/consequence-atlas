@@ -36,7 +36,7 @@ def test_check_catches_yaml_edit(tmp_path):
     f.write_text(f.read_text().replace("- s04.stable-atoms\n", ""))
     assert gen_stages.main(["--check", "--root", str(root)]) == 1
     assert gen_stages.main(["--root", str(root)]) == 0
-    assert 'id: "s10.records", name: "Records and memory", order: 17, requires: ["s01a.arrow"] }' in (root / "site/engine/atlas.js").read_text()
+    assert 'id: "s10.records", name: "Records and memory", order: 19, requires: ["s01a.arrow", "s01b.outcomes"] }' in (root / "site/engine/atlas.js").read_text()
 
 
 def test_rejects_requirement_that_comes_later(tmp_path):

@@ -94,6 +94,7 @@ Per-link test: the yaml `condition` is the PASS predicate only. The richer PASS 
 | l.s05.weak-scale-nuclei (2026-12-15a) | weak_scale<5 | | | ≥5 | |
 | l.s08.theta-hoyle (2026-12-15a) | strong_cp_angle<0.19 | | | ≥0.19 | |
 | l.s11.life, l.s11.water-carbon, l.s11.star-elements (2026-12-16), l.s12.minds, l.s13.carers | | | | | OPEN |
+| l.s01b.outcomes, l.s07b.black-holes (2026-12-16, science check: placeholders so these steps are not graded as worked out) | | | | | OPEN |
 | l.s03q.six-quarks, l.s03q.three-colours, l.s03n.confinement, l.s05a.bbn, l.s05b.recombination, l.s05b.shells, l.s08a.s-process, l.s08a.r-process (2026-12-16, elements and chemistry pass; happened in ours, dial dependence not modelled) | | | | | OPEN |
 | l.s05.nuclear-force, l.s06.stardust, l.s06.shells-bonds, l.s09.radiogenic-heat (2026-12-16; mechanism, not a gate, like l.s10.landauer) | always | | | | |
 
