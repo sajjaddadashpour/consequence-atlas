@@ -1,0 +1,50 @@
+id: x.physics.gw-standard-sirens
+a:
+  field: physics
+  pattern: "General relativity fixes the amplitude of a compact-binary gravitational wave in terms of the masses (read from the phase evolution) and the luminosity distance, so each merger is a self-calibrated distance marker (a 'standard siren', Schutz 1986) with no distance ladder. Adding the redshift, from a host galaxy, a galaxy catalogue or features in the source mass spectrum, gives the distance-redshift relation and so the Hubble constant."
+b:
+  field: physics
+  pattern: "GW170817, a binary neutron-star merger seen by LIGO-Virgo on 17 August 2017 with an optical counterpart in NGC 4993, gave the first standard-siren Hubble constant: H0 = 70.0 (+12.0 -8.0) km/s/Mpc (68.3% interval; Nature 551, 85, 2017), independent of the Cepheid/supernova ladder and of the CMB."
+connection: "The GR waveform in a supplies the distance; the counterpart in b supplies the redshift; their ratio at low redshift is H0. The same distance also tests gravitational-wave propagation: if gravity were modified over cosmological distances, the GW luminosity distance would differ from the electromagnetic one (parametrised by Xi0, with GR at Xi0 = 1). Merging black holes (x.physics.bbh-mergers-gw) supply the dark and spectral sirens that have no counterpart. Standard sirens are one of the independent ladders that can referee the Hubble tension (x.attempt.hubble-tension-question)."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "Gravitational-wave and electromagnetic luminosity distances to the same source disagree beyond errors (Xi0 != 1), or siren calibration (detector amplitude calibration, inclination-distance degeneracy, peculiar velocity of the host) is shown to bias H0 by more than the quoted errors."
+sources:
+- schutz1986-sirens
+- lvk2017-gw170817-h0
+- lvk2026-gwtc6-cosmology
+- gwtc6-sirens-v1-forge
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-16 from the overnight scan (forge docs/forge/gwtc6-sirens-v1, LOCK 5b0b4f9 committed 01:10:32 CST before code, RESULTS 2d2dbed 01:11:43 CST; REDUCES-TO-KNOWN; not blind). The atlas had no card for standard-siren cosmology. ESTABLISHED (a, b, connection, steps): the GR siren principle (Schutz 1986) and the GW170817 bright-siren H0 (refereed, Nature 2017). MAINSTREAM-HYPOTHESIS (not in a, b, connection or steps; one collaboration preprint, arXiv:2612.23218 v1, not refereed): the LVK GWTC-6 cosmology paper combines GW170817 with 302 dark/spectral sirens (303 events, 61 from O4c) and finds H0 = 71.9 (+8.8 -6.3) km/s/Mpc in flat LCDM (DES r-band galaxy catalogue, FullPop-4.0 mass model), 8.5% tighter than GWTC-5.0. Spectral sirens alone give 68.7 (+12.2 -12.1); dark sirens alone 71.0 (+11.6 -11.0); a spin model with a mass transition gives 65.0 (+9.6 -8.8) from spectral sirens. GW friction: Xi0 = 1.1 (+0.4 -0.3), c_M = 0.7 (+1.4 -1.3), both consistent with GR; values shift with the mass model. Forge checks (in-house arithmetic, not a reanalysis): baseline 0.71 sigma from Planck 67.4 +/- 0.5 and 0.13 sigma from SH0ES 73.04 +/- 1.04, so sirens cannot yet referee the tension; the quoted 24.7% spin-model gain reproduces (24.59%) but the quoted 27.6% gain over the baseline spectral result does not (24.28% from the quoted intervals; no definition tried gives 27.6%); the 8.5% gain is below the 10.6% that 1/sqrt(N) would give for 242 -> 303 events; a split-normal product of GW170817 and the dark-only result reproduces the baseline centre and width (71.61, width 14.95 vs 71.9, 15.1). CONJECTURE (forecast): about 4,900 comparable sirens would separate Planck from SH0ES at 3 sigma under 1/sqrt(N), optimistic given the slower-than-sqrt(N) gain."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "Compact binary inspiral in general relativity"
+  to: "Gravitational waveform whose amplitude, with masses from the phase, gives the luminosity distance without a distance ladder"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - schutz1986-sirens
+  evidence_rung: 1
+- from: "Gravitational waveform whose amplitude, with masses from the phase, gives the luminosity distance without a distance ladder"
+  to: "Hubble constant from distance plus counterpart redshift (GW170817: H0 = 70.0 +12.0 -8.0 km/s/Mpc)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - lvk2017-gw170817-h0
+  evidence_rung: 1
+related:
+- x.physics.bbh-mergers-gw
+- x.attempt.hubble-tension-question
+- x.attempt.early-de
+plain:
+  summary: "A merger of two dead stars rings space like a bell, and how loud the ring is tells us how far away it was. That gives a way to measure how fast the universe expands with no other yardstick."
+  says: "Einstein's theory says exactly how strong the ripple from two merging stars should be. Compare that with how strong it arrives and you know the distance. Find which galaxy it came from and you know how fast that galaxy is moving away. Together they give the expansion rate."
+  evidence: "In 2017 two neutron stars merged and telescopes saw the flash. That one event gave an expansion rate of about 70, with a wide error, from a method that shares nothing with the usual star-by-star distance ladder."
+  result: "A new, not yet reviewed 2026 analysis of 303 mergers gives about 72, sitting between the two values that disagree (67 and 73) and still too uncertain to say which is right. No sign yet that ripples travel differently from Einstein's prediction."
+  would_change_mind: "Gravitational and light distances to the same event that disagree."
+  why_matters: "It is a third, independent judge for the biggest open argument in cosmology, and a direct test of gravity over cosmic distances."
+  written_by: "Physicist"
