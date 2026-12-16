@@ -1,0 +1,30 @@
+id: a.prog.graviweak
+kind: program
+title: "Graviweak unification (Nesti–Percacci)"
+statement: "The Lorentz group of gravity and the gauge group of the forces sit in one larger group, e.g. SO(3,11) containing SO(3,1)×SO(10), with the chirality of one generation coming out of the symmetry breaking."
+field: physics
+area: unification
+origin:
+  type: outside-program
+  by: "Nesti & Percacci 2009"
+  ref: "arxiv:0909.4537"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.unified-theory-question
+- x.attempt.graviweak
+explains:
+- target: s03.orbits-atoms-gravity
+  how: "Puts gravity's symmetry in one group with the symmetries of the other forces."
+  basis: in-record
+sources:
+- reg.graviweak
+changes_if: "Must reproduce the SM + GR and predict something new and checkable; most wholesale proposals currently fail reproduction or make no novel prediction."
+proposed_by: "Claude (systematic sweep 2026-12-15; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Nesti & Percacci 2009 (arxiv:0909.4537)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.so10"
+  basis: "guess"
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). The internal part of the unifying group is the SO(10) of grand unification; treating that as descent is the guess."

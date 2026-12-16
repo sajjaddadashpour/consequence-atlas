@@ -1,0 +1,31 @@
+id: a.prog.multifractional
+kind: program
+title: "Multifractional spacetimes (Calcagni)"
+statement: "The dimension of spacetime changes with scale through a measure that is fractal at short distances, a field-theory form of the 'dimensional flow' seen in several quantum-gravity approaches."
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-program
+  by: "Calcagni 2009"
+  ref: "arxiv:0912.3142"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.quantum-gravity-uv-question
+- x.attempt.multifractional
+explains:
+- target: dimensions
+  how: "Lets the effective number of dimensions change with the scale at which spacetime is probed."
+  basis: in-record
+sources:
+- reg.multifractional
+changes_if: "No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
+proposed_by: "Claude (systematic sweep 2026-12-15; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-15 (Wikipedia TOE / quantum gravity / classical UFT lists, Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. Checked source = Calcagni 2009 (arxiv:0912.3142)."
+lineage:
+- type: "shares-prediction"
+  to: "a.prog.cdt"
+  basis: "standard"
+  prediction: "The effective dimension of spacetime falls at short distances (dimensional flow)"
+  note: "Claude, second sweep 2026-12-15 (first draft; field owner to check). Calcagni built the model to capture the dimensional flow reported in CDT and other approaches."

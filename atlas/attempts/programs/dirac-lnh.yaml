@@ -13,6 +13,10 @@ status: active
 verdict: KILLED
 related:
 - x.attempt.fine-tuning-question
+explains:
+- target: s03.orbits-atoms-gravity
+  how: "Made the strength of gravity fall as the universe ages; measured limits on any change in G killed it."
+  basis: in-record
 sources:
 - reg.dirac-lnh
 changes_if: A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED).
@@ -23,6 +27,6 @@ lineage:
   basis: standard
   experiment: Lunar laser ranging limits on dG/dt
   evidence_kind: observation
-  external_refs:
-  - arxiv:gr-qc/0411113
-  note: Williams, Turyshev & Boggs 2004 (not yet checked).
+  sources:
+  - reg.killer.williams2004-llr
+  note: Williams, Turyshev & Boggs 2004 (title and first author checked against arXiv or Crossref 2026-12-15 by Claude; field owner to check that it supports the edge).

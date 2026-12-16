@@ -1,0 +1,49 @@
+id: x.attempt.s-matrix-bootstrap
+a:
+  field: physics
+  pattern: "Open question x.attempt.unified-theory-question: What is the single unified theory of everything?"
+  refs:
+  - x.attempt.unified-theory-question
+b:
+  field: physics
+  pattern: "Rival: S-matrix bootstrap (nuclear democracy). No hadron is elementary: every strongly interacting particle is a bound state of the others, and the S-matrix is fixed by self-consistency alone (Chew, 1960s); superseded by quarks and QCD after deep inelastic scattering, though bootstrap methods returned as tools."
+  refs:
+  - a.prog.s-matrix-bootstrap
+connection: "Rival answer to x.attempt.unified-theory-question. No hadron is elementary: every strongly interacting particle is a bound state of the others, and the S-matrix is fixed by self-consistency alone (Chew, 1960s); superseded by quarks and QCD after deep inelastic scattering, though bootstrap methods returned as tools. KILLED in the literature (kept in the set, shown as killed; reason in b.pattern). Rival relation: exclusive. At most one named member can be the full answer; nested members can be true only together with the member they refine. Catch-all: x.attempt.unified-theory-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.s-matrix-bootstrap holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: A replicated result reversing the killing evidence named in the statement would reopen it (to OPEN, never straight to ESTABLISHED)."
+sources:
+- reg.s-matrix-bootstrap
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-15 (Claude, first draft; field owner to check). Literature verdict: KILLED."
+relation: exclusive
+rival_set: q.physics.unified-theory
+rival_role: rival
+rivals:
+- x.attempt.unified-theory-question
+- x.attempt.discrete-computational-universe
+- x.attempt.e8-lisi
+- x.attempt.geometric-unity
+- x.attempt.heim
+- x.attempt.cfs
+- x.attempt.heisenberg-spinor
+- x.attempt.tgd
+- x.attempt.process-physics
+- x.attempt.scale-relativity
+- x.attempt.octonions
+- x.attempt.helon
+- x.attempt.s-matrix-bootstrap
+- x.attempt.sugra-11d
+- x.attempt.graviweak
+- x.attempt.unified-theory-other
+plain:
+  summary: "The 1960s bootstrap idea that no strongly interacting particle is elementary; quarks replaced it."
+  says: "Chew and others proposed that every particle feeling the strong force is made of the others, and that the rules of scattering alone fix everything, with no deepest building blocks."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, the paper by Chew and Frautschi, and the verdict is the state of the published literature as of the sweep of 2026-12-15."
+  result: "Killed as a theory of all strong interactions: electron-proton scattering found point-like parts inside the proton, and quarks and QCD took over. Bootstrap methods live on as tools."
+  would_change_mind: "Only a repeated result that overturns the evidence which killed it would reopen it, and even then only as an open question, not as an accepted theory."
+  why_matters: "It is one of the boldest attempts to explain matter without fundamental parts, and its ideas fed into early string theory."
+  written_by: "Claude (first draft, 2026-12-15; field owner to check)"

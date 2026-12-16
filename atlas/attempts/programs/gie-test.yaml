@@ -13,8 +13,17 @@ status: active
 verdict: NOT-TESTABLE-YET
 related:
 - x.attempt.is-gravity-quantum-question
+explains:
+- target: s03.orbits-atoms-gravity
+  how: "Would show whether gravity itself is quantum, by seeing if it can entangle two masses."
+  basis: in-record
 sources:
 - reg.gie-test
 changes_if: 'Gravitationally induced entanglement (GIE) of two mesoscopic masses: entanglement observed ⇒ gravity carries quantum information; decoherence-diffusion trade-off bounds test classical-gravity models.'
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: evidence/constraint); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Bose et al. 2017; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+lineage:
+- type: descends-from
+  to: a.prog.constructor-theory
+  basis: standard
+  note: Claude, second pass 2026-12-15 (first draft; field owner to check). Marletto and Vedral's half of the proposal rests on a constructor-theory witness argument; Bose et al. made the same proposal without it.
