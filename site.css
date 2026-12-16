@@ -93,6 +93,10 @@ a.more { display: inline-block; margin-top: .9rem; font-weight: 700; text-decora
 .mark-fail-dashed .mark-line { border-top-style: dashed; }
 .mark-words { font-weight: 600; }
 .mark-code { font-family: var(--mono); font-size: .72em; color: var(--ink-2); letter-spacing: .02em; }
+/* Gardener mark: confirmed or not yet confirmed. Separate from the label mark; it never changes the label. */
+.confirm { display: inline-flex; align-items: center; gap: .35em; font-size: .8rem; font-weight: 600; color: var(--mute); border: 1px dashed var(--rule); border-radius: 999px; padding: 0 .6em; white-space: nowrap; vertical-align: middle; }
+.confirm.yes { color: var(--ink); border-style: solid; border-color: var(--green); }
+.confirm time { font-weight: 400; color: var(--mute); }
 .meter { display: inline-flex; gap: 3px; }
 .meter i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
 .meter i.on { background: var(--ink-2); }
