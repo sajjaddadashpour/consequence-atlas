@@ -364,6 +364,7 @@ function paramsMatchLocked(params) {
     "weak-scale": hold.weak_scale,
     "strong-cp-angle": hold.strong_cp_angle,
     "fluctuation-amplitude": hold.fluctuation_amplitude,
+    "baryon-asymmetry": hold.baryon_asymmetry,
   };
   return Object.keys(named).every(function (key) {
     const got = Number(params[key]);
@@ -1102,6 +1103,7 @@ function dialsAreOurs(query) {
     "weak-scale": hold.weak_scale,
     "strong-cp-angle": hold.strong_cp_angle,
     "fluctuation-amplitude": hold.fluctuation_amplitude,
+    "baryon-asymmetry": hold.baryon_asymmetry,
   };
   const keys = Object.keys(named);
   for (let i = 0; i < keys.length; i++) {

@@ -30,10 +30,10 @@ def test_builder_json_is_generated_from_the_files(site: Path):
     data = json.loads((site / "data" / "builder.json").read_text(encoding="utf-8"))
     assert data["format"] == "consequence-atlas-builder"
 
-    # Dials: the nine the checker turns, with their recorded ours value.
+    # Dials: the ten the checker turns, with their recorded ours value.
     assert [d["id"] for d in data["dials"]] == [
         "alpha", "beta", "strong", "cosmological_constant", "dimensions", "arrow",
-        "weak_scale", "strong_cp_angle", "fluctuation_amplitude",
+        "weak_scale", "strong_cp_angle", "fluctuation_amplitude", "baryon_asymmetry",
     ]
     for d in data["dials"]:
         rec = _load(REPO / "dials" / f"{d['yaml']}.yaml")

@@ -2,6 +2,8 @@
 
 **Update (2026-12-15, atlas@locked-2026-12-15a):** three of these went live after Sajjad approved it: `l.s05.weak-scale-nuclei`, `l.s08.theta-hoyle` and `l.s07.q-cooling`. Their files moved to `atlas/links/`; see `docs/locks/LOCKED_DIAL_LIMITS_3.md`. The other three files here are still drafts.
 
+**Update (2026-12-16, atlas@locked-2026-12-16a):** after a source check, `l.s07g.baryon-silk` and `l.s09.q-encounters` went live (moved to `atlas/links/`; see `docs/locks/LOCKED_DIAL_LIMITS_2B.md`). `l.s07.baryon-fragmentation` stays here: TARW 2006 gives three different thresholds for it (Table 4: 100; sec. III B 2 eq. 39: 300, or 12 for the first galaxies), so its cut is not settled.
+
 Drafts only, in the same form as `docs/proposals/links-batch1` (PR 10). They are not in `atlas/links/`, not in the engine (`site/engine/atlas.js`), and change no verdict on the site. Each one passes `link.schema.json` and `python3 -m verify` when copied into `atlas/links/` (checked this session, then removed). To go live, each needs a LOCKED note by the Physicist, a matching `add(...)` in `linksOf()` in the engine, and the six new dials added to the engine's `DIAL_DEFS` and `normalizeDials`.
 
 The windows come from the papers, read this session as extracted PDF text (not the printed page). Unit conversions into dial units are ours and are written out in each file's `assumptions`.

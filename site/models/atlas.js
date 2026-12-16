@@ -13,11 +13,11 @@ const id = "atlas";
 const title = "Consequence atlas";
 const family = "atlas";
 const boardTitle = "Dials";
-const summary = "Nine recorded dials. The map, strips, and stage lights are the locked atlas rules.";
+const summary = "Ten recorded dials. The map, strips, and stage lights are the locked atlas rules.";
 const cardIds = [];
 const lockNote = "Locked values are the ours fields in dials/*.yaml. Link labels and sources are the atlas records. This page does not promote them.";
 const fidelity = "engine";
-const engine = { name: "atlas", version: "locked-2026-12-15a" };
+const engine = { name: "atlas", version: "locked-2026-12-16a" };
 
 const LABEL = {
   alpha: "Fine-structure constant",
@@ -29,6 +29,7 @@ const LABEL = {
   "weak-scale": "Weak scale (Higgs value)",
   "strong-cp-angle": "Strong CP angle",
   "fluctuation-amplitude": "Early ripple size",
+  "baryon-asymmetry": "Matter left over",
 };
 
 const params = [
@@ -167,7 +168,22 @@ const params = [
     unit: "Q / Q_ours (Q_ours = 2.0e-5)",
     type: "number",
     scale: "log",
-    help: "Size of the early density ripples. Below about 1/20 of ours, galaxy gas never cools into stars.",
+    help: "Size of the early density ripples. Below about 1/20 of ours, galaxy gas never cools into stars; above about 5x ours, passing stars may disturb planets (uncertain).",
+  },
+  {
+    name: "baryon-asymmetry",
+    label: LABEL["baryon-asymmetry"],
+    symbol: "η",
+    min: 0.01,
+    max: 100,
+    free: { min: 0.001, max: 1000 },
+    step: null,
+    default: OURS.baryon_asymmetry,
+    locked: OURS.baryon_asymmetry,
+    unit: "η / η_ours (dark matter held at ours)",
+    type: "number",
+    scale: "log",
+    help: "How much matter survived the early annihilation, as a multiple of ours. Above about five times ours, ordinary matter outweighs dark matter and the seeds of galaxies may be smoothed away.",
   },
 ];
 
@@ -184,6 +200,7 @@ function holdOf(params) {
     weak_scale: params["weak-scale"],
     strong_cp_angle: params["strong-cp-angle"],
     fluctuation_amplitude: params["fluctuation-amplitude"],
+    baryon_asymmetry: params["baryon-asymmetry"],
   };
 }
 
