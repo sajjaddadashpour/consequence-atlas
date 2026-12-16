@@ -1,0 +1,35 @@
+id: x.biology.homochirality-rna-templating
+a:
+  field: chemistry
+  pattern: "In simulations of enzyme-free RNA templating with D and L forms of A and U, mixed-chirality strands extend primers poorly and are lost, leaving separate pools of all-D and all-L strands. From that segregated, still racemic mixture, one hand takes over from chance concentration fluctuations, with no starting enantiomeric excess, in three simulated settings: a closed system where monomers can racemize; an open system where D and L strands inhibit each other through temporary hybrid duplexes that do not support templating; and an open system where the total strand concentration is held fixed by dilution or by cell growth and division (nonlinear competition, which needs the templating rate to depend on the square of the strand concentration)."
+b:
+  field: biology
+  pattern: "Short, non-functional RNA oligomers may have become homochiral by such templating before functional ribozymes evolved, with RNA probably the first biological molecule to become homochiral and the handedness later passed on to other biomolecules."
+connection: "RNA templating is autocatalytic, because a strand guides the making of its complement, so it can act as the asymmetric autocatalysis that turns a tiny chance excess into one hand. Higgs (2026) simulates the virtual circular genome mechanism with four monomers (D-A, D-U, L-A, L-U) using the Gillespie algorithm. Mixed strands disappear quickly. Segregation alone is not symmetry breaking: a closed system with no racemization always stayed segregated and racemic (100 of 100 runs). With racemization (rate r = 10), symmetry breaking always occurred (100 of 100). In an open system with hybrids allowed and no racemization, 74 of 100 runs broke symmetry and 26 settled into non-interacting sequence patterns; with no hybrids allowed, all 100 stayed segregated. With the total strand concentration capped and no hybrids or racemization, symmetry breaking occurred in 99 of 100 runs at monomer permeability mu = 0.2, 74 of 100 at mu = 0.1, and 1 of 100 at mu = 0.05; in the growing, dividing cell model with no hybrids, all 100 runs broke symmetry. The author judges nonlinear competition the most likely of the three to matter in real settings, notes conflicting experimental evidence on whether D-L hybrid duplexes form, and notes that racemization of ribose is unlikely on the timescale of oligomer replication (breakdown and resynthesis of nucleotides would be needed). All results are from computer simulations; no experiment is reported. This card is a standalone finding, linked to the homochirality question cards but not entered as a member of either rival set."
+label: CONJECTURE
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "Experiments on enzyme-free RNA templating in which a capped total strand concentration (fixed compartment or growing protocell), racemization or breakdown-resynthesis of monomers, or D-L hybrid duplexes are present, yet a segregated D/L mixture stays racemic and no single hand takes over from a symmetric start; or evidence that RNA oligomers were not the first biomolecules to become homochiral."
+sources:
+- higgs2026-rna-templating
+status: active
+proposed_by: biologist
+notes: "Added 2026-12-16 by Biologist from the daily biology scan. Source opened: full text on PMC (PMC13873466); DOI confirmed on Crossref (J. R. Soc. Interface 23(245), 20260580; Crossref issue date 2026-12-01, PMC publication date 2026-12-16). CONJECTURE because the result is a single-author simulation model, not an experiment, and its prebiotic relevance depends on conditions the paper itself flags as uncertain (whether D-L hybrids form; whether monomer racemization or resynthesis happens alongside templating). Related to q.chem.homochirality-amplifier (how a small excess was amplified) and q.chem.homochirality-source (the chance-fluctuation rival). Not added to either rival set here, so no existing card changes. Not tested and not claimed here: any reading of route 3 as neutral drift or route 2 as a deterministic instability."
+evidence_rung: 1
+model_exists: true
+model_refs:
+- higgs2026-rna-templating
+related:
+- x.chemistry.homochirality-amplifier
+- x.chemistry.homochirality-autocatalytic-amplification
+- x.chemistry.homochirality-chance-fluctuation
+- x.chemistry.homochirality-source
+plain:
+  summary: "A computer model suggests short RNA strands copying themselves could have sorted into one mirror form by chance, before any working RNA enzymes existed."
+  says: "Life's RNA uses only one mirror form, or hand, of its sugar. In this model, strands that mix both hands copy badly and fade away, leaving separate pools of all-left and all-right strands. Then one hand takes over, starting from tiny random differences, in three situations: monomers can switch hands; strands of opposite hands block each other by pairing up; or the total number of strands is kept fixed, for example in a growing, dividing cell."
+  evidence: "Computer simulations by Paul Higgs (2026), using four building blocks (two letters, each in two hands). No experiment is reported in the paper."
+  result: "In the simulations, one hand usually won when one of the three conditions held. Whether strands of opposite hands can pair up is disputed in experiments, and the author notes that RNA building blocks are unlikely to switch hands quickly."
+  would_change_mind: "Lab tests of enzyme-free RNA copying under these conditions where a mixed pool stays evenly split, or evidence that RNA was not the first molecule of life to settle on one hand."
+  why_matters: "Handedness is a basic feature of life's molecules, and this offers a route that works on simple RNA strands before life had enzymes."
+  written_by: "Biologist"
