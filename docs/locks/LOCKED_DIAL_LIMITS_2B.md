@@ -32,3 +32,11 @@ P3. baryon_asymmetry = 6 (others ours): l.s07g.baryon-silk FAIL; s07g FAIL; s07 
 P4. fluctuation_amplitude = 6: l.s09.q-encounters CONTESTED; l.s07.q-cooling still PASS; s09 CONTESTED; life, minds, carers not PASS; stars unchanged.
 P5. Python and JS agree on P3 and P4 and at the cut points (5.35 / 5.36, 4.99 / 5).
 P6. `python3 -m verify` valid; full pytest passes; site builds.
+
+## Results (run 2026-12-16 after the lock commit)
+- P1 HELD: at ours both links PASS; every stage keeps its status.
+- P2 HELD: run_atlas_parity on 3151 grid points: Python vs JS 0 mismatches (stages, verdicts, links, tables, box); the report is unchanged because the grid holds the new dial at ours.
+- P3 HELD: baryon_asymmetry 6 gives s07g FAIL and stars, fusion, chemistry, planets, life BLOCKED; atoms and records PASS.
+- P4 HELD, with one note: fluctuation_amplitude 6 gives l.s09.q-encounters CONTESTED, q-cooling PASS, s09 CONTESTED, stars PASS. Life stays OPEN as at ours: a CONTESTED step does not block later steps under the propagation rule, so "not PASS" holds only because life is OPEN anyway.
+- P5 HELD: Python and JS agree at 5.35 / 5.36 / 6 and 4.99 / 5 / 6.
+- P6 HELD: `python3 -m verify` valid (1712 files, 79 warnings); full pytest 404 passed, 34 skipped; check-models and check-builder pass; graph edges 44.

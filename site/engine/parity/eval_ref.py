@@ -24,11 +24,13 @@ LAMBDA_T0 = 36.7
 WEAK_SCALE_MAX = 5
 THETA_HOYLE = 0.19
 Q_COOLING = 0.05
+BARYON_SILK = 5.36
+Q_ENCOUNTERS = 5
 KB = 1.380649e-23
 QE = 1.602176634e-19
 
 OURS = dict(dimensions=3, alpha=A0_DIAL, beta=B0_DIAL, strong=0, arrow=1, cosmological_constant=1,
-            weak_scale=1, strong_cp_angle=0, fluctuation_amplitude=1)
+            weak_scale=1, strong_cp_angle=0, fluctuation_amplitude=1, baryon_asymmetry=1)
 
 D1_TABLE = {
     "1": {"extrema": [["min", 1.0]], "stable_circular_orbit": True},
@@ -173,6 +175,7 @@ def links_of(d):
     v = d.get("weak_scale", 1)
     th = d.get("strong_cp_angle", 0)
     q = d.get("fluctuation_amplitude", 1)
+    eta = d.get("baryon_asymmetry", 1)
     lo, hi, me = hydrogen_box(a, b)
     tab = table(a, s)
     Ltab = tab["L"]
@@ -194,6 +197,7 @@ def links_of(d):
     add("l.s07.coulomb-barrier", "PASS" if a * a * b >= BARRIER else "FAIL")
     add("l.s07.star-mass-window", "PASS" if xstar >= 1 / 100 else ("FAIL" if xstar < K_ADAMS else "CONTESTED"))
     add("l.s07.q-cooling", "PASS" if q > Q_COOLING else "FAIL")
+    add("l.s07g.baryon-silk", "PASS" if eta < BARYON_SILK else "FAIL")
     add("l.s07g.lambda-galaxies", "PASS" if L < LAMBDA_GALAXY else "FAIL")
     add("l.s05.carbon-nuclei", "PASS" if 0.1 * (1 + s) >= 0.3 * math.sqrt(a) else "FAIL")
     add("l.s05.hydrogen-stable", "PASS" if lo > me else ("FAIL" if hi < me else "CONTESTED"))
@@ -208,6 +212,7 @@ def links_of(d):
         pp = "PASS"
     add("l.s08.pp-chain", pp)
     add("l.s08.theta-hoyle", "PASS" if th < THETA_HOYLE else "FAIL")
+    add("l.s09.q-encounters", "PASS" if q < Q_ENCOUNTERS else "CONTESTED")
     add("l.s09.planet-orbits", "PASS" if n == 3 else "FAIL")
     if L >= LAMBDA_LIFE:
         ll = "PASS"
@@ -250,6 +255,7 @@ LINK_TO = {
     "l.s07.coulomb-barrier": "s07.stars",
     "l.s07.star-mass-window": "s07.stars",
     "l.s07.q-cooling": "s07.stars",
+    "l.s07g.baryon-silk": "s07g.galaxies",
     "l.s07g.lambda-galaxies": "s07g.galaxies",
     "l.s05.carbon-nuclei": "s05.hydrogen-table",
     "l.s05.hydrogen-stable": "s05.hydrogen-table",
@@ -260,6 +266,7 @@ LINK_TO = {
     "l.s08.hoyle-window": "s08.fusion-hoyle",
     "l.s08.pp-chain": "s08.fusion-hoyle",
     "l.s08.theta-hoyle": "s08.fusion-hoyle",
+    "l.s09.q-encounters": "s09.planets",
     "l.s09.planet-orbits": "s09.planets",
     "l.s11.lambda-lifetime": "s11.life",
     "l.s10.landauer": "s10.records",

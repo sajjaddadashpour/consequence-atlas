@@ -30,6 +30,9 @@ export const LAMBDA_T0 = 36.7; // Gyr, t = 36.7 / sqrt(|x|) for x < 0
 export const WEAK_SCALE_MAX = 5; // v / v_ours, Agrawal et al. 1998 sec. 3
 export const THETA_HOYLE = 0.19; // rad, Ubaldi 2010 sec. 3.2 (cos theta > 0.982)
 export const Q_COOLING = 0.05; // Q / Q_ours, Q ~ 1e-6 with Q_ours = 2.0e-5 (Tegmark & Rees 1998; TARW 2006)
+// Added in atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md).
+export const BARYON_SILK = 5.36; // eta / eta_ours: xi_b < xi_c (TARW 2006 Table 4) with xi_b/xi_c = 0.187 (Planck 2018)
+export const Q_ENCOUNTERS = 5; // Q / Q_ours: Q ~ 1e-4 (Tegmark & Rees 1998 eq. 19, flagged uncertain by the authors)
 export const KB = 1.380649e-23;
 export const QE = 1.602176634e-19;
 
@@ -43,6 +46,7 @@ export const OURS = Object.freeze({
   weak_scale: 1,
   strong_cp_angle: 0,
   fluctuation_amplitude: 1,
+  baryon_asymmetry: 1,
 });
 
 export const DIAL_DEFS = [
@@ -54,6 +58,7 @@ export const DIAL_DEFS = [
   { id: "weak_scale", name: "Weak scale (Higgs vacuum value)", symbol: "v/v_ours", units: "ratio to our Higgs vacuum value (Yukawa couplings and strong scale held fixed)", range: [0.1, 10], scale: "log", default: 1, locked: false, sources: ["agrawal1998", "hogan2000"] },
   { id: "strong_cp_angle", name: "Strong CP angle", symbol: "θ", units: "radians (ours is below 1e-10, taken as 0)", range: [0, 3.14159], scale: "linear", default: 0, locked: false, sources: ["ubaldi2010"] },
   { id: "fluctuation_amplitude", name: "Early ripple size", symbol: "Q/Q_ours", units: "ratio to our primordial fluctuation amplitude Q = 2.0e-5", range: [0.01, 100], scale: "log", default: 1, locked: false, sources: ["tegmark-rees1998", "tarw2006", "planck2018"] },
+  { id: "baryon_asymmetry", name: "Matter left over after antimatter", symbol: "η/η_ours", units: "baryons per photon, relative to ours (dark matter per photon held at ours)", range: [0.01, 100], scale: "log", default: 1, locked: false, sources: ["tarw2006", "planck2018", "hogan2000"] },
   { id: "arrow", name: "Arrow of time and records", symbol: "arrow", units: "0 = reversible laws, equilibrium start; 1 = reversible laws, low-entropy start (ours); 2 = irreversible laws", range: [0, 2], scale: "discrete", default: 1, locked: false, sources: ["rovelli2020", "wolpert1992"] },
 ];
 export const dials = DIAL_DEFS;
@@ -119,6 +124,7 @@ export function normalizeDials(raw) {
   const v = r.weak_scale ?? r["weak-scale"] ?? OURS.weak_scale;
   const th = r.strong_cp_angle ?? r["strong-cp-angle"] ?? r.theta ?? OURS.strong_cp_angle;
   const q = r.fluctuation_amplitude ?? r["fluctuation-amplitude"] ?? r.Q ?? OURS.fluctuation_amplitude;
+  const eta = r.baryon_asymmetry ?? r["baryon-asymmetry"] ?? r.eta ?? OURS.baryon_asymmetry;
   return {
     dimensions: Math.round(Number(n)),
     alpha: Number(a),
@@ -129,6 +135,7 @@ export function normalizeDials(raw) {
     weak_scale: Number(v),
     strong_cp_angle: Number(th),
     fluctuation_amplitude: Number(q),
+    baryon_asymmetry: Number(eta),
   };
 }
 
@@ -258,6 +265,7 @@ export function lambdaLifetimeGyr(x) {
 function linksOf(d) {
   const n = d.dimensions, a = d.alpha, b = d.beta, s = d.strong, arr = d.arrow, L = d.cosmological_constant;
   const v = d.weak_scale ?? OURS.weak_scale, th = d.strong_cp_angle ?? OURS.strong_cp_angle, q = d.fluctuation_amplitude ?? OURS.fluctuation_amplitude;
+  const eta = d.baryon_asymmetry ?? OURS.baryon_asymmetry;
   const box = hydrogenBox(a, b);
   const tab = table(a, s);
   const Ltab = tab.L;
@@ -326,6 +334,11 @@ function linksOf(d) {
     q > Q_COOLING ? "PASS early ripples above about 1/20 of ours (Q > 1e-6): gas in galaxies cools within a Hubble time."
       : "FAIL ripples below about 1/20 of ours: galaxies form late and thin, and their gas never cools into stars (Tegmark & Rees 1998).");
 
+  add("l.s07g.baryon-silk", "s03.orbits-atoms-gravity", "s07g.galaxies", "DERIVED-UNDER-ASSUMPTION", ["tarw2006", "planck2018"],
+    eta < BARYON_SILK ? "PASS" : "FAIL",
+    eta < BARYON_SILK ? "PASS matter excess below about 5.4x ours: dark matter still outweighs ordinary matter, so the seeds of galaxies survive."
+      : "FAIL matter excess 5.4x ours or more: ordinary matter outweighs dark matter and Silk damping wipes out the seeds of galaxies (TARW 2006).");
+
   add("l.s07g.lambda-galaxies", "s03.orbits-atoms-gravity", "s07g.galaxies", "DERIVED-UNDER-ASSUMPTION",
     ["weinberg1987", "msw1998", "planck2018", "derive.d10"],
     L < LAMBDA_GALAXY ? "PASS" : "FAIL",
@@ -385,6 +398,11 @@ function linksOf(d) {
     th < THETA_HOYLE ? "PASS" : "FAIL",
     th < THETA_HOYLE ? "PASS strong CP angle below 0.19 rad (11 degrees): the Hoyle resonance stays above the three-alpha threshold (Ubaldi 2010)."
       : "FAIL angle 0.19 rad or more: the Hoyle resonance drops below threshold and stars make no carbon.");
+
+  add("l.s09.q-encounters", "s07.stars", "s09.planets", "CONJECTURE", ["tegmark-rees1998"],
+    q < Q_ENCOUNTERS ? "PASS" : "CONTESTED",
+    q < Q_ENCOUNTERS ? "PASS early ripples below about 5x ours: galaxies are sparse enough that passing stars rarely disturb planets."
+      : "CONTESTED ripples 5x ours or more: galaxies are so dense that passing stars may knock planets off their orbits; the authors call this limit uncertain (Tegmark & Rees 1998).");
 
   add("l.s09.planet-orbits", "s07.stars", "s09.planets", "IMPORTED", ["tegmark1997", "adams2019"],
     n === 3 ? "PASS" : "FAIL",
@@ -514,6 +532,8 @@ export function windowsAt(d) {
       weak_scale_max: WEAK_SCALE_MAX,
       strong_cp_angle_max: THETA_HOYLE,
       fluctuation_amplitude_min: Q_COOLING,
+      fluctuation_amplitude_max: Q_ENCOUNTERS,
+      baryon_asymmetry_max: BARYON_SILK,
     },
   };
 }
@@ -676,7 +696,7 @@ function summarise(ev, featured) {
 }
 
 function isOursOthers(hold, xId, yId) {
-  const keys = ["dimensions", "alpha", "beta", "strong", "arrow", "cosmological_constant", "weak_scale", "strong_cp_angle", "fluctuation_amplitude"];
+  const keys = ["dimensions", "alpha", "beta", "strong", "arrow", "cosmological_constant", "weak_scale", "strong_cp_angle", "fluctuation_amplitude", "baryon_asymmetry"];
   for (const k of keys) {
     if (k === xId || k === yId) continue;
     if (hold[k] !== OURS[k]) return false;

@@ -63,7 +63,7 @@ for (let i = 0; i < 400; i++) {
 }
 // edges the rules care about
 settings.push({ dimensions: 4 }, { dimensions: 2 }, { arrow: 0 }, { arrow: 2 }, { cosmological_constant: 500 }, { cosmological_constant: -20 },
-  { alpha: 0.25 }, { alpha: 0.5 }, { beta: 50 }, { beta: 90 }, { strong: 0.1 }, { strong: -0.1 }, { weak_scale: 6 }, { strong_cp_angle: 0.3 }, { fluctuation_amplitude: 0.02 });
+  { alpha: 0.25 }, { alpha: 0.5 }, { beta: 50 }, { beta: 90 }, { strong: 0.1 }, { strong: -0.1 }, { weak_scale: 6 }, { strong_cp_angle: 0.3 }, { fluctuation_amplitude: 0.02 }, { fluctuation_amplitude: 6 }, { baryon_asymmetry: 6 });
 
 let compared = 0;
 for (const dials of settings) {
