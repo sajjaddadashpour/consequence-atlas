@@ -162,13 +162,14 @@ def attempt_links(root: Path, attempts: dict[str, dict], crosslinks: list[dict])
                 continue
             if kind not in LINEAGE_WORD or to not in attempts:
                 continue
-            a["tie"].append(f'{LINEAGE_WORD[kind]}: {attempts[to]["n"]}')
+            guess = " (guess)" if str(e.get("basis") or "").strip() == "guess" else ""
+            a["tie"].append(f'{LINEAGE_WORD[kind]}{guess}: {attempts[to]["n"]}')
             if kind == "descends-from":
-                attempts[to]["tie"].append(f'Led to: {a["n"]}')
+                attempts[to]["tie"].append(f'Led to{guess}: {a["n"]}')
             elif kind == "shares-prediction":
-                attempts[to]["tie"].append(f'Shares a prediction with: {a["n"]}')
+                attempts[to]["tie"].append(f'Shares a prediction with{guess}: {a["n"]}')
             elif kind == "reduces-to":
-                attempts[to]["tie"].append(f'Comes out of: {a["n"]}')
+                attempts[to]["tie"].append(f'Comes out of{guess}: {a["n"]}')
     for a in attempts.values():
         a["tie"] = list(dict.fromkeys(a["tie"]))
 
