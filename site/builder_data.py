@@ -29,6 +29,7 @@ ENGINE_DIALS = (
     ("weak_scale", "weak-scale"),
     ("strong_cp_angle", "strong-cp-angle"),
     ("fluctuation_amplitude", "fluctuation-amplitude"),
+    ("baryon_asymmetry", "baryon-asymmetry"),
 )
 
 # Eras: each starts at one stage; a stage belongs to the latest era that starts at or before its

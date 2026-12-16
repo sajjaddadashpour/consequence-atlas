@@ -11,12 +11,12 @@ sources:
 - tegmark-rees1998
 - tarw2006
 - planck2018
-notes: 'Added 2026-12-15 by the causal-chain pass. It exists so that attempts which explain this quantity have a target. Test slate B (a.test.slateb) already ran Q as an offline dial and recorded a window for it in absolute units; that run is separate from the engine. Live atlas link with a window on this dial: l.s07.q-cooling (fails at 0.05 or less). Made live in atlas@locked-2026-12-15a (docs/locks/LOCKED_DIAL_LIMITS_3.md). Still a proposal: l.s09.q-encounters (docs/proposals/links-dials-2026-12-15/, upper cut, uncertain).'
+notes: 'Added 2026-12-15 by the causal-chain pass. It exists so that attempts which explain this quantity have a target. Test slate B (a.test.slateb) already ran Q as an offline dial and recorded a window for it in absolute units; that run is separate from the engine. Live atlas link with a window on this dial: l.s07.q-cooling (fails at 0.05 or less). Made live in atlas@locked-2026-12-15a (docs/locks/LOCKED_DIAL_LIMITS_3.md). Upper cut l.s09.q-encounters (5x ours, CONTESTED above it because the source calls it uncertain) made live in atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md).'
 plain:
   summary: How lumpy the young universe was, compared with ours; the seeds that later grew into galaxies.
   says: The young universe was almost perfectly smooth, with tiny ripples in density. Gravity grew those ripples into galaxies, stars and planets. This dial sets the size of the ripples compared with ours.
   evidence: 'Our value is measured from the cosmic microwave background (Planck). Tegmark and Rees worked out what happens if the ripples were smaller or larger: too small and gas never cools into galaxies; too large and matter collapses into dense clumps and black holes.'
-  result: The atlas now uses a lower cut. Below about a twentieth of our ripple size, the step from galaxies to stars fails. An upper cut is still only proposed. An offline run (test slate B) also tried it as a dial. The galaxies link holds it at our value.
+  result: The atlas now uses a lower cut. Below about a twentieth of our ripple size, the step from galaxies to stars fails. Above about five times our ripple size, the step from stars to planets is marked disputed, because passing stars may disturb planets; the source calls that limit uncertain. An offline run (test slate B) also tried it as a dial. The galaxies link holds it at our value.
   would_change_mind: A simulation that moves the cooling cut by a large factor would move this window; a finding that galaxies form across a much wider range would weaken its role.
   why_matters: Inflation, bounces and other starting-condition programs all claim to explain the size of these ripples. Without this dial they could point only at galaxies in general.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
