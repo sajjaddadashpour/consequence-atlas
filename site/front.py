@@ -17,6 +17,8 @@ from pathlib import Path
 
 from ruamel.yaml import YAML
 
+from verify.teams import badge as confirm_badge, team_names
+
 GITHUB_BLOB = "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/"
 
 # Nobody outside the project has signed off on a card yet. There is no record field for an outside
@@ -75,6 +77,7 @@ def load_attempts(root: Path, crosslinks: list[dict]) -> dict[str, dict]:
         with reg_path.open(encoding="utf-8") as fh:
             register = {row["card_id"]: row for row in csv.DictReader(fh)}
     cx = {c["id"]: c for c in crosslinks}
+    names = team_names(root)
     out: dict[str, dict] = {}
     for path in sorted((root / "atlas" / "attempts" / "programs").glob("*.yaml")):
         doc = y.load(path.read_text(encoding="utf-8")) or {}
@@ -110,6 +113,8 @@ def load_attempts(root: Path, crosslinks: list[dict]) -> dict[str, dict]:
             "explains": [e.get("target") for e in doc.get("explains") or [] if isinstance(e, dict) and e.get("target")],
             "lineage": [e for e in doc.get("lineage") or [] if isinstance(e, dict)],
             "related": [r for r in doc.get("related") or [] if isinstance(r, str)],
+            # Gardener mark: latest confirmation {team, date}, or None for "Not yet confirmed". Never the label.
+            "cf": confirm_badge(doc.get("confirmed"), names),
             "url": GITHUB_BLOB + path.relative_to(root).as_posix(),
         }
     return out
@@ -234,6 +239,7 @@ def build_front(root: Path, index: dict) -> dict:
             "sum": p.get("summary") or link.get("notes") or "", "says": p.get("says") or "", "ev": p.get("evidence") or "",
             "res": p.get("result") or "", "chg": p.get("would_change_mind") or "",
             "dials": [names[d] for d in used], "dial_ids": used, "url": link.get("github") or "",
+            "cf": link.get("confirmed_badge"),
         }
 
     entries = [link_entry(l) for l in links]

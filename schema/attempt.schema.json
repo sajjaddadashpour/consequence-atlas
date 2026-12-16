@@ -331,6 +331,10 @@
     "plain": {
       "$ref": "plain.schema.json",
       "description": "Optional plain-English block for a curious non-specialist (schema/plain.schema.json). Rival attempts that have their own x.attempt.* cross-field card carry the block there instead; this is for attempts without one. Same rules: no figures the record lacks, no wording stronger than the label."
+    },
+    "confirmed": {
+      "$ref": "confirmation.schema.json",
+      "description": "Optional gardener confirmations (schema/confirmation.schema.json). Separate from label: confirming never changes the label."
     }
   }
 }

@@ -29,6 +29,16 @@
     return '<span class="pill"><span class="mark-code">' + escapeHtml(label || "") + "</span></span>";
   }
 
+  // Gardener mark, beside the label mark. Built from item.confirmed_badge (site/build.py, team names from TEAMS.yaml).
+  function confirmBadge(item) {
+    const b = item && item.confirmed_badge;
+    if (b && b.team) {
+      return '<span class="confirm yes">Confirmed by ' + escapeHtml(b.team) +
+        (b.date ? ' <time datetime="' + escapeHtml(b.date) + '">' + escapeHtml(b.date) + "</time>" : "") + "</span>";
+    }
+    return '<span class="confirm">Not yet confirmed</span>';
+  }
+
   function markWords(label) {
     return window.AtlasMarks ? window.AtlasMarks.words(label) : String(label || "");
   }
@@ -233,7 +243,7 @@
       ? '<span class="row-sum">' + escapeHtml(item.summary) + "</span>"
       : '<span class="row-sum">' + escapeHtml(name) + '</span><span class="row-none">Plain-English summary not written yet</span>';
     return lead +
-      '<span class="row-meta">' + mark(item.label) +
+      '<span class="row-meta">' + mark(item.label) + confirmBadge(item) +
       '<span class="row-kind">' + escapeHtml(kindWords(item)) + (item.legacy ? " · legacy" : "") + "</span>" +
       (item.summary ? '<span class="row-name">' + escapeHtml(name) + "</span>" : "") +
       "</span>";
@@ -477,7 +487,7 @@
   function renderRecord(item) {
     const sentences = (item.status_sentences || []).map(function (line) { return "<p>" + escapeHtml(line) + "</p>"; }).join("");
     const tech = item.type === "link" ? renderLink(item) : item.type === "crosslink" ? renderCrosslink(item) : renderCard(item);
-    return '<div class="sure">' + mark(item.label) + sentences + "</div>" +
+    return '<div class="sure">' + mark(item.label) + " " + confirmBadge(item) + sentences + "</div>" +
       prototypeCallout(item) +
       plainBlock(item) +
       relatedBlock(item) +

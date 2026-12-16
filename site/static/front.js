@@ -8,6 +8,11 @@
   var metro = $("metro"), sp = $("sp"), rp = $("rp");
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function row(t, v) { return v ? "<dt>" + t + "</dt><dd>" + esc(v) + "</dd>" : ""; }
+  // Gardener mark: {team, date} of the latest confirmation, or null. Shown beside the label or verdict tag.
+  function confirmHTML(cf) {
+    if (cf && cf.team) return "<span class=\"confirm yes\">Confirmed by " + esc(cf.team) + (cf.date ? " <time datetime=\"" + esc(cf.date) + "\">" + esc(cf.date) + "</time>" : "") + "</span>";
+    return "<span class=\"confirm\">Not yet confirmed</span>";
+  }
   function safeUrl(u) { return /^https:\/\/github\.com\//.test(u || "") ? u : "#"; }
 
   function cardHTML(id) {
@@ -15,7 +20,7 @@
     if (!r) return "";
     var draft = /field owner to check/.test(r.wb || "");
     var flag = (r.wb || "").match(/;\s*((?:thin source|check closely)[^)]*)\)/);
-    return "<h3>" + esc(r.n) + "</h3><span class=\"tag " + esc(r.v) + "\">" + esc(V[r.v]) + "</span><span class=\"area\">" + esc(r.area) + (r.by ? " · " + esc(r.by) : "") + "</span>" +
+    return "<h3>" + esc(r.n) + "</h3><span class=\"tag " + esc(r.v) + "\">" + esc(V[r.v]) + "</span> " + confirmHTML(r.cf) + "<span class=\"area\">" + esc(r.area) + (r.by ? " · " + esc(r.by) : "") + "</span>" +
       "<p style=\"margin:.4rem 0 0;font-size:1.12rem\">" + esc(r.sum) + "</p>" +
       (r.plain ? "" : "<p class=\"note\">Plain-English text for this card is not written yet.</p>") +
       (draft ? "<p class=\"note\">First draft by Claude; a field expert has not checked it yet" + (flag ? " (" + esc(flag[1]) + ")" : "") + ".</p>" : "") +
@@ -30,7 +35,7 @@
 
   function linkHTML(l, open) {
     var tag = l.label === "CONTESTED" ? "disputed" : l.label === "CONJECTURE" ? "guess" : "";
-    return "<div class=\"lk\"><b>" + esc(l.from) + " to " + esc(l.to) + "</b><br><span class=\"tag " + tag + "\">" + esc(l.word) + "</span>" +
+    return "<div class=\"lk\"><b>" + esc(l.from) + " to " + esc(l.to) + "</b><br><span class=\"tag " + tag + "\">" + esc(l.word) + "</span> " + confirmHTML(l.cf) +
       "<p style=\"margin:.1rem 0 0\">" + esc(l.sum) + "</p>" +
       (l.dials.length ? "<p class=\"note\">Depends on the dials: " + esc(l.dials.join(", ")) + "</p>" : "") +
       "<details" + (open ? " open" : "") + "><summary>Explain it</summary><dl>" + row("What it says", l.says) + row("How we know", l.ev) + row("Where it stands", l.res) + row("What would change our mind", l.chg) + "</dl>" +

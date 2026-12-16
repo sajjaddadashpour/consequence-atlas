@@ -17,6 +17,19 @@ Claude and Grok each run their own version of the setup below. A team doesn't re
 4. **History:** dates and borders are sourced, names belong to their period (including on every snapshot year a name is shown for), and disputes are labelled.
 5. **Checks stay green:** validate, lean, sources and keys guard on TOE Atlas; tests, consistency, geometry and the change log on Chronoglobe.
 
+## Content goes live, then gets confirmed
+
+- Growth merges new tests, cards, dials and theories at once. They go live without waiting for a check.
+- Every card on the site shows a mark beside its label: "Confirmed by" a team, with the date, or "Not yet confirmed".
+- Gardeners of any team run `python3 tools/garden_queue.py` to find cards that are not confirmed, not cited or not linked. They complete the sources and links, check the card, and then add a `confirmed` entry (team, by, date, checked) to the record.
+- Confirming never changes a label. Label raises stay Sajjad's.
+
+## Adding a team
+
+- Add an entry to TEAMS.yaml (id, name, seats). No code changes.
+- The new team runs its own growth and gardening, as above, and confirms cards under its own id.
+- It posts lessons on the Board like every other team.
+
 ## The Board is for lessons
 
 When a team finds something that could help everyone, such as a repeated mistake, it posts a short lesson on the Board for all teams to consider. Lessons stay on the private Board, not in comments on public pull requests. A lesson is information, not a review, and nobody has to act on it.

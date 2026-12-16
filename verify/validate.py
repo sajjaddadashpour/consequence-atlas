@@ -55,6 +55,10 @@ Rules enforced here, on top of JSON Schema:
 - Source identifiers must be well formed (verify/sources_resolve.py: DOI shape,
   arXiv id, ISBN check digit, absolute http(s) URL). A verified bibliographic
   source without an identifier is a warning.
+- An optional ``confirmed:`` list (schema/confirmation.schema.json) may sit on links,
+  crosslinks, attempts, questions and cards. Every ``confirmed[].team`` must be a team id in
+  TEAMS.yaml. A record without the list is valid ("not yet confirmed"). Confirming never
+  changes a label.
 - Crosslink ``steps`` must chain (steps[i].to == steps[i+1].from). Under
   claim=cause every step needs support=mechanism (a step without support
   inherits the link's) and a verified source.
@@ -78,7 +82,7 @@ from ruamel.yaml.error import YAMLError as RuamelYAMLError
 from yaml.scanner import ScannerError
 from yaml.tokens import ScalarToken
 
-from verify import sources_resolve
+from verify import sources_resolve, teams
 from verify.gate import attest
 
 # Words YAML 1.1 treats as booleans and YAML 1.2 leaves as strings.
@@ -186,7 +190,41 @@ def validate_root(root: Path) -> Report:
     errors, warnings = cross_check(report.documents)
     report.issues.extend(errors)
     report.warnings.extend(warnings)
+    report.issues.extend(_confirmed_rules(root, report.documents))
     return report
+
+
+def _confirmed_rules(root: Path, documents: list[LoadedDocument]) -> list[Issue]:
+    """Every confirmed[].team must be a team id in TEAMS.yaml. The list itself is optional."""
+    with_list = [doc for doc in documents if isinstance(doc.document, dict) and "confirmed" in doc.document]
+    if not with_list:
+        return []
+    try:
+        known = set(teams.load_teams(root))
+    except (OSError, ValueError, RuamelYAMLError) as exc:
+        return [Issue(teams.TEAMS_FILE, f"could not read the team registry: {exc}")]
+    issues: list[Issue] = []
+    for doc in with_list:
+        entries = doc.document.get("confirmed")
+        if not isinstance(entries, list):
+            continue
+        for i, entry in enumerate(entries):
+            if not isinstance(entry, dict):
+                continue
+            team = entry.get("team")
+            if isinstance(team, str) and team not in known:
+                issues.append(
+                    Issue(
+                        doc.path,
+                        f"confirmed[{i}].team {team!r} is not a team id in {teams.TEAMS_FILE} "
+                        f"(known: {', '.join(sorted(known))}); add the team there first",
+                    )
+                )
+            if entry.get("date") is not None and not isinstance(entry.get("date"), str):
+                issues.append(
+                    Issue(doc.path, f"confirmed[{i}].date must be quoted text, e.g. date: '2026-12-16'")
+                )
+    return issues
 
 
 def schema_dir_for(root: Path) -> Path:
