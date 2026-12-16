@@ -1,15 +1,15 @@
 id: x.attempt.warm-inflation
 a:
   field: physics
-  pattern: "Open question x.attempt.cosmic-origin-question: Why is there a universe / what came 'before' the big bang?"
+  pattern: "Open question x.attempt.initial-conditions-question: What set the initial conditions of the hot big bang?"
   refs:
-  - x.attempt.cosmic-origin-question
+  - x.attempt.initial-conditions-question
 b:
   field: physics
   pattern: "Rival: Warm inflation. The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed."
   refs:
   - a.prog.warm-inflation
-connection: "Rival answer to x.attempt.cosmic-origin-question. The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed. Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.cosmic-origin-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.warm-inflation holds the checked source and the literature verdict."
+connection: "Rival answer to x.attempt.initial-conditions-question. The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed. Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.initial-conditions-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.warm-inflation holds the checked source and the literature verdict."
 label: CONJECTURE
 support: mechanism
 claim: cause
@@ -20,25 +20,20 @@ status: contested
 proposed_by: claude
 notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
 relation: exclusive
-rival_set: q.physics.cosmic-origin
+rival_set: q.physics.initial-conditions
 rival_role: rival
 rivals:
-- x.attempt.cosmic-origin-question
-- x.attempt.hartle-hawking
-- x.attempt.vilenkin-tunneling
-- x.attempt.tryon
-- x.attempt.lqc-bounce
-- x.attempt.cyclic
-- x.attempt.emergent-universe
-- x.attempt.cpt-universe
-- x.attempt.steady-state
-- x.attempt.tired-light
-- x.attempt.plasma-cosmology
-- x.attempt.electric-universe
-- x.attempt.milne
+- x.attempt.initial-conditions-question
+- x.attempt.inflation
+- x.attempt.ekpyrotic
+- x.attempt.string-gas
+- x.attempt.pre-big-bang
+- x.attempt.matter-bounce
+- x.attempt.vsl
+- x.attempt.carroll-chen
 - x.attempt.warm-inflation
 - x.attempt.axion-monodromy
-- x.attempt.cosmic-origin-other
+- x.attempt.initial-conditions-other
 plain:
   summary: "Warm inflation keeps the universe warm while it inflates."
   says: "Berera proposes that the field driving inflation keeps turning some of its energy into radiation, so the seeds of galaxies come from heat-driven fluctuations."
