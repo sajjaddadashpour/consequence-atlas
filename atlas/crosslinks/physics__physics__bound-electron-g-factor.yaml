@@ -4,13 +4,13 @@ a:
   pattern: "Bound-state quantum electrodynamics (QED): the magnetic moment of an electron bound in a hydrogen-like ion, its g factor, is predicted from the Dirac equation plus QED corrections organised as a double series in alpha (radiative loops) and Z alpha (binding to the nucleus). The free-electron value is about 2.00232; binding lowers it (Dirac term 2/3 (1 + 2 sqrt(1 - (Z alpha)^2)))."
 b:
   field: physics
-  pattern: "Penning-trap measurements of the ratio of spin-precession to cyclotron frequency in single hydrogen-like ions (12C5+, 28Si13+) agree with the bound-state QED prediction at parts in 10^10 to 10^11. Using the theory for carbon, the same measurement fixes the electron's atomic mass (Sturm et al. 2014, Nature 506, 467), which CODATA 2022 adopts."
+  pattern: "Penning-trap measurements of the ratio of spin-precession to cyclotron frequency in single hydrogen-like ions (12C5+, 28Si13+) reach parts in 10^10 to 10^11. For 12C5+, using the theory for carbon, the measurement fixes the electron's atomic mass (Sturm et al. 2014, Nature 506, 467), which CODATA 2022 adopts. For 28Si13+ the comparison with theory is not settled: before the December 2026 two-loop terms the residual was about 6 standard deviations, and the calculation that shrinks it (arXiv:2612.15584 v1) is not yet refereed."
 connection: "Because theory for the g factor is so precise, a measured g-factor ratio can be turned into the electron mass. The heavier ion (silicon) is then a test of the QED binding terms, since higher powers of Z alpha matter more there."
 label: ESTABLISHED
 support: mechanism
 claim: cause
 link_type: causes
-breaks_if: "The picture breaks if, after all calculated terms are included, a measured hydrogen-like g factor disagreed with QED by many times the combined theory and experiment uncertainty, in a pattern that grows with Z faster than the uncalculated terms allow, or if electron masses from different ions disagreed beyond their errors. So far, differences have been traced to missing or mis-calculated terms."
+breaks_if: "The card breaks if, once the remaining single-log and constant two-loop terms at order alpha^2 (Z alpha)^6 have been calculated and refereed, the 28Si13+ residual still exceeds about 5 standard deviations of the combined uncertainty, or if electron masses from different ions disagree beyond their errors. It also breaks if an independent recomputation of b63 or of the light-by-light logarithm disagrees with Czarnecki and Puchalski 2026 beyond its stated error. The silicon gap has been attributed to missing terms in a not-yet-refereed preprint (arXiv:2612.15584 v1); that attribution is not established."
 sources:
 - "sturm2013-si-g"
 - "sturm2014-electron-mass"
@@ -49,7 +49,7 @@ plain:
   summary: "An electron held by a single nucleus behaves like a tiny magnet. Physicists can predict its strength to about eleven decimal places, and measure it just as well."
   says: "Quantum theory of light and electrons (QED) predicts how strong the electron's magnet is when it orbits a bare nucleus. Comparing that prediction with measurements on trapped carbon and silicon ions tests the theory and tells us the electron's mass."
   evidence: "Single-ion Penning-trap measurements (Sturm and colleagues, 2013 and 2014), the CODATA 2022 tables of constants, and the QED calculations of Czarnecki and colleagues."
-  result: "Theory and experiment agree for carbon. For silicon a gap of about 6 standard deviations remained. A new, not yet refereed calculation (December 2026) would shrink it to about 2; that step is not established."
+  result: "Carbon, with theory, fixes the electron mass; the independent checks are other ions and other routes to the electron mass, and silicon tests the binding terms. For silicon a gap of about 6 standard deviations remained. A new, not yet refereed calculation (December 2026) would shrink it to about 2; that step is not established."
   would_change_mind: "A gap between theory and measurement that stays after all the missing terms are calculated, or different ions giving different electron masses."
   why_matters: "It fills a gap in the atlas: the electron mass, used by every atom card, comes from this test. It is also one of the sharpest checks that QED is right."
   written_by: "Physicist"
