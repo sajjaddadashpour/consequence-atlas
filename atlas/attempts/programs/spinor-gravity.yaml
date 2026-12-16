@@ -1,0 +1,31 @@
+id: a.prog.spinor-gravity
+kind: program
+title: "Spinor gravity (Wetterich)"
+statement: "Spacetime's metric is not fundamental but a composite of fermion (spinor) fields; gravity emerges from a theory of spinors alone."
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-program
+  by: "Wetterich 2003"
+  ref: "arxiv:hep-th/0307145"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.gravity-emergence-question
+- x.attempt.spinor-gravity
+explains:
+- target: s03.orbits-atoms-gravity
+  how: "Builds gravity out of spinor fields instead of taking the metric as given."
+  basis: guess
+sources:
+- reg.spinor-gravity
+changes_if: "No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Wetterich 2003 (arxiv:hep-th/0307145)."
+lineage:
+- type: "shares-prediction"
+  to: "a.prog.induced-gravity"
+  basis: "guess"
+  prediction: "The metric and Newton's constant come out of a more basic matter theory"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). Both make gravity a derived quantity; the shared claim is the guess."

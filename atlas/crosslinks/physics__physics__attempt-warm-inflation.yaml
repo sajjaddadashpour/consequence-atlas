@@ -1,0 +1,49 @@
+id: x.attempt.warm-inflation
+a:
+  field: physics
+  pattern: "Open question x.attempt.cosmic-origin-question: Why is there a universe / what came 'before' the big bang?"
+  refs:
+  - x.attempt.cosmic-origin-question
+b:
+  field: physics
+  pattern: "Rival: Warm inflation. The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed."
+  refs:
+  - a.prog.warm-inflation
+connection: "Rival answer to x.attempt.cosmic-origin-question. The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed. Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.cosmic-origin-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.warm-inflation holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: The primordial gravitational-wave signal (tensor-to-scalar ratio), the tilt of the fluctuation spectrum and non-Gaussianity in CMB and large-scale-structure data."
+sources:
+- reg.warm-inflation
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: exclusive
+rival_set: q.physics.cosmic-origin
+rival_role: rival
+rivals:
+- x.attempt.cosmic-origin-question
+- x.attempt.hartle-hawking
+- x.attempt.vilenkin-tunneling
+- x.attempt.tryon
+- x.attempt.lqc-bounce
+- x.attempt.cyclic
+- x.attempt.emergent-universe
+- x.attempt.cpt-universe
+- x.attempt.steady-state
+- x.attempt.tired-light
+- x.attempt.plasma-cosmology
+- x.attempt.electric-universe
+- x.attempt.milne
+- x.attempt.warm-inflation
+- x.attempt.axion-monodromy
+- x.attempt.cosmic-origin-other
+plain:
+  summary: "Warm inflation keeps the universe warm while it inflates."
+  says: "Berera proposes that the field driving inflation keeps turning some of its energy into radiation, so the seeds of galaxies come from heat-driven fluctuations."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, Berera's paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: it fits current data in some versions."
+  would_change_mind: "The strength of primordial gravitational waves and the fine pattern of the early ripples in the cosmic background can favour it or count against it."
+  why_matters: "It removes the need for a separate reheating stage after inflation."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

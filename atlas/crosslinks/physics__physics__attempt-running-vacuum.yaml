@@ -1,0 +1,32 @@
+id: x.attempt.running-vacuum
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: Is dark energy a constant cosmological constant, or does it change over time?"
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: "Rival: Running vacuum model. The vacuum energy density is not constant but runs slowly with the expansion rate, as quantum corrections in curved spacetime suggest."
+  refs:
+  - a.prog.running-vacuum
+connection: "Refinement of x.physics.de-rival-evolving-w, related to x.physics.dark-energy-question. The vacuum energy density is not constant but runs slowly with the expansion rate, as quantum corrections in curved spacetime suggest. Open: no decisive test yet. It is kept as a crosslink, related to x.physics.de-rival-evolving-w and to x.physics.dark-energy-question, and is not a member of the rival set. The attempt entry a.prog.running-vacuum holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+sources:
+- reg.running-vacuum
+status: active
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+related:
+- x.physics.de-rival-evolving-w
+- x.physics.dark-energy-question
+plain:
+  summary: "The running vacuum model says the energy of empty space changes slowly as the universe expands."
+  says: "Solà and others argue that quantum effects in an expanding universe make the vacuum energy depend on the expansion rate, so it drifts slowly over time."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, Solà's review, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: some fits prefer a small drift, others do not."
+  would_change_mind: "Precise maps of how fast the universe expands and how structure grows would favour it if dark energy shows the drift it expects, and count against it if a plain constant fits as well."
+  why_matters: "It links the cosmological constant to quantum field theory in curved spacetime."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

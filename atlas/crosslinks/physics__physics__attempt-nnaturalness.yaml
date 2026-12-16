@@ -1,0 +1,51 @@
+id: x.attempt.nnaturalness
+a:
+  field: physics
+  pattern: "Open question x.attempt.hierarchy-question: Why is the Higgs mass so far below the Planck scale?"
+  refs:
+  - x.attempt.hierarchy-question
+b:
+  field: physics
+  pattern: "Rival: Nnaturalness. Many copies of the Standard Model exist with different Higgs mass terms; a reheaton field mostly heats the sector with the lightest Higgs, which is ours."
+  refs:
+  - a.prog.nnaturalness
+connection: "Rival answer to x.attempt.hierarchy-question. Many copies of the Standard Model exist with different Higgs mass terms; a reheaton field mostly heats the sector with the lightest Higgs, which is ours. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.hierarchy-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.nnaturalness holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: LHC and future-collider searches for the new states each mechanism needs near the weak scale, precision Higgs couplings, and the fate of the electroweak vacuum."
+sources:
+- reg.nnaturalness
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: combinable
+rival_set: q.physics.hierarchy
+rival_role: rival
+rivals:
+- x.attempt.hierarchy-question
+- x.attempt.mssm
+- x.attempt.split-susy
+- x.attempt.nmssm
+- x.attempt.technicolor
+- x.attempt.composite-higgs
+- x.attempt.little-higgs
+- x.attempt.add
+- x.attempt.rs
+- x.attempt.ued
+- x.attempt.relaxion
+- x.attempt.twin-higgs
+- x.attempt.higgsless
+- x.attempt.gauge-higgs
+- x.attempt.classical-scale-invariance
+- x.attempt.clockwork
+- x.attempt.nnaturalness
+- x.attempt.hierarchy-other
+plain:
+  summary: "Nnaturalness says there are many copies of the Standard Model, and we live in the one with the lightest Higgs."
+  says: "Arkani-Hamed and colleagues propose many copies with different Higgs masses. A field that decays mostly into the copy with the lightest Higgs makes that copy dominate."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, their paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: it predicts small effects of the other copies in cosmology that have not been seen."
+  would_change_mind: "New particles or effects tied to this mechanism near the weak scale would support it; their absence at the next colliders, or a different reason for the light Higgs, would count against it."
+  why_matters: "It is a new kind of answer to why the weak scale is so low."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

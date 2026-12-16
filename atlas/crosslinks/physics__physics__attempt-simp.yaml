@@ -1,0 +1,53 @@
+id: x.attempt.simp
+a:
+  field: physics
+  pattern: "Open question x.attempt.dark-matter-composition-question: What is dark matter made of?"
+  refs:
+  - x.attempt.dark-matter-composition-question
+b:
+  field: physics
+  pattern: "Rival: Strongly interacting massive particles (SIMP). Dark matter freezes out through three-to-two self-annihilations inside a strongly coupled hidden sector, which points to masses well below the weak scale and strong self-interactions."
+  refs:
+  - a.prog.simp
+connection: "Rival answer to x.attempt.dark-matter-composition-question. Dark matter freezes out through three-to-two self-annihilations inside a strongly coupled hidden sector, which points to masses well below the weak scale and strong self-interactions. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.dark-matter-composition-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.simp holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Direct-detection, collider and astrophysical searches matched to the candidate's mass and couplings, plus how dark matter clumps in small galaxies."
+sources:
+- reg.simp
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: combinable
+rival_set: q.physics.dark-matter-composition
+rival_role: rival
+rivals:
+- x.attempt.dark-matter-composition-question
+- x.attempt.wimp
+- x.attempt.axion-dm
+- x.attempt.sterile-nu-dm
+- x.attempt.pbh-dm
+- x.attempt.fuzzy-dm
+- x.attempt.sidm
+- x.attempt.asymmetric-dm
+- x.attempt.dark-photon
+- x.attempt.freeze-in
+- x.attempt.macho
+- x.attempt.quark-nuggets
+- x.attempt.kk-dm
+- x.attempt.hot-dm
+- x.attempt.warm-dm
+- x.attempt.atomic-dm
+- x.attempt.dynamical-dm
+- x.attempt.mirror-dm
+- x.attempt.simp
+- x.attempt.dark-matter-composition-other
+plain:
+  summary: "SIMPs are dark matter particles that interact strongly with each other."
+  says: "Hochberg and colleagues propose that dark matter's amount was set by three dark particles turning into two, inside a strongly interacting hidden sector."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, their paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: no detection yet."
+  would_change_mind: "A detection with the mass and couplings it expects would support it; searches that rule out its range, or small-galaxy data that clash with it, would count against it."
+  why_matters: "It points dark-matter searches toward lighter particles than the usual candidates."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

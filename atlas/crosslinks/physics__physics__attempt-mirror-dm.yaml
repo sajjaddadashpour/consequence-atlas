@@ -1,0 +1,53 @@
+id: x.attempt.mirror-dm
+a:
+  field: physics
+  pattern: "Open question x.attempt.dark-matter-composition-question: What is dark matter made of?"
+  refs:
+  - x.attempt.dark-matter-composition-question
+b:
+  field: physics
+  pattern: "Rival: Mirror matter dark matter. Every Standard Model particle has a mirror partner with opposite handedness; mirror atoms, interacting with us mainly through gravity and kinetic mixing, are the dark matter."
+  refs:
+  - a.prog.mirror-dm
+connection: "Rival answer to x.attempt.dark-matter-composition-question. Every Standard Model particle has a mirror partner with opposite handedness; mirror atoms, interacting with us mainly through gravity and kinetic mixing, are the dark matter. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.dark-matter-composition-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.mirror-dm holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Direct-detection, collider and astrophysical searches matched to the candidate's mass and couplings, plus how dark matter clumps in small galaxies."
+sources:
+- reg.mirror-dm
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: combinable
+rival_set: q.physics.dark-matter-composition
+rival_role: rival
+rivals:
+- x.attempt.dark-matter-composition-question
+- x.attempt.wimp
+- x.attempt.axion-dm
+- x.attempt.sterile-nu-dm
+- x.attempt.pbh-dm
+- x.attempt.fuzzy-dm
+- x.attempt.sidm
+- x.attempt.asymmetric-dm
+- x.attempt.dark-photon
+- x.attempt.freeze-in
+- x.attempt.macho
+- x.attempt.quark-nuggets
+- x.attempt.kk-dm
+- x.attempt.hot-dm
+- x.attempt.warm-dm
+- x.attempt.atomic-dm
+- x.attempt.dynamical-dm
+- x.attempt.mirror-dm
+- x.attempt.simp
+- x.attempt.dark-matter-composition-other
+plain:
+  summary: "Mirror matter says dark matter is a hidden mirror copy of ordinary matter."
+  says: "Every ordinary particle would have a mirror partner with the opposite handedness. Mirror atoms would feel us mainly through gravity, and would be the dark matter."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, Foot's paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: no mirror particle has been detected."
+  would_change_mind: "A detection with the mass and couplings it expects would support it; searches that rule out its range, or small-galaxy data that clash with it, would count against it."
+  why_matters: "It would restore a left-right balance to nature and explain dark matter at once."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

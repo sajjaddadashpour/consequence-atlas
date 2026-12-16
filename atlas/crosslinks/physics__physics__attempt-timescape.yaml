@@ -1,0 +1,32 @@
+id: x.attempt.timescape
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: Is dark energy a constant cosmological constant, or does it change over time?"
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: "Rival: Timescape cosmology (Wiltshire). Clocks in dense galaxies and in empty voids tick at different rates; averaging over this lumpiness makes the expansion only appear to accelerate, with no dark energy."
+  refs:
+  - a.prog.timescape
+connection: "Refinement of x.attempt.backreaction, related to x.physics.dark-energy-question. Clocks in dense galaxies and in empty voids tick at different rates; averaging over this lumpiness makes the expansion only appear to accelerate, with no dark energy. Open: no decisive test yet. It is kept as a crosslink, related to x.attempt.backreaction and to x.physics.dark-energy-question, and is not a member of the rival set. The attempt entry a.prog.timescape holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+sources:
+- reg.timescape
+status: active
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+related:
+- x.attempt.backreaction
+- x.physics.dark-energy-question
+plain:
+  summary: "Timescape cosmology says the universe only seems to speed up because clocks tick differently in voids and galaxies."
+  says: "Wiltshire argues that in a lumpy universe clocks in empty voids and in dense galaxies drift apart. Averaging over this makes the expansion look like it is speeding up, with no dark energy needed."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, Wiltshire's paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: supernova analyses disagree on whether it fits as well as a cosmological constant."
+  would_change_mind: "Precise maps of how fast the universe expands and how structure grows would favour it if dark energy shows the drift it expects, and count against it if a plain constant fits as well."
+  why_matters: "If right, dark energy would not be needed at all."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

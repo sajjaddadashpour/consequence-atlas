@@ -1,0 +1,31 @@
+id: a.prog.classical-scale-invariance
+kind: program
+title: "Classical scale invariance (conformal Standard Model)"
+statement: "The Standard Model plus a few fields has no mass terms at all; the weak scale appears by quantum effects (dimensional transmutation), which removes the hierarchy problem's quadratic sensitivity."
+field: physics
+area: bsm
+origin:
+  type: outside-program
+  by: "Meissner & Nicolai 2006"
+  ref: "arxiv:hep-th/0612165"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.hierarchy-question
+- x.attempt.classical-scale-invariance
+explains:
+- target: weak-scale
+  how: "Generates the weak scale by quantum effects in a theory with no mass terms."
+  basis: in-record
+sources:
+- reg.classical-scale-invariance
+changes_if: "LHC and future-collider searches for the new states each mechanism needs near the weak scale, precision Higgs couplings, and the fate of the electroweak vacuum."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Meissner & Nicolai 2006 (arxiv:hep-th/0612165)."
+lineage:
+- type: "shares-prediction"
+  to: "a.prog.agravity"
+  basis: "guess"
+  prediction: "All masses are generated dynamically from a theory with no mass terms"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). Agravity extends the same no-mass-term idea to gravity."

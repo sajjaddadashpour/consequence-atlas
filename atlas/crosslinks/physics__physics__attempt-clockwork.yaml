@@ -1,0 +1,51 @@
+id: x.attempt.clockwork
+a:
+  field: physics
+  pattern: "Open question x.attempt.hierarchy-question: Why is the Higgs mass so far below the Planck scale?"
+  refs:
+  - x.attempt.hierarchy-question
+b:
+  field: physics
+  pattern: "Rival: Clockwork mechanism. A chain of fields with nearest-neighbour couplings produces exponentially small couplings, and so large scale hierarchies, from parameters of order one."
+  refs:
+  - a.prog.clockwork
+connection: "Rival answer to x.attempt.hierarchy-question. A chain of fields with nearest-neighbour couplings produces exponentially small couplings, and so large scale hierarchies, from parameters of order one. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.hierarchy-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.clockwork holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: LHC and future-collider searches for the new states each mechanism needs near the weak scale, precision Higgs couplings, and the fate of the electroweak vacuum."
+sources:
+- reg.clockwork
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: combinable
+rival_set: q.physics.hierarchy
+rival_role: rival
+rivals:
+- x.attempt.hierarchy-question
+- x.attempt.mssm
+- x.attempt.split-susy
+- x.attempt.nmssm
+- x.attempt.technicolor
+- x.attempt.composite-higgs
+- x.attempt.little-higgs
+- x.attempt.add
+- x.attempt.rs
+- x.attempt.ued
+- x.attempt.relaxion
+- x.attempt.twin-higgs
+- x.attempt.higgsless
+- x.attempt.gauge-higgs
+- x.attempt.classical-scale-invariance
+- x.attempt.clockwork
+- x.attempt.nnaturalness
+- x.attempt.hierarchy-other
+plain:
+  summary: "The clockwork mechanism makes huge differences in scale from a chain of ordinary parts."
+  says: "Giudice and McCullough link many fields in a chain. Each step shrinks a coupling a little, so a long chain gives a very small coupling without any very small input."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, their paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: no measurement has found its chain of states."
+  would_change_mind: "New particles or effects tied to this mechanism near the weak scale would support it; their absence at the next colliders, or a different reason for the light Higgs, would count against it."
+  why_matters: "It shows how big hierarchies could arise naturally, which bears on why gravity is so weak."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

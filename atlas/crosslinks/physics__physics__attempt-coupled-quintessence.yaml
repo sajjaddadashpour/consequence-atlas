@@ -1,0 +1,32 @@
+id: x.attempt.coupled-quintessence
+a:
+  field: physics
+  pattern: "Open question x.physics.dark-energy-question: Is dark energy a constant cosmological constant, or does it change over time?"
+  refs:
+  - x.physics.dark-energy-question
+b:
+  field: physics
+  pattern: "Rival: Coupled quintessence (interacting dark energy). Dark energy is a scalar field that exchanges energy with dark matter, so the two dark components do not evolve independently."
+  refs:
+  - a.prog.coupled-quintessence
+connection: "Refinement of x.attempt.quintessence, related to x.physics.dark-energy-question. Dark energy is a scalar field that exchanges energy with dark matter, so the two dark components do not evolve independently. Open: no decisive test yet. It is kept as a crosslink, related to x.attempt.quintessence and to x.physics.dark-energy-question, and is not a member of the rival set. The attempt entry a.prog.coupled-quintessence holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+sources:
+- reg.coupled-quintessence
+status: active
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+related:
+- x.attempt.quintessence
+- x.physics.dark-energy-question
+plain:
+  summary: "Coupled quintessence lets dark energy trade energy with dark matter."
+  says: "Amendola proposes that dark energy is a slowly changing field that is coupled to dark matter, so the two dark parts of the universe affect each other."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, Amendola's paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: data allow a small coupling but do not require one."
+  would_change_mind: "Precise maps of how fast the universe expands and how structure grows would favour it if dark energy shows the drift it expects, and count against it if a plain constant fits as well."
+  why_matters: "It would tie the two biggest unknowns in cosmology together."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

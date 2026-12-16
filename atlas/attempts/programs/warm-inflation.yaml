@@ -1,0 +1,30 @@
+id: a.prog.warm-inflation
+kind: program
+title: "Warm inflation"
+statement: "The inflaton loses energy to radiation during inflation, so the universe stays warm and the seeds of structure come from thermal rather than purely quantum fluctuations; no separate reheating is needed."
+field: physics
+area: cosmology
+origin:
+  type: outside-program
+  by: "Berera 1995"
+  ref: "arxiv:astro-ph/9509049"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.cosmic-origin-question
+- x.attempt.warm-inflation
+explains:
+- target: fluctuation-amplitude
+  how: "Seeds structure from thermal fluctuations during inflation."
+  basis: in-record
+sources:
+- reg.warm-inflation
+changes_if: "The primordial gravitational-wave signal (tensor-to-scalar ratio), the tilt of the fluctuation spectrum and non-Gaussianity in CMB and large-scale-structure data."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Berera 1995 (arxiv:astro-ph/9509049)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.new-inflation"
+  basis: "guess"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). It keeps slow-roll inflation and adds dissipation into radiation; which inflation model it grew from is the guess."

@@ -1,0 +1,32 @@
+id: x.attempt.dft
+a:
+  field: physics
+  pattern: "Open question x.attempt.quantum-gravity-uv-question: What is the quantum completion of gravity?"
+  refs:
+  - x.attempt.quantum-gravity-uv-question
+b:
+  field: physics
+  pattern: "Rival: Double field theory. String theory's T-duality made manifest by doubling the coordinates of spacetime, one set for momentum and one for winding, with a constraint that removes the extra ones; extended to exceptional field theory for M-theory."
+  refs:
+  - a.prog.dft
+connection: "Refinement of x.attempt.string-theory, related to x.attempt.quantum-gravity-uv-question. String theory's T-duality made manifest by doubling the coordinates of spacetime, one set for momentum and one for winding, with a constraint that removes the extra ones; extended to exceptional field theory for M-theory. Open: no decisive test yet. It is kept as a crosslink, related to x.attempt.string-theory and to x.attempt.quantum-gravity-uv-question, and is not a member of the rival set. The attempt entry a.prog.dft holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
+sources:
+- reg.dft
+status: active
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+related:
+- x.attempt.string-theory
+- x.attempt.quantum-gravity-uv-question
+plain:
+  summary: "Double field theory doubles the coordinates of spacetime to make a hidden symmetry of strings visible."
+  says: "Strings can wind around curled-up dimensions as well as move along them. Hull and Zwiebach give each direction a partner coordinate for winding, which makes the swap between the two (T-duality) a built-in symmetry."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, the paper by Hull and Zwiebach, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: it is a reformulation inside string theory and makes no separate tested prediction."
+  would_change_mind: "There is no direct test at the scale where quantum gravity matters; indirect signs such as tiny departures from relativity in high-energy light, or features in the early-universe record, could favour or count against it."
+  why_matters: "It suggests spacetime itself may be a derived notion in string theory."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"

@@ -1,0 +1,31 @@
+id: a.prog.timescape
+kind: program
+title: "Timescape cosmology (Wiltshire)"
+statement: "Clocks in dense galaxies and in empty voids tick at different rates; averaging over this lumpiness makes the expansion only appear to accelerate, with no dark energy."
+field: physics
+area: dark-energy
+origin:
+  type: outside-program
+  by: "Wiltshire 2007"
+  ref: "arxiv:gr-qc/0702082"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.physics.dark-energy-question
+- x.attempt.backreaction
+- x.attempt.timescape
+explains:
+- target: cosmological-constant
+  how: "Explains the apparent speed-up with no dark energy, from clocks running differently in voids and in galaxies."
+  basis: in-record
+sources:
+- reg.timescape
+changes_if: "The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Wiltshire 2007 (arxiv:gr-qc/0702082)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.backreaction"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). Timescape is a specific model of the backreaction of lumpy matter on the average expansion."

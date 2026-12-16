@@ -1,0 +1,31 @@
+id: a.prog.running-vacuum
+kind: program
+title: "Running vacuum model"
+statement: "The vacuum energy density is not constant but runs slowly with the expansion rate, as quantum corrections in curved spacetime suggest."
+field: physics
+area: dark-energy
+origin:
+  type: outside-program
+  by: "Solà 2013"
+  ref: "arxiv:1306.1527"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.physics.dark-energy-question
+- x.physics.de-rival-evolving-w
+- x.attempt.running-vacuum
+explains:
+- target: cosmological-constant
+  how: "Lets the vacuum energy change slowly with the expansion rate."
+  basis: in-record
+sources:
+- reg.running-vacuum
+changes_if: "The expansion history from supernovae, baryon acoustic oscillations and the CMB: whether the dark-energy density stays constant or drifts, and how structure grows."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Solà 2013 (arxiv:1306.1527)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.lambda"
+  basis: "guess"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). A cosmological constant that slowly changes; reading that as descent from the constant is the guess."

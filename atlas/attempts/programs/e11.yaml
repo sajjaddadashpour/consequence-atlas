@@ -1,0 +1,31 @@
+id: a.prog.e11
+kind: program
+title: "E11 symmetry of M-theory (West)"
+statement: "M-theory is governed by the very large Kac-Moody symmetry E11, from which eleven-dimensional supergravity and the other maximal supergravities follow as non-linear realisations."
+field: physics
+area: quantum-gravity
+origin:
+  type: outside-program
+  by: "West 2001"
+  ref: "arxiv:hep-th/0104081"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.quantum-gravity-uv-question
+- x.attempt.string-theory
+- x.attempt.e11
+explains:
+- target: dimensions
+  how: "Starts from eleven-dimensional supergravity and its symmetries, so the number of dimensions comes out of the symmetry."
+  basis: guess
+sources:
+- reg.e11
+changes_if: "No direct Planck-scale probe; discriminators are low-energy remnants: Lorentz-violation bounds, spectral-dimension running, BH-entropy log corrections, primordial tensor/non-Gaussianity signatures."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = West 2001 (arxiv:hep-th/0104081)."
+lineage:
+- type: "descends-from"
+  to: "a.prog.sugra-11d"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). West builds E11 from the symmetries of eleven-dimensional supergravity."

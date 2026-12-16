@@ -48,7 +48,24 @@ SETS = {
     "qm": ("q.physics.quantum-measurement", "quantum-measurement"),
     "gut": ("q.physics.gauge-unification", "gauge-unification"),
     "emerge": ("q.physics.gravity-emergence", "gravity-emergence"),
+    "hier": ("q.physics.hierarchy", "hierarchy"),
+    "dm": ("q.physics.dark-matter-composition", "dark-matter-composition"),
+    "origin": ("q.physics.cosmic-origin", "cosmic-origin"),
+    "bh": ("q.physics.bh-information", "bh-information"),
+    "init": ("q.physics.initial-conditions", "initial-conditions"),
+    "de": ("q.physics.dark-energy", "dark-energy"),
 }
+
+# Question cards that do not follow the physics__physics__attempt-<base>-question.yaml pattern.
+QCARD_SPECIAL = {"dark-energy": ("x.physics.dark-energy-question", "physics__physics__dark-energy-question.yaml")}
+
+
+def qcard(base: str) -> tuple[str, Path]:
+    """(question card id, its file) for a rival set's short name."""
+    if base in QCARD_SPECIAL:
+        cid, name = QCARD_SPECIAL[base]
+        return cid, XL / name
+    return f"x.attempt.{base}-question", XL / f"physics__physics__attempt-{base}-question.yaml"
 
 # Sources checked on 2026-12-15 (arXiv abstract pages, Crossref works API, Springer page):
 # title and first author confirmed against the identifier.
@@ -244,9 +261,15 @@ PLAIN = {
         "It takes the holographic idea, that a region's content is limited by its boundary area, as the starting point for all of spacetime."),
 }
 
+# Chain pointers written into new program files (third sweep onward): (target, how, basis).
+EXPLAINS: dict[str, list[tuple[str, str, str]]] = {}
+# Per-card credit line where it differs from W (later sweeps).
+WRITTEN_BY: dict[str, str] = {}
+
 VERDICT_TEXT = {
     "KILLED": "KILLED in the literature (kept in the set, shown as killed; reason in b.pattern).",
     "OPEN": "Open: no decisive test yet.",
+    "SURVIVED": "Survives the tests so far.",
     "NOT-TESTABLE-YET": "Not testable yet.",
 }
 
@@ -258,7 +281,7 @@ def q(s: str) -> str:
 
 def set_tail(base: str) -> str:
     """Relation / catch-all sentences copied verbatim from the set's other-card member text."""
-    member = (XL / f"physics__physics__attempt-{base}-question.yaml").read_text()
+    member = qcard(base)[1].read_text()
     m = re.search(r"Rival relation: .*?(?= Deciding observation:|\"$)", member, re.M | re.S)
     return m.group(0).strip()
 
@@ -269,7 +292,7 @@ def write_program(e) -> None:
     ident = next((s[3] for s in NEW_SOURCES if s[0] == src), None)
     if ident is None:
         ident = next(x["identifier"] for x in json.loads(SRC.read_text()) if x["id"] == src)
-    related = [f"x.attempt.{base}-question", f"x.attempt.{slug}"]
+    related = [qcard(base)[0], f"x.attempt.{slug}"]
     if refines:
         related.insert(1, refines)
     lines = [
@@ -283,6 +306,11 @@ def write_program(e) -> None:
     if fringe:
         lines.append("fringe: true")
     lines += ["related:"] + [f"- {r}" for r in related]
+    ex = EXPLAINS.get(slug) or []
+    if ex:
+        lines.append("explains:")
+        for target, how, basis in ex:
+            lines += [f"- target: {target}", f"  how: {q(how)}", f"  basis: {basis}"]
     lines += ["sources:", f"- {src}", f"changes_if: {q(changes)}", f"proposed_by: {q(PROPOSER)}"]
     notes = (f"Intake from the systematic sweep of {DATE} (Wikipedia TOE / quantum gravity / classical UFT lists, "
              f"Goenner's Living Reviews histories). Verdict is the state in the literature, not a locked atlas test. "
@@ -313,7 +341,7 @@ def write_program(e) -> None:
 def write_card(e, members: list[str]) -> None:
     slug, title, stmt, area, setk, refines, verdict, src, by, changes, fringe, note = e
     rival_set, base = SETS[setk]
-    qid = f"x.attempt.{base}-question"
+    qid = qcard(base)[0]
     qstmt = re.search(r"^statement: (.*)$", (ROOT / f"atlas/questions/{rival_set}.yaml").read_text(), re.M).group(1).strip("'\"")
     breaks = f"Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: {changes}"
     if refines:
@@ -336,13 +364,13 @@ def write_card(e, members: list[str]) -> None:
     if refines:
         lines += ["related:", f"- {refines}", f"- {qid}"]
     else:
-        rel = re.search(r"^relation: (\w+)", (XL / f"physics__physics__attempt-{base}-question.yaml").read_text(), re.M).group(1)
+        rel = re.search(r"^relation: (\w+)", qcard(base)[1].read_text(), re.M).group(1)
         lines += [f"relation: {rel}", f"rival_set: {rival_set}", "rival_role: rival", "rivals:"] + [f"- {m}" for m in members]
     if slug in PLAIN:
         keys = ("summary", "says", "evidence", "result", "would_change_mind", "why_matters")
         lines.append("plain:")
         lines += [f"  {k}: {q(v)}" for k, v in zip(keys, PLAIN[slug])]
-        lines.append(f"  written_by: {q(W)}")
+        lines.append(f"  written_by: {q(WRITTEN_BY.get(slug, W))}")
     (XL / f"physics__physics__attempt-{slug}.yaml").write_text("\n".join(lines) + "\n")
 
 
@@ -368,7 +396,7 @@ def add_members(base: str, new_ids: list[str]) -> list[str]:
                         out.append(f"{m.group(1)}- {nid}\n")
             out.append(line)
         new = "".join(out)
-        if p.name.endswith(f"{base}-question.yaml"):
+        if p == qcard(base)[1]:
             def extend(mt):
                 listed = mt.group(1)
                 add = [n for n in new_ids if n not in listed]
@@ -404,7 +432,7 @@ def update_docs() -> None:
         rival_set, base = SETS[setk]
         sib = next((r for r in body if r[17].startswith(("exclusive", "combinable")) and f"({rival_set};" in r[17]), None)
         group = sib[3] if sib else setk
-        rel = re.search(r"^relation: (\w+)", (XL / f"physics__physics__attempt-{base}-question.yaml").read_text(), re.M).group(1)
+        rel = re.search(r"^relation: (\w+)", qcard(base)[1].read_text(), re.M).group(1)
         rr = f"related to {refines}" if refines else f"{rel} ({rival_set}; member x.attempt.{slug})"
         s = srcs[src]
         row = [title, "physics", area, group, stmt, "CONJECTURE", "active", verdict, "yes" if fringe else "", s["identifier"],
@@ -471,3 +499,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

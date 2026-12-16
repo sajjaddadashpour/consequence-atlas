@@ -1,0 +1,30 @@
+id: a.prog.axion-monodromy
+kind: program
+title: "Axion monodromy inflation"
+statement: "In string theory an axion's potential unwinds over many turns, giving large-field inflation with a controlled potential and a sizeable primordial gravitational-wave signal."
+field: physics
+area: cosmology
+origin:
+  type: outside-program
+  by: "Silverstein & Westphal 2008"
+  ref: "arxiv:0803.3085"
+label: CONJECTURE
+status: active
+verdict: OPEN
+related:
+- x.attempt.cosmic-origin-question
+- x.attempt.axion-monodromy
+explains:
+- target: fluctuation-amplitude
+  how: "Sets the early ripples by a long-travelling axion inflaton, with a large gravitational-wave share."
+  basis: in-record
+sources:
+- reg.axion-monodromy
+changes_if: "The primordial gravitational-wave signal (tensor-to-scalar ratio), the tilt of the fluctuation spectrum and non-Gaussianity in CMB and large-scale-structure data."
+proposed_by: "Claude (systematic sweep 2026-12-16; first draft, field owner to check)"
+notes: "Intake from the systematic sweep of 2026-12-16 (attempts still missing after the first two sweeps, checked against standard reviews of each open question). Verdict is the state in the literature, not a locked atlas test. Checked source = Silverstein & Westphal 2008 (arxiv:0803.3085). Verdict to be checked: limits on primordial gravitational waves press on the simplest (linear) version; the model family has other potentials."
+lineage:
+- type: "descends-from"
+  to: "a.prog.natural-inflation"
+  basis: "standard"
+  note: "Claude, third sweep 2026-12-16 (first draft; field owner to check). An axion inflaton as in natural inflation, with the shift symmetry broken by branes or fluxes so the field can travel far."

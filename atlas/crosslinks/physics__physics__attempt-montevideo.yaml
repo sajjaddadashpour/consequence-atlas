@@ -1,0 +1,51 @@
+id: x.attempt.montevideo
+a:
+  field: physics
+  pattern: "Open question x.attempt.quantum-measurement-question: What, physically, happens in a quantum measurement?"
+  refs:
+  - x.attempt.quantum-measurement-question
+b:
+  field: physics
+  pattern: "Rival: Montevideo interpretation. Measurements need real physical clocks and rulers; their limited accuracy, set by gravity, makes interference between macroscopic alternatives undetectable in principle, giving definite outcomes."
+  refs:
+  - a.prog.montevideo
+connection: "Rival answer to x.attempt.quantum-measurement-question. Measurements need real physical clocks and rulers; their limited accuracy, set by gravity, makes interference between macroscopic alternatives undetectable in principle, giving definite outcomes. Open: no decisive test yet. Rival relation: exclusive. At most one named member can be the full answer. Nested versions of a member are recorded as related crosslinks, not as set members. Catch-all: x.attempt.quantum-measurement-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.montevideo holds the checked source and the literature verdict."
+label: CONJECTURE
+support: mechanism
+claim: cause
+breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
+sources:
+- reg.montevideo
+status: contested
+proposed_by: claude
+notes: "Rival card from the systematic sweep of 2026-12-16 (Claude, first draft; field owner to check). Literature verdict: OPEN."
+relation: exclusive
+rival_set: q.physics.quantum-measurement
+rival_role: rival
+rivals:
+- x.attempt.quantum-measurement-question
+- x.attempt.copenhagen
+- x.attempt.many-worlds
+- x.attempt.bohmian
+- x.attempt.objective-collapse
+- x.attempt.qbism
+- x.attempt.relational-qm
+- x.attempt.nelson-stochastic
+- x.attempt.ensemble
+- x.attempt.consciousness-collapse
+- x.attempt.retrocausality
+- x.attempt.trace-dynamics
+- x.attempt.many-interacting-worlds
+- x.attempt.sed
+- x.attempt.montevideo
+- x.attempt.thermal-interpretation
+- x.attempt.spekkens-toy
+- x.attempt.quantum-measurement-other
+plain:
+  summary: "The Montevideo interpretation says real clocks and rulers make quantum outcomes definite."
+  says: "Gambini and Pullin argue that because clocks and rulers are physical and limited by gravity, interference between big alternatives can never be detected, so outcomes are effectively definite."
+  evidence: "The atlas did not test this itself. The entry rests on one checked source, their paper, and the verdict is the state of the published literature as of the sweep of 2026-12-16."
+  result: "Open: it predicts tiny departures from standard quantum theory that are far too small to test now."
+  would_change_mind: "Most readings of quantum theory predict the same results; it would gain or lose ground through tests where it differs from standard quantum theory, if any can be found, or through how well it handles open puzzles."
+  why_matters: "It ties the measurement problem to gravity and time."
+  written_by: "Claude (first draft, 2026-12-16; field owner to check)"
