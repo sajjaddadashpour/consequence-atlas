@@ -9,7 +9,7 @@ const order = JSON.parse(readFileSync(join(root, "models/order.json"), "utf8"));
 
 const required = {
   atlas: {
-    params: ["alpha", "beta", "strong", "cosmological-constant", "dimensions", "arrow"],
+    params: ["alpha", "beta", "strong", "cosmological-constant", "dimensions", "arrow", "weak-scale", "strong-cp-angle", "fluctuation-amplitude"],
     views: ["map", "lambda", "strips", "dimensions", "stages"],
     engine: "atlas",
   },

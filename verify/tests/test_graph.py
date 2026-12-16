@@ -27,22 +27,21 @@ def test_graph_matches_locked_registry():
     assert graph["format"] == "consequence-atlas-graph"
     assert graph["note"] == GRAPH_NOTE
     assert graph["counts"]["stages"] == 15
-    assert graph["counts"]["dials"] == 12  # 6 with chain windows + 6 open dials added 2026-12-15
+    assert graph["counts"]["dials"] == 12  # 9 with chain windows + 3 open dials (2026-12-15a)
     assert graph["counts"]["nodes"] == 27
-    assert graph["counts"]["edges"] == 25
+    assert graph["counts"]["edges"] == 28
     assert graph["counts"]["nodes"] == graph["counts"]["stages"] + graph["counts"]["dials"]
     assert all(gap["label"] == GAP_LABEL for gap in graph["gaps"])
     assert all(gap.get("kind") == "gap" for gap in graph["gaps"])
-    # Five consecutive-order pairs currently have no recorded link.
+    # Four consecutive-order pairs currently have no recorded link (galaxies -> stars closed by l.s07.q-cooling, 2026-12-15a).
     gap_pairs = {(gap["source"], gap["target"]) for gap in graph["gaps"]}
     assert gap_pairs == {
         ("s02.sharp-signals", "s03.orbits-atoms-gravity"),
         ("s06.chemistry", "s07g.galaxies"),
-        ("s07g.galaxies", "s07.stars"),
         ("s08.fusion-hoyle", "s09.planets"),
         ("s09.planets", "s10.records"),
     }
-    assert graph["counts"]["gaps"] == 5
+    assert graph["counts"]["gaps"] == 4
 
 
 def test_graph_does_not_invent_edges():

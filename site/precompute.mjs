@@ -133,7 +133,7 @@ const preview = {
   hold: ev.dials,
   dials: params.map((param) => ({
     name: param.name,
-    id: param.name === "cosmological-constant" ? "cosmological_constant" : param.name,
+    id: param.name.replace(/-/g, "_"),
     label: param.label,
     symbol: param.symbol || "",
   })),
