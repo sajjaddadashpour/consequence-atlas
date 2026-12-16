@@ -2,15 +2,15 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "5397af7701a29ba54a1141618084a1718003b985",
+  "source_commit": "43e426433722ab30523384b32d79dff34ef38939",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
-    "nodes": 27,
-    "stages": 15,
+    "nodes": 28,
+    "stages": 16,
     "dials": 12,
-    "edges": 28,
-    "gaps": 4
+    "edges": 30,
+    "gaps": 6
   },
   "nodes": [
     {
@@ -40,26 +40,40 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s01.predictable-laws.yaml"
     },
     {
-      "id": "s02.sharp-signals",
+      "id": "s01a.arrow",
       "type": "stage",
-      "name": "Sharp signals (light, sound)",
+      "name": "A low-entropy start (arrow of time)",
       "label": null,
       "status": null,
       "order": 2,
       "requires": [
         "s01.predictable-laws"
       ],
-      "notes": null,
+      "notes": "Split from s10.records on 2026-12-16. The arrow of time comes from a low-entropy start (the Past Hypothesis; Chen 2020, arXiv:2008.00611). Every one-way process later in the chain (gas cooling, star forming, fusion) runs along it, so it sits near the top. Only records require it in the data so far; whether stars and clumps should also require it is an open question.",
+      "path": "atlas/stages/s01a.arrow.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s01a.arrow.yaml"
+    },
+    {
+      "id": "s02.sharp-signals",
+      "type": "stage",
+      "name": "Sharp signals (light, sound)",
+      "label": null,
+      "status": null,
+      "order": 3,
+      "requires": [
+        "s01.predictable-laws"
+      ],
+      "notes": "Side branch: no later stage requires it. Kept as a check on the number of space dimensions (science check, 2026-12-16).",
       "path": "atlas/stages/s02.sharp-signals.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s02.sharp-signals.yaml"
     },
     {
       "id": "s03.orbits-atoms-gravity",
       "type": "stage",
-      "name": "Stable orbits, atoms and gravity",
+      "name": "Gravity and stable orbits (3 space dimensions)",
       "label": null,
       "status": null,
-      "order": 3,
+      "order": 4,
       "requires": [
         "s01.predictable-laws"
       ],
@@ -73,7 +87,7 @@
       "name": "Non-relativistic, stable atoms",
       "label": null,
       "status": null,
-      "order": 4,
+      "order": 5,
       "requires": [
         "s03.orbits-atoms-gravity"
       ],
@@ -84,42 +98,28 @@
     {
       "id": "s05.hydrogen-table",
       "type": "stage",
-      "name": "Hydrogen and a periodic table with C and O",
-      "label": null,
-      "status": null,
-      "order": 5,
-      "requires": [
-        "s04.stable-atoms"
-      ],
-      "notes": null,
-      "path": "atlas/stages/s05.hydrogen-table.yaml",
-      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s05.hydrogen-table.yaml"
-    },
-    {
-      "id": "s06.chemistry",
-      "type": "stage",
-      "name": "Ordered chemistry (molecules, water)",
+      "name": "Hydrogen, carbon and oxygen nuclei can hold together",
       "label": null,
       "status": null,
       "order": 6,
       "requires": [
-        "s05.hydrogen-table"
+        "s04.stable-atoms"
       ],
-      "notes": null,
-      "path": "atlas/stages/s06.chemistry.yaml",
-      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s06.chemistry.yaml"
+      "notes": "This stage tests whether these nuclei are stable under the dial settings, not where they are made. Hydrogen and helium were made in the first ~3 minutes (Fields, Molaro and Sarkar, PDG 2025 review); carbon and oxygen are made in stars (s08.fusion-hoyle).",
+      "path": "atlas/stages/s05.hydrogen-table.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s05.hydrogen-table.yaml"
     },
     {
       "id": "s07g.galaxies",
       "type": "stage",
-      "name": "Galaxies (gravitationally bound structures)",
+      "name": "Dark-matter clumps (first halos)",
       "label": null,
       "status": null,
       "order": 7,
       "requires": [
         "s03.orbits-atoms-gravity"
       ],
-      "notes": "Added in v0.1 for the cosmological-constant dial; not in the Atlas v0 page.",
+      "notes": "Added in v0.1 for the cosmological-constant dial; not in the Atlas v0 page. Renamed from \"Galaxies (gravitationally bound structures)\" on 2026-12-16: its link tests whether matter clumps can collapse, and the first stars formed in small dark-matter clumps (minihalos of about 1e6 solar masses at redshift 20-30, Bromm 2013, arXiv:1305.5178) before anything we would call a galaxy. The id is kept so links and pointers stay stable.",
       "path": "atlas/stages/s07g.galaxies.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s07g.galaxies.yaml"
     },
@@ -154,32 +154,48 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s08.fusion-hoyle.yaml"
     },
     {
-      "id": "s09.planets",
+      "id": "s06.chemistry",
       "type": "stage",
-      "name": "Planets with long stable climates",
+      "name": "Chemistry with water and carbon",
       "label": null,
       "status": null,
       "order": 10,
       "requires": [
-        "s03.orbits-atoms-gravity",
-        "s07.stars"
+        "s05.hydrogen-table",
+        "s08.fusion-hoyle"
       ],
-      "notes": null,
+      "notes": "Requires s08.fusion-hoyle since 2026-12-16: water and carbon chemistry need oxygen and carbon made in stars. The simplest molecules (HeH+, then H2) formed before any star (Gusten et al. 2019, Nature 568), but they are not the chemistry this stage stands for.",
+      "path": "atlas/stages/s06.chemistry.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s06.chemistry.yaml"
+    },
+    {
+      "id": "s09.planets",
+      "type": "stage",
+      "name": "Planets in stable orbits",
+      "label": null,
+      "status": null,
+      "order": 11,
+      "requires": [
+        "s03.orbits-atoms-gravity",
+        "s07.stars",
+        "s08.fusion-hoyle"
+      ],
+      "notes": "Requires s08.fusion-hoyle since 2026-12-16: rocky planets are built from elements made in stars; small planets form around stars with a wide range of metallicities, giant planets prefer metal-rich stars (Buchhave et al. 2012, Nature 486, 375). Renamed from \"Planets with long stable climates\": no link tests climate yet.",
       "path": "atlas/stages/s09.planets.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s09.planets.yaml"
     },
     {
       "id": "s10.records",
       "type": "stage",
-      "name": "Records and memory (arrow of time)",
+      "name": "Records and memory",
       "label": null,
       "status": null,
-      "order": 11,
+      "order": 12,
       "requires": [
-        "s01.predictable-laws",
+        "s01a.arrow",
         "s04.stable-atoms"
       ],
-      "notes": null,
+      "notes": "Split on 2026-12-16: the low-entropy start (arrow of time) is now its own stage, s01a.arrow, near the top of the chain. This stage keeps records and memory and the Landauer cost of erasing them.",
       "path": "atlas/stages/s10.records.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s10.records.yaml"
     },
@@ -189,7 +205,7 @@
       "name": "Life",
       "label": null,
       "status": null,
-      "order": 12,
+      "order": 13,
       "requires": [
         "s06.chemistry",
         "s08.fusion-hoyle",
@@ -206,7 +222,7 @@
       "name": "Minds",
       "label": null,
       "status": null,
-      "order": 13,
+      "order": 14,
       "requires": [
         "s11.life"
       ],
@@ -220,7 +236,7 @@
       "name": "Beings who can care",
       "label": null,
       "status": null,
-      "order": 14,
+      "order": 15,
       "requires": [
         "s12.minds"
       ],
@@ -521,6 +537,52 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s00.rules__s01.predictable-laws__hyperbolic-laws.yaml"
     },
     {
+      "id": "l.s01a.past-traces",
+      "source": "s01.predictable-laws",
+      "target": "s01a.arrow",
+      "from": "s01.predictable-laws",
+      "to": "s01a.arrow",
+      "from_name": "Predictable laws",
+      "to_name": "A low-entropy start (arrow of time)",
+      "label": "IMPORTED",
+      "style": "solid",
+      "condition": "arrow >= 1",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "rovelli2020",
+        "wolpert1992",
+        "landauer1961"
+      ],
+      "sources_count": 3,
+      "status": "active",
+      "notes": "arrow = 1: low-entropy past + separated systems + slow thermalisation leave traces of the past (Rovelli 2020). arrow = 0: no entropy gradient, no traces. arrow = 2: records form, but the past cannot be recovered even in principle. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.toy-arrow (ids were l.s10.past-traces and l.s10.toy-arrow before the 2026-12-16 split) (arrow >= 1); either one alone never decides a verdict, the pair does.",
+      "path": "atlas/links/s01.predictable-laws__s01a.arrow__past-traces.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s01a.arrow__past-traces.yaml"
+    },
+    {
+      "id": "l.s01a.toy-arrow",
+      "source": "s01.predictable-laws",
+      "target": "s01a.arrow",
+      "from": "s01.predictable-laws",
+      "to": "s01a.arrow",
+      "from_name": "Predictable laws",
+      "to_name": "A low-entropy start (arrow of time)",
+      "label": "DERIVED",
+      "style": "solid",
+      "condition": "arrow >= 1",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "derive.us27"
+      ],
+      "sources_count": 1,
+      "status": "active",
+      "notes": "Toy-model mechanism demonstration, not a prediction (lattice gas, 5 seeds): low-entropy start S 0.84 -> 3.26 of max 3.74 with an exact backward echo; equilibrium start stays at 1.965 (its maximum); with 2% noise S reaches 3.74 and the echo misses 21.6% of sites. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.past-traces (arrow >= 1); either one alone never decides a verdict, the pair does.",
+      "path": "atlas/links/s01.predictable-laws__s01a.arrow__toy-arrow.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s01a.arrow__toy-arrow.yaml"
+    },
+    {
       "id": "l.s02.huygens",
       "source": "s01.predictable-laws",
       "target": "s02.sharp-signals",
@@ -550,7 +612,7 @@
       "from": "s01.predictable-laws",
       "to": "s03.orbits-atoms-gravity",
       "from_name": "Predictable laws",
-      "to_name": "Stable orbits, atoms and gravity",
+      "to_name": "Gravity and stable orbits (3 space dimensions)",
       "label": "IMPORTED",
       "style": "solid",
       "condition": "dimensions == 3",
@@ -572,7 +634,7 @@
       "from": "s01.predictable-laws",
       "to": "s03.orbits-atoms-gravity",
       "from_name": "Predictable laws",
-      "to_name": "Stable orbits, atoms and gravity",
+      "to_name": "Gravity and stable orbits (3 space dimensions)",
       "label": "DERIVED",
       "style": "solid",
       "condition": "dimensions == 3",
@@ -594,7 +656,7 @@
       "from": "s01.predictable-laws",
       "to": "s03.orbits-atoms-gravity",
       "from_name": "Predictable laws",
-      "to_name": "Stable orbits, atoms and gravity",
+      "to_name": "Gravity and stable orbits (3 space dimensions)",
       "label": "DERIVED",
       "style": "solid",
       "condition": "dimensions == 3",
@@ -616,7 +678,7 @@
       "from": "s01.predictable-laws",
       "to": "s10.records",
       "from_name": "Predictable laws",
-      "to_name": "Records and memory (arrow of time)",
+      "to_name": "Records and memory",
       "label": "DERIVED",
       "style": "solid",
       "condition": "true",
@@ -633,58 +695,12 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s10.records__landauer.yaml"
     },
     {
-      "id": "l.s10.past-traces",
-      "source": "s01.predictable-laws",
-      "target": "s10.records",
-      "from": "s01.predictable-laws",
-      "to": "s10.records",
-      "from_name": "Predictable laws",
-      "to_name": "Records and memory (arrow of time)",
-      "label": "IMPORTED",
-      "style": "solid",
-      "condition": "arrow >= 1",
-      "assumptions": [],
-      "window": null,
-      "sources": [
-        "rovelli2020",
-        "wolpert1992",
-        "landauer1961"
-      ],
-      "sources_count": 3,
-      "status": "active",
-      "notes": "arrow = 1: low-entropy past + separated systems + slow thermalisation leave traces of the past (Rovelli 2020). arrow = 0: no entropy gradient, no traces. arrow = 2: records form, but the past cannot be recovered even in principle. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s10.toy-arrow (arrow >= 1); either one alone never decides a verdict, the pair does.",
-      "path": "atlas/links/s01.predictable-laws__s10.records__past-traces.yaml",
-      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s10.records__past-traces.yaml"
-    },
-    {
-      "id": "l.s10.toy-arrow",
-      "source": "s01.predictable-laws",
-      "target": "s10.records",
-      "from": "s01.predictable-laws",
-      "to": "s10.records",
-      "from_name": "Predictable laws",
-      "to_name": "Records and memory (arrow of time)",
-      "label": "DERIVED",
-      "style": "solid",
-      "condition": "arrow >= 1",
-      "assumptions": [],
-      "window": null,
-      "sources": [
-        "derive.us27"
-      ],
-      "sources_count": 1,
-      "status": "active",
-      "notes": "Toy-model mechanism demonstration, not a prediction (lattice gas, 5 seeds): low-entropy start S 0.84 -> 3.26 of max 3.74 with an exact backward echo; equilibrium start stays at 1.965 (its maximum); with 2% noise S reaches 3.74 and the echo misses 21.6% of sites. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s10.past-traces (arrow >= 1); either one alone never decides a verdict, the pair does.",
-      "path": "atlas/links/s01.predictable-laws__s10.records__toy-arrow.yaml",
-      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s10.records__toy-arrow.yaml"
-    },
-    {
       "id": "l.s04.atomic-scales",
       "source": "s03.orbits-atoms-gravity",
       "target": "s04.stable-atoms",
       "from": "s03.orbits-atoms-gravity",
       "to": "s04.stable-atoms",
-      "from_name": "Stable orbits, atoms and gravity",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
       "to_name": "Non-relativistic, stable atoms",
       "label": "DERIVED",
       "style": "solid",
@@ -706,7 +722,7 @@
       "target": "s04.stable-atoms",
       "from": "s03.orbits-atoms-gravity",
       "to": "s04.stable-atoms",
-      "from_name": "Stable orbits, atoms and gravity",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
       "to_name": "Non-relativistic, stable atoms",
       "label": "IMPORTED",
       "style": "solid",
@@ -732,7 +748,7 @@
       "target": "s07.stars",
       "from": "s03.orbits-atoms-gravity",
       "to": "s07.stars",
-      "from_name": "Stable orbits, atoms and gravity",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
       "to_name": "Stars",
       "label": "IMPORTED",
       "style": "solid",
@@ -755,7 +771,7 @@
       "target": "s07.stars",
       "from": "s03.orbits-atoms-gravity",
       "to": "s07.stars",
-      "from_name": "Stable orbits, atoms and gravity",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
       "to_name": "Stars",
       "label": "DERIVED-UNDER-ASSUMPTION",
       "style": "solid",
@@ -784,8 +800,8 @@
       "target": "s07g.galaxies",
       "from": "s03.orbits-atoms-gravity",
       "to": "s07g.galaxies",
-      "from_name": "Stable orbits, atoms and gravity",
-      "to_name": "Galaxies (gravitationally bound structures)",
+      "from_name": "Gravity and stable orbits (3 space dimensions)",
+      "to_name": "Dark-matter clumps (first halos)",
       "label": "DERIVED-UNDER-ASSUMPTION",
       "style": "solid",
       "condition": "cosmological_constant < 189",
@@ -808,7 +824,7 @@
       ],
       "sources_count": 4,
       "status": "active",
-      "notes": "Weinberg 1987 and MSW 1998 eq. (4), p.6: a spherical fluctuation recollapses iff rho_V <= (500/729) delta^3 rhobar, with delta the linear growing-mode overdensity at recombination (MSW use the growing-mode sigma, eq. 57). A galaxy at z ~ 4 has linear overdensity 1.686 at z = 4, and delta^3 rhobar is invariant under linear growth, so rho_V <= (500/729) 1.686^3 (1+z)^3 rho_m0 = 411 rho_m0. With Omega_m = 0.315 (Planck 2018) and Omega_Lambda = 0.685, rho_Lambda,ours = 2.17 rho_m0, so the bound is 189 in dial units. Until atlas@locked-2026-11-16a this link used 57.5 = 125/2.17, treating (1+z)^3 rho_m0 = 125 rho_m0 as the bound; MSW p.3 and Weinberg 1996 p.3 state 125 rho_m0 only as a value the bound cannot be much less than (docs/locks/LOCKED_LAMBDA_GALAXY_189.md). MSW also find the observed-typical value is much smaller than this bound. FAIL above the bound; PASS below.",
+      "notes": "Weinberg 1987 and MSW 1998 eq. (4), p.6: a spherical fluctuation recollapses iff rho_V <= (500/729) delta^3 rhobar, with delta the linear growing-mode overdensity at recombination (MSW use the growing-mode sigma, eq. 57). A galaxy at z ~ 4 has linear overdensity 1.686 at z = 4, and delta^3 rhobar is invariant under linear growth, so rho_V <= (500/729) 1.686^3 (1+z)^3 rho_m0 = 411 rho_m0. With Omega_m = 0.315 (Planck 2018) and Omega_Lambda = 0.685, rho_Lambda,ours = 2.17 rho_m0, so the bound is 189 in dial units. Until atlas@locked-2026-11-16a this link used 57.5 = 125/2.17, treating (1+z)^3 rho_m0 = 125 rho_m0 as the bound; MSW p.3 and Weinberg 1996 p.3 state 125 rho_m0 only as a value the bound cannot be much less than (docs/locks/LOCKED_LAMBDA_GALAXY_189.md). MSW also find the observed-typical value is much smaller than this bound. FAIL above the bound; PASS below. REDSHIFT NOTE (science check, 2026-12-16): the z ~ 4 to 4.5 choice comes from the most distant galaxies known when Weinberg wrote in 1987 (Vilenkin 2004, arXiv:astro-ph/0407586, sec. 2). JWST now confirms galaxies at z = 14.32 (Carniani et al. 2024, Nature, arXiv:2405.18485) and z = 14.44 (Naidu et al. 2025, arXiv:2505.11263, preprint). Since the bound scales with (1+z)^3, using z = 14.44 would loosen it about 29-fold (to roughly 5,600 in dial units). Whether the bound should use the earliest galaxy or typical galaxies is itself debated, so the value stays 189 and this assumption is stated here, not changed.",
       "path": "atlas/links/s03.orbits-atoms-gravity__s07g.galaxies__lambda-galaxies.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03.orbits-atoms-gravity__s07g.galaxies__lambda-galaxies.yaml"
     },
@@ -819,7 +835,7 @@
       "from": "s04.stable-atoms",
       "to": "s05.hydrogen-table",
       "from_name": "Non-relativistic, stable atoms",
-      "to_name": "Hydrogen and a periodic table with C and O",
+      "to_name": "Hydrogen, carbon and oxygen nuclei can hold together",
       "label": "IMPORTED",
       "style": "solid",
       "condition": "0.1*(1 + strong) >= 0.3*sqrt(alpha)",
@@ -841,7 +857,7 @@
       "from": "s04.stable-atoms",
       "to": "s05.hydrogen-table",
       "from_name": "Non-relativistic, stable atoms",
-      "to_name": "Hydrogen and a periodic table with C and O",
+      "to_name": "Hydrogen, carbon and oxygen nuclei can hold together",
       "label": "DERIVED-UNDER-ASSUMPTION",
       "style": "solid",
       "condition": "(2.52 - 0.294) + (-1.00 - 0.157)*(alpha/0.0072973525693) > beta*938.272",
@@ -872,7 +888,7 @@
       "from": "s04.stable-atoms",
       "to": "s05.hydrogen-table",
       "from_name": "Non-relativistic, stable atoms",
-      "to_name": "Hydrogen and a periodic table with C and O",
+      "to_name": "Hydrogen, carbon and oxygen nuclei can hold together",
       "label": "DERIVED-UNDER-ASSUMPTION",
       "style": "solid",
       "condition": "min(floor(1.24/alpha), Z_fission(alpha, strong)) >= 26",
@@ -903,7 +919,7 @@
       "from": "s04.stable-atoms",
       "to": "s05.hydrogen-table",
       "from_name": "Non-relativistic, stable atoms",
-      "to_name": "Hydrogen and a periodic table with C and O",
+      "to_name": "Hydrogen, carbon and oxygen nuclei can hold together",
       "label": "IMPORTED",
       "style": "solid",
       "condition": "weak_scale < 5",
@@ -931,8 +947,8 @@
       "target": "s06.chemistry",
       "from": "s05.hydrogen-table",
       "to": "s06.chemistry",
-      "from_name": "Hydrogen and a periodic table with C and O",
-      "to_name": "Ordered chemistry (molecules, water)",
+      "from_name": "Hydrogen, carbon and oxygen nuclei can hold together",
+      "to_name": "Chemistry with water and carbon",
       "label": "IMPORTED",
       "style": "solid",
       "condition": "beta < 1/81",
@@ -958,8 +974,8 @@
       "target": "s06.chemistry",
       "from": "s05.hydrogen-table",
       "to": "s06.chemistry",
-      "from_name": "Hydrogen and a periodic table with C and O",
-      "to_name": "Ordered chemistry (molecules, water)",
+      "from_name": "Hydrogen, carbon and oxygen nuclei can hold together",
+      "to_name": "Chemistry with water and carbon",
       "label": "IMPORTED",
       "style": "solid",
       "condition": "alpha <= 10*0.0072973525693",
@@ -973,6 +989,26 @@
       "notes": "PASS: water energetics shift well under 10%. WEAK alpha > 10 x ours: O-H bond weakens (about 7 kcal/mol at 7x), roughly a 10% shift (Adams 2019 benchmark). CH-G1 P1 (Physicist, 2026-11-19, lock 97c6394, repo 8d40dfd): an independent locked CCSD(T) rerun gave ΔD_e(α×7)−ΔD_e(α×1) = −7.07 kcal/mol, SURVIVED / REDUCES-TO-KNOWN relative to that −7 value. P2 (H-bond/O–H ratio through 10×) is NOT-TESTABLE-YET (compute budget).",
       "path": "atlas/links/s05.hydrogen-table__s06.chemistry__water.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05.hydrogen-table__s06.chemistry__water.yaml"
+    },
+    {
+      "id": "l.s11.water-carbon",
+      "source": "s06.chemistry",
+      "target": "s11.life",
+      "from": "s06.chemistry",
+      "to": "s11.life",
+      "from_name": "Chemistry with water and carbon",
+      "to_name": "Life",
+      "label": "CONJECTURE",
+      "style": "dashed",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [],
+      "sources_count": 0,
+      "status": "active",
+      "notes": "OPEN. Added 2026-12-16 (science check) so the data shows that life needs chemistry, which s11.life already requires. Known life uses carbon chemistry in liquid water; whether every form of life must is not settled by physics. Never decides a verdict.",
+      "path": "atlas/links/s06.chemistry__s11.life__water-carbon.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s06.chemistry__s11.life__water-carbon.yaml"
     },
     {
       "id": "l.s08.hoyle-window",
@@ -1062,7 +1098,7 @@
       "from": "s07.stars",
       "to": "s09.planets",
       "from_name": "Stars",
-      "to_name": "Planets with long stable climates",
+      "to_name": "Planets in stable orbits",
       "label": "IMPORTED",
       "style": "solid",
       "condition": "dimensions == 3",
@@ -1084,7 +1120,7 @@
       "target": "s07.stars",
       "from": "s07g.galaxies",
       "to": "s07.stars",
-      "from_name": "Galaxies (gravitationally bound structures)",
+      "from_name": "Dark-matter clumps (first halos)",
       "to_name": "Stars",
       "label": "IMPORTED",
       "style": "solid",
@@ -1109,12 +1145,32 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07g.galaxies__s07.stars__q-cooling.yaml"
     },
     {
+      "id": "l.s11.star-elements",
+      "source": "s08.fusion-hoyle",
+      "target": "s11.life",
+      "from": "s08.fusion-hoyle",
+      "to": "s11.life",
+      "from_name": "Fusion chain and carbon/oxygen (Hoyle)",
+      "to_name": "Life",
+      "label": "CONJECTURE",
+      "style": "dashed",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [],
+      "sources_count": 0,
+      "status": "active",
+      "notes": "OPEN. Added 2026-12-16 (science check) so the data shows that life needs the carbon and oxygen made in stars, which s11.life already requires. Whether life could use other elements is not settled by physics. Never decides a verdict.",
+      "path": "atlas/links/s08.fusion-hoyle__s11.life__star-elements.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08.fusion-hoyle__s11.life__star-elements.yaml"
+    },
+    {
       "id": "l.s11.lambda-lifetime",
       "source": "s09.planets",
       "target": "s11.life",
       "from": "s09.planets",
       "to": "s11.life",
-      "from_name": "Planets with long stable climates",
+      "from_name": "Planets in stable orbits",
       "to_name": "Life",
       "label": "CONTESTED",
       "style": "dashed",
@@ -1147,7 +1203,7 @@
       "target": "s11.life",
       "from": "s10.records",
       "to": "s11.life",
-      "from_name": "Records and memory (arrow of time)",
+      "from_name": "Records and memory",
       "to_name": "Life",
       "label": "CONJECTURE",
       "style": "dashed",
@@ -1206,32 +1262,52 @@
   ],
   "gaps": [
     {
+      "source": "s01a.arrow",
+      "target": "s02.sharp-signals",
+      "from": "s01a.arrow",
+      "to": "s02.sharp-signals",
+      "from_name": "A low-entropy start (arrow of time)",
+      "to_name": "Sharp signals (light, sound)",
+      "label": "no link recorded",
+      "kind": "gap"
+    },
+    {
       "source": "s02.sharp-signals",
       "target": "s03.orbits-atoms-gravity",
       "from": "s02.sharp-signals",
       "to": "s03.orbits-atoms-gravity",
       "from_name": "Sharp signals (light, sound)",
-      "to_name": "Stable orbits, atoms and gravity",
+      "to_name": "Gravity and stable orbits (3 space dimensions)",
       "label": "no link recorded",
       "kind": "gap"
     },
     {
-      "source": "s06.chemistry",
+      "source": "s05.hydrogen-table",
       "target": "s07g.galaxies",
-      "from": "s06.chemistry",
+      "from": "s05.hydrogen-table",
       "to": "s07g.galaxies",
-      "from_name": "Ordered chemistry (molecules, water)",
-      "to_name": "Galaxies (gravitationally bound structures)",
+      "from_name": "Hydrogen, carbon and oxygen nuclei can hold together",
+      "to_name": "Dark-matter clumps (first halos)",
       "label": "no link recorded",
       "kind": "gap"
     },
     {
       "source": "s08.fusion-hoyle",
-      "target": "s09.planets",
+      "target": "s06.chemistry",
       "from": "s08.fusion-hoyle",
-      "to": "s09.planets",
+      "to": "s06.chemistry",
       "from_name": "Fusion chain and carbon/oxygen (Hoyle)",
-      "to_name": "Planets with long stable climates",
+      "to_name": "Chemistry with water and carbon",
+      "label": "no link recorded",
+      "kind": "gap"
+    },
+    {
+      "source": "s06.chemistry",
+      "target": "s09.planets",
+      "from": "s06.chemistry",
+      "to": "s09.planets",
+      "from_name": "Chemistry with water and carbon",
+      "to_name": "Planets in stable orbits",
       "label": "no link recorded",
       "kind": "gap"
     },
@@ -1240,8 +1316,8 @@
       "target": "s10.records",
       "from": "s09.planets",
       "to": "s10.records",
-      "from_name": "Planets with long stable climates",
-      "to_name": "Records and memory (arrow of time)",
+      "from_name": "Planets in stable orbits",
+      "to_name": "Records and memory",
       "label": "no link recorded",
       "kind": "gap"
     }
