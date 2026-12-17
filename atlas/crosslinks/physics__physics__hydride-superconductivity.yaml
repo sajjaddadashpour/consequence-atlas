@@ -1,0 +1,50 @@
+id: x.physics.hydride-superconductivity
+a:
+  field: physics
+  pattern: "Conventional (phonon-mediated, BCS-Eliashberg) superconductivity: electrons pair through lattice vibrations, and the transition temperature rises with the vibration frequency and the electron-phonon coupling. Light atoms vibrate fastest, so hydrogen-rich solids squeezed into metallic cages are predicted to superconduct at high temperatures."
+b:
+  field: physics
+  pattern: "Diamond-anvil-cell measurements at about 150-270 GPa (1.5-2.7 million atmospheres): sulfur hydride H3S with zero resistance near 203 K (Drozdov et al. 2015) and lanthanum hydride LaH10 near 250 K (Drozdov et al. 2019), with the transition pushed down by magnetic fields and shifted by swapping hydrogen for deuterium (isotope effect)."
+connection: "The phonon-pairing theory predicted which hydrides would superconduct and roughly how warm, before the experiments, and the isotope shift points to lattice vibrations as the pairing glue. Ternary hydrides (two metals plus hydrogen) are the current route to higher transition temperatures."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "The card breaks if independent groups fail to reproduce zero resistance and field suppression in H3S or LaH10, or if the isotope effect in these hydrides is shown to be absent, which would undercut phonon pairing as the mechanism. The newest La-Sc-H step breaks if further groups fail to reproduce onsets near 270 K, or if the structure and stoichiometry stay inconsistent between groups (hexagonal LaSc2H24 vs an Fm-3m phase)."
+sources:
+- "drozdov2015-h3s"
+- "drozdov2019-lah10"
+- "song2026-lasch"
+- "du2026-lasch"
+- "wu2026-lasch"
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-17 from the overnight scan (no forge test; note only). The atlas had a history card for the 1986 cuprate discovery (x.hist.cuprate-discovery-1986) but none for conventional superconductivity in hydrides, which now holds the record transition temperature. Newest step (MAINSTREAM-HYPOTHESIS, not ESTABLISHED): three refereed Nature papers published 16 December 2026 report La-Sc-H superconductivity near 270 K at about 190-270 GPa. From the opened abstracts: Song et al. (doi:10.1038/s41586-026-11438-y) report onset above 270 K at 195-268 GPa, zero-resistance maxima of 262 K on cooling and 287 K on warming, 14 samples, and a hexagonal LaSc2H24 structure; Wu et al. (doi:10.1038/s41586-026-11437-z) report onset above 270 K at 187-272 GPa, zero resistance up to about 236 K, an isotope effect with deuterium, and an Fm-3m phase of unresolved stoichiometry; Du et al. (doi:10.1038/s41586-026-11367-w) report onsets of 258-267 K at 240-260 GPa, zero resistance up to 243 K, vortex-pinning hysteresis, and stability over 280 days, and state that another study did not reproduce the high-Tc state. Contested points: the 287 K warming value may reflect lag between thermometer and sample (secondary coverage, not checked in the papers); the onset to zero-resistance width is about 25-30 K; the two structures disagree; the result holds only at megabar pressure. Caution (IMPORTED from memory, not re-checked tonight): earlier room-temperature hydride claims by another group (carbonaceous sulfur hydride 2020, nitrogen-doped lutetium hydride 2023) were retracted, so independent replication matters more here than usual. Three independent groups agreeing on zero resistance and field suppression is strong, but is not yet a settled consensus on the phase."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "Phonon-mediated (BCS-Eliashberg) pairing with light, fast-vibrating hydrogen atoms in a dense metallic lattice"
+  to: "Predicted high transition temperatures in compressed hydrides"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "drozdov2015-h3s"
+  evidence_rung: 1
+- from: "Predicted high transition temperatures in compressed hydrides"
+  to: "Zero resistance, field suppression and an isotope shift in H3S near 203 K and LaH10 near 250 K at megabar pressure"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "drozdov2015-h3s"
+  - "drozdov2019-lah10"
+  evidence_rung: 1
+related:
+- x.hist.cuprate-discovery-1986
+plain:
+  summary: "Some hydrogen-rich materials, squeezed to millions of atmospheres, carry electricity with no resistance at temperatures close to the freezing point of water."
+  says: "In ordinary superconductors, vibrations of the crystal let electrons pair up and flow without loss. Hydrogen is the lightest atom and vibrates fastest, so crushed hydrogen-rich compounds were predicted to superconduct when far warmer than usual, and experiments confirmed it."
+  evidence: "Diamond-anvil experiments on sulfur hydride (2015) and lanthanum hydride (2019), and three papers on a lanthanum-scandium hydride published in Nature in December 2026."
+  result: "Sulfur and lanthanum hydrides are well established. In December 2026 three separate groups reported a lanthanum-scandium hydride whose transition starts near 270 kelvin. The groups disagree on the crystal structure, one group earlier failed to reproduce it, and it works only at enormous pressure, so it is not settled yet."
+  would_change_mind: "Further groups failing to see zero resistance in lanthanum-scandium hydride, or the isotope effect turning out to be absent, which would question vibrations as the cause."
+  why_matters: "It fills a gap in the atlas: superconductivity is a key example of matter organising itself into a collective quantum state, and this is where its temperature record now sits."
+  written_by: "Physicist"
