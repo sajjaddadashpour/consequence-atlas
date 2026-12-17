@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "4de03e95c223a9671858bf48529a12f3ef6160e5",
+  "source_commit": "f534072f2d07d6e3e02303fd4b36b9dc354238c9",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -720,10 +720,12 @@
       "condition": "true",
       "assumptions": [],
       "window": null,
-      "sources": [],
-      "sources_count": 0,
+      "sources": [
+        "schlosshauer2003-decoherence"
+      ],
+      "sources_count": 1,
       "status": "active",
-      "notes": "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Whether every measurement ends in one definite result is the measurement problem; the rules of quantum theory do not settle it, and the rival answers (collapse models, many worlds, hidden variables and others) are cards in the atlas. Never decides a verdict.",
+      "notes": "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Whether every measurement ends in one definite result is the measurement problem; the rules of quantum theory do not settle it, and the rival answers (collapse models, many worlds, hidden variables and others) are cards in the atlas (see q.physics.quantum-measurement). Never decides a verdict.",
       "path": "atlas/links/s01.predictable-laws__s01b.outcomes__outcomes.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s01b.outcomes__outcomes.yaml"
     },
@@ -1392,10 +1394,12 @@
       "condition": "true",
       "assumptions": [],
       "window": null,
-      "sources": [],
-      "sources_count": 0,
+      "sources": [
+        "lvk2016-gw150914"
+      ],
+      "sources_count": 1,
       "status": "active",
-      "notes": "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Heavy stars collapse into black holes, and black holes are observed; what happens to what falls in, and whether its information comes back out, is not settled. No dial window is drafted yet. Never decides a verdict.",
+      "notes": "OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Heavy stars are thought to collapse into black holes, and black holes are observed (LIGO and Virgo, GW150914); what happens to what falls in, and whether its information comes back out, is not settled (see q.physics.bh-information). No dial window is drafted yet. Never decides a verdict.",
       "path": "atlas/links/s07.stars__s07b.black-holes__black-holes.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s07b.black-holes__black-holes.yaml"
     },
@@ -1721,10 +1725,12 @@
       "condition": "true",
       "assumptions": [],
       "window": null,
-      "sources": [],
-      "sources_count": 0,
+      "sources": [
+        "pross-pascal2013"
+      ],
+      "sources_count": 1,
       "status": "active",
-      "notes": "OPEN. Requires S6, S8, S9, S10. Whether life follows from chemistry, stars, C/O (or substitutes), planets and records is not settled by physics.",
+      "notes": "OPEN. Requires S6, S8, S9, S10. Whether life follows from chemistry, stars, C/O (or substitutes), planets and records is not settled by physics (see q.biology.origin-of-life).",
       "path": "atlas/links/s10.records__s11.life__life.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s10.records__s11.life__life.yaml"
     },
