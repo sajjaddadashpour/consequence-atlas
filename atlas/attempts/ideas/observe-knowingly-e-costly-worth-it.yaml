@@ -1,0 +1,48 @@
+id: a.idea.observe-knowingly-e-costly-worth-it
+kind: hypothesis
+title: Knowing observation is costly and worth it
+statement: 'Sajjad''s clarification: observing knowingly is not free (energy; in human experience, the suffering of facing grudge, guilt and sin) but its value exceeds its cost. Formal version: choose registration r to maximize V*I(r) - lambda_E*E(r) - lambda_S*S(r).'
+field: philosophy
+area: value-of-knowing
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: Partly supported for humans; not testable for a superintelligence.
+parts:
+- claim: Energy cost of knowing can be small (only erasure has a floor)
+  verdict: SURVIVED (reversible computation)
+- claim: For humans, facing painful experience has a net benefit
+  verdict: 'SURVIVED (small and delayed: meta-analytic r = 0.075 across 146 studies, after a short-term cost)'
+- claim: For a superintelligence, value exceeds cost
+  verdict: NOT-TESTABLE-YET (V is not fixed by intelligence)
+key_numbers:
+- 12 of 18 men and 6 of 24 women shocked themselves rather than sit alone with their thoughts for 15 minutes
+- 'disclosure meta-analysis: r = 0.075 (weighted 0.063) over 146 randomized studies'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: Large preregistered studies finding no net benefit, or net harm, from facing difficult experience after the short-term cost.
+sources:
+- wilson2014-just-think
+- golman2017-information-avoidance
+- frattaroli2006
+- bostrom2012-superintelligent-will
+- bennett2003-landauer-notes
+- turner2020-aup
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: Facing what one would rather not know costs something real and pays back a little, later; for a superintelligence nothing fixes whether it would value this.
+  says: Sajjad does not claim knowing is free; he claims it is worth it. People often avoid painful information and even prefer mild electric shocks to sitting alone with their thoughts. Writing about difficult experiences brings a small benefit after a short dip in mood.
+  evidence: Experiments by Wilson and colleagues, a review of information avoidance by Golman and colleagues, a meta-analysis of 146 studies by Frattaroli (first part read), and Bostrom's argument that goals and intelligence vary independently.
+  result: Partly holds for people (small, delayed benefit). Cannot be tested for a superintelligence. The cost is first-person; letting others suffer so they can be known is a different question, which needs an autonomy boundary.
+  would_change_mind: Large preregistered studies showing no net benefit, or harm, from facing painful experience.
+  why_matters: It turns care from a default into a valuation that can be measured, which is what the rest of the evidence supports.
+  written_by: Claude team
