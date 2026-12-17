@@ -1,0 +1,20 @@
+# RESULTS — three-loop binding coefficient C50 of the Lamb shift (arXiv:2612.26383v1)
+LOCK commit b2f95c3 at 01:18:36 CST (the LOCK text says "~01:30"; the commit time is the real one). test.py was run after the lock; raw output in output.txt. Arithmetic in float64; tolerances ≥ 1e-12 on O(10) numbers. mpmath is not installed on the box, so I swapped it for floats before the first successful run, which is disclosed here.
+Not blind: abstract, Eq. 1-5, Tables I-II and the implications paragraph were read before the lock. Rough mental arithmetic on P3/P4/P8 was also done before locking (disclosed in LOCK).
+
+| # | Prediction (locked) | Real output | Verdict |
+|---|---|---|---|
+| P1 | Table I and Table II bookkeeping to 1e-12 / 1e-11 / 1e-10 | sum of 9 = −2.79029599947653 (diff −3.0e-14); VP and LbL subtotals exact; (a)+(c..i) diff 3.9e-14; Table II sum 2.648875847766 (−1.0e-12, last-digit rounding); ×π vs (b) −3.3e-12 | SURVIVED |
+| P2 | Quoted fractions | LbL/C50 65.18%; B50 LbL share 1.79% ("2%"); SE share of A50 96.60% ("97%"); Π2(C)π 6.884, offsets 88.04% of (a); (a)+(b) 0.503 = 6.04% of (b); A50 9.6184; B50 vs CODATA −0.28σ | SURVIVED |
+| P3 | Prefactor from CODATA 2022 | P(H) 31.9918 Hz; P(4He+) 1024.99 Hz | SURVIVED |
+| P4 | Frequency shifts | 1S: −89.27 Hz (H), −2860.0 Hz (He+); LbL −58.18 Hz, −1864.1 Hz; vs CODATA estimate +16.31 Hz, +522.4 Hz; removed σ 335.9 Hz, 10.76 kHz; He+ 1S-2S removed σ 9.417 kHz; 1S-2S +78.11 Hz (H), +2.503 kHz (He+); 78.11/10 = 7.81, 78.11/11 = 7.10 | SURVIVED (all inside tolerance; "11 kHz" is 10.76 rounded) |
+| P5 | Only Π3(C) disagrees with earlier values by > 3σ | Π3(C) −57.9σ (−0.285%); next largest Π1(C)Π1(R) −2.86σ; the other six are within 1σ | SURVIVED (matches the paper's own "six agree, seventh < 3σ") |
+| P6 | DERIVED: update moves H 1S-2S theory < 20 Hz, inferred r_p < 1e-4 fm, < 1% of u_r(R∞) | Δν(1S-2S) = +14.27 Hz; leading finite-size E_FS(1S,H) = 1.105 MHz, ∂ν/∂r = 2.30 MHz/fm → Δr_p = 6.2e-6 fm (0.97% of u(r_p) = 0.00064 fm); Δν/ν = 5.8e-15 = 0.53% of u_r(R∞) | SURVIVED. This result does not bear on the proton-radius puzzle |
+| P7 | DERIVED: the old C50 uncertainty in H 1S-2S was bigger than the experimental error | 293.9 Hz, 29× the 10 Hz measurement error | SURVIVED. Before this paper, C50 was a real limit on 1S-2S theory |
+| P8 | DERIVED: He+ 1S-2S error from u(r_α) is > 3× the 9.4 kHz removed | E_FS(1S, He+) 70.58 MHz; CODATA r_α 1.6785(21) fm gives 154.5 kHz (16.4×); muonic-He r_α 1.67824(83) fm (IMPORTED from memory) gives 61.1 kHz (6.5×) | SURVIVED. The α radius, not QED, now limits a He+ 1S-2S prediction |
+| — | C50 value itself; the 0.3% Π3 disagreement | needs an independent three-loop calculation; spectral-function check not reproducible offline | NOT-TESTABLE-YET |
+
+**Verdict: REDUCES-TO-KNOWN.** 8/8 locked checks SURVIVED. This is standard bound-state QED, with one more coefficient computed. Every quoted number follows from the paper's own Table I and CODATA 2022, and there are no bookkeeping slips. This is consistency, not independent confirmation. The value C50 = −2.7902959994765(1) itself is a single-author v1 preprint and is not refereed, so it stays MAINSTREAM-HYPOTHESIS until it is recomputed or refereed. It lies inside the old CODATA estimate (−3.3 ± 10.5, 0.05σ away), so no prediction or tension moves meaningfully: H 1S moves +16 Hz relative to CODATA 2022, and r_p by 6e-6 fm. The real gain is that a 294 Hz theory error on H 1S-2S (29× the experiment) disappears. Remaining 1S QED limit: radiative-recoil, about 0.7-1 kHz (H) by the paper's estimate (IMPORTED, not checked).
+Physics note (DERIVED from Table I): at three loops, self-energy (−7.82) and vacuum polarization (+6.85) nearly cancel, so light-by-light scattering (−1.82) sets 65% of the net. The sign of C50 is fixed by the sub-leading sets, not the leading ones.
+PRR: no angle claimed.
+Labels: inputs IMPORTED (paper, CODATA 2022, Parthey 2011, Matveev 2013, Krauth 2021 from memory); prefactor/finite-size/single-transition definitions ASSUMED; computed numbers DERIVED; C50 value MAINSTREAM-HYPOTHESIS (single v1 preprint).

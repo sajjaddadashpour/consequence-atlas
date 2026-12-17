@@ -1,0 +1,55 @@
+id: x.physics.hydrogen-lamb-shift
+a:
+  field: physics
+  pattern: "Bound-state quantum electrodynamics (QED): the energy levels of hydrogen and hydrogen-like ions are the Dirac levels plus radiative shifts (electron self-energy, vacuum polarization and, from three loops, light-by-light scattering), organised as a double series in alpha (radiative loops) and Z alpha (binding to the nucleus), plus a small shift from the finite size of the nucleus."
+b:
+  field: physics
+  pattern: "Hydrogen spectroscopy: the 2S-2P splitting that the Dirac equation says should be zero (Lamb and Retherford 1947, about 1 GHz), and the 1S-2S transition, measured to about 10 Hz in 2.466e15 Hz (Parthey et al. 2011). Combined with the QED prediction and the proton radius, these frequencies fix the Rydberg constant in CODATA 2022."
+connection: "Because the QED part of the hydrogen levels can be calculated to parts in 10^13, measured hydrogen frequencies become a ruler: they give the Rydberg constant and, with it, test QED and the proton's size. Each uncomputed QED coefficient is a theory error that limits this ruler."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "The card breaks if, with refereed QED coefficients and the muonic-hydrogen proton radius, several independent hydrogen transitions (1S-2S, 2S-nP, 1S-3S, 2S-2P) give Rydberg constants that disagree beyond their combined errors, or if an independent three-loop calculation of C50 disagrees with Liu 2026 (arXiv:2612.26383 v1) beyond its stated error. That value is a single-author preprint and is not refereed."
+sources:
+- "lamb-retherford1947"
+- "bethe1947-lamb"
+- "parthey2011-h-1s2s"
+- "codata2022"
+- "liu2026-lamb-c50"
+- "lamb-c50-v1-forge"
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-17 from the overnight scan (forge docs/forge/lamb-c50-v1, LOCK b2f95c3 committed 01:18:36 CST before code, RESULTS 1b9d33a 01:19:26 CST; REDUCES-TO-KNOWN, 8/8 locked checks SURVIVED, not blind). The atlas had no card for the hydrogen energy levels themselves, although s04.stable-atoms and the bound-electron g-factor card lean on them. Newest step (MAINSTREAM-HYPOTHESIS, single-author arXiv v1, not refereed): Liu 2026 computes the full nonrecoil three-loop binding coefficient C50 = -2.7902959994765(1), replacing the CODATA 2022 estimate -3.3 +/- 10.5 (Karshenboim and Shelyuto). Self-energy (-7.82) and vacuum polarization (+6.85) nearly cancel, so light-by-light scattering (-1.82) is 65% of the net, up from 1.8% of the two-loop B50. Shifts: hydrogen 1S -89.27 Hz, He+ 1S -2.860 kHz; relative to CODATA 2022 +16 Hz and +0.52 kHz. Our forge reproduced every quoted number from the paper's Table I and CODATA 2022 constants (prefactor 31.99 Hz and 1.025 kHz). DERIVED in the forge, not in the paper: the update moves the proton radius inferred from H 1S-2S by about 6e-6 fm (1% of its CODATA uncertainty), so it does not bear on the proton-radius puzzle (a.prog.proton-radius). Before this result the C50 uncertainty alone was about 294 Hz on H 1S-2S, 29 times the measurement error. For He+ 1S-2S the alpha-particle radius (about 60-150 kHz) now limits the prediction, not QED. The forge checks the arithmetic, not the three-loop integrals (coefficients IMPORTED)."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "Dirac equation plus QED loop corrections (self-energy, vacuum polarization, light-by-light), expanded in alpha and Z alpha, for an electron bound to a nucleus of charge Z"
+  to: "Predicted hydrogen energy levels, including the 2S-2P Lamb shift that the Dirac equation alone leaves at zero"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "bethe1947-lamb"
+  - "codata2022"
+  evidence_rung: 1
+- from: "Predicted hydrogen energy levels, including the 2S-2P Lamb shift that the Dirac equation alone leaves at zero"
+  to: "Measured Lamb shift and 1S-2S frequency, which with the proton radius fix the Rydberg constant"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "lamb-retherford1947"
+  - "parthey2011-h-1s2s"
+  - "codata2022"
+  evidence_rung: 1
+related:
+- x.physics.bound-electron-g-factor
+- a.prog.proton-radius
+- x.attempt.muon-g2
+plain:
+  summary: "The energy levels of hydrogen, the simplest atom, can be both predicted and measured to about thirteen decimal places. The tiny gap called the Lamb shift showed that empty space is not empty."
+  says: "Quantum theory of light and electrons (QED) predicts small shifts in hydrogen's energy levels, caused by the electron briefly emitting and reabsorbing light and by short-lived electron-positron pairs. Comparing these predictions with laser measurements tests the theory and gives the Rydberg constant, a basic unit of atomic physics."
+  evidence: "The 1947 microwave measurement by Lamb and Retherford and Bethe's explanation of it, the 2011 laser measurement of hydrogen's 1S-2S line, the CODATA 2022 tables of constants, and a December 2026 three-loop calculation (not yet refereed)."
+  result: "Theory and measurement agree once the proton's size is taken from muonic hydrogen. A December 2026 calculation (one author, not yet refereed) finished the last missing three-loop piece. It barely moves the prediction (16 Hz in hydrogen's ground state), but it removes an uncertainty about 29 times larger than the measurement error."
+  would_change_mind: "Different hydrogen transitions giving different Rydberg constants after all known corrections, or an independent recalculation of the three-loop term that disagrees."
+  why_matters: "It fills a gap in the atlas: the stable-atoms stage rests on hydrogen's levels, and this is the most precise everyday test that the quantum theory of light is right."
+  written_by: "Physicist"
