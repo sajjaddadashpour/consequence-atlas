@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check my theory · TOE Consequences Atlas</title>
+  <meta name="description" content="Send in a theory, often one made with an AI, and get an honest verdict: ruled out, not testable yet, or worth testing. Reviewed by several AI models against the atlas's bench of measured limits. An automated check, not peer review.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://toeatlas.si/checks.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="TOE Consequences Atlas · Check my theory">
+  <meta property="og:description" content="An honest verdict for theories made with AI: ruled out, not testable yet, or worth testing. Every ruled-out verdict points to a measured limit, never to a vote.">
+  <meta property="og:url" content="https://toeatlas.si/checks.html">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="site.css?v={{ASSET_VERSION}}">
+  <link rel="stylesheet" href="checks.css?v={{ASSET_VERSION}}">
+</head>
+<body class="checks">
+  <a class="skip" href="#c-list">Skip to the latest verdicts</a>
+
+  {{SITE_HEADER:checks}}
+
+  <main id="top" class="wrap c-main">
+    <section id="c-list-view">
+      <h1>Check my theory</h1>
+      <p class="lede">Made a theory with an AI, or on your own? Send it in. Every 6 hours we review the next ones in line, and each verdict goes on top of the list below.</p>
+      <p class="c-badge">An automated check by several AI models, not peer review</p>
+
+      <div class="c-send panel">
+        <h2>Send a theory</h2>
+        <p id="c-send-state" class="c-quiet">Sending opens soon.</p>
+        <p><a id="c-send-btn" class="btn" href="#" hidden>Send a theory</a></p>
+        <ul class="c-how">
+          <li><b>Private until reviewed.</b> Nothing you send shows anywhere before its review.</li>
+          <li><b>Your name, your way.</b> Your theory shows under any name you pick: real, made up or a social handle.</li>
+          <li><b>Say how it could fail.</b> You name an observation that would show it wrong. A theory nothing could refute can't be tested.</li>
+          <li><b>Email is optional.</b> Only for follow-up about your theory. Never shown, shared or sold.</li>
+        </ul>
+      </div>
+
+      <details class="c-verdicts-explained">
+        <summary>What the three verdicts mean</summary>
+        <dl class="c-meanings">
+          <dt><span class="c-v" data-v="ruled-out">Ruled out</span></dt>
+          <dd>It breaks one of the atlas's measured limits, or clashes with a measurement a reviewer names and cites. Never on votes alone.</dd>
+          <dt><span class="c-v" data-v="not-testable-yet">Not testable yet</span></dt>
+          <dd>No observation is named that could show it wrong, or none is in reach today.</dd>
+          <dt><span class="c-v" data-v="worth-testing">Worth testing</span></dt>
+          <dd>It names an observation that could show it wrong and passes what the atlas can check. This does not mean it is probably true.</dd>
+          <dt><span class="c-v" data-v="reviewers-disagree">Reviewers disagree</span></dt>
+          <dd>The reviewing models came to different verdicts. Each one is shown with its reasons.</dd>
+        </dl>
+        <p class="c-quiet">A verdict here never changes any label in the atlas. A theory can join the atlas's own attempts only through its intake rules, at the lowest label, with its author's yes.</p>
+      </details>
+
+      <section id="c-list" aria-labelledby="c-list-h" tabindex="-1">
+        <h2 id="c-list-h">Latest verdicts</h2>
+        <div class="c-filters" role="group" aria-label="Show only">
+          <button type="button" class="c-filter" data-filter="" aria-pressed="true">All</button>
+          <button type="button" class="c-filter" data-filter="ruled-out" aria-pressed="false">Ruled out</button>
+          <button type="button" class="c-filter" data-filter="not-testable-yet" aria-pressed="false">Not testable yet</button>
+          <button type="button" class="c-filter" data-filter="worth-testing" aria-pressed="false">Worth testing</button>
+          <button type="button" class="c-filter" data-filter="reviewers-disagree" aria-pressed="false">Reviewers disagree</button>
+        </div>
+        <p id="c-status" class="c-quiet" role="status">Loading the verdicts…</p>
+        <ol id="c-rows" class="c-rows"></ol>
+        <nav class="c-pager" aria-label="Pages of verdicts">
+          <button type="button" class="btn quiet" id="c-prev" hidden>Newer</button>
+          <span id="c-page" class="c-quiet"></span>
+          <button type="button" class="btn quiet" id="c-next" hidden>Older</button>
+        </nav>
+      </section>
+    </section>
+
+    <article id="c-one" hidden aria-live="polite"></article>
+  </main>
+
+  {{SITE_FOOTER}}
+
+  <script type="module" src="checks.js?v={{ASSET_VERSION}}"></script>
+</body>
+</html>
