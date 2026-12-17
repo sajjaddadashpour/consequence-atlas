@@ -12,6 +12,9 @@ claim: pattern
 breaks_if: "A replicated survey finds that core biopolymers in independent lineages are not uniformly L-amino-acid and D-sugar."
 sources:
 - quack2022
+related:
+- x.chemistry.homochirality-source
+- x.chemistry.homochirality-amplifier
 status: active
 proposed_by: chemist
 notes: "Observation card, migrated 2026-12-01 to the rival-set schema, local only. Label ESTABLISHED applies only to the observation that extant life is homochiral (Quack 2022). status stays active; no rival_set fields. The two sub-questions, the exclusive source rivals, the combinable amplifier, the random-fluctuation baseline, and the Stanford 2006 catch-all now live on the question and other cards of the two sets."
@@ -30,3 +33,9 @@ plain:
     L-amino acids and D-sugars.
   why_matters: It is the fact that both handedness question cards try to explain.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, links, text, label]
+  note: "Checked against Quack, Seyfang and Wichmann 2022 (Chem. Sci. 13, 10598): life uses L-amino acids and D-sugars, and the origin of that is unanswered. Added links to the two question cards that its text names. ESTABLISHED applies to the observation only, which the source supports."

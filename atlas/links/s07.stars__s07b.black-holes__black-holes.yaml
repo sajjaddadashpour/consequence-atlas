@@ -3,14 +3,21 @@ from: s07.stars
 to: s07b.black-holes
 label: CONJECTURE
 condition: "true"
-sources: []
+sources:
+- lvk2016-gw150914
 status: active
-notes: OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Heavy stars collapse into black holes, and black holes are observed; what happens to what falls in, and whether its information comes back out, is not settled. No dial window is drafted yet. Never decides a verdict.
+notes: OPEN. Added 2026-12-16 (science check) so this step no longer shows as worked out. Heavy stars are thought to collapse into black holes, and black holes are observed (LIGO and Virgo, GW150914); what happens to what falls in, and whether its information comes back out, is not settled (see q.physics.bh-information). No dial window is drafted yet. Never decides a verdict.
 plain:
   summary: Black holes form and are observed, but what happens to what falls in is an open question.
   says: This link joins stars to black holes. It does not say what happens inside. It only marks that stars come first and that this step is not worked out.
-  evidence: None cited on this link yet. The step is held open on purpose until a link with sources and dial windows is written.
+  evidence: Gravitational waves from two merging black holes have been observed, matching what general relativity predicts (LIGO and Virgo, 2016). No source here settles what happens to what falls in, and the step stays open until a link with dial windows is written.
   result: Not tested. It always passes in the map, which means only that no physical condition above it failed.
   would_change_mind: A calculation or observation that settles whether information escapes a black hole, such as departures from general relativity in gravitational-wave signals.
   why_matters: Black holes are where gravity and quantum theory meet. The black-hole information rival set in the atlas bears on it.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, links, text, label]
+  note: "Added the GW150914 observation paper (doi:10.1103/PhysRevLett.116.061102, abstract opened) for 'black holes are observed'; softened 'heavy stars collapse' to 'are thought to collapse', which that paper does not show; pointed the notes at q.physics.bh-information. Label left as is."
