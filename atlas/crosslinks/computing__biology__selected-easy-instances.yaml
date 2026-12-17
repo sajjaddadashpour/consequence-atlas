@@ -1,10 +1,10 @@
 id: x.biology.selected-easy-instances
 a:
   field: computing
-  pattern: "Worst-case hardness: finding the lowest-energy fold of a sequence is NP-complete even in the 2D/3D hydrophobic-hydrophilic lattice model (Berger & Leighton 1998)."
+  pattern: "Worst-case hardness: finding the lowest-energy fold of a sequence is NP-complete even in the simple hydrophobic-hydrophilic (HP) model on the 3D cubic lattice (Berger & Leighton 1998)."
 b:
   field: biology
-  pattern: "Natural proteins fold in microseconds to seconds because evolution retained sequences whose energy landscapes are funnels biased toward one native state; most random sequences do not fold well (Bryngelson et al. 1995)."
+  pattern: "Natural proteins fold in microseconds to seconds because evolution retained sequences whose energy landscapes are funnels biased toward one native state; most random sequences do not fold well. Bryngelson et al. (1995) set out the funnel and energy-landscape picture; the evolutionary-selection reading is the mainstream view built on it."
 connection: "The fast solving is a property of the instances, not of the solver: selection filters which problems a cell ever has to solve, so biology sidesteps worst-case hardness instead of beating it. Step 1 (worst-case hardness of lattice folding) is ESTABLISHED; step 2 (evolution retained funnelled sequences) is MAINSTREAM-HYPOTHESIS, so the card is MAINSTREAM-HYPOTHESIS. Related room result, sat-scale-v1: P3 'planted, structured instances gentle for annealing' SURVIVED (fragile, 34% bootstrap support), annealing only (under CDCL planted instances stayed exponential, dAIC +14.7); side result: above n = 50, >99% of random-value fixes left no solution while true-value fixes always kept one. Says nothing about P vs NP."
 label: MAINSTREAM-HYPOTHESIS
 support: mechanism
@@ -33,3 +33,9 @@ plain:
   why_matters: 'It shows one way biology handles problems that look impossibly hard: by only ever facing
     the easy ones.'
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, text, label]
+  note: "Both abstracts read via PubMed. Berger and Leighton prove NP-completeness for the HP model on the 3D cubic lattice only, so the '2D/3D' wording was narrowed (the 2D result is from other authors, not cited here). Bryngelson et al. give the statistical energy-landscape and funnel picture; their abstract does not state the evolution or random-sequence claims, so the card now credits them with the picture and calls the selection reading the mainstream view. Body of that paper not opened. Label left as is."
