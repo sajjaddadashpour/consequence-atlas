@@ -3,7 +3,7 @@ a:
   pattern: "The rainy season in the Indian subcontinent, when travel on foot is hard and crops are standing: the Vinaya's own account gives people's complaint that wandering monastics trample grass and kill small creatures in the rains."
 b:
   field: religion
-  pattern: "The Buddhist rains residence (vassa): the Theravada Vinaya (Mahavagga 3) has the Buddha lay down that monks stay put for a three-month period, entering on the day after the full moon of July, after householders objected. The Vinaya's text was compiled and written down later than the events it describes (date not checked here); the traditional date of the Buddha is contested and not asserted."
+  pattern: "The Buddhist rains residence (vassa): the Theravada Vinaya (Mahavagga 3) has the Buddha lay down that monks stay put for a three-month period, after householders objected; the text gives an earlier entry the day after the full moon of Asalha (June to July) and a later entry a month after. The Vinaya's text was compiled and written down later than the events it describes (date not checked here); the traditional date of the Buddha is contested and not asserted."
 breaks_if: A dated source showing a rains-time halt for ascetics in India that does not depend on the monsoon (for example a purely ritual cycle with no travel reason); or evidence that the Buddhist rule was fixed by a ritual calendar before any mention of the rains.
 claim: pattern
 connection: "Read as: the monsoon limits wandering, and the Buddhist three-month rains residence is fitted to that limit. The text states the reason itself (Mahavagga 3, opening sections, Brahmali translation): householders complained that monks wandered in winter, summer and the rains, 'trampling down the green grass, oppressing one-sensed life, and destroying many small creatures', and that monastics of other religions, and even birds, settle down for the rains. Link type constrains: a limit (the rains) on what the practice can be, with a stated reason. Counter-cases on this card: the text itself says ascetics of other traditions already settled for the rains, so this is not Buddhist-specific; the reason comes from the tradition's own compiled account of its rule, not an independent source; the Vedic seasonal sacrifices, Jain rains-retreat practice and later Hindu festival calendars were not opened, so the wider claim for 'Indic ritual calendars' is a lead, not a finding."
@@ -22,7 +22,15 @@ plain:
   would_change_mind: A dated source showing a rains-time halt for ascetics with no travel reason, or the Buddhist rule fixed by a calendar before any mention of the rains.
   written_by: Historian
 proposed_by: historian
+related:
+- x.relig.maya-drought-ritual
 sources:
 - vinaya-mv3-brahmali
 status: active
 support: mechanism
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, links, text]
+  note: "Checked the complaint, the other wanderers and birds settling for the rains, and the two entry dates against the Pali of Kd3 (SuttaCentral) and Thanissaro's translation; Brahmali's English wording itself was not re-opened. Added that the text allows a later entry as well. Linked to the Maya drought-ritual card, the other card on climate shaping a religious practice. Label left as is."

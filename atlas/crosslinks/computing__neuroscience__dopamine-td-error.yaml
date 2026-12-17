@@ -5,7 +5,7 @@ a:
 b:
   field: neuroscience
   pattern: 'Neuroscience: midbrain dopamine neurons fire more for unexpected rewards, not at all for fully expected ones, and dip when an expected reward is omitted.'
-connection: Schultz, Dayan and Montague (1997) showed that recorded dopamine responses in monkeys match the TD prediction error signal, including its shift to the earliest predictive cue. The match is in the form of the signal; that the brain runs TD learning itself is the hypothesis.
+connection: Schultz, Dayan and Montague (1997) reviewed recordings of dopamine neurons in monkeys and showed that they match the TD prediction error signal, the response moving from the reward to a cue that predicts it and dipping when a predicted reward is omitted. The match is in the form of the signal; that the brain runs TD learning itself is the hypothesis.
 label: CONJECTURE
 support: mathematics
 claim: pattern
@@ -22,8 +22,14 @@ notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pai
 plain:
   summary: Brain dopamine cells seem to signal the gap between the reward you got and the one you expected, the same signal a learning algorithm uses.
   says: 'Computer scientists built learning programs that improve by comparing the reward they get with the reward they predicted. Recordings from monkeys showed dopamine cells fire in the same way: more for surprises, not at all for sure things, and less when a promised reward fails to come.'
-  evidence: Recordings of single neurons in monkeys, compared with the learning signal of a computer algorithm, in a Science paper by Schultz, Dayan and Montague.
+  evidence: Earlier recordings of single neurons in monkeys, reviewed and compared with the learning signal of a computer algorithm in a Science paper by Schultz, Dayan and Montague.
   result: The firing pattern matched the algorithm's signal closely. Whether the brain learns exactly this way is still debated.
-  would_change_mind: Careful recordings where dopamine does not move to the earliest warning cue or does not drop when a reward is missed.
+  would_change_mind: Careful recordings where dopamine does not move to a warning cue or does not drop when a reward is missed.
   why_matters: It is one of the strongest bridges between computing and the brain, and it gives the atlas's anhedonia test a home.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, text, label]
+  note: "Opened the paper (PubMed abstract and full text, doi:10.1126/science.275.5306.1593). It is a review of earlier recordings plus the TD model, not new recordings, so the card now says 'reviewed'. Its recordings show the response moving from reward to a predictive cue and a dip on omission; the shift to the earliest cue is the model's prediction, so the card no longer says the recordings showed it. Label left as is."
