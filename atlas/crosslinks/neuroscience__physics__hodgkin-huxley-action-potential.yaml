@@ -5,7 +5,7 @@ a:
 b:
   field: physics
   pattern: 'Physics of electric circuits and ion flow: a membrane acts as a capacitor, and channels act as voltage-dependent conductances driven by ion concentration differences.'
-connection: Hodgkin and Huxley (1952) measured sodium and potassium currents in the squid giant axon under voltage clamp and wrote circuit equations for them. The equations reproduce the shape and speed of the action potential. The pulse is ions moving through voltage-gated channels in an electrical circuit.
+connection: Hodgkin and Huxley (1952), the last paper of their series, used the voltage-clamp measurements of sodium and potassium currents in the squid giant axon from their preceding papers to write circuit equations for them. The equations reproduce the form, amplitude and speed of the propagated action potential; the computed speed, 18.8 m/s, was about 11% below the 21.2 m/s measured in that fibre. The pulse is ions moving through voltage-gated channels in an electrical circuit.
 label: CONJECTURE
 support: mechanism
 claim: cause
@@ -16,13 +16,19 @@ sources:
 status: active
 proposed_by: claude
 evidence_rung: 2
-rung_basis: 'Voltage clamp: Hodgkin and Huxley set the membrane voltage themselves and measured the currents that followed.'
+rung_basis: 'Voltage clamp: in the preceding papers of their series, Hodgkin and Huxley set the membrane voltage themselves and measured the currents that followed; this paper fits equations to that data.'
 notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pair that had no relation on the full map. Started at CONJECTURE on the owner's decision (2026-12-15); Claude's first reading was ESTABLISHED. Any higher label waits for a field owner to check the source. Sources were checked as Crossref records; the papers were not re-read for this card.
 plain:
   summary: 'A nerve impulse is electricity: charged atoms flowing through gates in the cell wall, described by circuit equations.'
   says: A nerve signal is a short pulse of voltage that races along the nerve fibre. Hodgkin and Huxley showed it comes from sodium and potassium atoms flowing in and out through gates that open and close with the voltage, like parts of an electric circuit.
-  evidence: Measurements on a squid nerve, with the voltage held fixed by the experimenters, and equations fitted to those currents.
-  result: The equations reproduce the shape and speed of the real pulse.
+  evidence: Measurements on a squid nerve from the earlier papers of their series, with the voltage held fixed by the experimenters, and equations fitted to those currents.
+  result: The equations reproduce the shape of the real pulse, and its speed to within about a tenth.
   would_change_mind: A nerve pulse that carries on unchanged when those gates are blocked.
   why_matters: It ties brain signalling to basic physics, a pair the map had left empty.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-18'
+  checked: [sources, text, numbers, label]
+  note: "Re-read the paper (J Physiol 117:500, doi:10.1113/jphysiol.1952.sp004764): the Summary says the voltage clamp data obtained previously are used to find the equations, which give the form, amplitude and velocity of a propagated action potential; computed velocity 18.8 m/s against 21.2 m/s measured. The card had credited the measurements to this paper; they are in the preceding papers of the series, so the text now says so. Label left as is."

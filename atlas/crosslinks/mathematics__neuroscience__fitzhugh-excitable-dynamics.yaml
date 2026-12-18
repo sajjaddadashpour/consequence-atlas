@@ -5,7 +5,7 @@ a:
 b:
   field: neuroscience
   pattern: 'Neuroscience: nerve membranes rest, fire all-or-nothing spikes above a threshold, and can fire repetitively under steady current.'
-connection: FitzHugh (1961) generalised van der Pol's relaxation oscillator into a two-variable model (the BVP model) as a simple representative of excitable systems that include the four-variable Hodgkin-Huxley model, and showed that a chosen projection of the Hodgkin-Huxley phase space onto a plane gives a similar diagram. Threshold, refractoriness and repetitive firing then appear as geometry of the nullclines. The same reduced equations (FitzHugh-Nagumo) are used for many excitable systems.
+connection: FitzHugh (1961) generalised van der Pol's relaxation oscillator into a two-variable model (the BVP model) as a simple representative of excitable systems that include the four-variable Hodgkin-Huxley model, and showed that a chosen projection of the Hodgkin-Huxley phase space onto a plane gives a similar diagram. Resting, active and refractory states then appear as regions of the phase plane, and impulse trains appear under a range of constant currents. That the reduced equations became a standard model of excitable systems is the mainstream view, not a claim of this paper.
 label: CONJECTURE
 support: mathematics
 claim: pattern
@@ -24,7 +24,13 @@ plain:
   summary: A simple two-equation model shows why nerve cells have a firing threshold; the threshold is a feature of the shape of the equations.
   says: FitzHugh built a two-variable model, generalised from van der Pol's oscillator, as a simple stand-in for nerve equations such as the four-variable Hodgkin-Huxley model. Drawing them as curves on a plane shows a resting point, a tipping point and a loop the system runs around when it fires. The cell's all-or-nothing behaviour is that geometry.
   evidence: FitzHugh's 1961 Biophysical Journal paper. It generalises van der Pol's equation into a two-variable model and shows that a chosen projection of the Hodgkin-Huxley phase space gives a similar diagram.
-  result: The simplified model reproduces threshold, recovery and repeated firing, and became a standard tool.
+  result: The simplified model shows resting, active and refractory states, and repeated firing under a steady current, as in the Hodgkin-Huxley model.
   would_change_mind: Nerve behaviour that no simple model of this kind can capture.
   why_matters: It joins mathematics and neuroscience directly, a pair the map had left empty.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-18'
+  checked: [sources, links, text, label]
+  note: "Re-read the FitzHugh 1961 abstract (PubMed 19431309, doi:10.1016/s0006-3495(61)86902-6): generalised van der Pol, the BVP model as a simple representative of a class including Hodgkin-Huxley, the physiological state diagram, the projection of the 4-dimensional HH phase space, and impulse trains under constant current all match. Trimmed 'became a standard tool' and the FitzHugh-Nagumo sentence, which the paper does not say, to the mainstream view. Label left as is."
