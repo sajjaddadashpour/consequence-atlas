@@ -1,0 +1,58 @@
+id: a.idea.observe-knowingly-s-universal-timeless-signature
+kind: hypothesis
+title: The Universal Timeless Signature
+statement: Money is replaced by a non-transferable, non-storable signature that records what each person supports through use; a system judges each person by their own patterns and values and allocates from that, making justice, voting, politics and social security much cheaper because the system itself is the most expensive part.
+field: economics
+area: wealth-and-time
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly', sketch 'A Theory of Caring Being' and round-three notes (2026-12-18)
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: S1 MIXED; S2 KILLED for social security; S3 MIXED; S4 KILLED; S5 NOT-TESTABLE-YET; S6 SUPPORTED (a watched judge); S7 MIXED (essay form and judge form conflict unless there is a held-out record).
+parts:
+- claim: 'S1: Justice, voting, politics and social security are a nation''s main costs'
+  verdict: MIXED (social protection is 40.0% of EU government spending in 2024, almost all benefits paid; public order and safety 3.5%)
+- claim: 'S2: The system itself is the most expensive part'
+  verdict: KILLED for social security (US Social Security administration 0.4% of total cost in 2025)
+- claim: 'S3: Judging by patterns makes this cheaper'
+  verdict: MIXED (can cut fraud; Robodebt and the Dutch benefits scandal wrongly accused people at scale; base rates make false accusations expected)
+- claim: 'S4: The system can judge you perfectly'
+  verdict: KILLED (see the two-futures record)
+- claim: 'S5: The signature can replace money'
+  verdict: NOT-TESTABLE-YET (never tried at scale)
+- claim: 'S6: Any such system needs a watched judge'
+  verdict: SURVIVED (derived from the power-shift rule; both scandals lacked an appeal layer)
+- claim: 'S7: The essay''s form and the judging form are one system'
+  verdict: MIXED (they conflict unless a held-out record is never used to allocate)
+key_numbers:
+- US federal fraud losses estimated at 233 to 521 billion dollars a year, 2018 to 2022 (GAO-24-105833)
+- 'Robodebt: AUD 1.763 billion of debts dropped, AUD 751 million refunded, AUD 112 million compensation (Federal Court, Prygodicz No 2)'
+- 'base rates with 1% fraud: false share of flags 0.917 at 90% accuracy, 0.5 at 99%, 0.0902 at 99.9%, 0.0098 at 99.99%'
+- a judge's power rising from 5% to 95% stays peaceful only over at least 116, 245 or 1273 periods at patience 0.9, 0.95, 0.99
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_support_signature.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A pattern-based benefit or justice system at national scale with a measured false-accusation rate below the human system it replaced.
+sources:
+- eurostat-cofog
+- ssa-admin-expenses
+- gao-24-105833
+- fedcourt-prygodicz2021
+- amnesty2021-xenophobic-machines
+- powell2006
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: The idea's aim fits the essay, but the running costs of the state are smaller than assumed, and real pattern-judging systems hurt innocent people at scale when no one watched the judge.
+  says: Sajjad proposes replacing money with a Universal Timeless Signature and a system that judges each person by their own patterns, making justice, voting, politics and social security cheap.
+  evidence: Eurostat spending by function, US Social Security administrative costs, a GAO fraud estimate, the Federal Court ruling on Australia's Robodebt, Amnesty on the Dutch benefits scandal, base-rate arithmetic and the power-shift rule.
+  result: Running US Social Security costs 0.4% of its total. Robodebt led to AUD 1.763 billion in debts dropped. With 1% fraud, a 99% accurate judge makes half its accusations against innocent people.
+  would_change_mind: A national pattern-based system with a measured false-accusation rate below the human system it replaced.
+  why_matters: 'It names the design rule any such system needs: an independent appeal layer, published error rates and a cap on how fast the judge gains power.'
+  written_by: Claude team

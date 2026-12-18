@@ -1,0 +1,44 @@
+id: a.idea.observe-knowingly-m-human-data-mistakes
+kind: hypothesis
+title: Fresh human data and the value of mistakes
+statement: Clean human data keeps lasting value to an AI that would otherwise train on its own output, and human value will lie in the record of human mistakes.
+field: computing
+area: learning-and-data
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, round-three notes on 'To Observe Knowingly' (2026-12-18)
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: M1 DEFINITION; M2 SUPPORTED; M3 MIXED (informative deviations only); M4 NOT-TESTABLE.
+parts:
+- claim: 'M1: Time and attention are a human''s only currency'
+  verdict: NOT-TESTABLE-YET (a starting definition)
+- claim: 'M2: Clean human data has lasting value to a self-training AI'
+  verdict: SURVIVED (model collapse; 1% fresh data keeps the spread at 0.909 instead of 0)
+- claim: 'M3: Human value will be the record of its mistakes'
+  verdict: MIXED (holds for structured, informative deviations, not random error)
+- claim: 'M4: A superintelligence will judge human data worth its upkeep'
+  verdict: NOT-TESTABLE-YET
+key_numbers:
+- 'self-refitting Gaussian over 2,000 generations: spread 0 with no fresh data, 0.909 with 1%, 1.024 with 5%, 0.962 with 20% fresh samples'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_models.py (section 4) (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: An experiment where adding records of human errors helps a learner no more than the same amount of typical human data.
+sources:
+- shumailov2024-model-collapse
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: Fresh human data keeps a self-training AI from collapsing; human mistakes are worth something only when they carry information.
+  says: Sajjad says time and attention are a human's only currency, that clean human data stays valuable to AI, and that human value will be the record of its mistakes.
+  evidence: Shumailov and colleagues on model collapse and a toy model that refits a bell curve to its own samples.
+  result: Without outside data the spread falls to 0; with 1% fresh human samples per generation it holds at 0.909. Random error carries no value, so only informative mistakes count.
+  would_change_mind: A learner that gains no more from human errors than from the same amount of typical human data.
+  why_matters: It gives a measurable reason a far more capable mind would keep humans in its data loop.
+  written_by: Claude team

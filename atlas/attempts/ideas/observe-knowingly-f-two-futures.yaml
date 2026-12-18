@@ -1,0 +1,51 @@
+id: a.idea.observe-knowingly-f-two-futures
+kind: hypothesis
+title: 'Two futures: certainty or ever-costlier care'
+statement: If P = NP, a superintelligence reaches exact certainty and caring becomes cheapest; if P != NP, error falls but caring becomes exponentially more expensive until it is dropped.
+field: philosophy
+area: forecasting-and-care
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, prediction in round-three discussion (2026-12-18)
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'F1 KILLED (P vs NP does not decide it); F2 KILLED (exact certainty); F3 SUPPORTED; F4 MIXED; F5 SUPPORTED (a third path: care matched to the forecast horizon).'
+parts:
+- claim: 'F1: P versus NP decides which future comes'
+  verdict: KILLED (the limits on certainty hold under either answer)
+- claim: 'F2: Exact certainty, 1 out of 1'
+  verdict: KILLED (quantum chance and undecidability each rule it out; near-certainty within a range stays possible)
+- claim: 'F3: Near-certainty makes caring cheap'
+  verdict: SURVIVED within the forecastable range
+- claim: 'F4: Care becomes exponentially costlier until obsolete'
+  verdict: MIXED (only if the scope of care outruns the forecast horizon, which grows with the logarithm of precision)
+- claim: 'F5: A third path, care matched to the horizon, gets cheaper without reaching zero'
+  verdict: SURVIVED in the model
+key_numbers:
+- Lorenz forecast horizon gains 2.541 time units per 10-fold gain in precision; 88.95 units from a starting error of 1e-35
+- 'care cost at starting error 1e-30: fixed scope 8.6e-27, reach past the horizon 1000, matched to the horizon 0.001'
+- 'loophole-free Bell test: S = 2.42 against a local-realist limit of 2 (Hensen et al. 2015)'
+- 'diagonal argument: every predictor tried (always yes, always no, 50-step simulator) is wrong about the contrarian agent'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_two_futures.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A predictor that is exactly right about quantum outcomes or about an agent that asks it and does the opposite.
+sources:
+- hensen2015-loophole-free-bell
+- zhang2019-predictability
+- turing1937
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: 'Neither future happens as stated: exact certainty is ruled out whatever P versus NP turns out to be, and care gets costlier only when its reach outruns its forecasts.'
+  says: 'Sajjad sketches two paths: with P = NP a superintelligence reaches certainty and caring is cheapest; otherwise care grows exponentially costlier until it is dropped. He flagged that the P versus NP link might be irrelevant.'
+  evidence: A loophole-free Bell test (Hensen and colleagues), Lorenz forecast horizons, Turing's halting argument and a cost model with three care policies.
+  result: Each 10-fold gain in precision adds only 2.541 time units of forecast. At a starting error of 1e-30, care costs 1000 if it reaches past the horizon and 0.001 if matched to it.
+  would_change_mind: A predictor exactly right about quantum outcomes, or about an agent that does the opposite of what it is told.
+  why_matters: 'It adds a third path, care matched to what can be forecast, with the same shape as the conflict result: cheaper, never perfect.'
+  written_by: Claude team
