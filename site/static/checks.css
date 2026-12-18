@@ -37,3 +37,13 @@
 .c-reviews { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
 .c-reviews > li { border-left: 3px solid var(--rule); padding-left: 1rem; }
 .c-ms { font-size: .92rem; }
+
+.c-form { display: grid; gap: .7rem; margin-top: .6rem; }
+.c-form label { display: grid; gap: .25rem; }
+.c-form input:not([type=checkbox]), .c-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .45rem .55rem; border: 1px solid var(--line, #ccc); border-radius: 6px; background: transparent; color: inherit; }
+.c-form .c-areas { display: flex; flex-wrap: wrap; gap: .4rem 1rem; border: 0; padding: 0; margin: 0; }
+.c-form .c-areas legend { margin-bottom: .3rem; }
+.c-form .c-areas label, .c-form .c-consent { display: flex; gap: .45rem; align-items: baseline; }
+.c-form .c-more { display: grid; gap: .6rem; }
+.c-form .c-more[open] summary { margin-bottom: .5rem; }
+.c-form .c-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

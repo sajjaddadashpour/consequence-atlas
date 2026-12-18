@@ -18,7 +18,7 @@ const BENCH = {
 };
 
 const $ = (id) => document.getElementById(id);
-let data = { intake: { open: false, url: null }, verdicts: [], repository: "" };
+let data = { intake: { open: false, endpoint: null }, verdicts: [], repository: "" };
 let filter = "";
 let page = 0;
 
@@ -44,13 +44,60 @@ function verdictTag(v) {
 
 function setupSend() {
   const intake = data.intake || {};
-  const btn = $("c-send-btn");
-  if (intake.open && typeof intake.url === "string" && intake.url.startsWith("https://")) {
-    btn.href = intake.url;
-    btn.hidden = false;
-    btn.rel = "noopener";
-    $("c-send-state").textContent = "Open now. The form asks for each field below.";
-  }
+  const form = $("c-form");
+  if (!(intake.open && typeof intake.endpoint === "string" && intake.endpoint.startsWith("https://"))) return;
+  form.hidden = false;
+  $("c-send-state").textContent = "Open now. Fields without (optional) are needed.";
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const msg = $("c-form-msg");
+    const f = new FormData(form);
+    const text = (k) => String(f.get(k) || "").trim();
+    const lines = (k) => text(k).split(/[\n,]+/).map((x) => x.trim()).filter(Boolean);
+    const predictions = {};
+    for (const line of text("predictions").split("\n")) {
+      const at = line.indexOf(":");
+      if (at < 1) continue;
+      const key = line.slice(0, at).trim();
+      const raw = line.slice(at + 1).trim();
+      const num = Number(raw);
+      predictions[key] = raw !== "" && Number.isFinite(num) ? num : raw;
+    }
+    const body = {
+      title: text("title"), name_to_show: text("name_to_show"), statement: text("statement"),
+      falsifier: text("falsifier"), areas: f.getAll("areas"), pieces: lines("pieces"), predictions,
+      ai_helped: text("ai_helped") || null, link: text("link") || null, email: text("email") || null,
+      website: text("website"),
+      consent: { publish_cc_by: f.get("publish_cc_by") === "on", automated_check_understood: f.get("automated_check_understood") === "on" },
+    };
+    const missing = [];
+    if (!body.title) missing.push("a title");
+    if (!body.name_to_show) missing.push("a name to show");
+    if (!body.statement) missing.push("your theory");
+    if (!body.falsifier) missing.push("what would show it wrong");
+    if (!body.areas.length) missing.push("at least one area");
+    if (!body.consent.publish_cc_by || !body.consent.automated_check_understood) missing.push("both boxes at the end");
+    if (missing.length) { msg.textContent = `Still needed: ${missing.join(", ")}.`; return; }
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    msg.textContent = "Sending…";
+    try {
+      const resp = await fetch(`${intake.endpoint}/theories`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      const out = await resp.json().catch(() => ({}));
+      if (resp.ok && out.receipt) {
+        form.reset();
+        msg.textContent = `Received, thank you. Your receipt is ${out.receipt}. It stays private until reviewed; come back to the list below to see its verdict.`;
+      } else {
+        msg.textContent = out.error ? `Not sent: ${out.error}.` : "Not sent. Please try again in a little while.";
+      }
+    } catch {
+      msg.textContent = "Not sent: the connection failed. Please try again in a little while.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
 }
 
 function shown() {

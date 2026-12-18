@@ -11,10 +11,12 @@ INTAKE.md, at CONJECTURE.
     python3 -m verify.theory_checks check                 # validate every published record
     python3 -m verify.theory_checks draft SUBMISSION.yaml # bench screen + similar atlas entries
     python3 -m verify.theory_checks finalize RECORD.yaml  # set the combined verdict, then validate
-    python3 -m verify.theory_checks from-csv ANSWERS.csv --out DIR  # Google Form answers -> submissions
+    python3 -m verify.theory_checks pull --out DIR        # new theories from the intake -> submissions
+    python3 -m verify.theory_checks mark RECEIPT STATUS   # reviewing, published or declined
 
-No command here calls a paid model or a network service. Reviewers write their verdicts into
-the draft by hand or through their own subscriptions; ``finalize`` only combines them.
+No command here calls a paid model. Only ``pull`` and ``mark`` reach a network service: the
+atlas's own intake. Reviewers write their verdicts into the draft by hand or through their own
+subscriptions; ``finalize`` only combines them.
 """
 
 from __future__ import annotations
@@ -300,72 +302,46 @@ def draft(submission: dict, record_id: str, now: datetime | None = None) -> dict
     return record
 
 
-# --------------------------------------------------------------------------- Google Form answers
+# --------------------------------------------------------------------------- the private intake
 
-# Question titles in theory-checks/google-form.gs, as they head the answers Sheet's columns.
-QUESTIONS = {
-    "title": "Title",
-    "name_to_show": "Name to show",
-    "statement": "Your theory",
-    "falsifier": "What observation would show it wrong?",
-    "areas": "Areas",
-    "pieces": "Pieces from the atlas catalog (optional)",
-    "predictions": "Predictions (optional)",
-    "ai_helped": "Which AI helped, if any (optional)",
-    "link": "Link to a longer write-up (optional)",
-    "consent": "Consent",
-}
-EMAIL_QUESTION = "Email for follow-up (optional)"
-CONSENT_PUBLISH = "Publish it under CC BY 4.0"
-CONSENT_AUTOMATED = "automated check"
+# Theories arrive at the intake service (services/theory-intake on Railway) and stay there until
+# reviewed. `pull` reads new ones with the admin token and writes submission files to a private
+# folder outside the repository. The email, if any, stays in the intake.
+
+SUBMISSION_KEYS = ("title", "name_to_show", "statement", "falsifier", "areas", "pieces",
+                   "predictions", "ai_helped", "link", "consent")
 
 
-def _number(text: str):
-    t = text.strip()
-    if t.lower() in ("true", "yes"):
-        return True
-    if t.lower() in ("false", "no"):
-        return False
-    try:
-        return float(t) if any(c in t for c in ".eE") else int(t)
-    except ValueError:
-        return t
+def from_intake(item: dict) -> tuple[dict, bool]:
+    """One theory from the intake as a submission. Returns (submission, has_email). The email is never copied."""
+    got = item.get("submission") or {}
+    sub = {"title": "", "name_to_show": "", "submitted": str(item.get("received_at") or "")}
+    for key in SUBMISSION_KEYS:
+        sub[key] = got.get(key)
+    sub["areas"] = list(sub.get("areas") or [])
+    sub["pieces"] = list(sub.get("pieces") or [])
+    sub["predictions"] = dict(sub.get("predictions") or {})
+    sub["consent"] = {"publish_cc_by": bool((got.get("consent") or {}).get("publish_cc_by")),
+                      "automated_check_understood": bool((got.get("consent") or {}).get("automated_check_understood"))}
+    sub["_receipt"] = item.get("receipt")
+    return sub, bool(item.get("email"))
 
 
-def from_form_row(row: dict) -> tuple[dict, bool]:
-    """One Sheet row as a submission. Returns (submission, has_email). The email is never copied."""
-    def get(key: str) -> str:
-        return str(row.get(QUESTIONS[key]) or "").strip()
+def _intake_call(method: str, path: str, body: dict | None = None) -> dict:
+    """Call the atlas's own intake service. Needs INTAKE_URL and INTAKE_ADMIN_TOKEN in the environment."""
+    import json
+    import os
+    import urllib.request
 
-    stamp = str(row.get("Timestamp") or "").strip()
-    submitted = stamp
-    for fmt in ("%m/%d/%Y %H:%M:%S", "%d/%m/%Y %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
-        try:
-            submitted = datetime.strptime(stamp, fmt).replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
-            break
-        except ValueError:
-            continue
-    predictions = {}
-    for line in get("predictions").splitlines():
-        if ":" in line:
-            key, value = line.split(":", 1)
-            if key.strip():
-                predictions[key.strip()] = _number(value)
-    consent = get("consent")
-    sub = {
-        "title": get("title"),
-        "name_to_show": get("name_to_show"),
-        "submitted": submitted,
-        "statement": get("statement"),
-        "falsifier": get("falsifier"),
-        "areas": [a.strip() for a in get("areas").split(",") if a.strip()],
-        "pieces": [p.strip() for p in get("pieces").replace(",", "\n").splitlines() if p.strip()],
-        "predictions": predictions,
-        "ai_helped": get("ai_helped") or None,
-        "link": get("link") or None,
-        "consent": {"publish_cc_by": CONSENT_PUBLISH in consent, "automated_check_understood": CONSENT_AUTOMATED in consent},
-    }
-    return sub, bool(str(row.get(EMAIL_QUESTION) or "").strip())
+    base = os.environ.get("INTAKE_URL", "").rstrip("/")
+    token = os.environ.get("INTAKE_ADMIN_TOKEN", "")
+    if not base.startswith("https://") or not token:
+        raise SystemExit("set INTAKE_URL (https://...) and INTAKE_ADMIN_TOKEN to reach the intake")
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(base + path, data=data, method=method,
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
 # --------------------------------------------------------------------------- command line
@@ -385,25 +361,28 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--id", required=True, help="record id, e.g. tc.2026-12-17.light-speed-drift")
     f = sub.add_parser("finalize", help="set the combined verdict and validate")
     f.add_argument("file", type=Path)
-    c = sub.add_parser("from-csv", help="turn the Google Form answers (CSV) into submission files, emails left out")
-    c.add_argument("file", type=Path)
+    c = sub.add_parser("pull", help="write new theories from the intake to a private folder, emails left out")
     c.add_argument("--out", type=Path, required=True, help="a private folder outside the repository")
+    c.add_argument("--limit", type=int, default=10, help="how many, oldest first (default 10)")
+    m = sub.add_parser("mark", help="set a theory's status in the intake")
+    m.add_argument("receipt")
+    m.add_argument("status", choices=("new", "reviewing", "published", "declined"))
     args = parser.parse_args(argv)
 
-    if args.cmd == "from-csv":
-        import csv
-
+    if args.cmd == "pull":
         out = args.out.resolve()
         if out == ROOT or ROOT in out.parents:
             print("--out must be outside the repository: submissions are private until reviewed", file=sys.stderr)
             return 1
         out.mkdir(parents=True, exist_ok=True)
-        with args.file.open(newline="", encoding="utf-8") as fh:
-            for n, row in enumerate(csv.DictReader(fh), start=1):
-                sub, has_email = from_form_row(row)
-                (out / f"submission-{n:04d}.yaml").write_text(_dump(sub), encoding="utf-8")
-                print(f"submission-{n:04d}.yaml  {sub['submitted']}  {sub['title'][:60]}"
-                      f"{'  (email in the Sheet)' if has_email else ''}")
+        for item in _intake_call("GET", f"/admin/theories?status=new&limit={max(1, min(200, args.limit))}")["theories"]:
+            sub, has_email = from_intake(item)
+            name = f"submission-{sub['_receipt']}.yaml"
+            (out / name).write_text(_dump(sub), encoding="utf-8")
+            print(f"{name}  {sub['submitted']}  {sub['title'][:60]}{'  (email in the intake)' if has_email else ''}")
+        return 0
+    if args.cmd == "mark":
+        print(_intake_call("POST", f"/admin/theories/{args.receipt}", {"status": args.status}))
         return 0
 
     if args.cmd == "check":

@@ -99,7 +99,7 @@ def test_site_lists_verdicts_newest_first(tmp_path: Path):
     newer = _record(id="tc.2026-12-18.test-newer", reviewed="2026-12-18T00:00:00Z", submitted="2026-12-17T02:00:00Z")
     for rec in (older, newer):
         (verdicts / f"{rec['id']}.yaml").write_text(yaml.safe_dump(rec, sort_keys=False), encoding="utf-8")
-    (tmp_path / "theory-checks" / "intake.yaml").write_text("open: true\nurl: http://not-https.example\n", encoding="utf-8")
+    (tmp_path / "theory-checks" / "intake.yaml").write_text("open: true\nendpoint: http://not-https.example\n", encoding="utf-8")
     assert tc.check_all(verdicts) == []
 
     sys.path.insert(0, str(REPO / "site"))
@@ -108,36 +108,35 @@ def test_site_lists_verdicts_newest_first(tmp_path: Path):
     data = json.loads(build.checks_json(tmp_path))
     assert [r["id"] for r in data["verdicts"]] == ["tc.2026-12-18.test-newer", "tc.2026-12-17.test-older"]
     assert data["verdicts"][0]["name_to_show"] == "test-author"
-    assert data["intake"] == {"open": False, "url": None}  # only an https address opens sending
+    assert data["intake"] == {"open": False, "endpoint": None}  # only an https address opens sending
 
 
-def test_form_answers_become_submissions_without_the_email():
-    row = {
-        "Timestamp": "12/17/2026 01:30:00",
-        "Title": "Test theory from the form",
-        "Name to show": "@test_handle",
-        "Your theory": "Test data.",
-        "What observation would show it wrong?": "A test observation.",
-        "Areas": "gravity, other",
-        "Pieces from the atlas catalog (optional)": "i.gravity.gr",
-        "Predictions (optional)": "gravity.gw_speed_offset: 0.0\ngravity.ppn_gamma: 1.0",
-        "Which AI helped, if any (optional)": "",
-        "Link to a longer write-up (optional)": "",
-        "Email for follow-up (optional)": "someone@example.com",
-        "Consent": "Publish it under CC BY 4.0 once it is reviewed, I understand this is an automated check by AI models, not peer review",
+def test_intake_theories_become_submissions_without_the_email():
+    item = {
+        "receipt": "r-0123456789",
+        "received_at": "2026-12-17T01:30:00Z",
+        "status": "new",
+        "email": "someone@example.com",
+        "submission": {
+            "title": "Test theory from the intake", "name_to_show": "@test_handle",
+            "statement": "Test data.", "falsifier": "A test observation.",
+            "areas": ["gravity", "other"], "pieces": ["i.gravity.gr"],
+            "predictions": {"gravity.gw_speed_offset": 0.0, "gravity.ppn_gamma": 1.0},
+            "ai_helped": None, "link": None,
+            "consent": {"publish_cc_by": True, "automated_check_understood": True},
+        },
     }
-    sub, has_email = tc.from_form_row(row)
+    sub, has_email = tc.from_intake(item)
     assert has_email
     assert "someone@example.com" not in json.dumps(sub)
+    assert "someone@example.com" not in tc._dump(sub)
     assert sub["submitted"] == "2026-12-17T01:30:00Z"
     assert sub["areas"] == ["gravity", "other"]
-    assert sub["predictions"] == {"gravity.gw_speed_offset": 0.0, "gravity.ppn_gamma": 1.0}
     assert sub["consent"] == {"publish_cc_by": True, "automated_check_understood": True}
-    rec = tc.draft(sub, "tc.2026-12-17.test-form")
+    rec = tc.draft(sub, "tc.2026-12-17.test-intake")
     assert rec["bench"]["result"] in ("SURVIVES-SO-FAR", "PASSES-ALL-HARD")
 
 
-def test_form_script_matches_the_reader():
-    script = (REPO / "theory-checks" / "google-form.gs").read_text(encoding="utf-8")
-    for title in list(tc.QUESTIONS.values()) + [tc.EMAIL_QUESTION]:
-        assert f"'{title}'" in script, title
+def test_pull_refuses_a_folder_inside_the_repository():
+    assert tc.main(["pull", "--out", str(REPO / "tmp-private")]) == 1
+    assert not (REPO / "tmp-private").exists()

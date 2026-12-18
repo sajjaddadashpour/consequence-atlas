@@ -799,10 +799,11 @@ def checks_json(root: Path) -> str:
     records = [{k: plain(r[k]) for k in CHECK_FIELDS if k in r} for r in load_published(root / "theory-checks" / "verdicts")]
     intake_path = root / "theory-checks" / "intake.yaml"
     intake = _yaml().load(intake_path.read_text(encoding="utf-8")) if intake_path.is_file() else {}
-    url = (intake or {}).get("url")
+    endpoint = (intake or {}).get("endpoint")
+    good = isinstance(endpoint, str) and endpoint.startswith("https://") and " " not in endpoint
     payload = {
-        "intake": {"open": bool((intake or {}).get("open")) and isinstance(url, str) and url.startswith("https://"),
-                   "url": url if isinstance(url, str) and url.startswith("https://") else None},
+        "intake": {"open": bool((intake or {}).get("open")) and good,
+                   "endpoint": endpoint.rstrip("/") if good else None},
         "repository": GITHUB_REPO,
         "verdicts": records,
     }

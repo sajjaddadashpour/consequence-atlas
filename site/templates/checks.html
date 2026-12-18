@@ -29,7 +29,41 @@
       <div class="c-send panel">
         <h2>Send a theory</h2>
         <p id="c-send-state" class="c-quiet">Sending opens soon.</p>
-        <p><a id="c-send-btn" class="btn" href="#" hidden>Send a theory</a></p>
+        <form id="c-form" class="c-form" hidden novalidate>
+          <label>Title <span class="c-quiet">(up to 140 characters)</span>
+            <input name="title" maxlength="140" required autocomplete="off"></label>
+          <label>Name to show <span class="c-quiet">(real, made up or a social handle)</span>
+            <input name="name_to_show" maxlength="60" required autocomplete="nickname"></label>
+          <label>Your theory <span class="c-quiet">(plain text, up to 3,000 characters)</span>
+            <textarea name="statement" maxlength="3000" rows="8" required></textarea></label>
+          <label>What observation would show it wrong?
+            <textarea name="falsifier" maxlength="1000" rows="3" required></textarea></label>
+          <fieldset class="c-areas">
+            <legend>Areas</legend>
+            <label><input type="checkbox" name="areas" value="gravity"> Gravity</label>
+            <label><input type="checkbox" name="areas" value="spacetime"> Spacetime</label>
+            <label><input type="checkbox" name="areas" value="quantum"> Quantum</label>
+            <label><input type="checkbox" name="areas" value="particles"> Particles</label>
+            <label><input type="checkbox" name="areas" value="cosmology"> Cosmology</label>
+            <label><input type="checkbox" name="areas" value="other"> Other</label>
+          </fieldset>
+          <details class="c-more">
+            <summary>More, if you have it</summary>
+            <label>Pieces from the atlas catalog <span class="c-quiet">(one id per line, e.g. i.gravity.gr)</span>
+              <textarea name="pieces" rows="2"></textarea></label>
+            <label>Predictions <span class="c-quiet">(one per line, quantity: value, e.g. gravity.gw_speed_offset: 0)</span>
+              <textarea name="predictions" rows="3"></textarea></label>
+            <label>Which AI helped, if any <input name="ai_helped" maxlength="80"></label>
+            <label>Link to a longer write-up <input name="link" type="url" maxlength="300" placeholder="https://"></label>
+          </details>
+          <label>Email for follow-up <span class="c-quiet">(optional, never shown)</span>
+            <input name="email" type="email" maxlength="254" autocomplete="email"></label>
+          <label class="c-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="c-consent"><input type="checkbox" name="publish_cc_by" required> Publish it under CC BY 4.0 once reviewed.</label>
+          <label class="c-consent"><input type="checkbox" name="automated_check_understood" required> I understand this is an automated check by AI models, not peer review.</label>
+          <p><button type="submit" class="btn">Send a theory</button></p>
+          <p id="c-form-msg" class="c-quiet" role="status"></p>
+        </form>
         <ul class="c-how">
           <li><b>Private until reviewed.</b> Nothing you send shows anywhere before its review.</li>
           <li><b>Your name, your way.</b> Your theory shows under any name you pick: real, made up or a social handle.</li>
