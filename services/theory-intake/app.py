@@ -187,7 +187,9 @@ def make_handler(store: Store, limiter: Limiter, admin_token: str, origins: set[
             pass
 
         def log_request(self, code="-", size="-"):
-            sys.stderr.write(f"{self.command} {urlsplit(self.path).path} {code}\n")
+            path = urlsplit(self.path).path
+            if path not in ("/", "/healthz"):
+                sys.stderr.write(f"{self.command} {path} {code}\n")
 
         def _cors(self):
             origin = self.headers.get("Origin", "")

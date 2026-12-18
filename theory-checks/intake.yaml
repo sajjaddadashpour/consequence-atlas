@@ -1,6 +1,6 @@
 # Where people send theories. The site reads this file at build time.
 # open: false shows "Sending opens soon" on checks.html instead of the form.
-# endpoint: the https address of the atlas's own intake service (services/theory-intake, on Railway).
-#           Theories sent there stay private until reviewed; nothing is shown before that.
-open: false
-endpoint: null
+# endpoint: the https address of the atlas's own intake service (services/theory-intake, on Railway,
+#           project toe-atlas). Theories sent there stay private until reviewed.
+open: true
+endpoint: https://theory-intake-production.up.railway.app
