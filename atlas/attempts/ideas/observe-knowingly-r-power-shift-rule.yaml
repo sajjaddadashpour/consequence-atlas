@@ -1,0 +1,50 @@
+id: a.idea.observe-knowingly-r-power-shift-rule
+kind: hypothesis
+title: 'A power-shift rule: systems break when balance shifts faster than they can re-settle'
+statement: In any system, the cheap settlement breaks down when the speed of a shift in power exceeds the system's capacity to re-settle (breakdown index = shift speed / re-settling capacity above 1); the breaking point marks where the system needs an upgrade, either an enforcing layer or a cap on speed.
+field: mathematics
+area: conflict-and-forecasting
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, question in round-three discussion (2026-12-18): can we find a power shift rule in any given system?'
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: R1 SUPPORTED as theory; R2 MIXED; R3 NOT-TESTABLE-YET.
+parts:
+- claim: 'R1: There is a general rule: breakdown when the speed of shift beats the capacity to re-settle'
+  verdict: 'SURVIVED as theory (bargaining: war iff delta*dp > (1-delta)(p+kappa), matches direct computation in 100000 of 100000 cases; rate-induced tipping reproduces Ashwin et al.)'
+- claim: 'R2: The breaking point predicts where systems add enforcing layers'
+  verdict: MIXED (states, markets, bodies and firms fit, but the cases are hand-picked)
+- claim: 'R3: The index can be read off any given system'
+  verdict: NOT-TESTABLE-YET (re-settling capacity has not been measured on one scale across systems)
+key_numbers:
+- 'rule checked against direct computation: 100000 of 100000 random cases agree'
+- a total shift of 0.5 (start 0.2, delta 0.95, kappa 0.02) is peaceful only when spread over at least 44 periods
+- 'largest safe shift per period: 0.055 (delta 0.8), 0.0244 (0.9), 0.0116 (0.95), 0.0022 (0.99)'
+- 'rate-induced tipping with recovery rate 1: change of size 1 never tips; size 5 tips at rate 1.5 and above; size 20 at 1.1 and above'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_power_shift.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A system that keeps its cheap settlement through shifts well above its measured re-settling capacity, with no enforcement and no speed limit.
+sources:
+- powell2006
+- fearon1995
+- ashwin2012-tipping
+- bell-johnson2015-shifting-power
+- sulak2016-elephant-tp53
+- investor-gov-circuit-breakers
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: A system breaks when power shifts faster than it can re-settle, not when it shifts far; whether that predicts real upgrades is only supported by chosen examples.
+  says: Sajjad asks whether the point where a system breaks can be found in any system, and used to tell when the system needs an upgrade.
+  evidence: A bargaining derivation in the style of Powell, rate-induced tipping (Ashwin and colleagues), Bell and Johnson on preventive war, market circuit breakers and Sulak and colleagues on elephant cancer genes.
+  result: The rule agrees with direct computation in 100000 of 100000 cases. A shift of 0.5 stays peaceful only over at least 44 periods. In tipping models a large change tips at rate 1.1 while a change of size 1 never does.
+  would_change_mind: A system that keeps cheap settlement through shifts well above its re-settling capacity with no enforcement or speed limit.
+  why_matters: 'It turns ''where it breaks'' into a number that says which upgrade a system needs: an enforcer or a speed limit.'
+  written_by: Claude team

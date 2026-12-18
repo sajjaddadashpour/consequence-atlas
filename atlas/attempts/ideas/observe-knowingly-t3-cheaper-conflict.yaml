@@ -1,0 +1,51 @@
+id: a.idea.observe-knowingly-t3-cheaper-conflict
+kind: hypothesis
+title: Predictability makes conflict cheaper, not impossible
+statement: Greater mutual predictability reveals the cost of a conflict, so a system grows cheaper channels for settling disputes (courts, HR, body regulators) and the average cost per dispute falls, even though disputes still happen.
+field: philosophy
+area: conflict-and-forecasting
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, clarification of claim T in his round-three notes (2026-12-18)
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'T3 SUPPORTED, with one exception: conflict from a fast shift in power needs enforcement, which the cheaper channels supply.'
+parts:
+- claim: Average cost per dispute falls as forecast error falls
+  verdict: 'SURVIVED (bargaining model with mutual optimism: 0.085 at error 0.40, 0.020 at 0.02 or less)'
+- claim: One side forecasting well is enough
+  verdict: KILLED (with the other side at error 0.20, 15.9% of disputes are still fought)
+- claim: Predictability alone removes conflict from shifting power
+  verdict: KILLED (war is still preferred above a future strength of 0.689; with a third-party enforcer, no war in all three cases tested)
+- claim: Real systems moved to cheaper settlement
+  verdict: SURVIVED as correlation (US federal civil trials 11.5% in 1962 to 1.8% in 2002; European homicide decline; cheap anti-cancer regulators in bodies)
+key_numbers:
+- 'share of disputes fought by forecast error: 36.2% at 0.40, 23.8% at 0.20, 7.8% at 0.10, 0.27% at 0.05, 0% at 0.02 or less'
+- 'average cost per dispute: 0.085, 0.063, 0.034, 0.021, 0.020 (fight cost 0.10 each, cheap channel 0.01 each, 200,000 disputes held fixed)'
+- 'shifting power: war without enforcement at future strength 0.75 and 0.9; threshold 0.689; no war with enforcement'
+- 'US federal civil cases ending in trial: 11.5% (1962) to 1.8% (2002), Galanter 2004'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_conflict_cost.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A system where better mutual forecasting is followed by more costly conflict per dispute, with no change in power or enforcement.
+sources:
+- fearon1995
+- powell2006
+- galanter2004-vanishing-trial
+- eisner2003-violent-crime
+- aktipis2015-cancer-tree-of-life
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: Better mutual forecasting does not end disputes, but it makes settling them much cheaper; fast shifts in power still need an enforcer.
+  says: Sajjad's claim is that predictability shows the exact cost of any conflict, so systems use cheap settlement (HR, courts, the body's own regulators) instead of costly fights. It does not say war becomes impossible.
+  evidence: A bargaining model in the style of Fearon, Powell's work on shifting power, Galanter's data on vanishing trials, Eisner's history of homicide and Aktipis and colleagues on cancer suppression.
+  result: In the model the share of disputes fought falls from 36.2% to 0% and the cost per dispute from 0.085 to 0.020 as forecasts sharpen. US federal trials fell from 11.5% to 1.8% of cases, a correlation. When power shifts, an enforcer is needed.
+  would_change_mind: Better mutual forecasting followed by costlier conflict per dispute, with power and enforcement unchanged.
+  why_matters: It replaces the earlier KILLED verdict on forecasting, which tested a stronger claim than Sajjad made.
+  written_by: Claude team
