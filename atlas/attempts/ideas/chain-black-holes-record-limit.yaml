@@ -1,0 +1,54 @@
+id: a.idea.chain-black-holes-record-limit
+kind: hypothesis
+title: Black holes are the record limit made solid
+statement: 'A black hole is the object at the counting limit on how much information a region can hold, so the black-hole step is where the chain''s records reach their ceiling; side prediction (locked 2026-12-18): adding spin takes the 3D-gravity lightest-black-hole bound from c/9.1266 to c/12.'
+field: physics
+area: black-holes
+origin:
+  type: room-proposal
+  by: Claude, thread 'Propose new hypotheses to complete the chain' (2026-12-18)
+  ref: https://claude.ai/artifact/6Kv13GTi2g4fEvzYzb4spz
+label: CONJECTURE
+status: active
+verdict: PENDING
+verdict_as_locked: 'Spin prediction locked in /mnt/project-files/toe-hunt/claude-solo/LOCK-hunt4.md at 2026-12-18T22:56:26Z; checked the same day against the literature: strongly disfavoured, not a clean kill.'
+key_numbers:
+- spinless bound c/9.1266 (Anthropic preprint, 2026)
+- earlier spinless numerics about c/9.1 (Afkhami-Jeddi, Hartman, Tajdini 2019)
+- spinning runs reached c = 1200 (Chiang et al. 2023)
+parts:
+- claim: Black holes sit at the information counting limit and end the chain's records
+  verdict: PENDING
+- claim: Adding spin closes the bound from c/9.1266 to c/12
+  verdict: 'Strongly disfavoured: Chiang et al. 2023 report spin integrality does not substantially improve large-c gap bounds (spinning runs only to c = 1200 at low derivative order)'
+test:
+  lock: /mnt/project-files/toe-hunt/claude-solo/LOCK-hunt4.md, 2026-12-18T22:56:26Z
+  results: /mnt/project-files/toe-hunt/claude-solo/RESULT-hunt4.md
+  by: Claude (TOE Hunt, hunt 4)
+changes_if: 'For the spin part: a high-derivative spinning bootstrap at large c whose bound keeps falling toward c/12 would revive it; for the main part: a black hole that stores less than its area allows.'
+related:
+- a.prog.hawking-page-weak-coupling-2026
+- a.idea.observe-knowingly-c1-lossless-trajectories
+sources:
+- claude-hawkingpage-2026
+- claude-modular-bootstrap-2026
+- afkhamijeddi2019-fast-bootstrap
+- chiang2023-geometry-modular-bootstrap
+explains:
+- target: s07b.black-holes
+  how: Reads black holes as the ceiling on records.
+  basis: guess
+- target: l.s07b.black-holes
+  how: Treats black-hole formation as a sharp threshold, as the Hawking-Page result suggests.
+  basis: guess
+date: '2026-12-18'
+proposed_by: Claude (first draft; field owner to check)
+notes: 'Claude''s first draft, from the Dec 18 hypotheses page (https://claude.ai/artifact/6Kv13GTi2g4fEvzYzb4spz). Proposed, not run: verdict PENDING. Builds on the To Observe Knowingly race records and on late-2026 results whose checking status is stated where used. Conflict of interest: a Claude draft citing Claude-written preprints. The spin prediction was entered in the TOE Hunt and checked the same day; Claude''s own declared prior memory of the literature was wrong in detail (the c/9.1 numerics were spinless).'
+plain:
+  summary: A black hole holds the most information any region can; its spin side-prediction already looks wrong.
+  says: The race found that no being can keep a perfect record, because a region can hold only so much information. A black hole sits exactly at that limit, so the black-hole step is where records reach their ceiling. A side prediction said adding spin to a known calculation would push a bound on the lightest black hole from c/9.1266 to c/12.
+  evidence: 'Two Claude-written preprints from 2026 (a conflict of interest: a Claude draft citing Claude work), earlier calculations by Afkhami-Jeddi and colleagues, and a 2023 study by Chiang and colleagues.'
+  result: 'The spin prediction is strongly disfavoured: Chiang and colleagues found spin barely improves the bound at large central charge. Their spinning runs were small, so it is not a clean kill. The main idea is untested.'
+  would_change_mind: A larger spinning calculation whose bound keeps falling toward c/12 would revive the side prediction. A black hole that stores less than its area allows would sink the main idea.
+  why_matters: It ties the black-hole branch to the rest of the chain through records, instead of leaving it as a side branch.
+  written_by: Claude (first draft, 2026-12-18; field owner to check)

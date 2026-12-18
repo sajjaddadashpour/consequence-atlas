@@ -1,0 +1,39 @@
+id: a.idea.chain-freeze-out-rule
+kind: hypothesis
+title: 'The freeze-out rule: chain steps start and end at threshold crossings'
+statement: 'Every chain step boundary is a threshold crossing of one of two kinds: a step ends when a rate falls below the speed of change (freeze-out, Gamma/H < 1, the cosmic form of the race''s power-shift rule), and a step begins when coupling rises above the spread it must overcome (onset). Missing steps such as matter beating antimatter and relic dark matter sit at missing freeze-outs.'
+field: physics
+area: cosmology
+origin:
+  type: room-proposal
+  by: Claude, thread 'Propose new hypotheses to complete the chain' (2026-12-18)
+  ref: https://claude.ai/artifact/6Kv13GTi2g4fEvzYzb4spz
+label: CONJECTURE
+status: active
+verdict: PENDING
+key_numbers:
+- neutron-to-proton ratio froze at about 1 to 7
+- baryons per photon about 6.1e-10 (Planck 2018)
+changes_if: A chain step that happens fully in equilibrium, with no rate or coupling crossing at all.
+related:
+- a.idea.observe-knowingly-r-power-shift-rule
+sources:
+- planck2018
+explains:
+- target: baryon-asymmetry
+  how: Places matter beating antimatter at a departure from equilibrium, one of Sakharov's conditions.
+  basis: guess
+- target: l.s05a.bbn
+  how: Reads the neutron-to-proton freeze-out as the model case of the rule.
+  basis: guess
+date: '2026-12-18'
+proposed_by: Claude (first draft; field owner to check)
+notes: 'Claude''s first draft, from the Dec 18 hypotheses page (https://claude.ai/artifact/6Kv13GTi2g4fEvzYzb4spz). Proposed, not run: verdict PENDING. Builds on the To Observe Knowingly race records and on late-2026 results whose checking status is stated where used.'
+plain:
+  summary: Each step in the chain may begin or end where a rate or a coupling crosses a threshold, which predicts where the missing steps go.
+  says: 'Sajjad''s power-shift rule says a system breaks when change outruns its ability to settle. In the early universe that is freeze-out: a reaction stops when its rate falls below the expansion rate. The neutron-to-proton ratio froze near 1 to 7 this way. Round 6 of the race added the opposite kind, where connection switches on once coupling passes a threshold.'
+  evidence: Standard cosmology and the race's own models. Not tested by the atlas.
+  result: Nothing yet. The first check is to tag every chain link with the threshold that controls it.
+  would_change_mind: A chain step that happens fully in balance, with no threshold crossed.
+  why_matters: It could place the missing matter-over-antimatter and dark-matter steps, and gives one rule for the whole chain.
+  written_by: Claude (first draft, 2026-12-18; field owner to check)
