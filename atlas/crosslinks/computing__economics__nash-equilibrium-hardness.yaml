@@ -5,7 +5,7 @@ a:
 b:
   field: economics
   pattern: 'Economics: Nash equilibria exist in every finite game and are used to predict outcomes of strategic interaction.'
-connection: Daskalakis, Goldberg and Papadimitriou (2009) proved that computing a Nash equilibrium is PPAD-complete. If PPAD is hard, as most researchers expect, no efficient algorithm finds equilibria in general, which weakens the idea that markets or players reliably reach them. The hardness result is a theorem; how much it matters for real economies is debated.
+connection: Daskalakis, Goldberg and Papadimitriou (2009) proved that computing a Nash equilibrium in games with three players is PPAD-complete; later work, which they note follows easily from their proof, extended it to two players. If PPAD is hard, as most researchers expect, no efficient algorithm finds equilibria in general, and the authors argue this weakens the idea that markets or players reliably reach them. The hardness result is a theorem; how much it matters for real economies is debated.
 label: CONJECTURE
 support: mathematics
 claim: pattern
@@ -28,3 +28,9 @@ plain:
   would_change_mind: A fast algorithm for that class of problems, which would surprise computer scientists.
   why_matters: It joins computing to economics with a precise limit on what rational players can work out.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-18'
+  checked: [sources, links, text, label]
+  note: "Re-read Daskalakis, Goldberg and Papadimitriou 2009 (SIAM J. Comput. 39:195, author copy): PPAD-completeness is proved for three-player games, with two players by later work; the introduction makes the market argument ('if your laptop can't find it, then, probably, neither can the market'). The card now says three players and credits the market argument to the authors. Nash 1950 re-read (see the fixed-point card). Label left as is."
