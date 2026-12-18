@@ -105,8 +105,9 @@ export const STAGES = [
   { id: "s09.planets", name: "Planets in stable orbits", order: 18, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
   { id: "s10.records", name: "Records and memory", order: 19, requires: ["s01a.arrow", "s01b.outcomes", "s04.stable-atoms"] },
   { id: "s11.life", name: "Life", order: 20, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
-  { id: "s12.minds", name: "Minds", order: 21, requires: ["s11.life"] },
-  { id: "s13.carers", name: "Beings who can care", order: 22, requires: ["s12.minds"] },
+  { id: "s11a.expression", name: "Expression and signalling", order: 21, requires: ["s02.sharp-signals", "s06.chemistry", "s10.records", "s11.life"] },
+  { id: "s12.minds", name: "Minds", order: 22, requires: ["s11.life", "s11a.expression"] },
+  { id: "s13.carers", name: "Beings who can care", order: 23, requires: ["s12.minds"] },
 ];
 // END GENERATED STAGES
 
@@ -482,6 +483,15 @@ function linksOf(d) {
 
   add("l.s11.star-elements", "s08.fusion-hoyle", "s11.life", "CONJECTURE", [], "OPEN",
     "OPEN. Added 2026-12-16 (science check) so the data shows that life needs the carbon and oxygen made in stars, which s11.life already requires. Whether life could use other elements is not settled by physics. Never decides a verdict.");
+
+  add("l.s11a.sharp-signals-expression", "s02.sharp-signals", "s11a.expression", "CONJECTURE", ["shannon1948", "maynard-smith-harper2003"], "OPEN",
+    "OPEN. Added 2026-12-18 (Race #2): passive physical cues from s02.sharp-signals become active sender-receiver signals only once life evolves. Never decides a verdict.");
+
+  add("l.s11a.expression", "s11.life", "s11a.expression", "CONJECTURE", ["maynard-smith-harper2003", "grafen1990", "crawford1982"], "OPEN",
+    "OPEN. Added 2026-12-18 (Race #2): evolved expression is the spatial twin of s10.records, bounded by channel noise, decay reset, and honesty costs. Never decides a verdict.");
+
+  add("l.s12.expression-minds", "s11a.expression", "s12.minds", "CONJECTURE", ["crawford1982", "centola2018"], "OPEN",
+    "OPEN. Added 2026-12-18 (Race #2): multi-agent signaling feeds minds and coordination; exact evolutionary necessity is open. Never decides a verdict.");
 
   add("l.s12.minds", "s11.life", "s12.minds", "CONJECTURE", ["rovelli2020"], "OPEN",
     arr === 2

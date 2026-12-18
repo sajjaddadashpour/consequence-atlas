@@ -2,14 +2,14 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "519cd0eac3a5597355d06f5428238a698f6ac5ad",
+  "source_commit": "e36fb57467b2079365c320149e7373af4c90040e",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
-    "nodes": 36,
-    "stages": 23,
+    "nodes": 37,
+    "stages": 24,
     "dials": 13,
-    "edges": 46,
+    "edges": 49,
     "gaps": 10
   },
   "nodes": [
@@ -320,16 +320,34 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s11.life.yaml"
     },
     {
+      "id": "s11a.expression",
+      "type": "stage",
+      "name": "Expression and signalling",
+      "label": null,
+      "status": null,
+      "order": 21,
+      "requires": [
+        "s02.sharp-signals",
+        "s06.chemistry",
+        "s10.records",
+        "s11.life"
+      ],
+      "notes": "Added 2026-12-18 from Hypothesis Race #2 Round 6 (independent blind convergence of Grok TOE Team and Claude Team). Reconnects the previously orphaned s02.sharp-signals leaf into the main chain between s11.life and s12.minds as the spatial twin of s10.records. Precondition requires: edges remain strictly acyclic (DAG); downward causal feedback from s12/s13 belongs to a separate causal-feedback layer.",
+      "path": "atlas/stages/s11a.expression.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s11a.expression.yaml"
+    },
+    {
       "id": "s12.minds",
       "type": "stage",
       "name": "Minds",
       "label": null,
       "status": null,
-      "order": 21,
+      "order": 22,
       "requires": [
-        "s11.life"
+        "s11.life",
+        "s11a.expression"
       ],
-      "notes": "Physics cannot certify this stage. Its links are CONJECTURE: at best no physical precondition has failed (check upstream for CONTESTED).",
+      "notes": "Physics cannot certify this stage. Its links are CONJECTURE: at best no physical precondition has failed (check upstream for CONTESTED). Updated 2026-12-18 to include s11a.expression alongside s11.life.",
       "path": "atlas/stages/s12.minds.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/stages/s12.minds.yaml"
     },
@@ -339,7 +357,7 @@
       "name": "Beings who can care",
       "label": null,
       "status": null,
-      "order": 22,
+      "order": 23,
       "requires": [
         "s12.minds"
       ],
@@ -891,6 +909,29 @@
       "notes": "Each erased record bit costs at least k_B T ln 2 = 0.018 eV at 300 K. Always PASS; a cost, not a gate.",
       "path": "atlas/links/s01.predictable-laws__s10.records__landauer.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s10.records__landauer.yaml"
+    },
+    {
+      "id": "l.s11a.sharp-signals-expression",
+      "source": "s02.sharp-signals",
+      "target": "s11a.expression",
+      "from": "s02.sharp-signals",
+      "to": "s11a.expression",
+      "from_name": "Sharp signals (light, sound)",
+      "to_name": "Expression and signalling",
+      "label": "CONJECTURE",
+      "style": "dashed",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "shannon1948",
+        "endler1992"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-18 from Hypothesis Race #2 Round 6. Reconnects the orphaned s02.sharp-signals stage (3+1D wake-free Huygens wave propagation and the 300 K visible optical window) to living expression and signalling. The physical wave and blackbody constraints are well known; their necessity for all biological signalling is CONJECTURE.",
+      "path": "atlas/links/s02.sharp-signals__s11a.expression__sharp-signals-expression.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s02.sharp-signals__s11a.expression__sharp-signals-expression.yaml"
     },
     {
       "id": "l.s04.atomic-scales",
@@ -1735,6 +1776,29 @@
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s10.records__s11.life__life.yaml"
     },
     {
+      "id": "l.s11a.expression",
+      "source": "s11.life",
+      "target": "s11a.expression",
+      "from": "s11.life",
+      "to": "s11a.expression",
+      "from_name": "Life",
+      "to_name": "Expression and signalling",
+      "label": "CONJECTURE",
+      "style": "dashed",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "maynard-smith-harper2003",
+        "grafen1990"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-18 from Hypothesis Race #2 Round 6. Separates passive environmental cues from evolved sender-receiver signals (Maynard Smith & Harper 2003) and requires aligned interests, differential handicap costs (Grafen 1990), or physical indices to prevent cheap-talk collapse.",
+      "path": "atlas/links/s11.life__s11a.expression__expression.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s11.life__s11a.expression__expression.yaml"
+    },
+    {
       "id": "l.s12.minds",
       "source": "s11.life",
       "target": "s12.minds",
@@ -1755,6 +1819,29 @@
       "notes": "OPEN. Memory and a model of the future are physically possible; with arrow = 2 the past is lost faster, so minds may lean harder on records.",
       "path": "atlas/links/s11.life__s12.minds__minds.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s11.life__s12.minds__minds.yaml"
+    },
+    {
+      "id": "l.s12.expression-minds",
+      "source": "s11a.expression",
+      "target": "s12.minds",
+      "from": "s11a.expression",
+      "to": "s12.minds",
+      "from_name": "Expression and signalling",
+      "to_name": "Minds",
+      "label": "CONJECTURE",
+      "style": "dashed",
+      "condition": "true",
+      "assumptions": [],
+      "window": null,
+      "sources": [
+        "crawford1982",
+        "coupe2019"
+      ],
+      "sources_count": 2,
+      "status": "active",
+      "notes": "Added 2026-12-18 from Hypothesis Race #2 Round 6. Connects active signalling channels to minds and social coordination; bounded by Crawford-Sobel cheap-talk collapse (b >= 1/4) and cognitive information-rate limits (~39 bits/s across human languages, Coupe et al. 2019).",
+      "path": "atlas/links/s11a.expression__s12.minds__expression-minds.yaml",
+      "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s11a.expression__s12.minds__expression-minds.yaml"
     },
     {
       "id": "l.s13.carers",
