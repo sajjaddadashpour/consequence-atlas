@@ -242,6 +242,9 @@ def links_of(d):
     add("l.s11.life", "OPEN")
     add("l.s11.water-carbon", "OPEN")
     add("l.s11.star-elements", "OPEN")
+    add("l.s11a.sharp-signals-expression", "OPEN")
+    add("l.s11a.expression", "OPEN")
+    add("l.s12.expression-minds", "OPEN")
     add("l.s12.minds", "OPEN")
     add("l.s13.carers", "OPEN")
     return out, tab, (lo, hi, me)
@@ -292,6 +295,9 @@ LINK_TO = {
     "l.s11.life": "s11.life",
     "l.s11.water-carbon": "s11.life",
     "l.s11.star-elements": "s11.life",
+    "l.s11a.sharp-signals-expression": "s11a.expression",
+    "l.s11a.expression": "s11a.expression",
+    "l.s12.expression-minds": "s12.minds",
     "l.s12.minds": "s12.minds",
     "l.s13.carers": "s13.carers",
 }
