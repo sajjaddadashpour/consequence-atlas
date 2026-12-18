@@ -1,0 +1,46 @@
+id: a.idea.observe-knowingly-po-code-lock-in
+kind: hypothesis
+title: Shared codes self-assemble from rewarded repetition but often freeze with merged meanings
+statement: Signal codes emerge from rewarded repetition alone, but the richer the world, the more often they freeze with two meanings sharing one signal; a single corrective hint does not unfreeze them.
+field: computing
+area: expression-and-signals
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'N40 CONJECTURE in model: freezing at 3.1% (2 states), 19.5% (3), 35.0% (4); one hint does not unfreeze (full code 10.4% vs 10.7%).'
+parts:
+- claim: Codes self-assemble from reinforcement
+  verdict: SURVIVED in model
+- claim: Freezing grows with the number of states
+  verdict: SURVIVED in model
+- claim: Noise causes the freezing
+  verdict: KILLED in model (79% full codes with 10% noise vs 80.5% without; noise lowers live accuracy to 0.879)
+- claim: One hint unfreezes a frozen code
+  verdict: 'KILLED in model (675 stuck runs: 10.4% reach a full code without a hint, 10.7% with one)'
+key_numbers:
+- '2,000 runs of 20,000 rounds: full code 96.9% (2 states), 80.5% (3), 65.0% (4)'
+- '3 states with 10% channel noise: live success 0.879, ceiling 0.933'
+- 'hint test: mean success 0.792 without, 0.824 with one hint'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round 6, 2026-12-18)
+  results: https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F
+  path: 'project files: observe-knowingly/round5/round6/round6_cells.py cells 2 and 5; round6/final_fixes.json (numpy)'
+  by: Claude team (Hypothesis Race)
+changes_if: Freezing that does not grow with the size of the world, or a single hint reliably unlocking frozen codes.
+sources:
+- skyrms2010-signals
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, round 6 (results: https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F).  Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Shared signal codes form on their own from rewarded repetition, but get stuck more often as there is more to say, and one hint does not unstick them.
+  says: Meaning can grow from trial and reward alone. But it can settle on one signal that means two things, and stay there.
+  evidence: A standard signalling game in which a sender and receiver learn only from success, run 2,000 times for each world size.
+  result: Codes stuck with merged meanings in 3% of runs with two states and 35% with four. A single corrective hint raised success a little (0.79 to 0.82) but barely changed how many codes became complete.
+  would_change_mind: Stuck codes that a single hint reliably repairs.
+  why_matters: It shows that teaching a shared language needs repeated hints, not one correction.
+  written_by: Claude team

@@ -1,0 +1,54 @@
+id: a.idea.observe-knowingly-po-perfect-observer-expectation
+kind: hypothesis
+title: A perfect observer is the expectation a cooperating system builds, and morality is that observation reversed
+statement: A system of cooperating agents comes to expect an ideal observer that judges every act in context; 'God' names that expectation, and moral rules are what you get by observing others the way you expect to be observed. The race tested whether this yields one moral code, whether the observer is necessary, and whether the reversal derives morality on its own.
+field: philosophy
+area: perfect-observer
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: G1 coherent as a definition from rung 4 (an articulated ideal observer) up; G3 SUPPORTED as a consistency filter given a cooperative goal, KILLED as a stand-alone derivation; G4 one code KILLED (24 stable norms share one core); P4 the observer is not necessary (KILLED).
+parts:
+- claim: The God-concept as an expectation of an ideal observer is coherent
+  verdict: NOT-TESTABLE-YET (a definition; it applies from rung 4, after Grok's review moved it up from rung 3)
+- claim: Reversed observation filters moral rules
+  verdict: SURVIVED given a cooperative goal; reversal plus stability still admits universal defection without that goal
+- claim: Reversed observation alone derives morality
+  verdict: KILLED (the is-ought gap needs an added commitment; label of that point CONTESTED in philosophy)
+- claim: There is one perfectly moral code
+  verdict: 'KILLED (4,096-norm search: 24 stable cooperative norms, sharing one core)'
+- claim: A perfect observer is necessary for cooperation
+  verdict: KILLED (record reach above c/b, kin selection and local sanctions also work)
+key_numbers:
+- '4,096 second-order norms searched: 24 stable and cooperative (the leading eight among them)'
+- 'shared core: help the good, refuse the bad; a good donor who refuses a good recipient becomes bad; refusing a bad recipient keeps you good'
+- 'cross-cultural check: seven cooperation rules found in 60 societies (Curry, Mullins and Whitehouse 2019)'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 1, 2, 3, 2026-12-18)
+  results: https://claude.ai/artifact/7vLtQbtYBsJf167Fkpn1TC
+  path: 'project files: observe-knowingly/round5/perfect_observer_race.py and round2/round2_all_cells.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A stable cooperative population that judges acts in context but whose norms share no common core, or a population that cooperates at high levels with no record, kin structure or sanction of any kind.
+sources:
+- ohtsuki-iwasa2004-goodness
+- nowak-sigmund2005-indirect-reciprocity
+- curry2019-morality-as-cooperation
+- purzycki2016
+- norenzayan2016-prosocial-religions
+- whitehouse2019-moralizing-gods-retracted
+- beheim2021-missing-data-gods
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 1, 2, 3 (results: https://claude.ai/artifact/8eYNPzFsegdhknWstdFufE ; https://claude.ai/artifact/SDLTYJjw5cr6DpYzWySfr5 ; https://claude.ai/artifact/7vLtQbtYBsJf167Fkpn1TC). The brief cited Whitehouse et al. 2019 as contested evidence; that paper was retracted in 2021 (Beheim et al. 2021 found many absent codes were missing data), so it is listed only to record the retraction. Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Thinking of God as the expectation of a perfect observer is coherent, but it does not give one moral code and the observer is not strictly needed.
+  says: The brief says cooperating systems come to expect a perfect observer who judges every act in context, and that morality is seeing others the way you expect to be seen.
+  evidence: Computer models of reputation (a search over all 4,096 simple judging rules), published work on indirect reciprocity, and a study of moral rules in 60 societies.
+  result: 'About 24 judging rules keep cooperation stable, and they share one core: help the good, refuse the bad, and a good person who refuses a good person loses standing. So there is one core but many dialects. The reversal works as a filter only if you already want cooperation.'
+  would_change_mind: Stable cooperation under rules with no shared core, or cooperation with no records, kin or sanctions at all.
+  why_matters: It turns the brief into parts that can be tested one by one, and shows which parts hold.
+  written_by: Claude team

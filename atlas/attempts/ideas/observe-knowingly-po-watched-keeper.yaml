@@ -1,0 +1,47 @@
+id: a.idea.observe-knowingly-po-watched-keeper
+kind: hypothesis
+title: A trusted record keeper must be audited, and people need a forgiving rule to fall back on
+statement: A shared record helps only if its keeper can be audited. A biased keeper whom everyone trusts produces synchronized injustice; audits expose it, and what people fall back on decides whether cooperation survives.
+field: philosophy
+area: perfect-observer
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'N12 watched keeper and N14 synchronized injustice SUPPORTED in model: biased keeper lifts protected defectors from 0.27 to 2.03; audits remove trust; forgiving fallback keeps cooperation 0.84 against 0.49 for a strict one.'
+parts:
+- claim: A trusted biased keeper hides injustice
+  verdict: SURVIVED in model (cooperation looks higher, 0.95, while protected defectors earn 2.03)
+- claim: Audits by 30% of agents expose any biased keeper
+  verdict: SURVIVED in model
+- claim: A strict fallback rule is safe
+  verdict: KILLED in model (cooperation 0.49, defectors win again)
+- claim: Rule audits catch a falsifying archivist
+  verdict: KILLED in model (only eyewitness audits catch it, at a cost in false alarms)
+key_numbers:
+- 'protected defectors'' payoff: 0.27 (fair keeper), 1.23 (bias 0.5), 2.03 (bias 0.9)'
+- 'after audits: forgiving fallback cooperation 0.84, defectors 0.31; strict fallback 0.49, defectors 1.10-1.11'
+- 'cooperators'' payoff under a fair keeper: 1.70 (group A), 1.68 (group B)'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 3, 4, 2026-12-18)
+  results: https://claude.ai/artifact/WgSirREPPwT2PpxhokRiim
+  path: 'project files: observe-knowingly/round5/round3/round3_cells.py and round4/ (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A trusted biased keeper whose bias does not raise protected defectors' payoff, or a strict fallback that keeps cooperation as high as a forgiving one after trust is lost.
+sources:
+- hilbe2018-private-information
+- ostrom1990-governing-commons
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 3, 4 (results: https://claude.ai/artifact/7vLtQbtYBsJf167Fkpn1TC ; https://claude.ai/artifact/WgSirREPPwT2PpxhokRiim). The Grok team independently found the captured-ledger problem in its round 3. A first calibration that audited against private views was wrong and was replaced; its numbers are kept in the results file. Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Trusting one record keeper is safe only if people can check the keeper and have a forgiving rule to fall back on.
+  says: If everyone trusts the record and the keeper cheats, the injustice is shared by all and hidden. Checks on the keeper, plus a forgiving back-up rule, protect against this.
+  evidence: Simulations of two groups with a central keeper who favours one group, with and without some people checking the keeper's verdicts.
+  result: A favouring keeper made protected cheats richer than honest people (2.03 against 1.7) while cooperation looked better. Checks removed trust every time. Falling back on a forgiving rule kept cooperation at 0.84; a strict rule dropped it to 0.49.
+  would_change_mind: A trusted biased keeper with no gain to protected cheats, or a strict back-up rule doing as well as a forgiving one.
+  why_matters: 'Both teams found this independently: the weak point of any perfect-observer system is who keeps the record.'
+  written_by: Claude team
