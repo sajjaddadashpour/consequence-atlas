@@ -74,9 +74,7 @@ connection: 'This card is a history note of a dated publication and review seque
   was originally proposed for problems in physics, it has seen its greatest development
   in chemistry." Kümmel et al. 1978, Heisenberg and Mihaila 1999, and Dean and Hjorth-Jensen
   2004 were not opened; they appear only as named by Hagen et al. This card is related
-  to, and does not replace, Chemist''s same-mathematics card x.chemistry.coupled-cluster-nuclear-loop
-  (branch chemist/physchem-map-cards, sha c524656bcde267d86b65636ed07a2fb08244493a,
-  not on this main checkout), which treats the shared formalism. Date range of the
+  to, and does not replace, Chemist''s same-mathematics card x.chemistry.coupled-cluster-nuclear-loop (now on main), which treats the shared formalism. Date range of the
   sequence recorded: 1958-2014.'
 label: ESTABLISHED
 support: mechanism
@@ -87,6 +85,8 @@ breaks_if: The Crossref dates or pagination given for the 1958, 1960, 1966, 1971
   and Sec. 2.1 (arXiv:1312.7872v1) or the opened abstracts of Coester 1958, Coester
   and Kümmel 1960, Čížek 1966, Čížek and Paldus 1971, or Bartlett and Musiał 2007 are
   shown not to contain the statements quoted.
+related:
+- x.chemistry.coupled-cluster-nuclear-loop
 sources:
 - coester1958-cc
 - coester-kummel1960-cc
@@ -116,10 +116,7 @@ notes: 'Drafted 2026-12-04 (America/Regina) by Historian, local only; not pushed
   (PDF created 30 December 2013, 80 pages; history wording taken from the Introduction
   and Sec. 2.1). The five source ids other than cizek-paldus1971-cc reuse the records
   already introduced on chemist/physchem-map-cards at sha c524656, so a later merge
-  should not duplicate them. The machine-readable related field to x.chemistry.coupled-cluster-nuclear-loop
-  is omitted here because that card is not in this tree; adding it now leaves an unresolved
-  fullmap ref and fails pytest. CoS can add related: x.chemistry.coupled-cluster-nuclear-loop
-  once both cards sit on the same branch.'
+  should not duplicate them. The related field to x.chemistry.coupled-cluster-nuclear-loop was added by Claude gardening on 2026-12-17, once both cards were on main.'
 evidence_rung: 1
 model_exists: false
 plain:
@@ -148,3 +145,9 @@ plain:
     same-mathematics card on the shared formalism, without turning the sequence into
     a causal edge or an independent priority verdict.
   written_by: Historian
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, links, text, label]
+  note: "Re-opened Hagen et al. 2014 (arXiv:1312.7872): the Introduction quotes on Coester, Coester and Kuemmel, Cizek, Cizek and Paldus, the sporadic 1980s-1990s nuclear use and Heisenberg and Mihaila 1999, and Sec. 2.1's 'standard approach from quantum chemistry', all match. Bartlett and Musial 2007 abstract not re-opened (scilit failed). Added the related link to the Chemist card now on main. Label left as is."

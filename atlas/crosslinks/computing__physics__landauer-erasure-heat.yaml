@@ -5,7 +5,7 @@ a:
 b:
   field: physics
   pattern: 'Thermodynamics: a logically irreversible operation must dump at least kT ln 2 of heat per erased bit into the surroundings.'
-connection: Landauer (1961) argued that losing information in a computer has a minimum heat cost, because the lost distinctions must go somewhere as entropy. Bérut et al. (2012) erased one bit held by a colloidal particle in a double-well trap and measured heat approaching the bound in the slow limit. The atlas link l.s10.landauer already uses the same principle for records.
+connection: Landauer (1961) argued that losing information in a computer has a minimum heat cost, because the lost distinctions must go somewhere as entropy. Bérut et al. (2012) used a single colloidal particle in a modulated double-well potential as a one-bit memory and found that the mean heat released on erasure saturates at the bound in the limit of long erasure cycles. The atlas link l.s10.landauer already uses the same principle for records.
 label: CONJECTURE
 support: mechanism
 claim: cause
@@ -24,8 +24,14 @@ notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pai
 plain:
   summary: Wiping a bit of memory must release a small, fixed minimum of heat; information has a physical cost.
   says: When a computer forgets something, for example by resetting a memory cell, the lost information has to go somewhere. It leaves as heat. There is a smallest amount of heat per bit, set by the temperature.
-  evidence: A theoretical argument by Landauer, and a laboratory test by Bérut and colleagues who erased one bit held by a tiny bead in a light trap and measured the heat.
+  evidence: A theoretical argument by Landauer, and a laboratory test by Bérut and colleagues who erased one bit held by a single tiny bead in a two-well trap and measured the heat.
   result: The measured heat came close to the predicted minimum when the erasure was done slowly.
   would_change_mind: A repeated experiment that erases bits reliably while releasing less heat than the minimum.
   why_matters: It joins computing to physics directly, and the atlas uses the same principle to say why lasting records cost energy.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-18'
+  checked: [sources, links, text, label]
+  note: "Re-read the Berut et al. 2012 abstract (PubMed 22398556, doi:10.1038/nature10872): single colloidal particle in a modulated double-well potential, mean dissipated heat saturating at the Landauer bound for long erasure cycles; it also states Landauer's 1961 argument as the card does. Landauer 1961 itself was not re-opened. Replaced 'light trap', which the abstract does not say, with 'two-well trap'. Label left as is."

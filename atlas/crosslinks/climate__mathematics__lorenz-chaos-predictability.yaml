@@ -4,13 +4,15 @@ a:
   pattern: 'Dynamical systems: deterministic nonlinear equations can have sensitive dependence on initial conditions and a strange attractor (chaos).'
 b:
   field: climate
-  pattern: 'Weather: forecasts lose skill after a couple of weeks however good the model, because small errors in the starting state grow.'
-connection: Lorenz (1963) cut a convection model down to three equations and found that nearby starting states separate rapidly while staying on a bounded attractor. That property limits how far ahead the weather can be predicted, even with perfect equations. Climate statistics can still be predictable; this card is about day-to-day weather.
+  pattern: 'Weather: forecasts lose skill as the lead time grows, however good the model, because small errors in the starting state grow.'
+connection: Lorenz (1963) cut a convection model down to three equations and found that nearby starting states separate rapidly while staying on a bounded attractor. Lorenz concluded that prediction of the sufficiently distant future is impossible by any method unless the present state is known exactly, and left open how far ahead that limit lies for the real atmosphere (in his words, conceivably a few days or a few centuries). That climate statistics can still be predictable is the mainstream view, not a claim of this paper; this card is about day-to-day weather.
 label: CONJECTURE
 support: mathematics
 claim: pattern
 link_type: constrains
 breaks_if: Day-to-day weather forecasts that stay skilful far beyond a few weeks with only better observations and computing, showing the error growth is not intrinsic.
+related:
+- x.computing.nwp-computing-skill
 sources:
 - lorenz1963
 status: active
@@ -20,8 +22,14 @@ notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pai
 plain:
   summary: Tiny differences in today's weather grow until forecasts fail; the mathematics of chaos explains why there is a limit.
   says: 'Lorenz found that a very simple model of moving air behaves unpredictably: two almost identical starting points end up far apart. Real weather has the same property, so forecasts have a horizon no computer can push back forever.'
-  evidence: A computer study of three equations by Lorenz, and decades of experience with real forecasts.
+  evidence: A computer study of three equations by Lorenz. How far ahead real weather can be forecast comes from later forecasting experience, which this card does not cite.
   result: Forecast skill does fade with time as the mathematics says. Long-term climate averages are a different question and are not covered here.
   would_change_mind: Forecasts of daily weather that stay accurate for months with better data alone.
   why_matters: It is the founding example of chaos and joins climate to mathematics, a pair the map had left empty.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-18'
+  checked: [sources, links, text, label]
+  note: "Re-read Lorenz 1963 (J. Atmos. Sci. 20:130, scanned text): three equations simplified from Saltzman's convection model, slightly differing initial states evolving into considerably different states, and 'prediction of the sufficiently distant future is impossible by any method'. The paper gives no horizon for the atmosphere ('a few days or a few centuries') and says nothing about climate, so 'a couple of weeks' was dropped from the pattern and the climate sentence is marked as the mainstream view. Linked back to the forecasting-skill card. Label left as is."
