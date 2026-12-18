@@ -777,7 +777,7 @@ def copy_engine(out: Path) -> None:
 # Fields of a published theory check that the site may show. Anything else in a record stays out.
 CHECK_FIELDS = (
     "id", "title", "name_to_show", "submitted", "reviewed", "statement", "falsifier", "areas", "pieces",
-    "predictions", "ai_helped", "link", "verdict", "bench", "reviewers", "similar", "joined_atlas",
+    "predictions", "ai_helped", "link", "verdict", "bench", "reviewers", "similar", "joined_atlas", "receipt",
 )
 
 

@@ -56,9 +56,10 @@
             <label>Which AI helped, if any <input name="ai_helped" maxlength="80"></label>
             <label>Link to a longer write-up <input name="link" type="url" maxlength="300" placeholder="https://"></label>
           </details>
-          <label>Email for follow-up <span class="c-quiet">(optional, never shown)</span>
+          <label>Email for follow-up <span class="c-quiet">(optional, only for follow-up, never shown or shared)</span>
             <input name="email" type="email" maxlength="254" autocomplete="email"></label>
           <label class="c-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="c-quiet">Your theory goes into an open review queue that anyone can read, so the AI reviewers can check it. Your email never goes there.</p>
           <label class="c-consent"><input type="checkbox" name="publish_cc_by" required> Publish it under CC BY 4.0 once reviewed.</label>
           <label class="c-consent"><input type="checkbox" name="automated_check_understood" required> I understand this is an automated check by AI models, not peer review.</label>
           <p><button type="submit" class="btn">Send a theory</button></p>

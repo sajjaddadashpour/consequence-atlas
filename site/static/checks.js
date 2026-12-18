@@ -88,7 +88,7 @@ function setupSend() {
       const out = await resp.json().catch(() => ({}));
       if (resp.ok && out.receipt) {
         form.reset();
-        msg.textContent = `Received, thank you. Your receipt is ${out.receipt}. It stays private until reviewed; come back to the list below to see its verdict.`;
+        msg.textContent = `Received, thank you. Your receipt is ${out.receipt}. It is in the review queue now; come back to the list below to see its verdict.`;
       } else {
         msg.textContent = out.error ? `Not sent: ${out.error}.` : "Not sent. Please try again in a little while.";
       }
@@ -149,7 +149,7 @@ function renderOne(id) {
   box.append(el("h1", { text: r.title }));
   box.append(el("p", { class: "c-by", text: `by ${r.name_to_show}` }));
   box.append(el("p", { class: "c-meta" }, verdictTag(r.verdict),
-    el("span", { class: "c-quiet", text: ` Reviewed ${day(r.reviewed)} · sent ${day(r.submitted)}` })));
+    el("span", { class: "c-quiet", text: ` Reviewed ${day(r.reviewed)} · sent ${day(r.submitted)}${r.receipt ? ` · receipt ${r.receipt}` : ""}` })));
 
   const said = el("div", { class: "c-said" },
     el("p", { class: "c-warn", text: "Submitted text, not checked by the atlas" }),

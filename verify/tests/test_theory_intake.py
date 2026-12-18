@@ -54,7 +54,19 @@ def call(base, method, path, body=None, headers=None):
 ADMIN = {"Authorization": f"Bearer {TOKEN}"}
 
 
-def test_a_theory_is_kept_private_with_its_email_apart(server):
+def test_the_open_queue_has_theories_but_never_emails(server):
+    _, _, first = call(server, "POST", "/theories", _good(), {"Origin": ORIGIN})
+    call(server, "POST", "/theories", _good(title="No email", email=""), {"Origin": ORIGIN})
+    code, _, queue = call(server, "GET", "/theories")
+    assert code == 200 and len(queue["theories"]) == 2
+    assert "someone@example.com" not in json.dumps(queue)
+    assert all("email" not in item for item in queue["theories"])
+    assert {i["submission"]["title"]: i["follow_up"] for i in queue["theories"]} == {"Test theory": True, "No email": False}
+    call(server, "POST", f"/admin/theories/{first['receipt']}", {"status": "declined"}, ADMIN)
+    assert [i["submission"]["title"] for i in call(server, "GET", "/theories")[2]["theories"]] == ["No email"]
+
+
+def test_a_theory_is_kept_with_its_email_apart(server):
     code, headers, out = call(server, "POST", "/theories", _good(), {"Origin": ORIGIN})
     assert code == 201 and out["receipt"].startswith("r-")
     assert headers.get("Access-Control-Allow-Origin") == ORIGIN

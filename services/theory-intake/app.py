@@ -1,8 +1,10 @@
-"""TOE Atlas theory intake: receives theories sent from toeatlas.si/checks.html and keeps them private.
+"""TOE Atlas theory intake: receives theories sent from toeatlas.si/checks.html for review.
 
-Nothing sent here is shown anywhere. Reviewers pull new theories with the admin token, judge them,
-and publish only the reviewed ones through theory-checks/verdicts/ in the repository. An email,
-when given, stays in this database for follow-up and never leaves it through the review tools.
+The theories are open to the reviewing teams (Claude and Grok): GET /theories lists every theory
+not declined, without emails, and a GitHub workflow copies that list to the repository's
+theory-inbox branch every 6 hours. The site shows a theory only once it is reviewed, through
+theory-checks/verdicts/. An email, when given, stays in this database for follow-up and leaves
+it only through the /admin routes, which need ADMIN_TOKEN.
 
 Standard library only. Settings come from the environment:
   PORT             port to listen on (Railway sets it)
@@ -144,6 +146,15 @@ class Store:
         return [{"receipt": r[0], "received_at": r[1], "status": r[2], "submission": json.loads(r[3]), "email": r[4]}
                 for r in rows]
 
+    def queue(self, limit: int) -> list[dict]:
+        """The review queue for Claude and Grok: every theory not declined, oldest first. Never the email."""
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT receipt, received_at, status, submission, email IS NOT NULL FROM theories"
+                " WHERE status != 'declined' ORDER BY received_at, receipt LIMIT ?", (limit,)).fetchall()
+        return [{"receipt": r[0], "received_at": r[1], "status": r[2], "submission": json.loads(r[3]),
+                 "follow_up": bool(r[4])} for r in rows]
+
     def set_status(self, receipt: str, status: str) -> bool:
         with self.lock:
             cur = self.db.execute("UPDATE theories SET status = ? WHERE receipt = ?", (status, receipt))
@@ -234,7 +245,7 @@ def make_handler(store: Store, limiter: Limiter, admin_token: str, origins: set[
                 return self._send(404, {"error": "not found"})
             self.send_response(204)
             self._cors()
-            self.send_header("Access-Control-Allow-Methods", "POST")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.send_header("Access-Control-Max-Age", "86400")
             self.end_headers()
@@ -243,6 +254,12 @@ def make_handler(store: Store, limiter: Limiter, admin_token: str, origins: set[
             parts = urlsplit(self.path)
             if parts.path in ("/", "/healthz"):
                 return self._send(200, {"ok": True})
+            if parts.path == "/theories":  # open review queue: theories yes, emails never
+                try:
+                    limit = max(1, min(500, int((parse_qs(parts.query).get("limit") or ["200"])[0])))
+                except ValueError:
+                    limit = 200
+                return self._send(200, {"theories": store.queue(limit)}, cors=True)
             if parts.path == "/admin/theories" and self._admin_ok():
                 q = parse_qs(parts.query)
                 status = (q.get("status") or ["new"])[0]

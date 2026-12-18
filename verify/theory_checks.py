@@ -1,7 +1,8 @@
 """Check my theory: reviewed verdicts on theories that people send in.
 
-A theory sent in is kept private until it is reviewed. After review, and only when its author
-agreed to publish, it becomes one record in ``theory-checks/verdicts/``. The site lists those
+A theory sent in goes to the review queue, open to the reviewing teams (Claude and Grok) on the
+repository's ``theory-inbox`` branch, with the sender's email left out. After review, and only
+when its author agreed to publish, it becomes one record in ``theory-checks/verdicts/``. The site lists those
 records newest reviewed first (site/templates/checks.html).
 
 These records are a separate list from the atlas's own attempts (``atlas/attempts/``). A verdict
@@ -11,11 +12,11 @@ INTAKE.md, at CONJECTURE.
     python3 -m verify.theory_checks check                 # validate every published record
     python3 -m verify.theory_checks draft SUBMISSION.yaml # bench screen + similar atlas entries
     python3 -m verify.theory_checks finalize RECORD.yaml  # set the combined verdict, then validate
-    python3 -m verify.theory_checks pull --out DIR        # new theories from the intake -> submissions
-    python3 -m verify.theory_checks mark RECEIPT STATUS   # reviewing, published or declined
+    python3 -m verify.theory_checks pull --out DIR        # the review queue -> submission files
+    python3 -m verify.theory_checks mark RECEIPT STATUS   # reviewing, published or declined (admin)
 
 No command here calls a paid model. Only ``pull`` and ``mark`` reach a network service: the
-atlas's own intake. Reviewers write their verdicts into the draft by hand or through their own
+atlas's own intake. ``pull`` needs no secret; ``mark`` needs the intake's admin token. Reviewers write their verdicts into the draft by hand or through their own
 subscriptions; ``finalize`` only combines them.
 """
 
@@ -44,6 +45,7 @@ COMBINED = VERDICTS + ("reviewers-disagree",)
 AREAS = tuple(core.SECTORS) + ("other",)
 BENCH_RESULTS = ("FAILS", "SURVIVES-SO-FAR", "PASSES-ALL-HARD", "INCOHERENT", "NOT-RUN")
 
+RECEIPT_RE = re.compile(r"^r-[0-9a-f]{10}$")
 ID_RE = re.compile(r"^tc\.\d{4}-\d{2}-\d{2}\.[a-z0-9][a-z0-9-]{0,40}$")
 SOURCE_RE = re.compile(r"^(doi:10\.\S+|arxiv:\S+|https://\S+)$")
 STATEMENT_MAX = 3000
@@ -53,7 +55,7 @@ NAME_MAX = 60
 TOP_KEYS = {
     "id", "title", "name_to_show", "submitted", "reviewed", "statement", "falsifier", "areas",
     "pieces", "predictions", "ai_helped", "link", "consent", "verdict", "bench", "reviewers",
-    "similar", "joined_atlas",
+    "similar", "joined_atlas", "receipt",
 }
 REQUIRED = {"id", "title", "name_to_show", "submitted", "reviewed", "statement", "falsifier",
             "areas", "consent", "verdict", "bench", "reviewers"}
@@ -144,6 +146,8 @@ def validate_record(record: dict, vocab: tuple[set[str], set[str]] | None = None
     extra = keys - TOP_KEYS
     if extra:
         p.append(f"{rid}: unknown fields {sorted(extra)} (an email or any other private field never goes here)")
+    if "receipt" in record and not RECEIPT_RE.match(str(record["receipt"])):
+        p.append(f"{rid}: receipt must look like r-0123456789")
     missing = REQUIRED - keys
     if missing:
         p.append(f"{rid}: missing {sorted(missing)}")
@@ -232,6 +236,32 @@ def check_all(directory: Path = VERDICTS_DIR) -> list[str]:
         if record.get("id") in seen:
             problems.append(f"{record.get('id')}: duplicate id")
         seen.add(record.get("id"))
+    if directory == VERDICTS_DIR:
+        problems += check_dropped()
+    return problems
+
+
+DROPPED_FILE = CHECKS_DIR / "dropped.yaml"
+DROP_REASONS = ("spam", "not-a-theory", "duplicate", "author-asked")
+
+
+def dropped_entries(path: Path = DROPPED_FILE) -> list[dict]:
+    if not path.is_file():
+        return []
+    return list((_load(path) or {}).get("dropped") or [])
+
+
+def check_dropped(path: Path = DROPPED_FILE) -> list[str]:
+    """dropped.yaml: theories taken out of the inbox without a verdict. Receipt and reason only."""
+    problems = []
+    for i, entry in enumerate(dropped_entries(path)):
+        if not isinstance(entry, dict) or set(entry) != {"receipt", "reason"}:
+            problems.append(f"dropped.yaml entry {i + 1}: needs exactly receipt and reason")
+            continue
+        if not RECEIPT_RE.match(str(entry["receipt"])):
+            problems.append(f"dropped.yaml entry {i + 1}: receipt must look like r-0123456789")
+        if entry["reason"] not in DROP_REASONS:
+            problems.append(f"dropped.yaml entry {i + 1}: reason must be one of {', '.join(DROP_REASONS)}")
     return problems
 
 
@@ -294,6 +324,8 @@ def draft(submission: dict, record_id: str, now: datetime | None = None) -> dict
             "predictions", "ai_helped", "link", "consent")
     record = {"id": record_id}
     record.update({k: submission[k] for k in keep if submission.get(k) not in (None, "", [], {})})
+    if submission.get("_receipt") or submission.get("receipt"):
+        record["receipt"] = submission.get("_receipt") or submission.get("receipt")
     record["reviewed"] = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
     record["bench"] = run_bench(submission)
     record["reviewers"] = []
@@ -304,9 +336,10 @@ def draft(submission: dict, record_id: str, now: datetime | None = None) -> dict
 
 # --------------------------------------------------------------------------- the private intake
 
-# Theories arrive at the intake service (services/theory-intake on Railway) and stay there until
-# reviewed. `pull` reads new ones with the admin token and writes submission files to a private
-# folder outside the repository. The email, if any, stays in the intake.
+# Theories arrive at the intake service (services/theory-intake on Railway). Its review queue,
+# GET /theories, is open and never carries emails. `pull` turns the queue into submission files,
+# skipping theories that already have a published verdict; the theory-inbox workflow runs it every
+# 6 hours and commits the files to the theory-inbox branch. Emails stay in the intake.
 
 SUBMISSION_KEYS = ("title", "name_to_show", "statement", "falsifier", "areas", "pieces",
                    "predictions", "ai_helped", "link", "consent")
@@ -324,24 +357,66 @@ def from_intake(item: dict) -> tuple[dict, bool]:
     sub["consent"] = {"publish_cc_by": bool((got.get("consent") or {}).get("publish_cc_by")),
                       "automated_check_understood": bool((got.get("consent") or {}).get("automated_check_understood"))}
     sub["_receipt"] = item.get("receipt")
-    return sub, bool(item.get("email"))
+    sub["_status"] = item.get("status") or "new"
+    return sub, bool(item.get("follow_up") or item.get("email"))
 
 
-def _intake_call(method: str, path: str, body: dict | None = None) -> dict:
-    """Call the atlas's own intake service. Needs INTAKE_URL and INTAKE_ADMIN_TOKEN in the environment."""
+def intake_endpoint() -> str:
+    """INTAKE_URL if set, else the endpoint in theory-checks/intake.yaml."""
+    import os
+
+    base = os.environ.get("INTAKE_URL", "").strip()
+    if not base:
+        base = str((_load(CHECKS_DIR / "intake.yaml") or {}).get("endpoint") or "")
+    return base.rstrip("/")
+
+
+def done_receipts(directory: Path = VERDICTS_DIR, dropped: Path = DROPPED_FILE) -> set[str]:
+    """Theories that leave the inbox: those with a published verdict, and those dropped."""
+    done = {str(r["receipt"]) for r in load_published(directory) if r.get("receipt")}
+    return done | {str(e.get("receipt")) for e in dropped_entries(dropped) if isinstance(e, dict)}
+
+
+def _intake_call(method: str, path: str, body: dict | None = None, admin: bool = False) -> dict:
+    """Call the atlas's own intake service. Admin calls need INTAKE_ADMIN_TOKEN in the environment."""
     import json
     import os
     import urllib.request
 
-    base = os.environ.get("INTAKE_URL", "").rstrip("/")
-    token = os.environ.get("INTAKE_ADMIN_TOKEN", "")
-    if not base.startswith("https://") or not token:
-        raise SystemExit("set INTAKE_URL (https://...) and INTAKE_ADMIN_TOKEN to reach the intake")
+    base = intake_endpoint()
+    if not base.startswith("https://"):
+        raise SystemExit("no https intake endpoint: set INTAKE_URL or theory-checks/intake.yaml")
+    headers = {"Content-Type": "application/json", "User-Agent": "toe-atlas-theory-checks"}
+    if admin:
+        token = os.environ.get("INTAKE_ADMIN_TOKEN", "")
+        if not token:
+            raise SystemExit("set INTAKE_ADMIN_TOKEN to change a theory's status")
+        headers["Authorization"] = f"Bearer {token}"
     data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(base + path, data=data, method=method,
-                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    req = urllib.request.Request(base + path, data=data, method=method, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def write_inbox(items: list[dict], out: Path, done: set[str]) -> list[str]:
+    """Write one submission file per theory still waiting; remove files for theories no longer waiting."""
+    out.mkdir(parents=True, exist_ok=True)
+    lines, keep = [], set()
+    for item in items:
+        sub, follow_up = from_intake(item)
+        receipt = str(sub.get("_receipt") or "")
+        if not RECEIPT_RE.match(receipt) or receipt in done:
+            continue
+        name = f"submission-{receipt}.yaml"
+        keep.add(name)
+        sub["receipt"] = receipt
+        sub["follow_up"] = follow_up
+        (out / name).write_text(_dump(sub), encoding="utf-8")
+        lines.append(f"{name}  {sub['submitted']}  {str(sub['title'])[:60]}")
+    for old in out.glob("submission-r-*.yaml"):
+        if old.name not in keep:
+            old.unlink()
+    return lines
 
 
 # --------------------------------------------------------------------------- command line
@@ -361,9 +436,9 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--id", required=True, help="record id, e.g. tc.2026-12-17.light-speed-drift")
     f = sub.add_parser("finalize", help="set the combined verdict and validate")
     f.add_argument("file", type=Path)
-    c = sub.add_parser("pull", help="write new theories from the intake to a private folder, emails left out")
-    c.add_argument("--out", type=Path, required=True, help="a private folder outside the repository")
-    c.add_argument("--limit", type=int, default=10, help="how many, oldest first (default 10)")
+    c = sub.add_parser("pull", help="write the review queue as submission files, emails never included")
+    c.add_argument("--out", type=Path, required=True, help="a folder outside this checkout, e.g. the theory-inbox branch")
+    c.add_argument("--limit", type=int, default=200, help="how many, oldest first (default 200)")
     m = sub.add_parser("mark", help="set a theory's status in the intake")
     m.add_argument("receipt")
     m.add_argument("status", choices=("new", "reviewing", "published", "declined"))
@@ -372,17 +447,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "pull":
         out = args.out.resolve()
         if out == ROOT or ROOT in out.parents:
-            print("--out must be outside the repository: submissions are private until reviewed", file=sys.stderr)
+            print("--out must be outside this checkout: the queue lives on the theory-inbox branch, not main",
+                  file=sys.stderr)
             return 1
-        out.mkdir(parents=True, exist_ok=True)
-        for item in _intake_call("GET", f"/admin/theories?status=new&limit={max(1, min(200, args.limit))}")["theories"]:
-            sub, has_email = from_intake(item)
-            name = f"submission-{sub['_receipt']}.yaml"
-            (out / name).write_text(_dump(sub), encoding="utf-8")
-            print(f"{name}  {sub['submitted']}  {sub['title'][:60]}{'  (email in the intake)' if has_email else ''}")
+        items = _intake_call("GET", f"/theories?limit={max(1, min(500, args.limit))}")["theories"]
+        for line in write_inbox(items, out, done_receipts()):
+            print(line)
         return 0
     if args.cmd == "mark":
-        print(_intake_call("POST", f"/admin/theories/{args.receipt}", {"status": args.status}))
+        print(_intake_call("POST", f"/admin/theories/{args.receipt}", {"status": args.status}, admin=True))
         return 0
 
     if args.cmd == "check":
