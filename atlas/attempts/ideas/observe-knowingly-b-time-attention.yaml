@@ -1,0 +1,44 @@
+id: a.idea.observe-knowingly-b-time-attention
+kind: hypothesis
+title: Resources directed only by lived time and attention
+statement: Allocating resources only by the time and attention that each person's signature places on options (the essay's Universal Timeless Signature) tracks real value and cannot be gamed.
+field: economics
+area: allocation-mechanisms
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: Disproved in its strong form; the transparency part holds.
+parts:
+- claim: 'Strong form: attention-weighted allocation tracks value and cannot be gamed'
+  verdict: KILLED (visibility feedback, Goodhart, goods that save time, fake signatures)
+- claim: 'Conditional form: time-weighted signals work with damped visibility feedback, protected prevention budgets, proof of personhood and a held-out record'
+  verdict: SURVIVED (in models only)
+key_numbers:
+- 'first-pass model: raising visibility feedback g from 0 to 1.5 raised the top option''s share from 3% to 82% and cut the quality-attention rank match from 0.93 to 0.33 (simulation not rebuilt)'
+- 'first-pass Goodhart model: hook share 0.56 to 0.998 within 300 rounds (simulation not rebuilt)'
+- 'US life expectancy gap between richest and poorest 1%: 14.6 years (men), 10.1 years (women)'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A field pilot where attention-weighted allocation, without the four safeguards, keeps tracking quality as well as a held-out record does.
+sources:
+- salganik2006
+- manheim-garrabrant2018
+- chetty2016-life-expectancy
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: 'Letting attention alone steer resources fails: attention snowballs, gets gamed and undervalues things that save time; with safeguards it may work.'
+  says: If time and attention decide who gets resources, popular options become easier to find and gain more attention, producers learn to grab attention rather than help, and things like vaccines that save people's time earn less. Fake signatures become worth making.
+  evidence: Simulations from the Claude team's first pass, a real online music experiment by Salganik and colleagues (abstract only), a paper on Goodhart's law (abstract only) and US life-expectancy data from Chetty and colleagues.
+  result: In the model the top option's share rose from 3% to 82% as visibility feedback grew. The idea survives only with damped feedback, separate budgets for prevention, a check that each signature is a real person, and a record kept apart from allocation.
+  would_change_mind: A real pilot where attention-only allocation keeps tracking quality without those safeguards.
+  why_matters: It is the essay's economic proposal; this record says which conditions it needs before anyone tries it.
+  written_by: Claude team

@@ -1,0 +1,43 @@
+id: a.idea.observe-knowingly-c1-lossless-trajectories
+kind: hypothesis
+title: A caring being holds whole trajectories losslessly
+statement: A being at the far end of the intelligence curve holds the complete trajectories of the systems it observes, losslessly and without disturbing them.
+field: physics
+area: information-limits
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: Disproved in its strong form; a coarse-grained version holds.
+parts:
+- claim: Lossless, fine-grained, non-disturbing records of whole trajectories
+  verdict: KILLED (counting limit, unbounded information in chaotic systems, no-cloning)
+- claim: Coarse-grained, non-disturbing, never-erased records
+  verdict: SURVIVED (allowed by physics; only erasure has an unavoidable energy cost)
+key_numbers:
+- 'observable universe: about 10^90 bits in matter, about 10^120 with gravitational degrees of freedom'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A physical way to copy unknown quantum states, or to record a system that contains the recorder at full resolution.
+sources:
+- lloyd2002-capacity
+- wootters-zurek1982
+- bennett2003-landauer-notes
+- richards-frankland2017
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: No being can keep a perfect copy of everything it watches, but a coarse record that never disturbs or erases is allowed by physics.
+  says: The sketch's first condition is a lossless record of whole histories. That fails if the being is part of what it records, if the system is chaotic, or if it is quantum, since unknown quantum states cannot be copied. A record at a chosen resolution, taken from scattered light and never erased, is allowed; its cost is storage.
+  evidence: 'Standard physics results: Lloyd''s capacity of the universe, the no-cloning theorem, Bennett''s notes on reversible computing, and a review by Richards and Frankland on why brains forget.'
+  result: The strong form fails; the coarse form holds. Brains also forget on purpose, because forgetting helps them generalize.
+  would_change_mind: A way to copy unknown quantum states, or a recorder that holds a full-resolution record of a system containing itself.
+  why_matters: It is the first of the caring being's three conditions, and it links to the atlas's backward chain from beings who can care, which also needs records.
+  written_by: Claude team
