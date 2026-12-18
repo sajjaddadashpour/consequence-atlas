@@ -1,0 +1,45 @@
+id: a.idea.observe-knowingly-h-si-before-lightspeed
+kind: hypothesis
+title: Superintelligence before light-speed travel
+statement: Any civilization that does not die early reaches superintelligence before it sends a crewed vehicle at 0.1c or faster (light speed itself is unreachable for mass).
+field: physics
+area: technology-order
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: The literal form is vacuous, the probe form is false, and the crewed form is partly supported by a large energy gap, on the condition that superintelligence can be built with compute in sight.
+parts:
+- claim: Literal light-speed travel
+  verdict: 'KILLED (vacuous: nothing with mass reaches c)'
+- claim: Superintelligence before gram-scale probes at 0.2c
+  verdict: KILLED (a 1 g probe at 0.2c needs about 1.85e12 J, less than a large training run)
+- claim: Superintelligence before crewed travel at 0.1c
+  verdict: MIXED (energy gap large; depends on superintelligence being buildable with compute in sight)
+key_numbers:
+- '1,000 t ship at 0.1c: kinetic energy 4.53e20 J, about 2,560 times a 1e29-operation training run (1.77e17 J)'
+- 'ideal photon rocket to 0.1c and back to rest: 2.0e22 J, about 44 times the kinetic energy and about 33 years of world energy'
+- 'interstellar protons at 0.1c over 4.24 light years: about 3.0e9 J per square metre at 0.1 per cm3'
+- 'assumptions: world energy 600 EJ a year; H100 at 989.5e12 dense FLOP/s, 700 W, 40% utilization'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A civilization (ours included) that sends a crewed vehicle at 0.1c before building superintelligence, or evidence that superintelligence needs compute far beyond 1e29 operations.
+sources:
+- snyder-beattie2021
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: On energy alone, crewed travel at a tenth of light speed costs thousands of times more than building very large AI, so AI likely comes first, if it can be built.
+  says: Light speed itself is out of reach, so the claim is tested at a tenth of light speed. Tiny probes are cheap and could come first. A crewed ship needs far more energy than a training run a thousand times larger than today's.
+  evidence: Energy calculations by the Claude team (kinetic energy, an ideal photon rocket, and the energy of interstellar gas hitting the ship), using world energy of 600 EJ a year and H100 chip efficiency at 40% use.
+  result: Kinetic energy alone is about 2,560 times a 1e29-operation training run; with an ideal rocket that brakes at the end, about 44 times more. The open condition is whether superintelligence can be built with that compute.
+  would_change_mind: A crewed vehicle at 0.1c before superintelligence, or evidence that superintelligence needs far more compute than 1e29 operations.
+  why_matters: It is Sajjad's one concrete prediction; this record says which version holds and what it depends on.
+  written_by: Claude team

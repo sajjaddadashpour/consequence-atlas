@@ -1,0 +1,40 @@
+id: a.idea.observe-knowingly-c2-knowing-not-recording
+kind: hypothesis
+title: Knowing needs a causal model, not just a record
+statement: Knowing a trajectory, in the sense of answering counterfactual questions about it, cannot be obtained from a complete record plus every experiment; it needs a causal model, and can be scored by counterfactual accuracy.
+field: philosophy
+area: causal-inference
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: Partly supported. It is proved here that a complete record cannot by itself fix the nearby paths; knowing needs a causal model, and can then be scored.
+parts:
+- claim: A complete record cannot fix the counterfactuals
+  verdict: 'SURVIVED (two-world construction: Y = U versus Y = X xor U)'
+- claim: Registration is complete in itself and felt as bliss
+  verdict: NOT-TESTABLE-YET
+key_numbers:
+- 'two worlds with identical records and identical experiments: probability of necessity 0 in one, 1 in the other'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A method that recovers counterfactuals from observational and experimental data alone in the two-world construction.
+sources:
+- pearl2019-seven-tools
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: A perfect record of what happened, plus every experiment, still cannot say what would have happened otherwise; that takes a causal model.
+  says: Two worlds can produce exactly the same record and the same experimental results, yet disagree on whether one event caused another. So knowing, in the sense of answering 'what if', is a separate ability from recording.
+  evidence: A worked two-coin construction by the Claude team, in line with Pearl's ladder of association, intervention and counterfactuals.
+  result: In world one the probability that Y needed X is 0; in world two it is 1, with identical data. The claim that knowing feels complete in itself has no test.
+  would_change_mind: A method that recovers those counterfactuals from data alone, which would contradict Pearl's hierarchy.
+  why_matters: It is the theory's firmest piece of mathematics, and it means a knower must sometimes intervene, which pulls against non-interference.
+  written_by: Claude team

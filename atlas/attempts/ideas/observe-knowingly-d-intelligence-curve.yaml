@@ -1,0 +1,53 @@
+id: a.idea.observe-knowingly-d-intelligence-curve
+kind: hypothesis
+title: One intelligence curve from random to intentional choice
+statement: 'Capability on a task can be predicted across substrates (biology, AI, weather models) from a few observables: system type, context, power and speed. Rebuilt form: normalized goal achievement Z_T rises with log10 of effective learning compute up to a task ceiling, with run-time compute capped by (P - P_upkeep)/(e k_B Theta ln 2).'
+field: computing
+area: intelligence-measures
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'The four-parameter, cross-substrate equation is disproved by real data. A task-relative curve with learning history and the task as added parameters is partly supported: it holds inside every substrate tested and can rank substrates on a shared task. It never reaches certainty.'
+parts:
+- claim: Four observables (system type, context, power, speed) predict capability across substrates
+  verdict: KILLED (GraphCast beats HRES on 90.3% of 1,380 targets with far less run-time power; Chinchilla beats Gopher at similar compute)
+- claim: Low choice entropy measures intelligence
+  verdict: 'KILLED (rock-paper-scissors: always-rock has zero entropy and the worst score)'
+- claim: Z_T rises log-linearly in learning compute up to a task ceiling
+  verdict: MIXED (supported within weather models, language models and animal brains; cross-substrate slope untested)
+key_numbers:
+- 'ECMWF 1978-2022: compute up 2.8e7 times, about 0.6 day of forecast skill per tenfold compute'
+- Chinchilla fitted loss 1.937 against Gopher 1.993; MMLU 67.6% against 60.0%
+- compute for fixed language-model performance halves about every 8 months
+- brain volume explains 60% of variance in self-control across 36 species
+- 'Landauer: at most 3.37e20 bit erasures per joule at 310 K (a bound on erasures, not operations)'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A shared forecasting battery where capability per joule does not rise with log learning compute, or where systems with equal learning history and different power are ordered by power.
+sources:
+- hoffmann2022-chinchilla
+- lam2023-graphcast
+- ho2024-algorithmic-progress
+- maclean2014-self-control
+- bauer2015-nwp
+- legg-hutter2007
+- margolus-levitin1998
+- landauer1961
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: A few physical numbers cannot predict how capable a system is; what it has learned matters most, and capability grows with the log of learning compute.
+  says: Sajjad hoped a system's power, speed, context and type would predict what it can do, across brains, AI and weather models. Two systems with the same hardware can differ completely because one has learned and the other has not, and picking the same move every time is not intelligence.
+  evidence: 'Published comparisons: a learned weather model (GraphCast) against a physics model, two language models (Chinchilla and Gopher), algorithmic progress across about 200 language models, brain size against self-control in animals, and weather-centre compute against forecast skill.'
+  result: The four-observable version fails. A rebuilt curve, with the task and learning history added, fits within each substrate. Physical limits sit so far above real systems that they do not rank them.
+  would_change_mind: A shared forecasting test, scored per joule, where capability does not grow with the log of learning compute.
+  why_matters: It is the core of the essay; the rebuilt curve names the one experiment that could turn it into a cross-substrate scale.
+  written_by: Claude team

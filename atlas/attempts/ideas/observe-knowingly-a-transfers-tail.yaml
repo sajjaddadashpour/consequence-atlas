@@ -1,0 +1,42 @@
+id: a.idea.observe-knowingly-a-transfers-tail
+kind: hypothesis
+title: Equal cash transfers cannot stop inequality from compounding
+statement: When wealth grows by random multiplicative returns (a Kesten process), a lump-sum transfer to everyone cannot change the Pareto tail exponent of wealth; only a change to returns, such as a small tax on returns, can.
+field: economics
+area: wealth-inequality
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: Partly supported. True for lump-sum transfers, false once the transfer is funded by a small tax on returns.
+parts:
+- claim: A lump-sum transfer b leaves the tail exponent alpha unchanged (alpha solves E[((1-tau)R)^alpha] = 1, b absent)
+  verdict: SURVIVED (Kesten-Goldie theorem; simulation)
+- claim: Equal transfers cannot stop compounding in any form
+  verdict: KILLED (the same transfer funded by a 0.38% tax on returns raises alpha from 1.5625 to 1.8599)
+key_numbers:
+- 'lognormal returns m = -0.02, s = 0.16: alpha = 1.5625 with no tax, 1.8599 with a 0.38% tax on returns'
+- 'rebuild (100,000 people, 800 periods): Gini 0.603 no transfer, 0.624 outside-funded transfer, 0.531 tax-funded transfer'
+- 'first pass: with 10% of people on positive growth, the gap rose from 5.7 to about 334,000 times; 46 times with a 2% tax on returns'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: Wealth data across tax regimes where a lump-sum transfer measurably changes the tail exponent, or a tax on capital returns does not.
+sources:
+- benhabib-bisin2009
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: Giving everyone the same cash lifts the floor but leaves the shape of the richest tail alone; a small tax on investment returns changes it.
+  says: If wealth grows by random percentage returns, the share held at the very top follows a power law. A fixed payment to everyone does not enter the exponent of that law. A tax on returns does, and makes the top less extreme.
+  evidence: A known theorem about random multiplicative growth (Kesten and Goldie), a simulation with 100,000 people over 800 periods, and an economics paper by Benhabib and Bisin read as an abstract only.
+  result: In the model the exponent stayed at 1.5625 with any outside-funded transfer and rose to 1.8599 when the same transfer was paid from a 0.38% tax on returns. Single simulated runs are noisy in the far tail.
+  would_change_mind: Real wealth data in which a lump-sum programme changes the top tail exponent, or a tax on capital returns leaves it unchanged.
+  why_matters: It moves the essay's economic claim from 'transfers fail' to 'transfers fail unless the return side changes', which is testable.
+  written_by: Claude team
