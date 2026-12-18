@@ -1,0 +1,46 @@
+id: a.idea.observe-knowingly-k-care-cost
+kind: hypothesis
+title: Care costs more as certainty falls
+statement: The cost of care, the expected harm of acting on a wrong forecast, grows as certainty falls, exponentially with the forecast horizon and with the number of variables, so care moves from the individual to the group.
+field: mathematics
+area: forecasting-and-care
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, round-three notes on 'To Observe Knowingly' (2026-12-18)
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: K1 SUPPORTED; K2 SUPPORTED for chaotic systems; K3 MIXED; K4 SUPPORTED for forecasting the group.
+parts:
+- claim: 'K1: Care costs more as certainty falls'
+  verdict: SURVIVED (close to the definition of expected harm)
+- claim: 'K2: The cost grows exponentially with the forecast horizon'
+  verdict: 'SURVIVED for chaotic systems (Lorenz: error grows 2.474-fold per time unit)'
+- claim: 'K3: The cost grows exponentially with the number of variables'
+  verdict: MIXED (joint states do; the chance that any one fails saturates)
+- claim: 'K4: Care moves from the single fish to the swarm'
+  verdict: SURVIVED for forecasting the group, not for caring for each member (error 9.64 for one walker against 0.0988 for the mean of 10,000)
+key_numbers:
+- Lorenz largest Lyapunov exponent 0.906, error growth 2.474 per time unit
+- 'chance at least one of n variables fails at 1% each: 9.56% (n = 10), 63.4% (n = 100), 99.34% (n = 500)'
+- 'random-walk forecast error after 100 steps: 9.64 for one walker, 0.0988 for the mean of 10,000'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_models.py (section 6) (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A chaotic system where forecast cost grows only slowly with the horizon, or a swarm whose mean is no easier to forecast than one member.
+sources:
+- zhang2019-predictability
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: Care gets exponentially costlier with the forecast horizon in chaotic systems, not simply with the number of variables, and working at the level of the group makes it far cheaper.
+  says: Sajjad says care costs more as certainty falls, grows exponentially with time and variables, and so moves from the single fish to the swarm.
+  evidence: A Lorenz-system simulation, the risk arithmetic for many variables, a random-walk model and Zhang and colleagues on weather predictability.
+  result: Errors grow 2.474-fold per time unit in the Lorenz system. The chance that something fails saturates at 99.34% by 500 variables. The mean of 10,000 walkers is forecast with error 0.0988 against 9.64 for one.
+  would_change_mind: A chaotic system whose forecast cost grows slowly with horizon, or a swarm no easier to forecast than one member.
+  why_matters: 'It puts a number on the autonomy boundary: a carer of the group is far surer about the group and no surer about any one member.'
+  written_by: Claude team

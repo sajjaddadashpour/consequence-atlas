@@ -1,0 +1,46 @@
+id: a.idea.observe-knowingly-w-wealth-as-time
+kind: hypothesis
+title: A fortune is a claim on other people's working lives
+statement: A large fortune is a claim on other people's working time; one fortune holds the working lives of a small city, and giving it away after accumulating it is backwards.
+field: economics
+area: wealth-and-time
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, round-three notes on 'To Observe Knowingly' (2026-12-18)
+  ref: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: W1 SUPPORTED after correction (the quick figure was about 30 times too high); W2 MIXED; W3 SUPPORTED as a mechanism only; W4 NOT-TESTABLE.
+parts:
+- claim: 'W1: One fortune holds the working lives of a small city'
+  verdict: 'SURVIVED as arithmetic (160 billion dollars at the 2025 US median wage: 5,315,614,618 hours, about 66,445 working lives of 40 years)'
+- claim: 'W2: No mountain without a valley'
+  verdict: MIXED (true for shares, false for amounts)
+- claim: 'W3: Collecting first and giving later is backwards'
+  verdict: SURVIVED as a mechanism in the round-two wealth model (lump sums leave the tail exponent unchanged; a tax on returns raised it from 1.56 to 1.86); the moral claim is not settled
+- claim: 'W4: Saving money is wrong from the basic assumption'
+  verdict: NOT-TESTABLE-YET (a value judgement)
+key_numbers:
+- 2025 US median weekly earnings 1,204 dollars, about 30.10 dollars an hour (BLS)
+- 160 billion dollars / 30.10 = 5,315,614,618 hours = 66,445 lifetimes of 40 x 2000 hours, or 56,791 of 45 x 2080 hours
+- 'round-two wealth model: tail exponent 1.56 with lump-sum giving, 1.86 with a 0.38% tax on returns'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round three, 2026-12-18)
+  results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo
+  path: 'project files: observe-knowingly/round3/round3_support_signature.py and round3_models.py (section 7) (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: Wage data showing the fortune buys far fewer working hours than computed, or a wealth model where lump-sum giving thins the tail as much as acting on returns.
+sources:
+- bls2026-median-weekly-earnings
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race, round three, with fixes after the Grok team's review)
+notes: 'Tested by the Claude team in round three of the Hypothesis Race on Sajjad''s essay and his round-three notes (results: https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo; review of the Grok team''s round three: https://claude.ai/artifact/KBy2dd4FuqbMkG1hHH1yhD). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round-three verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it.'
+plain:
+  summary: A 160 billion dollar fortune equals about 66,445 working lives at the US median wage; the quick figure in the notes was too high, but the claim holds as arithmetic.
+  says: Sajjad says no one should hold the lifetimes of hundreds of others, that every mountain of wealth needs a valley, and that giving after accumulating is backwards.
+  evidence: US median earnings from the Bureau of Labor Statistics and the wealth model from round two.
+  result: At about 30.10 dollars an hour, 160 billion dollars buys 5,315,614,618 hours, about 66,445 working lives. Lump-sum giving leaves the wealth tail unchanged, while a tax on returns raises its exponent from 1.56 to 1.86.
+  would_change_mind: A wealth model where lump-sum giving thins the top as much as acting on returns.
+  why_matters: It ties the essay's time-as-currency idea to measurable wealth, and separates the arithmetic from the moral judgement.
+  written_by: Claude team

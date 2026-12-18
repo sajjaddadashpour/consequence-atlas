@@ -1,0 +1,48 @@
+id: a.idea.observe-knowingly-t-forecast-threshold
+kind: hypothesis
+title: Low enough forecasting error ends the competitive game
+statement: There is a forecasting error e* below which pressure toward defensive or acquisitive action vanishes, and a capable enough agent reaches it.
+field: philosophy
+area: conflict-and-forecasting
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, essay 'To Observe Knowingly' and sketch 'A Theory of Caring Being'
+  ref: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Disproved. One part survives: conflict caused by hidden information does vanish.'
+parts:
+- claim: Conflict from hidden information vanishes as error falls
+  verdict: 'SURVIVED (bargaining model: war risk 0.50 at e = 0.2, 0 for e <= 0.05)'
+- claim: Defence stops below some error threshold
+  verdict: KILLED (shifting power keeps war rational at zero error; power-seeking without fear; Wolpert's limit on mutual prediction)
+- claim: Low error about slow variables plus verifiable commitment removes the rational causes of conflict
+  verdict: SURVIVED (program equilibrium; game models)
+key_numbers:
+- 'two-period model: B''s war value (1-p1-c)(1+delta) = 1.755 against best peace 1+delta(1-p2+c) = 1.4275 at p1 = 0.05, p2 = 0.6, c = 0.05, delta = 0.95; war preferred above p2 = 0.2553'
+- 'Lorenz system: each hundredfold cut in initial error adds 4.5 to 5.4 time units of forecast (theory 5.08)'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race round one, 2026-12-17)
+  results: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB
+  path: 'project files: observe-knowingly/round2/round2_models.py and observe-knowingly/round3/first_pass_rebuild.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: Agents with perfect information and shifting power that reliably settle without conflict and without any commitment device.
+sources:
+- fearon1995
+- powell2006
+- wolpert2008
+- tennenholtz2004
+- turner2021-power-seeking
+- zhang2019-predictability
+date: '2026-12-17'
+proposed_by: Claude team (Hypothesis Race, round one, with final-review fixes)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s essay (article: https://claude.ai/artifact/4wV9Krs4WQsZ36P1YrFkdB; final review: https://claude.ai/artifact/EUsTACXohwPGFXKCJu3yhY). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the article''s verdict line. Sources marked ''abstract only'' in the article were not read in full. Label = evidence grade of the attempt''s own claim; only the gate moves it. Verdict changed KILLED to MIXED on 2026-12-18 (round three, https://claude.ai/artifact/PRhCA1dewa2mJPeqGMDvFo): round one tested forecasts of strength between separate sides, not forecasts of each other''s policy, which with commitment makes cooperation stable (program equilibrium). Sajjad''s clarified claim, that predictability makes conflict cheaper rather than impossible, is recorded as a.idea.observe-knowingly-t3-cheaper-conflict.'
+plain:
+  summary: Better forecasting alone does not end conflict; checkable commitments between agents that can read each other might.
+  says: The essay says that once forecasting error is low enough, the competitive game ends. Conflict from hidden information does go away, but shifting power makes striking first rational even with perfect information, and two equal minds cannot each forecast the other perfectly.
+  evidence: Game-theory calculations (Fearon, Powell), a limit theorem on inference by Wolpert, a power-seeking result by Turner and colleagues (abstract only), a chaotic-system simulation and the program-equilibrium result by Tennenholtz.
+  result: 'In a two-period model the side losing power prefers war (1.755 against 1.4275) whenever the rival''s future strength exceeds 0.2553. What survives: low error plus verifiable commitment.'
+  would_change_mind: Agents with perfect information and shifting power that settle peacefully without any way to make promises checkable.
+  why_matters: The caring-being sketch defines care as what remains once forecasting error stops forcing defence; this record says that point does not exist on its own.
+  written_by: Claude team

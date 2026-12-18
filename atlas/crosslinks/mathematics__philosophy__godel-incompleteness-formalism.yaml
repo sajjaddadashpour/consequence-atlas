@@ -13,6 +13,10 @@ link_type: constrains
 breaks_if: An error in the proof, or a consistent axiom system for arithmetic that proves its own consistency by finitary means.
 sources:
 - godel1931
+- zach2003-sep-hilbert-program
+- paulson2014-godel-isabelle
+related:
+- x.computing.turing-undecidability
 status: active
 proposed_by: claude
 evidence_rung: 1
@@ -20,8 +24,14 @@ notes: Drafted 2026-12-15 by Claude in the causal-chain pass to fill a field pai
 plain:
   summary: No consistent rule book for arithmetic can derive every true statement, which ended the hope of putting all mathematics on one foundation shown to be safe.
   says: Gödel showed that any consistent set of rules strong enough to do arithmetic leaves some true statements unprovable, and cannot even show that it is free of contradiction. Philosophers who hoped to reduce mathematics to a safe rule book had to give up the strong version of that hope.
-  evidence: A mathematical argument, checked many times, including by computer checking programs.
-  result: The strong formalist programme cannot work. What the theorem means for the nature of mathematical truth is still argued over.
+  evidence: A mathematical argument, checked many times, including by computer checking programs (Paulson checked both theorems in Isabelle).
+  result: The theorems are generally taken to show that the strong formalist programme cannot be carried out, though scholars still debate exactly which theorem does it. What they mean for the nature of mathematical truth is also still argued over.
   would_change_mind: A flaw in the argument, or a rule system for arithmetic that derives its own consistency with only finite methods.
   why_matters: Some argue it limits any final theory of physics written as axioms; the atlas can now show that pair, which had no link before.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-17'
+  checked: [sources, links, text]
+  note: "Added Zach's SEP entry on Hilbert's Program for the effect on the programme and Paulson 2014 (Review of Symbolic Logic 7(3)) for the machine-checked proof, both opened; softened 'cannot work' to 'generally taken to show', since the SEP entry records a debate over which theorem does it. Linked to the Turing undecidability card."

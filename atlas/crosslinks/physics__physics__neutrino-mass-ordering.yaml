@@ -1,0 +1,52 @@
+id: x.physics.neutrino-mass-ordering
+a:
+  field: physics
+  pattern: "Three active neutrino flavour states (nu_e, nu_mu, nu_tau) are unitary superpositions of three mass eigenstates (nu_1, nu_2, nu_3) related by the 3x3 PMNS mixing matrix (three mixing angles theta_12, theta_13, theta_23 and a CP phase delta_CP). Oscillation probabilities depend on two independent mass-squared splittings: the solar splitting Delta m^2_21 > 0 (about 7.45e-5 eV^2) and the atmospheric splitting |Delta m^2_3l| (about 2.51e-3 eV^2), whose sign is still open."
+b:
+  field: physics
+  pattern: "Atmospheric (Super-Kamiokande 1998, IceCube, ORCA), solar (SNO 2002), reactor (KamLAND, Daya Bay, RENO, Double Chooz, JUNO) and accelerator (MINOS, T2K, NOvA) data establish three-flavour mixing and pin down theta_12, theta_13, Delta m^2_21 and |Delta m^2_3l| to percent-level precision. Because the sign of Delta m^2_3l is unknown, two mass orderings remain allowed: Normal Ordering (NO: m1 < m2 < m3, minimum mass sum >= 0.058 eV) and Inverted Ordering (IO: m3 < m1 < m2, minimum mass sum >= 0.099 eV)."
+connection: "The measured mass-squared splittings force at least two neutrinos to be massive and lock two sharp lower bounds on the sum of neutrino masses (0.058 eV for NO, 0.099 eV for IO), directly feeding the cosmological neutrino-mass tension (x.physics.negative-numass-question) and neutrinoless double-beta decay targets (a.prog.0nubb). Whether nature chose Normal or Inverted Ordering is currently tested by matter effects in atmospheric neutrinos and by the subtle alignment (ee/mu-mu synergy) between reactor nu_e-bar disappearance (JUNO, Daya Bay) and atmospheric/accelerator nu_mu disappearance. Current global fits lean toward NO, but the significance depends sensitively on which atmospheric datasets are combined and on percent-level energy-scale systematics."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "The three-flavour oscillation framework and its two mass-sum floors would break only if sterile neutrinos, non-standard interactions, or neutrino decay substantially altered global oscillation fits across solar, reactor, atmospheric and accelerator baselines. The current NO preference breaks if upcoming JUNO medium-baseline reactor oscillation-phase data, Hyper-Kamiokande atmospheric data, or DUNE long-baseline matter-effect measurements instead select Inverted Ordering."
+sources:
+- "fukuda1998-superk-atmospheric"
+- "sno2002-nc"
+- "esteban2026-nufit70"
+- "nufit-7-0-v1-forge"
+status: active
+proposed_by: physicist
+notes: "Gap card, drafted 2026-12-18 from the overnight scan (forge docs/forge/nufit-7-0-v1, LOCK b19085c committed 01:12:43 CST before code, RESULTS cac56d8; REDUCES-TO-KNOWN; not blind). The atlas had solar MSW (x.physics.solar-neutrino-msw) and the open mass-origin / negative-numass questions, but no card for the global three-flavour PMNS mixing framework and the mass-ordering dichotomy. ESTABLISHED (a, b, connection, steps): three-flavour neutrino oscillations across atmospheric (Super-K 1998, doi:10.1103/PhysRevLett.81.1562) and solar (SNO 2002) data, the non-zero mass-squared splittings, and the resulting minimum mass sums (0.058 eV NO, 0.099 eV IO). MAINSTREAM-HYPOTHESIS (not in steps; one unrefereed preprint, Esteban et al. 2026, NuFit 7.0, arXiv:2612.27390v1): incorporating JUNO reactor data tightens Delta m^2_21 to 5.7% (3 sigma) and theta_12 to 6.2% (3 sigma), with percent-level precision on theta_13 and |Delta m^2_3l|. Global preference for NO over IO is Delta chi^2 = 2.1 (no atmospheric data, 1.45 sigma), 5.0 (with IceCube IC23, 2.24 sigma), and 14.2 (with ATM tables IC24+SK-atmos+ORCA, 3.77 sigma). The 3.77 sigma preference is fragile: removing SK-atmos (6.6) drops Delta chi^2 to 7.6 (2.76 sigma); removing ORCA (4.7, itself in 2.9 sigma NO / 3.6 sigma IO PG tension with reactors) leaves 9.5 (3.08 sigma); preliminary SK I-VI reportedly reduces SK's intrinsic contribution by ~2 units; and a 1-3% systematic shift in |Delta m^2_3l| can flip the ordering. Forge checks (verify.py, in-house algebraic check, not a raw-data reanalysis): 19/20 Eq. (2.3) 3-sigma precisions reproduce (delta_CP NO ATM-IC23 gives 110.52% vs printed 100%); PMNS first row Eq. (2.4) and Jarlskog J_CP^max = 0.0336 Eq. (2.6) reproduce; mass floors sum m_nu >= 0.058 eV (NO) / 0.099 eV (IO), m_nue >= 0.048 eV (IO), and Majorana m_ee >= 0.017 eV (IO) reproduce; two printing typos caught in arXiv:2612.27390v1: Eq. (6.9) prints m_nue >= 0.00086 eV for NO where exact calculation gives 0.00845-0.00886 eV (10x typo, should be 0.0086 eV), and Table 4 prints IC23 PG (IO) chi^2 = 2.29 (p = 0.13) as 2 sigma instead of 1.5 sigma (sqrt(2.29) = 1.51)."
+evidence_rung: 1
+model_exists: false
+steps:
+- from: "Neutrino flavour states mix as three mass eigenstates (PMNS matrix) with two distinct mass-squared splittings"
+  to: "Atmospheric muon-neutrino deficit (Super-Kamiokande 1998) and solar electron-neutrino flavour conversion (SNO 2002) establish non-zero neutrino masses and three-flavour oscillations"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "fukuda1998-superk-atmospheric"
+  - "sno2002-nc"
+  evidence_rung: 1
+- from: "Atmospheric muon-neutrino deficit (Super-Kamiokande 1998) and solar electron-neutrino flavour conversion (SNO 2002) establish non-zero neutrino masses and three-flavour oscillations"
+  to: "Measured solar and atmospheric splittings fix two strict lower bounds on the neutrino mass sum: >= 0.058 eV (Normal Ordering) or >= 0.099 eV (Inverted Ordering)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - "fukuda1998-superk-atmospheric"
+  - "sno2002-nc"
+  evidence_rung: 1
+related:
+- x.physics.solar-neutrino-msw
+- x.physics.negative-numass-question
+- x.attempt.neutrino-mass-origin-question
+plain:
+  summary: "Neutrino oscillations prove at least two neutrinos have mass and set a firm minimum total mass, while whether the third neutrino is the heaviest or the lightest is still unsettled."
+  says: "Because neutrinos switch flavour in flight, the three types must have slightly different masses. Experiments have now measured the size of both mass gaps to a few percent, but still do not know for sure whether the lonely third mass sits above the close pair (normal ordering) or below it (inverted ordering)."
+  evidence: "Atmospheric neutrinos (Super-Kamiokande 1998), solar neutrinos (SNO 2002), reactors including JUNO, and accelerator beams all fit the same three-flavour mixing picture. The December 2026 NuFit 7.0 global fit leans toward normal ordering (up to 3.8 sigma when all atmospheric tables are combined), but drops below 3 sigma without Super-Kamiokande's table and contains a >3 sigma tension between ORCA and reactors."
+  result: "Three-flavour mixing and the minimum mass sums (at least 0.058 eV for normal ordering, 0.099 eV for inverted) are rock solid. The lean toward normal ordering is real enough to watch, but still fragile."
+  would_change_mind: "Direct mass-ordering measurements from JUNO's reactor spectrum, Hyper-Kamiokande's atmospheric neutrinos, or DUNE's long-baseline beam — any clean 5-sigma result settles the ordering."
+  why_matters: "It pins down the exact oscillation floor (0.058 eV) that cosmological surveys are now colliding with, and shows why a single global sigma number can hide fragile tensions between experiments."
+  written_by: "Physicist"
