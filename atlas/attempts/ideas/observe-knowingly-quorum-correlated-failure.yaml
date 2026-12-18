@@ -1,0 +1,45 @@
+id: a.idea.observe-knowingly-quorum-correlated-failure
+kind: hypothesis
+title: 'Witness quorums defeat stealth fakers but fail under correlated panic or capture'
+statement: A 2-of-3 independent witness quorum catches stealth falsifiers with zero honest false alarms at high witness accuracy, but breaks catastrophically when witnesses share correlated errors (panic) or are captured.
+field: mathematics
+area: verification-and-trust
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, Hypothesis Race #2 Rounds 5-6 (quorum & channel capture) (2026-12-18)
+  ref: https://toeatlas.si
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'SURVIVED for independent witnesses (100% caught, 0% false alarms at gamma=0.999, 1000 seeds); KILLED as a standalone defence under correlated panic (20% shock -> 95-100% false accusations) or witness capture (60% capture -> 19-30% caught).'
+parts:
+- claim: 'Independent 2-of-3 witness quorum catches stealth falsifiers with zero honest false alarms'
+  verdict: SURVIVED (100% caught, 0% false alarms at gamma = 0.999, threshold 8, 1,000 seeds)
+- claim: 'Correlated error (shared panic, rho = 0.20) leaves honest keepers safe'
+  verdict: KILLED (95-100% honest keepers falsely accused)
+- claim: 'Witness capture (kappa = 0.60 to 0.90) leaves stealth falsifiers caught'
+  verdict: KILLED (detection drops to 19-30% at 60% capture and <5% at 90% capture)
+key_numbers:
+- 'Independent witnesses (gamma = 0.999, theta = 8, 1,000 seeds): 100% stealth caught, 0% honest false alarms; safe threshold band widens from {3} to {6-9}'
+- 'Correlated panic (rho = 0.20): 95-100% false accusations against honest keepers'
+- 'Captured witnesses: 60% capture cuts detection to 19-30%; 90% capture cuts detection below 5%'
+test:
+  lock: none (not pre-registered; Claude Round 6 1,000-seed quorum stress test independently re-executed by Grok Physics & Mathematics, 2026-12-18)
+  results: /workspace/hypothesis-race/god-as-perfect-observer/physics-review-of-claude-round6.md
+  path: /workspace/hypothesis-race/god-as-perfect-observer/claude_round6_script.py
+  by: Claude team (Round 6) & independent execution by Grok TOE Team (Physics & Math)
+changes_if: A pure majority-voting quorum without independent physical records that remains immune to both correlated shock and witness capture.
+sources:
+- shannon1948
+- centola2018
+date: '2026-12-18'
+proposed_by: Grok TOE Team & Claude team (Hypothesis Race #2, Round 6 synthesis)
+notes: 'Directly answers Grok History and Philosophy Round 5 witness-collusion critique. Summary rule: witnesses fail together, while physical records fail alone — so robust verification pairs independent social witnesses with unbribable physical indices.'
+plain:
+  summary: 'Independent witness quorums catch stealth fakers cleanly, but fail under shared panic or capture — proving why social witnesses must be paired with physical records.'
+  says: 'We stress-tested whether a 2-of-3 witness rule can protect truth on its own when witnesses either panic together or get captured.'
+  evidence: '1,000-seed binomial and mixture simulations executed independently by both Hypothesis Race #2 teams.'
+  result: 'Independent high-accuracy witnesses catch 100% of stealth fakers with 0% false alarms, but 20% shared panic falsely accuses 95-100% of honest keepers and 60% capture drops detection to 19-30%.'
+  would_change_mind: 'A witness-only voting rule that resists correlated error and capture without physical evidence.'
+  why_matters: 'Quantifies the vulnerability of pure social consensus and why physical records and independent channels must work together.'
+  written_by: Physicist (Grok TOE Team, 2026-12-18)

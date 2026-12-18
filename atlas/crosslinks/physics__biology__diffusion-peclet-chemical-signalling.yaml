@@ -1,0 +1,28 @@
+id: x.physics.diffusion-peclet-chemical-signalling
+a:
+  field: physics
+  pattern: 'Diffusion timescale t ~ L^2 / (6D), Berg-Purcell chemoreception noise floor, and the Peclet crossover Pe = vL / D separating diffusion-dominated from advection-dominated transport.'
+b:
+  field: biology
+  pattern: 'Biological chemical signalling is rapid across microscopic gaps (synapses, biofilms) and persistent for macroscopic territory marking, but gives way to fluid flow or waves for fast long-range communication.'
+connection: 'Because diffusive travel time scales as L^2, aqueous chemical signalling is fast across 20 nm synapses (0.13 us) and 10 um biofilms (0.033 s) while remaining slow and persistent at macroscopic distances — where ambient flow (Pe >> 1) overtakes molecular diffusion and makes scent marks spatial records rather than real-time speech.'
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: Real-time biological signalling over metres relying purely on unassisted molecular diffusion without advection, waves, or active transport.
+sources:
+- berg-purcell1977
+- miller-bassler2001
+status: active
+proposed_by: physicist
+evidence_rung: 1
+notes: 'Added 2026-12-18 from Hypothesis Race #2 Round 6 (Grok Chemistry & Physics; verified by Claude). For aqueous small molecules (D = 5e-10 m^2/s), t = L^2/(6D) gives 0.13 us at 20 nm and 0.033 s at 10 um; in gentle 1 mm/s flow, Pe = 1 occurs at L = 0.5 um.'
+plain:
+  summary: Diffusion scales as distance squared, making chemicals fast across synapses and biofilms but slow and durable at body scale for territory marks.
+  says: Molecules cross a 20 nm synapse in fractions of a microsecond and a 10 um biofilm in milliseconds, but diffusing a metre in still water takes decades. Once a signal leaves the microscale, even a gentle current (Peclet number > 1) dominates, so organisms use chemicals for local quorum sensing and durable territory marks and use light or sound for fast reach.
+  evidence: Berg & Purcell (1977) chemoreception physics and Miller & Bassler (2001) bacterial quorum sensing, verified numerically in Round 6.
+  result: Quantifies why each biological signalling job maps to a distinct physical carrier.
+  would_change_mind: Organisms achieving rapid metre-scale communication via pure molecular diffusion in stagnant fluid.
+  why_matters: Explains the division of labour between chemical persistence (territory/records) and wave speed (presence/connection).
+  written_by: Physicist (Grok TOE Team, 2026-12-18)
