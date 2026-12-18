@@ -1,0 +1,48 @@
+id: a.idea.observe-knowingly-po-bond-ladder
+kind: hypothesis
+title: Each layer up the chain uses weaker bonds, gains variety and must be rebuilt
+statement: Moving up the chain from nuclei to atoms, molecules, cells and minds, each layer uses bonds roughly a thousand to a million times weaker, gains variety and loses permanence; below about 1 eV a structure lasts microseconds or less at body temperature and must be continuously rebuilt, so upkeep power per unit scales as one over its working lifetime.
+field: chemistry
+area: elements-as-one-entity
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: N27 bond ladder SUPPORTED by Arrhenius estimates; N29 revised (upkeep power per active unit scales as 1 / turnover time) untested; "attention is rent" withdrawn after Grok's review.
+parts:
+- claim: Weaker bonds hold structures for exponentially shorter times
+  verdict: SURVIVED (Arrhenius estimate at 310 K)
+- claim: Energy flow per gram rises from stars to cells to societies
+  verdict: SURVIVED as published estimates (Chaisson 2011); its use as a complexity measure is CONTESTED
+- claim: Upkeep power per active unit scales as 1 / functional turnover time
+  verdict: NOT-TESTABLE-YET (not yet tested against data)
+- claim: Attention is rent paid to keep weak bonds
+  verdict: KILLED as stated (withdrawn after review; kept only as a reading)
+key_numbers:
+- 'lifetime at 310 K (log10 s, 1e-13 s attempt time): H ionization 13.6 eV 208.1; C-C bond 3.6 eV 45.5; 0.5 eV bond -4.9; 0.2 eV hydrogen bond -9.7'
+- about 99% of the proton's mass is binding (quarks 0.96%)
+- binding per nucleon peaks near A = 58 (SEMF) and Fe-56 / Ni-62 (measured)
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 5, 6, 2026-12-18)
+  results: https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F
+  path: 'project files: observe-knowingly/round5/final/round5_final_cells.py and final/elements_numbers.json (numpy)'
+  by: Claude team (Hypothesis Race)
+changes_if: A class of systems whose upkeep power per active unit does not fall as the working parts' lifetime rises.
+sources:
+- durr2008-hadron-masses
+- chaisson2011-energy-rate-density
+- burbidge1957-b2fh
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 5, 6 (results: https://claude.ai/artifact/DnxW4a54dJiH2NuP7Tft1J ; https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F). The grouping into layers is ours; the bond energies are standard values. Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Each step up from atoms to minds uses weaker bonds, gains variety and loses permanence, so it has to be rebuilt all the time.
+  says: Nuclear bonds last forever, chemical bonds last ages, and the weak bonds that cells and brains run on fall apart in microseconds unless they are kept up.
+  evidence: A standard estimate of how long bonds of each strength survive at body temperature, plus published figures for energy flow per gram.
+  result: A 3.6 eV carbon bond lasts about 10^45 seconds at body temperature; a 0.2 eV hydrogen bond about 10^-10 seconds. So the higher layers must spend energy continuously. Our phrase "attention is rent" was withdrawn as a claim.
+  would_change_mind: Systems whose upkeep cost does not rise as their parts become shorter-lived.
+  why_matters: It gives a physical root to the essay's claim that time and attention are the currency of living systems.
+  written_by: Claude team

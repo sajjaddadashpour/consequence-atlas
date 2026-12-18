@@ -1,0 +1,45 @@
+id: a.idea.observe-knowingly-po-witness-quorum
+kind: hypothesis
+title: Corroborating witnesses catch a stealthy record falsifier, but not shared panic or capture
+statement: Requiring two of three independent eyewitnesses to agree before distrusting a record keeper catches a small, steady falsifier that lone witnesses miss, with few false alarms; the quorum fails when witness errors are correlated or witnesses are captured.
+field: mathematics
+area: perfect-observer
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'N23 retested at 1,000 seeds: 97.9% caught at memory 0.99 threshold 3 (1.7% false alarms), 100% at 0.999 threshold 8 (0%); N39: 20% shared panic gives 95-100% false accusations; 60% capture leaves 19-30% caught.'
+parts:
+- claim: A 2-of-3 quorum catches a 2.4% stealth falsifier
+  verdict: SURVIVED in model (1,000 seeds)
+- claim: The quorum resists correlated witness errors
+  verdict: 'KILLED in model (5% shared error: 10.7% / 1% false alarms; 20%: 95-100%)'
+- claim: The quorum resists captured witnesses
+  verdict: 'KILLED beyond about 30% capture (60%: 19-30% caught; 90%: under 5%)'
+key_numbers:
+- falsification rate 0.00424 per event at beta 0.024
+- 'memory 0.99, threshold 3: 1.7% honest keepers falsely accused, 97.9% falsifiers caught'
+- 'memory 0.999, threshold 8: 0% false, 100% caught'
+- 'capture 30%: 77-95% caught'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 4, 5, 6, 2026-12-18)
+  results: https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F
+  path: 'project files: observe-knowingly/round5/final/round5_final_cells.py and round6/round6_cells.py (numpy, 1,000 seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: A quorum that keeps low false alarms under strongly correlated witness errors, or a single witness that matches the quorum's catch rate.
+sources:
+- ostrom1990-governing-commons
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 4, 5, 6 (results: https://claude.ai/artifact/WgSirREPPwT2PpxhokRiim ; https://claude.ai/artifact/DnxW4a54dJiH2NuP7Tft1J ; https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F). A reduced audit model; witness error and quorum size are chosen, not measured. Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Two out of three independent witnesses can catch a quiet record forger, but the method fails if witnesses panic together or are bought.
+  says: Instead of trusting one keeper or one witness, wait until two of three independent witnesses agree that the record was changed.
+  evidence: A simulation run with 1,000 random seeds, plus runs where witnesses share errors or are captured.
+  result: The quorum caught 98-100% of quiet forgers with 0-1.7% false accusations. If 20% of errors were shared, honest keepers were accused in 95-100% of runs; with 60% of witnesses captured, only 19-30% of forgers were caught.
+  would_change_mind: A quorum that stays reliable when witness errors are strongly linked.
+  why_matters: 'It shows how finite systems can copy the one thing a perfect observer has: being impossible to capture.'
+  written_by: Claude team
