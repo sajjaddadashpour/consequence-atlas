@@ -105,8 +105,9 @@ export const STAGES = [
   { id: "s09.planets", name: "Planets in stable orbits", order: 18, requires: ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"] },
   { id: "s10.records", name: "Records and memory", order: 19, requires: ["s01a.arrow", "s01b.outcomes", "s04.stable-atoms"] },
   { id: "s11.life", name: "Life", order: 20, requires: ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"] },
-  { id: "s12.minds", name: "Minds", order: 21, requires: ["s11.life"] },
-  { id: "s13.carers", name: "Beings who can care", order: 22, requires: ["s12.minds"] },
+  { id: "s11a.expression", name: "Expression and signalling", order: 21, requires: ["s02.sharp-signals", "s06.chemistry", "s10.records", "s11.life"] },
+  { id: "s12.minds", name: "Minds", order: 22, requires: ["s11.life", "s11a.expression"] },
+  { id: "s13.carers", name: "Beings who can care", order: 23, requires: ["s12.minds"] },
 ];
 // END GENERATED STAGES
 

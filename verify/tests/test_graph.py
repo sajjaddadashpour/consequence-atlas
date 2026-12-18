@@ -26,10 +26,10 @@ def test_graph_matches_locked_registry():
     assert_matches_registry(graph, REPO)
     assert graph["format"] == "consequence-atlas-graph"
     assert graph["note"] == GRAPH_NOTE
-    assert graph["counts"]["stages"] == 23  # s01a.arrow (2026-12-16); + quarks, nucleons, first elements, atoms table, heavy elements (elements pass 2026-12-16); + definite outcomes, black holes (2026-12-16)
+    assert graph["counts"]["stages"] == 24  # + s11a.expression (2026-12-18)
     assert graph["counts"]["dials"] == 13  # 9 with chain windows + 4 open dials (hubble-rate added 2026-12-16)
-    assert graph["counts"]["nodes"] == 36
-    assert graph["counts"]["edges"] == 46  # + l.s11.water-carbon, l.s11.star-elements; + 12 elements-pass links; + l.s01b.outcomes, l.s07b.black-holes (2026-12-16); + l.s07g.baryon-silk, l.s09.q-encounters (atlas@locked-2026-12-16a)
+    assert graph["counts"]["nodes"] == 37
+    assert graph["counts"]["edges"] == 49  # + l.s11a.sharp-signals-expression, l.s11a.expression, l.s12.expression-minds (2026-12-18)
     assert graph["counts"]["nodes"] == graph["counts"]["stages"] + graph["counts"]["dials"]
     assert all(gap["label"] == GAP_LABEL for gap in graph["gaps"])
     assert all(gap.get("kind") == "gap" for gap in graph["gaps"])

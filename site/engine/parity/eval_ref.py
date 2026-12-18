@@ -71,8 +71,9 @@ STAGES = [
     ("s09.planets", 18, ["s03.orbits-atoms-gravity", "s07.stars", "s08.fusion-hoyle"]),
     ("s10.records", 19, ["s01a.arrow", "s01b.outcomes", "s04.stable-atoms"]),
     ("s11.life", 20, ["s06.chemistry", "s08.fusion-hoyle", "s09.planets", "s10.records"]),
-    ("s12.minds", 21, ["s11.life"]),
-    ("s13.carers", 22, ["s12.minds"]),
+    ("s11a.expression", 21, ["s02.sharp-signals", "s06.chemistry", "s10.records", "s11.life"]),
+    ("s12.minds", 22, ["s11.life", "s11a.expression"]),
+    ("s13.carers", 23, ["s12.minds"]),
 ]
 # END GENERATED STAGES
 
