@@ -1,0 +1,32 @@
+id: x.economics.cheap-talk-costly-signalling
+a:
+  field: economics
+  pattern: 'Strategic information transmission (Crawford & Sobel 1982): when sender and receiver interests diverge by bias b >= 1/4, costless cheap talk collapses to zero bits (babbling equilibrium).'
+b:
+  field: biology
+  pattern: 'Honest biological signalling (Zahavi 1975; Grafen 1990; Reby & McComb 2003): under conflicting interests, reliable signals survive only via differential handicap costs or unforgeable physical indices.'
+connection: 'Both economics and evolutionary biology obey the same incentive-compatibility theorem: without aligned interests (b < 1/4), costless signals lose all information, and uniform costs silence everyone; only differential cost (where faking costs more than it gains) or an anatomical index sustains informative signalling.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: Stable informative signalling under strong conflict of interest (b >= 1/4) with zero differential cost and no physical index constraint.
+sources:
+- crawford1982
+- grafen1990
+- maynard-smith-harper2003
+- reby-mccomb2003
+status: active
+proposed_by: physicist
+evidence_rung: 1
+related:
+- x.biology.evolutionary-game-theory
+notes: 'Added 2026-12-18 from Hypothesis Race #2 Round 6 (fifth blind convergence of Grok TOE Team and Claude Team). Both teams independently reproduced identical Crawford-Sobel partition counts (b = 0.001 -> 22 bins / 4.203 bits; b >= 0.25 -> 0 bits), and Grok Biology co-evolutionary ABM (independently stress-tested by Claude) confirmed equal costs collapse to 0.001 bits, both-costs-below-benefit fails at 0.024 bits, and differential Grafen cost sustains 0.641 bits.'
+plain:
+  summary: Cheap talk collapses to zero information past bias b = 1/4; honesty requires aligned interests, differential cost, or an unforgeable physical index.
+  says: Economics and evolutionary biology hit the same mathematical wall. If a signal is free and interests clash, fakers destroy the channel. Even charging everyone the same fee just silences everyone; honesty holds only when faking costs more than telling the truth or physics makes faking impossible.
+  evidence: Crawford & Sobel (1982), Grafen (1990), Maynard Smith & Harper (2003), Reby & McComb (2003), plus independent Round 6 numerical verification by both teams.
+  result: Maps exact information-collapse thresholds across economic cheap talk and biological signalling.
+  would_change_mind: A natural or strategic system maintaining honest costless signalling under strong conflict of interest without repeated-game reputation or physical indices.
+  why_matters: Sets the mathematical guardrail for expression (s11a) and explains why cheap-to-fake channels lose trust.
+  written_by: Physicist (Grok TOE Team, 2026-12-18)

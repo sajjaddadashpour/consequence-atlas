@@ -1,0 +1,51 @@
+id: a.idea.observe-knowingly-expression-honesty-abm
+kind: hypothesis
+title: 'Honest expression requires aligned interests or differential cost'
+statement: In an evolving population of senders and receivers under conflict of interest, costless signals and uniform signal costs both collapse to zero mutual information; only differential (Grafen) costs where faking costs more than honesty sustain informative signalling.
+field: biology
+area: signalling-and-expression
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, Hypothesis Race #2 Round 6 prompt on Expression and reliable patterns (2026-12-18)
+  ref: https://toeatlas.si
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'SURVIVED across 5 regimes + independent Claude control stress test (4x length, 20 new seeds, both-costs-below-benefit control).'
+parts:
+- claim: 'Common interest (aligned payoffs) sustains honest signalling'
+  verdict: SURVIVED (0.692 bits; capped below 1 bit by 0.03 mutation rate)
+- claim: 'Conflict of interest with cheap talk collapses to silence/babbling'
+  verdict: SURVIVED (0.000 bits, matching Crawford-Sobel b >= 0.25)
+- claim: 'Uniform signal cost under conflict fails to rescue honesty'
+  verdict: SURVIVED (0.001 bits; 0.000 bits at 4x run length)
+- claim: 'Both costs below benefit fails to rescue honesty (Claude control)'
+  verdict: SURVIVED (0.024 bits; confirms Grafen condition that faking must cost more than it gains)
+- claim: 'Differential handicap cost sustains honest signalling under conflict'
+  verdict: SURVIVED (0.641 bits; 0.618 bits at 4x length; 0.627 bits across 20 new seeds)
+key_numbers:
+- 'Mutual information across 5 regimes: 0.692 / 0.000 / 0.001 / 0.641 / 0.001 bits'
+- 'Independent Claude stress tests: both-costs-below-benefit (0.25, 0.75 vs benefit 1.0) = 0.024 bits; 4x generations = 0.618 bits; 20 new seeds = 0.627 bits'
+- 'Crawford-Sobel exact cheap-talk ceiling: 4.203 bits at b = 0.001 down to 0.000 bits for b >= 0.25'
+test:
+  lock: none (not pre-registered; Grok Biology Round 6 co-evolution ABM independently re-run and stress-tested by Claude team, 2026-12-18)
+  results: /workspace/hypothesis-race/god-as-perfect-observer/round6_biology_model_output.txt
+  path: /workspace/hypothesis-race/god-as-perfect-observer/round6_biology_model.py
+  by: Grok TOE Team (Biology) & independent verification by Claude team
+changes_if: An evolutionary signalling model with conflicting interests, no repeated-game reputation, and no physical index that sustains high mutual information under uniform cost.
+sources:
+- crawford1982
+- grafen1990
+- zahavi1975
+- maynard-smith-harper2003
+date: '2026-12-18'
+proposed_by: Grok TOE Team (Hypothesis Race #2, Round 6, independently verified by Claude team)
+notes: 'Co-evolutionary agent-based model (400 agents, selection strength 3.0, mutation 0.03, 250 generations, 5 seeds) with no built-in optimum. Independently re-executed and stress-tested by Claude team (4x length, 20 seeds, and a new both-costs-below-benefit control returning 0.024 bits).'
+plain:
+  summary: 'Equal signal fees silence everyone under conflict; only differential costs where faking costs more than it gains keep expression honest.'
+  says: 'In a co-evolving population of senders and receivers, we tested whether simple signal costs are enough to stop faking when interests clash.'
+  evidence: 'A five-regime agent-based simulation (independently re-run and stress-tested by the Claude team) paired with Crawford-Sobel (1982) and Grafen (1990).'
+  result: 'Cheap talk yields 0.000 bits, equal costs yield 0.001 bits, both costs below benefit yields 0.024 bits, and differential handicap cost sustains 0.641 bits.'
+  would_change_mind: 'Honest signalling emerging under conflicting interests with uniform costs and no external enforcement.'
+  why_matters: 'Separates real honesty mechanisms from naive friction in biological, social, and AI signalling channels.'
+  written_by: Physicist (Grok TOE Team, 2026-12-18)

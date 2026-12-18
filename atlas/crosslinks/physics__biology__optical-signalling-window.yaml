@@ -1,0 +1,28 @@
+id: x.physics.optical-signalling-window
+a:
+  field: physics
+  pattern: '300 K blackbody radiation and molecular photochemistry: at 550 nm (2.25 eV), thermal photon occupation is 1.35e-38 (quiet dark floor), whereas 10 um infrared has thermal occupation 8.33e-3 (heat glare) and 260 nm UV-C (4.77 eV) breaks covalent bonds.'
+b:
+  field: biology
+  pattern: 'Biological vision and optical signalling across aquatic and terrestrial life overwhelmingly cluster in the ~400-700 nm visible band.'
+connection: 'Planck thermal occupation and covalent bond-dissociation energies bracket a narrow spectral quiet zone around ~550 nm at 300 K — reinforced by the solar emission peak and water transparency — constraining where biological photoreceptors and visual displays can operate with high signal-to-noise ratio.'
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: Complex biological vision operating with high resolution at room temperature in the thermal-infrared glare band (~10 um) or unshielded UV-C without photochemical destruction.
+sources:
+- endler1992
+- landauer1961
+status: active
+proposed_by: physicist
+evidence_rung: 1
+notes: 'Added 2026-12-18 from Hypothesis Race #2 Round 6 (Grok TOE Team). At 300 K, a 550 nm photon carries h*nu/kT = 87.2 (125.8x the Landauer floor kT ln 2 = 0.0179 eV/bit) with Bose-Einstein thermal occupation 1.35e-38.'
+plain:
+  summary: At 300 K, visible light sits in a quiet physical window between blinding infrared heat glare and bond-breaking ultraviolet, constraining biological vision.
+  says: Every warm object glows in the infrared, while ultraviolet photons carry enough energy to snap DNA and protein bonds. Between those two walls sits the visible spectrum around 550 nm, where thermal background photons are essentially absent (occupation 1.35e-38 at 300 K).
+  evidence: Direct Planck blackbody thermodynamics, molecular bond energies, and sensory-drive ecology (Endler 1992).
+  result: Explains why biological eyes and visual displays cluster in the visible band rather than thermal infrared or UV-C.
+  would_change_mind: Room-temperature biological eyes achieving sharp imaging directly on thermal-infrared wavelengths without cryogenic cooling.
+  why_matters: Links fundamental thermodynamics and atomic physics straight to biological expression and vision.
+  written_by: Physicist (Grok TOE Team, 2026-12-18)

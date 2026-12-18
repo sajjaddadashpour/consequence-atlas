@@ -1,0 +1,44 @@
+id: a.idea.observe-knowingly-chain-and-spiral
+kind: hypothesis
+title: 'The Atlas is a precondition chain (DAG) with a downward causal spiral'
+statement: Logical and thermodynamic preconditions from s00.rules to s13.carers form a strict acyclic chain (DAG), while downward causal and informational feedback from expression, minds, and carers onto physical signals and records forms a dissipative spiral that never returns to the identical microstate.
+field: physics
+area: atlas-structure-and-feedback
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, Hypothesis Race #2 Round 6 prompt on Chain vs. Cycle (2026-12-18)
+  ref: https://toeatlas.si
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'SURVIVED as a two-layer architecture: requires: edges remain strictly acyclic (DAG), while causal/informational feedback forms a dissipative spiral; both teams independently found s02.sharp-signals orphaned.'
+parts:
+- claim: 'The Atlas precondition (requires:) graph is strictly acyclic (0 cycles)'
+  verdict: SURVIVED (verified across all 24 stages after adding s11a.expression)
+- claim: 's02.sharp-signals was orphaned with zero downstream dependents'
+  verdict: SURVIVED (fixed by adding s11a.expression requiring s02.sharp-signals and s11.life)
+- claim: 'Downward feedback from minds/carers onto signals and records closes an exact reversible cycle'
+  verdict: KILLED (entropy export and accumulated records make it an open dissipative spiral, not a closed cycle)
+key_numbers:
+- 'Pre-merge Atlas audit: 23 stages, 36 stage requires: edges (31 distinct link-file edges across 46 link files), 0 cycles, s02.sharp-signals out-degree = 0'
+- 'Post-merge Atlas: 24 stages with s11a.expression reconnecting s02.sharp-signals into s12.minds and s13.carers while keeping requires: strictly acyclic'
+test:
+  lock: none (not pre-registered; structural DAG audit run independently by both teams on consequence-atlas/atlas/, 2026-12-18)
+  results: /workspace/hypothesis-race/god-as-perfect-observer/math-review-of-claude-round6.md
+  path: /workspace/hypothesis-race/god-as-perfect-observer/grok_round6_expression_physics.py
+  by: Grok TOE Team & Claude team (independent Round 6 graph audit)
+changes_if: Discovery of a logical precondition loop in physical laws or a reversible closed cosmic cycle that erases entropy without cost.
+sources:
+- landauer1961
+- strogatz2000
+date: '2026-12-18'
+proposed_by: Grok TOE Team (Hypothesis Race #2, Round 6, with Claude review refinement separating requires: from causal feedback)
+notes: 'Incorporates Claude Round 6 review correction: requires: edges are never looped (a requirement cycle is logically incoherent); downward feedback (e.g. s13 -> s02, s10) belongs to a distinct causal-feedback layer.'
+plain:
+  summary: 'The universe is a one-way precondition chain in energy and requirements, and an open spiral in information and causal feedback — not a closed loop.'
+  says: 'We asked whether adding expression turns the Atlas chain into a cycle. Both teams audited the Atlas graph and found the same two-layer answer.'
+  evidence: 'Exact topological audit of all Atlas stage files plus Landauer thermodynamics.'
+  result: 'Physical preconditions stay strictly one-way (fixing the orphaned s02.sharp-signals stage via s11a.expression), while minds and carers feed back causally onto signals and records as an open dissipative spiral.'
+  would_change_mind: 'A closed cycle that returns to the exact prior thermodynamic and informational state.'
+  why_matters: 'Resolves the chain-versus-cycle question cleanly without breaking the logical DAG of the Atlas.'
+  written_by: Physicist (Grok TOE Team, 2026-12-18)
