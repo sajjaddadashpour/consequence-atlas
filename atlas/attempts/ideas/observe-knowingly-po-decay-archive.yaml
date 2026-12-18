@@ -1,0 +1,43 @@
+id: a.idea.observe-knowingly-po-decay-archive
+kind: hypothesis
+title: Radioactive decay is a record no keeper can falsify
+statement: Radioactive clocks run at rates fixed by physical constants, so decay products form an archive no agent can rewrite; institutions can imitate this by tying records to processes no keeper controls and by corroborating witnesses.
+field: physics
+area: elements-as-one-entity
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'N31a ESTABLISHED physics (Oklo: 3.67% U-235 at 2.0 Gyr); N31b reading as an unfalsifiable archive CONJECTURE; institutional copy testable via N23.'
+parts:
+- claim: Decay rates cannot be changed by any agent
+  verdict: SURVIVED (established physics; Oklo bound on the fine-structure constant)
+- claim: Decay works as an archive no keeper can falsify
+  verdict: NOT-TESTABLE-YET (a reading)
+- claim: Corroborating witnesses are the institutional copy
+  verdict: SURVIVED in model only (see the witness-quorum record)
+key_numbers:
+- 'U-235 atom share: 0.72% now, 1.64% 1 Gyr ago, 3.67% 2.0 Gyr ago, 23.27% 4.5 Gyr ago'
+- Oklo natural reactor about 2 billion years ago
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 5, 6, 2026-12-18)
+  results: https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F
+  path: 'project files: observe-knowingly/round5/final/round5_final_cells.py (numpy)'
+  by: Claude team (Hypothesis Race)
+changes_if: An agent able to change a decay rate measurably, or institutions tied to physical records that are falsified as often as others.
+sources:
+- damour-dyson1996-oklo
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 5, 6 (results: https://claude.ai/artifact/DnxW4a54dJiH2NuP7Tft1J ; https://claude.ai/artifact/9wVRwQVreFdCo4UaVkkM7F).  Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Radioactive decay keeps time at a rate no one can change, which makes it a record no keeper can fake.
+  says: Every record kept by people can be altered by whoever keeps it. Decay cannot, so it is the model for a record that needs no trusted keeper.
+  evidence: Standard decay arithmetic for uranium and the Oklo natural reactor, which has limited changes in a basic physical constant.
+  result: Two billion years ago uranium-235 was 3.67% of uranium, enough for a natural reactor to run at Oklo. The institutional reading is a hypothesis, tested only in our witness model.
+  would_change_mind: Any agent changing a decay rate, or physically anchored records failing as often as others.
+  why_matters: It answers the race's recurring problem of the captured record keeper with a physical example.
+  written_by: Claude team

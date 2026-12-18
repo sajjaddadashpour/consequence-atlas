@@ -1,0 +1,46 @@
+id: a.idea.observe-knowingly-po-record-reach
+kind: hypothesis
+title: Cooperation needs records that reach far enough, not a perfect observer
+statement: Cooperation by reputation holds once the share q of acts that enter a usable record exceeds about c/b (cost over benefit). Belief in a perfect observer can carry cooperation below that threshold, but only where groups compete.
+field: biology
+area: perfect-observer
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'N2 SUPPORTED in model: minimum record reach falls as b/c rises; S1: belief fills the reach gap below c/b only with group competition; P4 a perfect observer is not necessary.'
+parts:
+- claim: Record reach must exceed about c/b
+  verdict: SURVIVED in model
+- claim: Belief fills the gap below c/b by itself
+  verdict: KILLED in model (believers die out with no group conflict)
+- claim: Belief fills the gap where groups compete
+  verdict: SURVIVED in model (believers take over even at conflict rate 0.05)
+key_numbers:
+- 'minimum reach q by b/c 1.5, 2, 3, 5, 10: stern judging 0.76, 0.58, 0.42, 0.28, 0.16; simple standing 0.74, 0.56, 0.38, 0.24, 0.12'
+- 'S1: 100 groups of 20, b 5, c 1; at q 0.1 believer share 0.0 with no group conflict, 1.0 at conflict rate 0.05 or 0.2; at q 0.5 believers win at every rate'
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 1, 3, 2026-12-18)
+  results: https://claude.ai/artifact/7vLtQbtYBsJf167Fkpn1TC
+  path: 'project files: observe-knowingly/round5/perfect_observer_race.py and round3/round3_cells.py (numpy, fixed seeds)'
+  by: Claude team (Hypothesis Race)
+changes_if: Stable cooperation by reputation far below q = c/b without belief or group competition, or believing groups spreading below c/b with no between-group competition.
+sources:
+- nowak-sigmund2005-indirect-reciprocity
+- norenzayan2016-prosocial-religions
+- purzycki2016
+- beheim2021-missing-data-gods
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 1, 3 (results: https://claude.ai/artifact/8eYNPzFsegdhknWstdFufE ; https://claude.ai/artifact/7vLtQbtYBsJf167Fkpn1TC). Whether moralizing gods came before or after large societies is CONTESTED in history; the retracted Whitehouse 2019 paper is not used. Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: What cooperation needs is records that reach enough people, about cost over benefit; belief in a watcher helps below that only when groups compete.
+  says: A perfect observer is one way to make good deeds pay. Records that reach a large enough share of people do the same job.
+  evidence: Simulations of reputation with partial records, and a model of 100 competing groups in which believers act as if everything is seen.
+  result: The needed reach falls from about 0.76 to 0.16 as the benefit of help rises. Belief in a perfect watcher only survives below that line when groups compete and richer groups replace poorer ones.
+  would_change_mind: Cooperation far below the reach line with no belief and no group competition.
+  why_matters: It says what the idea of a perfect observer does that real records cannot.
+  written_by: Claude team

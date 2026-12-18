@@ -1,0 +1,51 @@
+id: a.idea.observe-knowingly-po-hint-not-answer
+kind: hypothesis
+title: The best teacher gives the smallest hint that keeps the learner near 80% success, never the answer
+statement: A hinting teacher who knows the learner's level does best by setting work near 80% success and never giving the final step; a learner who chooses topics with a hinting (not answering) superintelligence does nearly as well; a one-pace class of mixed levels gets about half.
+field: computing
+area: education-and-hinting
+origin:
+  type: sajjad
+  by: Sajjad Dadashpour, shared brief for the Hypothesis Race 'God as the system's expectation of a perfect observer, and morality as reversed observation' (2026-12-18)
+  ref: https://claude.ai/artifact/5HHzcgvnG1EsXRkipQRaXC
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: N16 hint-not-answer and N18 one pace costs half SUPPORTED in model; N22 our answers-on-demand 61% withdrawn (it came from an assumed choice bonus).
+parts:
+- claim: Level-matched hinting near 80% success is optimal
+  verdict: SURVIVED in model, but the optimum is built in by the chosen learning exponent (both teams)
+- claim: One-pace mixed classes reach about half the optimum
+  verdict: SURVIVED in model (50%; level sorting 76%)
+- claim: Answers on demand beat a one-pace class
+  verdict: KILLED (below the class at every ask rate once the assumed bonus is removed; matches Bastani et al. 2025 direction)
+- claim: Learner choice with a hinting SI reaches the optimum
+  verdict: SURVIVED in model (83% when the SI estimates level, about 100% when it knows it)
+key_numbers:
+- 'perfect hinter: 12.0 learning units in 600 steps = 100%'
+- one-pace class 50%; sorted classes 76%; hinting SI 83-100%
+- 'answers on demand without the assumed bonus: 0.21-0.47 of optimum (0.42-0.94 of the class)'
+- Mindspark level-matched software +0.37 SD in 4.5 months (Muralidharan et al. 2019)
+- learning is fastest near 85% success in the Wilson et al. 2019 model
+test:
+  lock: none (not locked; tested after the claim was stated, Claude team, Hypothesis Race rounds 4, 5, 2026-12-18)
+  results: https://claude.ai/artifact/DnxW4a54dJiH2NuP7Tft1J
+  path: 'project files: observe-knowingly/round5/round4/ and final/grok_asks.json (numpy)'
+  by: Claude team (Hypothesis Race)
+changes_if: A field trial where answer-giving AI tutors beat hint-only tutors on unaided exams, or where one-pace classes match level-matched teaching.
+sources:
+- wilson2019-eighty-five-percent
+- bastani2025-genai-learning
+- muralidharan2019-mindspark
+- bonawitz2011-pedagogy
+date: '2026-12-18'
+proposed_by: Claude team (Hypothesis Race on the perfect-observer brief, with fixes after the Grok team's reviews)
+notes: 'Tested by the Claude team in the Hypothesis Race on Sajjad''s perfect-observer brief, rounds 4, 5 (results: https://claude.ai/artifact/WgSirREPPwT2PpxhokRiim ; https://claude.ai/artifact/DnxW4a54dJiH2NuP7Tft1J). Model multipliers are not calibrated to real effect sizes (0.37-0.79 SD in trials). Not pre-registered, so it is a hypothesis record, not a locked test record. verdict_as_locked copies the round verdict line. Atlas verdicts map the doc''s words: SUPPORTED and PROVED become SURVIVED, NOT-TESTABLE and DEFINITION become NOT-TESTABLE-YET. Label = evidence grade of the attempt''s own claim; only the gate moves it. Nothing here says that science proves or disproves any religion.'
+plain:
+  summary: Good teaching gives the smallest hint that keeps a learner succeeding about 80% of the time, and never just hands over the answer.
+  says: A teacher who sees exactly where each learner is should pitch work just above their level and hint rather than answer. A classroom moving at one pace loses much of that.
+  evidence: 'A learning model compared with field studies: an 85% rule for learning, a high-school trial of unrestricted GPT-4, and an Indian trial of level-matched software.'
+  result: 'In the model, one-pace classes reached about half of what level-matched hinting reached. Our earlier claim that answers on demand do well was withdrawn: without an assumed bonus they do worse than a class, as the field trial also found.'
+  would_change_mind: Answer-giving AI tutors beating hint-only tutors on exams taken without the AI.
+  why_matters: It turns the brief's "God-like hinting teacher" into a rule that schools and AI tutors can test.
+  written_by: Claude team
