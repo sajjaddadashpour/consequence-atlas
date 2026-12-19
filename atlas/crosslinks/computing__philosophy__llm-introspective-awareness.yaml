@@ -1,0 +1,49 @@
+id: x.computing.llm-introspective-awareness
+a:
+  field: computing
+  pattern: 'Concept injection: adding a concept''s activation vector to Claude''s internal stream; Claude
+    Opus 4 and 4.1 noticed and named an injected concept about 20% of the time at the best layer and strength,
+    with no false positives over 100 control trials for production models.'
+b:
+  field: philosophy
+  pattern: 'Introspection and access: whether a system''s reports about its own states are caused by those
+    states, a functional notion separate from phenomenal experience.'
+  refs:
+  - l.s12.minds
+connection: Lindsey (Anthropic, transformer-circuits.pub, 2025-10-29; revised 2026-01-01). Models also
+  told injected 'thoughts' apart from text they were reading, disowned prefilled words unless the matching
+  concept had been injected beforehand, and represented a word more strongly when told to think about
+  it. The author calls the ability highly unreliable and context-dependent, says failures remain the norm,
+  and that the results do not speak directly to phenomenal consciousness. Follow-ups on the Alignment
+  blog train models to report their own learned behaviors (introspection adapters, 2026) and to answer
+  questions about their own activations (activation oracles, 2025).
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The detections are explained by a non-introspective route (for example the injected vector
+  leaking straight into word choice), or they fail on independent replication.
+sources:
+- lindsey2025-introspection
+related:
+- x.computing.llm-global-workspace
+- x.cross.awareness-measure-question
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Anthropic planted ideas inside Claude's processing and found it could sometimes notice and
+    name them, about one time in five.
+  says: Researchers slipped a concept straight into Claude's internal activity and asked whether it noticed
+    anything. The best models named the planted concept about a fifth of the time and almost never claimed
+    one when none was there.
+  evidence: Controlled injection experiments on several Claude models. The author stresses the ability
+    is unreliable and says nothing about felt experience.
+  result: Some causally grounded self-report, weak and patchy.
+  would_change_mind: A simpler explanation that needs no self-monitoring, or failed replications.
+  why_matters: The minds and carers stages lean on a self that can watch itself; this is a measurable,
+    partial case of that in a machine.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

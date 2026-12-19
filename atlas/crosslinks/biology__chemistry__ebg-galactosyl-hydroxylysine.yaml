@@ -1,0 +1,46 @@
+id: x.biology.ebg-galactosyl-hydroxylysine
+a:
+  field: biology
+  pattern: 'E. coli''s second beta-galactosidase, Ebg, studied for decades as a model of enzyme evolution,
+    has no known natural substrate; proposed: galactosyl-hydroxylysine (Gal-Hyl) from animal collagen,
+    freed by YgjK, imported by YgjI and cleaved by Ebg.'
+b:
+  field: chemistry
+  pattern: 'Test reaction: 10 mM Gal-Hyl with 0.67 uM purified enzyme at 37 C; about 20-33% converted
+    within 5 min and 25-40% by 18 h to products co-migrating with galactose and hydroxylysine; EbgA alone
+    and no-enzyme controls showed no clear product, and the E512Q mutant only a trace.'
+connection: Claude Conjectures entry 32, tested by Anthropic in December 2026. The run was unreplicated,
+  had no time-zero sample and identified products only by co-migration and staining. The page says cleavage
+  at high concentration does not show Gal-Hyl is the natural substrate, and that hydroxylysine-degradation
+  routes were rarer in Ebg-clade genomes (0.9%) than in controls (5.9%). The page labels it experimentally
+  supported.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: A replicated kinetic study shows Ebg handles Gal-Hyl no better than other sugars, or bacteria
+  with Ebg cannot grow on it.
+sources:
+- claude-conjecture-32
+related:
+- x.biology.claude-conjectures-catalog
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude proposed what a famous bacterial enzyme actually breaks down in nature after decades
+    of study; a first lab test fits but is thin.
+  says: Scientists have studied a backup sugar-cutting enzyme in gut bacteria for decades without knowing
+    its real job. Claude suggested it breaks down a sugar that animals attach to collagen. A single test-tube
+    run at Anthropic showed the enzyme cutting it quickly.
+  evidence: Gene neighbourhood and predicted structures, then one unrepeated lab run with simple product
+    checks.
+  result: Fits the idea; far from showing it is the natural job.
+  would_change_mind: A repeated, careful study showing the enzyme is no better at this sugar than at others,
+    or bacteria unable to live on it.
+  why_matters: A small case of how chemistry and evolution fit enzymes to their food, part of the life
+    stage of the chain.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

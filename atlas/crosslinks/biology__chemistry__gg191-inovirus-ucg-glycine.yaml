@@ -1,0 +1,43 @@
+id: x.biology.gg191-inovirus-ucg-glycine
+a:
+  field: biology
+  pattern: Some inovirus-like phages may use their own tRNA (anticodon CGA) to read the serine codon UCG
+    as glycine, even in standard-code hosts.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: Virus-supplied tRNA overriding the host's reading of one codon.
+connection: All 63 UCG codons in 20 phages' coat genes align with glycine in homologs, versus 0 of 135
+  other serine codons; in 441 relatives lacking the tRNA, UCG aligned with serine 229 times and glycine
+  twice. The hosts are unknown and decoding has not been measured.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The hosts are found to read UCG as glycine themselves.
+sources:
+- claude-conjecture-191
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg265-agg-start-trna
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 191 (inovirus-like phages may read UCG as glycine). Guessed future link
+  (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving product
+  rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must
+  be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Viruses may carry a reader that makes one codon mean something else inside their host.
+  says: These phages may bring their own reading molecule, so one codon means glycine for the virus but
+    serine for the host it infects.
+  evidence: Alignments across many phages; decoding not measured.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Finding the hosts already read it that way.
+  why_matters: One codon would mean different things to a virus and its host in the same cell.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

@@ -1,0 +1,43 @@
+id: x.biology.gg81-uag-small-gene-synthetase
+a:
+  field: biology
+  pattern: In Breoghania corrubedonensis and other bacteria, a divergent aspartyl-tRNA synthetase and
+    a UAG-matching tRNA may insert an amino acid at the 11-20 in-frame UAG stops of a small gene.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Charging chemistry: a dedicated synthetase-tRNA pair could load an amino acid onto a stop-reading
+    tRNA (the tRNA has the CUA anticodon at 67 of 70 cassette loci).'
+connection: UAG fills 642 of 644 codons at 14 positions across 46 gene copies; small-gene pN/pS is 0.43
+  versus 0.78-1.01 for untranslated DNA. Sequence alone does not show the tRNA decodes UAG.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The small gene shows no protein product, or the tRNA is not charged.
+sources:
+- claude-conjecture-81
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 81 (a divergent aspartyl-tRNA synthetase may read UAG-rich genes). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Bacteria may have a private enzyme-and-tRNA pair to read a stop signal as an amino acid.
+  says: A small bacterial gene is packed with stop signals, and sits next to a special loading enzyme
+    and a stop-reading tRNA. Together they may let the cell read those stops, possibly as a new amino
+    acid.
+  evidence: Gene neighbourhoods and evolution patterns only.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: No protein from the small gene, or an uncharged tRNA.
+  why_matters: It could mean the code is larger than currently recognised.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

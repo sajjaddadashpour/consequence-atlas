@@ -1,0 +1,41 @@
+id: x.biology.gg181-ciliate-new-organelle
+a:
+  field: biology
+  pattern: An uncultured Black Sea ciliate (Phyllopharyngea) may have turned an aerobic verrucomicrobial
+    bacterium (Opitutales) into an organelle, importing host proteins with a shared N-terminal tag.
+  refs:
+  - l.s12.minds
+b:
+  field: chemistry
+  pattern: 'Protein import replacing lost genes: the bacterium lacks DNA ligase and 8 of 20 tRNA synthetases,
+    and tagged ciliate copies were found for 7 of the 8 missing ones and none of the 12 kept.'
+connection: The bacterium was detected in 56 of 95 tag-positive runs versus 32 of 1,052 tag-negative runs.
+  Co-occurrence does not show it lives inside the ciliate, and the tag could target mitochondria.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Imaging shows the bacterium is not inside the ciliate.
+sources:
+- claude-conjecture-181
+related:
+- x.biology.gg161-x11-eukaryote-stem
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 181 (a ciliate may have turned an aerobic bacterium into an organelle).
+  Guessed future link (basis: guess): a merger caught in progress would show how complex cells form, between
+  the life and minds stages. Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude
+  lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add leads where a future link
+  can be guessed, since progress elsewhere can make a card viable). UNTESTED: nothing on this card has
+  been checked by experiment.'
+plain:
+  summary: A sea protist may be turning a bacterium into a new organelle, the way mitochondria began.
+  says: 'Mitochondria began as bacteria swallowed by another cell. This ciliate may be doing something
+    similar now: the bacterium has lost key genes, and the ciliate makes the missing proteins with a tag
+    that could ship them in.'
+  evidence: Gene content and co-occurrence in sea samples; no microscope images yet.
+  result: 'Untested: no experiment has checked it yet.'
+  would_change_mind: Images showing the bacterium lives outside the ciliate.
+  why_matters: Mergers like this built complex cells, a step between the life and minds stages.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

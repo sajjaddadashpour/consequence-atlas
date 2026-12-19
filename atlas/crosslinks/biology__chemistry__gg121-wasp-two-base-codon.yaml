@@ -1,0 +1,44 @@
+id: x.biology.gg121-wasp-two-base-codon
+a:
+  field: biology
+  pattern: In some agathidine parasitoid wasps, mitochondria may read CU as a two-base codon for threonine,
+    so one-base deletions do not shift the frame.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Two-base reading: 161 of 181 deletions (89%) lie within two codons of an in-frame CU versus
+    21% of random controls.'
+connection: At conserved positions all 23 deletions where CU follows U match threonine; an exact search
+  found no added base in 7,927 RNA reads spanning 16 deletions, arguing against editing. Threonine is
+  inferred from other insects; the leucine tRNA gene was missing in deletion-bearing specimens.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Protein data show a frameshift or a different amino acid at these sites.
+sources:
+- claude-conjecture-121
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg30-protist-four-base-proline
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 121 (parasitoid wasp mitochondria may read CU as a two-base codon). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Some wasps may read two letters as one amino acid in their mitochondria.
+  says: In these wasps, small deletions that should scramble genes cluster next to a two-letter word that
+    may itself be read as threonine.
+  evidence: DNA and RNA patterns from ten specimens; no wasp protein sequenced.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Protein sequencing showing the frame is broken.
+  why_matters: Two- and three-letter codons would coexist in animal cells.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

@@ -1,0 +1,45 @@
+id: x.biology.gg89-woodlouse-ugu-ugc
+a:
+  field: biology
+  pattern: In pygmy woodlice (Trichoniscidae, 12 species), mitochondria may read UGC as tryptophan while
+    UGU stays cysteine, a split pair not seen in other animals.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Anticodon change: their tRNA-Cys anticodon changed from GCA to ACA in all 12 species, versus
+    none of 25 other isopod lineages.'
+connection: 'UGC falls at conserved tryptophans 85 times and a conserved cysteine once (other animals:
+  28 vs 13,856); PacBio reads from three species show UGC at tryptophan positions. Without protein data,
+  dual reading cannot be ruled out.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Protein data show UGC read as cysteine.
+sources:
+- claude-conjecture-89
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg66-fungal-mito-agu-agc-split
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 89 (woodlouse mitochondria may reassign UGU and UGC). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Tiny woodlice may split two twin codons between two amino acids.
+  says: 'In these woodlice, two codons that always both mean cysteine may have split: one still means
+    cysteine and the other tryptophan. The molecule that reads them changed in step.'
+  evidence: Alignments and long DNA reads; no protein data.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Protein sequences showing cysteine where UGC sits.
+  why_matters: It would be the first animal known to split such a pair, which could open more codons to
+    reassignment.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

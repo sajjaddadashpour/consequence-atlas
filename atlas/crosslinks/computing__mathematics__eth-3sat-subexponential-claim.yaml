@@ -1,0 +1,48 @@
+id: x.computing.eth-3sat-subexponential-claim
+a:
+  field: computing
+  pattern: 'The Exponential Time Hypothesis (ETH): 3-SAT on n variables needs time 2^(cn) for some c >
+    0. A widely used assumption behind many hardness results.'
+b:
+  field: mathematics
+  pattern: 'Claimed theorem: a deterministic algorithm counts the solutions of 3-SAT (#3-SAT) in time
+    2^(O(n log log n / sqrt(log n))), which is 2^(o(n)), so ETH is false; stated in Lean on Mathlib''s
+    Turing machines and checked with only Lean''s three standard axioms.'
+connection: Found by an internal research Claude model; paper and Lean formalization posted by Anthropic
+  on 2026-10-26 (Hexagon deposit 2026-10-27). The README says the result is purely asymptotic and gives
+  no practical speedup, and that no machine checks that the short MainResults.lean statement says what
+  the paper says; a human must check that. At posting, no person was known to have checked the AI-written
+  Lean development. An OpenAI claim on ETH was reported the same day.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: A human check finds that the Lean statement of ETH or of the time bound differs from the standard
+  one, or an error in the paper's argument.
+sources:
+- claude2026-eth-3sat
+related:
+- x.computing.nash-equilibrium-hardness
+- x.hist.treewidth-loops-hardness
+- x.prr.sign-line-cycle-weight
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude claims a slightly faster-than-exponential way to solve a core logic puzzle, which would
+    overturn a common assumption in computing.
+  says: Many results in computing assume that a basic logic puzzle (3-SAT) cannot be solved much faster
+    than trying an exponential number of cases. Claude found a method that is, on paper, a little faster
+    than that, so the assumption would be false. The gain only shows for astronomically large puzzles.
+  evidence: Anthropic's paper and a Lean formalization written by AI. Lean checks the steps, but a person
+    still has to confirm the formal statement means what the paper says, and none had when it was posted.
+  result: Open. A strong formal check, but not yet read by people.
+  would_change_mind: A human reader finding the formal statement is not the usual hypothesis, or an error
+    in the argument.
+  why_matters: Several atlas cards lean on computational hardness to explain why some things are hard
+    to find or compute; if this holds, hardness arguments that assume this hypothesis need rechecking.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

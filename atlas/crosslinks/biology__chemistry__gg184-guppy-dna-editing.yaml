@@ -1,0 +1,41 @@
+id: x.biology.gg184-guppy-dna-editing
+a:
+  field: biology
+  pattern: The swamp guppy (Poecilia picta) may make heritable A-to-G edits in the DNA of some SINE retrotransposons,
+    on the strand that pairs with the SINE transcript.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Strand bias: among young copies with an intact 5'' end, 178 tracts are on the template strand
+    versus 9 on the sense strand.'
+connection: 203 of 5,106 young full-length SINE copies carry a tract versus 1 of 641 truncated copies
+  (4.0% vs 0.16%); template-strand tracts were confined to one allele at 113 loci versus 5 for sense-strand
+  tracts. Transcription-linked damage or gene conversion could mimic editing.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The tracts are explained by transcription-linked DNA damage.
+sources:
+- claude-conjecture-184
+related:
+- x.biology.gg304-rna-edits-become-dna
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 184 (the swamp guppy may make heritable A-to-G edits in SINE DNA). Guessed
+  future link (basis: guess): RNA-guided edits to inherited DNA would add a writing path to the records
+  and life stages. Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted
+  2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add leads where a future link can be guessed,
+  since progress elsewhere can make a card viable). UNTESTED: nothing on this card has been checked by
+  experiment.'
+plain:
+  summary: A small fish may edit the inherited DNA of some jumping genes, guided by their own RNA.
+  says: Animals edit RNA but are not known to edit inherited DNA. In this guppy, letter changes cluster
+    on one strand of young jumping genes, as if RNA from one generation directed changes in the next.
+  evidence: Patterns across thousands of jumping-gene copies in one genome.
+  result: 'Untested: no experiment has checked it yet.'
+  would_change_mind: A damage process explaining the same pattern.
+  why_matters: Guided inherited change would add a path to how records are written in the life stage.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

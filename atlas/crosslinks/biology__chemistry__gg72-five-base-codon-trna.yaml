@@ -1,0 +1,44 @@
+id: x.biology.gg72-five-base-codon-trna
+a:
+  field: biology
+  pattern: In soil viruses (21 lineages carry the gene), a tRNA with a ten-base anticodon loop may decode
+    the five-base sequence UUACC as one amino acid, likely threonine.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: A ten-base anticodon loop could pair with five bases, keeping apparently frameshifted capsid
+    genes in frame.
+connection: 38 of 40 in-frame UUACC/UUACG copies in carrier lineages align as one residue; five-base sites
+  occur in 21 of 36 carrier lineages versus 1 of 1,570 noncarriers; raw reads keep the extra bases (174
+  reads at 10 sites). Co-occurrence does not exclude programmed frameshifting.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Viral proteins show frameshifting at these sites, not single-residue reading.
+sources:
+- claude-conjecture-72
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg30-protist-four-base-proline
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 72 (a soil virus tRNA may decode five bases as one amino acid). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Soil viruses may read five letters as one amino acid.
+  says: Some soil viruses carry an unusual reading molecule with a wide loop. Where it is present, their
+    genes contain five-letter stretches that line up with a single amino acid in relatives.
+  evidence: Co-occurrence across many viral genomes. Nothing measured in an infected cell.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Proteins showing an ordinary frameshift.
+  why_matters: Whether a gene is intact could depend on which reading molecules are around.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

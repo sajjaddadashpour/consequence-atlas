@@ -1,0 +1,44 @@
+id: x.biology.scorpion-toxin-binders
+a:
+  field: biology
+  pattern: Scorpion neurotoxins Cn2, Ts1, AaH I, AaH II and LqhIII; an antibody (LR) that binds Cn2 has
+    been reported to neutralize it in mice.
+b:
+  field: chemistry
+  pattern: 'Computationally designed small proteins (minibinders): 17 of 211 tested designs bound a toxin
+    with KD of 1 uM or tighter at two labs (seven against Cn2, four AaH II, four AaH I, two LqhIII); the
+    best two, against Cn2, bind in the single-digit nanomolar range.'
+connection: 'Anthropic post of 2026-10-20: an internal Claude model ran the design campaign (about 10,000
+  GPU hours over 64 hours, four follow-up prompts). Adaptyv Bio and Twist Bioscience measured binding
+  by surface plasmon resonance. Among 60 single-toxin designs, 11 bound (18%); no multi-toxin design bound
+  more than one toxin. Competition tests suggest the Cn2 binders sit at or near the antibody LR site.
+  Binding was tested only against recombinant toxins; neutralization in cells or animals was not tested,
+  so no antivenom is claimed. Designs are public on Hugging Face.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Binders fail against venom-purified toxin, or fail to neutralize in cell or animal tests.
+sources:
+- anthropic2026-scorpion
+related:
+- x.biology.prokaryotic-vault-structure
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude designed small proteins that grip several scorpion toxins tightly in lab tests; whether
+    they stop the toxins is untested.
+  says: Claude designed 211 small proteins meant to stick to five scorpion toxins. Two outside labs found
+    17 that stick well, the best two very tightly. They seem to grab the same spot as an antibody that
+    protects mice.
+  evidence: An Anthropic post and technical report, with binding measured at two companies' labs. Only
+    lab-made toxins were used, and no cell or animal tests were done.
+  result: Binders found; protection against real venom not tested.
+  would_change_mind: The binders failing against real venom toxins, or not protecting cells or animals.
+  why_matters: It shows protein chemistry designed from rules alone working in a real lab, a small sign
+    that the chemistry stage of the chain can now be explored by design.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

@@ -1,0 +1,44 @@
+id: x.biology.coral-restriction-enzymes
+a:
+  field: biology
+  pattern: Some stony corals carry homologs of the bacterial restriction enzyme Eco29kI (in at least 40
+    of 83 coral species vs 4 of 48 named sea anemones), apparently inherited vertically; restriction-modification
+    systems are very rare in eukaryotes.
+b:
+  field: chemistry
+  pattern: 'DNA cutting: 60 of 70 scorable homologs keep all six predicted catalytic residues but almost
+    all lack the three target-recognition residues; no bacterial-type cytosine-5 methyltransferase was
+    found in 36 carrier species.'
+connection: 'Claude Conjectures entry 33, tested by Anthropic in December 2026: twelve coral homologs
+  were made cell-free and tested on phage lambda and phiX174 DNA; three wild-type preparations cut DNA
+  under every condition while active-site mutants mostly did not (Echinopora horrida and Astreopora myriophthalma
+  degraded both DNAs fully). The proteins were unpurified, so contamination by another nuclease is not
+  ruled out, and the Astreopora mutant still nicked DNA. The page labels it experimentally supported.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Purified coral proteins show no nuclease activity, or the activity tracks a contaminant.
+sources:
+- claude-conjecture-33
+related:
+- x.biology.claude-conjectures-catalog
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Corals may carry working copies of a DNA-cutting enzyme otherwise found in bacteria; a first
+    lab test fits but used unpurified protein.
+  says: Bacteria defend themselves with enzymes that cut foreign DNA. Claude found copies of one such
+    enzyme in many stony corals. Three of twelve coral versions cut DNA in Anthropic's test tubes, while
+    broken versions mostly did not.
+  evidence: Genome searches, RNA data showing some copies are switched on, and one round of lab tests
+    with unpurified proteins.
+  result: Early, partly clean support.
+  would_change_mind: Purified coral proteins not cutting DNA.
+  why_matters: It would show complex animals reusing a bacterial chemical tool, a case of how life's toolkits
+    move between branches.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

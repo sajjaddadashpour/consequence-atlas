@@ -1,0 +1,43 @@
+id: x.biology.gg74-dinoflagellate-stop-stepback
+a:
+  field: biology
+  pattern: In Symbiodiniaceae algae (e.g. Breviolum), ribosomes may translate some LINE polymerase genes
+    by adding an amino acid at each internal stop and stepping back one base.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: A ribosome behaviour that turns stop codons into sense-plus-shift; adding a placeholder per
+    stop raised the summed alignment score from 8,142 to 11,964.
+connection: In one Breviolum gene 105 back-steps recover all predicted domains; in one LINE family 66%
+  of substitutions fall at third positions in the back-step frame versus 37% in the standard frame. Translation
+  through stops has not been shown (ribosome profiling was inconclusive).
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Ribosome profiling or proteomics shows no translation through these stops.
+sources:
+- claude-conjecture-74
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 74 (Symbiodiniaceae ribosomes may step back at stop codons). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Coral-partner algae may read through stop signals by stepping back a letter.
+  says: The algae that live inside corals carry jumping genes full of stop signals. Their ribosomes may
+    add an amino acid at each stop and step back one letter, so the genes still work.
+  evidence: Sequence patterns; a direct test was inconclusive.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Clear evidence that these genes are never translated past the stops.
+  why_matters: Genes called broken may be read by rules the standard code does not include.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

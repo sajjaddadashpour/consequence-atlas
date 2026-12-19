@@ -1,0 +1,45 @@
+id: x.biology.gg4-gaa-23rd-amino-acid
+a:
+  field: biology
+  pattern: Some soil Solirubrobacterales bacteria may read the glutamate codon GAA as a 23rd amino acid,
+    likely homocysteate, while GAG still means glutamate.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Codon meaning is set by which tRNA and enzymes charge it: genomes with the two candidate enzymes
+    lacked the usual GAA tRNA in 97% of cases, versus 15% of relatives.'
+connection: In an unblinded search the heavier residue sat at 26 of 26 counted GAA sites but 1 of 78 GAG
+  sites (wider count 45 of 49 vs 1 of 264); sulfur isotope data suggest about one added sulfur per GAA
+  site. Blind tests on peat and farm soil fell short, and mass alone cannot identify homocysteate.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Blind proteomic searches find the heavier residue no more often at GAA than at GAG.
+sources:
+- claude-conjecture-4
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 4 (soil bacteria may read GAA as a 23rd amino acid). Guessed future link
+  (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving product
+  rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must
+  be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Some soil bacteria may give one of glutamate's two codons a new, 23rd amino acid.
+  says: Two codons normally mean the same amino acid, glutamate. In some soil bacteria, one of them may
+    instead add a different, sulfur-containing amino acid, which would grow the code without losing anything.
+  evidence: Protein mass data from one unblinded search, gene patterns and sulfur isotopes. Blind tests
+    did not reach the same strength.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Blind searches showing the heavy residue sits no more often at one codon than the
+    other.
+  why_matters: A 23rd amino acid would show the code can still add meanings today.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

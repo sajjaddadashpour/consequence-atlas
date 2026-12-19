@@ -1,0 +1,40 @@
+id: x.biology.gg300-pirna-into-genome
+a:
+  field: biology
+  pattern: LINE-1 may have reverse-transcribed mature egg piRNAs back into primate (mouse lemur, human,
+    macaque) and guinea pig genomes.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Reverse transcription of small RNAs: the mouse lemur scan found 6,319 piRNA-sized LINE-1-hallmark
+    inserts versus 84 in the reversed-genome control.'
+connection: 38% of mouse lemur inserts match one of five main egg piRNA clusters; macaque and guinea pig
+  egg reads start at source sites 18 times as often as controls. The macaque site-by-site test found no
+  enrichment, and guinea pig controls matched the pull-down.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Insert counts fall to control levels in better-matched controls.
+sources:
+- claude-conjecture-300
+related:
+- x.biology.gg304-rna-edits-become-dna
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 300 (LINE-1 may copy egg piRNAs into genomes). Guessed future link (basis:
+  guess): small RNAs written back into DNA would add a back-flow path to the records stage. Conflict of
+  interest disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in
+  the Genome Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere
+  can make a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: A mother's small egg RNAs may get copied into her descendants' DNA.
+  says: Eggs carry small RNAs that guard the genome. A jumping gene may sometimes copy these small RNAs
+    back into DNA, so they become part of what later generations inherit.
+  evidence: Genome scans with controls; one species' test showed nothing.
+  result: 'Untested: no experiment has checked it yet.'
+  would_change_mind: Better controls erasing the excess.
+  why_matters: A back-flow from small RNA to DNA would add a path to how records are kept across generations.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

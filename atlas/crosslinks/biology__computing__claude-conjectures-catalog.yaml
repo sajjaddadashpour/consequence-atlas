@@ -1,0 +1,64 @@
+id: x.biology.claude-conjectures-catalog
+a:
+  field: biology
+  pattern: 'An open catalog of 270 candidate biology discoveries (Genome Gazing), each with a claim, its
+    evidence, why it matters and suggested experiments; Anthropic labels them conjectures: strong evidence,
+    not yet confirmed by experiment.'
+  refs:
+  - l.s11.life
+b:
+  field: computing
+  pattern: Found by Claude agents searching public genomics and protein-structure data; agents critiqued
+    each lead, checked novelty against the literature, tried to reproduce the analysis and graded importance,
+    and Anthropic scientists refined the strongest.
+connection: Announced 2026-12-17. Tens of thousands of candidates were found and several hundred curated.
+  Anthropic's own lab reports preliminary evidence for four (FRIDGE nucleases, the Ebg enzyme substrate,
+  coral restriction enzymes and animal inteins; each has its own card) in a bioRxiv preprint (10.64898/2026.12.17.774882,
+  not opened for this card). Grants of $120,000 plus $100,000 in Claude credits per conjecture are offered,
+  with results, including null results, due within six months.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Grant-funded tests over the coming year mostly fail, or many entries turn out to be already
+  known.
+sources:
+- anthropic2026-conjectures
+- claude-conjectures-catalog
+related:
+- x.biology.genetic-code-flexibility-leads
+- x.biology.fridge-rna-guided-nuclease
+- x.biology.ebg-galactosyl-hydroxylysine
+- x.biology.coral-restriction-enzymes
+- x.biology.animal-inteins
+- x.biology.gg312-giant-rna-genome
+- x.biology.gg277-split-circle-virus
+- x.biology.gg175-self-splicing-spliceosomal-intron
+- x.biology.gg143-asgard-circular-5s
+- x.biology.gg161-x11-eukaryote-stem
+- x.biology.gg181-ciliate-new-organelle
+- x.biology.gg269-mini-rna-polymerase
+- x.biology.gg321-mobile-telomerase
+- x.biology.gg304-rna-edits-become-dna
+- x.biology.gg184-guppy-dna-editing
+- x.biology.gg300-pirna-into-genome
+- x.physics.gg233-slow-wave-mri-phase
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Anthropic published 270 biology leads found by Claude in public data, and is paying labs to
+    test them.
+  says: Claude agents combed public DNA and protein databases for patterns nobody had noticed, then argued
+    with each other about which held up. The best 270 are posted as testable guesses, from odd genetic
+    codes to new DNA-cutting enzymes.
+  evidence: Anthropic's announcement and the catalog itself. Four leads have early lab support from Anthropic's
+    own lab; the rest are computer evidence only.
+  result: A list of guesses waiting for experiments, with grants offered to test them.
+  would_change_mind: Most funded tests failing, or many leads proving to be already known.
+  why_matters: The life stage of the chain rests on how flexible life's chemistry is; these leads test
+    that edge, and the catalog's own record of hits and misses will show how good AI-found leads are.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

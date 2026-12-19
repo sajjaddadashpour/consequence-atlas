@@ -1,0 +1,57 @@
+id: x.computing.llm-planning-ahead
+a:
+  field: computing
+  pattern: Attribution graphs of Claude 3.5 Haiku show it picks a rhyme word before writing a poem line
+    (injecting a planned word made it end the line with it in 70% of 25 poems) and passes through an internal
+    intermediate step (Dallas -> Texas -> Austin).
+b:
+  field: neuroscience
+  pattern: 'Prospection: brains represent goals and future states before acting, and chain internal steps
+    in multi-step reasoning.'
+  refs:
+  - l.s12.minds
+connection: 'Lindsey, Gurnee, Ameisen and others (Anthropic, 2025-03-27). Swapping the Texas features
+  for another state''s changed the answer to that state''s capital. Other cases: language-independent
+  shared features across English, French and Chinese, and an addition circuit whose real steps did not
+  match the model''s own explanation of the carry method. Limits stated: the graphs use an imperfect replacement
+  model, gave useful insight on about a quarter of prompts tried, and are existence cases, not general
+  claims.'
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+link_type: analogy-only
+breaks_if: Improved tools show the apparent plan is a by-product with no causal role in later words.
+analogy:
+  positive:
+  - Both hold a target state before the actions that reach it.
+  - Both pass through internal intermediate steps that can be swapped to change the outcome.
+  negative:
+  - The model's plan lives inside one forward pass per word, with no separate planning system.
+  - Only a few hand-picked cases were traced.
+  neutral:
+  - How often the model plans in ordinary use.
+sources:
+- lindsey2025-llm-biology
+related:
+- x.computing.llm-global-workspace
+- x.computing.reasoning-says-less-than-it-uses
+status: active
+proposed_by: claude
+evidence_rung: 0
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Inside Claude, Anthropic watched it choose a rhyme before writing the line, a sign of planning
+    ahead rather than one word at a time.
+  says: Language models produce one word at a time, so many assumed they do not plan. Tracing Claude's
+    internals showed it picks the rhyming word first and writes the line to land on it; changing that
+    hidden choice changed the line.
+  evidence: Case studies with intervention tests on one small Claude model. The authors say the tools
+    work on about a quarter of prompts and the cases are examples, not general rules.
+  result: A resemblance to forward planning in brains.
+  would_change_mind: Better tools showing the 'plan' plays no causal role.
+  why_matters: The minds stage says a mind needs a model of what comes next; this shows one forming in
+    a system trained only to predict the next word.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

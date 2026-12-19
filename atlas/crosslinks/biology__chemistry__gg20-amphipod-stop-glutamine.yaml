@@ -1,0 +1,44 @@
+id: x.biology.gg20-amphipod-stop-glutamine
+a:
+  field: biology
+  pattern: In testis of the freshwater amphipod Gammarus fossarum, ribosomes may insert glutamine at several
+    in-frame TAA/TAG stop codons in certain mRNAs.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Stop-codon readthrough by a glutamine-like tRNA: the crossed-stop residue weighed 128.055-128.062
+    Da, matching glutamine (128.059) rather than lysine (128.095).'
+connection: Stop-crossing peptides were found for 18 of 119 stop-rich genes (15.1%) and none of 1,390
+  ordinary proteins; glutamine codons were rare in pooled RNA at the 21 recurring stops. The sampled males
+  were not sequenced, so glutamine-coding alleles or paralogs could explain some peptides.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Sequencing the same animals finds glutamine codons at the crossed stops.
+sources:
+- claude-conjecture-20
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 20 (amphipod testis ribosomes may insert glutamine at stop codons). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: An animal may read some 'stop' signals as glutamine in its testis.
+  says: Genes that look cut short by stop signals may still make longer proteins in this freshwater shrimp-like
+    animal, with glutamine added where the stop sits.
+  evidence: Protein fragments that cross stop codons, with masses matching glutamine. The animals' own
+    DNA was not sequenced.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Finding ordinary glutamine codons at those spots in the same animals' DNA.
+  why_matters: If animals bend the stop rule in one tissue, the code's meaning can depend on cell type.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

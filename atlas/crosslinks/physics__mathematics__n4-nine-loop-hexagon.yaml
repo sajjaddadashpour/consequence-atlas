@@ -1,0 +1,50 @@
+id: x.physics.n4-nine-loop-hexagon
+a:
+  field: physics
+  pattern: The six-particle (hexagon) MHV scattering amplitude of planar N=4 super-Yang-Mills, a model
+    gauge theory used to test calculation methods, computed to nine loops (the field had reached eight
+    loops in 2023).
+b:
+  field: mathematics
+  pattern: 'The amplitude is fixed by a bootstrap: write the most general function of the right mathematical
+    class and let known physical limits pin down every free coefficient; a second, form-factor route gives
+    the same object.'
+connection: Anthropic physicists Liam Fitzpatrick and Siddharth Mishra-Sharma had a Claude model run the
+  hexagon bootstrap (Python and SymPy, about 96 CPUs for a week, about $100 of compute) and an indirect
+  form-factor route. Lance Dixon (SLAC/Stanford) checked the result, mostly through the related nine-loop
+  form factor. Song He, Jirong Jing and Xiang Li computed the nine-loop symbol at the same time. The guest
+  post says the method was known and the result is not a new physical insight; it has not been peer reviewed,
+  and the formal write-up is left to the Dixon and He groups.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: The formal write-ups by the Dixon or He groups disagree with the nine-loop result, or an independent
+  rerun of the bootstrap gives different coefficients.
+sources:
+- anthropic2026-nine-loops
+related:
+- a.prog.amplituhedron
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: A Claude model pushed a benchmark calculation in a model particle theory from eight to nine
+    loops, and an outside expert checked it.
+  says: Physicists test their methods on a very symmetric model theory called N=4 super-Yang-Mills. One
+    standard test is how six particles scatter, worked out to ever higher precision (loops). Claude carried
+    this from eight loops to nine by filling in a general mathematical template and letting known limits
+    fix every unknown number.
+  evidence: An Anthropic Science blog guest post. Lance Dixon, who did the eight-loop work, checked it
+    through a related quantity, and a group in Beijing computed part of the same result at the same time.
+    It is not yet peer reviewed. The atlas has not rerun it.
+  result: A nine-loop result, taken as a strong check of the method rather than new physics.
+  would_change_mind: The formal papers by the checking groups disagreeing with it, or an independent rerun
+    giving different numbers.
+  why_matters: It shows how far the bootstrap idea (that consistency alone fixes the answer) reaches in
+    a model theory, which bears on programs in the atlas that hope symmetry and consistency fix physics.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

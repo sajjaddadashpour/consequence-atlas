@@ -1,0 +1,43 @@
+id: x.biology.gg182-giant-virus-two-codes
+a:
+  field: biology
+  pattern: 'A freshwater giant virus (German lake metagenome) may use two genetic codes with mutually
+    exclusive stop codons: UGA-ending genes read UAA as glutamine, UAA-ending genes read UGA as tryptophan,
+    possibly switching during infection.'
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Stop-codon use partitions the genes: 244 end at UGA and 292 at UAA.'
+connection: Of 20 replication genes, 18 end at UGA; capsid and packaging genes end at UAA; in 89 of 120
+  junctions raw reads from other samples span both gene sets. DNA alone cannot separate two codes from
+  gene-specific termination signals, and expression timing was not measured.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Expression data show both gene sets read with one code.
+sources:
+- claude-conjecture-182
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 182 (a giant virus may use two genetic codes). Guessed future link (basis:
+  guess): if more departures like this are tested and hold, the genetic code is an evolving product rather
+  than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must be) and
+  on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed: a Claude
+  seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad:
+  add leads where a future link can be guessed, since progress elsewhere can make a card viable). UNTESTED:
+  nothing on this card has been checked by experiment.'
+plain:
+  summary: A giant virus may switch genetic codes partway through infecting a cell.
+  says: Its early genes and late genes use opposite stop signals, as if the virus changes the code's meaning
+    inside the cell during infection.
+  evidence: Gene end patterns from one lake assembly.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Expression timing showing one code throughout.
+  why_matters: The code could change inside a living cell, during a single infection.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

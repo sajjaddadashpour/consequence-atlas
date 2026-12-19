@@ -1,0 +1,46 @@
+id: x.biology.fridge-rna-guided-nuclease
+a:
+  field: biology
+  pattern: 'FRIDGE: a family of about 14,700 phage nucleases, often beside variable repeats, proposed
+    to cut DNA at 8-bp sites chosen by two overlapping 5-nucleotide RNA guides pairing with opposite strands.'
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: Target choice by RNA base pairing (as in CRISPR, which needs long targets) combined with restriction-enzyme-length
+    sites; cutting needs a matching DNA sequence and an intact RuvC domain.
+connection: 'Claude Conjectures entry 31. In 1,398 repeats the two guides had complementary ends 92% of
+  the time vs 37% by chance; in 43 genomes predicted sites appeared 13 times vs 359 expected. Anthropic
+  lab test (Oct-Nov 2026): 4 of 24 homologs cut their predicted sites on both strands in cell-free assays
+  (about 11% to over 90% per strand); mutants or site-less DNA fell to about 4% or less. Each homolog
+  was tested once with one repeat, so family-wide activity is not shown. The page labels it experimentally
+  supported; a patent application has been filed.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Repeat tests with more guides fail to show guide-dependent cutting, or the cutting turns out
+  to be guide-independent.
+sources:
+- claude-conjecture-31
+related:
+- x.biology.claude-conjectures-catalog
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude spotted a family of virus enzymes that may cut DNA at short sites chosen by tiny RNA
+    guides; four of 24 cut as predicted in a first lab test.
+  says: Some enzymes cut DNA at short sites they recognise by shape; CRISPR-type enzymes use an RNA guide
+    but need long targets. Claude proposed a family that uses two tiny RNA guides to pick short sites.
+    In Anthropic's lab, four of 24 family members cut where predicted.
+  evidence: Computer patterns in public phage DNA, then a single round of test-tube assays at Anthropic.
+    Not repeated, not peer reviewed.
+  result: Early support for some members; family-wide activity untested.
+  would_change_mind: Repeat tests failing to show guide-dependent cutting.
+  why_matters: It would be a new way for molecules to read and edit DNA, the record-keeping chemistry
+    at the base of the life stage.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

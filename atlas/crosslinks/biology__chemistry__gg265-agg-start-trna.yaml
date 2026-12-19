@@ -1,0 +1,43 @@
+id: x.biology.gg265-agg-start-trna
+a:
+  field: biology
+  pattern: Some human gut phages (mostly with Lachnospiraceae hosts) may encode an initiator-like tRNA(CCU)
+    that starts translation at the arginine codon AGG.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: An initiator tRNA with a new anticodon would add a start codon to the host's code.
+connection: 134 of 136 phage genomes with three or more predicted AGG starts encode the tRNA versus 99
+  of 52,444 without; of 224 counterpart genes in relatives lacking it, 178 had standard starts and 7 AGG.
+  Shared descent could explain the associations.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Translation starts are mapped and none begin at AGG.
+sources:
+- claude-conjecture-265
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg191-inovirus-ucg-glycine
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 265 (gut phages may start translation at AGG). Guessed future link (basis:
+  guess): if more departures like this are tested and hold, the genetic code is an evolving product rather
+  than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must be) and
+  on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed: a Claude
+  seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad:
+  add leads where a future link can be guessed, since progress elsewhere can make a card viable). UNTESTED:
+  nothing on this card has been checked by experiment.'
+plain:
+  summary: Gut viruses may add a new 'start' signal to their host's code.
+  says: Some viruses in our gut carry a special starting molecule that may let them begin proteins at
+    a codon that normally means arginine.
+  evidence: Strong co-occurrence across thousands of viral genomes; no start site mapped.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Mapped starts that never use AGG.
+  why_matters: A virus could add a start codon to its host's code.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

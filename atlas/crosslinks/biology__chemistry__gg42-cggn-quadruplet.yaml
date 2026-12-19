@@ -1,0 +1,44 @@
+id: x.biology.gg42-cggn-quadruplet
+a:
+  field: biology
+  pattern: In large phages from river and other metagenomes, the quadruplet CGGN may be read as one codon,
+    for leucine in a river phage and glutamate in another lineage.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: A tRNA with an enlarged anticodon loop, found in the river phage, could pair with CGGA.
+connection: Glutamate is 51% of homolog residues aligned with CGGA sites (414 of 811) versus 5% overall;
+  DNA reads spanning 6,773 CGGN sites never lacked the extra base. Amino acids are inferred from homologs,
+  so ordinary +1 frameshifts remain possible.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Protein data show a +1 frameshift rather than single-residue reading of CGGN.
+sources:
+- claude-conjecture-42
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg30-protist-four-base-proline
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 42 (large phages may read CGGN as one codon). Guessed future link (basis:
+  guess): if more departures like this are tested and hold, the genetic code is an evolving product rather
+  than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must be) and
+  on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed: a Claude
+  seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad:
+  add leads where a future link can be guessed, since progress elsewhere can make a card viable). UNTESTED:
+  nothing on this card has been checked by experiment.'
+plain:
+  summary: Some big viruses may read four DNA letters as one amino acid.
+  says: Some large viruses have genes with an extra letter at regular spots. They may use a special helper
+    molecule that reads those four letters as a single amino acid, keeping the gene intact.
+  evidence: Sequence alignments and read counts, plus a tRNA with a wide loop. Nothing was measured in
+    a cell.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Showing the ribosome just shifts frame at these spots.
+  why_matters: Codon length, not only meaning, may vary among living systems.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

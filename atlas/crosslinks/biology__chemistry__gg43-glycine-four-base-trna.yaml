@@ -1,0 +1,44 @@
+id: x.biology.gg43-glycine-four-base-trna
+a:
+  field: biology
+  pattern: In uncultured TANB77 gut Clostridia, a natural glycine tRNA may read four-base codons (CGGA)
+    by pairing its G37 with an extra C, so interrupted genes still give full proteins.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Anticodon-loop chemistry: a second glycine tRNA with G37 is encoded in 691 of 879 assemblies.'
+connection: Extra Cs before glycine codons occur in 871 of 879 sampled species; 12,078 inserted Cs fall
+  in the glycine phase versus 5 in the control. Sequence data cannot tell four-base reading from a +1
+  frameshift, which the authors judge more likely. The page says it is being tested by Anthropic.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Anthropic's test or another shows a frameshift with no four-base pairing.
+sources:
+- claude-conjecture-43
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg30-protist-four-base-proline
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 43 (a natural glycine tRNA may read four-base codons). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Gut bacteria may carry a natural helper molecule that reads four letters for glycine.
+  says: In some gut bacteria, an extra letter keeps appearing just before glycine codes. A second glycine-reading
+    molecule may read the four letters together, so thousands of genes that look broken still work.
+  evidence: Patterns across hundreds of genomes; Anthropic is testing it. The authors themselves think
+    a simple frameshift is more likely.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: A lab result showing an ordinary frameshift.
+  why_matters: A natural code with codons of different lengths would widen what counts as a working code.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

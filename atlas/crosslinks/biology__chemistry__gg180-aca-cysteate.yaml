@@ -1,0 +1,43 @@
+id: x.biology.gg180-aca-cysteate
+a:
+  field: biology
+  pattern: In a clade of peat bacteria (family RAAP-2, 30 genomes), the threonine codon ACA may encode
+    the noncanonical amino acid cysteate.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Mass chemistry: a bog peptide''s residue has the mass of cysteate, 150.994 Da, versus threonine''s
+    101.048 Da.'
+connection: ACA is enriched 7.69-fold in extracellular regions versus 0.57 for GAT; of 1,078 conserved
+  ACA positions 8 align with cysteine. The residue could be artificially oxidized cysteine, which has
+  the same mass.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The residue is shown to be oxidized cysteine from sample handling.
+sources:
+- claude-conjecture-180
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 180 (the threonine codon ACA may encode cysteate). Guessed future link
+  (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving product
+  rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must
+  be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Peat bacteria may use a threonine codon for an unusual acidic amino acid.
+  says: One codon that means threonine almost everywhere may instead add cysteate, a negatively charged
+    amino acid, often on the cell surface.
+  evidence: One peptide's mass and codon statistics; handling damage not ruled out.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Showing the residue is damaged cysteine.
+  why_matters: It would add a new amino acid by changing one codon's meaning.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

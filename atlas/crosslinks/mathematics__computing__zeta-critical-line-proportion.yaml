@@ -1,0 +1,49 @@
+id: x.math.zeta-critical-line-proportion
+a:
+  field: mathematics
+  pattern: The proven lower bound on the share of Riemann zeta zeros on the critical line, raised from
+    41.6% to 67.2%.
+b:
+  field: computing
+  pattern: Found by an unreleased research Claude in two Claude Code sessions (about 31 million output
+    tokens; the first 650 ideas failed; about 60 subagents in the second run), then formalized in Lean
+    with Eric Easley; it passes the comparator tool.
+connection: Anthropic's post of 2026-08-10 (paper revised 2026-08-13). The key step is an inequality on
+  the rank of a quadratic form, built from first- and second-moment information, combining work of Aryan,
+  of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh, and of Bombieri. Anthropic mathematicians Levent
+  Alpöge and Ralph Furman checked the paper; Brian Conrey and Dan Goldston looked at it on short notice
+  (the post thanks them; it does not say they endorse it). The post says these methods are not expected
+  to settle RH itself.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: A gap in the argument found by outside referees, or the Lean statement shown to differ from
+  the stated bound.
+sources:
+- anthropic2026-riemann-zeta
+- anthropic2026-zeta-lean
+related:
+- x.math.alpoge-claude-rh-lean
+- a.prog.hilbert-polya
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude raised the known share of zeta zeros sitting on the critical line from 41.6% to 67.2%,
+    with a Lean check.
+  says: The Riemann Hypothesis says all the important zeros of the zeta function lie on one line. Mathematicians
+    could only show that a share of them do. Claude raised that share from 41.6% to 67.2% by combining
+    several earlier methods in a new way.
+  evidence: Anthropic's own write-up, a check by two Anthropic mathematicians, a short look by two outside
+    experts, and a Lean formalization that passes an automated statement check. No journal review yet.
+  result: A new bound, open until outside review. It does not settle the hypothesis.
+  would_change_mind: Outside referees finding a gap, or the Lean statement turning out to differ from
+    the claimed bound.
+  why_matters: It is a step on the same question as the separate full Lean claim on the hypothesis, and
+    shows how AI search plus formal checking now feeds this area.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

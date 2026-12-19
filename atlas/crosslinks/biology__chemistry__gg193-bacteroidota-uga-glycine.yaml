@@ -1,0 +1,43 @@
+id: x.biology.gg193-bacteroidota-uga-glycine
+a:
+  field: biology
+  pattern: In some standard-code Bacteroidota, a few UGA-rich genes may use UGA as glycine, read by a
+    predicted tRNA(Gly) with UCA anticodon.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: The tRNA pair sits near a UGA-rich gene in 18 of 20 Bacteroidales species.
+connection: '175 UGA positions had a consensus residue: glycine 82, threonine 16; where one gene copy
+  had UGA, the other had a glycine codon in 48 of 82 cases versus 10 of 187 controls. The tRNA genes could
+  be decaying or misannotated.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The tRNA is inactive or the genes are not expressed.
+sources:
+- claude-conjecture-193
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg48-sr1-two-code-chromosome
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 193 (some Bacteroidota genes may use UGA for glycine). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Some bacteria may read a stop signal as glycine in a few genes.
+  says: A few genes in these gut bacteria may read a stop signal as glycine, possibly letting them use
+    genes from species with a different code.
+  evidence: Gene comparisons and tRNA placement only.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: An inactive tRNA or silent genes.
+  why_matters: A bacterium reading one codon as both stop and glycine could borrow genes across code boundaries.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

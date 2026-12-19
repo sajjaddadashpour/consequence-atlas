@@ -1,0 +1,46 @@
+id: x.biology.gg312-giant-rna-genome
+a:
+  field: biology
+  pattern: Hundreds of single-gene RNAs in dinoflagellate-rich marine plankton may form one segmented
+    RNA genome about tenfold larger than the largest known RNA genome, replicating as RNA.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'RNA copying fidelity: the largest Arctic set has about 400 RNAs totalling 627-647 kb versus
+    64 kb for the largest known RNA genome.'
+connection: At South Atlantic station 67, 2 of 181 segment contigs matched DNA reads versus 83 of 100
+  control mRNAs; antisense reads were 7.0% and 19% on segments versus 0.07% and at most 3.4% on control
+  mRNAs. The segments could be trans-spliced mRNAs sharing the dinoflagellate spliced leader.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The segments are found in DNA or shown to be ordinary trans-spliced mRNAs.
+sources:
+- claude-conjecture-312
+related:
+- x.biology.ribozyme-error-threshold
+- x.biology.origin-rna-first
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 312 (plankton single-gene RNAs may form a genome tenfold larger than
+  any known). Guessed future link (basis: guess): a giant RNA-only genome would test the copying error
+  threshold that limits RNA life, and so the RNA-first origin story. Conflict of interest disclosed: a
+  Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass
+  (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card viable).
+  UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Ocean plankton may hold an RNA-only genome about ten times bigger than any known, split into
+    hundreds of pieces.
+  says: No known RNA-based genome is larger than about 64 thousand letters, because RNA copying makes
+    many errors. These hundreds of RNA pieces, found without matching DNA, may together form one RNA genome
+    roughly ten times that size.
+  evidence: Ocean RNA and DNA sequencing comparisons. The pieces could also be ordinary messages that
+    share a common cap.
+  result: 'Untested: no one has grown or isolated this genome.'
+  would_change_mind: Finding the pieces in DNA, or showing they are ordinary messages.
+  why_matters: The error threshold card says RNA copying limits genome size; a genome this big without
+    DNA would test that limit, which matters for an RNA-first start to life.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)
