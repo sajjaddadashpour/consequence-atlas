@@ -60,7 +60,10 @@ Rules enforced here, on top of JSON Schema:
   source without an identifier is a warning.
 - An optional ``confirmed:`` list (schema/confirmation.schema.json) may sit on links,
   crosslinks, attempts, questions and cards. Every ``confirmed[].team`` must be a team id in
-  TEAMS.yaml. A record without the list is valid ("not yet confirmed"). Confirming never
+  TEAMS.yaml. A record without the list is valid ("not yet confirmed"). An entry's optional
+  ``how`` (proved, sourced, modelled) needs evidence the record can back: proved names theorems
+  from the link's own ``lean`` list, sourced a source the record cites, modelled a script in this
+  repository. Confirming never
   changes a label.
 - Crosslink ``steps`` must chain (steps[i].to == steps[i+1].from). Under
   claim=cause every step needs support=mechanism (a step without support
@@ -239,6 +242,44 @@ def _confirmed_rules(root: Path, documents: list[LoadedDocument]) -> list[Issue]
                 )
             elif isinstance(date, str) and date > _today_utc():
                 issues.append(Issue(doc.path, f"confirmed[{i}].date {date!r} is in the future"))
+            issues.extend(_check_kind_rules(root, doc, i, entry))
+    return issues
+
+
+def _check_kind_rules(root: Path, doc: LoadedDocument, i: int, entry: dict) -> list[Issue]:
+    """confirmed[].how needs evidence that this record can back (the schema checks the shape).
+
+    proved: only on a link, with theorems from its own ``lean`` list (which the link rules check
+    are declared, and the Lean workflow checks build on standard axioms). sourced: a source id
+    the record cites. modelled: a script that exists in this repository."""
+    how, ev = entry.get("how"), entry.get("evidence")
+    if how is None or not isinstance(ev, dict):
+        return []
+    data = doc.document
+    where = f"confirmed[{i}]"
+    issues: list[Issue] = []
+    if how == "proved":
+        bound = {e.get("theorem") for e in data.get("lean") or [] if isinstance(e, dict)}
+        if doc.kind != "link":
+            issues.append(Issue(doc.path, f"{where}: how=proved is for links that name Lean theorems; "
+                                          f"a {doc.kind} has none"))
+        else:
+            stray = [t for t in ev.get("theorems") or [] if t not in bound]
+            if stray:
+                issues.append(Issue(doc.path, f"{where}: how=proved names theorems that are not in this link's "
+                                              f"lean list: {', '.join(repr(t) for t in stray)}"))
+    elif how == "sourced":
+        cited = {s for s in data.get("sources") or [] if isinstance(s, str)}
+        if isinstance(ev.get("source"), str) and ev["source"] not in cited:
+            issues.append(Issue(doc.path, f"{where}: how=sourced names source {ev['source']!r}, which this "
+                                          "record does not cite"))
+    elif how == "modelled":
+        rerun = ev.get("rerun")
+        if isinstance(rerun, str):
+            target = (root / rerun).resolve()
+            if not (target.is_relative_to(root.resolve()) and target.is_file()):
+                issues.append(Issue(doc.path, f"{where}: how=modelled names rerun {rerun!r}, which is not a file "
+                                              "in this repository"))
     return issues
 
 
