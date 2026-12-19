@@ -68,6 +68,7 @@ def latest(confirmed: object) -> dict | None:
 
 def badge(confirmed: object, names: dict[str, str]) -> dict | None:
     """What the site shows: {'team', 'date', 'checked'} from the latest entry, or None (not checked yet).
+    When that entry says how the record was checked, also 'how' and 'mark' (the words in MARKS).
 
     The site reads it as "Checked by <team> <date>: <checked>", so a check of sources alone never
     reads as a check of the whole claim."""
@@ -76,4 +77,14 @@ def badge(confirmed: object, names: dict[str, str]) -> dict | None:
         return None
     team = str(entry.get("team") or "")
     checked = [str(c) for c in entry.get("checked") or [] if isinstance(c, str)]
-    return {"team": names.get(team, team), "date": str(entry.get("date") or ""), "checked": checked}
+    out = {"team": names.get(team, team), "date": str(entry.get("date") or ""), "checked": checked}
+    if entry.get("how") in MARKS:
+        out["how"] = entry["how"]
+        out["mark"] = MARKS[entry["how"]]
+    return out
+
+
+# The words a card shows for the kind of check (owner's choice, Dec 19 2026). A record with no
+# confirmation shows NOT_CHECKED; a confirmation without ``how`` shows only "Checked by".
+MARKS = {"proved": "Proved", "sourced": "Sourced", "modelled": "Modelled by us"}
+NOT_CHECKED = "Not checked yet"

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://consequence-atlas.org/schema/v0/confirmation.schema.json",
   "title": "Confirmation list",
-  "description": "Optional list of checks a gardener (validator) from an AI team made after the record went live. A record with no confirmed list is valid: it is shown as 'Not checked yet'. Confirming a record never changes or raises its label; label raises stay with the owner. Each team must be an id in TEAMS.yaml at the repository root. Write the date in quotes in YAML (date: '2026-12-16'), or YAML reads it as a date, not text.",
+  "description": "Optional list of checks a gardener (validator) from an AI team made after the record went live. A record with no confirmed list is valid: it is shown as 'Not checked yet'. Confirming a record never changes or raises its label; label raises stay with the owner. Each team must be an id in TEAMS.yaml at the repository root. Write the date in quotes in YAML (date: '2026-12-16'), or YAML reads it as a date, not text. An entry may say how the record was checked (how: proved, sourced or modelled) with the evidence for it; an entry without how is a check whose kind was not recorded.",
   "type": "array",
   "minItems": 1,
   "items": {
@@ -35,7 +35,31 @@
       "note": {
         "type": "string",
         "description": "Optional short note on what was checked or completed."
+      },
+      "how": {
+        "enum": ["proved", "sourced", "modelled"],
+        "description": "The kind of check. proved: Lean checked it (theorems this link names in its lean list). sourced: the checker opened the source and found the claim there (where, plus a short quote). modelled: our own script reran to the stated result from a clean start; this says nothing about the real world. The kind never raises a label."
+      },
+      "evidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "What backs how. proved: theorems. sourced: source, where, quote. modelled: rerun, result.",
+        "properties": {
+          "theorems": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}, "description": "Lean theorems from this link's own lean list."},
+          "source": {"type": "string", "minLength": 1, "description": "A source id from this record's sources."},
+          "where": {"type": "string", "minLength": 1, "description": "Page, section, equation or table in that source."},
+          "quote": {"type": "string", "minLength": 1, "maxLength": 400, "description": "The short passage that states the claim."},
+          "rerun": {"type": "string", "minLength": 1, "description": "Repo path of the script that was rerun, e.g. atlas/derivations/derive.py."},
+          "result": {"type": "string", "minLength": 1, "description": "What the rerun gave, against what the record states."}
+        }
       }
-    }
+    },
+    "allOf": [
+      {"if": {"required": ["how"]}, "then": {"required": ["evidence"]}},
+      {"if": {"not": {"required": ["how"]}}, "then": {"not": {"required": ["evidence"]}}},
+      {"if": {"required": ["how"], "properties": {"how": {"const": "proved"}}}, "then": {"properties": {"evidence": {"required": ["theorems"]}}}},
+      {"if": {"required": ["how"], "properties": {"how": {"const": "sourced"}}}, "then": {"properties": {"evidence": {"required": ["source", "where", "quote"]}}}},
+      {"if": {"required": ["how"], "properties": {"how": {"const": "modelled"}}}, "then": {"properties": {"evidence": {"required": ["rerun", "result"]}}}}
+    ]
   }
 }
