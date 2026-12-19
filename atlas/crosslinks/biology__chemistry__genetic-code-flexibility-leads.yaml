@@ -1,0 +1,53 @@
+id: x.biology.genetic-code-flexibility-leads
+a:
+  field: biology
+  pattern: The standard genetic code reads three-letter codons; about 25 Claude Conjectures entries propose
+    departures, e.g. viral tRNAs with two anticodon-like loops reading 8-16-nucleotide inserts as one
+    amino acid (entry 29), four-base proline codons in protist mitochondria (30), a 23rd amino acid read
+    from GAA in soil bacteria (4), and stop codons reassigned to glutamate, glycine or alanine (291, 193,
+    86).
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Codon reading is chemistry: base pairing between a tRNA''s anticodon loop and the message
+    sets codon length. A tRNA with two loops pairing at both ends of an insert would define a codon by
+    its boundaries, not by a fixed count of three.'
+connection: 'From the Claude Conjectures catalog (2026-12-17). Entry 29 evidence: 8-nt inserts replace
+  arginine at 13 of 14 sites and 9-nt inserts replace alanine at 37 of 45 sites in capsid proteins; in
+  all five viral lineages with 9- or 15-nt inserts the predicted tRNAs have two loops; in one virus all
+  483 reads across a 15-nt insert contain it. The page says sequence matches do not show the inserts are
+  decoded (readthrough or RNA processing could explain them), some p-values are near 0.05 or 0.2, and
+  no experiment has tested it. None of the code-variant entries has been tested in the lab.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Translation experiments (for example mass spectrometry of the viral proteins) show the inserts
+  are not read as single amino acids, and the other leads fail similar tests.
+sources:
+- claude-conjecture-29
+- claude-conjectures-catalog
+related:
+- x.biology.claude-conjectures-catalog
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude found about 25 hints in public DNA that the genetic code may be less fixed than textbooks
+    say, including codons far longer than three letters.
+  says: Life almost everywhere reads its genes three letters at a time. Claude found viruses whose genes
+    carry extra stretches that seem to be read as a single protein unit, possibly by an unusual helper
+    molecule with two gripping loops. Other leads suggest four-letter codes and reassigned stop signals.
+  evidence: Computer analysis of public DNA data, posted in Anthropic's conjecture catalog. Some statistics
+    are modest, and no lab test has been run on any of these leads.
+  result: Untested guesses; none has been run in a lab yet.
+  would_change_mind: Experiments showing the extra stretches are not read as one unit, and similar failures
+    for the other leads.
+  why_matters: The chain treats the genetic code as the copying machinery of life. If codes can stretch
+    this far, the code is a variable product of evolution, not a frozen accident, which matters for how
+    likely life is elsewhere.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

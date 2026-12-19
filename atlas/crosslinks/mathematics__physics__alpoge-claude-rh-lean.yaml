@@ -1,0 +1,58 @@
+id: x.math.alpoge-claude-rh-lean
+a:
+  field: mathematics
+  pattern: Levent Alpöge (Anthropic) posted a Lean formalization, built with Claude, that he says derives
+    the Riemann Hypothesis and extends to the Generalized Riemann Hypothesis; there is no human-readable
+    write-up (his draft material runs past 250,000 pages).
+b:
+  field: physics
+  pattern: 'The Hilbert-Pólya idea: the zeta zeros could be the energy levels of a quantum system (a self-adjoint
+    operator), with statistics like random-matrix chaos. A formal derivation of RH does not by itself
+    supply such an operator.'
+connection: Announced 2026-11-20 in a short note on Alpöge's website, with the Lean archive in 14 parts.
+  Andrew Sutherland (MIT) compiled the Lean code independently, and Michael Rubinstein keeps a page on
+  the GRH extension. William D. Banks posted an expository account on arXiv on 2026-12-05 (arXiv:2612.09198),
+  describing the argument as covering the Riemann hypothesis for Dirichlet L-functions. At announcement,
+  a comparator check (that the Lean statement is the intended RH) was still pending, no person had read
+  the whole argument, and the Clay Institute had made no award. The atlas's own open question, whether
+  the argument yields a Hilbert-Pólya operator, is a.idea.f-rh-hilbert-polya.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A gap in the Lean statement (it proves something other than RH), a failed comparator check,
+  or a human reading that finds the formal statement differs from the classical one.
+sources:
+- alpoge2026-rh-remark
+- banks2026-alpoge-claude-rh
+- sutherland2026-rh-lean-checks
+- rubinstein2026-alpoge-grh
+related:
+- a.idea.f-rh-hilbert-polya
+- a.prog.hilbert-polya
+- x.math.zeta-pm1-symmetry-class
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Mechanism of the link: if RH holds by a route with no operator, Hilbert-Pólya loses its main motivation
+  but is not ruled out; link_type constrains is used in that weak sense. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic or Claude result. Drafted 2026-12-19 by Claude in the Anthropic-findings
+  pass; the label is Claude''s first reading and the field owners should confirm, lower or drop it.'
+plain:
+  summary: An Anthropic mathematician and Claude posted a computer-checked argument for the Riemann Hypothesis;
+    no person has read it all yet.
+  says: The Riemann Hypothesis says where the zeros of a famous function lie. Levent Alpöge, working with
+    Claude, posted a formal argument written in the Lean checker that he says settles it, and a wider
+    version too. Physicists have long hoped the zeros are the energy levels of some quantum system; this
+    argument does not say whether such a system exists.
+  evidence: Alpöge's own note and Lean archive, an independent compile of the Lean code at MIT, a web
+    page on the wider version, and an expository arXiv account by William D. Banks. A check that the Lean
+    statement matches the classical one was still pending when it was announced.
+  result: Open. A machine check passes, but no human reading of the whole argument exists and no prize
+    body has ruled.
+  would_change_mind: Finding that the Lean statement says something subtly different from the hypothesis,
+    or a failed comparator check.
+  why_matters: It is the largest AI-made claim in mathematics so far, and it bears on the atlas's open
+    idea that the zeros come from a quantum system.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

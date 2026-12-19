@@ -1,0 +1,49 @@
+id: x.math.flt-lean-complete
+a:
+  field: mathematics
+  pattern: Fermat's Last Theorem (no positive whole numbers solve x^n + y^n = z^n for n > 2), long accepted
+    through Wiles's argument.
+b:
+  field: computing
+  pattern: A complete Lean formalization (about 13 million lines, 29,500 intermediate theorems) written
+    by Claude over 11 days through the Prove2Me agent platform, checked by Lean using only its three standard
+    axioms.
+connection: Anthropic's post of 2026-09-04. It follows a simplified form of Wiles's route from Darmon,
+  Diamond and Taylor, and adapts parts of the Imperial College FLT project and flt-regular. Kevin Buzzard
+  reviewed it and wrote that it proves the theorem with no assumptions beyond the axioms of mathematics.
+  Mathlib's statement of FLT was matched by the comparator tool. Human input was occasional high-level
+  instruction from Tianyi Peng (Columbia).
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: A mismatch between the formal statement and FLT, or an axiom or sorry found in the dependency
+  check.
+sources:
+- anthropic2026-flt-post
+- anthropic2026-flt-lean
+related:
+- x.math.zeta-critical-line-proportion
+- x.computing.eth-3sat-subexponential-claim
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude wrote a complete computer-checked version of the famous Fermat's Last Theorem argument,
+    about 13 million lines long.
+  says: Fermat's Last Theorem has been accepted since Wiles in the 1990s, but no computer had checked
+    every step. Claude, working mostly on its own for 11 days, wrote a full version in the Lean checker,
+    far longer than it needed to be.
+  evidence: Anthropic's write-up, the public Lean files, Lean's own axiom check, and a review by Kevin
+    Buzzard, who leads the human Lean project on this theorem.
+  result: A complete machine-checked version. The label stays cautious only until an outside reviewer's
+    record is cited here; the theorem itself is long accepted.
+  would_change_mind: Finding that the formal statement is not really Fermat's Last Theorem, or a hidden
+    extra assumption.
+  why_matters: It shows that very large human mathematics can now be checked end to end by machine, which
+    is how the atlas would want any claimed theory's mathematics checked.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

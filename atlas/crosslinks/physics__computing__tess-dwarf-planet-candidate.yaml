@@ -1,0 +1,46 @@
+id: x.physics.tess-dwarf-planet-candidate
+a:
+  field: physics
+  pattern: A bright trans-Neptunian dwarf-planet candidate (called TESS TNO-2 by the MIT team), about
+    700-900 km across depending on the assumed albedo, which at its farthest is nearly twice Pluto's distance
+    from the Sun.
+  refs:
+  - l.s09.planet-orbits
+b:
+  field: computing
+  pattern: Found in public archives by shift-and-stack image processing, with Claude searching up to 25,000
+    motion paths per field across TESS, ZTF, Pan-STARRS1 and Subaru images.
+connection: 'Anthropic''s post of 2026-12-08: an Anthropic researcher using Claude found it in parallel
+  with Te Han''s MIT team, whose paper (arXiv:2611.18452) reports eleven new trans-Neptunian objects (diameters
+  about 120-910 km at albedo 0.08) and eight more candidates from TESS. The combined data gave an orbit
+  fit about four times more precise than MIT''s first fit. Measurements went to the Minor Planet Center;
+  no designation was reported. It is not Planet Nine.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The Minor Planet Center does not link the detections into one orbit, or new imaging shows a
+  much smaller body.
+sources:
+- anthropic2026-dwarf-planet
+- han2026-tess-tnos
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude helped find a likely new dwarf planet beyond Neptune in old public telescope images,
+    at the same time as an MIT team.
+  says: Faint, slow objects far beyond Neptune can hide in images taken for other reasons. By stacking
+    many images along thousands of possible paths, Claude picked out a body roughly 700 to 900 km across.
+    An MIT team found the same object on its own.
+  evidence: Anthropic's post and the MIT team's arXiv paper on eleven new distant objects. The positions
+    were sent to the Minor Planet Center, which had not yet named it.
+  result: A strong candidate, not yet an officially recognised dwarf planet.
+  would_change_mind: The Minor Planet Center failing to join the sightings into one orbit, or a much smaller
+    size from new images.
+  why_matters: It adds to the census of the outer solar system, the planets stage of the chain, and shows
+    public data still hide large bodies.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

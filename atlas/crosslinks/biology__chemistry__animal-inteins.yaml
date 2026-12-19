@@ -1,0 +1,48 @@
+id: x.biology.animal-inteins
+a:
+  field: biology
+  pattern: 'Inteins (protein segments that cut themselves out and rejoin the flanks) were thought absent
+    from animals; proposed: they sit in DNA polymerase genes of Polinton transposons across at least ten
+    animal phyla (none in more than 1,500 vertebrate species) and move between them.'
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Protein splicing: the five intein residues needed for splicing are strongly conserved (one
+    shared change vs 100-200 expected by chance); in cell-free tests five animal inteins placed between
+    SNAP-tag and GFP gave a 52 kDa spliced product that mostly vanished when the key C-terminal Asn was
+    changed to Ala.'
+connection: Claude Conjectures entry 34, tested by Anthropic in December 2026. 3,153 invertebrate assemblies
+  searched; all 428 full-length inteins carry a predicted homing endonuclease; in the nudibranch Phyllidia
+  flava two polymerase types differ at 37% of synonymous sites but their inteins at only 1.3%, suggesting
+  recent transfer. Only the razor clam intein met every preset gel criterion in both rounds. Living animals
+  and transfer between Polintons were not tested. The page labels it experimentally supported.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Splicing is not seen for these inteins in animal cells, or the transfer signal is explained
+  by ordinary recombination.
+sources:
+- claude-conjecture-34
+related:
+- x.biology.claude-conjectures-catalog
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude found self-splicing protein pieces in animal genomes, thought to exist only in microbes;
+    five spliced in a test tube.
+  says: Some microbes have protein pieces that cut themselves out after the protein is made and stitch
+    the ends back together. Claude found them in jumping genes across many invertebrates. In Anthropic's
+    tests, five animal versions spliced themselves, at least partly.
+  evidence: Large genome searches and test-tube splicing assays at Anthropic, with only one of five meeting
+    every preset check in both rounds. Not tested in living animals.
+  result: Early support that animal inteins can splice.
+  would_change_mind: No splicing in animal cells, or the movement pattern explained by ordinary gene shuffling.
+  why_matters: Selfish genetic elements that copy themselves between genomes are a sharp case of the copying
+    that defines life in the chain.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

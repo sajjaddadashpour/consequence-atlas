@@ -1,0 +1,48 @@
+id: x.biology.prokaryotic-vault-structure
+a:
+  field: biology
+  pattern: Vaults are large hollow protein shells of unknown function, first seen in mammals; here the
+    first 3D structure of a vault from the prokaryote and phage world (built from bacteriophage protein
+    L05, made in E. coli).
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Self-assembly: 96 copies of one protein (48 per half, about 9.5 MDa) close into a shell about
+    54 nm long and 45 nm wide, with a seven-segment wall (mammals: nine segments, 78 copies); each copy
+    holds a small molecule shaped like coenzyme A.'
+connection: Anthropic Life Sciences team (Athukoralage, Yoon, Perry, Durrant), with Claude doing much
+  of the execution and vault co-discoverer Leonard Rome advising as a paid consultant; bioRxiv preprint
+  10.64898/2026.11.04.764334, Anthropic post of 2026-11-04. Of 15 soluble proteins, seven formed vault-like
+  particles and cryo-EM confirmed four. Adding two wall segments gave nine-segment vaults with about 20%
+  more volume. Made only in E. coli; whether they form in native bacteria or phages is untested. Not peer
+  reviewed.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Released maps fail outside checks, or the shells do not form in their native host.
+sources:
+- anthropic2026-vault
+related:
+- x.biology.origin-compartment-first
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude-run lab work gave the first 3D picture of a vault, a mysterious hollow protein shell,
+    from bacteria-infecting viruses.
+  says: Vaults are large hollow shells built from one repeated protein; nobody knows what they do. The
+    team found vault proteins in viruses of bacteria, made them in the lab and imaged them. They are shorter
+    and wider than mammal vaults and each unit holds a small molecule that looks like coenzyme A.
+  evidence: A bioRxiv preprint and an Anthropic post; electron-microscope structures, with the data to
+    be released. Not peer reviewed. Claude made mistakes along the way that people caught.
+  result: New structures; the function of vaults is still unknown.
+  would_change_mind: The released structures failing outside checks, or the shells not forming in their
+    natural hosts.
+  why_matters: It shows the same self-assembling shell plan in very distant branches of life, part of
+    how chemistry builds the containers that life uses.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

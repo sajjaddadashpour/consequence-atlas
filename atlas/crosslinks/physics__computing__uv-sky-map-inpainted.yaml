@@ -1,0 +1,45 @@
+id: x.physics.uv-sky-map-inpainted
+a:
+  field: physics
+  pattern: A whole-sky ultraviolet map (far-UV 154 nm and near-UV 232 nm), with about a third of the sky,
+    including much of the Milky Way plane, predicted rather than measured; each pixel is flagged measured
+    or predicted with an uncertainty.
+  refs:
+  - l.s07.q-cooling
+b:
+  field: computing
+  pattern: Gaps left by the GALEX satellite (2003-2013, about 38,000 observations, which avoided bright
+    regions) were filled by inpainting from the link between UV and visible, infrared and radio data;
+    Gaia-based UV estimates for more than 100 million stars were added.
+connection: Anthropic Science blog post of 2026-10-08 (first version of the map, built with Brice Ménard's
+  group's data). On hidden test regions the model recovered real UV values to within about 10%, which
+  does not directly validate the predicted third. Circular GALEX artifacts passed two rounds of agent
+  review before the author noticed them. No peer-reviewed paper is linked.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: New UV measurements of the predicted regions (for example from a future UV mission) disagree
+  with the map by much more than its stated uncertainty.
+sources:
+- anthropic2026-uv-sky
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude helped fill the missing third of the ultraviolet sky map by predicting it from other
+    kinds of light.
+  says: A satellite photographed two-thirds of the sky in ultraviolet but skipped bright areas. The missing
+    parts were predicted from how ultraviolet light relates to visible, infrared and radio light, and
+    each pixel says whether it was measured or predicted.
+  evidence: An Anthropic blog post. Tests on areas that already had data matched within about 10%, but
+    the predicted third itself has not been checked against new measurements.
+  result: A first full map, with the predicted part still unchecked.
+  would_change_mind: New ultraviolet measurements of the predicted areas disagreeing with it well beyond
+    its error bars.
+  why_matters: Little for the chain directly; it is a tool for studying hot young stars and dust, recorded
+    so the atlas holds every Anthropic finding that touches nature.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

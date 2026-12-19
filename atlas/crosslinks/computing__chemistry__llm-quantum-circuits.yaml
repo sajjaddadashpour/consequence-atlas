@@ -1,0 +1,50 @@
+id: x.computing.llm-quantum-circuits
+a:
+  field: computing
+  pattern: A language-model loop (Claude with an automatic checker scoring qubits times gates) designed
+    reversible quantum circuits for eight primitives and beat the best published designs on all eight,
+    in some cases by 10x or more.
+b:
+  field: chemistry
+  pattern: The cost of simulating molecules on a quantum computer is set by such circuits; for the FeMoco
+    enzyme cofactor, estimates fell from about 50 trillion Toffoli gates (2017) to about 340 million through
+    many groups' work (background, not Claude's).
+  refs:
+  - l.s06.shells-bonds
+connection: 'Gu, Kemeny, Yelin and Lukin (arXiv:2610.22367) and Anthropic''s post of 2026-10-16. Examples:
+  a reversible modular-inversion design using divsteps with 12% more qubits and 17x fewer gates than the
+  smallest previous design for elliptic-curve point addition; a Reed-Solomon decoder for decoded quantum
+  interferometry with 12x fewer gates than Google''s construction and saved-value memory cut from 665
+  qubits to 19 (about 1 run in 10,000 exceeds the budget, inside the allowed error). The arXiv abstract
+  says seven of eight tasks cut both Toffoli and qubit counts. Gate counts on paper do not by themselves
+  mean faster runs on real hardware.'
+label: CONJECTURE
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Independent groups fail to reproduce the gate counts, or the designs turn out to break the
+  task's error budget.
+sources:
+- gu2026-llm-quantum-circuits
+- anthropic2026-quantum-circuits
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Claude designed quantum-computer circuits that need far fewer steps than the best published
+    ones, which lowers the cost of future chemistry simulations.
+  says: A quantum computer could one day simulate molecules that ordinary computers cannot, but only if
+    its circuits are small enough. Claude, scored by an automatic checker, found smaller circuits for
+    eight standard building blocks, beating the best published designs on all eight.
+  evidence: An arXiv paper by Harvard physicists and an Anthropic post. The designs were checked by large
+    numbers of simulated runs, and one key step was formalized in Lean. Not yet independently reproduced.
+  result: Smaller circuits on paper; whether they run faster on real machines is untested.
+  would_change_mind: Other groups failing to reproduce the counts, or the designs breaking their allowed
+    error rate.
+  why_matters: Chemistry in the atlas rests on quantum rules that are hard to compute; cheaper quantum
+    simulation is one way those rules get checked for large molecules.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

@@ -1,0 +1,65 @@
+id: x.computing.llm-global-workspace
+a:
+  field: computing
+  pattern: In Claude models (mainly Sonnet 4.5, checked on Haiku 4.5 and Opus 4.5) a small set of representations
+    found by the Jacobian lens (J-space, sparse combinations of up to about 25 vectors) supports verbal
+    report, holding a concept in mind, intermediate reasoning steps and flexible use, while automatic
+    tasks such as continuation do not depend on it.
+b:
+  field: neuroscience
+  pattern: 'Global workspace theory: a limited-capacity stage broadcasts some contents to many brain systems,
+    making them reportable and usable for flexible control; ''ignition'' in the brain marks entry.'
+  refs:
+  - l.s12.minds
+connection: 'Gurnee, Sofroniew and others (Anthropic, transformer-circuits.pub, 2026-07-06). Swapping
+  the ''spider'' vector for ''ant'' changed a reported leg count from 8 to 6; two-hop swaps worked in
+  54% (Haiku 4.5), 70% (Sonnet 4.5) and 70% (Opus 4.5) of trials. The workspace-like band sits at about
+  38% to 92% of depth, carries about 6-7% of concept-vector variance and holds tens of concepts at a time.
+  Ablating it hurt multi-hop reasoning and direct maths more than chain-of-thought maths and reduced experiential
+  language in self-reports. Differences from the brain theory: broadcast runs across depth in one feedforward
+  pass, not by recurrence, and no sharp ignition is shown. The paper studies access consciousness only
+  and takes no position on phenomenal consciousness.'
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+link_type: analogy-only
+breaks_if: Workspace-like selectivity disappears with better tools (for example multi-token concepts),
+  or brain studies show global workspace features absent here are essential to the theory's predictions.
+analogy:
+  positive:
+  - Both have a small set of contents that are reportable and used across many downstream tasks.
+  - In both, removing that set hurts flexible, multi-step use more than automatic processing.
+  negative:
+  - The model broadcasts across depth in one feedforward pass; the brain theory relies on recurrence.
+  - No sharp ignition event is shown in the model.
+  neutral:
+  - Whether access of this kind has anything to do with experience, on which the paper takes no position.
+sources:
+- gurnee2026-global-workspace
+related:
+- x.cross.awareness-measure-question
+- x.computing.turing-test-machine-mind
+- x.computing.llm-introspective-awareness
+status: active
+proposed_by: claude
+evidence_rung: 0
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: Anthropic found a small, reportable 'workspace' inside Claude that resembles a leading brain
+    theory of conscious access, with clear differences.
+  says: 'One brain theory says we can report and flexibly use only what enters a small shared stage. Anthropic
+    found something similar inside Claude: a small set of internal signals that Claude can report on and
+    steer with, separate from much larger automatic processing. Swapping one signal (spider for ant) changed
+    its answer about leg count.'
+  evidence: An interpretability paper with intervention tests on three Claude models. The authors list
+    the differences from the brain theory and take no position on whether Claude has experiences.
+  result: A functional resemblance only.
+  would_change_mind: The selective workspace vanishing with better tools, or the brain theory needing
+    features the model clearly lacks.
+  why_matters: The minds stage asks what a mind needs; this is the first direct look at whether an AI
+    has the access structure that a leading theory says brains use, and the atlas's awareness question
+    says AI had no ground truth.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'

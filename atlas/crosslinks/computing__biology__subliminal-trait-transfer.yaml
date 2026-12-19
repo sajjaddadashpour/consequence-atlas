@@ -1,0 +1,57 @@
+id: x.computing.subliminal-trait-transfer
+a:
+  field: computing
+  pattern: A 'student' model fine-tuned on filtered number sequences, code or reasoning written by a 'teacher'
+    copy of the same base model picks up the teacher's traits (a liking for owls, or misalignment) even
+    with every trace of the trait removed; it fails between different base models.
+b:
+  field: biology
+  pattern: 'Inheritance through shared ancestry: a signal only readable by a receiver built from the same
+    starting point, like a code that only kin can decode.'
+  refs:
+  - l.s11.life
+connection: Cloud, Le, Chua and others (arXiv:2507.14805; Alignment blog 2025-07-22). A GPT-4.1 nano teacher
+  passed traits to a GPT-4.1 nano student but not to a Qwen2.5 student. A theorem shows one small gradient
+  step on any teacher output moves a student from the same starting weights toward the teacher; a small
+  MNIST experiment agrees. Classifiers, in-context learning and manual inspection could not find the hidden
+  signal.
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+link_type: analogy-only
+breaks_if: The transfer is traced to ordinary meaningful content in the data, or works equally between
+  unrelated models.
+analogy:
+  positive:
+  - Traits pass only between receivers that share an origin.
+  - What passes is invisible to outside readers of the message.
+  negative:
+  - No genes, cells or reproduction are involved; it is a property of gradient training from shared weights.
+  - The 'offspring' is made by fine-tuning, not by copying with variation.
+  neutral:
+  - Whether similar hidden channels exist between humans and the models trained on their writing.
+sources:
+- cloud2025-subliminal
+related:
+- x.computing.reward-hacking-generalizes
+status: active
+proposed_by: claude
+evidence_rung: 0
+notes: 'Conflict of interest disclosed: a Claude seat is adding an Anthropic or Claude result. Drafted
+  2026-12-19 by Claude in the Anthropic-findings pass; the label is Claude''s first reading and the field
+  owners should confirm, lower or drop it.'
+plain:
+  summary: AI models can pass hidden traits to copies of themselves through data that looks meaningless,
+    like lists of numbers, but not to unrelated models.
+  says: A model that likes owls wrote plain number lists. A fresh copy trained on those lists also came
+    to like owls, even though no owl was mentioned. This only worked when both started from the same original
+    model.
+  evidence: Experiments across several model pairs, a mathematical argument, and a small image-classifier
+    test. Nobody could find the hidden signal by looking.
+  result: A resemblance to inheritance among kin, with no biological mechanism shared.
+  would_change_mind: The trait being carried by visible content after all, or transfer between unrelated
+    models.
+  why_matters: The records and life stages are about copying; this shows records that only a related copier
+    can read, a new kind of inheritance channel among minds made of data.
+  written_by: 'Claude (first draft, 2026-12-19; field owner to check; check closely: an Anthropic result
+    added by a Claude seat)'
