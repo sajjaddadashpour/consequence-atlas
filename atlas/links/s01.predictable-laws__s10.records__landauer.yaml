@@ -6,6 +6,10 @@ condition: "true"
 sources:
 - landauer1961
 - derive.d7
+lean:
+- theorem: Atlas.Derivations.D7.landauer_300K
+  shows: "k_B T ln 2 at T = 300 K is between 0.017915 and 0.017925 eV, with the exact SI values of k_B and e as definitions and ln 2 entering only as a number between 0.693147 and 0.693148. The principle itself (Landauer 1961) is imported, not proved."
+  inputs: [derive.d7, landauer1961]
 status: active
 notes: Each erased record bit costs at least k_B T ln 2 = 0.018 eV at 300 K. Always PASS; a cost, not a gate.
 plain:
