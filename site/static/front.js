@@ -8,9 +8,10 @@
   var metro = $("metro"), sp = $("sp"), rp = $("rp");
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function row(t, v) { return v ? "<dt>" + t + "</dt><dd>" + esc(v) + "</dd>" : ""; }
-  // Gardener mark: {team, date} of the latest confirmation, or null. Shown beside the label or verdict tag.
+  // Gardener mark: {team, date, checked, mark?} of the latest confirmation, or null. Shown beside the label or verdict tag.
+  // mark is how it was checked (Proved, Sourced, Modelled by us); without it the kind was not recorded.
   function confirmHTML(cf) {
-    if (cf && cf.team) return "<span class=\"confirm yes\">Checked by " + esc(cf.team) + (cf.date ? " <time datetime=\"" + esc(cf.date) + "\">" + esc(cf.date) + "</time>" : "") + (cf.checked && cf.checked.length ? ": " + esc(cf.checked.join(", ")) : "") + "</span>";
+    if (cf && cf.team) return "<span class=\"confirm yes\">" + (cf.mark ? "<b>" + esc(cf.mark) + "</b> · checked by " : "Checked by ") + esc(cf.team) + (cf.date ? " <time datetime=\"" + esc(cf.date) + "\">" + esc(cf.date) + "</time>" : "") + (cf.checked && cf.checked.length ? ": " + esc(cf.checked.join(", ")) : "") + "</span>";
     return "<span class=\"confirm\">Not checked yet</span>";
   }
   function safeUrl(u) { return /^https:\/\/github\.com\//.test(u || "") ? u : "#"; }
