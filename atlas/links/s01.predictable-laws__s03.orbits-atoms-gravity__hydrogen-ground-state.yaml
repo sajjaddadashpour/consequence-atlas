@@ -5,6 +5,19 @@ label: DERIVED
 condition: dimensions == 3
 sources:
 - derive.d2
+lean:
+- theorem: Atlas.Derivations.D2.n3_eigenfunction
+  shows: "n = 3: given e' = -e/2 and e'' = e/4, u = r e solves the radial equation pointwise with energy -1/4. An ODE identity only: not that u(0) = 0, that u is normalizable, or that -1/4 is the lowest energy."
+  inputs: [derive.d2]
+- theorem: Atlas.Derivations.D2.n3_bounded
+  shows: "n = 3: the scaled energy A t^2 - B t is bounded below (A > 0)."
+  inputs: [derive.d2]
+- theorem: Atlas.Derivations.D2.n5_collapse
+  shows: "n = 5: the scaled energy A t^2 - B t^3 has no lower bound, so there is no ground state. The integral scalings behind it are assumed, and the numerical eigenvalues in derived.json are not checked."
+  inputs: [derive.d2]
+- theorem: Atlas.Derivations.D2.n4_critical
+  shows: "n = 4: a one-line ring identity, A t^2 - B t^2 = (A - B) t^2 (kinetic and potential scale alike)."
+  inputs: [derive.d2]
 status: active
 notes: 'PASS n = 3: numeric E = -0.2500 test units (exact -1/4). FAIL n = 4 (1/r^2 at the collapse threshold) and n = 5 (energy falls without bound as the core shrinks). WEAK n <= 2: everything binds; chemistry unrecognisable (no source; flagged). PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n >= 4, where l.s03.gravity-orbits FAILs in the same stage.'
 plain:

@@ -239,3 +239,36 @@ def test_audit_covers_every_declaration():
     declared = sum(len(re.findall(r"^\s*(?:private\s+)?theorem\s", _strip_comments(f.read_text(encoding="utf-8")), re.M))
                    for f in LEAN_SOURCES if f.parts[-1] not in ("Main.lean", "Audit.lean"))
     assert int(m.group(2)) >= declared > 0
+
+
+def _bound_theorems() -> list[str]:
+    from verify.validate import validate_root
+
+    names: list[str] = []
+    for d in validate_root(ROOT).documents:
+        if d.kind == "link" and isinstance(d.document, dict):
+            names.extend(e["theorem"] for e in d.document.get("lean") or []
+                         if isinstance(e, dict) and isinstance(e.get("theorem"), str))
+    return sorted(set(names))
+
+
+def test_bound_theorems_build_on_standard_axioms_only(tmp_path):
+    """Every theorem an atlas link names (`lean:`) is checked by Lean itself here, not only found by
+    name: it must elaborate, and `#print axioms` must show nothing beyond the standard three (no
+    sorryAx, no Lean.ofReduceBool)."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    names = _bound_theorems()
+    assert names, "no atlas link names a Lean theorem"
+    probe = tmp_path / "Bound.lean"
+    probe.write_text("import AtlasRules\n" + "".join(f"#print axioms {n}\n" for n in names), encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    seen = 0
+    for line in run.stdout.splitlines():
+        if m := re.match(r"'([^']+)' depends on axioms: \[(.*)\]", line):
+            seen += 1
+            used = {a.strip() for a in m.group(2).split(",") if a.strip()}
+            assert used <= STANDARD_AXIOMS, f"{m.group(1)} uses {sorted(used - STANDARD_AXIOMS)}"
+        elif re.match(r"'([^']+)' does not depend on any axioms", line):
+            seen += 1
+    assert seen == len(names), run.stdout

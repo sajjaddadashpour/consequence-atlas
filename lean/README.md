@@ -95,12 +95,17 @@ and whether a formal statement says what the card means in words.
 
 ## Proposed next steps
 
-1. **Bind DERIVED to Lean.** A link labelled DERIVED names its Lean theorem (`lean: D5.z_fis_ours`);
-   the validator requires that the theorem exists, uses only standard axioms, and that each of its
-   hypotheses matches an IMPORTED or ASSUMED source on the link. Then "DERIVED" means "checked by a
-   machine from the listed inputs". CONJECTURE until built. Two things first: a stated format for
-   matching a Lean hypothesis to a source id (or the match is decided by eye), and the model rules
-   above turned into hypotheses that those sources point to.
+1. **Bind DERIVED to Lean.** *Started.* A DERIVED or DERIVED-UNDER-ASSUMPTION link names the
+   theorems that check it, each with what it shows and its `inputs` (the link's source ids whose
+   content enters as a definition or hypothesis):
+   `lean: [{theorem: Atlas.Derivations.D5.z_fis_ours, shows: "...", inputs: [derive.d5, rohlf1994]}]`.
+   `python3 -m verify` requires each theorem to be declared and each input to be one of the link's
+   sources; `test_bound_theorems_build_on_standard_axioms_only` has Lean print each theorem's axioms
+   and fails on anything beyond the standard three. Eight links are bound (d1, d2, d3, d5, d6, d7,
+   d9, d10). The match of a hypothesis to a source is still read by a reviewer, and the model rules
+   above are still definitions, not hypotheses. A binding never raises a label or marks a link
+   checked; `l.s01a.toy-arrow` (us27, a simulation) and `l.s07g.baryon-silk` (no derivation in Lean)
+   stay unbound.
 2. **Add Mathlib** to prove the calculus hypotheses (d1, d2, d11) and the irrational bounds (ln 2, π).
 3. **Type the six legacy refs** so the weakest-link flags become enforced errors or go away.
 4. **Verified numerics** (interval arithmetic) for results like d2's eigenvalues.
