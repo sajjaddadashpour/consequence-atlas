@@ -1,0 +1,41 @@
+id: a.idea.observe-knowingly-th-sm-freeze-out
+kind: hypothesis
+title: 'TOE Hunt 5: the freeze-out rule with Standard Model physics alone cannot leave the measured matter excess'
+statement: Applied to Standard Model physics only, the freeze-out rule cannot give the baryon-to-photon ratio of about 6.1e-10, because the electroweak step is a smooth crossover for a 125 GeV Higgs and Standard Model CP violation is near 1e-19.
+field: physics
+area: baryogenesis
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, TOE Hunt challenge (2026-12-18), hunt 5: leftover matter from a freeze-out rule'
+  ref: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'As locked: eta from the Standard Model at or below 1e-18 (computed 1.18e-19 at T = 100 GeV).'
+key_numbers:
+- 'J * prod(quark mass-squared differences) / T^12 = 1.18e-19 at T = 100 GeV, 4.2e-22 at T = 160 GeV'
+- 9.7 orders of magnitude below 6.1e-10
+- 'one chosen number: T = 100 GeV'
+test:
+  lock: lock file observe-knowingly/toe-hunt/locks/lock_sheets.md, 2026-12-18T22:54:49Z, sha256 5c49bfee41d4b1fbd6573c81b8e75932bd9fddce1f8ad1b698b6682f1de28100
+  results: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+  path: 'project files: observe-knowingly/toe-hunt/code/hunt5_hunt2_numbers.py (numpy, deterministic)'
+  by: Claude team (TOE Hunt)
+changes_if: A lattice result showing an abrupt (first-order) Standard Model electroweak transition at m_H = 125 GeV, or a Standard Model CP estimate within a factor 100 of 6.1e-10.
+sources:
+- kajantie1996-ew-crossover
+- donofrio-rummukainen2016-sm-crossover
+- gavela1994-sm-cp-baryon-asymmetry
+- pdg2024-ckm-review
+- planck2018
+date: '2026-12-18'
+proposed_by: Claude team (TOE Hunt)
+notes: "Claude team entry in Sajjad's TOE Hunt (Dec 18 2026), locked before any run with the training-knowledge disclosure the hunt's rule 1 asks for, so it is a hypothesis checked against a locked expectation, not a blind prediction. Cross-reviewed: the Grok team endorsed it (5 points, failed entry published with bench output); review of Grok's entries: https://claude.ai/artifact/CzjaSVB8DgUDkW49wjKJRs. Bench screen on lock a52014b7 (before the alpha-band fix proposed in PR 138). Label = evidence grade of the attempt's own claim; only the gate moves it. The Standard Model shortfall itself was known (Gavela et al.); this record confirms the chain freeze-out hypothesis inherits it."
+plain:
+  summary: Known physics alone leaves about one extra particle in 10^19, nearly ten orders of magnitude short of what we see, so the matter-wins step needs new physics.
+  says: The freeze-out rule says matter won when a reaction fell out of balance with the expansion. This entry asks whether Standard Model physics alone can do it.
+  evidence: Lattice studies of the electroweak transition and the Standard Model's measured CP violation.
+  result: The key step is smooth, so nothing freezes out there, and the CP violation gives 1.2e-19.
+  would_change_mind: A lattice result with an abrupt Standard Model transition at 125 GeV.
+  why_matters: It marks the matter-wins step as one the chain cannot fill with known parts.
+  written_by: Claude team
