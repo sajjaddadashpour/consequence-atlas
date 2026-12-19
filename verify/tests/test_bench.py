@@ -65,3 +65,31 @@ def test_report_is_current():
     with tempfile.TemporaryDirectory() as tmp:
         fresh = write_report(Path(tmp) / "REPORT.md").read_text(encoding="utf-8")
     assert fresh == (core.BENCH / "REPORT.md").read_text(encoding="utf-8"), "run: python3 -m bench report"
+
+
+def test_alpha_check_follows_measured_uncertainty():
+    """c.alpha-value rejects near-miss numerology (Wyler) and accepts every precise measurement.
+
+    Values: CODATA 2022 137.035999177(21); cesium (Parker 2018) 137.035999046(27);
+    rubidium (Morel 2020) 137.035999206(11); electron magnetic moment (Fan 2023) 137.035999166(15).
+    """
+    import math
+
+    ledger = {c["id"]: c for c in core.load_ledger()}
+    check = ledger["c.alpha-value"]
+
+    def verdict(inverse_alpha):
+        props = {"constants.alpha_predicted": True, "constants.inverse_alpha": inverse_alpha}
+        return core.evaluate(check, props)
+
+    for measured in (137.035999177, 137.035999046, 137.035999206, 137.035999166):
+        assert verdict(measured) == core.PASS, measured
+
+    wyler = 1 / (9 / (8 * math.pi ** 4) * (math.pi ** 5 / (2 ** 4 * math.factorial(5))) ** 0.25)
+    assert abs(wyler - 137.0360824) < 1e-6
+    assert verdict(wyler) == core.FAIL
+    for numerology in (136.0, 137.0, 137.036):
+        assert verdict(numerology) == core.FAIL, numerology
+
+    low, high = check["check"]["between"]
+    assert high - low < 1e-6, "band must stay near the measured spread, not thousands of uncertainties wide"
