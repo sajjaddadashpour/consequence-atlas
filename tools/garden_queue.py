@@ -17,10 +17,22 @@ Uncited and unlinked records come first. The gardener completes the sources and 
 the record, and then adds a ``confirmed`` entry naming their team from TEAMS.yaml. This tool only
 reads; it never writes a record, and confirming never changes a label.
 
+With ``--by-weight`` the queue is ranked instead by what rests on each record, with a check route
+for each (verify/kernel.py, docs/design/checking-kernel.md):
+
+1. high and unchecked: created above CONJECTURE, or an attempt whose verdict is SURVIVED;
+2. changed since checked: edited after its newest ``confirmed`` entry;
+3. everything else not yet confirmed.
+
+Within a lane: heavier first (records resting on it, at any depth), then the higher label, then
+uncited first. Lanes 1 and 2 need git history; in a shallow clone they are skipped and the report
+says so. The ranked list is a list of gaps: keep it in the repo and the Board, not on the site.
+
 Usage:
     python3 tools/garden_queue.py              # markdown report
     python3 tools/garden_queue.py --limit 20
     python3 tools/garden_queue.py --json       # machine output
+    python3 tools/garden_queue.py --by-weight --limit 50
 """
 
 from __future__ import annotations
@@ -33,6 +45,10 @@ from pathlib import Path
 from ruamel.yaml import YAML
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from verify import kernel  # noqa: E402
 KIND_ORDER = ("link", "crosslink", "attempt", "question", "card")
 HAS_SOURCES = frozenset({"link", "crosslink", "attempt"})
 
@@ -95,8 +111,10 @@ def _crosslink_out(doc: dict) -> set[str]:
     return refs
 
 
-def collect(root: Path) -> list[dict]:
-    """One row per record: kind, id, path, label, and the three gardener flags."""
+def collect(root: Path, docs: dict | None = None) -> list[dict]:
+    """One row per record: kind, id, path, label, and the three gardener flags.
+
+    Pass a dict as ``docs`` to also receive every record as id -> (kind, path, document)."""
     root = root.resolve()
     links = _load_yaml_dir(root / "atlas" / "links")
     crosslinks = _load_yaml_dir(root / "atlas" / "crosslinks")
@@ -130,6 +148,8 @@ def collect(root: Path) -> list[dict]:
         if kind in HAS_SOURCES:
             uncited = not _strs(doc.get("sources"))
         confirmed = isinstance(doc.get("confirmed"), list) and bool(doc["confirmed"])
+        if docs is not None:
+            docs[doc["id"]] = (kind, path.relative_to(root).as_posix(), doc)
         rows.append(
             {
                 "kind": kind,
@@ -242,14 +262,140 @@ def markdown(rows: list[dict], limit: int | None) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _sources(root: Path) -> dict[str, dict]:
+    try:
+        data = json.loads((Path(root) / "sources" / "sources.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    items = data if isinstance(data, list) else []
+    return {s["id"]: s for s in items if isinstance(s, dict) and isinstance(s.get("id"), str)}
+
+
+LANES = ("high and unchecked", "changed since checked", "not confirmed")
+
+
+def by_weight(root: Path, use_history: bool = True) -> dict:
+    """The ranked queue: every record that needs a check, with weight, lane and route."""
+    root = Path(root).resolve()
+    docs: dict[str, tuple[str, str, dict]] = {}
+    rows = collect(root, docs)
+    flags = {r["id"]: r for r in rows}
+    records = {rid: (kind, doc) for rid, (kind, _, doc) in docs.items()}
+    weight = kernel.weights(kernel.dependency_graph(records))
+    sources = _sources(root)
+    lean = kernel.lean_files(root)
+    hist = kernel.history(root, {path for _, path, _ in docs.values()}) if use_history else None
+    first_label: dict[str, str | None] = {}
+    if hist is not None:
+        first_label = kernel.labels_when_added(root, {
+            path: hist[path]["added"] for _, path, doc in docs.values()
+            if doc.get("label") in kernel.ABOVE_CONJECTURE and hist.get(path, {}).get("added")
+        })
+
+    out = []
+    for rid, (kind, path, doc) in docs.items():
+        code, words = kernel.route(kind, doc, sources, lean)
+        if code == kernel.NONE:
+            continue
+        label = doc.get("label") if isinstance(doc.get("label"), str) else None
+        checked = kernel.latest_check(doc)
+        lane = None
+        why = ""
+        if hist is not None:
+            h = hist.get(path) or {}
+            if checked is None:
+                if kind == "attempt" and doc.get("verdict") == "SURVIVED":
+                    lane, why = 0, "verdict SURVIVED"
+                else:
+                    first = first_label.get(path)
+                    if first in kernel.ABOVE_CONJECTURE:
+                        lane, why = 0, f"created at {first}"
+            elif h.get("changed") and h["changed"] > checked:
+                edited = kernel.edited_after_check(root, path, kernel.latest_entry(doc))
+                if edited:
+                    lane, why = 1, f"edited {edited}, checked {checked}"
+        if lane is None:
+            if checked is not None:
+                continue
+            lane = 2
+        total, direct = weight[rid]
+        out.append({
+            "id": rid, "kind": kind, "path": path, "label": label,
+            "lane": LANES[lane], "why": why, "weight": total, "direct": direct,
+            "route": code, "route_words": words, "uncited": bool(flags[rid]["uncited"]),
+            "_key": (lane, -total, -kernel.LABEL_ORDER.get(label or "", -1), not flags[rid]["uncited"], rid),
+        })
+    out.sort(key=lambda r: r["_key"])
+    for r in out:
+        del r["_key"]
+    heavy = [rid for rid, (t, _) in weight.items() if t > 0]
+    return {
+        "records": len(rows),
+        "confirmed": sum(1 for r in rows if r["confirmed"]),
+        "rested_on": len(heavy),
+        "rested_on_unconfirmed": sum(1 for rid in heavy if not flags[rid]["confirmed"]),
+        "history": hist is not None,
+        "routes": {c: sum(1 for r in out if r["route"] == c) for c in kernel.ROUTES if c != kernel.NONE},
+        "lanes": {name: sum(1 for r in out if r["lane"] == name) for name in LANES},
+        "queue": out,
+    }
+
+
+def markdown_by_weight(result: dict, limit: int | None) -> str:
+    todo = result["queue"]
+    shown = todo if limit is None else todo[:limit]
+    lines = [
+        "# Gardener queue, by weight",
+        "",
+        f"- Records: {result['records']}, confirmed: {result['confirmed']}",
+        f"- Records that something rests on: {result['rested_on']}, of which not confirmed: "
+        f"{result['rested_on_unconfirmed']}",
+        "- Lanes: " + ", ".join(f"{k}: {v}" for k, v in result["lanes"].items()),
+        "- Routes: " + ", ".join(f"{k}: {v}" for k, v in result["routes"].items()),
+    ]
+    if not result["history"]:
+        lines.append("- No git history here (shallow clone): the two jump lanes were skipped.")
+    lines += [
+        "",
+        f"## Queue ({len(shown)} of {len(todo)})",
+        "",
+        "| # | Record | Kind | Label | Rests on it (direct) | Lane | Route |",
+        "| ---: | --- | --- | --- | ---: | --- | --- |",
+    ]
+    for i, r in enumerate(shown, 1):
+        lane = r["lane"] + (f" ({r['why']})" if r["why"] else "")
+        lines.append(f"| {i} | `{r['id']}` | {r['kind']} | {r['label'] or ''} | {r['weight']} ({r['direct']}) "
+                     f"| {lane} | {r['route_words']} |")
+    lines += [
+        "",
+        "Run the check the route names, then add a `confirmed` entry (team from TEAMS.yaml, by, date, "
+        "checked). Confirming never changes the label. Keep this list off the public site.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="List atlas records that still need a gardener.")
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="Atlas root (default: this repository).")
     parser.add_argument("--json", action="store_true", help="Print JSON instead of markdown.")
     parser.add_argument("--limit", type=int, default=None, help="Show at most N queue entries.")
+    parser.add_argument("--by-weight", action="store_true",
+                        help="Rank by what rests on each record, with a check route (verify/kernel.py).")
+    parser.add_argument("--no-history", action="store_true",
+                        help="With --by-weight: skip the git-history lanes.")
     args = parser.parse_args(argv)
     if args.limit is not None and args.limit < 0:
         parser.error("--limit must be 0 or more")
+    if args.by_weight:
+        result = by_weight(args.root, use_history=not args.no_history)
+        if args.json:
+            if args.limit is not None:
+                result = {**result, "queue": result["queue"][: args.limit]}
+            json.dump(result, sys.stdout, ensure_ascii=False, indent=2)
+            sys.stdout.write("\n")
+        else:
+            sys.stdout.write(markdown_by_weight(result, args.limit))
+        return 0
     rows = collect(args.root)
     if args.json:
         todo = queue(rows)
