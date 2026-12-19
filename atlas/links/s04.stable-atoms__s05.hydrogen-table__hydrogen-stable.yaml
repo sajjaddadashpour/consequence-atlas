@@ -18,14 +18,8 @@ lean:
 - theorem: Atlas.Derivations.D9.stable_iff
   shows: "With E < 0: hydrogen is stable (m_e < Q + E x) exactly when x = alpha/alpha0 < (Q - m_e)/(-E), for every Q, E and x."
   inputs: [derive.d9]
-- theorem: Atlas.Derivations.D9.central
-  shows: "With Q = 2.52 and E = -1.00 MeV, the limit is between 2.005 and 2.015 times ours (0.01465 to 0.01467 in alpha). Q and E are imported."
-  inputs: [derive.d9, borsanyi2015]
-- theorem: Atlas.Derivations.D9.band_low
-  shows: "Low end of the band, with the errors on Q and E: between 1.475 and 1.485."
-  inputs: [derive.d9, borsanyi2015]
-- theorem: Atlas.Derivations.D9.band_high
-  shows: "High end of the band: between 2.725 and 2.735."
+- theorem: Atlas.Derivations.D9.limit_cited
+  shows: "From Q = 2.52, E = -1.00 MeV and their combined errors, taken as one Cites borsanyi2015 hypothesis: the limit is 2.005 to 2.015 times ours, band 1.475-1.485 to 2.725-2.735. m_e is derive.py's value, a definition. Replaces the three uncited theorems central, band_low and band_high, which Lean still checks."
   inputs: [derive.d9, borsanyi2015]
 status: active
 notes: m_n - m_p = Q + E*(alpha/alpha0), Q = 2.52 +/- 0.29 MeV (QCD), E = -1.00 +/- 0.16 MeV (QED) (Borsanyi et al. 2015). Hydrogen is stable against electron capture iff m_n - m_p > m_e = beta * 938.272 MeV. PASS if stable over the whole 1-sigma box, FAIL if unstable over all of it, else CONTESTED. At beta = ours the central critical alpha is 2.01 x ours (0.01466); band 1.48-2.73 x ours.
