@@ -7,7 +7,7 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 .PHONY: validate test bundle site stages sources sources-online bench
 
 validate:
-	cd "$(ROOT)" && $(PYTHON) -m verify && $(PYTHON) -m verify.gen_stages --check && $(PYTHON) -m bench check
+	cd "$(ROOT)" && $(PYTHON) -m verify && $(PYTHON) -m verify.gen_stages --check && $(PYTHON) -m bench check && $(PYTHON) -m verify.theory_checks check
 
 sources:
 	cd "$(ROOT)" && $(PYTHON) -m verify.sources_resolve

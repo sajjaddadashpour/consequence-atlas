@@ -1,0 +1,19 @@
+# The fields a theory is sent with. The form that receives theories asks for exactly these.
+# Copy this file, fill it in, and run:
+#   python3 -m verify.theory_checks draft my-theory.yaml --id tc.YYYY-MM-DD.short-name
+
+title: ""            # required, up to 140 characters
+name_to_show: ""     # required: any name the author wants shown (real, made up, or a social handle)
+submitted: ""        # time it arrived, e.g. 2026-12-17T01:30:00Z
+statement: ""        # required, up to 3,000 characters, plain text
+falsifier: ""        # required: what observation would show it wrong
+areas: []            # one or more of: gravity, spacetime, quantum, particles, cosmology, other
+pieces: []           # optional: ids from bench/ingredients/catalog.yaml, e.g. i.gravity.gr
+predictions: {}      # optional: quantity: value, from the 57 quantities the bench reads,
+                     # e.g. gravity.gw_speed_offset: 0.0. Leave a quantity out if it doesn't say.
+ai_helped: ""        # optional: which AI helped, if any
+link: null           # optional: https:// link to a longer write-up
+consent:
+  publish_cc_by: false              # must be true: publish it under CC BY 4.0 once reviewed
+  automated_check_understood: false # must be true: an automated check, not peer review
+# An email for follow-up, if given, stays in the private intake only and never goes in this file.
