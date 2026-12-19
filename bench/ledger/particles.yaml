@@ -240,13 +240,14 @@ constraints:
   tier: hard
   sector: particles
   mode: numeric
-  title: A theory that predicts the fine-structure constant must get 137.036, not an integer
-  requirement: If the candidate predicts the inverse fine-structure constant, the value must lie between 137.0355 and 137.0365 (measured 137.035999). Eddington claimed 136, then 137.
+  title: A theory that predicts the fine-structure constant must match its measured value, 137.035999177
+  requirement: If the candidate predicts the inverse fine-structure constant, the value must lie between 137.035999072 and 137.035999282, five standard uncertainties around the CODATA 2022 value 137.035999177(21). Eddington claimed 136, then 137; later formulas such as Wyler's (about 137.03608) also fall outside.
   applies_if: {path: constants.alpha_predicted, equals: true}
-  check: {path: constants.inverse_alpha, between: [137.0355, 137.0365]}
+  check: {path: constants.inverse_alpha, between: [137.035999072, 137.035999282]}
   bound_basis: generous
+  bound_note: Five standard uncertainties (5 x 0.000000021) around CODATA 2022. Tightened on 2026-12-19 from 137.0355-137.0365, which let numerology such as Wyler's formula pass (flaw found in the TOE Hunt by the Claude race team).
   evidence_kind: experiment
-  sources: [pdg2024-review-of-particle-physics]
+  sources: [codata2022, pdg2024-review-of-particle-physics]
   derived_from:
     killed_by: [a.prog.eddington]
     rival_sets: [q.physics.fine-tuning]
@@ -254,9 +255,9 @@ constraints:
   plain:
     summary: The strength of electromagnetism is about 1/137.036, so a theory that derives it as exactly 1/137 is wrong.
     says: The fine-structure constant sets how strongly light and charge interact. Eddington claimed to derive its inverse as 136, then 137.
-    evidence: Precision measurements summarised by the Particle Data Group.
-    result: Eddington's integer value fails.
-    would_change_mind: Nothing realistic; the measured value is known to many more digits than this band.
+    evidence: Precision measurements, as summarised by CODATA 2022 and the Particle Data Group.
+    result: Eddington's integer value fails, and so does any formula that lands near 137.036 but misses the measured digits.
+    would_change_mind: A new measurement that moves the value outside this band.
     why_matters: Deriving this number is a long-standing target. The check guards against numerology.
     written_by: Claude (first draft, 2026-12-15; field owner to check)
 
