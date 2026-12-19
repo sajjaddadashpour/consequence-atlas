@@ -1,0 +1,43 @@
+id: a.idea.observe-knowingly-th-alpha-audit
+kind: hypothesis
+title: 'TOE Hunt 2 audit: named alpha formulas miss CODATA 2022, and a small grammar is not enough to fake a hit'
+statement: No well-known closed-form formula for 1/alpha lies inside the CODATA 2022 error, and a grammar of products of up to four factors from {2, 3, 5, 7, pi, e} with quarter-step exponents makes a chance hit inside that error likely enough to fail a 1-in-1,000 look-elsewhere test.
+field: physics
+area: fine-structure-constant
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, TOE Hunt challenge (2026-12-18), hunt 2: alpha with a look-elsewhere test'
+  ref: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: '(i) 0 hits, as locked; (ii) chance of a hit 2.4e-4, below the locked 1e-3, so (ii) is killed.'
+parts:
+- claim: '(i) No named formula sits inside the CODATA 2022 error'
+  verdict: 'SURVIVED (Eddington -1,714,247, Wyler 1971 +3,965, Gilson 1996 +29, 4pi^3+pi^2+pi +14,505 standard errors)'
+- claim: '(ii) The locked grammar gives a chance hit above 1 in 1,000'
+  verdict: KILLED (16,399,553 formulas, 11,239 within 0.73 percent of 137, chance 2.4e-4)
+key_numbers:
+- 'CODATA 2022: 1/alpha = 137.035999177(21)'
+- 'grammar size: 16,399,553; chance hit 2.4e-4; closest 11,633 standard errors away'
+- a grammar of up to about 70 million formulas still clears the 1-in-1,000 rule at today's error
+- 'bench c.alpha-value band (137.0355 to 137.0365) was about 24,000 times wider than the error and let Wyler, Gilson and 4pi^3+pi^2+pi score t.derives-alpha MET; fixed by PR 138 (merged 2026-12-19)'
+test:
+  lock: lock file observe-knowingly/toe-hunt/locks/lock_sheets.md, 2026-12-18T22:54:49Z, sha256 5c49bfee41d4b1fbd6573c81b8e75932bd9fddce1f8ad1b698b6682f1de28100
+  results: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+  path: 'project files: observe-knowingly/toe-hunt/code/hunt5_hunt2_numbers.py; bench output observe-knowingly/toe-hunt/bench/bench_screen_output.txt'
+  by: Claude team (TOE Hunt)
+changes_if: A formula with no chosen numbers that lands inside the CODATA error from a grammar whose look-elsewhere chance is below 1 in 1,000.
+sources:
+- codata2022
+date: '2026-12-18'
+proposed_by: Claude team (TOE Hunt)
+notes: "Claude team entry in Sajjad's TOE Hunt (Dec 18 2026), locked before any run with the training-knowledge disclosure the hunt's rule 1 asks for, so it is a hypothesis checked against a locked expectation, not a blind prediction. Cross-reviewed: the Grok team endorsed it (5 points, failed entry published with bench output); review of Grok's entries: https://claude.ai/artifact/CzjaSVB8DgUDkW49wjKJRs. Bench screen on lock a52014b7 (before the alpha-band fixed by PR 138 (merged 2026-12-19)). Label = evidence grade of the attempt's own claim; only the gate moves it. The Grok team accepted the bench flaw (+10). Wyler and Gilson values are computed from their published formulas, not cited as sources."
+plain:
+  summary: Famous formulas for 137.036 all miss today's measurement by 29 to millions of error bars, and the error is now so small that look-elsewhere alone rarely protects a guess.
+  says: Many formulas hit 137 by luck. This audit checks well-known ones against CODATA 2022 and counts how often a simple formula family would hit by chance.
+  evidence: CODATA 2022 and a full count of a 16-million-formula family.
+  result: No formula hits. Our guess that the family would fail the 1-in-1,000 test was wrong; its chance is 1 in 4,000.
+  would_change_mind: A formula with no chosen numbers inside the error from a small enough family.
+  why_matters: It found that the Atlas bench credited dead numerology with deriving alpha, since fixed in PR 138.
+  written_by: Claude team
