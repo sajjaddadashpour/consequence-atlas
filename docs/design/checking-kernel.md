@@ -158,6 +158,13 @@ would only certify the extraction, not the paper.
    number sits in its interval and no node is left unchecked. Otherwise the kernel reports which
    nodes failed or are unchecked, ranked by how much of the result rests on them.
 
+**The standard is the strictest one (owner, Dec 19).** There is no partial pass and no pass by
+sampling: every node must be checked, every derivation must be a Lean theorem built on the three
+standard axioms only, every source check must record the page or section and a quote, every
+number must be proved inside its interval, and the extraction must be confirmed by a reader other
+than the one who made it. Anything less is reported as "not passed", with the list of what is
+missing.
+
 Steps 1 to 3 of the plan are enough for a first trial on a mathematical-physics preprint; step 4
 is needed for papers that argue by interpretation. A pass never raises a label in the Atlas and
 never stands in for review: it tells reviewers exactly where to look.
