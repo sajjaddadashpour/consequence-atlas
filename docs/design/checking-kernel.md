@@ -118,5 +118,49 @@ starts only after the one before it merges.
    never as facts. Lean then shows which conclusions follow from which stated values; it never
    says which values are right.
 
+### Where this is going: a kernel test for a new paper
+
+The owner's end goal (Dec 19, 2026): take a new paper that has not been peer reviewed, for
+example a fresh arXiv preprint or one written by an AI, run it through the kernel, and get a
+pass that carries the same weight a Lean check carries for a mathematical proof.
+
+**What a pass can certify, and what it cannot.** A Lean check does not say a theorem is true
+in the world. It says every step follows from the stated axioms and definitions. A kernel pass
+must mean the same kind of thing, and no more:
+
+- every step of the paper's argument follows from premises the kernel lists explicitly;
+- every borrowed fact is named (`Cites src P`) and checked against that source;
+- every measurement is an interval with its source, and every number computed from it is
+  proved to land where the paper says (step 2);
+- every modelling choice is listed as a premise of the authors' own, not hidden in a step;
+- every interpretive claim is defeasible and shows what would withdraw it (step 4).
+
+A pass does **not** certify that the premises are true, that the cited source is right, or that
+the paper's own new measurements are sound. Those are listed in the pass, not settled by it. The
+output of a pass is therefore two things: "the argument is valid", and the exact list of what a
+reader must accept to accept the result, with the weakest layer it rests on.
+
+**The one gap to keep visible.** Lean has the same gap: it checks the formal statement, not
+whether the formal statement says what the English says. For a paper, that gap is the
+extraction step, turning its text into claims, steps and premises. A model (Claude or Grok) can
+do the extraction, but its output is untrusted until a second reader confirms that each extracted
+premise and step matches the paper, and the pass names who confirmed it. Without that, a pass
+would only certify the extraction, not the paper.
+
+**How it would run, using the layers above.**
+
+1. Intake: split the paper into an Atlas-shaped chain (claims, steps, `depends_on`), with each
+   node pointing to the place in the paper it comes from.
+2. Route each node: math and logic to a Lean theorem; a cited fact to `Cites` plus a source check
+   (arXiv public API); a number to an interval check; a modelling choice to a named premise; an
+   interpretation to the defeasible layer.
+3. Verdict: **pass** only if every derivation step is proved, every citation is sourced, every
+   number sits in its interval and no node is left unchecked. Otherwise the kernel reports which
+   nodes failed or are unchecked, ranked by how much of the result rests on them.
+
+Steps 1 to 3 of the plan are enough for a first trial on a mathematical-physics preprint; step 4
+is needed for papers that argue by interpretation. A pass never raises a label in the Atlas and
+never stands in for review: it tells reviewers exactly where to look.
+
 What stays out of every layer: no new axioms; no layer raises a label; and the queue of what is
 weak or unchecked stays off the public site.
