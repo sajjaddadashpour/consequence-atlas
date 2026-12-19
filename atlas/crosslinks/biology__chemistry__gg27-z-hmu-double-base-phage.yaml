@@ -1,0 +1,42 @@
+id: x.biology.gg27-z-hmu-double-base-phage
+a:
+  field: biology
+  pattern: An uncultured wastewater phage may replace adenine with 2-aminoadenine (Z) and thymine with
+    5-hydroxymethyluracil (hmU) in the same DNA, a pairing not reported in any natural genome.
+  refs:
+  - l.s11.water-carbon
+b:
+  field: chemistry
+  pattern: 'Base chemistry: a Z + hmU sum explains 94% of the cut pattern in Indian samples, either alone
+    at most 59%; a 17-kb operon encodes PurZ and a likely hmU synthase.'
+connection: Both patterns appear along the whole New Zealand genome with weights near reference strength
+  (0.96 Z, 1.07 hmU). The bases were never measured chemically, and the patterns cannot exclude two separate
+  phages.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Chemical analysis of the DNA finds ordinary A or T.
+sources:
+- claude-conjecture-27
+related:
+- x.biology.genetic-code-flexibility-leads
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 27 (a wastewater phage may swap both A and T for modified bases). Guessed
+  future link (basis: guess): an altered DNA alphabet bears on how fixed life''s chemistry must be (chemistry
+  to life). Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted
+  2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add leads where a future link can be guessed,
+  since progress elsewhere can make a card viable). UNTESTED: nothing on this card has been checked by
+  experiment.'
+plain:
+  summary: A sewage virus may build its DNA with two unusual letters at once.
+  says: DNA uses four chemical letters. This virus may swap two of them, A and T, for chemically altered
+    versions at the same time, which no natural genome is known to do.
+  evidence: DNA cutting patterns and the virus's genes; the bases were not measured directly.
+  result: 'Untested: no experiment has checked it yet.'
+  would_change_mind: Chemical tests finding ordinary letters.
+  why_matters: It shows the chemical alphabet of heredity is more flexible than four fixed letters, which
+    matters for how unique life's chemistry has to be.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

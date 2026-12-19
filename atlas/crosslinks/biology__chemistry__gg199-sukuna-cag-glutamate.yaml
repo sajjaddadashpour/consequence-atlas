@@ -1,0 +1,42 @@
+id: x.biology.gg199-sukuna-cag-glutamate
+a:
+  field: biology
+  pattern: In Sukunaarchaeum and most known relatives (archaea with extremely small genomes), CAG may
+    be read mainly as glutamate while CAA stays glutamine.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'tRNA identity chemistry: in typical archaea 5,970 of 6,040 CAG-reading tRNA genes have A1:U72,
+    but in Sukunaarchaeum and all 14 relatives'' genes it is G1:C72.'
+connection: CAG aligns with glutamate at 29 of 47 conserved sites in Sukunaarchaeum and 163 of 284 across
+  ten relatives, with glutamine at only 1 and 6. Genome reduction could bias the method.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Protein data show CAG read as glutamine.
+sources:
+- claude-conjecture-199
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 199 (tiny-genome archaea may translate CAG as glutamate). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Archaea with tiny genomes may have changed a codon's meaning by losing one enzyme step.
+  says: In these very reduced archaea, the codon CAG may give glutamate instead of glutamine, perhaps
+    because the cell dropped the step that converts one to the other.
+  evidence: Alignments and tRNA features; no protein data.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Protein sequencing showing glutamine.
+  why_matters: A code change from skipping one chemical step shows how codes can drift when genomes shrink.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

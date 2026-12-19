@@ -1,0 +1,45 @@
+id: x.biology.gg30-protist-four-base-proline
+a:
+  field: biology
+  pattern: In mitochondria of two unnamed marine protists, about 85% of prolines may be encoded by four-base
+    codons (UCU or UCC plus an extra base) instead of CCN triplets.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Quadruplet decoding: a tRNA would pair with four bases, so codon length itself is part of
+    the code.'
+connection: 938 of 940 RNA observations kept the fourth base; 136 of 142 quadruplets align with proline
+  at conserved sites versus 4 of 94 control serine triplets. Ribosomal slippage onto CUN remains the default
+  explanation.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Protein sequencing shows the quadruplets are read by slippage, not by four-base pairing.
+sources:
+- claude-conjecture-30
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg42-cggn-quadruplet
+- x.biology.gg43-glycine-four-base-trna
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 30 (protist mitochondria may encode prolines with four-base codons).
+  Guessed future link (basis: guess): if more departures like this are tested and hold, the genetic code
+  is an evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s
+  copying machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict
+  of interest disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude
+  in the Genome Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere
+  can make a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Two ocean protists may spell most of one amino acid with four letters instead of three.
+  says: In the energy factories of two sea protists, the amino acid proline may mostly be written with
+    four-letter words, though the cell machinery could also be slipping over a letter.
+  evidence: RNA sequences and alignments with related proteins; the reading itself was not measured.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Evidence that the ribosome simply slips over the extra letter.
+  why_matters: If codons can change length, evolution can edit the code's grammar as well as its words.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

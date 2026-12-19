@@ -1,0 +1,43 @@
+id: x.biology.gg67-valine-trna-stop-hop
+a:
+  field: biology
+  pattern: In probable fungi from freshwater metagenomes, valine tRNAs may routinely skip the UA of in-frame
+    UAA/UAG stops after valine and resume in a new frame.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Programmed ribosomal hopping: alignments skipped UA at 454 of 463 stops after valine and at
+    none of 56 controls.'
+connection: 328 skipped stops interrupt 22 of 23 genes in two stream-biofilm genomes; GUG encodes 73%
+  of those valines versus 47% of ordinary valines; a fish-farm genome had 181 such stops. RNA editing
+  could explain it instead, and RNA data are too sparse to decide.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: RNA data show the stops are edited away before translation.
+sources:
+- claude-conjecture-67
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 67 (valine tRNAs may skip stop codons in fungal mitochondria). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Some fungal mitochondria may hop over stop signals hundreds of times.
+  says: Nearly every protein these mitochondria make may depend on the reading machinery jumping two letters
+    at stop signals that follow valine.
+  evidence: Genome alignments from metagenomes; no RNA or protein check.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: RNA showing the stops are removed by editing first.
+  why_matters: If hopping is routine, the reading frame is a negotiated, not fixed, rule.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

@@ -1,0 +1,43 @@
+id: x.physics.gg233-slow-wave-mri-phase
+a:
+  field: physics
+  pattern: In sleeping adults, neuronal currents from slow waves may directly shift MRI phase through
+    their magnetic field, not only through blood flow.
+b:
+  field: neuroscience
+  pattern: 'Electromagnetism: in ten adults the phase slope against the predicted field was 0.67 +/- 0.15,
+    versus -0.03 +/- 0.04 for a brightness control.'
+  refs:
+  - l.s12.minds
+connection: A reanalysis of 15 sleepers gave 0.59 (95% interval 0.43-0.76); time-shifted EEG dropped it
+  to 0.01 +/- 0.02. Movement and fluid flow remain possible causes, and the network test was post hoc.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Motion- and flow-corrected scans remove the phase shift.
+sources:
+- claude-conjecture-233
+related:
+- x.cross.awareness-measure-question
+- x.neuroscience.hodgkin-huxley-action-potential
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 233 (neuronal currents may shift MRI phase during sleep slow waves).
+  Guessed future link (basis: guess): a direct MRI readout of neural currents would give the minds stage
+  and the awareness-measure question a new instrument. Conflict of interest disclosed: a Claude seat is
+  adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add
+  leads where a future link can be guessed, since progress elsewhere can make a card viable). UNTESTED:
+  nothing on this card has been checked by experiment.'
+plain:
+  summary: Ordinary brain scans may pick up the magnetic field of sleeping brain waves directly.
+  says: MRI usually sees brain activity only through blood flow, slowly and indirectly. During deep sleep,
+    the slow electrical waves may be strong enough to nudge the MRI signal itself.
+  evidence: Reanalysis of scans with brain-wave recordings in a few dozen sleepers; movement not fully
+    ruled out.
+  result: Untested in a dedicated study.
+  would_change_mind: The effect vanishing after motion and flow correction.
+  why_matters: A direct window on neural currents would help the awareness measures the atlas tracks,
+    which need ways to read brain states.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

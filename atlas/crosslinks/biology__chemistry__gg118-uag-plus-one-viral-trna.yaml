@@ -1,0 +1,42 @@
+id: x.biology.gg118-uag-plus-one-viral-trna
+a:
+  field: biology
+  pattern: In a family of mostly soil viruses, capsid genes are interrupted by UAG plus one base, and
+    viral tRNAs may read it as alanine, tyrosine or histidine.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: A UAG-pairing tRNA is encoded in 47 of 53 contigs with UAG sites versus 0 of 275 without.
+connection: Under a looser alanine definition the tRNA's predicted amino acid matches the conserved residue
+  at 82 of 82 sites versus 32 expected (post hoc); interrupted genes show dN/dS of 0.048-0.067 versus
+  0.10 in relatives. Triplet pairing with slippage fits at least as well.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Decoding is measured and shows slippage with arginine at the next codon.
+sources:
+- claude-conjecture-118
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 118 (soil virus tRNAs may read UAG plus one base). Guessed future link
+  (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving product
+  rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must
+  be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Viruses may carry their own reader that turns a stop-plus-one into a single amino acid.
+  says: Some soil viruses carry a reading molecule for a stop signal. Where they have it, their genes
+    contain stop-plus-one-letter stretches that may be read as one amino acid.
+  evidence: Co-occurrence and evolution patterns, partly post hoc.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Measured slippage instead of four-letter reading.
+  why_matters: One reading molecule could change both a codon's meaning and where the next codon starts.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

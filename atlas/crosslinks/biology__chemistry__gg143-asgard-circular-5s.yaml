@@ -1,0 +1,42 @@
+id: x.biology.gg143-asgard-circular-5s
+a:
+  field: biology
+  pattern: Many Asgard archaea (closest archaeal relatives of eukaryotes) carry a 5S rRNA gene with swapped
+    halves, and the transcript may be circularized so it has no free ends.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'RNA ring chemistry: in two cultured Hodarchaeales strains, 675 of 983 sampled reads crossed
+    the end-to-start junction.'
+connection: Permutation found in 235 of 347 Asgard genomes with a detected 5S gene and none of 3,198 other
+  archaeal genomes; in 23 environmental runs, 1,240 of 1,308 permuted fragments ran past one full turn
+  versus 35 of 1,114 ordinary. Junctions alone do not show the RNA is circular.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Most mature 5S RNA in these cells is shown to be linear.
+sources:
+- claude-conjecture-143
+related:
+- x.biology.gg161-x11-eukaryote-stem
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 143 (Asgard archaea may circularize a permuted 5S rRNA). Guessed future
+  link (basis: guess): changes in the ribosome of the archaea next to eukaryotes bear on the simple-to-complex
+  cell step in the life stage. Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude
+  lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add leads where a future link
+  can be guessed, since progress elsewhere can make a card viable). UNTESTED: nothing on this card has
+  been checked by experiment.'
+plain:
+  summary: The archaea closest to our own cell lineage may use a ring-shaped piece of the ribosome.
+  says: Ribosomes, which build every protein, contain a small RNA piece with two ends. In the archaea
+    nearest to complex cells, that piece may be made back to front and joined into a ring.
+  evidence: Gene layout across hundreds of genomes and RNA reads across the joint.
+  result: Untested whether the RNA in working ribosomes is a ring.
+  would_change_mind: Showing the working piece is a normal strand.
+  why_matters: These archaea sit near the step from simple to complex cells, and the ribosome is the oldest
+    machine of life.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

@@ -1,0 +1,43 @@
+id: x.biology.gg132-mendota-aua-leucine
+a:
+  field: biology
+  pattern: A giant DNA element (about 500 kb, probably extrachromosomal) in Lake Mendota bacteria may
+    read the isoleucine codon AUA mostly as leucine.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: The element's tRNA(UAU) has four leucine-type identity bases, found in 31 of 37 short-armed
+    leucine tRNAs but none of 54 AUA-matching controls.
+connection: A nearly AUA-free relative has leucine at 82 of 96 AUA sites and isoleucine at 4; Mendota
+  transcripts show AUA at 8.2 per 1,000 codons. Charging and decoding were not measured.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Charging assays show the tRNA carries isoleucine.
+sources:
+- claude-conjecture-132
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg48-sr1-two-code-chromosome
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 132 (giant lake-bacteria elements may read AUA as leucine). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: A giant piece of DNA in lake bacteria may use its own genetic code.
+  says: A large extra DNA element in lake bacteria may read one codon differently from the host cell,
+    so two codes could live in one cell.
+  evidence: Alignments and tRNA features; no charging or protein data.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: The tRNA turning out to carry isoleucine.
+  why_matters: Two codes in one cell would make code a property of the element, not the organism.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

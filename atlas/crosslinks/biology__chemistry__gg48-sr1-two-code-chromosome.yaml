@@ -1,0 +1,44 @@
+id: x.biology.gg48-sr1-two-code-chromosome
+a:
+  field: biology
+  pattern: SR1 bacteria (Absconditabacterales) read UGA as glycine, but many SR1 genomes may carry a few
+    UGA-free genes that a bacterial host translates with the standard code.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Code choice per gene: in 131 UGA-free families CGA/CGG matched arginine 711 times and tryptophan
+    8 times.'
+connection: 567 of 848 UGA-free genes lay between UGA-using genes; 51 of 58 genes with a Bacteroidota
+  type IX secretion signal lacked UGA versus 1.4 expected. The page says these patterns do not show that
+  hosts translate the genes.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The UGA-free genes turn out to be read by SR1 itself, or not expressed at all.
+sources:
+- claude-conjecture-48
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 48 (SR1 bacteria may carry genes their hosts translate differently).
+  Guessed future link (basis: guess): if more departures like this are tested and hold, the genetic code
+  is an evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s
+  copying machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict
+  of interest disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude
+  in the Genome Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere
+  can make a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: One bacterial chromosome may hold genes written for two different genetic codes.
+  says: These small bacteria use a variant code, yet some of their genes avoid the letters that would
+    mean different things under the standard code. Those genes may be made by the host cell they live
+    on.
+  evidence: Gene statistics and secretion signals only.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Finding that the bacterium makes those proteins itself.
+  why_matters: Proteins made for another cell would make the code a shared contract between partners.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

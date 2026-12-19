@@ -1,0 +1,42 @@
+id: x.biology.gg1-ciliate-split-codons
+a:
+  field: biology
+  pattern: In stalked ciliates (Epistylis hentscheli, Vorticella campanula, Campanella sinica), arrays
+    of alternating 1- and 2-base exons may be spliced so each codon is built from two exons.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Splicing builds the codons: 55-75% of predicted joined sequences appear in at least two RNA
+    reads versus none of 2,315 in DNA controls.'
+connection: The proposed frame has 8 TGA stops against about 199 expected. TGA depletion does not show
+  translation, and splicing is less complete than expected.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: No protein made from these spliced codons is found.
+sources:
+- claude-conjecture-1
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 1 (stalked ciliates may build codons from tiny spliced exons). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Ciliates may assemble each codon from two tiny pieces of gene.
+  says: In some ciliates, the three-letter words of a gene may not exist in the DNA at all; they would
+    be stitched together from one- and two-letter pieces only after the RNA is made.
+  evidence: RNA reads and stop-codon patterns.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: No protein from the stitched sequences.
+  why_matters: Gene catalogues could be missing proteins whose codons only exist after splicing.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

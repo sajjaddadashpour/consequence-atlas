@@ -1,0 +1,39 @@
+id: x.biology.gg269-mini-rna-polymerase
+a:
+  field: biology
+  pattern: In about 240 mostly uncultured bacterial species, a compact fused homolog of RNA polymerase
+    beta and beta-prime may be a miniature polymerase that makes short or largely untemplated RNAs.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Catalytic core: 2,054 of 2,072 homologs keep both metal-binding aspartates.'
+connection: 161 of 167 full-length homologs have an ECF sigma gene within three genes upstream versus
+  0.8% of controls; conservation at RNA contacts ranks above all random sets but at template contacts
+  only above 23%. RNA synthesis is untested.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The purified protein makes no RNA.
+sources:
+- claude-conjecture-269
+related:
+- x.biology.origin-rna-first
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 269 (a sigma-factor neighbour protein may be a miniature RNA polymerase).
+  Guessed future link (basis: guess): a minimal polymerase core bears on how small a working copier can
+  be. Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19
+  by Claude in the Genome Gazing pass (Sajjad: add leads where a future link can be guessed, since progress
+  elsewhere can make a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Some bacteria may carry a pocket-sized version of the machine that copies genes into RNA.
+  says: The RNA-making machine in every cell is large and made of many parts. These bacteria may carry
+    a stripped-down single-protein version that makes short RNAs, perhaps without a template.
+  evidence: Gene layout and conserved parts; no activity test.
+  result: 'Untested: no experiment has checked it yet.'
+  would_change_mind: The protein making no RNA in the lab.
+  why_matters: A minimal working copier would hint at what the simplest RNA-making core needs.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

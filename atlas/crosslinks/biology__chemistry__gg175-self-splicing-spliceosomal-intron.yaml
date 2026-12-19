@@ -1,0 +1,42 @@
+id: x.biology.gg175-self-splicing-spliceosomal-intron
+a:
+  field: biology
+  pattern: In some early-branching fungi and protists such as Dictyostelium discoideum, an intronic element
+    weakly resembling U6, the spliceosome's catalytic RNA, may catalyze removal of its own intron.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'RNA catalysis: 39 of 50 stretch-splice site combinations are complementary versus about 8
+    shuffled; species trees show 81 compensatory changes versus 11-14 in controls.'
+connection: In one D. discoideum intron, 78 of 97 lariat junctions fall on the predicted branch-point
+  adenosine. U6 resemblance could reflect protein binding rather than catalysis. The page says it is being
+  tested by Anthropic.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The element shows no catalytic role when mutated or isolated.
+sources:
+- claude-conjecture-175
+related:
+- x.biology.origin-rna-first
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 175 (some spliceosomal introns may contain RNA that catalyzes their own
+  splicing). Guessed future link (basis: guess): RNA that is both enzyme and substrate supports the RNA-world
+  picture of how copying began. Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude
+  lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add leads where a future link
+  can be guessed, since progress elsewhere can make a card viable). UNTESTED: nothing on this card has
+  been checked by experiment.'
+plain:
+  summary: Some genes may contain RNA pieces that cut themselves out, like a leftover of an RNA-run world.
+  says: Cells remove non-coding stretches from their messages with a big machine whose core is RNA. In
+    some fungi and protists, the stretch itself may carry a small copy of that core RNA and cut itself
+    out.
+  evidence: Sequence pairing patterns and evolution of matching changes; Anthropic is testing it.
+  result: 'Untested: the lab test is under way.'
+  would_change_mind: The piece doing nothing when tested alone.
+  why_matters: RNA acting as both enzyme and substrate is the core idea of an RNA-first origin of life.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

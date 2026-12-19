@@ -1,0 +1,43 @@
+id: x.biology.gg127-lysine-codon-split
+a:
+  field: biology
+  pattern: In peat bacterium Palsa-744 and a soil family 70-9 genus, AAA and AAG may specify different
+    lysines, with AAA read as an altered lysine.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Trypsin chemistry: trypsin cut after AAA lysines 7 of 125 times versus about 43 expected;
+    family 70-9 genomes with a second lysyl-tRNA synthetase used AAA for 5 of 22,988 ATP-binding lysines.'
+connection: In a soil genus all 8 confidently identified +30 Da lysines were AAA versus 2 of 36 controls.
+  The main soil test was not significant (P = 0.17), and modification after translation remains the default.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The altered lysine is shown to be added after translation, independent of codon.
+sources:
+- claude-conjecture-127
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg4-gaa-23rd-amino-acid
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 127 (AAA and AAG may specify different lysines). Guessed future link
+  (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving product
+  rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery must
+  be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Two codons for lysine may make two different kinds of lysine in some bacteria.
+  says: Mutations thought harmless because they swap one lysine codon for the other might change the protein
+    in these bacteria.
+  evidence: Protein cutting patterns and synthetase genes; key test not significant.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Showing the change is made later, whatever the codon.
+  why_matters: Synonymous codons could carry distinct meanings.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

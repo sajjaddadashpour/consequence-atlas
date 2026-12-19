@@ -1,0 +1,42 @@
+id: x.biology.gg302-uua-fourth-stop
+a:
+  field: biology
+  pattern: In a Polyangiaceae (myxobacteria) clade, the leucine codon UUA may act as a fourth stop codon.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Loss of the reader: tRNA-Leu(UAA) was undetected in all 18 clade genomes but present in 370
+    of 394 relatives.'
+connection: Homologs end at 89% of scored UUAs in six clade genomes versus 0.4% in 24 relatives; the tmRNA
+  tag frame ends on UUA in 15 of 15 clade tags and none of 387 relatives. Gene ends could reflect readthrough
+  or rescue rather than termination.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: UUA is shown to be read as leucine at low level.
+sources:
+- claude-conjecture-302
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 302 (UUA may be a fourth stop codon in myxobacteria). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Some bacteria may have gained a fourth stop signal.
+  says: In these bacteria, a codon that means leucine everywhere else may now mean stop, after the cell
+    lost the reader for it.
+  evidence: Gene-end patterns and missing tRNA genes.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Evidence that UUA is still read as leucine.
+  why_matters: Bacteria could gain stop codons, not only lose them.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

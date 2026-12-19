@@ -1,0 +1,42 @@
+id: x.biology.gg86-uag-alanine-shift
+a:
+  field: biology
+  pattern: In uncultured Amoebophrya-like marine protists, UAG may be read as alanine, followed by a +1
+    shift of the reading frame.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: Two candidate alanine tRNAs were 19.4-fold more abundant in runs with shifting genes.
+connection: In genes selected for in-frame stops, the +1 shift followed 67 of 85 scorable UAG codons in
+  seawater mRNA; raw DNA reads covered shift sites 1,085 times and always had the extra base. Only 7 of
+  20 UAG codons shifted in unselected contigs, and translation was not measured.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Ribosome or protein data show no alanine at UAG.
+sources:
+- claude-conjecture-86
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 86 (Amoebophrya-like protists may read UAG as alanine). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Ocean parasites may read a stop signal as alanine and then shift frame.
+  says: These tiny marine parasites may read one stop signal as the amino acid alanine and then skip a
+    letter. Similar rule-bending was known only in ciliates.
+  evidence: Seawater RNA and DNA reads, plus tRNA abundance; translation itself was not measured.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Protein data showing something else at those positions.
+  why_matters: Nuclear codes breaking the three-letter rule may reach beyond one group of protists.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

@@ -1,0 +1,43 @@
+id: x.biology.gg109-foram-trna-shortage-sensor
+a:
+  field: biology
+  pattern: Foraminifera may sense shortages of individual charged tRNAs through +1 ribosomal frameshifts
+    at a predicted site, producing zinc-finger proteins that could regulate that tRNA's gene.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Feedback through the code: 247 of 381 zinc-finger genes have the shift site in the needed
+    frame versus 13 in the other frames; predicted DNA targets favour the cognate tRNA gene (4.38 vs 2.44
+    bits).'
+connection: Closest homologs shared at least one cognate tRNA in 81 of 103 pairs versus about 7 by chance.
+  Frameshifting, the response to tRNA supply and DNA binding have not been measured.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Measured frameshifting does not change with tRNA supply.
+sources:
+- claude-conjecture-109
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 109 (foraminifera may sense tRNA shortages via frameshifts). Guessed
+  future link (basis: guess): if more departures like this are tested and hold, the genetic code is an
+  evolving product rather than a frozen accident; that bears on the life stage (how fixed life''s copying
+  machinery must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest
+  disclosed: a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome
+  Gazing pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make
+  a card viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: Single-celled foraminifera may use the code itself as a sensor for running low on parts.
+  says: When the cell runs short of one charged reading molecule, the ribosome may slip at a planned spot
+    and make a regulator that turns up that molecule's gene.
+  evidence: Gene patterns and predicted binding; nothing measured.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Frameshifting that ignores tRNA supply.
+  why_matters: The code would carry control signals as well as amino acids, a feedback loop inside copying.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

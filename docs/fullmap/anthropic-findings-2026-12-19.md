@@ -41,3 +41,15 @@ Labels: every card is CONJECTURE or ANALOGY-ONLY. Most results are company write
 ## Sources
 
 32 new entries in `sources/sources.json`, each opened on 2026-12-19 (or the arXiv abstract read). Not opened: the bioRxiv preprints for vaults and Conjectures (the site refused the fetch); they are named in notes, not cited as sources.
+
+## Second pass: Genome Gazing leads as untested cards (2026-12-19)
+
+Sajjad asked for Genome Gazing leads to be added where a future link can be guessed, because progress elsewhere can later make a card viable. 40 more cards (`x.biology.gg<entry>-*`, plus `x.physics.gg233-slow-wave-mri-phase`), each citing its catalog page. Every card is CONJECTURE, its plain result says it is untested, and its notes give the guessed future link (basis: guess).
+
+- Genetic code (27): entries 1, 4, 20, 30, 42, 43, 48, 66, 67, 72, 74, 81, 86, 89, 109, 118, 121, 127, 132, 180, 182, 191, 193, 199, 265, 291, 302. Each links to the s11 life link, the genetic-code group card and `a.idea.observe-knowingly-po-code-lock-in`. The guess: if these departures hold, the code is an evolving product, not a frozen accident.
+- Origins and copying: 312 (giant RNA genome, tied to the error-threshold card), 277 (genome split into hundreds of circles), 175 (self-splicing spliceosomal intron, tied to RNA-first), 269 (miniature RNA polymerase), 27 (double modified-base DNA).
+- Simple to complex cells (tied to the s12 minds link as the step before minds): 161 (X11 between archaea and eukaryotes), 181 (a new organelle in progress), 143 (circular 5S rRNA in Asgard archaea).
+- Inheritance back-flow (records): 304 (RNA edits written into human DNA), 184 (guppy DNA editing), 300 (egg piRNAs copied into genomes), 321 (telomerase on mobile elements).
+- Minds: 233 (MRI may see slow-wave neural currents directly, tied to the awareness-measure question).
+
+The other ~280 entries had no link to a stage or card that could be guessed: immune genes, single enzymes, defence systems and lineage-specific oddities. Add one when it is tested or when a card appears that it would bear on.

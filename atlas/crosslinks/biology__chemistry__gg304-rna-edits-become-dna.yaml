@@ -1,0 +1,43 @@
+id: x.biology.gg304-rna-edits-become-dna
+a:
+  field: biology
+  pattern: Some human retrocopies may carry A-to-G changes inherited from ADAR editing of an mRNA hairpin,
+    so RNA edits could become heritable DNA changes.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: 'Reverse flow of information: 11.4% of hairpin adenosines became G across 89 putative retrocopies
+    versus 2.4% of thymines as control.'
+connection: 131 of 1,750 RNA-derived mammalian copies (7.5%) had dense A-to-G clusters versus 2 of 1,337
+  DNA duplicates (0.15%). Reverse-transcriptase error is an alternative, and the excess loses significance
+  without the top 10-14 genes.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: The excess is explained by reverse-transcriptase error.
+sources:
+- claude-conjecture-304
+related:
+- x.biology.gg184-guppy-dna-editing
+- x.biology.gg300-pirna-into-genome
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 304 (RNA edits may become heritable DNA changes in human retrocopies).
+  Guessed future link (basis: guess): information flowing from RNA back into inherited DNA bears on how
+  records are kept and passed on. Conflict of interest disclosed: a Claude seat is adding an Anthropic/Claude
+  lead. Drafted 2026-12-19 by Claude in the Genome Gazing pass (Sajjad: add leads where a future link
+  can be guessed, since progress elsewhere can make a card viable). UNTESTED: nothing on this card has
+  been checked by experiment.'
+plain:
+  summary: Changes made to RNA messages may sometimes be written back into human DNA and inherited.
+  says: Cells edit some RNA messages after copying them from DNA. When a message is copied back into the
+    genome, as happens with some gene copies, the edits may come along and be passed to children.
+  evidence: Patterns in human and mammal gene copies; partly driven by a few genes.
+  result: 'Untested: no experiment has checked it yet.'
+  would_change_mind: Showing the pattern comes from copying errors.
+  why_matters: 'It bears on the records stage: information usually flows from DNA to RNA, and this would
+    be a path back.'
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)

@@ -1,0 +1,44 @@
+id: x.biology.gg66-fungal-mito-agu-agc-split
+a:
+  field: biology
+  pattern: In the 'strider fungus' (found with water striders), mitochondria may read AGU as serine but
+    AGC mainly as arginine, splitting a pair normally read as one amino acid.
+  refs:
+  - l.s11.life
+b:
+  field: chemistry
+  pattern: Wobble pairing usually ties U- and C-ending codons together; the genome lacks the usual serine
+    tRNA and encodes a serine tRNA with wobble A.
+connection: AGC aligned with arginine at 17 of 26 conserved positions and never with serine; AGU aligned
+  with serine at 19 of 46. In a creek relative's RNA, 272 of 273 fragments kept AGC, arguing against editing.
+  Alignments do not measure decoding.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+breaks_if: Protein data show AGC is read as serine after all.
+sources:
+- claude-conjecture-66
+related:
+- x.biology.genetic-code-flexibility-leads
+- a.idea.observe-knowingly-po-code-lock-in
+- x.biology.gg89-woodlouse-ugu-ugc
+status: active
+proposed_by: claude
+evidence_rung: 1
+notes: 'Claude Conjectures entry 66 (a fungal mitochondrial code may split AGU and AGC). Guessed future
+  link (basis: guess): if more departures like this are tested and hold, the genetic code is an evolving
+  product rather than a frozen accident; that bears on the life stage (how fixed life''s copying machinery
+  must be) and on the atlas idea that shared codes freeze once they work.. Conflict of interest disclosed:
+  a Claude seat is adding an Anthropic/Claude lead. Drafted 2026-12-19 by Claude in the Genome Gazing
+  pass (Sajjad: add leads where a future link can be guessed, since progress elsewhere can make a card
+  viable). UNTESTED: nothing on this card has been checked by experiment.'
+plain:
+  summary: A fungus may give two codons that are usually twins two different meanings.
+  says: Two codons that always mean the same thing because of how the reading molecule wobbles may mean
+    different amino acids in this fungus's mitochondria.
+  evidence: Alignments and tRNA gene content; no protein measured.
+  result: 'Untested: no experiment has checked how these codons are read.'
+  would_change_mind: Protein sequencing showing ordinary serine.
+  why_matters: It would mean the wobble rule constrains the code less than assumed.
+  written_by: Claude (first draft, 2026-12-19; field owner to check; untested lead from an Anthropic catalog,
+    added by a Claude seat)
