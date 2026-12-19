@@ -14,6 +14,19 @@ sources:
 - zeldovich-popov1972
 - bohr-wheeler1939
 - rohlf1994
+lean:
+- theorem: Atlas.Derivations.D5.z_dirac
+  shows: "137 <= 1/alpha0 < 138 at our alpha."
+  inputs: [derive.d5]
+- theorem: Atlas.Derivations.D5.z_cr
+  shows: "169 <= 1.24/alpha0 < 170 (the 1.24 rule is imported)."
+  inputs: [derive.d5, zeldovich-popov1972]
+- theorem: Atlas.Derivations.D5.z_fis_ours
+  shows: "At our dials, every Z from 1 to 134 passes the liquid-drop fission test and 135 fails. The test's coefficients (17.8, 0.711 MeV) and the valley-of-stability A(Z) are definitions taken from the sources, not proved."
+  inputs: [derive.d5, bohr-wheeler1939, rohlf1994]
+- theorem: Atlas.Derivations.D5.table_length_ours
+  shows: "min(169, 134) = 134, on literals: it is not chained to the two theorems above, so 'the table ends at 134' is not one chained proof."
+  inputs: [derive.d5]
 status: active
 notes: 'Periodic table ends at min(relativistic limit Z ~ 1.24/alpha (Z_cr ~ 170 at our alpha, Zeldovich & Popov 1972), liquid-drop fission limit Z^2/A = 2*a_s*(1+s)/(a_c*alpha/alpha0) (Bohr & Wheeler 1939), with a_s = 17.8 MeV and a_c = 0.711 MeV (Rohlf 1994 fit)). PASS end >= 26 (iron); WEAK 8 <= end < 26 (C and O exist, heavier missing); FAIL end < 8. Z_fission(alpha, strong) = largest Z with Z^2/A(Z) below that limit, A(Z) from the valley-of-stability approximation in derive.py. Ours: relativistic 137 (Dirac) to 169 (finite nucleus), fission 134. PRE-EMPTED (slate A1, 2026-11-16): FAIL (L < 8) needs alpha > 0.075, where l.s05.hydrogen-stable already FAILs, so it never decides a verdict alone in the current dial ranges.'
 plain:
@@ -24,3 +37,9 @@ plain:
   would_change_mind: A better nuclear model, or shell effects that keep heavier nuclei alive longer than the simple model allows.
   why_matters: Life as we know it uses iron and other metals, and planets need a range of elements.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-19'
+  checked: [numbers, text, label]
+  note: "Re-ran derive.py: d5 gives for our constants Z = 137 (Dirac), 169 (finite nucleus) and fission limit 134, as the notes say; 1.24/alpha = 170. Zeldovich & Popov 1972, Bohr & Wheeler 1939 and the Rohlf 1994 fit were not re-opened this time. Label left as is."
