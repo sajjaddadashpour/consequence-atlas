@@ -5,6 +5,16 @@ label: DERIVED
 condition: "true"
 sources:
 - derive.d3
+lean:
+- theorem: Atlas.Derivations.D3.size_scaling
+  shows: "Bohr radius ratio a0(alpha, beta) / a0(alpha0, beta0) = (alpha0 beta0) / (alpha beta), for every value of the constants. The Bohr formula itself is a definition, not proved."
+  inputs: [derive.d3]
+- theorem: Atlas.Derivations.D3.rydberg_scaling
+  shows: "Rydberg ratio = (alpha^2 beta) / (alpha0^2 beta0), for every value of the constants (Bohr formula as a definition)."
+  inputs: [derive.d3]
+- theorem: Atlas.Derivations.D3.speed
+  shows: "Ground-state speed hbar / (m_e a0) = alpha c."
+  inputs: [derive.d3]
 status: active
 notes: 'Informational, always PASS: atom size = (alpha0*beta0)/(alpha*beta) x ours; Rydberg energy scale = (alpha/alpha0)^2 * (beta/beta0) x ours (proton mass fixed).'
 plain:

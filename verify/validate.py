@@ -10,6 +10,9 @@ Rules enforced here, on top of JSON Schema:
   and verifies the Ed25519 signature against verify/gate/keys/<key_id>.pub.pem (verify/gate/attest.py).
 - IMPORTED links cite at least one source id, and every cited id exists in
   sources/. DERIVED-UNDER-ASSUMPTION links have a non-empty assumptions array.
+- A link's ``lean`` list (Lean theorems that check its arithmetic) is allowed only on DERIVED and
+  DERIVED-UNDER-ASSUMPTION links; each theorem must be declared in lean/AtlasRules, and each of its
+  inputs must be one of the link's sources. The Lean workflow checks the theorems' axioms.
 - A legacy card (``null_settings`` of ``NOT-RUN``, lock written locally) is
   reported as ``legacy, unverified``. Missing ``label_set_by`` is not an error.
   The label needs recomputation by the gate checker. It may sit at REPRODUCED
@@ -172,6 +175,8 @@ def validate_root(root: Path) -> Report:
     global _GATE_KEYS_DIR, _GATE_ROOT
     _GATE_KEYS_DIR = root / "verify" / "gate" / "keys"  # public keys that gate signatures must verify against
     _GATE_ROOT = root
+    global _LEAN_THEOREMS
+    _LEAN_THEOREMS = None  # read lazily, only when a link names a theorem
     report = Report()
     try:
         validators = load_validators(schema_dir_for(root))
@@ -1406,6 +1411,48 @@ def _single_segment(value: str) -> bool:
     return bool(value) and value not in {".", ".."} and "/" not in value and "\\" not in value
 
 
+_LEAN_THEOREMS: set[str] | None = None
+LEAN_LABELS = frozenset({"DERIVED", "DERIVED-UNDER-ASSUMPTION"})
+
+
+def _lean_theorems() -> set[str]:
+    global _LEAN_THEOREMS
+    if _LEAN_THEOREMS is None:
+        from verify.lean_index import declared_theorems
+
+        _LEAN_THEOREMS = declared_theorems(_GATE_ROOT if _GATE_ROOT is not None else repo_root())
+    return _LEAN_THEOREMS
+
+
+def _lean_binding_rules(doc: LoadedDocument, who: str) -> list[Issue]:
+    """A link's ``lean`` list: only on DERIVED links, each theorem declared, inputs among its sources."""
+    data = doc.document
+    binding = data.get("lean")
+    if binding is None:
+        return []
+    issues: list[Issue] = []
+    if data.get("label") not in LEAN_LABELS:
+        issues.append(Issue(doc.path, f"link {who!r} names Lean theorems but is labelled "
+                                      f"{data.get('label')!r}; only DERIVED and DERIVED-UNDER-ASSUMPTION links may"))
+    if not isinstance(binding, list):
+        return issues  # the schema reports the shape
+    cited = {s for s in data.get("sources") or [] if isinstance(s, str)}
+    declared = _lean_theorems()
+    for entry in binding:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("theorem")
+        if isinstance(name, str) and name not in declared:
+            issues.append(Issue(doc.path, f"link {who!r} names Lean theorem {name!r}, which is not declared "
+                                          "in lean/AtlasRules"))
+        stray = [i for i in entry.get("inputs") or [] if isinstance(i, str) and i not in cited]
+        if stray:
+            listed = ", ".join(repr(i) for i in stray)
+            issues.append(Issue(doc.path, f"link {who!r}: Lean theorem {name!r} lists inputs that are not among "
+                                          f"the link's sources: {listed}"))
+    return issues
+
+
 def _link_rules(doc: LoadedDocument, source_ids: set[str], dial_ids: set[str]) -> list[Issue]:
     data = doc.document
     label = data.get("label")
@@ -1423,6 +1470,7 @@ def _link_rules(doc: LoadedDocument, source_ids: set[str], dial_ids: set[str]) -
             )
     if label == "IMPORTED":
         issues.extend(_imported_sources(doc.path, who, data.get("sources"), source_ids))
+    issues.extend(_lean_binding_rules(doc, who))
     issues.extend(_condition_rules(doc, dial_ids))
     return issues
 
