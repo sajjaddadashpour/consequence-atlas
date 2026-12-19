@@ -1,6 +1,7 @@
 # Checking kernel: what gets checked first, and how
 
-Status: step 1 built (read-only ranking). Steps 3 to 5 are proposals that wait on the owner.
+Status (Dec 19, 2026): the owner approved all five choices. Steps 1, 3 and 4 are merged (#142, #145,
+#144); step 5 is #146. The long-term direction is at the end.
 
 ## The problem
 
@@ -53,19 +54,14 @@ The ranked queue is a list of gaps. It stays in the repo tools and the Board, ne
 - A route is a suggestion of method. The record is checked only when a gardener has run that check
   and added a `confirmed` entry.
 
-## Next steps (proposals, each waits on the owner's yes)
+## Steps 3 to 5 (approved Dec 19, 2026)
 
-3. **Mark kind on `confirmed`**: a `how` field, one of proved, sourced, modelled, with its evidence
-   (Lean theorem name; source page and short quote; rerun script). Cards would show Proved,
-   Sourced, Modelled by us, or Not checked yet. Old confirmations stay valid. A chain is only as
-   checked as its least-checked link: the weakest-link rule of `lean/AtlasRules/WeakestLink.lean`
-   applied to marks.
-4. **Bind DERIVED links to Lean** (next step 1 in `lean/README.md`): a DERIVED link names its
-   theorem; the validator checks it exists and that its hypotheses match the link's sources. The
-   routes above already point each derivation at its Lean file.
-5. **Show the mark on each card**: the site's "Checked by" line would add which kind of check.
+3. **Mark kind on `confirmed`** (#145): `how` (proved, sourced, modelled) with its evidence.
+4. **DERIVED links name their Lean theorems** (#144): `lean:` on the link; the validator checks
+   each name is declared and each input is cited; CI has Lean print each theorem's axioms.
+5. **The mark on each card** (#146): Proved, Sourced, Modelled by us, or Not checked yet.
 
-Then the Lean job can become a required check on main.
+Then the Lean job can become a required check on main (a repository setting, the owner's).
 
 ## What step 1 does not do
 
@@ -74,3 +70,104 @@ Then the Lean job can become a required check on main.
   their `depends_on`.
 - "Created above CONJECTURE" reads the label from the file's first commit; a record moved between
   paths without history counts from the move.
+
+## Long-term direction: grow Lean into the kernel
+
+The owner's aim (Dec 19, 2026): grow Lean, slowly and logically, until it can hold more kinds of
+reasoning, so the Atlas can reason across physics, history and morality while knowing which parts
+are proved and which are borrowed.
+
+The plan keeps Lean's core small and trusted and adds each new kind of reasoning as a small logic
+**embedded in Lean and proved sound inside it**. Nothing new is trusted: each layer is ordinary
+Lean definitions plus theorems about them, and the axiom audit (`lean/Audit.lean`) still allows
+only Lean's three standard axioms. What grows is what can be written down and checked, not what
+is taken on faith.
+
+| Layer | What it lets a claim say | What is proved about it | Atlas records it serves |
+|---|---|---|---|
+| core (exists) | exact math and logic | everything, by Lean | DERIVED links, label rules |
+| borrowed | "this rests on source S" | a theorem's type lists every source it rests on; nothing is borrowed silently | IMPORTED links, the `inputs` of a binding |
+| measured | "1/alpha lies in 137.035999177 ± 0.000000021 (CODATA 2022)" | interval arithmetic is sound: a value inside its inputs' intervals lands inside the computed interval | constants, the bench's bands, d5/d6/d9 inputs |
+| defeasible | "on present evidence, X; withdrawn if Y" | adding a defeater can withdraw a conclusion but never touches the proved or borrowed layers beneath it | history, philosophy and ethics crosslinks, rival sets |
+
+Each step is one pull request for the science-and-language channel, in this order. A later step
+starts only after the one before it merges.
+
+1. **Borrowed facts carry their source in the proof.** A small Lean type `Cites src P` (a
+   proposition `P` taken from source id `src`) and a command that lists the sources a theorem
+   rests on, read from its type, the way `#print axioms` lists axioms. Rewrite one derivation
+   (d9: Q and E from `borsanyi2015`) so its imported numbers enter as `Cites` hypotheses. Then the
+   validator compares a link's `inputs` with the sources Lean reports, instead of a reviewer
+   matching them by eye. Proved: a theorem with no `Cites` in its type rests on no source.
+2. **Measurements as checkable intervals.** `Interval` over rationals with add, sub, mul, div and
+   inverse, each with its soundness theorem; a measured value is a `Cites src (x in I)`. Restate
+   d9's error band and d5's Z_Dirac on intervals, so the band is computed and proved, not quoted.
+   This also gives the bench's alpha check (#138, #140) a proved counterpart: "Wyler's value is
+   outside the measured interval" becomes a Lean theorem.
+3. **Each theorem names its layer.** The checker reports, per bound link, whether it rests only on
+   the core, on cited sources, or on measured intervals; the kernel's mark for a chain is the
+   weakest layer anywhere beneath it (the weakest-link rule of `WeakestLink.lean`, applied to
+   layers instead of labels, and proved the same way).
+4. **Defeasible reasoning.** An argument framework in Lean (arguments, an attack relation, the
+   grounded extension as a least fixed point). Proved: the grounded extension exists and is
+   unique; strict arguments (core, borrowed, measured) are never attacked, so withdrawing a
+   defeasible conclusion leaves everything strict in place. Start with one rival set whose
+   `breaks_if` fields name the defeaters, from history or philosophy.
+5. **Ethics, last and smallest.** Only after step 4 has run on history: moral claims as defeasible
+   arguments whose premises are tagged as values (borrowed from a named tradition or person),
+   never as facts. Lean then shows which conclusions follow from which stated values; it never
+   says which values are right.
+
+### Where this is going: a kernel test for a new paper
+
+The owner's end goal (Dec 19, 2026): take a new paper that has not been peer reviewed, for
+example a fresh arXiv preprint or one written by an AI, run it through the kernel, and get a
+pass that carries the same weight a Lean check carries for a mathematical proof.
+
+**What a pass can certify, and what it cannot.** A Lean check does not say a theorem is true
+in the world. It says every step follows from the stated axioms and definitions. A kernel pass
+must mean the same kind of thing, and no more:
+
+- every step of the paper's argument follows from premises the kernel lists explicitly;
+- every borrowed fact is named (`Cites src P`) and checked against that source;
+- every measurement is an interval with its source, and every number computed from it is
+  proved to land where the paper says (step 2);
+- every modelling choice is listed as a premise of the authors' own, not hidden in a step;
+- every interpretive claim is defeasible and shows what would withdraw it (step 4).
+
+A pass does **not** certify that the premises are true, that the cited source is right, or that
+the paper's own new measurements are sound. Those are listed in the pass, not settled by it. The
+output of a pass is therefore two things: "the argument is valid", and the exact list of what a
+reader must accept to accept the result, with the weakest layer it rests on.
+
+**The one gap to keep visible.** Lean has the same gap: it checks the formal statement, not
+whether the formal statement says what the English says. For a paper, that gap is the
+extraction step, turning its text into claims, steps and premises. A model (Claude or Grok) can
+do the extraction, but its output is untrusted until a second reader confirms that each extracted
+premise and step matches the paper, and the pass names who confirmed it. Without that, a pass
+would only certify the extraction, not the paper.
+
+**How it would run, using the layers above.**
+
+1. Intake: split the paper into an Atlas-shaped chain (claims, steps, `depends_on`), with each
+   node pointing to the place in the paper it comes from.
+2. Route each node: math and logic to a Lean theorem; a cited fact to `Cites` plus a source check
+   (arXiv public API); a number to an interval check; a modelling choice to a named premise; an
+   interpretation to the defeasible layer.
+3. Verdict: **pass** only if every derivation step is proved, every citation is sourced, every
+   number sits in its interval and no node is left unchecked. Otherwise the kernel reports which
+   nodes failed or are unchecked, ranked by how much of the result rests on them.
+
+**The standard is the strictest one (owner, Dec 19).** There is no partial pass and no pass by
+sampling: every node must be checked, every derivation must be a Lean theorem built on the three
+standard axioms only, every source check must record the page or section and a quote, every
+number must be proved inside its interval, and the extraction must be confirmed by a reader other
+than the one who made it. Anything less is reported as "not passed", with the list of what is
+missing.
+
+Steps 1 to 3 of the plan are enough for a first trial on a mathematical-physics preprint; step 4
+is needed for papers that argue by interpretation. A pass never raises a label in the Atlas and
+never stands in for review: it tells reviewers exactly where to look.
+
+What stays out of every layer: no new axioms; no layer raises a label; and the queue of what is
+weak or unchecked stays off the public site.
