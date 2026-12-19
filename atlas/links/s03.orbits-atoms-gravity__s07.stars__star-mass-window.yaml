@@ -35,3 +35,14 @@ plain:
   would_change_mind: An agreed calculation of the stellar mass limits, or a form of star outside this simple picture.
   why_matters: Stars make carbon and oxygen and light planets, so this limits the fine-structure and mass-ratio dials together.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-19'
+  checked: [sources, numbers, text]
+  note: "Re-opened Adams 2019 Sec. 2.3, eq. (23): the minimum stellar mass exceeds the maximum if alpha is too large or beta too small, beta >~ 10^(-8/3) alpha^2. derive.py d6 reruns to alpha_max 0.503 (Adams), 0.330 (Tegmark) and 0.233 (Barnes) at our beta, as the notes say. Tegmark 1998 and Barnes 2012 thresholds not re-opened this time. Label left as is."
+  how: sourced
+  evidence:
+    source: "adams2019"
+    where: "Sec. 2.3, eq. (23), p. 26"
+    quote: "if alpha is too large, or beta is too small, then the minimum mass of a star would exceed the maximum stellar mass ... beta >~ 10^(-8/3) alpha^2"
