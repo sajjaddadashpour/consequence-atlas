@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "05ec3f2bee7cd65c964537b3fd3156b36c8b023f",
+  "source_commit": "d5f56db5d2041a23c310876b3278fc7ef91e34db",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -1492,7 +1492,7 @@
       ],
       "sources_count": 4,
       "status": "contested",
-      "notes": "PASS: deuteron bound, diproton unbound (square-well edges -4% / +6%, Adams 2019 sec. 2.4, arXiv PDF p. 31, citing Davies 1972). Never FAIL. CONTESTED s > 0.06: diproton may bind (edge +6% square well to +17% Yukawa); classic claim (Dyson 1971) fatal, but MacDonald & Mullan 2009 find substantial primordial hydrogen survives for G < 1.5 (s < 1.25). CONTESTED s < -0.04: deuteron may unbind (edge -4% to -6% Yukawa); classic claim no pp chain, but Adams & Grohs 2017 find working stars. Lock C2b (Chemist).",
+      "notes": "PASS: deuteron bound, diproton unbound (square-well edges -4% / +6%, Adams 2019 sec. 2.4, arXiv PDF p. 31, citing Davies 1972). Never FAIL. CONTESTED s > 0.06: diproton may bind (edge +6% square well to +17% Yukawa); classic claim (Dyson 1971) fatal, but MacDonald & Mullan 2009 find diprotons bind for G > 1.065 but substantial primordial hydrogen survives for G < 1.5 (s < 1.25) under their assumed weak-reaction rate; their abstract states the limit as a coupling increase under about 50%. CONTESTED s < -0.04: deuteron may unbind (edge -4% to -6% Yukawa); classic claim no pp chain, but Adams & Grohs 2017 find working stars. Lock C2b (Chemist).",
       "path": "atlas/links/s07.stars__s08.fusion-hoyle__pp-chain.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s08.fusion-hoyle__pp-chain.yaml"
     },
