@@ -322,7 +322,7 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
         out.append({
             "id": rid, "kind": kind, "path": path, "label": label,
             "lane": LANES[lane], "why": why, "weight": total, "direct": direct,
-            "route": code, "route_words": words, "uncited": bool(flags[rid]["uncited"]),
+            "route": code, "route_words": words, "mark": kernel.mark(doc), "uncited": bool(flags[rid]["uncited"]),
             "_key": (lane, -total, -kernel.LABEL_ORDER.get(label or "", -1), not flags[rid]["uncited"], rid),
         })
     out.sort(key=lambda r: r["_key"])
@@ -369,7 +369,8 @@ def markdown_by_weight(result: dict, limit: int | None) -> str:
     lines += [
         "",
         "Run the check the route names, then add a `confirmed` entry (team from TEAMS.yaml, by, date, "
-        "checked). Confirming never changes the label. Keep this list off the public site.",
+        "checked) with `how` (proved, sourced or modelled) and its `evidence` (schema/confirmation.schema.json). "
+        "Confirming never changes the label. Keep this list off the public site.",
     ]
     return "\n".join(lines) + "\n"
 
