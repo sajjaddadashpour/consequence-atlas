@@ -118,7 +118,8 @@ def test_route(kind, doc, expected):
 
 
 def test_route_names_the_lean_file_when_one_exists():
-    assert kernel.route("link", {"label": "DERIVED", "sources": ["derive.d1"]}, SOURCES, LEAN)[1] == "Proof: Lean d1"
+    words = kernel.route("link", {"label": "DERIVED", "sources": ["derive.d1"]}, SOURCES, LEAN)[1]
+    assert words.startswith("Proof: Lean d1")
 
 
 def test_lean_files_found_in_this_repository():
@@ -233,3 +234,27 @@ def test_by_weight_runs_on_the_repository():
     assert all(r["route"] in kernel.ROUTES and r["route"] != kernel.NONE for r in result["queue"])
     weights = [r["weight"] for r in result["queue"]]
     assert weights == sorted(weights, reverse=True)  # one lane without history: heaviest first
+
+
+def test_route_names_the_theorems_a_link_binds():
+    doc = {"label": "DERIVED", "sources": ["derive.d1"],
+           "lean": [{"theorem": "Atlas.Derivations.D1.n3_stable"}, {"theorem": "Atlas.Derivations.D1.n2_stable"}]}
+    assert kernel.route("link", doc, SOURCES, LEAN) == (kernel.PROOF, "Proof: Lean D1.n3_stable, D1.n2_stable")
+    unbound = {"label": "DERIVED", "sources": ["derive.d1"]}
+    assert kernel.route("link", unbound, SOURCES, LEAN)[1] == "Proof: Lean d1 (no theorem named on the link yet)"
+    # A derivation with no Lean file but a named theorem is still a proof route, not a model rerun.
+    assert kernel.route("link", {**doc, "sources": ["derive.d4"]}, SOURCES, LEAN)[0] == kernel.PROOF
+
+
+def test_mark_reads_the_newest_confirmation():
+    assert kernel.mark({}) == "Not checked yet"
+    old = {"team": "claude", "date": "2026-12-01", "how": "sourced"}
+    new = {"team": "claude", "date": "2026-12-19"}
+    assert kernel.mark({"confirmed": [old]}) == "Sourced"
+    assert kernel.mark({"confirmed": [old, new]}) == "Checked, kind not recorded"
+    assert kernel.mark({"confirmed": [{"date": "2026-12-19", "how": "proved"}]}) == "Proved"
+
+
+def test_kernel_mark_words_match_the_site():
+    from verify import teams
+    assert kernel.MARKS == teams.MARKS
