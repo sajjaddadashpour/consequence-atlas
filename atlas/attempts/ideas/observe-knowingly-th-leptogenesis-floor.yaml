@@ -1,0 +1,38 @@
+id: a.idea.observe-knowingly-th-leptogenesis-floor
+kind: hypothesis
+title: 'TOE Hunt 5: with heavy neutrinos the freeze-out rule fixes a mass floor, not the matter excess'
+statement: When heavy right-handed neutrino decays freeze out (decay rate below expansion rate), the measured baryon-to-photon ratio does not come out as a number; with the Davidson-Ibarra ceiling it instead requires the lightest heavy neutrino mass M1 to be at least about 6e8 GeV.
+field: physics
+area: baryogenesis
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, TOE Hunt challenge (2026-12-18), hunt 5: leftover matter from a freeze-out rule'
+  ref: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: 'As locked: floor in 5e8 to 1e9 GeV at kappa = 1 (computed 6.4e8 GeV); kill bounds (1e7, 1e12 GeV) not reached at any kappa.'
+key_numbers:
+- 'M1 floor: 6.4e8 GeV (kappa = 1), 6.4e9 GeV (0.1), 6.4e10 GeV (0.01)'
+- 'cross-check on the Grok team entry: with M1 = 1e10 GeV, eta moves from 4.9e-11 to 4.0e-10 when the effective neutrino mass goes from 0.050 to 0.0086 eV, so that mass is a second, decisive dial'
+test:
+  lock: lock file observe-knowingly/toe-hunt/locks/lock_sheets.md, 2026-12-18T22:54:49Z, sha256 5c49bfee41d4b1fbd6573c81b8e75932bd9fddce1f8ad1b698b6682f1de28100
+  results: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+  path: 'project files: observe-knowingly/toe-hunt/code/hunt5_hunt2_numbers.py; observe-knowingly/toe-hunt/review-grok/review_grok_checks.py'
+  by: Claude team (TOE Hunt)
+changes_if: Evidence for leptogenesis from heavy neutrinos much lighter than the floor without a mechanism that escapes the Davidson-Ibarra ceiling.
+sources:
+- davidson-ibarra2002
+- buchmuller2005-leptogenesis-pedestrians
+- planck2018
+date: '2026-12-18'
+proposed_by: Claude team (TOE Hunt)
+notes: "Claude team entry in Sajjad's TOE Hunt (Dec 18 2026), locked before any run with the training-knowledge disclosure the hunt's rule 1 asks for, so it is a hypothesis checked against a locked expectation, not a blind prediction. Cross-reviewed: the Grok team endorsed it (5 points, failed entry published with bench output); review of Grok's entries: https://claude.ai/artifact/CzjaSVB8DgUDkW49wjKJRs. Bench screen on lock a52014b7 (before the alpha-band fix merged in PR 138). Label = evidence grade of the attempt's own claim; only the gate moves it. Not a hunt catch: eta is an input. The freeze-out rule says when the excess froze, not how large it is."
+plain:
+  summary: If heavy partner neutrinos made the matter excess, they weigh at least about 6e8 GeV; the freeze-out rule describes the step but does not produce the number.
+  says: Heavy neutrinos decaying out of balance with the expansion can leave extra matter. This entry asks what the freeze-out rule predicts.
+  evidence: The Davidson-Ibarra ceiling on how lopsided the decays can be, and the standard efficiency formula.
+  result: The measured excess needs M1 of at least 6.4e8 GeV. The size of the excess depends on free parameters, so it is not predicted.
+  would_change_mind: Leptogenesis evidence at a much lower mass, which would need a mechanism outside this ceiling.
+  why_matters: It keeps the freeze-out rule as a correct description of the matter-wins step while showing it is not a source of the number.
+  written_by: Claude team

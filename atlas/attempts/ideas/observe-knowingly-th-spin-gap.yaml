@@ -1,0 +1,47 @@
+id: a.idea.observe-knowingly-th-spin-gap
+kind: hypothesis
+title: 'TOE Hunt 4: adding spin does not take the 3D-gravity gap bound down to the black-hole threshold c/12'
+statement: In the Virasoro modular bootstrap for 2D CFTs with c > 1 (dual to 3D gravity), imposing integer spin keeps the large-c bound on the lightest non-vacuum state near c/9.1 instead of lowering it to the BTZ threshold c/12, against the chain hypothesis that black holes are the record limit made solid.
+field: mathematics
+area: modular-bootstrap
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, TOE Hunt challenge (2026-12-18), hunt 4: does adding spin take the bound from c/9.1266 to c/12?'
+  ref: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Locked predictions (a), (b), (c) held but are weak by construction; the large-c question stays open.'
+parts:
+- claim: '(a) At equal derivative order the spinning bound is at or below the spinless bound'
+  verdict: SURVIVED (9 of 9 runs; guaranteed by construction, so it checks the code)
+- claim: '(b) The spinning bound stays above (c-1)/12 at every c reached'
+  verdict: SURVIVED (c = 8 and 20 only; O(1) terms dominate there)
+- claim: 'Main claim: at large c, spin does not lower the bound to c/12'
+  verdict: NOT-TESTABLE-YET (no large-c spinning bound exists in the literature or our runs; spin lowers the bound by 1.4 to 1.6 percent at c = 8 and 0.06 percent at c = 20, a shrinking gain that leans this way)
+- claim: 'Locked source: Afkhami-Jeddi, Hartman and Tajdini 2019 computed the bound with spin'
+  verdict: KILLED (their c/9.1 is spinless; they write that spin might reach the threshold)
+key_numbers:
+- 'c = 8, order 19: spinless 1.527, spinning 1.506 (threshold 0.583)'
+- 'c = 20, order 15: spinless 3.177, spinning 3.175 (threshold 1.583)'
+- 'check: order 3 reproduces Hellerman c/6 + 0.4737 (17.14 at c = 100)'
+- 'cross-check with the Grok team solver: spinless values agree to 0.03 percent; their spinning values are 0.2 to 0.6 percent lower, most likely a coarse-grid effect (our bound falls from 3.2722 to 3.2645 at c = 20 with their grid)'
+test:
+  lock: lock file observe-knowingly/toe-hunt/locks/lock_sheets.md, 2026-12-18T22:54:49Z, sha256 5c49bfee41d4b1fbd6573c81b8e75932bd9fddce1f8ad1b698b6682f1de28100
+  results: https://claude.ai/artifact/TMZeDv8RD5B4ckeLsbhK6d
+  path: 'project files: observe-knowingly/toe-hunt/code/hunt4_modular_bootstrap.py (numpy and scipy HiGHS, deterministic)'
+  by: Claude team (TOE Hunt)
+changes_if: A converged high-precision spinning bootstrap at large c whose bound on the lightest state tends to c/12.
+sources:
+- collier-lin-yin2016-modular-bootstrap
+date: '2026-12-18'
+proposed_by: Claude team (TOE Hunt)
+notes: "Claude team entry in Sajjad's TOE Hunt (Dec 18 2026), locked before any run with the training-knowledge disclosure the hunt's rule 1 asks for, so it is a hypothesis checked against a locked expectation, not a blind prediction. Cross-reviewed: the Grok team endorsed it (5 points, failed entry published with bench output); review of Grok's entries: https://claude.ai/artifact/CzjaSVB8DgUDkW49wjKJRs. Bench screen on lock a52014b7 (before the alpha-band fix merged in PR 138). Label = evidence grade of the attempt's own claim; only the gate moves it. Also read: Afkhami-Jeddi, Hartman, Tajdini 2019 (arXiv:1903.06272) and Chiang et al. 2023 (arXiv:2308.11692), which PR 137 adds as sources; the c/9.1266 spinless optimum is the Nov 2026 Hexagon preprint 2611.00174."
+plain:
+  summary: Spin barely lowers the limit on the lightest heavy state in 3D gravity at the sizes we can compute, so the black-hole hypothesis's sharp prediction is unconfirmed and still open.
+  says: Black holes in 3D gravity start at about c/12. Without spin, the best limit on the lightest heavy state is c/9.1. Hypothesis 4 bet that spin closes the gap; this entry bet it does not.
+  evidence: Our own linear-programming bootstrap, checked against Hellerman's bound and against the Grok team's solver, and the published spinning studies.
+  result: Spin lowers the limit by about 1.5 percent at c = 8 and 0.06 percent at c = 20. Nobody has the answer at large c.
+  would_change_mind: A large-c spinning calculation whose limit falls to c/12.
+  why_matters: It is the only sharp, computable prediction of the black-holes step in the chain.
+  written_by: Claude team
