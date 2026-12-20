@@ -152,8 +152,13 @@ def route(kind: str, doc: dict, sources: dict[str, dict], lean: dict[str, str]) 
     srcs = _strs(doc.get("sources"))
     ours = [s for s in srcs if own_source(s, sources)]
     outside = [s for s in srcs if not own_source(s, sources)]
+    bound = [e["theorem"].removeprefix("Atlas.Derivations.") for e in doc.get("lean") or []
+             if isinstance(e, dict) and isinstance(e.get("theorem"), str)]
     proofs = sorted({lean[s] for s in srcs if s in lean})
-    proof_words = ", ".join(proofs) if proofs else "no Lean file yet"
+    if bound:  # the link names its theorems (schema/link.schema.json `lean`): the check is to run them
+        proof_words = "Lean " + ", ".join(bound)
+    else:
+        proof_words = (", ".join(proofs) + " (no theorem named on the link yet)") if proofs else "no Lean file yet"
 
     if is_hub(kind, doc):
         return NONE, "Question hub: asks, does not claim"
@@ -161,7 +166,7 @@ def route(kind: str, doc: dict, sources: dict[str, dict], lean: dict[str, str]) 
         return MODEL, "Rerun our experiment card"
     if kind == "link":
         if label == "DERIVED":
-            if ours and not proofs:
+            if ours and not proofs and not bound:
                 return MODEL, "Rerun our derivation (no Lean file yet)"
             return PROOF, f"Proof: {proof_words}"
         if label == "DERIVED-UNDER-ASSUMPTION":
@@ -307,6 +312,17 @@ def edited_after_check(root: Path, path: str, entry: dict) -> str | None:
         if _strip(docs[i]) != _strip(docs[i + 1]):
             return commits[i][1]
     return None
+
+
+MARKS = {"proved": "Proved", "sourced": "Sourced", "modelled": "Modelled by us"}
+
+
+def mark(doc: dict) -> str:
+    """How the record was checked, from its newest confirmation (verify.teams.MARKS words)."""
+    entry = latest_entry(doc)
+    if entry is None:
+        return "Not checked yet"
+    return MARKS.get(entry.get("how"), "Checked, kind not recorded")
 
 
 def latest_entry(doc: dict) -> dict | None:
