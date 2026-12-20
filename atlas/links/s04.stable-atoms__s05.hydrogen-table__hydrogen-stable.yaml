@@ -37,3 +37,14 @@ plain:
   would_change_mind: A new calculation of the two parts of the neutron-proton mass difference, or a reason the electric part does not scale simply.
   why_matters: Without stable hydrogen there are no stars of the usual kind and no water. Several other links on the fine-structure dial fail only where this one already fails.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-19'
+  checked: [sources, numbers, text]
+  note: "Re-opened Borsanyi et al. 2015 (Science, arXiv:1406.4088) Table 1: QCD part 2.52(17)(24) MeV and QED part -1.00(07)(14) MeV, total 1.51(16)(23) MeV; the errors added in quadrature give the 0.294 and 0.157 used here. derive.py d9 reruns to a critical alpha of 2.01 times ours, band 1.48 to 2.73. The linear-in-alpha scaling is the card's own assumption, not the paper's. Label left as is."
+  how: sourced
+  evidence:
+    source: "borsanyi2015"
+    where: "Table 1"
+    quote: "Delta N (n - p): QCD 2.52(17)(24) MeV, QED -1.00(07)(14) MeV, total 1.51(16)(23) MeV"
