@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "58b5f11e51bc4129fe44fb7353918d86dcaa7419",
+  "source_commit": "6c8d4146d071778e974d0b24bba7d20a9457f6d7",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -1193,7 +1193,7 @@
       ],
       "sources_count": 2,
       "status": "active",
-      "notes": "m_n - m_p = Q + E*(alpha/alpha0), Q = 2.52 +/- 0.29 MeV (QCD), E = -1.00 +/- 0.16 MeV (QED) (Borsanyi et al. 2015). Hydrogen is stable against electron capture iff m_n - m_p > m_e = beta * 938.272 MeV. PASS if stable over the whole 1-sigma box, FAIL if unstable over all of it, else CONTESTED. At beta = ours the central critical alpha is 2.01 x ours (0.01466); band 1.48-2.73 x ours.",
+      "notes": "m_n - m_p = Q + E*(alpha/alpha0), Q = 2.52 +/- 0.294 MeV (QCD), E = -1.00 +/- 0.157 MeV (QED) (Borsanyi et al. 2015; the errors are the paper's two errors added in quadrature, sqrt(0.17^2+0.24^2) and sqrt(0.07^2+0.14^2)). Hydrogen is stable against electron capture iff m_n - m_p > m_e = beta * 938.272 MeV. PASS if stable over the whole 1-sigma box, FAIL if unstable over all of it, else CONTESTED. At beta = ours the central critical alpha is 2.01 x ours (0.01466); band 1.48-2.73 x ours.",
       "path": "atlas/links/s04.stable-atoms__s05.hydrogen-table__hydrogen-stable.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05.hydrogen-table__hydrogen-stable.yaml"
     },
