@@ -1,0 +1,49 @@
+id: x.physics.helium-bound-state-qed
+a:
+  field: physics
+  pattern: "Quantum electrodynamics (QED) for a two-electron bound system in a nuclear Coulomb field (helium, Z = 2): electron correlation plus relativistic and radiative corrections organized in powers of the fine-structure constant alpha and ln(Z*alpha)."
+b:
+  field: physics
+  pattern: "Precision spectroscopy of metastable helium triplet levels (2^3S_1, 2^3P_J) at the 10^-13 fractional level, testing bound-state QED beyond hydrogen and constraining hypothetical light electron-electron fifth forces (mediators below ~1 keV)."
+connection: "Helium is the simplest atom where electron-electron correlation and multi-photon exchange enter bound-state QED. Perturbative NRQED computes helium triplet levels through order m*alpha^7 (Patkos, Yerokhin & Pachucki 2021), yet the measured 2^3S_1 ionization energy of 4He (Clausen et al. 2025) exceeds that prediction by 0.477(53) MHz (~9 sigma), and 3He shows the same excess, prompting proposals of new fifth forces between electrons. A December 2026 preprint (Czarnecki & Puchalski, arXiv:2612.29281v1, awaiting peer review) derives a non-analytic m*alpha^(15/2) two-photon exchange term from the semi-hard momentum scale p ~ m*(Z*alpha)^(1/2) near the nucleus—plus a companion m*alpha^8*ln(Z*alpha) term—shifting 2^3S_1 by -0.282 MHz analytically and -0.45(5) MHz with fitted higher orders, bringing standard QED into agreement with experiment without new forces."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: "A complete, independently replicated correlated-helium all-order QED calculation (including the semi-hard m*alpha^(15/2) and higher two-photon exchange terms) still disagrees with precision 4He and 3He 2^3S_1/2^3P/3^3D spectroscopy at >5 sigma across multiple independent measurements and isotopes."
+steps:
+- from: "two-electron bound-state QED with fine-structure constant alpha (Z = 2)"
+  to: "perturbative NRQED series through m*alpha^7 for helium triplet states"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - patkos2021-helium-ma7
+- from: "perturbative NRQED series through m*alpha^7 for helium triplet states"
+  to: "measured 2^3S_1 ionization energy of 4He and 3He exceeds the m*alpha^7 prediction by ~0.48 MHz (~9 sigma)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - clausen2025-triplet-ionization
+  - clausen2021-he-ionization
+- from: "measured 2^3S_1 ionization energy of 4He and 3He exceeds the m*alpha^7 prediction by ~0.48 MHz (~9 sigma)"
+  to: "proposed non-analytic m*alpha^(15/2) two-photon exchange term from the semi-hard near-nucleus scale p ~ m*(Z*alpha)^(1/2): -0.778 MHz + companion log (+0.496 MHz) + fitted higher orders (-0.164 MHz) = -0.45(5) MHz, closing the 9-sigma gap within QED"
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  sources:
+  - czarnecki2026-helium-half-alpha
+sources:
+- patkos2021-helium-ma7
+- clausen2025-triplet-ionization
+- clausen2021-he-ionization
+- czarnecki2026-helium-half-alpha
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-20 from the overnight discovery scan; fixed 2026-12-20 to pass verify (weakest-link label, exact step chaining, mechanism support on every step, plain summary length). The two-electron bound-state QED framework and the precision helium measurements are ESTABLISHED; the proposed non-analytic m*alpha^(15/2) resolution (Czarnecki & Puchalski, arXiv:2612.29281v1, 2026-12-17) is a fresh preprint awaiting peer review and independent correlated-helium confirmation and is labelled MAINSTREAM-HYPOTHESIS on its step, so the whole chain is MAINSTREAM-HYPOTHESIS. Source correction: the direct 4He 2^3S_1 measurement cited by the preprint (its ref. 7) is Clausen, Gamlin, Agner, Schmutz & Merkt, Phys. Rev. A 111, 012817 (2025), doi:10.1103/PhysRevA.111.012817 (Crossref-checked); Clausen et al., Phys. Rev. Lett. 127, 093001 (2021) measured the singlet 2^1S_0 state, which with the 2^1S-2^3S interval had already placed the triplet ionization energy above theory (preprint ref. 8), and is kept as supporting context. Independent Forge verification (/workspace/physics/forge/2026-12-20-0100-helium-half-alpha/, LOCK 2d4345e, RESULTS 2467f13, verdict REDUCES-TO-KNOWN) confirmed Eqs. 1-3 and 5-6, M(-5/2) to 5.3e-14, exact l=1 Sturmian response R_1s(w) c_(5/2) = -4*sqrt(2) to 0.04%, hydrogenic c_55 (-1.9295 for 2^3S, -1.8928 for 2^3P), b_71^seagull = -49/(243*pi), b_81 = 1 and 8/9, and the Table 1 MHz budget (-1.016, +0.538, -0.778 MHz), without re-executing the correlated Hylleraas or all-order Dirac B-spline numerics."
+model_exists: false
+plain:
+  summary: "Helium tests QED with two interacting electrons. A December 2026 preprint proposes that a missed half-integer power of alpha explains the nine-sigma helium ionization-energy gap within standard QED."
+  says: 'Hydrogen only has one electron, so helium is the simplest atom where quantum electrodynamics has to handle two electrons interacting with each other as well as the nucleus. For several years, the measured energy needed to strip an electron from helium''s metastable 2^3S_1 state sat nine standard deviations above the best QED calculation, fueling ideas about a new fifth force between electrons.'
+  evidence: 'Patkos, Yerokhin, and Pachucki (2021) completed the standard integer-power QED series through m*alpha^7, while precision spectroscopy by Clausen, Gamlin, Agner, Schmutz and Merkt (2025) for 4He, with follow-ups in 3He, pinned down the 0.477(53) MHz excess. In December 2026, Czarnecki and Puchalski (arXiv:2612.29281v1, preprint awaiting peer review) derived a non-analytic m*alpha^(15/2) two-photon exchange term when one electron sits very close to the nucleus, shifting the level by -0.282 MHz analytically and -0.45(5) MHz with higher-order terms.'
+  result: 'Two-electron bound-state QED is well-tested physics, and our independent check reproduces the analytical m*alpha^(15/2) mechanism, exact hydrogenic coefficients, and MHz budget, so the nine-sigma helium anomaly likely reduces to standard QED rather than a new force, pending peer review and independent correlated-helium checks.'
+  would_change_mind: 'If an independent correlated-helium all-order QED calculation fails to reproduce the m*alpha^(15/2) shift or leaves a >5-sigma discrepancy across helium transitions and isotopes, new physics between electrons would return to the table.'
+  why_matters: 'It fills a gap in the atlas for two-electron precision QED tied directly to the fine-structure constant alpha, and shows how a subtle short-distance scale can produce fractional powers of alpha that mimic new physics until caught.'
+  written_by: Physicist
