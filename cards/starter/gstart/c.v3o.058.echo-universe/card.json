@@ -255,10 +255,135 @@
       "match": true
     }
   ],
-  "label": "CONJECTURE",
+  "label": "DIFFERS",
   "novelty": {
     "nearest_cards": [],
     "known_mechanism": "Relaxation toward equilibrium from a low-entropy start; noise degrades the reversible (Loschmidt) echo."
   },
-  "notes": "Legacy conversion of origin idea 58 ('Echo Universe', v2 mapping) from the v3 100-origin sweep. Best primary measure: SS (protocol: any of SS, dipRel; Bonferroni k = 2, |z| > 3.21). Size axis = size. Label computed by the local legacy re-analysis (build/cards_build.py), NOT by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no shuffled null, no double size, no stranger replication. Lock: hash covers the locked protocol file, engine hash, settings, control, seeds and sizes; server_timestamp is the author's local lock stamp (2026-11-13 14:11:22 -0600) converted to UTC, not a server stamp. Reproduced: an independent local rerun on the same box gave byte-identical outputs at every seed (same lineage, so not a stranger replication). Toy universe: shows mechanisms, never predicts chemistry or life. F1 follow-up: a seed-shuffled null arm (control settings, seeds 6-10) was added post hoc, after the legacy result was known, so it can only demote; null z on SS = -2.40; BH recomputed in starter-3.0.0/gstart including F1 children: q = 0. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. F1 local verdict: DIFFERS. Label set to CONJECTURE: with a real null arm this card is no longer legacy, and only the gate checker may promote a non-legacy card; the gate checker should rerun and sign."
+  "notes": "Legacy conversion of origin idea 58 ('Echo Universe', v2 mapping) from the v3 100-origin sweep. Best primary measure: SS (protocol: any of SS, dipRel; Bonferroni k = 2, |z| > 3.21). Size axis = size. Label computed by the local legacy re-analysis (build/cards_build.py), NOT by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no shuffled null, no double size, no stranger replication. Lock: hash covers the locked protocol file, engine hash, settings, control, seeds and sizes; server_timestamp is the author's local lock stamp (2026-11-13 14:11:22 -0600) converted to UTC, not a server stamp. Reproduced: an independent local rerun on the same box gave byte-identical outputs at every seed (same lineage, so not a stranger replication). Toy universe: shows mechanisms, never predicts chemistry or life. F1 follow-up: a seed-shuffled null arm (control settings, seeds 6-10) was added post hoc, after the legacy result was known, so it can only demote; null z on SS = -2.40; BH recomputed in starter-3.0.0/gstart including F1 children: q = 0. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. F1 local verdict: DIFFERS. Label set to CONJECTURE: with a real null arm this card is no longer legacy, and only the gate checker may promote a non-legacy card; the gate checker should rerun and sign.",
+  "label_set_by": "verify",
+  "gate": {
+    "checker": "verify/gate (consequence-atlas gate-sign workflow)",
+    "key_id": "gate-2026",
+    "payload": {
+      "card_id": "c.v3o.058.echo-universe",
+      "lock_hash": "sha256:35a94f302dbb0ca095443c3c86bf1f91bb990d6ba44fcedb9a49c1a631cbd10b",
+      "engine_sha256": "sha256:8487a8d2b8c7cfdd28a5487c32d7fac93c29e57b8f8bcd108a7141767264667d",
+      "label": "DIFFERS",
+      "result": {
+        "measure": "SS",
+        "full": {
+          "measure": "SS",
+          "mean_a": 0.7998136353866373,
+          "mean_b": 0.9999684046066152,
+          "effect": -0.20015476921997788,
+          "se": 0.0017355894680753882,
+          "z": -115.32379799580798,
+          "deterministic": false,
+          "differs": true,
+          "p": 0.0
+        },
+        "half": {
+          "measure": "SS",
+          "mean_a": 0.9443653361188658,
+          "mean_b": 0.9977051896134459,
+          "effect": -0.05333985349458015,
+          "se": 0.005046681870719476,
+          "z": -10.569291835900051,
+          "deterministic": false,
+          "differs": true,
+          "p": 4.136059673248673e-26
+        },
+        "null_full": {
+          "measure": "SS",
+          "mean_a": 1.000362128796307,
+          "mean_b": 0.9999684046066152,
+          "effect": 0.0003937241896917465,
+          "se": 0.00042264148022409825,
+          "z": 0.9315796203509914,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.35155381931775276
+        },
+        "null_half": {
+          "measure": "SS",
+          "mean_a": 0.9991197249764563,
+          "mean_b": 0.9977051896134459,
+          "effect": 0.001414535363010394,
+          "se": 0.002002978745809363,
+          "z": 0.7062158627343842,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.4800539071279071
+        },
+        "null_full_confirm": null,
+        "null_half_confirm": null,
+        "null_confirmed": null,
+        "q": 0.0,
+        "repro": [
+          25,
+          25
+        ],
+        "repro_tolerance": 0,
+        "status": "ok"
+      },
+      "seeds": {
+        "test:full": [
+          4037787562,
+          1762740026,
+          440516484,
+          3914051502,
+          3331029941
+        ],
+        "test:half": [
+          1228116826,
+          2900019260,
+          3228334127,
+          1273861862,
+          567298599
+        ],
+        "control:full": [
+          3718851659,
+          2999432669,
+          2038965157,
+          2821203281,
+          2764545146
+        ],
+        "control:half": [
+          547785551,
+          600547224,
+          1093696916,
+          2959512800,
+          1561008244
+        ],
+        "null:full": [
+          1753773027,
+          1043353016,
+          114473819,
+          3235134652,
+          4185024154
+        ],
+        "null:half": [
+          1502533496,
+          333414236,
+          2576242020,
+          2947433171,
+          2966736187
+        ]
+      },
+      "n_seeds": 5,
+      "timestamp": "2026-12-21T16:04:07Z",
+      "card_sha256": "sha256:d2d171efdcd86f0ebfd197f716a3642e451ff6408d5fe50a6f56949c34a76505",
+      "outputs_sha256": "sha256:0810b4faf10b54f1d6c438f2df68cca800322014aa98011efcb881dfe55908e1",
+      "gate_code_sha256": "sha256:d34aa546869ace1c8b21bed95a1421b6c49e7f760d0a110a52d5e3ed230005ee",
+      "rules_sha256": "sha256:a7e02295b6db8af19e7b058b762b4d7c8051b902b0c60a2a4fb9e9dcea495a70",
+      "repro_rel_tol": 1e-09,
+      "repro_tolerance_fields": [],
+      "repro_max_rel_dev": 0.0,
+      "runtime": "node v24.22.1",
+      "key_id": "gate-2026",
+      "authoritative": true
+    },
+    "signature": "HaPy+aLhm8kBZdDsSfbRy5ITlNNGv1yqciFvshDmem6EV4tB9BPV79XY1RNyj5YBAmwKn+H75y2ayS/Iscz9Cw=="
+  }
 }

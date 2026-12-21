@@ -41,7 +41,7 @@
     "hash": "sha256:1b55eb4021c9ec1f2f7d7d366cee59d384bd26f644a6076ac7aedf0f2bdf3550",
     "server_timestamp": "2026-11-14T19:18:15Z"
   },
-  "label": "CONJECTURE",
+  "label": "DIFFERS",
   "runs": [
     {
       "seed": 1,
@@ -266,5 +266,130 @@
     ],
     "known_mechanism": "Known mechanism: cellular-automaton rule class (Wolfram classes). No new mechanism claimed."
   },
-  "notes": "Single-factor child of c.v3o.062.flip-flop-rule: the control is the parent's test with only 'rule' reset to the family-baseline value. Best measure activity (Bonferroni k = 3); null arm z = 1.44; BH q = 0 in starter-3.0.0/rule. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign."
+  "notes": "Single-factor child of c.v3o.062.flip-flop-rule: the control is the parent's test with only 'rule' reset to the family-baseline value. Best measure activity (Bonferroni k = 3); null arm z = 1.44; BH q = 0 in starter-3.0.0/rule. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign.",
+  "label_set_by": "verify",
+  "gate": {
+    "checker": "verify/gate (consequence-atlas gate-sign workflow)",
+    "key_id": "gate-2026",
+    "payload": {
+      "card_id": "c.v3o.062.flip-flop-rule.sf-rule",
+      "lock_hash": "sha256:1b55eb4021c9ec1f2f7d7d366cee59d384bd26f644a6076ac7aedf0f2bdf3550",
+      "engine_sha256": "sha256:8487a8d2b8c7cfdd28a5487c32d7fac93c29e57b8f8bcd108a7141767264667d",
+      "label": "DIFFERS",
+      "result": {
+        "measure": "activity",
+        "full": {
+          "measure": "activity",
+          "mean_a": 1.0,
+          "mean_b": 0.5005,
+          "effect": 0.49950000000000006,
+          "se": 0.0033213325638966054,
+          "z": 150.39144391309733,
+          "deterministic": false,
+          "differs": true,
+          "p": 0.0
+        },
+        "half": {
+          "measure": "activity",
+          "mean_a": 1.0,
+          "mean_b": 0.516,
+          "effect": 0.484,
+          "se": 0.01384286819990712,
+          "z": 34.96385236140928,
+          "deterministic": false,
+          "differs": true,
+          "p": 7.975676775911626e-268
+        },
+        "null_full": {
+          "measure": "activity",
+          "mean_a": 0.496,
+          "mean_b": 0.5005,
+          "effect": -0.0044999999999999485,
+          "se": 0.012170661444638093,
+          "z": -0.369741613507988,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.7115750225066239
+        },
+        "null_half": {
+          "measure": "activity",
+          "mean_a": 0.4915,
+          "mean_b": 0.516,
+          "effect": -0.024500000000000022,
+          "se": 0.018306419639022797,
+          "z": -1.3383283287014085,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.1807894310758958
+        },
+        "null_full_confirm": null,
+        "null_half_confirm": null,
+        "null_confirmed": null,
+        "q": 0.0,
+        "repro": [
+          25,
+          25
+        ],
+        "repro_tolerance": 0,
+        "status": "ok"
+      },
+      "seeds": {
+        "test:full": [
+          187901180,
+          2646333082,
+          3523475998,
+          294345329,
+          2194360357
+        ],
+        "test:half": [
+          2259562614,
+          837731955,
+          252909960,
+          1435999925,
+          1784979710
+        ],
+        "control:full": [
+          2490216931,
+          1587881731,
+          4150000402,
+          4246993930,
+          280735991
+        ],
+        "control:half": [
+          1606389756,
+          4923641,
+          666099861,
+          2975176624,
+          850456111
+        ],
+        "null:full": [
+          234599249,
+          1344223740,
+          789298265,
+          3277821239,
+          506597508
+        ],
+        "null:half": [
+          185642245,
+          1548088891,
+          3710814194,
+          1107907297,
+          3580980271
+        ]
+      },
+      "n_seeds": 5,
+      "timestamp": "2026-12-21T16:04:07Z",
+      "card_sha256": "sha256:da65834b7483a4413737acf55f34ece062600bde78708658ae867093a150f87b",
+      "outputs_sha256": "sha256:3712688cc3c35c95543c26c19c00737984e70f1b3379e36279be27b584908d68",
+      "gate_code_sha256": "sha256:d34aa546869ace1c8b21bed95a1421b6c49e7f760d0a110a52d5e3ed230005ee",
+      "rules_sha256": "sha256:a7e02295b6db8af19e7b058b762b4d7c8051b902b0c60a2a4fb9e9dcea495a70",
+      "repro_rel_tol": 1e-09,
+      "repro_tolerance_fields": [],
+      "repro_max_rel_dev": 0.0,
+      "runtime": "node v24.22.1",
+      "key_id": "gate-2026",
+      "authoritative": true
+    },
+    "signature": "ehYSMz9r/9bl92Un//ycLIa5wNO6dFkKg3OjMudAvOmG1347qi+9Vmry5zZD112QfXZn4L8m7p9tsEmMP3gPBA=="
+  }
 }

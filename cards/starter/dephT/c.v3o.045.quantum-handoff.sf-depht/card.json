@@ -41,7 +41,7 @@
     "hash": "sha256:c297bdb8ba87b34d11bc03a71b965a8ca865ee27be950ae6d787ad0dcda2520f",
     "server_timestamp": "2026-11-14T19:18:15Z"
   },
-  "label": "CONJECTURE",
+  "label": "DIFFERS",
   "runs": [
     {
       "seed": 1,
@@ -266,5 +266,130 @@
     ],
     "known_mechanism": "Known mechanism: when dephasing switches on. No new mechanism claimed."
   },
-  "notes": "Single-factor child of c.v3o.045.quantum-handoff: the control is the parent's test with only 'dephT' reset to the family-baseline value. Best measure sigma (Bonferroni k = 3); null arm z = -0.13; BH q = 0 in starter-3.0.0/dephT. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign."
+  "notes": "Single-factor child of c.v3o.045.quantum-handoff: the control is the parent's test with only 'dephT' reset to the family-baseline value. Best measure sigma (Bonferroni k = 3); null arm z = -0.13; BH q = 0 in starter-3.0.0/dephT. Null arm: the control settings run with seeds 6-10, a seed-shuffled A/A null that catches artifacts of the statistic. It is not a label shuffle. F1 lock: LOCKED_SINGLE_FACTOR_F1.md (docs/locks/), stamped 2026-11-14 13:18:15 -0600 = 19:18:15Z before any F1 run; local author stamp, not a server stamp. Label computed by the local F1 analysis (build/f1/analyze.py), not by the repo gate checker; label_set_by is deliberately absent. Ceiling is DIFFERS: no server lock, no double size, no stranger replication. Toy universe: shows mechanisms, never predicts chemistry or life. F1 local verdict: DIFFERS (all F1 gates passed). The label stays CONJECTURE because only the gate checker may promote a non-legacy card; the gate checker should rerun and sign.",
+  "label_set_by": "verify",
+  "gate": {
+    "checker": "verify/gate (consequence-atlas gate-sign workflow)",
+    "key_id": "gate-2026",
+    "payload": {
+      "card_id": "c.v3o.045.quantum-handoff.sf-depht",
+      "lock_hash": "sha256:c297bdb8ba87b34d11bc03a71b965a8ca865ee27be950ae6d787ad0dcda2520f",
+      "engine_sha256": "sha256:8487a8d2b8c7cfdd28a5487c32d7fac93c29e57b8f8bcd108a7141767264667d",
+      "label": "DIFFERS",
+      "result": {
+        "measure": "sigma",
+        "full": {
+          "measure": "sigma",
+          "mean_a": 109.6541992299927,
+          "mean_b": 19.364514115405477,
+          "effect": 90.28968511458723,
+          "se": 1.028893146990695,
+          "z": 87.75419039252652,
+          "deterministic": false,
+          "differs": true,
+          "p": 0.0
+        },
+        "half": {
+          "measure": "sigma",
+          "mean_a": 108.2415390153359,
+          "mean_b": 13.528825736496813,
+          "effect": 94.71271327883909,
+          "se": 0.4314216996859192,
+          "z": 219.53627587066487,
+          "deterministic": false,
+          "differs": true,
+          "p": 0.0
+        },
+        "null_full": {
+          "measure": "sigma",
+          "mean_a": 19.8627386365698,
+          "mean_b": 19.364514115405477,
+          "effect": 0.4982245211643246,
+          "se": 1.1786651108721495,
+          "z": 0.4227023575811665,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.6725124352837007
+        },
+        "null_half": {
+          "measure": "sigma",
+          "mean_a": 13.660961914770128,
+          "mean_b": 13.528825736496813,
+          "effect": 0.13213617827331525,
+          "se": 0.7177334208681793,
+          "z": 0.1841020278998318,
+          "deterministic": false,
+          "differs": false,
+          "p": 0.8539334156382167
+        },
+        "null_full_confirm": null,
+        "null_half_confirm": null,
+        "null_confirmed": null,
+        "q": 0.0,
+        "repro": [
+          25,
+          25
+        ],
+        "repro_tolerance": 0,
+        "status": "ok"
+      },
+      "seeds": {
+        "test:full": [
+          4277268205,
+          3241416668,
+          4101940590,
+          1024242446,
+          1221739568
+        ],
+        "test:half": [
+          2704797121,
+          4281104365,
+          2663173625,
+          898624172,
+          2030218375
+        ],
+        "control:full": [
+          4056736969,
+          3987874674,
+          3524854922,
+          3141875703,
+          1510062715
+        ],
+        "control:half": [
+          3991190262,
+          2500688052,
+          2351129816,
+          2674259600,
+          1803590782
+        ],
+        "null:full": [
+          2180607000,
+          638145014,
+          3747713413,
+          2716756522,
+          3727262392
+        ],
+        "null:half": [
+          2349196294,
+          919476735,
+          4035638545,
+          499330376,
+          3047218455
+        ]
+      },
+      "n_seeds": 5,
+      "timestamp": "2026-12-21T16:04:07Z",
+      "card_sha256": "sha256:248ffc756b8a3829d650255acb4486f1b6a0e55add8a7b527548fdf831fddabd",
+      "outputs_sha256": "sha256:56b7b18d0d2a46b0aac749b2aeaed31959c65970a5d395d6c119e52d6cc1309f",
+      "gate_code_sha256": "sha256:d34aa546869ace1c8b21bed95a1421b6c49e7f760d0a110a52d5e3ed230005ee",
+      "rules_sha256": "sha256:a7e02295b6db8af19e7b058b762b4d7c8051b902b0c60a2a4fb9e9dcea495a70",
+      "repro_rel_tol": 1e-09,
+      "repro_tolerance_fields": [],
+      "repro_max_rel_dev": 0.0,
+      "runtime": "node v24.22.1",
+      "key_id": "gate-2026",
+      "authoritative": true
+    },
+    "signature": "lNu6EfzoDZUjWORpLx2Ft2cfFlITcQ2Ic8ciw6/GtpyG1VlpmC9L9GiSFogVgKRwVf4pKKjI5cB9opslUOObBw=="
+  }
 }
