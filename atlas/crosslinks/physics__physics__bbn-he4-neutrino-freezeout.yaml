@@ -1,0 +1,49 @@
+id: x.physics.bbn-he4-neutrino-freezeout
+a:
+  field: physics
+  pattern: "Big Bang Nucleosynthesis weak freeze-out (T ~ 0.7-0.8 MeV): the neutron-to-proton ratio n/p is set by the competition between Hubble expansion H(T) (which depends on the effective relativistic species count N_eff) and the charged-current weak conversion rates n + nu_e <-> p + e^- and p + anti-nu_e <-> n + e^+ (which depend directly on the electron-neutrino phase-space distribution f_{nu_e}(E)), followed by free neutron beta decay down to the deuterium bottleneck (T_nuc ~ 0.073 MeV)."
+b:
+  field: physics
+  pattern: "Primordial helium-4 mass fraction Y_p ~ 2(n/p)/(1 + n/p) ~ 0.245: nearly all surviving neutrons at T_nuc are bound into ^4He, making Y_p a precision probe both of the early-Universe expansion rate (dY_p/dN_eff ~ 0.013-0.014) and of non-standard distortions or depletions of the electron-neutrino spectrum."
+connection: "In standard hot Big Bang cosmology, primordial ^4He is locked by weak freeze-out and free neutron decay long before stars form. Any new physics that either accelerates Hubble expansion (raising N_eff) or depletes the electron-neutrino occupation f_{nu_e} slows n <-> p equilibration, freezes out a higher neutron fraction, and increases Y_p. Because weak rates depend linearly on f_{nu_e} while H scales as sqrt(g_*), a spectral depletion of nu_e near T ~ 0.4-1 MeV can shift Y_p far more strongly than an accompanying small change in N_eff."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "Precision astrophysical determinations of primordial Y_p and D/H, combined with laboratory neutron-lifetime measurements and CMB N_eff, show an irreducible, systematics-free contradiction with standard weak n <-> p freeze-out and nuclear-network BBN."
+steps:
+- from: "Thermal radiation-dominated plasma at T ~ 1 MeV with Standard Model weak interactions (n + nu_e <-> p + e^-, p + anti-nu_e <-> n + e^+)"
+  to: "Neutron-to-proton ratio freezes out near T_fr ~ 0.7-0.8 MeV at n/p ~ exp(-Q/T_fr) ~ 1/6, governed by H(N_eff) and f_{nu_e}(E)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - peebles1966-bbn
+  - pitrou2018-bbn
+- from: "Neutron-to-proton ratio freezes out near T_fr ~ 0.7-0.8 MeV at n/p ~ exp(-Q/T_fr) ~ 1/6, governed by H(N_eff) and f_{nu_e}(E)"
+  to: "Primordial ^4He mass fraction Y_p ~ 0.247 (standard BBN), constraining both N_eff and electron-neutrino phase-space distortions"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - wagoner1967-bbn
+  - pitrou2018-bbn
+sources:
+- peebles1966-bbn
+- wagoner1967-bbn
+- pitrou2018-bbn
+- fong2026-bbn-pseudo-dirac
+related:
+- x.physics.neutron-lifetime-question
+- x.attempt.neutrino-mass-origin-question
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-21 from the overnight discovery scan after Fong, Gariazzo, Moncho & Porto 2026 (arXiv:2612.31132v1, single unrefereed preprint), which applies FortEPiaNO + PArthENoPE to pseudo-Dirac neutrinos and finds that active-sterile nu_e depletion dominates over Delta N_eff in Y_p, disfavouring |delta m_3^2| >= 10^-8 eV^2 at 2.83 sigma (PDG Y_p = 0.245 +- 0.003) and 5.89 sigma (LBT Y_p = 0.2458 +- 0.0013) even though N_eff = 3.049 is nearly standard (Delta N_eff = 0.005). The card's two ESTABLISHED steps carry only the textbook BBN weak freeze-out mechanism (Peebles 1966; Wagoner, Fowler & Hoyle 1967; Pitrou et al. 2018); the pseudo-Dirac bound is carried here as current unrefereed research context. Forge 2026-12-21-0100-bbn-pseudo-dirac-nu (LOCK 0c8c774 before code; RESULTS 4d47a0c; REDUCES-TO-KNOWN): independently verified all 12 characteristic temperature scales within 2.6% (P1), verified exact algebraic consistency of PDG 2.83 sigma and LBT 5.89 sigma yielding Y_p(10^-8 eV^2) = 0.25350 (P2), and ran an independent Fermi-Dirac n <-> p weak freeze-out ODE confirming that pure Delta N_eff = +0.005 gives Delta Y_p = +0.000067 while a 25% sigmoid nu_e depletion at T_c = 0.44 MeV gives Delta Y_p = +0.0051 to +0.0062 (76x-92x larger, P3a/P3b SURVIVED). The paper's extrapolated sensitivity |delta m_3^2| ~ 3 x 10^-11 eV^2 sits at T_conv = 0.120 MeV < T_CP = 0.784 MeV (P6 SURVIVED), where CP-asymmetric matter potentials and incomplete flavor equilibration cannot be neglected; it remains optimistic and unconfirmed."
+evidence_rung: 1
+model_exists: false
+plain:
+  summary: Primordial helium-4 is locked by weak neutron-proton freeze-out at T ~ 0.8 MeV, making it a sharp probe of both cosmic expansion (N_eff) and the electron-neutrino spectrum.
+  says: "In the hot early universe, neutrons and protons constantly swapped places through weak interactions with electrons and electron neutrinos. Once the universe cooled below about 0.8 MeV, those swaps became too slow to keep up with expansion, locking in the neutron fraction; almost all surviving neutrons then fused into helium-4. Anything that speeds up expansion or removes electron neutrinos leaves extra neutrons behind and raises the primordial helium-4 fraction."
+  evidence: "Standard Big Bang Nucleosynthesis calculations (Peebles 1966; Wagoner, Fowler & Hoyle 1967; Pitrou et al. 2018) predict Y_p near 0.247, matching astrophysical helium-4 measurements (PDG 0.245 +- 0.003; LBT 0.2458 +- 0.0013). A December 2026 preprint (Fong et al., arXiv:2612.31132) applies this sensitivity to pseudo-Dirac neutrinos, finding that electron-neutrino depletion raises helium-4 far more strongly than the tiny change in expansion rate; our independent weak freeze-out code confirmed the roughly 80x dominance of electron-neutrino depletion."
+  result: "Big Bang Nucleosynthesis weak freeze-out is an established pillar of cosmology that tightly constrains extra radiation and any new physics that depletes electron neutrinos before the universe is a few seconds old. The specific pseudo-Dirac neutrino exclusion (above 10^-8 eV^2, with an optimistic extrapolation toward 3 x 10^-11 eV^2) comes from a single unrefereed preprint and awaits independent checks."
+  would_change_mind: "A clean, systematics-free mismatch between measured primordial helium-4, deuterium, the laboratory neutron lifetime, and CMB radiation bounds would point to non-standard physics during the first minutes of the universe."
+  why_matters: "It fills a core gap in the atlas for Big Bang Nucleosynthesis helium-4 physics and links early-universe cosmology directly to neutrino properties."
+  written_by: Physicist
