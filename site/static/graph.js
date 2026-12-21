@@ -722,6 +722,51 @@ async function start() {
     defaultCamera();
     window.setTimeout(fit, 200);
   };
+  const spiral = document.getElementById("golden-view");
+  const overhead = document.getElementById("golden-top");
+  const stages = nodes.filter(n => n.type === "stage").sort((a,b) => a.order - b.order);
+  const dials = nodes.filter(n => n.type === "dial");
+  let previous = null;
+  function pin(node, x, y, z) {
+    node.fx = node.x = x;
+    node.fy = node.y = y;
+    node.fz = node.z = z;
+    node.vx = node.vy = node.vz = 0;
+  }
+  function orient(top) {
+    const distance = Math.max(900, 450 * element.clientHeight / Math.max(1, element.clientWidth) * 2);
+    graph.cameraPosition(top ? {x:0,y:distance,z:0.1} : {x:0,y:distance*.55,z:distance}, {x:0,y:0,z:0}, reduced ? 0 : 480);
+  }
+  overhead.onclick = () => orient(true);
+  spiral.onclick = () => {
+    const on = previous === null;
+    if (on) {
+      previous = nodes.map(({x,y,z,fx,fy,fz}) => ({x,y,z,fx,fy,fz}));
+      const phi = (1 + Math.sqrt(5)) / 2;
+      stages.forEach((node,i) => {
+        const u = i / Math.max(1, stages.length - 1);
+        const radius = 30 + 225 * u;
+        const angle = Math.PI / 2 * Math.log(radius / 30) / Math.log(phi);
+        pin(node, radius * Math.cos(angle), (u - .5) * 300, radius * Math.sin(angle));
+      });
+      dials.forEach((node,i) => {
+        const angle = 2 * Math.PI * i / dials.length;
+        pin(node, 315 * Math.cos(angle), 0, 315 * Math.sin(angle));
+      });
+    } else {
+      nodes.forEach((node,i) => Object.assign(node, previous[i]));
+      previous = null;
+    }
+    spiral.setAttribute("aria-pressed", String(on));
+    spiral.textContent = on ? "Return to free layout" : "Golden spiral";
+    overhead.hidden = !on;
+    document.getElementById("axis-mode").disabled = on;
+    document.getElementById("reheat").disabled = on;
+    graph.enableNodeDrag(!on);
+    graph.d3ReheatSimulation();
+    if (on) orient(false);
+    else { defaultCamera(); window.setTimeout(fit, 250); }
+  };
   document.getElementById("reheat").onclick = () => graph.d3ReheatSimulation();
   document.getElementById("copy-link").onclick = async () => {
     writeHash();
