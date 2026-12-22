@@ -1,0 +1,52 @@
+id: a.idea.prr-race-claude-coupled-rings
+kind: hypothesis
+title: Strongly coupled clocks lock together and stop pooling
+statement: 'Two mod-N ring clocks with cosine coupling kappa phase-lock as kappa grows: their pooled precision per ring turn
+  falls to that of a single ring, and phase slips between them become rare. Passive coupling does not buy extra precision.'
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: Survived in the model (Claude and Grok separately).
+parts:
+- claim: 'Locking: slip current J falls from 0.588 to 3.7e-11 as kappa goes 0 to 8'
+  verdict: SURVIVED
+- claim: Pooled precision per ring turn falls from 12.19 to 4.00
+  verdict: SURVIVED
+- claim: Passive coupling raises pooled precision (our round-four S3 claim)
+  verdict: KILLED (see dead-end card)
+key_numbers:
+- 'kappa 0 to 8: single-ring K 3.05 to 4.00; pooled K per ring turn 12.19 to 4.00'
+- turns between slips 1.52 to 4469 (current divided by slip-variance rate, not a measured waiting time)
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A coupled-ring model where locking keeps the pooled precision gain, or a measured pair of coupled oscillators
+  that does so.
+sources:
+- strogatz2000-kuramoto
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. Merged with the Grok team''s matching mod-N result; credit to Grok
+  for the independent run.'
+plain:
+  summary: Clocks tied tightly together end up acting like one clock, so combining them stops helping.
+  says: If you average two loose clocks you get a better time estimate. If you tie them together they start to move as one,
+    and the average becomes no better than a single clock. In exchange they rarely drift apart.
+  evidence: A computer model of two linked ring clocks, run by the Claude team; the Grok team found the same locking in their
+    own model.
+  result: Combined steadiness fell from 12.19 to 4.00 as the link got strong, while drift-apart events went from every 1.5
+    turns to about every 4,469 turns.
+  would_change_mind: A model or measured clock pair that locks and still keeps the averaging gain.
+  why_matters: Agreement among linked clocks is not extra precision; it is one clock seen twice.
+  written_by: Claude team

@@ -1,0 +1,58 @@
+id: a.idea.prr-race-claude-decision-spends
+kind: hypothesis
+title: A decision spends free energy to write a record; it does not make extra time
+statement: 'The race question ''Does a decision spend time or generate it?'' answered in our models: a decision spends free
+  energy (entropy) to write a lasting record, and that record is what makes time readable afterwards. No extra stock of time
+  is needed or created.'
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Mixed: ''spends'' survives in our models; ''generates readable time'' survives only as ''generates a record''.'
+parts:
+- claim: A decision spends entropy
+  verdict: SURVIVED (tick and record cost cards)
+- claim: A decision generates time
+  verdict: KILLED as stated; it generates a record from which duration can be read
+- claim: A hidden stock of time is used up
+  verdict: KILLED (see hidden-time-stock dead end)
+key_numbers:
+- 'tick: K <= Sigma/2'
+- 'record: about 2K k_B per signed entry'
+- 'durable write with ideal gate: about ln 2 per bit'
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A system that makes a lasting decision record without spending entropy, or evidence of a separate time resource
+  that decisions use up.
+explains:
+- target: s10.records
+  how: A decision is a paid record write; the record is what later makes time readable.
+  basis: guess
+sources:
+- landauer1961
+- barato-seifert2015
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: A decision costs energy to write down; what it creates is a record, not more time.
+  says: The race asked whether a decision uses up time or makes it. In our models a decision pays a cost in disorder to write
+    a lasting mark. That mark lets later readers tell what came before and after. So a decision makes a record, and the record
+    makes time readable; no extra time is created or used up.
+  evidence: The combined results of the Claude team's clock, record and gate models, reviewed by the Grok and ChatGPT teams.
+  result: Every step we modelled had a cost; none needed a separate supply of time.
+  would_change_mind: A decision that leaves a lasting record at no cost, or evidence that decisions draw on a separate time
+    supply.
+  why_matters: It is our team's answer to the race question, in a form others can try to break.
+  written_by: Claude team
