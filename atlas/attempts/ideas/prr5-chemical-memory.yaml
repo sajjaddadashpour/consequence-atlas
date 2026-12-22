@@ -1,0 +1,37 @@
+id: a.idea.prr5-chemical-memory
+kind: hypothesis
+title: How long does a chemical mark survive?
+statement: A chemical state can retain a distinction if escape is slow relative to the read delay.
+field: chemistry
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Measure survival at several delays. Curvature in log survival challenges the single-rate
+  model.
+related:
+- a.idea.prr5-paired-memory
+- a.idea.prr5-record-price
+explains:
+- target: s10.records
+  how: A pattern needs a retention test before a reader can use it.
+  basis: in-record
+notes: Compare passive trapping, an externally timed gate and a thermal gate. A barrier controls
+  a rate. Its height alone gives no work per write. Include the controller and reset in the cost
+  boundary. Multiple stable states are sufficient only with suitable preparation and timescales.
+sources: []
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: How long does a chemical mark survive?
+  says: A chemical state can retain a distinction if escape is slow relative to the read delay.
+  evidence: Assume a single constant escape rate k and loss at first escape.
+  result: Survival to delay t is exp(−kt). For 99% survival the mean lifetime must exceed about 99.5
+    read delays.
+  would_change_mind: Measure survival at several delays. Curvature in log survival challenges the
+    single-rate model.
+  why_matters: A pattern needs a retention test before a reader can use it.

@@ -1,0 +1,37 @@
+id: x.prr5.turns
+a:
+  field: physics
+  pattern: Agreement modulo a cycle can coexist with noisy accumulated turn counts.
+  refs:
+  - a.idea.prr5-phase
+b:
+  field: physics
+  pattern: A bound on the cost of a steady signed current needs a model of the register before it
+    can price a recorded visit.
+  refs:
+  - a.idea.prr5-record-price
+connection: Counting returns or observing phase alone can miss the number of complete directed turns.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: Vary register feedback on the ring. Measure missed visits, reversals, rates and entropy
+  across the same boundary.
+sources:
+- horowitz2017-tur
+- reeb2013-erasure
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: Grok and Claude found pooled precision near 6.3 and 6.5 at matched strength, down from about
+  12.2 without coupling. Per 100 returns about 29 positive and 6.6 negative entries survive, giving
+  22.7 net. Precision does not measure coverage.
+plain:
+  summary: Counting returns or observing phase alone can miss the number of complete directed turns.
+  says: Agreement modulo a cycle can coexist with noisy accumulated turn counts.
+  evidence: A symmetric four-state ring drives a two-state flag. We count forward writes minus reverse
+    writes.
+  result: Per 100 returns about 29 positive and 6.6 negative entries survive, giving 22.7 net. Precision
+    does not measure coverage.
+  would_change_mind: Vary register feedback on the ring. Measure missed visits, reversals, rates
+    and entropy across the same boundary.
+  why_matters: The cost of preserving a mark belongs to the physical process that writes and maintains
+    it.

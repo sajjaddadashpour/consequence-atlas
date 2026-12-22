@@ -1,0 +1,42 @@
+{
+  "id": "c.prr5-pair-read",
+  "schema_version": "0.1.0",
+  "author": "ChatGPT for PRR peer review",
+  "engine": {
+    "name": "prr5-bench",
+    "version": "proposed-v1"
+  },
+  "rules": {
+    "settings": "Write U and U XOR X from fresh fair bits and read after 100 ticks of an independent trigger."
+  },
+  "start": {
+    "kind": "randomized blocks",
+    "params": {
+      "seeds": "Assign after review. Use distinct random streams for all blocks."
+    }
+  },
+  "hypothesis": {
+    "measure": "balanced accuracy of a joint reader minus the better single reader",
+    "direction": "greater",
+    "sizes": [
+      20000,
+      80000
+    ],
+    "n_seeds": 12
+  },
+  "control": {
+    "changed_factor": "pairing",
+    "settings": "Write U and U XOR Z using an independent fair Z. Execute the same logic, buffer and read cycle. Add a timing-matched sham at every delay and vary the delay to check leakage. Add a timing-matched sham at every delay and vary the delay to check leakage.",
+    "null_settings": "Shuffle second marks across trials within each batch, retaining all labels."
+  },
+  "label": "CONJECTURE",
+  "notes": "A coded write survives a delay in the joint record only. Test 0.98 joint accuracy or better and both marginal accuracies within 0.02 of chance. Report all deviations and use fresh held-out writes. No run. No lock. Review protocol only.",
+  "plain": {
+    "summary": "A coded write survives a delay in the joint record only.",
+    "says": "Write U and U XOR X from fresh fair bits and read after 100 ticks of an independent trigger.",
+    "evidence": "Proposed controlled bench comparison with a shuffled check. No physical trials have been run. Add a timing-matched sham at every delay and vary the delay to check leakage. Add a timing-matched sham at every delay and vary the delay to check leakage.",
+    "result": "No hardware result is available yet.",
+    "would_change_mind": "Test 0.98 joint accuracy or better and both marginal accuracies within 0.02 of chance. Report all deviations and use fresh held-out writes.",
+    "why_matters": "This tests a specific condition for retaining information in a readable pattern."
+  }
+}

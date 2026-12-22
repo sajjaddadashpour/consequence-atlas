@@ -1,0 +1,44 @@
+id: a.idea.prr5-random-looks
+kind: hypothesis
+title: Random inspections can reveal relative rates
+statement: A changing material system can serve as a clock relative to an independent source of random
+  inspections.
+field: mathematics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Reject the model if the inferred rates fail to predict a second inspection setting with
+  a known rate ratio.
+related:
+- a.test.audit-08
+explains:
+- target: s01.predictable-laws
+  how: A law for making observations is one ingredient of a relative clock.
+  basis: in-record
+notes: For finite continuous-time Markov generator Q and independent Poisson rate r, P = r(rI-Q)^(-1)
+  and Q/r = I-P^(-1). Full state visibility, repeated labels and homogeneous rates are essential.
+  The public traces were not acquired this way. The full transition table identifies the rates in
+  units of the inspection rate. Seconds remain undetermined. A matrix calculation assumes a fixed
+  set of transition rates and independent exponential waits between inspections. Double the independent
+  inspection rate. The recovered Q/r must halve within uncertainty. Compare conditioning and sampling
+  error before inversion.
+sources:
+- prech2024-time
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: Random inspections can reveal relative rates
+  says: A changing material system can serve as a clock relative to an independent source of random
+    inspections.
+  evidence: A matrix calculation assumes a fixed set of transition rates and independent exponential
+    waits between inspections.
+  result: The full transition table identifies the rates in units of the inspection rate. Seconds
+    remain undetermined.
+  would_change_mind: Reject the model if the inferred rates fail to predict a second inspection setting
+    with a known rate ratio.
+  why_matters: A law for making observations is one ingredient of a relative clock.

@@ -1,0 +1,38 @@
+id: x.prr5.precision
+a:
+  field: mathematics
+  pattern: Two window lengths can separate turn variation from a common gain if that gain is independent
+    of duration, fixed within each window and drawn from the same law at both lengths.
+  refs:
+  - a.idea.prr5-two-lengths
+b:
+  field: physics
+  pattern: For two counters with equal prices and Poisson noise, balance their mean rates to reduce
+    the number of clicks needed for a target error.
+  refs:
+  - a.idea.prr5-witness-cost
+connection: A method that identifies timing variation can still require too many clicks for a useful
+  estimate.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: Use another error formula if the counters share residual noise or the sample cost changes.
+sources:
+- prech2024-time
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: Counter bursts preserve the mean relation but raise the variance of the estimated relation
+  in the model. Two window lengths can separate drift from timing noise. Cheaper clicks can require
+  many more observations
+plain:
+  summary: A method that identifies timing variation can still require too many clicks for a useful
+    estimate.
+  says: Two window lengths can separate turn variation from a common gain if that gain is independent
+    of duration, fixed within each window and drawn from the same law at both lengths.
+  evidence: Counter bursts preserve the mean relation but raise the variance of the estimated relation
+    in the model.
+  result: For two counters with equal prices and Poisson noise, balance their mean rates to reduce
+    the number of clicks needed for a target error.
+  would_change_mind: Use another error formula if the counters share residual noise or the sample
+    cost changes.
+  why_matters: This prices the evidence required to read a clock under a specific noise model.

@@ -1,0 +1,49 @@
+id: a.idea.prr5-visible-current
+kind: hypothesis
+title: Fast internal transfers can outrun a simple reader
+statement: A reader that sees only occasional occupancy marks can lose the precision advantage of
+  a model quantum device.
+field: physics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Another decoder above the benchmark at matched cost would change the device verdict.
+  A different result for this rule requires a numerical audit.
+related:
+- a.idea.prr5-blind-probe
+- a.idea.prr5-joined-arrow
+- a.idea.prr5-transport
+- a.idea.prr5-retention
+- a.idea.prr5-redundancy
+explains:
+- target: s10.records
+  how: The information that reaches a physical record limits what one can claim for a clock.
+  basis: in-record
+notes: Two and four occupied sites plus empty. Bias 3.6105 and 6 respectively. The reported ratio
+  is 2 j²/(Dobs A J) at common lead expenditure. The sector reader is a proposed instrument, not
+  the published experiment. Across 22 model settings the simple reader stayed below the classical
+  comparison value even with zero assigned readout overhead. We calculated the fluctuations of recorded
+  transitions with a register holding the last mark. Grok’s separate blind point-contact decoder
+  also fell short in its tested settings. Compare detector conventions before combining rates. Neither
+  test bounds all readers.
+sources:
+- wadhia2025-clock
+- ptaszynski2018-constancy
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: Fast internal transfers can outrun a simple reader
+  says: A reader that sees only occasional occupancy marks can lose the precision advantage of a
+    model quantum device.
+  evidence: We calculated the fluctuations of recorded transitions with a register holding the last
+    mark.
+  result: Across 22 model settings the simple reader stayed below the classical comparison value
+    even with zero assigned readout overhead.
+  would_change_mind: Another decoder above the benchmark at matched cost would change the device
+    verdict. A different result for this rule requires a numerical audit.
+  why_matters: The information that reaches a physical record limits what one can claim for a clock.

@@ -1,0 +1,36 @@
+id: x.prr5.detectors
+a:
+  field: physics
+  pattern: A coherent four-site chain can exceed the classical steady-current precision benchmark
+    under ideal charge counting.
+  refs:
+  - a.idea.prr5-transport
+b:
+  field: physics
+  pattern: Independent misses help only if the detector, memory and disturbance budgets support the
+    proposed gain.
+  refs:
+  - a.idea.prr5-redundancy
+connection: A current advantage inside a device can shrink when two detectors disturb it.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: Measure joint misses and disturbance with both channels operating. Shared and independent
+  detectors need separate calibrations.
+sources:
+- ptaszynski2018-constancy
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: The ratio 2J/(6D) is 1.55355 for mean current J and variance rate D. The benchmark ratio falls
+  from 1.156 with one detector charge to 0.946 with two and 0.777 with doubled dephasing as well.
+plain:
+  summary: A current advantage inside a device can shrink when two detectors disturb it.
+  says: A coherent four-site chain can exceed the classical steady-current precision benchmark under
+    ideal charge counting.
+  evidence: In Grok’s four-dot example two readers each retain 90 percent with perfect sign and duplicate
+    removal. Claude recalculated the cost boundary.
+  result: The benchmark ratio falls from 1.156 with one detector charge to 0.946 with two and 0.777
+    with doubled dephasing as well.
+  would_change_mind: Measure joint misses and disturbance with both channels operating. Shared and
+    independent detectors need separate calibrations.
+  why_matters: A second copy of one output can preserve the same omissions.

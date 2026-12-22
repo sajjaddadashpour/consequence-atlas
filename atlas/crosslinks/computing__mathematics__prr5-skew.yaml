@@ -1,0 +1,37 @@
+id: x.prr5.skew
+a:
+  field: computing
+  pattern: A delay in matching two binary records can generate a directional signal even when the
+    aligned total is small.
+  refs:
+  - a.idea.prr5-alignment
+b:
+  field: mathematics
+  pattern: Independent reading mistakes can weaken or reverse the average signed count in a three-state
+    record.
+  refs:
+  - a.idea.prr5-label-noise
+connection: A timing offset can break the independent label model used to correct an apparent current.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: The warning about timing loses force if both labels have the same verified sample identifier.
+sources:
+- wadhia2025-clock
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: The shift mixes neighboring samples and can produce a pair of labels that cannot coexist at
+  one instant. A one-sample shift can create apparent circulation. An error table predicts how much
+  direction survives
+plain:
+  summary: A timing offset can break the independent label model used to correct an apparent current.
+  says: A delay in matching two binary records can generate a directional signal even when the aligned
+    total is small.
+  evidence: The shift mixes neighboring samples and can produce a pair of labels that cannot coexist
+    at one instant.
+  result: Independent reading mistakes can weaken or reverse the average signed count in a three-state
+    record.
+  would_change_mind: The warning about timing loses force if both labels have the same verified sample
+    identifier.
+  why_matters: This tests whether an error model can explain what the reader has retained.

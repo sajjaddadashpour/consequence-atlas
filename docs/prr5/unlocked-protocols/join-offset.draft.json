@@ -1,0 +1,42 @@
+{
+  "id": "c.prr5-join-offset",
+  "schema_version": "0.1.0",
+  "author": "ChatGPT for PRR peer review",
+  "engine": {
+    "name": "prr5-bench",
+    "version": "proposed-v1"
+  },
+  "rules": {
+    "settings": "Split a labelled three-state source. Advance the second buffer one sample using a fixed delay on the first."
+  },
+  "start": {
+    "kind": "randomized blocks",
+    "params": {
+      "seeds": "Assign after review. Use distinct random streams for all blocks."
+    }
+  },
+  "hypothesis": {
+    "measure": "absolute difference in signed count per frame between offset and aligned channels",
+    "direction": "greater",
+    "sizes": [
+      20000,
+      80000
+    ],
+    "n_seeds": 12
+  },
+  "control": {
+    "changed_factor": "offset",
+    "settings": "Read both channels on the same trigger with matched total storage and logic. Report impossible overlaps at each offset before interpreting any signed count. Report impossible overlaps at each offset before interpreting any signed count.",
+    "null_settings": "Randomly permute the second channel in each complete record."
+  },
+  "label": "CONJECTURE",
+  "notes": "A one-frame shift alters the directional count on a near-symmetric source. Use synthetic independent uniform states as the fixed primary source. Expect a mean increase of 1/9 per frame at offset +1 and zero at alignment. Verify trigger IDs and count illegal overlaps. No run. No lock. Review protocol only.",
+  "plain": {
+    "summary": "A one-frame shift alters the directional count on a near-symmetric source.",
+    "says": "Split a labelled three-state source. Advance the second buffer one sample using a fixed delay on the first.",
+    "evidence": "Proposed controlled bench comparison with a shuffled check. No physical trials have been run. Report impossible overlaps at each offset before interpreting any signed count. Report impossible overlaps at each offset before interpreting any signed count.",
+    "result": "No hardware result is available yet.",
+    "would_change_mind": "Use synthetic independent uniform states as the fixed primary source. Expect a mean increase of 1/9 per frame at offset +1 and zero at alignment. Verify trigger IDs and count illegal overlaps.",
+    "why_matters": "This tests a specific condition for retaining information in a readable pattern."
+  }
+}

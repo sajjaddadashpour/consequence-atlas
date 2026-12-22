@@ -1,0 +1,40 @@
+id: a.idea.prr5-transport
+kind: hypothesis
+title: An internal precision gain can precede readout
+statement: A coherent four-site chain can exceed the classical steady-current precision benchmark
+  under ideal charge counting.
+field: physics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Recompute with interactions, finite bandwidth and an explicit reader before applying
+  the ratio to a device.
+related:
+- a.idea.prr5-visible-current
+- a.idea.prr5-redundancy
+explains:
+- target: s10.records
+  how: A reader can lose information available to an ideal current counter.
+  basis: in-record
+notes: The cited paper gives background. The number is a race calculation in docs/prr5/checks.py.
+  A single-occupancy chain has different dynamics. A comparison of local and secular generators requires
+  a common validity range.
+sources:
+- ptaszynski2018-constancy
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: An internal precision gain can precede readout
+  says: A coherent four-site chain can exceed the classical steady-current precision benchmark under
+    ideal charge counting.
+  evidence: Grok’s noninteracting chain was checked by direct transmission integration at unit temperature,
+    bias 6, hopping 0.25 and lead width 0.5.
+  result: The ratio 2J/(6D) is 1.55355 for mean current J and variance rate D.
+  would_change_mind: Recompute with interactions, finite bandwidth and an explicit reader before
+    applying the ratio to a device.
+  why_matters: A reader can lose information available to an ideal current counter.
