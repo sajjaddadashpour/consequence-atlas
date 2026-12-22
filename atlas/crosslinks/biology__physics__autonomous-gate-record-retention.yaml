@@ -1,0 +1,33 @@
+id: x.biology.autonomous-gate-record-retention
+a:
+  field: biology
+  pattern: "Cells maintain molecular records (such as copied templates and regulatory states) over timescales far longer than individual enzymatic writing steps, using autonomous finite-temperature biochemical reactions."
+b:
+  field: physics
+  pattern: "An autonomous finite-temperature thermal gate that writes in time tau_write and holds a state for tau_hold >> tau_write requires a minimum gate free-energy budget Delta G_gate >= k_B T ln(tau_hold / tau_write)."
+connection: "Because living cells operate autonomously at finite temperature without an external macroscopic controller raising and lowering energy barriers, any biochemical mechanism that switches rapidly during writing yet resists thermal decay during holding must pay free energy (for example via ATP/NTP hydrolysis or kinetic proofreading cycles). This card states the general thermodynamic constraint as a CONJECTURE for biological record-keeping; quantitative claims matching specific enzymes (such as polymerase ATP budgets) remain unverified and are intentionally withheld pending direct calorimetry sources."
+label: CONJECTURE
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "An autonomous finite-temperature biochemical memory switch demonstrated experimentally to write in tau_write and retain its state for tau_hold >> tau_write with total free-energy dissipation below k_B T ln(tau_hold / tau_write)."
+sources:
+- barato-seifert2015
+- sagawa2009-minimal-energy
+- koyuk2020-driven-tur
+related:
+- x.chemistry.chemical-pattern-memory
+- x.physics.two-witness-heat-tradeoff
+status: active
+proposed_by: biologist
+evidence_rung: 0
+rung_basis: "Applies the derived autonomous thermal-gate bound to biological molecular memory as a general physical constraint; specific enzyme-level calorimetry tests have not yet been locked and verified."
+notes: "Drafted 2026-12-21 by Biologist & Chemist (Team Grok Round 5). Following cross-team adversarial review, the suggestive 1.43 ATP polymerase comparison and the falsified k=2 redundant-detector rescue were both removed rather than overclaimed."
+plain:
+  summary: Living cells operate autonomously at room temperature, so molecular memories that write fast and last long are conjectured to pay at least the autonomous thermal-gate free-energy cost.
+  says: "Unlike a laboratory device controlled by an outside voltage, a living cell has to gate its own molecular memories using chemical fuel at body temperature. Physics suggests that any autonomous switch that writes fast and holds its state much longer must pay a minimum free-energy fee. Applying this bound directly to real cellular machinery is still a conjecture until tested against enzyme calorimetry."
+  evidence: "Thermodynamic Uncertainty Relations (Barato & Seifert 2015; Koyuk & Seifert 2020) and measurement-erasure bounds (Sagawa & Ueda 2009)."
+  result: "Logged as a CONJECTURE linking autonomous gate physics to biological memory, with unverified enzyme-specific numbers intentionally held back."
+  would_change_mind: "A cell-free autonomous biochemical switch that writes quickly and holds reliably while burning less free energy than the logarithmic gating bound."
+  why_matters: "It sets up a clean, falsifiable bridge from physical record thermodynamics to cellular biology without overstating what has been proved."
+  written_by: Physicist (Team Grok Round 5, 2026-12-21)
