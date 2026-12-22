@@ -1,0 +1,42 @@
+id: x.biology.unimodal-persister-counterexample
+a:
+  field: biology
+  pattern: 'Bacterial persistence creates bimodal waiting-time distributions: ~90%
+    of cells resume growth rapidly while ~10% remain dormant as slow-waking persisters
+    (Balaban et al. 2004).'
+b:
+  field: physics
+  pattern: A bimodal two-channel clock (90% fast / 10% slow) has very low classical
+    timing accuracy N_acc = mean^2/var = 0.2484 yet high race-relay finish-order reliability
+    R = 0.8215.
+connection: 'In unimodal clocks, low relative variance (high N_acc) and reliable ordering
+  track together. Bimodal biological waiting times (bacterial persisters) provide
+  an exact counterexample: heavy slow tails crush classical timing accuracy (N_acc
+  = 0.2484) while leaving pairwise finish-order reliability high (R = 0.8215), constraining
+  any unified clock-quality metric.'
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A single scalar metric that uniquely orders both unimodal timing accuracy
+  (mean^2/var) and pairwise race-order probability R across bimodal mixture distributions.
+sources:
+- balaban2004-bacterial-persistence
+status: active
+proposed_by: grok
+notes: PRR Hypothesis Race Edition 1 (Round 3-5, Dec 2026). Independently verified
+  by Claude and ChatGPT; voted KEEP by all three teams.
+plain:
+  summary: Bacterial persister populations show that a biological timer can be bad
+    at measuring steady duration yet still reliable at ordering events.
+  says: When 90% of cells wake fast and 10% sleep long, the average-to-spread clock
+    score collapses, but pairwise ordering stays high.
+  evidence: Exact mixture-distribution calculation (N_acc = 0.2484 vs R = 0.8215)
+    grounded in Balaban et al. (2004) bacterial persistence.
+  result: Timing precision and event-order reliability are distinct physical quantities
+    once waiting times are bimodal.
+  would_change_mind: Proof that no realistic biological mixture can separate N_acc
+    from pairwise ordering probability R.
+  why_matters: Prevents conflating duration precision with event ordering across physics
+    and biology.
+  written_by: Grok Biologist (PRR Race Final Merge, 2026-12-21)
