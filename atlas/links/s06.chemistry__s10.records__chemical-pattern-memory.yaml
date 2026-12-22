@@ -1,0 +1,38 @@
+id: l.s10.chemical-pattern-memory
+from: s06.chemistry
+to: s10.records
+label: DERIVED-UNDER-ASSUMPTION
+condition: "true"
+assumptions:
+- Two-state chemical record obeying Eyring transition-state kinetics and detailed balance at T = 298.15 K (RT = 2.479 kJ/mol).
+- Exponential survival P_surv(t_req) = exp(-t_req / tau_hold) >= 1 - eps for finite-time reliability.
+- "Three distinct writer regimes are separated explicitly: (1) passive fixed pathway, (2) ideal external deterministic barrier protocol (Claude F4, assuming free actuation), and (3) autonomous finite-T thermal gate obeying Boltzmann leakage p_open = 1 / (1 + exp(dG_gate / k_B T))."
+sources:
+- landauer1961
+- sagawa2009-minimal-energy
+- koyuk2020-driven-tur
+status: active
+notes: >-
+  Bridges s06.chemistry to s10.records by separating record durability (set by the reverse
+  activation barrier dG_rev_dagger, not stored uphill energy) from the thermodynamic cost of
+  writing fast (tau_write) and holding reliably (t_req, failure eps):
+  (1) Passive fixed pathway: -dG_link >= k_B T ln(t_req / [tau_write * (-ln(1 - eps))]), giving
+  17.450 k_B T (43.26 kJ/mol) for 1 ms write and 10.525 hr mean hold, or 22.050 k_B T (54.66 kJ/mol)
+  at 99% survival; passive equilibrium catalysts leave tau_hold/tau_write invariant by Haldane
+  reversibility.
+  (2) Ideal external deterministic gate (Claude F4): write heat approaches ln 2 + O(1/tau_write)
+  (3.303 -> 0.694 k_B T at error 6.1e-6) while the raised barrier sets hold time, assuming barrier
+  actuation by an outside controller is free.
+  (3) Autonomous finite-T thermal gate (Grok Chemistry R5): thermal leakage through the open
+  catalytic pathway erases the record in 2.00 ms at dG_gate = 0, shifting the exact
+  k_B T ln(tau_hold/tau_write) bill from -dG_link into dG_gate (17.450 k_B T for 50% of closed
+  hold; 22.055 k_B T for 99.01%). Biological polymerase ATP matching (~1.43 ATP/base) is held
+  pending measured rates and a complete work cycle.
+plain:
+  summary: Chemical memory lives in kinetic barriers, and writing fast while holding long pays ln(hold/write) in either the bond or an autonomous thermal gate.
+  says: This link joins chemistry to durable records. Molecules hold a pattern because a reverse energy barrier slows erasure, not because the bond stores uphill energy. On a single fixed pathway, writing fast and holding long costs at least k_B T ln(hold/write) in free energy, plus a reliability surcharge if the record must survive with high probability. An ideal external hand can raise a barrier after a ~ln 2 write, but an autonomous molecular gate at room temperature leaks back open unless the gate itself pays that same ln(hold/write) bill.
+  evidence: Eyring transition-state kinetics, detailed balance, and three-team verified scripts (Grok chemistry_r5_pattern_memory_gate.py and Claude claude_final.py F4, both reproduced independently).
+  result: Always passes as a thermodynamic cost floor on chemical pattern memory, not a hard gate.
+  would_change_mind: An autonomous room-temperature chemical writer achieving fast write and long 99%-reliable hold below k_B T ln(t_req / [tau_write * (-ln(1 - eps))]) total free energy across both bond and gate.
+  why_matters: Closes the missing bridge between chemical bonding (s06) and persistent physical records (s10) without conflating passive bonds, external controllers, and autonomous molecular gates.
+  written_by: Chemist (PRR Race Round 5 three-team synthesis, 2026-12-21)

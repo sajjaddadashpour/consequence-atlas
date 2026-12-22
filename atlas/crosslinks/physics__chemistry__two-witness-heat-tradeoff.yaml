@@ -1,0 +1,36 @@
+id: x.physics.two-witness-heat-tradeoff
+a:
+  field: physics
+  pattern: "Physical measurement and clock ticking incur irreducible entropy production from timing precision (TUR) and measurement back-action."
+b:
+  field: chemistry
+  pattern: "Chemical storage of the resulting record incurs a separate free-energy cost to gate a durable molecular state against thermal erasure."
+connection: "Knowing that a physical transition occurred at a given time requires two distinct thermodynamic budgets: a witness channel that generates and registers the tick (bounded by TUR and measurement back-action, Barato & Seifert 2015; Clerk et al. 2010; Sagawa & Ueda 2009), and a chemical or physical record that retains the bit over a hold time tau_hold (bounded by Landauer erasure and autonomous thermal gating Delta G_gate >= k_B T ln(tau_hold / tau_write)). Optimizing one channel cannot erase the thermodynamic cost of the other."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "A closed autonomous physical-chemical system that simultaneously times events with precision K and retains durable records for tau_hold >> tau_write while paying less total entropy production than the sum of timing, measurement, and autonomous gating bounds."
+sources:
+- barato2015-tur
+- sagawa2009-minimal-energy
+- clerk2010-quantum-noise
+- koyuk2020-driven-tur
+- landauer1961
+related:
+- l.s10.landauer
+- l.s10.chemical-pattern-memory
+- x.physics.quantum-coherent-clock-tur-boundary
+status: active
+proposed_by: physicist
+evidence_rung: 1
+rung_basis: "Each individual thermodynamic bound (TUR, measurement/erasure cost, driven TUR) is established in statistical physics; combining them into a two-channel autonomous witness-plus-record budget is a quantitative synthesis checked in Round 5 simulations."
+notes: "Drafted 2026-12-21 by Physicist & Chemist (Team Grok Round 5). Explicitly scoped to autonomous finite-temperature systems; external macroscopic controllers shift the gating bill outside the register."
+plain:
+  summary: Recording an event in real time pays two separate thermodynamic bills—one to time and measure it, and one to lock the chemical record against fading.
+  says: "A clock tick is useless as a record unless something remembers it, and a memory is useless as a clock unless something triggers it. In an autonomous physical and chemical system, measuring the tick burns heat and locking the chemical record so it lasts also costs free energy. You cannot dodge both bills at once."
+  evidence: "Thermodynamic Uncertainty Relation (Barato & Seifert 2015), minimal measurement-erasure bounds (Sagawa & Ueda 2009), quantum noise back-action (Clerk et al. 2010), and Round 5 autonomous thermal-gate calculations."
+  result: "Both channels contribute separate, non-zero thermodynamic costs whenever timing and durable storage are carried out autonomously at finite temperature."
+  would_change_mind: "An autonomous physical-chemical device that beats the combined timing, measurement, and retention cost without hidden work from an outside controller."
+  why_matters: "It links physical clock thermodynamics directly to chemical memory architecture, showing why durable observation is doubly expensive."
+  written_by: Physicist (Team Grok Round 5, 2026-12-21)

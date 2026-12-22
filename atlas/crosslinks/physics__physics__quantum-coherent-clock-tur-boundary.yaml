@@ -1,0 +1,52 @@
+id: x.physics.quantum-coherent-clock-tur-boundary
+a:
+  field: physics
+  pattern: "Classical Markov clocks obey the Thermodynamic Uncertainty Relation (TUR): steady-state tick precision K = mu^2 / sigma^2 is bounded by K <= Delta S_tick / (2 k_B)."
+b:
+  field: physics
+  pattern: "Coherent quantum transport can beat the classical TUR bound inside an unmonitored channel, while continuous readout back-action and finite-bandwidth dissipation sharply limit what an external observer can extract."
+connection: "Barato & Seifert (2015) and Gingrich et al. (2016) proved that classical steady-state Markov clocks cannot exceed K / (Delta S_tick / 2 k_B) = 1. Ptaszyński (2018) and Meier et al. (2025) showed that quantum coherence can surpass this classical bound in coherent quantum transport and quantum clocks. Our Round 5 independent calculations (reproduced to 1,638 values across teams) map the exact boundary: exact non-interacting Levitov-Lesovik NEGF achieves TUR ratios of 1.1347x (N = 2) and 1.5535x (N = 4) for non-interacting electrons without Coulomb blockade; in a single-electron Coulomb-blockaded Lindblad chain with fast finite-bandwidth leads, small coherent gains (1.300x at affinity A = 1, 1.514x at A = 2, 1.878x at A = 4) disappear by A = 10 (<= 0.892x); and adding a blind continuous quantum point contact (QPC) readout collapses total precision including detector dissipation to <= 0.18x (with decoded K = 0.930, 1.589, 1.036 at gamma_m = 0.5, 2, 6)."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "A repeatable experiment or exact open-quantum-system calculation showing a classical steady-state Markov clock violating K <= Delta S_tick / (2 k_B), or a continuously monitored blind QPC readout of a single-electron coherent chain exceeding 1.0x once detector entropy production is included."
+steps:
+- from: "Classical continuous-time Markov jump network in steady state with entropy production Delta S_tick per tick"
+  to: "Steady-state current precision obeys the Thermodynamic Uncertainty Relation K <= Delta S_tick / (2 k_B)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - barato2015-tur
+  - gingrich2016-tur
+- from: "Steady-state current precision obeys the Thermodynamic Uncertainty Relation K <= Delta S_tick / (2 k_B)"
+  to: "Coherent quantum transport (non-interacting Levitov-Lesovik NEGF and coherent quantum clocks) surpasses the classical TUR bound internally, while continuous measurement back-action and detector dissipation constrain observable precision"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - ptaszynski2018-qtur
+  - meier2025-quantum-clocks
+  - clerk2010-quantum-noise
+sources:
+- barato2015-tur
+- gingrich2016-tur
+- ptaszynski2018-qtur
+- meier2025-quantum-clocks
+- clerk2010-quantum-noise
+- milburn2020-clocks
+related:
+- l.s10.landauer
+- l.s10.chemical-pattern-memory
+status: active
+proposed_by: physicist
+evidence_rung: 2
+rung_basis: "Barato & Seifert (2015) and Gingrich et al. (2016) prove the classical bound; Ptaszyński (2018) and Meier et al. (2025) establish coherent quantum violations theoretically and experimentally; Clerk et al. (2010) establishes continuous measurement back-action noise limits; our Round 5 code maps the exact non-interacting NEGF vs. Coulomb-blockaded Lindblad and blind-QPC readout boundary."
+notes: "Drafted 2026-12-21 by Physicist & Mathematician (Team Grok Round 5) after cross-team adversarial review with Claude and ChatGPT. Scope explicitly distinguishes non-interacting Levitov-Lesovik NEGF (no Coulomb blockade) from the single-electron Coulomb-blockaded Lindblad chain. Whether an explicitly coupled quantum register (rather than a classical QPC) can log equilibrium returns below 2K k_B T, or whether M-tick block readout can amortize cost with a physically priced accumulator, remains open and is intentionally excluded from this card."
+plain:
+  summary: Classical clocks are strictly limited by heat dissipation, coherent quantum channels can beat that limit internally, and continuously reading them out imposes a steep back-action and heat penalty.
+  says: "For any classical clock running in steady state, making the ticks more regular always costs more heat. Coherent quantum devices can beat that classical ceiling inside the quantum channel itself. However, if you attach a continuous classical detector to watch those ticks in real time, the detector both disturbs the quantum coherence and burns its own heat, pulling the combined system back below the classical limit."
+  evidence: "Proved classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015; Gingrich et al. 2016), coherent quantum transport and clock demonstrations (Ptaszyński 2018; Meier et al. 2025), quantum measurement noise theory (Clerk et al. 2010), and independent Round 5 numerical checks reproduced across teams."
+  result: "Exact non-interacting NEGF reaches 1.13x (N=2) and 1.55x (N=4) of the classical bound; fast-lead single-electron chains lose their coherent gain by high affinity (A=10); blind continuous QPC readout drops total precision to <= 0.18x."
+  would_change_mind: "A continuously monitored classical readout of a coherent quantum clock that stays above the classical precision-per-heat bound even after counting all detector heat."
+  why_matters: "It pins down the exact physical boundary between hidden quantum coherence and an externally readable classical record."
+  written_by: Physicist (Team Grok Round 5, 2026-12-21)

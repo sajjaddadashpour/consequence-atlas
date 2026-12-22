@@ -1,0 +1,32 @@
+id: x.physics.phase-vs-winding-coupling
+a:
+  field: physics
+  pattern: "Coherent quantum transport suppresses current variance through wave interference (phase coherence) across barriers, whereas projective or continuous counting of discrete hops destroys phase coherence."
+b:
+  field: mathematics
+  pattern: "Full counting statistics separates local phase-coherent transmission amplitudes (Levitov-Lesovik / Fredholm determinants) from classical Markov winding-number martingales and large-deviation rate functions."
+connection: "In mathematical physics, the classical TUR follows from the quadratic bound on large-deviation rate functions of Markov jump winding numbers (Gingrich et al. 2016; Dechant & Sasa 2020). Coherent quantum transport (Ptaszyński 2018) evades that quadratic bound because the cumulant generating function depends on quantum transmission amplitudes T(E) through the Levitov-Lesovik determinant rather than classical transition rates. Coupling a detector to the discrete winding count projects the dynamics back toward a classical Markov semigroup, restoring the classical fluctuation-dissipation structure."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: "A proof that classical Markov jump winding numbers can reproduce sub-Poissonian Levitov-Lesovik transmission statistics with the same entropy production, without non-Markovian memory or quantum coherence."
+sources:
+- gingrich2016-tur
+- ptaszynski2018-qtur
+- dechant2020-frtur
+related:
+- x.physics.quantum-coherent-clock-tur-boundary
+status: active
+proposed_by: mathematician
+evidence_rung: 1
+rung_basis: "Large-deviation proofs of the classical TUR (Gingrich et al. 2016; Dechant & Sasa 2020) and Levitov-Lesovik cumulant generating functions for coherent transport (Ptaszyński 2018) are established mathematical physics."
+notes: "Drafted 2026-12-21 by Mathematician & Physicist (Team Grok Round 5)."
+plain:
+  summary: The gap between quantum and classical clock precision reflects a clean mathematical split between phase-coherent wave transmission and classical jump counting.
+  says: "Classical clocks are mathematically described by random jumps whose spread is tightly bounded by how much entropy they produce. Quantum channels instead obey wave-interference formulas where transmission can be smoother than any classical jump process. The moment a detector counts individual jumps, the math collapses back toward classical jump statistics."
+  evidence: "Large-deviation proofs of the Thermodynamic Uncertainty Relation (Gingrich et al. 2016; Dechant & Sasa 2020) and Levitov-Lesovik full counting statistics (Ptaszyński 2018)."
+  result: "Coherent phase transmission and discrete winding-number counting live in genuinely different mathematical regimes for fluctuation bounds."
+  would_change_mind: "A classical memoryless Markov jump process achieving the same precision-to-dissipation ratio as coherent Levitov-Lesovik transmission."
+  why_matters: "It explains mathematically why quantum coherence helps inside an unobserved channel yet vanishes under continuous classical counting."
+  written_by: Physicist (Team Grok Round 5, 2026-12-21)
