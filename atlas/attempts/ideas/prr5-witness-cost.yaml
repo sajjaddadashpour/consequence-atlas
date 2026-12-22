@@ -1,0 +1,44 @@
+id: a.idea.prr5-witness-cost
+kind: hypothesis
+title: Cheaper clicks can require many more observations
+statement: For two counters with equal prices and Poisson noise, balance their mean rates to reduce
+  the number of clicks needed for a target error.
+field: physics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Recalculate if turn durations, prices, shared noise, storage or start costs change.
+related:
+- a.idea.prr5-two-lengths
+- x.physics.two-witness-heat-tradeoff
+explains:
+- target: s10.records
+  how: This prices the evidence required to read a clock under a specific noise model.
+  basis: in-record
+notes: For v and w total balanced Poisson clicks per turn, minimize 2v²w + 4v + 4/w at fixed length
+  and large total clicks. The optimum is sqrt(2)/v. This is a click count, not a heat floor. For
+  relative variance one third the model prefers 4.24 expected clicks per turn in total at a fixed
+  click budget. A large-sample calculation and repeated simulations used independent turns with gamma-distributed
+  durations. Here v is relative turn variance and w the total expected clicks per turn. At fixed
+  n the common factor 1+v/n cancels in the optimization. Bursty counts change the variance. Energy
+  per click requires a separate model.
+sources:
+- prech2024-time
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: Cheaper clicks can require many more observations
+  says: For two counters with equal prices and Poisson noise, balance their mean rates to reduce
+    the number of clicks needed for a target error.
+  evidence: A large-sample calculation and repeated simulations used independent turns with gamma-distributed
+    durations.
+  result: For relative variance one third the model prefers 4.24 expected clicks per turn in total
+    at a fixed click budget.
+  would_change_mind: Recalculate if turn durations, prices, shared noise, storage or start costs
+    change.
+  why_matters: This prices the evidence required to read a clock under a specific noise model.

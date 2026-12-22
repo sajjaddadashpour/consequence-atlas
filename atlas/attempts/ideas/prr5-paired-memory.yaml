@@ -1,0 +1,43 @@
+id: a.idea.prr5-paired-memory
+kind: hypothesis
+title: A pair of marks can remember what neither mark reveals
+statement: A writable pair can preserve an input through the relation between two marks, even when
+  each mark on its own is uninformative.
+field: computing
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: A physical test fails if an individual mark leaks the input or the true pair performs
+  like the sham.
+related:
+- a.idea.menu-30
+- a.test.audit-06
+- a.idea.prr5-chemical-memory
+explains:
+- target: s10.records
+  how: This supplies a way to test when a pattern stores an earlier distinction.
+  basis: in-record
+notes: Store U and U XOR X for independent fair U and randomized X. Test the intervention after a
+  declared delay. An imposed order and a decoder are assumed. Reading whether the marks agree recovers
+  the input. A random sham pairing loses the signal on average. An exact four-case calculation varies
+  a chosen bit and a fresh fair bit. This is the familiar one-time pad construction. Hold the read
+  delay fixed for real, single and shuffled reads. Repeat at multiple delays to detect leakage.
+sources:
+- shannon1949-secrecy
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: A pair of marks can remember what neither mark reveals
+  says: A writable pair can preserve an input through the relation between two marks, even when each
+    mark on its own is uninformative.
+  evidence: An exact four-case calculation varies a chosen bit and a fresh fair bit.
+  result: Reading whether the marks agree recovers the input. A random sham pairing loses the signal
+    on average.
+  would_change_mind: A physical test fails if an individual mark leaks the input or the true pair
+    performs like the sham.
+  why_matters: This supplies a way to test when a pattern stores an earlier distinction.

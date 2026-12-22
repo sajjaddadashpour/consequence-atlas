@@ -1,0 +1,44 @@
+id: a.idea.prr5-two-lengths
+kind: hypothesis
+title: Two window lengths can separate drift from timing noise
+statement: Two window lengths can separate turn variation from a common gain if that gain is independent
+  of duration, fixed within each window and drawn from the same law at both lengths.
+field: mathematics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Reject the model if a third length misses the prediction or a fixed-duration control
+  shows a slope beyond sampling error.
+related:
+- a.idea.prr5-random-looks
+- x.physics.prr-race-dual-reporter-noise
+explains:
+- target: s10.records
+  how: Changing the comparison can reveal what a pair of recorded counts cannot identify at one length.
+  basis: in-record
+notes: With G independent of duration and fixed per window, H(n)=E[BC]/(E[B]E[C])=h(1+v/n), h=E[G²]/E[G]².
+  Slope divided by intercept gives v. Arbitrary length-dependent gains restore ambiguity. The example
+  recovers a relative variance of one third at lengths 16 and 400. An exact calculation assumes independent
+  turns and counter errors with no shared residual fluctuations. For independent turns of relative
+  variance v, use counts with means proportional to duration times gain and zero conditional covariance.
+  With constant gain, v = n Cov(B,C)/(E[B]E[C]). Repeat at deterministic durations matched to each
+  mean. Any residual slope there confounds the inference.
+sources: []
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: Two window lengths can separate drift from timing noise
+  says: Two window lengths can separate turn variation from a common gain if that gain is independent
+    of duration, fixed within each window and drawn from the same law at both lengths.
+  evidence: An exact calculation assumes independent turns and counter errors with no shared residual
+    fluctuations.
+  result: The example recovers a relative variance of one third at lengths 16 and 400.
+  would_change_mind: Reject the model if a third length misses the prediction or a fixed-duration
+    control shows a slope beyond sampling error.
+  why_matters: Changing the comparison can reveal what a pair of recorded counts cannot identify
+    at one length.

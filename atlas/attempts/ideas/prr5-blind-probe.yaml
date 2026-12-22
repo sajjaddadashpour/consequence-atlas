@@ -1,0 +1,41 @@
+id: a.idea.prr5-blind-probe
+kind: hypothesis
+title: The same average disturbance can give different records
+statement: Two ways of reading a quantum system can change its average state in the same way while
+  revealing different information.
+field: physics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: The construction fails if the average maps differ or a kick label depends on the incoming
+  state.
+related:
+- a.test.audit-09
+explains:
+- target: s01b.outcomes
+  how: An observed outcome needs a specified measurement before its information content is known.
+  basis: in-record
+notes: Compare sqrt(nu) times three orthogonal projectors with their unitary Fourier mixtures. This
+  concerns a model, with no claim that the instruments have equal power or that a real sensor implements
+  them. One readout reports a charge sector. The other returns a uniform label for every input state.
+  A calculation mixes three measurement operators without changing their combined action.
+sources:
+- ptaszynski2018
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: The same average disturbance can give different records
+  says: Two ways of reading a quantum system can change its average state in the same way while revealing
+    different information.
+  evidence: A calculation mixes three measurement operators without changing their combined action.
+  result: One readout reports a charge sector. The other returns a uniform label for every input
+    state.
+  would_change_mind: The construction fails if the average maps differ or a kick label depends on
+    the incoming state.
+  why_matters: An observed outcome needs a specified measurement before its information content is
+    known.
