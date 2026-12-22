@@ -1,0 +1,48 @@
+id: x.physics.cosmic-matter-dipole
+a:
+  field: physics
+  pattern: "An observer moving at velocity v_0 relative to the cosmic rest frame sees relativistic aberration and Doppler boosting of a flux-limited extragalactic source population (number-count slope x = -d ln N / d ln S, effective spectral index alpha_eff), inducing a kinematic number-count dipole D_exp = [2 + x(1 + alpha_eff)] v_0 / c aligned with the CMB temperature dipole."
+b:
+  field: physics
+  pattern: "All-sky radio and mid-infrared/optical quasar surveys (NVSS, CatWISE2020, Quaia) measure the matter number-count dipole amplitude and direction to test cosmic isotropy (the Cosmological Principle) directly against the Planck CMB kinematic velocity v_0 = 369.825 +/- 0.070 km/s toward (l, b) = (264.021 deg, 48.253 deg)."
+connection: "Special-relativistic aberration and Doppler shift (Ellis & Baldwin 1984) strictly tie the dipole in distant matter counts to the CMB kinematic dipole if the large-scale Universe is statistically isotropic and the CMB dipole is purely kinematic. Comparing measured quasar and radio dipoles against D_exp therefore tests whether an intrinsic super-horizon anisotropy exists or whether elevated amplitudes stem from survey selection functions, foregrounds (such as zodiacal light and Galactic dust), and mask covariance."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "Independent all-sky extragalactic catalogs with fully validated selection functions confirm a statistically robust (>5 sigma) mismatch in amplitude or direction against the Ellis-Baldwin kinematic prediction after accounting for local clustering and foregrounds."
+steps:
+- from: "Observer motion v_0 = 369.825 km/s inferred from the Planck CMB temperature dipole under statistical isotropy"
+  to: "Relativistic aberration and Doppler shift of flux-limited extragalactic counts yielding kinematic dipole D_exp = [2 + x(1 + alpha_eff)] v_0 / c"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - ellis1984-cosmic-dipole
+  - planck2018
+- from: "Relativistic aberration and Doppler shift of flux-limited extragalactic counts yielding kinematic dipole D_exp = [2 + x(1 + alpha_eff)] v_0 / c"
+  to: "Direct empirical test of cosmic isotropy using all-sky quasar and radio catalogs (CatWISE, Quaia)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - secrest2021-catwise-dipole
+  - williams2026-quaia-dipole
+sources:
+- ellis1984-cosmic-dipole
+- planck2018
+- secrest2021-catwise-dipole
+- williams2026-quaia-dipole
+related:
+- x.physics.dark-energy-question
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-22 from the daytime discovery scan after Williams, Storey-Fisher & Hogg 2026 (arXiv:2612.35505v1, single unrefereed preprint), which reanalyzed the all-sky quasar dipole in Quaia (G20.0, G20.5) and CatWISE2020 using both maximum-likelihood estimation (MLE) and Bayesian forward modeling under free-direction and fixed-CMB-direction hypotheses. Earlier CatWISE analyses (Secrest et al. 2021, arXiv:2009.14826) reported a ~4.9 sigma amplitude excess over the Ellis-Baldwin expectation. Williams et al. 2026 find free-direction MLE amplitude tensions of 3.0 sigma (Quaia G20.0, D = 0.0145 +/- 0.0030 vs D_exp = 0.0053) and 3.1 sigma (CatWISE, D = 0.0124 +/- 0.0017 vs D_exp = 0.0072), dropping to ~1.2-2.2 sigma under Bayesian forward modeling and to ~1.0-1.6 sigma when the direction is fixed to the CMB dipole, with strong sensitivity to zodiacal-light and selection-function modeling; they conclude current data do not pose a significant challenge to cosmic isotropy. Forge 2026-12-22-0800-quaia-cosmic-dipole (LOCK 302fba2 before code; RESULTS db86e13; REDUCES-TO-KNOWN): independently verified all Table 6 Ellis-Baldwin predictions within 5.9e-5 (P1 SURVIVED), all 14 Tables 20-21 great-circle angles within 0.150 deg (P2 SURVIVED), all 28 ratios within 0.0132 and all 14 MLE Z-scores within 0.143 sigma (P3 SURVIVED; noted non-Gaussian Bayesian posterior on Quaia G20.5), and found isotropic projection D_free*cos(Delta_theta) vs D_fixed agrees within 1.29 sigma on 6/7 rows while CatWISE (no zodi) reaches 1.52 sigma (P4 KILLED as locked at 1.5 sigma, illustrating anisotropic mask/selection covariance)."
+evidence_rung: 1
+model_exists: false
+plain:
+  summary: Our motion through the cosmos should make distant quasars and radio galaxies look slightly denser in the direction of the CMB dipole, giving a direct test of whether the Universe is the same in every direction.
+  says: "Because the Solar System moves at about 370 km/s relative to the cosmic microwave background, special relativity predicts that distant galaxies and quasars should appear slightly brighter and more numerous ahead of us than behind us by a calculable amount (the Ellis-Baldwin formula). Measuring that excess across the whole sky checks whether the CMB dipole is purely from our motion and whether the Universe is truly isotropic on the largest scales."
+  evidence: "Earlier CatWISE quasar analyses (Secrest et al. 2021) found a dipole roughly twice as large as expected (~4.9 sigma). A December 2026 preprint (Williams, Storey-Fisher & Hogg, arXiv:2612.35505) reanalyzed Quaia and CatWISE with both maximum-likelihood and Bayesian forward modeling, finding tensions fall to ~1-3 sigma (free direction) and ~1-2 sigma (CMB direction) and depend strongly on zodiacal-light and selection-function modeling."
+  result: "The Ellis-Baldwin kinematic prediction is established physics; whether real quasar catalogs show an anomalous excess remains sensitive to survey systematics, with the 2026 Quaia/CatWISE reanalysis finding no decisive violation of cosmic isotropy."
+  would_change_mind: "Independent all-sky surveys with tightly controlled selection functions confirming a >5 sigma dipole excess or misalignment would challenge the standard isotropic cosmological model."
+  why_matters: "It fills a major observational gap in the atlas for direct, model-independent tests of the Cosmological Principle."
+  written_by: Physicist
