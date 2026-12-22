@@ -1,0 +1,56 @@
+id: a.idea.prr-race-claude-pattern-memory
+kind: hypothesis
+title: Long-lived memory needs several stable forms working together
+statement: 'Read as a model of Sajjad''s line ''pattern is memory'': a pattern held by many coupled units (mean-field Ising)
+  keeps its memory for a time that grows steeply with the number of units only above a coupling threshold; below it, memory
+  stays short however many units there are.'
+field: physics
+area: time-and-records
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, final-round line: ''pattern is memory, matter is clock, and maybe Time or awareness is the observer'''
+  ref: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Mixed: true for long-lived memory above the coupling threshold; short-lived memory needs no such pattern.'
+parts:
+- claim: Memory time grows with unit count above the threshold
+  verdict: 'SURVIVED (J=1.5: 7.08 at N=11 to 17,783 at N=81)'
+- claim: Memory time grows with unit count below the threshold
+  verdict: 'KILLED (J=0.5: 1.58 to 3.55)'
+- claim: Any memory needs several stable forms
+  verdict: KILLED (short-lived memory does not; reworded after ChatGPT's review)
+key_numbers:
+- 'mean-field Ising memory time, N = 11 to 81: J=0.5 gives 1.58 to 3.55; J=1.5 gives 7.08 to 17,783'
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A memory system whose lifetime grows steeply with size with weak coupling, or a strongly coupled one whose lifetime
+  does not grow.
+explains:
+- target: s10.records
+  how: Long-lived records need many strongly coupled units; this is when a pattern can serve as memory.
+  basis: guess
+sources: []
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: Memories that last a long time are held by many parts that pull each other into line; weakly linked parts forget
+    fast.
+  says: Sajjad's line says pattern is memory. In a simple model of many small magnets, a shared pattern lasts much longer
+    as more magnets join, but only if they pull on each other strongly enough. If they are weakly linked, adding more barely
+    helps.
+  evidence: A standard physics model (mean-field Ising) run by the Claude team to test Sajjad's line. No measurement.
+  result: With strong links, memory time rose from about 7 to about 17,783 as the group grew from 11 to 81. With weak links
+    it only rose from 1.58 to 3.55.
+  would_change_mind: A real memory that lasts long with weak links, or a strongly linked one that does not last longer as
+    it grows.
+  why_matters: 'It gives one testable reading of ''pattern is memory'': lasting memory is a collective, coupled pattern.'
+  written_by: Claude team

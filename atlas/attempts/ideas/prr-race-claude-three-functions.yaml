@@ -1,0 +1,55 @@
+id: a.idea.prr-race-claude-three-functions
+kind: hypothesis
+title: 'Telling time needs three functions: a process, a record and a comparison'
+statement: 'Across our models, readable time needed three distinct functions: a process that changes (clock), a record that
+  keeps what changed (memory), and a comparison between records (observer). Removing any one leaves no readable time in the
+  model.'
+field: physics
+area: time-and-records
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, final-round line: ''pattern is memory, matter is clock, and maybe Time or awareness is the observer'''
+  ref: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+label: CONJECTURE
+status: active
+verdict: NOT-TESTABLE-YET
+verdict_as_locked: A framing card; each part is tested on its own card.
+parts:
+- claim: Clock without record leaves nothing to read
+  verdict: SURVIVED (in our models)
+- claim: Record without comparison gives no duration
+  verdict: SURVIVED (in our models)
+- claim: The three map onto Sajjad's matter / pattern / observer
+  verdict: NOT-TESTABLE-YET (a reading, worded as functions after review)
+key_numbers:
+- 'costs: tick K <= Sigma/2; record about 2K per entry; comparison rate-independent'
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A system that tells time with one of the three functions missing.
+explains:
+- target: s10.records
+  how: Places records as the middle of three functions (process, record, comparison) needed to read time.
+  basis: guess
+- target: s12.minds
+  how: Places the observer as the comparison function between records.
+  basis: guess
+sources: []
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: Reading time takes something that changes, something that remembers, and something that compares.
+  says: 'Our models suggest three jobs are needed to tell time: a process that changes, a record of what changed, and a comparison
+    between records. Sajjad''s line names three roles (matter, pattern, observer) that may match these jobs.'
+  evidence: A summary of the other Claude cards in this race; it is a way of organising them, not a separate test.
+  result: 'Each job has its own cost or limit in our models: ticks cost entropy, records cost about twice the precision per
+    entry, and comparisons do not depend on speed.'
+  would_change_mind: A real system that keeps time with one of the three jobs missing.
+  why_matters: It gives the atlas one picture that links clocks, records and observers.
+  written_by: Claude team
