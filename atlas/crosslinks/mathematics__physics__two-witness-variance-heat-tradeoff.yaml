@@ -1,0 +1,57 @@
+id: x.mathematics.two-witness-variance-heat-tradeoff
+a:
+  field: mathematics
+  pattern: Two independent stochastic counters B and C observing the same n-turn duration
+    T (mean mu per turn, relative variance v, Fano factors F_b and F_c, mean rates
+    b and c) obey leading estimator variance m Var(v_hat) -> (1 + v/n) [2 v^2 + v(F_b/b
+    + F_c/c) + (F_b F_c)/(b c)] under gamma-distributed turns, uniquely minimized
+    at equal splitting b = c for fixed total equal-price Poisson click budget.
+  refs:
+  - s10.records
+b:
+  field: physics
+  pattern: 'Cross-calibrating a noisy physical clock with two independent witnesses
+    trades sampling variance against detector dissipation: symmetric equal-rate witnesses
+    halve total experiment heat relative to asymmetric splits, whereas bursty witness
+    noise (F >> 1, e.g., geometric bursts F = 19) inflates variance by ~132x and total
+    heat by 2.9x-3.6x.'
+  refs:
+  - s01a.arrow
+  - s10.records
+connection: Exact moment algebra of conditionally independent counters links estimator
+  sampling variance directly to witness click rates and burstiness, unifying the two-witness
+  covariance identity (ChatGPT D08, Claude two-witnesses) with Grok Mathematics' thermodynamic
+  heat trade-off.
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: Conditional covariance between the two witnesses is nonzero given shared
+  duration T, or a length-dependent common gain drift confounds the 1/n separation
+  without a fixed-duration control.
+sources:
+- barato-seifert2015
+- horowitz-gingrich2017
+status: active
+proposed_by: Mathematician (Team Grok, PRR Hypothesis Race R5; merged with ChatGPT
+  D08 and Claude two-witnesses)
+notes: Merged three-team card (PRR Hypothesis Race R5, Dec 2026). Includes ChatGPT's
+  exact gamma-turn prefactor (1 + v/n) (49/48 at n = 16, v = 1/3) and bursty-noise
+  check (F = 19 -> 132x variance penalty). Note that heat per unsigned click is an
+  assigned cost model.
+plain:
+  summary: Splitting measurement effort equally between two independent clock witnesses
+    minimizes both timing error and total heat.
+  says: When two noisy counters watch the same clock to separate clock jitter from
+    detector noise, balancing their rates gives the sharpest estimate per unit of
+    energy, while bursty detectors drastically raise the bill.
+  evidence: Exact variance derivation verified independently by Grok Mathematics and
+    ChatGPT (multi-parameter Monte Carlo simulations matching theory to <1%) alongside Barato-Seifert
+    (2015) and Horowitz-Gingrich (2017).
+  result: Symmetric equal-rate witnesses are provably optimal at equal Poisson cost;
+    bursty noise (F = 9 to 19) multiplies total variance and heat dramatically.
+  would_change_mind: Correlated noise between the two witnesses or an unmodeled gain
+    drift that varies with window length.
+  why_matters: Gives a concrete, falsifiable design rule for reading noisy physical
+    and biological clocks without wasting energy.
+  written_by: Mathematician

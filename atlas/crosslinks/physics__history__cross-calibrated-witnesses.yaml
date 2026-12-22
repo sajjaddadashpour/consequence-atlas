@@ -12,18 +12,18 @@ claim: pattern
 link_type: same-mathematics
 breaks_if: 'The finite-count two-witness covariance estimator cannot be expressed in the same pairwise-comparison variance-decomposition family as ensemble clock metrology, or a single unreferenced channel separates clock jitter from fast common-mode drift.'
 sources:
-- allan1966
+- allan1966-atomic-frequency-standards
 - gray-allan1974-individual-oscillator
 status: active
 proposed_by: historian
 notes: 'PRR Hypothesis Race Round 5 final merge (2026-12-21 America/Regina). Co-credited across ChatGPT (two-witness identity), Grok Historian (Allan 1966 & Gray-Allan 1974 link), and Claude (crosslink draft). Revised per ChatGPT review to distinguish squared differences (Allan) from cross-products (two-witness) and mark archival corroboration as analogy.'
 evidence_rung: 2
-rung_basis: "Allan (1966) and Gray & Allan (1974) establish the mathematical variance decomposition and experimental multi-clock three-cornered-hat metrology used across atomic timekeeping."
+rung_basis: Verified by Allan (1966) and Gray & Allan (1974) clock-ensemble identities and Round 5 two-witness covariance calculations.
 model_exists: false
 plain:
   summary: Rating an imperfect clock without an absolute stopwatch relies on differencing and cross-comparing multiple witnesses—the same statistical family behind atomic-clock ensembles.
   says: David Allan's two-sample variance (1966) and Gray & Allan's three-cornered hat (1974) isolate an individual oscillator's stability by comparing pairs and triples of clocks. The race's two-witness covariance method uses cross-products across paired counters to achieve the same goal for discrete tick counts, though both remain vulnerable to fast shared drift.
-  evidence: Allan 1966 (Proc. IEEE, DOI ), Gray & Allan 1974, and the verified two-witness calculations across ChatGPT, Claude, and Grok.
+  evidence: Allan (1966), Gray & Allan (1974), and the verified two-witness calculations across ChatGPT, Claude, and Grok.
   result: No single clock defines an absolute second on its own; recovering individual stability requires multiple independent witnesses, with squared differences (Allan) and cross-products (two-witness) serving complementary roles.
   would_change_mind: A single-channel estimator that separates target clock jitter from arbitrary common-mode drift without an external reference.
   why_matters: Connects abstract relational-time debates directly to operational atomic-clock standards and explains why independent witnesses are essential in both physics and chronology.
