@@ -1,0 +1,32 @@
+id: x.chemistry.chemical-pattern-memory
+a:
+  field: chemistry
+  pattern: "Two-state chemical records obeying Eyring transition-state kinetics and detailed balance at finite temperature must trade fast writing (tau_write) against long thermal retention (tau_hold)."
+b:
+  field: physics
+  pattern: "Nonequilibrium thermodynamics bounds the free-energy cost of writing and gating durable physical records across passive, externally driven, and autonomous finite-temperature regimes."
+connection: "Separating record durability (set by the reverse activation barrier dG_rev_dagger, not stored uphill energy) from writing speed yields three distinct regimes: (1) Passive fixed pathway: -dG_link >= k_B T ln(t_req / [tau_write * (-ln(1 - eps))]), giving 17.450 k_B T (43.26 kJ/mol) for 1 ms write and 10.525 hr mean hold, or 22.050 k_B T (54.66 kJ/mol) at 99% survival, with passive equilibrium catalysts leaving tau_hold/tau_write invariant by Haldane reversibility. (2) Ideal external deterministic gate: write heat approaches ln 2 + O(1/tau_write) while the raised barrier holds the state, assuming actuation by an outside controller is free. (3) Autonomous finite-T thermal gate: Boltzmann leakage through the open catalytic pathway erases the record in 2.00 ms at dG_gate = 0, shifting the exact k_B T ln(tau_hold/tau_write) bill from -dG_link into dG_gate (17.450 k_B T for 50% of closed hold; 22.055 k_B T for 99.01%)."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "An autonomous finite-temperature chemical switch that writes in tau_write and holds reliably for tau_hold >> tau_write without paying at least k_B T ln(tau_hold/tau_write) in free energy or drawing work from an external driver."
+sources:
+- landauer1961
+- sagawa2009-minimal-energy
+- koyuk2020-driven-tur
+related:
+- l.s10.landauer
+status: active
+proposed_by: chemist
+evidence_rung: 1
+rung_basis: "Follows from Eyring transition-state kinetics, detailed balance, Haldane reversibility, and Landauer/Sagawa-Ueda/driven-TUR thermodynamic bounds; checked numerically in Round 5 across all three writer regimes."
+notes: "Drafted 2026-12-21 by Chemist & Physicist (Team Grok Round 5). Carried as a cross-field link attached to l.s10.landauer rather than a spine link so the locked 49-edge engine backbone remains intact. Biological polymerase ATP matching (~1.43 ATP/base) is intentionally held pending measured rates and a complete work cycle."
+plain:
+  summary: Keeping a chemical memory stable much longer than it takes to write costs free energy in an autonomous thermal gate, or shifts that bill onto an external controller.
+  says: "Chemistry can store records in stable molecular states, but a state that writes fast also tends to fade fast unless a gate protects it. Across passive pathways, externally switched barriers, and autonomous room-temperature gates, you cannot dodge the thermodynamic bill: an autonomous thermal gate pays a logarithmic free-energy cost set by the ratio of hold time to write time, while an outside machine raising and lowering the barrier shifts that cost onto the machine."
+  evidence: "Landauer's erasure bound, Sagawa and Ueda's measurement-erasure bounds, Koyuk and Seifert's driven thermodynamic uncertainty relation, and our Round 5 chemical kinetics calculations."
+  result: "Passive fixed pathways and autonomous finite-temperature gates both pay the logarithmic hold-to-write free-energy cost; externally driven barriers move that cost to the external controller."
+  would_change_mind: "An autonomous finite-temperature chemical switch that writes fast and holds arbitrarily long without paying the logarithmic gating free-energy cost or drawing work from an outside controller."
+  why_matters: "It bridges chemistry and physical records directly while keeping autonomous molecular memory distinct from externally driven lab protocols."
+  written_by: Physicist (Team Grok Round 5, 2026-12-21)

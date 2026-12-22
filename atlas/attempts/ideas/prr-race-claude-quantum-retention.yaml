@@ -1,0 +1,55 @@
+id: a.idea.prr-race-claude-quantum-retention
+kind: hypothesis
+title: A quantum clock helps only if most of its ticks are kept
+statement: 'A two-level coherent (Lindblad N=2 ladder) clock beats the classical tick cap at the same entropy, but only if
+  the detector keeps enough of the ticks: below a retention of about 0.86 (A=4) or 0.93 (A=6) it loses to the classical cap.
+  Against the best classical ring of any size it can lose even at high retention.'
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Mixed: advantage at fixed entropy and high retention; no general quantum win.'
+parts:
+- claim: K_q beats Sigma/2 at A = 4, 6, 10
+  verdict: SURVIVED (K_q 3.179, 3.866, 3.997)
+- claim: Break-even retention against the TUR cap
+  verdict: SURVIVED (0.857 at A=4, 0.931 at A=6, none needed at A=10)
+- claim: Quantum beats classical at every retention of 0.5 or more
+  verdict: 'KILLED (at A=10 a 12-state classical ring wins for retention 0.970 or more: 4.218 vs 3.842 at 99%)'
+key_numbers:
+- closed form K = 1/[coth(A/2) - (3/4) tanh(A/2)]
+- 'detector retention: K_obs = 2 eta / {C [eta/K + (1 - eta) r]}'
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A measured quantum clock (such as a double-quantum-dot clock) whose kept-tick precision beats the best classical
+  ring at the same entropy and retention.
+sources:
+- meier2025
+- ptaszynski2018
+- wadhia2025
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. Our final-round claim ''quantum beats classical at every eta >= 0.5''
+  compared against a fixed classical N; withdrawn after review.'
+plain:
+  summary: A quantum clock can tick more evenly for the same cost, but only if few of its ticks are lost.
+  says: Quantum clocks can beat the ordinary cost cap on even ticking. But a detector that misses ticks erases the gain. Below
+    about 86 to 93% kept ticks the quantum clock is no better, and a larger ordinary clock can still win.
+  evidence: A closed-form calculation for a two-level quantum clock with an imperfect detector, by the Claude team; checked
+    against published theory (Meier and others 2025) and a real double-quantum-dot clock experiment (Wadhia and others 2025).
+  result: The quantum clock's precision was 3.18, 3.87 and 4.00 at three driving strengths. At the strongest one, a 12-state
+    ordinary clock won when 97% or more of ticks were kept (4.22 vs 3.84 at 99%).
+  would_change_mind: A real quantum clock that, after detection losses, beats the best ordinary clock at the same cost.
+  why_matters: It says quantum timing helps only when the record of each tick is kept; the record, not the clock, is the bottleneck.
+  written_by: Claude team

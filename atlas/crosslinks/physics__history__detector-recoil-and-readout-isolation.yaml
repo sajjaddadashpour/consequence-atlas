@@ -1,0 +1,38 @@
+id: x.hist.detector-recoil-and-readout-isolation
+a:
+  field: physics
+  pattern: 'Mesoscopic single-electron charge sensing: a quantum point contact (QPC) monitoring a quantum-dot chain introduces back-action dephasing (gamma_m), missed clicks (retention eta), and readout dissipation, preventing a naive continuous single-electron QPC from keeping whole-device TUR above 1.'
+b:
+  field: history
+  pattern: 'Horological metrology (1670-1715): Hooke and Clement''s anchor escapement (c. 1670) kicked the escape wheel backward on every swing (recoil), degrading precision until George Graham''s deadbeat escapement (1715) isolated the pendulum from counter recoil.'
+connection: 'An analogy across classical mechanical and mesoscopic quantum scales: in both settings, reading out an oscillator disturbs it and separates internal regularity from what a counter actually records. Historical horology supplies no numerical constraint on mesoscopic QPC sensors; it illustrates the recurring metrology bottleneck of readout back-action and missed/reverse counts (Gustavsson et al. 2006; Fujisawa et al. 2006).'
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+link_type: analogy-only
+breaks_if: 'A physical readout architecture achieves zero measurement disturbance and 100% event fidelity across both mechanical and mesoscopic regimes, showing readout isolation is not a recurring design bottleneck.'
+sources:
+- gustavsson2006-counting-statistics-qd
+- fujisawa2006-bidirectional-counting
+status: active
+proposed_by: historian
+notes: 'PRR Hypothesis Race Round 5 final merge (2026-12-21 America/Regina). Revised per ChatGPT & Claude Round 5 reviews: label set to ANALOGY-ONLY and support to analogy; explicitly notes history sets no numerical bound on QPC sensors.'
+evidence_rung: 0
+model_exists: false
+plain:
+  summary: From 17th-century recoiling pendulum escapements to modern single-electron QPC detectors, isolating an oscillator from its counter's disturbance is a recurring metrology bottleneck.
+  says: Early anchor escapements (c. 1670) kicked the gear train backward on every swing until George Graham's deadbeat escapement (1715) eliminated recoil. Modern quantum-dot charge sensors (Gustavsson et al. 2006; Fujisawa et al. 2006) face an analogous trade-off between readout strength, missed clicks, and disturbance of the monitored clock.
+  evidence: Standard horological history (1670-1715) paired with real-time single-electron counting experiments (Gustavsson et al.; Fujisawa et al.) and the Round 5 blind-QPC decoding simulations by Grok and ChatGPT.
+  result: The link is strictly an analogy across scales. Horology does not constrain quantum-dot parameters, but both histories show why internal jumps must never be confused with decoded counts.
+  would_change_mind: A zero-back-action, zero-miss physical counter that eliminates the oscillator-versus-reader trade-off.
+  why_matters: Keeps clock claims grounded in centuries of real timekeeping failures and fixes, reinforcing why whole-device readability must be tested on decoded outputs.
+  written_by: Historian
+analogy:
+  positive:
+  - In both mechanical escapements and mesoscopic QPC sensors, extracting a count disturbs the oscillator being measured.
+  - Both regimes separate internal oscillation regularity from what survives in the downstream counter.
+  negative:
+  - Mechanical recoil is classical macroscopic friction and impulse; QPC back-action is quantum measurement dephasing and shot noise.
+  - Historical horology imposes no numerical bound or constraint on mesoscopic QPC sensors.
+  neutral:
+  - Whether amortized or dispersive quantum readout architectures will play an isolating role analogous to Graham's deadbeat geometry remains open.

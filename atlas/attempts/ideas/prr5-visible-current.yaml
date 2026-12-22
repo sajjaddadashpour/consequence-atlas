@@ -17,9 +17,11 @@ changes_if: Another decoder above the benchmark at matched cost would change the
 related:
 - a.idea.prr5-blind-probe
 - a.idea.prr5-joined-arrow
-- a.idea.prr5-transport
-- a.idea.prr5-retention
-- a.idea.prr5-redundancy
+- x.physics.quantum-coherent-clock-tur-boundary
+- a.idea.prr-race-claude-quantum-retention
+- a.idea.r5-k2-redundant-observer-rescue
+- a.idea.r5-blind-qpc-coherent-clock-readout
+- a.idea.prr-race-claude-dead-quantum-always-wins
 explains:
 - target: s10.records
   how: The information that reaches a physical record limits what one can claim for a clock.
@@ -30,10 +32,11 @@ notes: Two and four occupied sites plus empty. Bias 3.6105 and 6 respectively. T
   comparison value even with zero assigned readout overhead. We calculated the fluctuations of recorded
   transitions with a register holding the last mark. Grok’s separate blind point-contact decoder
   also fell short in its tested settings. Compare detector conventions before combining rates. Neither
-  test bounds all readers.
+  test bounds all readers. The accompanying detector sensitivity calculation compares shared and
+  independent readout costs. See docs/prr5/detectors.py.
 sources:
-- wadhia2025-clock
-- ptaszynski2018-constancy
+- wadhia2025
+- ptaszynski2018
 proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
 date: '2026-12-21'
 plain:

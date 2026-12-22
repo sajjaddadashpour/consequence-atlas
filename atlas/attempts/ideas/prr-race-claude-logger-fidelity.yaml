@@ -1,0 +1,50 @@
+id: a.idea.prr-race-claude-logger-fidelity
+kind: hypothesis
+title: A precise logger can still miss most ticks
+statement: 'In the same ring-plus-logger model, high precision of the log does not mean high fidelity: at the cheapest setting
+  only 22.68 net entries are written per 100 ring returns, and even the most precise logger writes under 39.'
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: 'Survived in the model: precision and fidelity of a record are different quantities.'
+parts:
+- claim: '''92% of the cap'' meant fidelity'
+  verdict: KILLED (it was precision; flagged by ChatGPT)
+- claim: Net entries per 100 returns stay well below 100
+  verdict: SURVIVED (22.68 at 8/3, 35.22 at 6, 38.88 at 16)
+key_numbers:
+- 'net entries per 100 returns: 22.68 (Sigma 8/3), 29.63 (4), 35.22 (6), 38.88 (16)'
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A logger model in which high precision forces near one-to-one entries, which would merge this card into record-entry-cost.
+explains:
+- target: s10.records
+  how: Separates how steady a record is from how much of the past it keeps.
+  basis: guess
+sources:
+- barato-seifert2015
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: A log can be very regular and still record only a minority of what happened.
+  says: 'A record can be steady (its entries come evenly) without being complete (an entry for each event). In our model the
+    two separate: the steadiest logs still write fewer than 39 entries for every 100 trips of the clock.'
+  evidence: The same computer model as the record-cost card, recounted after the ChatGPT team pointed out our earlier '92%'
+    was about steadiness, not completeness.
+  result: At the cheapest setting the log writes 22.68 net entries per 100 trips; the most precise setting reaches 38.88.
+  would_change_mind: A model where a steady log must also be a complete one.
+  why_matters: 'It stops a common slip: a regular record is not the same as a faithful one.'
+  written_by: Claude team

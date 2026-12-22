@@ -1,0 +1,38 @@
+id: x.physics.prr-race-dual-reporter-noise
+a:
+  field: physics
+  pattern: Clock tick noise split into a part shared by coupled rings (common phase) and a part each ring makes alone (phase
+    slips), in the Claude team's coupled-ring model.
+  refs:
+  - a.idea.prr-race-claude-coupled-rings
+b:
+  field: biology
+  pattern: Gene expression noise split into extrinsic (shared by two reporter genes in one cell) and intrinsic (each reporter
+    alone), measured with two-colour reporters by Elowitz and others (2002).
+connection: 'Same mathematics: in both, the variance of two readouts of one process splits into a covariance term (shared)
+  and a difference term (private); the difference term is what a two-reporter or two-ring comparison measures.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: The clock slip variance cannot be written as the difference-of-readouts term of the dual-reporter decomposition,
+  or the two decompositions need different assumptions about independence.
+sources:
+- elowitz2002
+status: active
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: Two clocks tied together and two glowing genes in one cell have their noise split the same way.
+  says: 'Biologists measure gene noise by putting two coloured copies of a gene in one cell: the noise they share comes from
+    the cell, the noise that differs comes from each gene. Linked clocks split their noise the same way: shared drift and
+    private slips.'
+  evidence: A known measurement method in biology (Elowitz and others 2002) and the Claude team's linked-clock model; the
+    link is a match of the formulas, not a measurement.
+  result: Both cases use the same split of variance into shared and private parts.
+  would_change_mind: A case where the clock's slips cannot be written in the gene-noise formula.
+  why_matters: It lets a biology method for noise be reused on clocks and records.
+  written_by: Claude team
