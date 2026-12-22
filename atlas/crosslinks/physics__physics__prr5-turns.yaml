@@ -2,14 +2,10 @@ id: x.prr5.turns
 a:
   field: physics
   pattern: Agreement modulo a cycle can coexist with noisy accumulated turn counts.
-  refs:
-  - a.idea.prr5-phase
 b:
   field: physics
   pattern: A bound on the cost of a steady signed current needs a model of the register before it
     can price a recorded visit.
-  refs:
-  - a.idea.prr5-record-price
 connection: Counting returns or observing phase alone can miss the number of complete directed turns.
 label: CONJECTURE
 support: mathematics
@@ -35,3 +31,6 @@ plain:
     and entropy across the same boundary.
   why_matters: The cost of preserving a mark belongs to the physical process that writes and maintains
     it.
+related:
+- a.idea.prr5-phase
+- a.idea.prr5-record-price

@@ -20,9 +20,17 @@ explains:
 - target: s10.records
   how: A pattern needs a retention test before a reader can use it.
   basis: in-record
+- target: s06.chemistry
+  how: A chemical trap with slow escape can hold a distinction until readout.
+  basis: in-record
 notes: Compare passive trapping, an externally timed gate and a thermal gate. A barrier controls
   a rate. Its height alone gives no work per write. Include the controller and reset in the cost
   boundary. Multiple stable states are sufficient only with suitable preparation and timescales.
+  Assume a single constant escape rate k and loss at first escape. Survival to delay t is exp(−kt).
+  For 99% survival the mean lifetime must exceed about 99.5 read delays. An optional realization
+  with no dial threshold. Integrate dS/dt = −kS with S(0) = 1 to obtain S(t) = exp(−kt). For target
+  survival p require kt ≤ −ln(p). A variable thermal gate needs a time-dependent rate and its own
+  work account.
 sources: []
 proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
 date: '2026-12-21'

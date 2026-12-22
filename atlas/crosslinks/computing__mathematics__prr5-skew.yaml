@@ -3,14 +3,10 @@ a:
   field: computing
   pattern: A delay in matching two binary records can generate a directional signal even when the
     aligned total is small.
-  refs:
-  - a.idea.prr5-alignment
 b:
   field: mathematics
   pattern: Independent reading mistakes can weaken or reverse the average signed count in a three-state
     record.
-  refs:
-  - a.idea.prr5-label-noise
 connection: A timing offset can break the independent label model used to correct an apparent current.
 label: CONJECTURE
 support: mathematics
@@ -35,3 +31,6 @@ plain:
   would_change_mind: The warning about timing loses force if both labels have the same verified sample
     identifier.
   why_matters: This tests whether an error model can explain what the reader has retained.
+related:
+- a.idea.prr5-alignment
+- a.idea.prr5-label-noise

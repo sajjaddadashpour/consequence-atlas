@@ -22,7 +22,9 @@ explains:
   basis: in-record
 notes: With retention p, gross events per net event r and internal precision K, observed precision
   is p/(p/K+(1−p)r). See docs/prr5/checks.py for the scan over ring sizes 1 through 199 and retention
-  0.5 through 1.
+  0.5 through 1. At bias 10 retain 99 percent of crossings with perfect sign in both models. Compare
+  Claude’s two-site ladder with a uniform twelve-state ring. The ring scores 4.218 and the ladder
+  3.842. At biases 4 and 6 the ladder leads the tested grid.
 sources:
 - horowitz2017-tur
 proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok

@@ -3,14 +3,10 @@ a:
   field: mathematics
   pattern: Two window lengths can separate turn variation from a common gain if that gain is independent
     of duration, fixed within each window and drawn from the same law at both lengths.
-  refs:
-  - a.idea.prr5-two-lengths
 b:
   field: physics
   pattern: For two counters with equal prices and Poisson noise, balance their mean rates to reduce
     the number of clicks needed for a target error.
-  refs:
-  - a.idea.prr5-witness-cost
 connection: A method that identifies timing variation can still require too many clicks for a useful
   estimate.
 label: CONJECTURE
@@ -36,3 +32,6 @@ plain:
   would_change_mind: Use another error formula if the counters share residual noise or the sample
     cost changes.
   why_matters: This prices the evidence required to read a clock under a specific noise model.
+related:
+- a.idea.prr5-two-lengths
+- a.idea.prr5-witness-cost
