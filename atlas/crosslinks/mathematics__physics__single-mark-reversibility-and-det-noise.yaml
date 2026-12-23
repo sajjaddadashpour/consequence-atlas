@@ -1,0 +1,59 @@
+id: x.mathematics.single-mark-reversibility-and-det-noise
+a:
+  field: mathematics
+  pattern: 'Three exact record-algebra theorems govern discrete-state directional
+    readouts: (1) any stationary irreducible finite Markov chain viewed through one
+    exact marked state has strictly time-reversible binary film probabilities (renewal
+    symmetry); (2) any closed 3-state walk under i.i.d. row-stochastic label confusion
+    C obeys E[W_reported | path] = det(C) W_original; and (3) shifting one indicator
+    channel by +1 sample forces the reverse term to zero by mutual exclusion, manufacturing
+    fake direction (+1/9 per frame on uniform i.i.d. noise).'
+  refs:
+  - s01a.arrow
+  - s10.records
+b:
+  field: physics
+  pattern: On real double-quantum-dot tick-extraction traces (Wadhia et al. 2025,
+    18 traces across 9 bias settings), two aligned indicators recover genuine signed
+    circulation (+2,759 on Run 5548), a +1 sample alignment shift manufactures +5,283
+    from equilibrium Run 5197 (-15 aligned) with 3,061 impossible overlaps, and the
+    i.i.d. det(C) rule fails on DC-to-RF channel translation (510.6 vs 1,049; 968.0
+    vs 1,482; 654.1 vs 1,102), exposing correlated channel filtering or drift.
+  refs:
+  - s10.records
+connection: Exact renewal theory and 3x3 antisymmetric determinant algebra strictly
+  constrain what directional information can survive projection, label noise, and
+  channel misalignment in real physical clock traces.
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A stationary irreducible finite Markov chain exhibits binary-film time
+  asymmetry through a single exact regenerating state, or an i.i.d. 3-state relabelling
+  violates E[W_reported] = det(C) W_original.
+sources:
+- wadhia2025
+status: active
+proposed_by: Mathematician (Team Grok, PRR Hypothesis Race R5; co-crediting ChatGPT
+  D02/D03/D04/D05 and Claude exact enumeration)
+notes: "Co-credited three-team verification (Dec 2026). Separates the exact theorems\
+  \ (D02 renewal symmetry, D04 determinant identity, D05 alignment artifact \u2014\
+  \ verified to ~1e-17 by Claude and reproduced live by Grok) from the empirical DC->RF\
+  \ channel failure on Wadhia et al. (2025), which falsifies the i.i.d. noise assumption\
+  \ rather than the algebra."
+plain:
+  summary: A single binary indicator hides the arrow of time, independent label noise
+    scales direction by det(C), and a one-frame shift invents a fake arrow.
+  says: To see direction in a clock trace you need at least two aligned indicators.
+    Exact math shows how label errors shrink the signal and how a single-sample misalignment
+    turns equilibrium noise into a giant fake arrow.
+  evidence: Exact mathematical proofs verified by all three teams and tested on 18
+    real experimental double-quantum-dot traces from Wadhia et al. (2025).
+  result: Real DQD data confirm genuine high-bias circulation (+2,759), expose a massive
+    1-sample shift artifact (-15 -> +5,283), and show DC/RF channel errors are correlated
+    rather than independent.
+  would_change_mind: A counterexample breaking single-state renewal symmetry or the
+    determinant identity without violating their stated assumptions.
+  why_matters: Prevents experimental and modeling pipelines from mistaking channel
+    alignment bugs for a physical arrow of time.
+  written_by: Mathematician
