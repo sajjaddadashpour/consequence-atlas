@@ -1,0 +1,47 @@
+id: x.physics.cosmic-dawn-uvlf
+a:
+  field: physics
+  pattern: "Hierarchical cold dark matter halo assembly at z >= 10, combined with gas cooling, star-formation efficiency, stellar initial mass function, feedback, and dust attenuation, sets the abundance of rest-frame ultraviolet-luminous galaxies during Cosmic Dawn."
+b:
+  field: physics
+  pattern: "Deep near-infrared surveys (JWST, supplemented by wide-area Roman and Euclid commissioning fields) measure the z >= 10 rest-frame UV luminosity function (UVLF), revealing a shallower bright-end decline than pre-JWST empirical extrapolations without requiring a breakdown of LambdaCDM halo counts."
+connection: "The rest-frame UV luminosity function at z >= 10 connects early dark-matter halo growth to baryonic star formation at the onset of reionization. Deep JWST surveys established an unexpectedly high abundance of UV-bright galaxies at z ~ 10 to 14 compared with pre-launch models assuming constant star-formation efficiency and lower-redshift dust attenuation. Current astrophysics models reconcile this bright-end excess within standard LambdaCDM via reduced dust attenuation, bursty or weakened feedback, higher star-formation efficiency, or a top-heavy initial mass function—making wide-area bright-end counts (M_UV <= -22) a sharp discriminator between early baryonic physics models."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "Spectroscopically confirmed galaxy number densities and stellar masses at z >= 10 exceed the maximum baryonic mass available inside LambdaCDM dark-matter halos even at 100% baryon-to-star conversion efficiency."
+steps:
+- from: "Dark-matter halo mass function growth at z >= 10 in LambdaCDM with baryonic cooling and early star formation"
+  to: "Predicted rest-frame UV luminosity function Phi(M_UV, z) across z ~ 9 to 14 sensitive to star-formation efficiency, feedback, IMF, and dust attenuation"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - harikane2023-jwst-uvlf
+- from: "Predicted rest-frame UV luminosity function Phi(M_UV, z) across z ~ 9 to 14 sensitive to star-formation efficiency, feedback, IMF, and dust attenuation"
+  to: "Measured JWST bright-end UV luminosity function showing a slower decline with redshift than pre-JWST constant-efficiency models"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - harikane2023-jwst-uvlf
+  - donnan2024-jwst-uvlf
+sources:
+- harikane2023-jwst-uvlf
+- donnan2024-jwst-uvlf
+- harvey2026-roman-edfs-z10
+related:
+- s07g.galaxies
+- s07.stars
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-23 from the overnight discovery scan after Harvey et al. 2026 (arXiv:2612.37734v1, single unrefereed preprint), which searched 0.66 deg^2 of Nancy Grace Roman Space Telescope commissioning imaging in the Euclid Deep Field South and identified one ultra-luminous z ~ 10 candidate, Roman-EDFS-z10 (z_phot = 9.97 +/- 0.16, M_UV = -22.5, marginally resolved r_e,maj ~= 400 pc, SFR ~= 30 M_sun/yr), independently detected in Euclid DR1 J_E and H_E. If spectroscopically confirmed, it would be ~1 mag brighter than GN-z11, implying Phi = 4.1 (+9.4/-3.4) x 10^-7 Mpc^-3 mag^-1 (or 1.1 (+2.4/-0.9) x 10^-7 across ~2.5 deg^2 of JWST+Roman), whereas models without reduced dust, weaker feedback, or a top-heavy IMF predict <0.1 such galaxies in that volume. Roman-EDFS-z10 is strictly a single UNCONFIRMED photometric candidate requiring spectroscopy and is NOT treated as established; the card's two ESTABLISHED steps rely solely on refereed JWST UVLF measurements (Harikane et al. 2023; Donnan et al. 2024)."
+evidence_rung: 1
+model_exists: false
+plain:
+  summary: Deep infrared telescopes are measuring how many UV-bright galaxies already existed at redshift z >= 10, testing how early stars formed inside young dark-matter halos.
+  says: "In standard cosmology, dark-matter halos set an upper budget on how much gas can collapse into the first galaxies. Measuring the brightness distribution of galaxies at redshift z >= 10 tests whether early star formation was unusually efficient, bursty, dust-free, or weighted toward massive stars."
+  evidence: "Refereed JWST surveys (Harikane et al. 2023; Donnan et al. 2024) found more UV-bright galaxies at z ~ 10 to 14 than pre-launch models expected. A December 2026 preprint (Harvey et al., arXiv:2612.37734) reports a single unconfirmed Roman+Euclid photometric candidate (Roman-EDFS-z10) at z_phot ~= 9.97 and M_UV = -22.5."
+  result: "The high abundance of UV-bright galaxies at Cosmic Dawn is an established JWST finding that constrains early feedback, dust, and stellar populations within LambdaCDM. The Roman+Euclid M_UV = -22.5 object remains an unconfirmed photometric candidate awaiting spectroscopic follow-up."
+  would_change_mind: "Spectroscopically confirmed galaxies whose stellar masses exceed the total baryons available in LambdaCDM halos at z >= 10 would force revisions to cosmological structure formation, not just early galaxy astrophysics."
+  why_matters: "It fills a gap in the atlas between dark-matter halo growth (s07g.galaxies) and first-generation star formation (s07.stars), tracking the sharpest current observational test of Cosmic Dawn."
+  written_by: Physicist
