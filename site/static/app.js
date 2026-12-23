@@ -30,10 +30,11 @@
   }
 
   // Gardener mark, beside the label mark. Built from item.confirmed_badge (site/build.py, team names from TEAMS.yaml).
+  // b.mark says how it was checked (Proved, Sourced, Modelled by us); without it the kind was not recorded.
   function confirmBadge(item) {
     const b = item && item.confirmed_badge;
     if (b && b.team) {
-      return '<span class="confirm yes">Checked by ' + escapeHtml(b.team) +
+      return '<span class="confirm yes">' + (b.mark ? "<b>" + escapeHtml(b.mark) + "</b> · checked by " : "Checked by ") + escapeHtml(b.team) +
         (b.date ? ' <time datetime="' + escapeHtml(b.date) + '">' + escapeHtml(b.date) + "</time>" : "") +
         (b.checked && b.checked.length ? ": " + escapeHtml(b.checked.join(", ")) : "") + "</span>";
     }
