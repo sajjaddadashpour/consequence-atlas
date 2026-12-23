@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D7
 import AtlasRules.Derivations.Common
 import AtlasRules.Cites
 
@@ -12,9 +13,6 @@ lies in [0.017915, 0.017925], so it is 0.0179 eV to the digits stated.
 -/
 
 namespace Atlas.Derivations.D7
-
-def kB : Rat := 1380649 / 10^29
-def e : Rat := 1602176634 / 10^28
 
 theorem landauer_300K (ln2 : Rat) (hlo : 0.693147 < ln2) (hhi : ln2 < 0.693148) :
     0.017915 < kB * 300 * ln2 / e ∧ kB * 300 * ln2 / e < 0.017925 := by

@@ -21,6 +21,7 @@ sources:
   - src.fixture
 lean:
   - theorem: Atlas.Derivations.D1.n3_stable
+    statement: Atlas.Statements.D1.n3_stable
     shows: "what it states"
     inputs: [src.fixture]
 confirmed:

@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D5
 import AtlasRules.Derivations.Common
 import AtlasRules.Cites
 
@@ -16,13 +17,8 @@ here the fission test is decided exactly, through `fission_test_exact`.
 
 namespace Atlas.Derivations.D5
 
-def α₀ : Rat := 1 / 137.035999
-
 theorem z_dirac : (137 : Rat) ≤ 1 / α₀ ∧ 1 / α₀ < 138 := by decide +kernel
 theorem z_cr : (169 : Rat) ≤ 1.24 / α₀ ∧ 1.24 / α₀ < 170 := by decide +kernel
-
-/-- Valley of stability: Z as a function of A. -/
-def f (A : Rat) : Rat := A / 2 - 0.2 * A^2 / (A + 200)
 
 theorem f_diff (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     f y - f x = (y - x) * (3*x*y + 600*(x + y) + 200000) / (10 * ((x + 200) * (y + 200))) := by
@@ -41,12 +37,6 @@ theorem f_strictMono {x y : Rat} (hx : 0 ≤ x) (hxy : x < y) : f x < f y := by
     Rat.mul_pos (by decide) (Rat.mul_pos (by grind) (by grind))
   have := div_pos' hnum hden
   grind
-
-/-- Critical Z²/A for fission at dials (α, s). -/
-def crit (α s : Rat) : Rat := 2 * 17.8 * (1 + s) / (0.711 * α / α₀)
-
-/-- The exact form of derive.py's test `Z²/A(Z) < crit`, where A(Z) solves f(A) = Z. -/
-def fissionOk (Z c : Rat) : Bool := decide (f (Z^2 / c) < Z)
 
 theorem fission_test_exact {Z A c : Rat} (hA : 0 < A) (hc : 0 < c) (hZ : f A = Z) :
     Z^2 / A < c ↔ f (Z^2 / c) < Z := by

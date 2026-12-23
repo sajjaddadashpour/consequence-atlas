@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D6
 import AtlasRules.Derivations.Common
 import AtlasRules.Cites
 
@@ -14,8 +15,6 @@ Square roots and 10^(8/3) enter as positive numbers with the stated square or cu
 -/
 
 namespace Atlas.Derivations.D6
-
-def β₀ : Rat := 1 / 1836.15267
 
 theorem barnes (x : Rat) (hx : 0 ≤ x) (h : x * x = β₀ * 100) : 0.2333 < x ∧ x < 0.2334 :=
   root_between hx (by decide +kernel) (by rw [h]; decide +kernel) (by rw [h]; decide +kernel)

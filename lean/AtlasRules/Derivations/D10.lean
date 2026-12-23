@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D10
 import AtlasRules.Derivations.Common
 import AtlasRules.Cites
 
@@ -13,9 +14,6 @@ ratio 0.685/0.315 = 2.1746 (125/2.17 itself is 57.6).
 -/
 
 namespace Atlas.Derivations.D10
-
-def bound : Rat := 500 / 729 * 1.686^3 * (1 + 4)^3
-def ratioOurs : Rat := 0.685 / 0.315
 
 theorem bound_411 : 410.5 < bound ∧ bound < 411.5 := by decide +kernel
 theorem ours_2_17 : 2.165 < ratioOurs ∧ ratioOurs < 2.175 := by decide +kernel

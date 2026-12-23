@@ -16,9 +16,11 @@ sources:
 - derive.d9
 lean:
 - theorem: Atlas.Derivations.D9.stable_iff
+  statement: Atlas.Statements.D9.stable_iff
   shows: "With E < 0: hydrogen is stable (m_e < Q + E x) exactly when x = alpha/alpha0 < (Q - m_e)/(-E), for every Q, E and x."
   inputs: [derive.d9]
 - theorem: Atlas.Derivations.D9.limit_cited
+  statement: Atlas.Statements.D9.limit_cited
   shows: "From Q = 2.52, E = -1.00 MeV and their combined errors, taken as one Cites borsanyi2015 hypothesis: the limit is 2.005 to 2.015 times ours, band 1.475-1.485 to 2.725-2.735. m_e is derive.py's value, a definition. Replaces the three uncited theorems central, band_low and band_high, which Lean still checks."
   inputs: [derive.d9, borsanyi2015]
 status: active

@@ -179,7 +179,9 @@ def validate_root(root: Path) -> Report:
     _GATE_KEYS_DIR = root / "verify" / "gate" / "keys"  # public keys that gate signatures must verify against
     _GATE_ROOT = root
     global _LEAN_THEOREMS
+    global _LEAN_STATEMENTS
     _LEAN_THEOREMS = None  # read lazily, only when a link names a theorem
+    _LEAN_STATEMENTS = None
     report = Report()
     try:
         validators = load_validators(schema_dir_for(root))
@@ -1453,6 +1455,7 @@ def _single_segment(value: str) -> bool:
 
 
 _LEAN_THEOREMS: set[str] | None = None
+_LEAN_STATEMENTS: set[str] | None = None
 LEAN_LABELS = frozenset({"DERIVED", "DERIVED-UNDER-ASSUMPTION"})
 
 
@@ -1463,6 +1466,15 @@ def _lean_theorems() -> set[str]:
 
         _LEAN_THEOREMS = declared_theorems(_GATE_ROOT if _GATE_ROOT is not None else repo_root())
     return _LEAN_THEOREMS
+
+
+def _lean_statements() -> set[str]:
+    global _LEAN_STATEMENTS
+    if _LEAN_STATEMENTS is None:
+        from verify.lean_index import declared_statements
+
+        _LEAN_STATEMENTS = declared_statements(_GATE_ROOT if _GATE_ROOT is not None else repo_root())
+    return _LEAN_STATEMENTS
 
 
 def _lean_binding_rules(doc: LoadedDocument, who: str) -> list[Issue]:
@@ -1486,6 +1498,10 @@ def _lean_binding_rules(doc: LoadedDocument, who: str) -> list[Issue]:
         if isinstance(name, str) and name not in declared:
             issues.append(Issue(doc.path, f"link {who!r} names Lean theorem {name!r}, which is not declared "
                                           "in lean/AtlasRules"))
+        stmt = entry.get("statement")
+        if isinstance(stmt, str) and stmt not in _lean_statements():
+            issues.append(Issue(doc.path, f"link {who!r} names Lean statement {stmt!r}, which is not declared "
+                                          "in lean/AtlasRules/Statements"))
         stray = [i for i in entry.get("inputs") or [] if isinstance(i, str) and i not in cited]
         if stray:
             listed = ", ".join(repr(i) for i in stray)
