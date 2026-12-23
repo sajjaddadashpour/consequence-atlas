@@ -1,0 +1,59 @@
+id: x.mathematics.blind-qpc-decoding-and-fast-lead-boundary
+a:
+  field: mathematics
+  pattern: For a finite-temperature quantum point contact (QPC) with rates kappa_0,
+    kappa_1 and bias x, exact entropy production per measurement rate is Sigma_dot_QPC
+    / gamma_m = [(1 - p_N) kappa_0 + p_N kappa_1] / (sqrt(kappa_1) - sqrt(kappa_0))^2
+    * x tanh(x/2). On the 3-state double-dot chain, local Lindblad precision beats
+    global secular precision only above fast-lead thresholds (Gamma/g)_crit = 1.300
+    (A=2), 1.514 (A=3.6105), 1.878 (A=6), with no crossing at A=10 in the tested range.
+b:
+  field: physics
+  pattern: Non-interacting coherent 4-dot transport beats the classical TUR cap at
+    1.55355x (exact Levitov-Lesovik NEGF, verified independently by all three teams),
+    but blind single-electron continuous QPC decoding on the monitored 4-dot chain
+    stays strictly below 1 across all tested rates (MCWF decoded K = 0.930, 1.589,
+    1.036 at gamma_m = 0.5, 2, 6; whole-device TUR = 0.0248x, 0.1116x, 0.0949x, matching
+    ChatGPT D10 < 1 across all 22 settings).
+connection: Exact QPC dissipation bounds, fast-lead secular validity boundaries, and
+  trajectory-level blind decoding separate internal coherent transport advantages
+  from what a continuous single-electron detector can actually extract into a classical
+  record.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A fully priced, physically implemented blind detector and decoder extracts
+  a readable classical tick train from a monitored quantum clock with whole-device
+  TUR > 1 at matched total dissipation.
+sources:
+- clerk2010-quantum-noise
+- ptaszynski2018
+- horowitz2017-tur
+status: active
+proposed_by: Mathematician (Team Grok, PRR Hypothesis Race R5; merged with ChatGPT
+  D10 and Claude global-bath-validity)
+notes: Merged three-team card (PRR Hypothesis Race R5, Dec 2026). Uses exact reproducible
+  math_r5_results.json decoded K values (0.930, 1.589, 1.036) and explicitly scopes
+  1.55355x NEGF to non-interacting coherent electrons. M-tick amortized block readout
+  (M >= 3, 12, 109 for C_read = 20, 100, 1000 k_B) remains an open conditional proposal
+  requiring a priced physical accumulator/trigger; coupled quantum logging of equilibrium
+  returns (G04) also remains open. Relevant Atlas refs are s01a.arrow, s10.records.
+plain:
+  summary: Coherent quantum transport can beat the classical clock bound internally,
+    but continuous single-electron QPC decoding loses that edge in the readable output.
+  says: Even though an idealized coherent conductor beats the classical precision
+    limit, continuously watching a single-electron dot with a point contact either
+    misses too many ticks or heats and disturbs the clock enough that the decoded
+    record falls back below the classical bound.
+  evidence: Exact Levitov-Lesovik NEGF (1.55355x, independently verified by Grok,
+    Claude, and ChatGPT), exact QPC entropy formula, 3-state fast-lead boundary calculation,
+    and blind MCWF/QJMC + ChatGPT 22-setting decoder tests.
+  result: Internal coherent advantage is real in non-interacting transport, fast leads
+    are required in the dot chain, and no continuous single-electron decoder tested
+    so far preserves TUR > 1 in the readable record.
+  would_change_mind: A concrete, fully priced physical decoder or M-tick block accumulator
+    that produces whole-device TUR > 1 in an observable classical record.
+  why_matters: Pinpoints the exact open boundary between internal quantum coherence
+    and usable classical timekeeping.
+  written_by: Mathematician
