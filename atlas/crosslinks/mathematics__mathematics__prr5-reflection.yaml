@@ -1,0 +1,40 @@
+id: x.prr5.reflection
+a:
+  field: mathematics
+  pattern: Seeing only visits to one exact state of a stationary Markov chain can hide the direction
+    of its flow, even in a long record.
+b:
+  field: mathematics
+  pattern: Two synchronized yes-or-no views of distinct states can recover signed circulation in
+    a three-state record.
+connection: Recovering the direction hidden by a single mark needs a distinction that breaks its
+  reversal symmetry.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: Retest if the mark groups several hidden states or the recorder keeps extra history.
+sources:
+- skinner2021-wait
+- wadhia2025
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: A return calculation shows that a stationary record of one exact state has the same law in
+  reverse. One marked state can hide the direction of a current. Two aligned views can reveal a direction
+  hidden in each
+plain:
+  summary: Recovering the direction hidden by a single mark needs a distinction that breaks its reversal
+    symmetry.
+  says: Seeing only visits to one exact state of a stationary Markov chain can hide the direction
+    of its flow, even in a long record.
+  evidence: A return calculation shows that a stationary record of one exact state has the same law
+    in reverse.
+  result: Two synchronized yes-or-no views of distinct states can recover signed circulation in a
+    three-state record.
+  would_change_mind: Retest if the mark groups several hidden states or the recorder keeps extra
+    history.
+  why_matters: This gives a way for stored relations to carry information about which way a process
+    ran.
+related:
+- a.idea.prr5-single-mark
+- a.idea.prr5-joined-arrow

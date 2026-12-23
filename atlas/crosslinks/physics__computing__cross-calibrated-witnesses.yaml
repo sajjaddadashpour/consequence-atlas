@@ -1,0 +1,31 @@
+id: x.physics.cross-calibrated-witnesses
+a:
+  field: physics
+  pattern: "No single physical clock or sensor can distinguish its own internal drift from an external change in the system it measures."
+b:
+  field: computing
+  pattern: "Metrology and distributed timekeeping isolate individual oscillator variances by pairwise differencing three or more independent clocks (three-cornered hat / Allan variance), up to any shared common-mode noise."
+connection: "Allan (1966) established the two-sample (Allan) variance for characterizing oscillator stability, and multi-clock comparison (the three-cornered hat method) uses pairwise differences among at least three independent clocks to solve for each individual clock's noise variance. Milburn (2020) frames physical timekeeping in the same operational terms: clock precision is only defined relationally against other physical clocks, and common-mode perturbations affecting all witnesses identically remain unobservable from internal comparisons alone."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: "A method that uniquely extracts the intrinsic noise variance of a single isolated clock without comparing it to at least two other independent references or an external standard."
+sources:
+- allan1966
+- milburn2020-clocks
+related:
+- x.physics.quantum-coherent-clock-tur-boundary
+status: active
+proposed_by: physicist
+evidence_rung: 1
+rung_basis: "Allan variance and three-cornered-hat pairwise variance decomposition are standard, proved statistical metrology methods (Allan 1966; Milburn 2020)."
+notes: "Drafted 2026-12-21 by Physicist & Historian (Team Grok Round 5). Explicitly notes the common-mode noise caveat."
+plain:
+  summary: A lone clock cannot tell whether it is drifting or the world changed; separating a witness's noise from reality requires comparing at least three independent clocks.
+  says: "If you only have one watch, you cannot tell if it is running fast or slow. With two watches, you only know they disagree. With three independent watches, subtracting their readings in pairs lets you compute how noisy each watch is on its own—except for any disturbance that shifts all three watches together."
+  evidence: "Allan's foundational 1966 frequency-stability statistics and Milburn's 2020 review of clock thermodynamics."
+  result: "Relational cross-calibration of three or more witnesses cleanly separates individual drift from signal, up to shared common-mode noise."
+  would_change_mind: "A self-contained physical clock that measures its own absolute drift with no second or third reference."
+  why_matters: "It grounds the idea of 'knowing a clock is trustworthy' in exact metrology rather than metaphor."
+  written_by: Physicist (Team Grok Round 5, 2026-12-21)

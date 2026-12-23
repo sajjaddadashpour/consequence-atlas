@@ -1,0 +1,60 @@
+id: a.idea.prr-race-claude-gated-write
+kind: hypothesis
+title: A gated record write is cheap only if someone else pays for the gate
+statement: 'Writing a record that lasts uses one of three regimes: passive detailed balance (a long-lived record costs entropy
+  that grows with hold time), an ideal external gate (cost falls toward ln 2 as write time grows), or a thermally leaking
+  gate (the gate itself costs at least ln(tau_hold / tau_write)).'
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: MIXED
+verdict_as_locked: 'Mixed: cheap writing holds only with an external, ideal controller.'
+parts:
+- claim: 'Ideal external gate: write cost falls toward ln 2 as write time grows'
+  verdict: SURVIVED (3.303, 1.186, 0.746, 0.699, 0.694 for write times 1 to 1e4)
+- claim: Gated writing is free of the passive cost
+  verdict: KILLED as stated (assumed a free external controller; flagged by Grok and ChatGPT)
+- claim: Leaking gate costs at least ln(tau_hold/tau_write)
+  verdict: SURVIVED (Grok's bound, accepted)
+key_numbers:
+- 'ideal gate write cost at write times 1, 10, 100, 1e3, 1e4: 3.303, 1.186, 0.746, 0.699, 0.694 (ln 2 = 0.693)'
+- 'passive detailed-balance law value in the same setting: 17.4497'
+- integration error 6.1e-6
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A self-contained record-writing system (gate included) that holds a record long and writes it cheaply without
+  an outside controller.
+explains:
+- target: s10.records
+  how: A durable record needs either a held-out gate or a cost that grows with hold time.
+  basis: guess
+sources:
+- landauer1961
+- bennett2003-landauer-notes
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: A long-lasting record can be written cheaply only when a separate gate does the holding, and that gate has its
+    own cost.
+  says: 'There are three ways to write a lasting mark. Leave it to sit in balance with its surroundings: lasting longer costs
+    more. Use an ideal outside switch: the cost drops to the minimum for one bit. Use a real switch that leaks: the switch
+    itself pays a cost that grows with how long the mark must last.'
+  evidence: An exact calculation of a two-state record over time, by the Claude team; the Grok team supplied the leaking-gate
+    bound; both rival teams pointed out the free-controller assumption.
+  result: With an ideal gate, the cost fell from 3.30 to 0.694 units, just above the one-bit minimum of 0.693. Without a gate,
+    the model's cost figure was 17.45.
+  would_change_mind: A complete system, gate included, that keeps a mark for a long time at near the one-bit minimum.
+  why_matters: It names who pays for durable records, which is where the cost of a decision actually sits.
+  written_by: Claude team

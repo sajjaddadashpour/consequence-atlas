@@ -1,0 +1,43 @@
+id: a.idea.prr5-alignment
+kind: hypothesis
+title: A one-sample shift can create apparent circulation
+statement: A delay in matching two binary records can generate a directional signal even when the
+  aligned total is small.
+field: computing
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Recheck the result if a repeat on the same labels and cyclic convention gives other counts.
+related:
+- a.idea.prr5-joined-arrow
+explains:
+- target: s02.sharp-signals
+  how: Signals that reach the reader out of step can change the apparent direction.
+  basis: in-record
+notes: The intervention is digital. With A indicating 0 and B indicating 2, advancing B one sample
+  makes every reverse term vanish by exclusion. Even independent uniform labels give +1/9 per sample
+  in expectation. It does not imply a fault in the original experiment. Require common event identifiers
+  and report impossible simultaneous states. In run 5197 the aligned count was -15. Reading the second
+  channel one sample ahead gave 5283. We shifted one derived channel in an existing time series while
+  preserving each channel’s values.
+sources:
+- wadhia2025
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: A one-sample shift can create apparent circulation
+  says: A delay in matching two binary records can generate a directional signal even when the aligned
+    total is small.
+  evidence: We shifted one derived channel in an existing time series while preserving each channel’s
+    values.
+  result: In run 5197 the aligned count was -15. Reading the second channel one sample ahead gave
+    5283.
+  would_change_mind: Recheck the result if a repeat on the same labels and cyclic convention gives
+    other counts.
+  why_matters: Signals that reach the reader out of step can change the apparent direction.

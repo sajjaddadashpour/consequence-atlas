@@ -1,0 +1,43 @@
+id: a.idea.prr-race-claude-dead-quantum-always-wins
+kind: hypothesis
+title: 'Dead end: a quantum clock beats classical at any decent retention'
+statement: Our final-round claim that the N=2 quantum clock beats classical clocks at every detector retention of 0.5 or more.
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: 'Killed: compared against a fixed classical N; a larger classical ring wins at high retention.'
+parts:
+- claim: Quantum beats classical at every retention >= 0.5
+  verdict: 'KILLED (A=10: 12-state classical ring 4.218 vs quantum 3.842 at 99%)'
+key_numbers:
+- 'A=10, 99% retention: classical 12-state ring K 4.218 vs quantum 3.842'
+- classical ring wins for retention 0.970 or more at A=10
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A comparison against every classical ring size in which the quantum clock still wins at all retentions.
+sources:
+- meier2025
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. Logged as an honest dead end on review advice.'
+plain:
+  summary: We claimed quantum clocks always win if most ticks are kept; a bigger ordinary clock beat it.
+  says: Our final round said a small quantum clock beats ordinary clocks whenever at least half its ticks are kept. We had
+    compared it only with an ordinary clock of one fixed size. A larger ordinary clock wins when nearly all ticks are kept.
+  evidence: Reviewers' check of the Claude team's retention formula, re-run by the Claude team.
+  result: At the strongest drive and 99% kept ticks, a 12-state ordinary clock scored 4.22 against the quantum clock's 3.84.
+  would_change_mind: A fair comparison against all ordinary clock sizes in which the quantum clock still wins.
+  why_matters: It records a comparison mistake others could make.
+  written_by: Claude team

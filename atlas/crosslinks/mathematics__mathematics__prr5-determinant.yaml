@@ -1,0 +1,40 @@
+id: x.prr5.determinant
+a:
+  field: mathematics
+  pattern: Two synchronized yes-or-no views of distinct states can recover signed circulation in
+    a three-state record.
+  refs:
+  - a.idea.prr5-joined-arrow
+b:
+  field: mathematics
+  pattern: Independent reading mistakes can weaken or reverse the average signed count in a three-state
+    record.
+  refs:
+  - a.idea.prr5-label-noise
+connection: Independent relabelling of a closed three-state sequence scales its mean signed count
+  by the determinant of the error table.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: A closed example with independent draws from one fixed table and a different expectation
+  would refute this.
+sources:
+- wadhia2025
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: The antisymmetric count matrix has zero row sums and only one free component. Its transformation
+  gives the factor. Two aligned views can reveal a direction hidden in each. An error table predicts
+  how much direction survives
+plain:
+  summary: Independent relabelling of a closed three-state sequence scales its mean signed count
+    by the determinant of the error table.
+  says: Two synchronized yes-or-no views of distinct states can recover signed circulation in a three-state
+    record.
+  evidence: The antisymmetric count matrix has zero row sums and only one free component. Its transformation
+    gives the factor.
+  result: Independent reading mistakes can weaken or reverse the average signed count in a three-state
+    record.
+  would_change_mind: A closed example with independent draws from one fixed table and a different
+    expectation would refute this.
+  why_matters: This tests whether an error model can explain what the reader has retained.

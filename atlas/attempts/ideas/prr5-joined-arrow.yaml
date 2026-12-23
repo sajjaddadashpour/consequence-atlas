@@ -1,0 +1,47 @@
+id: a.idea.prr5-joined-arrow
+kind: hypothesis
+title: Two aligned views can reveal a direction hidden in each
+statement: Two synchronized yes-or-no views of distinct states can recover signed circulation in
+  a three-state record.
+field: mathematics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: Reject the identity if an aligned, mutually exclusive pair loses the signed edge count
+  on the same closed path.
+related:
+- a.idea.menu-30
+- a.test.audit-09
+- a.idea.prr5-alignment
+- a.idea.prr-race-claude-logger-fidelity
+explains:
+- target: s10.records
+  how: This gives a way for stored relations to carry information about which way a process ran.
+  basis: in-record
+notes: A_i indicates 0 and B_i indicates 2. Sum A_i B_(i+1) minus B_i A_(i+1), including a stated
+  end-to-start convention. Unseen cycles remain unknown. Wadhia et al. supplied the measurements.
+  The count here is a secondary analysis. In run 5548 the direct-current labels give 2759 net crossings.
+  This is a count on the recorded path. A counting identity was checked on 18 published label sequences
+  from nine runs. Keep visits, oriented crossings and durable records separate. Test alignment before
+  interpreting a sign.
+sources:
+- wadhia2025
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: Two aligned views can reveal a direction hidden in each
+  says: Two synchronized yes-or-no views of distinct states can recover signed circulation in a three-state
+    record.
+  evidence: A counting identity was checked on 18 published label sequences from nine runs.
+  result: In run 5548 the direct-current labels give 2759 net crossings. This is a count on the recorded
+    path.
+  would_change_mind: Reject the identity if an aligned, mutually exclusive pair loses the signed
+    edge count on the same closed path.
+  why_matters: This gives a way for stored relations to carry information about which way a process
+    ran.
