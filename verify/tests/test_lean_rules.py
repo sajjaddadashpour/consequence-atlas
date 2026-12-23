@@ -223,6 +223,29 @@ def test_lake_turns_warnings_into_errors():
     assert lakefile.count("leanOptions = { warningAsError = true }") == 2
 
 
+def test_bench_alpha_band_is_the_one_lean_proves(tmp_path):
+    """`Atlas.Measured.Alpha.benchBand` is proved to be the five-uncertainty band around the four
+    cited measurements, and to exclude Wyler's value. That says something about the bench only while
+    `c.alpha-value` uses the same two numbers, so Lean compares them here, exactly."""
+    from bench import core
+
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    check = next(c for c in core.load_ledger() if c["id"] == "c.alpha-value")
+    low, high = (repr(x) for x in check["check"]["between"])
+
+    def same(lo: str, hi: str) -> bool:
+        probe = tmp_path / "Band.lean"
+        probe.write_text(
+            "import AtlasRules\n"
+            f"example : Atlas.Measured.Alpha.benchBand = \u27e8{lo}, {hi}\u27e9 := by decide +kernel\n",
+            encoding="utf-8")
+        run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+        return run.returncode == 0
+
+    assert same(low, high), f"bench band [{low}, {high}] differs from Atlas.Measured.Alpha.benchBand"
+    assert not same("137.0355", high), "the comparison must reject the old, too-wide band"
+
+
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -310,26 +333,3 @@ def test_bound_theorems_cite_only_their_declared_inputs(tmp_path):
         extra = cites[theorem] - set(inputs)
         assert not extra, f"{link}: {theorem} cites {sorted(extra)}, not in the binding's inputs {inputs}"
     assert any(cites.values()), "no bound theorem uses Cites yet"
-
-
-def test_bench_alpha_band_is_the_one_lean_proves(tmp_path):
-    """`Atlas.Measured.Alpha.benchBand` is proved to be the five-uncertainty band around the four
-    cited measurements, and to exclude Wyler's value. That says something about the bench only while
-    `c.alpha-value` uses the same two numbers, so Lean compares them here, exactly."""
-    from bench import core
-
-    _need(shutil.which("lake") is not None, "lake not on PATH")
-    check = next(c for c in core.load_ledger() if c["id"] == "c.alpha-value")
-    low, high = (repr(x) for x in check["check"]["between"])
-
-    def same(lo: str, hi: str) -> bool:
-        probe = tmp_path / "Band.lean"
-        probe.write_text(
-            "import AtlasRules\n"
-            f"example : Atlas.Measured.Alpha.benchBand = \u27e8{lo}, {hi}\u27e9 := by decide +kernel\n",
-            encoding="utf-8")
-        run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
-        return run.returncode == 0
-
-    assert same(low, high), f"bench band [{low}, {high}] differs from Atlas.Measured.Alpha.benchBand"
-    assert not same("137.0355", high), "the comparison must reject the old, too-wide band"
