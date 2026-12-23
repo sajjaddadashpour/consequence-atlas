@@ -241,15 +241,38 @@ def test_audit_covers_every_declaration():
     assert int(m.group(2)) >= declared > 0
 
 
-def _bound_theorems() -> list[str]:
+def _bindings() -> list[tuple[str, str, list[str]]]:
+    """(link id, theorem, inputs) for every `lean:` entry on an atlas link."""
     from verify.validate import validate_root
 
-    names: list[str] = []
+    out: list[tuple[str, str, list[str]]] = []
     for d in validate_root(ROOT).documents:
         if d.kind == "link" and isinstance(d.document, dict):
-            names.extend(e["theorem"] for e in d.document.get("lean") or []
-                         if isinstance(e, dict) and isinstance(e.get("theorem"), str))
-    return sorted(set(names))
+            for e in d.document.get("lean") or []:
+                if isinstance(e, dict) and isinstance(e.get("theorem"), str):
+                    out.append((d.document["id"], e["theorem"], [i for i in e.get("inputs") or [] if isinstance(i, str)]))
+    return out
+
+
+def _bound_theorems() -> list[str]:
+    return sorted({t for _, t, _ in _bindings()})
+
+
+def _probe(tmp_path: Path, names: list[str]) -> str:
+    """Run Lean once on every named theorem: its axioms, and the sources its type cites."""
+    probe = tmp_path / "Bound.lean"
+    quoted = ", ".join(f"`{n}" for n in names)
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        + "".join(f"#print axioms {n}\n" for n in names)
+        + "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        + f"  for n in [{quoted}] do\n"
+        + "    let some ci := (← getEnv).find? n | throwError \"missing {n}\"\n"
+        + "    IO.println s!\"cites {n}: {String.intercalate \",\" (Atlas.citesOf ci.type).eraseDups}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    return run.stdout
 
 
 def test_bound_theorems_build_on_standard_axioms_only(tmp_path):
@@ -259,16 +282,31 @@ def test_bound_theorems_build_on_standard_axioms_only(tmp_path):
     _need(shutil.which("lake") is not None, "lake not on PATH")
     names = _bound_theorems()
     assert names, "no atlas link names a Lean theorem"
-    probe = tmp_path / "Bound.lean"
-    probe.write_text("import AtlasRules\n" + "".join(f"#print axioms {n}\n" for n in names), encoding="utf-8")
-    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
-    assert run.returncode == 0, run.stdout + run.stderr
+    out = _probe(tmp_path, names)
     seen = 0
-    for line in run.stdout.splitlines():
+    for line in out.splitlines():
         if m := re.match(r"'([^']+)' depends on axioms: \[(.*)\]", line):
             seen += 1
             used = {a.strip() for a in m.group(2).split(",") if a.strip()}
             assert used <= STANDARD_AXIOMS, f"{m.group(1)} uses {sorted(used - STANDARD_AXIOMS)}"
         elif re.match(r"'([^']+)' does not depend on any axioms", line):
             seen += 1
-    assert seen == len(names), run.stdout
+    assert seen == len(names), out
+
+
+def test_bound_theorems_cite_only_their_declared_inputs(tmp_path):
+    """A theorem that takes an imported fact as `Cites src P` names `src` in its own type. Every
+    source Lean finds there must be among the inputs the link declares for that theorem, so the
+    match of hypotheses to sources is checked by machine wherever the theorem uses `Cites`."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    bindings = _bindings()
+    out = _probe(tmp_path, sorted({t for _, t, _ in bindings}))
+    cites = {}
+    for line in out.splitlines():
+        if m := re.match(r"cites (\S+): (.*)$", line):
+            cites[m.group(1)] = {c for c in m.group(2).split(",") if c}
+    assert set(cites) == {t for _, t, _ in bindings}, out
+    for link, theorem, inputs in bindings:
+        extra = cites[theorem] - set(inputs)
+        assert not extra, f"{link}: {theorem} cites {sorted(extra)}, not in the binding's inputs {inputs}"
+    assert any(cites.values()), "no bound theorem uses Cites yet"
