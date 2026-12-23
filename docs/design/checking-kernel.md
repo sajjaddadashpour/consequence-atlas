@@ -104,6 +104,9 @@ starts only after the one before it merges.
    d9's error band and d5's Z_Dirac on intervals, so the band is computed and proved, not quoted.
    This also gives the bench's alpha check (#138, #140) a proved counterpart: "Wyler's value is
    outside the measured interval" becomes a Lean theorem.
+   *Built* in `lean/AtlasRules/Interval.lean` and `Measured/`, with one change: `Cites` covers the
+   value and uncertainty the source reports, and "x lies within k uncertainties" is a separate,
+   visible hypothesis, because the source does not promise it.
 3. **Each theorem names its layer.** The checker reports, per bound link, whether it rests only on
    the core, on cited sources, or on measured intervals; the kernel's mark for a chain is the
    weakest layer anywhere beneath it (the weakest-link rule of `WeakestLink.lean`, applied to
