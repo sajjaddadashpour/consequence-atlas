@@ -1,0 +1,52 @@
+id: a.idea.prr-race-claude-comparator-rate-invariance
+kind: hypothesis
+title: Comparing two clocks does not depend on how fast they run
+statement: 'Read as a model of ''Time or awareness is the observer'': a comparator that reads one clock against another gives
+  the same relative precision when both run 10 times faster. The comparison, not the rate, carries the timing information.'
+field: physics
+area: time-and-records
+origin:
+  type: sajjad
+  by: 'Sajjad Dadashpour, final-round line: ''pattern is memory, matter is clock, and maybe Time or awareness is the observer'''
+  ref: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: Survived in the model.
+parts:
+- claim: Comparison ratio unchanged when both rates scale by 10
+  verdict: SURVIVED (0.5878 vs 0.5883)
+- claim: Relative variance matches the closed formula
+  verdict: SURVIVED (0.941 and 0.913 vs formula 0.923)
+key_numbers:
+- 'comparator ratio at rate scale 1 and 10: 0.5878 / 0.5883'
+- relative variance 0.941 / 0.913 vs formula 0.923
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A comparator whose relative precision changes when both clocks are sped up by the same factor.
+explains:
+- target: s12.minds
+  how: Models an observer as a comparator of two records, whose precision does not depend on clock speed.
+  basis: guess
+sources: []
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: An observer that compares two clocks learns the same thing whether the clocks run fast or slow.
+  says: Sajjad's line asks whether time or awareness is the observer. In a simple model, an observer that compares one clock
+    with another gets the same steadiness of comparison when both clocks run ten times faster. What matters is the comparison,
+    not the speed.
+  evidence: A simulation of two random clocks and a comparator, run by the Claude team. No measurement.
+  result: The comparison ratio was 0.5878 at normal speed and 0.5883 at ten times the speed; its spread matched the formula
+    to within a few percent.
+  would_change_mind: A comparator whose steadiness changes when both clocks are sped up together.
+  why_matters: It suggests the 'observer' in the line is best modelled as a comparison between records, not a separate flow
+    of time.
+  written_by: Claude team

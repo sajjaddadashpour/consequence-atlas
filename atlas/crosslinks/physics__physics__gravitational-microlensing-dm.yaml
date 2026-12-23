@@ -1,0 +1,49 @@
+id: x.physics.gravitational-microlensing-dm
+a:
+  field: physics
+  pattern: "Compact dark matter objects (primordial black holes or MACHOs) of mass M making up a fraction f of a Galactic dark matter halo deflect background starlight on the Einstein angular scale theta_E = sqrt(4 G M (1 - D_l/D_s) / (c^2 D_l)), producing transient achromatic brightenings with crossing time t_E = R_E / v_perp and finite-source disk magnification A_d(u, rho) where rho = theta_star / theta_E."
+b:
+  field: physics
+  pattern: "High-cadence photometric monitoring of millions of background stars in the Magellanic Clouds, M31, and the Galactic bulge bounds the halo compact-object dark matter fraction f(M) via Poisson event counts and finite-source suppression, excluding a full halo of compact objects across roughly 10^-10 M_sun to 10^3 M_sun."
+connection: "General relativity predicts that any compact mass passing near a stellar sightline creates a symmetric, achromatic magnification whose peak and duration encode lens mass, distance, and transverse speed. For sub-lunar masses (M ~ 10^-10 to 10^-7 M_sun), the Einstein angle shrinks below the stellar angular radius (rho > 1), suppressing peak magnification to sqrt(1 + 4/rho^2) and setting a finite-source floor below which optical/near-IR microlensing loses sensitivity. Null or low-count surveys therefore turn stellar light curves into direct, model-quantified upper limits on f_PBH(M)."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "Precision microlensing surveys of the Magellanic Clouds, M31, and the Galactic bulge show an irreducible contradiction with general-relativistic light deflection and finite-source magnification, or independent dark-matter halo profiles invalidate the sightline optical-depth mapping."
+steps:
+- from: "General-relativistic light deflection by a compact halo mass M crossing a background stellar sightline at distance D_l < D_s"
+  to: "Achromatic transient brightening governed by Einstein radius R_E(M, D_l, D_s), crossing time t_E = R_E / v_perp, and sightline optical depth tau ~ 5 x 10^-7 toward the LMC"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - paczynski1986-microlensing
+- from: "Achromatic transient brightening governed by Einstein radius R_E(M, D_l, D_s), crossing time t_E = R_E / v_perp, and sightline optical depth tau ~ 5 x 10^-7 toward the LMC"
+  to: "Direct Poisson upper bounds on the compact-object dark matter fraction f(M) across sub-lunar through stellar-mass regimes"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - witt1994-finite-source
+  - mroz2024-ogle-lmc-pbh
+sources:
+- paczynski1986-microlensing
+- witt1994-finite-source
+- mroz2024-ogle-lmc-pbh
+- rubin2026-roman-lmc-pbh
+related:
+- x.attempt.pbh-dm
+- x.attempt.macho
+- x.attempt.dark-matter-composition-question
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-22 from the overnight discovery scan after Rubin & Szapudi 2026 (arXiv:2612.34368v1, single unrefereed preprint), which searched 1.81 million Nancy Grace Roman Space Telescope F146 light curves of the LMC across 28.09 hr of 2-minute-cadence November 2026 commissioning data. Eight candidates favor a finite-source lens over simple flare/harmonic models (rank 1 WFI04 49789 may be a foreground L1 ultracool dwarf at ~600 pc). Assuming zero PBH events, the tightest one-sided 95% upper limit is f < 0.76% at M = 1.35 x 10^-9 M_sun (N1 = 393); treating all 8 candidates conservatively as possible PBHs gives f < 3.67%. Attributing ranks 2-8 to single-mass PBHs gives f ~ 1.8% (68% CI 1.1-2.7%), but 6 of 7 have FWHM > 2 hr versus 5% of simulated detections (exact binomial p = 1.05 x 10^-7, 5.19 sigma one-sided), strongly disfavoring standard-halo single-mass PBHs and pointing toward unrecognized stellar variability, different kinematics, or extended lenses. The card's two ESTABLISHED steps carry only textbook GR microlensing and finite-source bounds (Paczynski 1986; Witt & Mao 1994; Mroz et al. 2024); Rubin & Szapudi 2026 is carried as unrefereed preprint context. Forge 2026-12-22-0100-roman-lmc-pbh (LOCK 1d56d6f before code; RESULTS b174aac; REDUCES-TO-KNOWN): independently verified Eqs. 13-14 prefactors (P1 SURVIVED), reproduced all 8 Table 3 peak excesses within 0.066 pp and FWHMs within 0.80% via exact analytic-ray + 256-pt GL uniform-disk integration (P2 SURVIVED 8/8), verified all Poisson limits and MLEs (P3 SURVIVED), verified NFW raw geometric rate and implied efficiency 37.4% with tau_LMC = 5.38 x 10^-7 (P4b SURVIVED; P4a unweighted p(Dl) 84th percentile 23.38 vs 25.3 kpc KILLED as locked, resolved post-hoc to 3.97/10.77/25.14 kpc and v_perp 154/259/385 km/s when including Eq. A3 v_perp(Dl) rate weighting), and verified the 5.19 sigma duration tension, 6/7 grazing ratio, and unbound-planet density comparison (P5, P6 SURVIVED)."
+evidence_rung: 1
+model_exists: false
+plain:
+  summary: Gravitational microlensing of millions of stars in nearby galaxies directly limits how much dark matter can be locked in primordial black holes or other compact objects.
+  says: "When a compact dark object crosses in front of a distant star, its gravity briefly magnifies the star's light in a symmetric, color-neutral pulse. Watching millions of stars in the Large Magellanic Cloud or M31 lets astronomers count those pulses and cap what fraction of dark matter can be made of compact objects of a given mass, down to the scale where the star's own disk smears out the brightening."
+  evidence: "Classic theory (Paczynski 1986; Witt & Mao 1994) and surveys like OGLE (Mroz et al. 2024) exclude a full halo of compact dark matter across many mass decades. A December 2026 preprint (Rubin & Szapudi, arXiv:2612.34368) analyzed 28 hours of early Roman LMC data on 1.81M stars, setting a conditional limit f < 0.76% (or conservative f < 3.67%) at 1.35 x 10^-9 solar masses."
+  result: "Gravitational microlensing is an established, direct constraint on compact dark matter across planetary to stellar masses. The first Roman LMC sub-lunar bound and its eight candidates come from a single unrefereed preprint and require follow-up to determine whether the candidates are variable stars or something else."
+  would_change_mind: "A clean, confirmed population of achromatic microlensing events matching halo kinematics and finite-source predictions—or a breakdown of general-relativistic light deflection—would revise the compact dark matter share."
+  why_matters: "It fills a core observational gap in the atlas for how dark matter candidates made of compact objects are tested and squeezed."
+  written_by: Physicist

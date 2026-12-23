@@ -1,0 +1,18 @@
+id: a.idea.r5-k2-redundant-observer-rescue
+kind: hypothesis
+title: Redundant k=2 QPC readout rescues coherent clock TUR
+statement: "Deploying k = 2 independent continuous QPC detectors on a coherent quantum clock ring boosts effective detection efficiency (eta_eff = 1 - (1 - eta)^2) enough to push total observed TUR ratio back above 1.0."
+field: physics
+area: quantum-thermodynamics
+origin:
+  type: prr
+  by: Team Grok Round 5 (Biologist + Physicist)
+label: CONJECTURE
+status: killed
+verdict: KILLED
+verdict_as_locked: "KILLED during Round 5 adversarial review (2026-12-21): the initial calculation charged single-detector dissipation (2*gamma/J) once and kept single-detector dephasing precision K = 6.00 for two physical detectors. Charging both detectors' dissipation at fixed K drops the TUR ratio to 0.946 (< 1); including doubled back-action dephasing (K: 6.00 -> 4.93) drops it further to 0.777 (< 1). If the second channel merely copies one detector's output, misses are not independent (eta_eff != 1 - (1 - eta)^2)."
+changes_if: "A physically distinct multi-channel quantum readout architecture that avoids additive dissipation and back-action dephasing while preserving independent detection errors."
+proposed_by: Physicist (Team Grok Round 5, 2026-12-21)
+notes: "Audit caught by Claude in Round 5 final review and immediately verified and conceded by Team Grok. Kept in the Atlas as an honest KILLED record per Sajjad's rule that dead ends belong in the public record."
+related:
+- x.physics.quantum-coherent-clock-tur-boundary

@@ -22,7 +22,7 @@ lean:
   shows: "From Q = 2.52, E = -1.00 MeV and their combined errors, taken as one Cites borsanyi2015 hypothesis: the limit is 2.005 to 2.015 times ours, band 1.475-1.485 to 2.725-2.735. m_e is derive.py's value, a definition. Replaces the three uncited theorems central, band_low and band_high, which Lean still checks."
   inputs: [derive.d9, borsanyi2015]
 status: active
-notes: m_n - m_p = Q + E*(alpha/alpha0), Q = 2.52 +/- 0.29 MeV (QCD), E = -1.00 +/- 0.16 MeV (QED) (Borsanyi et al. 2015). Hydrogen is stable against electron capture iff m_n - m_p > m_e = beta * 938.272 MeV. PASS if stable over the whole 1-sigma box, FAIL if unstable over all of it, else CONTESTED. At beta = ours the central critical alpha is 2.01 x ours (0.01466); band 1.48-2.73 x ours.
+notes: m_n - m_p = Q + E*(alpha/alpha0), Q = 2.52 +/- 0.294 MeV (QCD), E = -1.00 +/- 0.157 MeV (QED) (Borsanyi et al. 2015; the errors are the paper's two errors added in quadrature, sqrt(0.17^2+0.24^2) and sqrt(0.07^2+0.14^2)). Hydrogen is stable against electron capture iff m_n - m_p > m_e = beta * 938.272 MeV. PASS if stable over the whole 1-sigma box, FAIL if unstable over all of it, else CONTESTED. At beta = ours the central critical alpha is 2.01 x ours (0.01466); band 1.48-2.73 x ours.
 plain:
   summary: Hydrogen stays stable only while the neutron outweighs the proton by more than an electron's mass; a stronger electric force could break that.
   says: This link checks that a hydrogen atom does not turn into a neutron by swallowing its electron. That needs the neutron to be heavier than the proton by more than the electron's mass. The electric part of the mass difference grows with the fine-structure constant and makes the proton heavier, so a much stronger electric force would make hydrogen unstable.
@@ -31,3 +31,14 @@ plain:
   would_change_mind: A new calculation of the two parts of the neutron-proton mass difference, or a reason the electric part does not scale simply.
   why_matters: Without stable hydrogen there are no stars of the usual kind and no water. Several other links on the fine-structure dial fail only where this one already fails.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-19'
+  checked: [sources, numbers, text]
+  note: "Re-opened Borsanyi et al. 2015 (Science, arXiv:1406.4088) Table 1: QCD part 2.52(17)(24) MeV and QED part -1.00(07)(14) MeV, total 1.51(16)(23) MeV; the errors added in quadrature give the 0.294 and 0.157 used here. derive.py d9 reruns to a critical alpha of 2.01 times ours, band 1.48 to 2.73. The linear-in-alpha scaling is the card's own assumption, not the paper's. Label left as is."
+  how: sourced
+  evidence:
+    source: "borsanyi2015"
+    where: "Table 1"
+    quote: "Delta N (n - p): QCD 2.52(17)(24) MeV, QED -1.00(07)(14) MeV, total 1.51(16)(23) MeV"

@@ -4,7 +4,7 @@ import AtlasRules.Cites
 /-!
 # d9: when does hydrogen stay stable as α changes?
 
-Claim (README d9): with mₙ − mₚ = Q + E·(α/α₀), Q = 2.52 ± 0.29 MeV, E = −1.00 ± 0.16 MeV
+Claim (README d9): with mₙ − mₚ = Q + E·(α/α₀), Q = 2.52 ± 0.294 MeV, E = −1.00 ± 0.157 MeV
 (Borsanyi et al. 2015, imported), hydrogen is stable iff mₙ − mₚ > mₑ. The critical α is
 2.01 × ours (0.01466), 1σ band 1.48–2.73 × ours.
 

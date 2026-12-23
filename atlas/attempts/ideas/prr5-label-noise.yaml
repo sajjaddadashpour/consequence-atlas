@@ -1,0 +1,44 @@
+id: a.idea.prr5-label-noise
+kind: hypothesis
+title: An error table predicts how much direction survives
+statement: Independent reading mistakes can weaken or reverse the average signed count in a three-state
+  record.
+field: mathematics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: A violation with independent draws from one fixed error table on a closed record would
+  defeat the identity.
+related:
+- a.idea.prr5-joined-arrow
+explains:
+- target: s10.records
+  how: This tests whether an error model can explain what the reader has retained.
+  basis: in-record
+notes: For row-stochastic C and independent label draws given a closed trace, E[Wout] = det(C) Win.
+  In run 5548 an RF output of 1482 on the second half contrasts with a prediction of 968.033 from
+  the first-half map. DC is an input to this diagnostic, not ground truth. Replacing ten percent
+  of labels by fair random labels preserves 81 percent in expectation. A simple translation between
+  real channels failed. A matrix identity was tested by exact enumeration and compared with two readouts
+  of the same device.
+sources:
+- wadhia2025
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: An error table predicts how much direction survives
+  says: Independent reading mistakes can weaken or reverse the average signed count in a three-state
+    record.
+  evidence: A matrix identity was tested by exact enumeration and compared with two readouts of the
+    same device.
+  result: Replacing ten percent of labels by fair random labels preserves 81 percent in expectation.
+    A simple translation between real channels failed.
+  would_change_mind: A violation with independent draws from one fixed error table on a closed record
+    would defeat the identity.
+  why_matters: This tests whether an error model can explain what the reader has retained.

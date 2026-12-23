@@ -29,7 +29,7 @@ Stellar mass window. With β fixed at ours, the window closes at α > 0.233 (Bar
 Landauer: k_B T ln 2 at 300 K = 0.0179 eV per erased bit.
 
 ## d9
-Hydrogen stability: m_n − m_p = Q + E·(α/α₀), Q = 2.52 ± 0.29 MeV, E = −1.00 ± 0.16 MeV (Borsanyi et al. 2015). Stable iff m_n − m_p > m_e.
+Hydrogen stability: m_n − m_p = Q + E·(α/α₀), Q = 2.52 ± 0.294 MeV, E = −1.00 ± 0.157 MeV (Borsanyi et al. 2015). Stable iff m_n − m_p > m_e.
 Critical α at β = ours: central 2.01 × ours (0.01466), 1σ band 1.48–2.73 × ours. Assumptions are listed on the link.
 
 ## d10
