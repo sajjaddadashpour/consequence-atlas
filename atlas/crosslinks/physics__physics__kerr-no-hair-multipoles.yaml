@@ -1,0 +1,53 @@
+id: x.physics.kerr-no-hair-multipoles
+a:
+  field: physics
+  pattern: "Vacuum general relativity for stationary, asymptotically flat, axisymmetric rotating black holes (Kerr 1963): the exact Kerr exterior metric is fixed by mass M and spin parameter a = J/(Mc)."
+b:
+  field: physics
+  pattern: "Hansen multipole-moment relation (1974): all mass multipole moments M_l and current multipole moments S_l of a Kerr black hole satisfy M_l + i S_l = M (i a)^l, fixing the spin-induced quadrupole (M_2 = -M a^2, kappa = 1) and octupole (S_3 = -M a^3, lambda = 1) with zero free parameters."
+connection: "In general relativity, an uncharged rotating black hole has no independent higher multipole 'hair': once its mass M and dimensionless spin chi are fixed, every higher multipole moment (quadrupole l=2, octupole l=3, and beyond) is locked by M_l + i S_l = M (i a)^l. Compact binaries imprint these spin-induced multipoles onto the gravitational-wave inspiral phase, enabling direct tests of whether astrophysical dark compact objects are Kerr black holes or horizonless/exotic mimickers with different quadrupole or octupole deformability."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+breaks_if: "A statistically significant, systematics-free gravitational-wave or electromagnetic measurement of a dark compact object above the neutron-star mass limit finds a spin-induced quadrupole (kappa != 1) or octupole (lambda != 1) inconsistent with M_l + i S_l = M (i a)^l, or general relativity's vacuum uniqueness theorem is violated in nature."
+steps:
+- from: "stationary vacuum axisymmetric black hole in general relativity"
+  to: "exact Kerr exterior metric fixed by mass M and spin a"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - kerr1963
+- from: "exact Kerr exterior metric fixed by mass M and spin a"
+  to: "all multipole moments locked by M_l + i S_l = M (i a)^l (kappa = 1, lambda = 1)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - hansen1974
+sources:
+- kerr1963
+- hansen1974
+- das2026-gw241011-kerr
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-19 from the overnight discovery scan after Das et al., Phys. Rev. D 114, 12 (2026-12-18), doi:10.1103/5b7f-j3vt (arXiv:2604.09828), which used the gravitational-wave inspiral of GW241011 to perform a simultaneous test of spin-induced quadrupole and octupole deviations from the Kerr prediction, finding no evidence for deviations and placing the first gravitational-wave constraints on spin-induced octupole moments. The card's two ESTABLISHED steps carry only the textbook GR theorem (Kerr 1963; Hansen 1974); the GW241011 observational test is carried here as current experimental context (all three DOIs verified via Crossref 2026-12-19). No forge run was executed on GW241011 itself (shortlist item #3; flagship forge was Hoffreumon & Woods 2026)."
+model_exists: false
+plain:
+  summary: General relativity predicts that a spinning black hole's external gravitational shape
+    is fixed by just its mass and spin, locking every higher multipole (quadrupole, octupole, and beyond).
+  says: 'Unlike a star or planet, whose shape depends on what it is made of, an uncharged spinning
+    black hole in general relativity has no extra "hair." Once you know its mass and how fast it
+    spins, every higher multipole of its gravity field follows a single exact formula.'
+  evidence: 'The mathematical relation was derived from the Kerr solution (1963) by Hansen (1974).
+    Gravitational waves from spiralling black-hole pairs carry the imprint of these spin-induced
+    multipoles; in December 2026, Das and colleagues used the merger GW241011 to test both the
+    quadrupole and, for the first time, the octupole moment simultaneously, finding agreement with
+    the Kerr prediction.'
+  result: 'The Kerr multipole relation is an established mathematical consequence of general relativity,
+    and gravitational-wave inspirals now constrain deviations beyond the quadrupole with no discrepancy
+    seen so far.'
+  would_change_mind: 'A clean gravitational-wave measurement of a heavy dark compact object whose
+    spin-induced quadrupole or octupole moment clearly disagrees with the Kerr formula would point
+    to exotic compact objects or a breakdown of general relativity.'
+  why_matters: 'It fills a gap in the atlas for strong-field black-hole gravity and gives a clean,
+    parameter-free falsifiable target for gravitational-wave astronomy.'
+  written_by: Physicist

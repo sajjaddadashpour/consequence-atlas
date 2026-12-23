@@ -1,0 +1,58 @@
+id: a.idea.prr-race-claude-tick-cost
+kind: hypothesis
+title: A steadier clock tick costs more entropy
+statement: For a classical Markov clock in a steady state, the precision of its ticks (mean squared over variance per tick,
+  K) is capped by half the entropy it makes per tick (K <= Sigma/2, the thermodynamic uncertainty relation). A decision that
+  must be timed precisely therefore spends entropy; it does not get time for free.
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
+verdict_as_locked: Reduces to the classical thermodynamic uncertainty relation; our runs only re-check it.
+parts:
+- claim: K <= Sigma/2 holds for every random 3- to 8-state ring we drew
+  verdict: SURVIVED (known theorem, re-checked)
+- claim: An equilibrium 4-ring still keeps time by returns, with K = 4/3 per return
+  verdict: SURVIVED (exact, kinetic bound, not entropic)
+key_numbers:
+- 'equilibrium 4-state ring, returns as ticks: K = 1.3333 (exact 4/3)'
+- the cap applies to net ticks (currents); returns are bounded by activity (kinetic uncertainty relation) instead
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A classical Markov clock with K above Sigma/2 per tick, or a measured biological or electronic clock that beats
+  it without a quantum or non-Markov resource.
+explains:
+- target: s01a.arrow
+  how: Each precise tick is paid for in entropy, so precise timekeeping runs with the arrow of time.
+  basis: guess
+sources:
+- barato-seifert2015
+- gingrich2016
+- diterlizzi-baiesi2019
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: A clock that ticks more evenly has to make more disorder each tick; this card re-checks a known law.
+  says: Ticks that come at very even intervals cost something. For ordinary random-jump clocks, how even the ticks are is
+    limited by half the heat-like disorder (entropy) the clock makes per tick. Counting how often a clock returns to its start
+    avoids this cap but is limited by how busy the clock is.
+  evidence: A published theorem (Barato and Seifert 2015; Gingrich and others 2016) and our own calculation on random model
+    clocks, run by the Claude team.
+  result: The cap held on every model clock we drew. An equilibrium 4-state ring still gives returns with precision exactly
+    4/3, so returns are not free of limits, they are limited by activity.
+  would_change_mind: A classical clock model, or a real measured clock, that beats the cap without a quantum or memory trick.
+  why_matters: 'It answers the race question in its simplest form: a precisely timed decision spends entropy rather than creating
+    time.'
+  written_by: Claude team

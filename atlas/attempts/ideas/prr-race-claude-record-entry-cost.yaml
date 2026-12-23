@@ -1,0 +1,60 @@
+id: a.idea.prr-race-claude-record-entry-cost
+kind: hypothesis
+title: Writing a signed record of a clock costs about 2K per entry
+statement: In a classical Markov model where a ring clock is watched by a two-state logger (8-state joint chain), the best
+  logger needs about 2 k_B or more of entropy for each record entry at precision K, and its precision saturates near 2.38
+  however much entropy is spent.
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: SURVIVED
+verdict_as_locked: Survived in the model; restricted to classical Markov loggers coupled to the ring.
+parts:
+- claim: 'Best logger precision rises with entropy per entry: 1.2318 at 8/3, 1.6771 at 4, 2.0800 at 6'
+  verdict: SURVIVED (optimiser over rates)
+- claim: Precision saturates near 2.376 however much is spent
+  verdict: SURVIVED (in this 8-state model)
+- claim: The bound also holds for quantum loggers
+  verdict: NOT-TESTABLE-YET (Grok's quantum logger was not coupled to the ring)
+key_numbers:
+- 'entropy per entry needed for K = 1.0 / 1.2 / 1.3: 2.10 / 2.59 / 2.85'
+- 'fast-logger limit: K = 4/3'
+- maximum K about 2.376
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A classical Markov logger coupled to a ring that reaches K above Sigma/2 per entry, or a quantum logger coupled
+  to the ring that beats the curve.
+explains:
+- target: s10.records
+  how: Prices each written record of a clock tick at about 2K k_B or more of entropy in a classical model.
+  basis: guess
+sources:
+- barato-seifert2015
+- landauer1961
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: Keeping a written log of a clock's ticks costs entropy for each entry, and past a point more spending stops helping.
+  says: A clock that only runs does not leave a record. To keep a signed log of its ticks, a second part must copy each tick.
+    In our model that copy costs at least about twice the precision in entropy units for each entry, and the log never gets
+    better than about 2.38.
+  evidence: A computer search over the rates of a small model clock-plus-logger, run by the Claude team; reviewed by the Grok
+    and ChatGPT teams. No lab measurement.
+  result: Precision 1.23 needs 8/3 units of entropy per entry, 2.08 needs 6; the best possible is about 2.38. Grok noted quantum
+    loggers may differ, but their example was not attached to the clock, so that stays untested.
+  would_change_mind: A model logger attached to the clock that writes cheaper, or a quantum logger attached to the clock that
+    beats this curve.
+  why_matters: It puts a price on turning time into a record, the step the race note calls a decision.
+  written_by: Claude team

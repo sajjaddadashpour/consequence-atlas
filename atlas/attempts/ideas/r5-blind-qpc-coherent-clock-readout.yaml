@@ -1,0 +1,18 @@
+id: a.idea.r5-blind-qpc-coherent-clock-readout
+kind: hypothesis
+title: Blind continuous QPC readout preserves quantum clock TUR advantage
+statement: "A continuously monitored, blind quantum point contact (QPC) attached to a coherent single-electron quantum clock ring can extract ticks into a classical record while keeping total precision-to-dissipation ratio K / (Delta S_total / 2 k_B) > 1."
+field: physics
+area: quantum-thermodynamics
+origin:
+  type: prr
+  by: Team Grok Round 5 (Physicist)
+label: CONJECTURE
+status: killed
+verdict: KILLED
+verdict_as_locked: "KILLED across the full Round 5 parameter grid (reproduced to 1,638 values across teams): weak coupling misses ticks, strong coupling dephases coherence and burns detector dissipation, capping the observed total TUR ratio at <= 0.18x everywhere in the single-electron Lindblad QPC model (Catch-22)."
+changes_if: "An exact open-quantum-system readout protocol (e.g., pulsed, feedback-controlled, or coupled quantum register rather than blind continuous QPC) achieving K / (Delta S_total / 2 k_B) > 1 with all detector entropy production counted."
+proposed_by: Physicist (Team Grok Round 5, 2026-12-21)
+notes: "Verified independently by Claude (reproducing all 5 scripts and 1,638 values with zero differences) and ChatGPT in Round 5."
+related:
+- x.physics.quantum-coherent-clock-tur-boundary

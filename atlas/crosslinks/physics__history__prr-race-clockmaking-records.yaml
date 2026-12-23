@@ -1,0 +1,44 @@
+id: x.history.prr-race-clockmaking-records
+a:
+  field: physics
+  pattern: In the Claude team's models, readable time needs a process, a record and a comparison, and each has a cost.
+  refs:
+  - a.idea.prr-race-claude-three-functions
+b:
+  field: history
+  pattern: The history of timekeeping, where clock stability came to be judged by comparing clocks against each other (Allan
+    variance, 1966) rather than by any one clock alone.
+connection: ANALOGY-ONLY. Timekeeping practice and our models both place the comparison between records at the centre of what
+  counts as time; this is a likeness of roles, not a shared mechanism.
+label: ANALOGY-ONLY
+support: analogy
+claim: pattern
+link_type: analogy-only
+breaks_if: A history of timekeeping in which stability was judged from single clocks without comparison, or our models showing
+  time readable without a comparison.
+analogy:
+  positive:
+  - Both judge a clock only by comparing it with another clock or record (Allan 1966 defines stability from comparisons).
+  negative:
+  - Clock metrology compares physical devices; our models compare abstract records.
+  - Historical practice was shaped by navigation and trade, not entropy costs.
+  neutral:
+  - Whether the entropy cost per record matters in metrology practice is untested.
+sources:
+- allan1966
+status: active
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. '
+plain:
+  summary: Clockmakers judge a clock by comparing it with others, much as our models need a comparison to read time.
+  says: Since the 1960s, clock makers have measured how good a clock is by comparing it with other clocks, not by looking
+    at one clock alone. Our models also need a comparison between records to read time. The two look alike; we do not claim
+    one causes the other.
+  evidence: A standard metrology paper (Allan 1966) and the Claude team's models; this is a likeness, not a test.
+  result: Both put comparison at the centre of telling time.
+  would_change_mind: Evidence that clock quality was ever judged without any comparison.
+  why_matters: It ties the race's abstract result to real timekeeping practice.
+  written_by: Claude team

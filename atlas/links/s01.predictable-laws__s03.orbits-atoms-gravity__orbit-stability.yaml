@@ -31,3 +31,13 @@ plain:
   would_change_mind: An error in the calculation or a missing force that stabilises orbits in other dimensions.
   why_matters: Stable orbits are what give planets steady climates later in the chain.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-19'
+  checked: [sources, numbers, text]
+  note: "Re-ran derive.py d1: a stable minimum at r = 1 for n = 1, 2 and 3, no extremum for n = 4, only a maximum near r = 3 for n = 5, as the card says (n = 1 fails for the card's own reason, no sideways direction). The Lean theorems were not run here. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "atlas/derivations/derive.py"
+    result: "D1: n=3 min at r=1 (stable); n=4 no extremum; n=5 max at r=3.0; n=1, 2 min at r=1. Matches the notes."

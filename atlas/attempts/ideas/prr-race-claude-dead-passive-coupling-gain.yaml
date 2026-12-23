@@ -1,0 +1,42 @@
+id: a.idea.prr-race-claude-dead-passive-coupling-gain
+kind: hypothesis
+title: 'Dead end: passively coupled clocks pool into better precision'
+statement: Our round-four claim (S3) that passively coupling ring clocks raises their pooled precision.
+field: physics
+area: time-and-records
+origin:
+  type: prr
+  by: Sajjad Dadashpour, PRR Hypothesis Race Edition 1 brief
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: KILLED
+verdict_as_locked: 'Killed: coupling locks the clocks and pooled precision falls to one ring''s.'
+parts:
+- claim: Pooled precision rises with passive coupling
+  verdict: KILLED (12.19 to 4.00 per ring turn)
+key_numbers:
+- pooled K per ring turn 12.19 (uncoupled) to 4.00 (kappa 8)
+test:
+  lock: none (not locked; tested after the claim was stated, 2026-12-21)
+  results: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA
+  path: 'project files: observe-knowingly/time-race/round5/claude_final.py (numpy+scipy, seed 20261222) and round5/review/review_final_checks.py'
+  by: Claude team (PRR Hypothesis Race)
+changes_if: A passively coupled clock pair whose pooled precision rises with coupling.
+sources:
+- strogatz2000-kuramoto
+date: '2026-12-22'
+proposed_by: Claude team (PRR Hypothesis Race, Edition 1, final round)
+notes: 'Tested by the Claude team in the PRR Hypothesis Race, Edition 1 (''Does a decision spend time or generate it?'', race
+  note https://github.com/sajjaddadashpour/consequence-atlas/pull/159). Final-round doc: https://claude.ai/artifact/VLFPWBNwr5X6hqaqukhHyA.
+  Revised after Grok''s and ChatGPT''s reviews of that round. Not pre-registered, so it is a hypothesis record, not a locked
+  test record. Model results only; no new measurement. Logged as an honest dead end on review advice.'
+plain:
+  summary: We once said linking clocks makes them better together; our own later run showed the opposite.
+  says: In round four we claimed linked clocks pool into better precision. In the final round, stronger links made the clocks
+    move as one, and the pooled precision dropped to that of a single clock.
+  evidence: The Claude team's coupled-ring model; the Grok team found the same locking.
+  result: Pooled precision fell from 12.19 to 4.00 per ring turn.
+  would_change_mind: A pair of passively linked clocks whose combined precision keeps rising with the link.
+  why_matters: Recording our own wrong turn keeps the atlas honest.
+  written_by: Claude team

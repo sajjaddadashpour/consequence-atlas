@@ -6,12 +6,23 @@ condition: dimensions == 3
 sources:
 - tegmark1997
 status: active
-notes: 'FAIL n < 3: no gravitational force (Tegmark 1997). FAIL n > 3: no stable planetary orbits and no traditional atoms (Ehrenfest 1917, via Tegmark 1997).'
+notes: 'FAIL n < 3: no gravitational force in general relativity (Tegmark 1997). FAIL n > 3: no stable planetary orbits and no traditional atoms (Ehrenfest 1917, via Tegmark 1997).'
 plain:
   summary: Gravity that holds planets in stable orbits, and ordinary atoms, need exactly 3 space dimensions.
-  says: This link joins 'laws that predict' to 'gravity and stable orbits'. With fewer than 3 space dimensions there is no gravitational pull between bodies. With more than 3, planets cannot keep stable orbits and atoms do not hold together in the usual way.
+  says: This link joins 'laws that predict' to 'gravity and stable orbits'. With fewer than 3 space dimensions general relativity gives no gravitational pull between bodies. With more than 3, planets cannot keep stable orbits and atoms do not hold together in the usual way.
   evidence: Taken from Tegmark 1997, which reviews this, including Ehrenfest's 1917 argument about orbits. Nothing is calculated here.
   result: Passes only for 3 space dimensions; fails for every other value in the dial range.
   would_change_mind: A stable kind of orbit or atom found in 4 or more space dimensions, or real gravity in 2.
   why_matters: 'It is the strongest of the dimension links: it alone decides most dimension settings, and several other links fail only where this one already fails.'
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: gardening
+  date: '2026-12-19'
+  checked: [sources, text, label]
+  note: "Re-opened Tegmark 1997 Sec. II: Ehrenfest 1917 on no stable classical atoms or planetary orbits for n > 3, no stable two-body orbits for n > 3, and no gravitational force in general relativity for n < 3. Added 'in general relativity' to match the paper. Label left as is."
+  how: sourced
+  evidence:
+    source: "tegmark1997"
+    where: "Sec. II, Why is space three-dimensional?"
+    quote: "As was pointed out by Ehrenfest back in 1917, neither classical atoms nor planetary orbits can be stable in a space with n > 3, and traditional quantum atoms cannot be stable either."

@@ -1,0 +1,42 @@
+{
+  "id": "c.prr5-gain-law",
+  "schema_version": "0.1.0",
+  "author": "ChatGPT for PRR peer review",
+  "engine": {
+    "name": "prr5-bench",
+    "version": "proposed-v1"
+  },
+  "rules": {
+    "settings": "Impose gains of 0.98 or 1.02 with equal probability at lengths 16, 100 and 400 on a three-stage source. Fit endpoints."
+  },
+  "start": {
+    "kind": "randomized blocks",
+    "params": {
+      "seeds": "Assign after review. Use distinct random streams for all blocks."
+    }
+  },
+  "hypothesis": {
+    "measure": "absolute residual in normalized counter product at 100 turns",
+    "direction": "less",
+    "sizes": [
+      20000,
+      80000
+    ],
+    "n_seeds": 12
+  },
+  "control": {
+    "changed_factor": "gain",
+    "settings": "Same logic, turns and click rate in expectation. Apply a wider 0.96 or 1.04 gain at the middle length only. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule.",
+    "null_settings": "Shuffle the second counter totals between windows of the same length."
+  },
+  "label": "CONJECTURE",
+  "notes": "A common gain redrawn from the same law at each window yields a straight line in inverse window length. The test residual should approach zero. The control shifts by 0.0012 times (1 + 1/300). Supply block errors and reject after two independent deviations exceeding three combined standard errors. No run. No lock. Review protocol only.",
+  "plain": {
+    "summary": "A common gain redrawn from the same law at each window yields a straight line in inverse window length.",
+    "says": "Impose gains of 0.98 or 1.02 with equal probability at lengths 16, 100 and 400 on a three-stage source. Fit endpoints.",
+    "evidence": "Proposed controlled bench comparison with a shuffled check. No physical trials have been run. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule. Add a third arm with deterministic durations equal to the respective means at all lengths, retaining the original gain distribution. Test for zero slope in inverse length using the same rejection rule.",
+    "result": "No hardware result is available yet.",
+    "would_change_mind": "The test residual should approach zero. The control shifts by 0.0012 times (1 + 1/300). Supply block errors and reject after two independent deviations exceeding three combined standard errors.",
+    "why_matters": "This tests a specific condition for retaining information in a readable pattern."
+  }
+}

@@ -1,0 +1,38 @@
+id: x.prr5.join
+a:
+  field: computing
+  pattern: A delay in matching two binary records can generate a directional signal even when the
+    aligned total is small.
+b:
+  field: mathematics
+  pattern: Two synchronized yes-or-no views of distinct states can recover signed circulation in
+    a three-state record.
+connection: The signed count requires a meaningful match between the two channels.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A reader that recovers the original count from unordered records alone would require another
+  source of alignment.
+sources:
+- wadhia2025
+- wadhia2025-data
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: A one-sample shift of a derived channel in run 5197 changed the sign and scale of the total.
+  A one-sample shift can create apparent circulation. Two aligned views can reveal a direction hidden
+  in each
+plain:
+  summary: The signed count requires a meaningful match between the two channels.
+  says: A delay in matching two binary records can generate a directional signal even when the aligned
+    total is small.
+  evidence: A one-sample shift of a derived channel in run 5197 changed the sign and scale of the
+    total.
+  result: Two synchronized yes-or-no views of distinct states can recover signed circulation in a
+    three-state record.
+  would_change_mind: A reader that recovers the original count from unordered records alone would
+    require another source of alignment.
+  why_matters: This gives a way for stored relations to carry information about which way a process
+    ran.
+related:
+- a.idea.prr5-alignment
+- a.idea.prr5-joined-arrow

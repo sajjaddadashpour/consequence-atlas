@@ -1,0 +1,33 @@
+id: x.prr5.survival
+a:
+  field: chemistry
+  pattern: A chemical state can retain a distinction if escape is slow relative to the read delay.
+b:
+  field: computing
+  pattern: A writable pair can preserve an input through the relation between two marks, even when
+    each mark on its own is uninformative.
+connection: Pair recovery after a delay depends on whether enough of the original marks survive.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A physical test fails if an individual mark leaks the input or the true pair performs
+  like the sham.
+sources:
+- shannon1949-secrecy
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+notes: Survival to delay t is exp(−kt). For 99% survival the mean lifetime must exceed about 99.5
+  read delays. Reading whether the marks agree recovers the input. A random sham pairing loses the
+  signal on average.
+plain:
+  summary: Pair recovery after a delay depends on whether enough of the original marks survive.
+  says: A chemical state can retain a distinction if escape is slow relative to the read delay.
+  evidence: An exact four-case calculation varies a chosen bit and a fresh fair bit.
+  result: Reading whether the marks agree recovers the input. A random sham pairing loses the signal
+    on average.
+  would_change_mind: A physical test fails if an individual mark leaks the input or the true pair
+    performs like the sham.
+  why_matters: This supplies a way to test when a pattern stores an earlier distinction.
+related:
+- a.idea.prr5-chemical-memory
+- a.idea.prr5-paired-memory

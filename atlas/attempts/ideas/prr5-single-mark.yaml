@@ -1,0 +1,43 @@
+id: a.idea.prr5-single-mark
+kind: hypothesis
+title: One marked state can hide the direction of a current
+statement: Seeing only visits to one exact state of a stationary Markov chain can hide the direction
+  of its flow, even in a long record.
+field: mathematics
+area: prr-time-race
+origin:
+  type: prr
+  by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+  ref: https://github.com/sajjaddadashpour/consequence-atlas/pull/159
+label: CONJECTURE
+status: active
+verdict: PENDING
+changes_if: A counterexample requires a stationary finite irreducible Markov chain and a single exact
+  marked state.
+related:
+- l.s01a.past-traces
+explains:
+- target: s01a.arrow
+  how: This separates evidence of a direction from the existence of an arrow in the physical model.
+  basis: in-record
+notes: For fixed-step sampling the marked times form a stationary renewal process. Strings with at
+  least one visit factor into two boundary tails and a product of return probabilities. Sensor memory
+  or hidden substates can break the premise. The two probabilities agree under the stated model.
+  Waiting times can still help diagnose the dynamics. A return argument and a check of all binary
+  strings of length ten compare each record with its reversal.
+sources:
+- skinner2021-wait
+proposed_by: PRR Hypothesis Race, Edition 1. Sajjad Dadashpour with ChatGPT, Claude and Grok
+date: '2026-12-21'
+plain:
+  summary: One marked state can hide the direction of a current
+  says: Seeing only visits to one exact state of a stationary Markov chain can hide the direction
+    of its flow, even in a long record.
+  evidence: A return argument and a check of all binary strings of length ten compare each record
+    with its reversal.
+  result: The two probabilities agree under the stated model. Waiting times can still help diagnose
+    the dynamics.
+  would_change_mind: A counterexample requires a stationary finite irreducible Markov chain and a
+    single exact marked state.
+  why_matters: This separates evidence of a direction from the existence of an arrow in the physical
+    model.
