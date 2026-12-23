@@ -102,11 +102,14 @@ and whether a formal statement says what the card means in words.
    `lean: [{theorem: Atlas.Derivations.D5.z_fis_ours, shows: "...", inputs: [derive.d5, rohlf1994]}]`.
    `python3 -m verify` requires each theorem to be declared and each input to be one of the link's
    sources; `test_bound_theorems_build_on_standard_axioms_only` has Lean print each theorem's axioms
-   and fails on anything beyond the standard three, and `test_bound_theorems_cite_only_their_declared_inputs`
-   requires every source a theorem cites through `Cites` to be among its declared inputs (d9 so far;
-   the other derivations still take imported numbers as plain hypotheses or definitions). Eight links are bound (d1, d2, d3, d5, d6, d7,
-   d9, d10). The match of a hypothesis to a source is still read by a reviewer, and the model rules
-   above are still definitions, not hypotheses. A binding never raises a label or marks a link
+   and fails on anything beyond the standard three, and `test_bound_theorems_cite_exactly_their_declared_inputs`
+   requires the sources a theorem cites through `Cites` to be exactly its declared non-`derive.*`
+   inputs, in both directions. Eight links are bound (d1, d2, d3, d5, d6, d7, d9, d10); every
+   bound theorem that rests on a source (d5, d6, d7, d9, d10) now takes it as a `Cites`
+   hypothesis, and d1, d2 and d3 rest on none. So the match of a hypothesis to its source is
+   checked by machine. What a reviewer still reads is whether the cited proposition says what the
+   source says, and the values that stay definitions from derive.py (α₀, mₑ, β₀, the valley of
+   stability); the model rules above are still definitions, not hypotheses. A binding never raises a label or marks a link
    checked; `l.s01a.toy-arrow` (us27, a simulation) and `l.s07g.baryon-silk` (no derivation in Lean)
    stay unbound.
 2. **Add Mathlib** to prove the calculus hypotheses (d1, d2, d11) and the irrational bounds (ln 2, π).

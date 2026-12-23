@@ -1,4 +1,5 @@
 import AtlasRules.Derivations.Common
+import AtlasRules.Cites
 
 /-!
 # d5: where the periodic table ends (our universe)
@@ -80,5 +81,24 @@ theorem z_fis_ours :
 
 /-- The end of our table: min(Z_cr, Z_fis) = 134 (and min(Z_Dirac, Z_fis) = 134 too). -/
 theorem table_length_ours : min 169 134 = (134 : Nat) ∧ min 137 134 = (134 : Nat) := by decide
+
+
+/-! ## The same limits with their imported inputs named
+
+Z_cr ≈ 1.24/α is Zeldovich & Popov 1972's finite-nucleus limit; the fission rule's form is Bohr &
+Wheeler 1939's, and its coefficients a_s = 17.8 MeV and a_c = 0.711 MeV are the Rohlf 1994 fit.
+The valley of stability `f` stays a definition from derive.py. -/
+
+theorem z_cr_cited (c : Rat) (hc : Atlas.Cites "zeldovich-popov1972" (c = 1.24)) :
+    (169 : Rat) ≤ c / α₀ ∧ c / α₀ < 170 := by
+  rw [hc.holds]; exact z_cr
+
+theorem z_fis_cited (R : Rat → Rat → Rat → Rat → Rat) (aS aC : Rat)
+    (hR : Atlas.Cites "bohr-wheeler1939" (∀ s' c' α s, R s' c' α s = 2 * s' * (1 + s) / (c' * α / α₀)))
+    (hK : Atlas.Cites "rohlf1994" (aS = 17.8 ∧ aC = 0.711)) :
+    ((List.range' 1 134).all fun z => fissionOk z (R aS aC α₀ 0)) = true ∧
+    fissionOk 135 (R aS aC α₀ 0) = false := by
+  obtain ⟨hs, hc⟩ := hK.holds
+  rw [hR.holds, hs, hc]; exact z_fis_ours
 
 end Atlas.Derivations.D5

@@ -294,10 +294,12 @@ def test_bound_theorems_build_on_standard_axioms_only(tmp_path):
     assert seen == len(names), out
 
 
-def test_bound_theorems_cite_only_their_declared_inputs(tmp_path):
-    """A theorem that takes an imported fact as `Cites src P` names `src` in its own type. Every
-    source Lean finds there must be among the inputs the link declares for that theorem, so the
-    match of hypotheses to sources is checked by machine wherever the theorem uses `Cites`."""
+def test_bound_theorems_cite_exactly_their_declared_inputs(tmp_path):
+    """A theorem that takes an imported fact as `Cites src P` names `src` in its own type. The
+    sources Lean finds there must be exactly the non-`derive.*` inputs the link declares for that
+    theorem: nothing cited that the link does not declare, and nothing declared that the theorem
+    does not take as a `Cites` hypothesis. `derive.*` inputs are our own scripts, not sources, and
+    are never cited. So the match of hypotheses to sources is checked by machine on every link."""
     _need(shutil.which("lake") is not None, "lake not on PATH")
     bindings = _bindings()
     out = _probe(tmp_path, sorted({t for _, t, _ in bindings}))
@@ -307,6 +309,9 @@ def test_bound_theorems_cite_only_their_declared_inputs(tmp_path):
             cites[m.group(1)] = {c for c in m.group(2).split(",") if c}
     assert set(cites) == {t for _, t, _ in bindings}, out
     for link, theorem, inputs in bindings:
-        extra = cites[theorem] - set(inputs)
+        declared = {i for i in inputs if not i.startswith("derive.")}
+        extra = cites[theorem] - declared
         assert not extra, f"{link}: {theorem} cites {sorted(extra)}, not in the binding's inputs {inputs}"
-    assert any(cites.values()), "no bound theorem uses Cites yet"
+        missing = declared - cites[theorem]
+        assert not missing, (f"{link}: {theorem} lists {sorted(missing)} as inputs but does not take "
+                             f"them as Cites hypotheses")

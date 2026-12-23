@@ -18,14 +18,14 @@ sources:
 - planck2018
 - derive.d10
 lean:
-- theorem: Atlas.Derivations.D10.bound_411
-  shows: "(500/729) 1.686^3 (1 + 4)^3 is between 410.5 and 411.5. The bound's form, delta = 1.686 and z = 4 are imported."
+- theorem: Atlas.Derivations.D10.bound_cited
+  shows: "From the bound's form (500/729) delta^3 (1+z)^3 and delta = 1.686, cited to MSW 1998, and z = 4, cited to Weinberg 1987: the bound is between 410.5 and 411.5 times rho_m0."
   inputs: [derive.d10, msw1998, weinberg1987]
-- theorem: Atlas.Derivations.D10.ours_2_17
-  shows: "0.685 / 0.315 is between 2.165 and 2.175 (Omega values imported)."
+- theorem: Atlas.Derivations.D10.ours_cited
+  shows: "From Omega_m = 0.315 and Omega_Lambda = 0.685, cited to Planck 2018: our rho_Lambda / rho_m0 is between 2.165 and 2.175."
   inputs: [derive.d10, planck2018]
-- theorem: Atlas.Derivations.D10.dial_189
-  shows: "The bound in units of our cosmological constant is between 188.5 and 189.5."
+- theorem: Atlas.Derivations.D10.dial_cited
+  shows: "From the same three cited inputs: the bound in units of our cosmological constant is between 188.5 and 189.5."
   inputs: [derive.d10, msw1998, planck2018, weinberg1987]
 status: active
 notes: 'Weinberg 1987 and MSW 1998 eq. (4), p.6: a spherical fluctuation recollapses iff rho_V <= (500/729) delta^3 rhobar, with delta the linear growing-mode overdensity at recombination (MSW use the growing-mode sigma, eq. 57). A galaxy at z ~ 4 has linear overdensity 1.686 at z = 4, and delta^3 rhobar is invariant under linear growth, so rho_V <= (500/729) 1.686^3 (1+z)^3 rho_m0 = 411 rho_m0. With Omega_m = 0.315 (Planck 2018) and Omega_Lambda = 0.685, rho_Lambda,ours = 2.17 rho_m0, so the bound is 189 in dial units. Until atlas@locked-2026-11-16a this link used 57.5 = 125/2.17, treating (1+z)^3 rho_m0 = 125 rho_m0 as the bound; MSW p.3 and Weinberg 1996 p.3 state 125 rho_m0 only as a value the bound cannot be much less than (docs/locks/LOCKED_LAMBDA_GALAXY_189.md). MSW also find the observed-typical value is much smaller than this bound. FAIL above the bound; PASS below. REDSHIFT NOTE (science check, 2026-12-16): the z ~ 4 to 4.5 choice comes from the most distant galaxies known when Weinberg wrote in 1987 (Vilenkin 2004, arXiv:astro-ph/0407586, sec. 2). JWST now confirms galaxies at z = 14.32 (Carniani et al. 2024, Nature, arXiv:2405.18485) and z = 14.44 (Naidu et al. 2025, arXiv:2505.11263, preprint). Since the bound scales with (1+z)^3, using z = 14.44 would loosen it about 29-fold (to roughly 5,600 in dial units). Whether the bound should use the earliest galaxy or typical galaxies is itself debated, so the value stays 189 and this assumption is stated here, not changed.'

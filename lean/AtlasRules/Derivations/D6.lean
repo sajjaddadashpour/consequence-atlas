@@ -1,4 +1,5 @@
 import AtlasRules.Derivations.Common
+import AtlasRules.Cites
 
 /-!
 # d6: the stellar mass window
@@ -54,5 +55,24 @@ theorem adams (y x : Rat) (hy : 0 ≤ y) (hy3 : y^3 = 10^8) (hx : 0 ≤ x) (h : 
 
 theorem coulomb (x : Rat) (hx : 0 ≤ x) (h : x * x = 2.62e-12 / β₀) : 6.935e-5 < x ∧ x < 6.937e-5 :=
   root_between hx (by decide +kernel) (by rw [h]; decide +kernel) (by rw [h]; decide +kernel)
+
+
+/-! ## The same limits with each paper's condition named
+
+Each paper's condition is β ≥ α²/k; its k enters as a `Cites` hypothesis. β₀ (the electron-proton
+mass ratio) stays a definition from derive.py. -/
+
+theorem barnes_cited (k x : Rat) (hk : Atlas.Cites "barnes2012" (k = 100)) (hx : 0 ≤ x)
+    (h : x * x = β₀ * k) : 0.2333 < x ∧ x < 0.2334 := by
+  rw [hk.holds] at h; exact barnes x hx h
+
+theorem tegmark_cited (k x : Rat) (hk : Atlas.Cites "tegmark1998" (k = 200)) (hx : 0 ≤ x)
+    (h : x * x = β₀ * k) : 0.3300 < x ∧ x < 0.3301 := by
+  rw [hk.holds] at h; exact tegmark x hx h
+
+/-- Adams 2019: k = 10^(8/3), the positive number whose cube is 10⁸. -/
+theorem adams_cited (k x : Rat) (hk : Atlas.Cites "adams2019" (0 ≤ k ∧ k^3 = 10^8)) (hx : 0 ≤ x)
+    (h : x * x = β₀ * k) : 0.5027 < x ∧ x < 0.5029 :=
+  adams k x hk.holds.1 hk.holds.2 hx h
 
 end Atlas.Derivations.D6
