@@ -70,3 +70,5 @@ def test_built_pages_load_marks(tmp_path: Path):
     for script in ("app.js", "front.js"):
         js = (out / script).read_text(encoding="utf-8")
         assert "Not checked yet" in js and "Checked by " in js and "checked.join" in js
+        # How it was checked (Proved, Sourced, Modelled by us) leads the mark when the entry says so.
+        assert ".mark ?" in js and "</b> · checked by " in js

@@ -29,6 +29,7 @@ job warns but does not block a merge until the owner makes it required.
 | File | Statement |
 |---|---|
 | `Labels.lean` | The label vocabularies of `schema/label.schema.json` and `dependency_cap`. `≤` is a total order on the strength axis (`le_total`, `le_antisymm`, `le_trans`; these hold for any injective rank). **`strength_order`** pins the order itself (ANALOGY-ONLY < CONJECTURE < MAINSTREAM-HYPOTHESIS < ESTABLISHED) and **`cap_table`** pins every row of the cap table to its label string, so a re-ordering fails the build. Anything off the strength axis caps a dependent at CONJECTURE or not at all. |
+| `Cites.lean` | **`Cites src P`**: the proposition `P`, taken from source `src` (an id in `sources/sources.json`). It is `P` in a labelled wrapper (**`Cites.iff`**), so nothing new is trusted; what it adds is that a theorem using an imported number names the source in its own type. **`citesOf`** reads those source ids back out of a theorem's type, the way `#print axioms` lists axioms. The Lean workflow requires every source a bound theorem cites to be among the `inputs` its atlas link declares. First use: d9's `limit_cited`. |
 | `WeakestLink.lean` | **`weakest_link`**: if every edge passes the local check, a checked crosslink is no stronger than the **cap** of anything it rests on, along any chain of checked crosslinks, at any depth. A chain stops at the first record that is not a checked crosslink (a link, card, attempt, example or unlabelled record has no dependencies here, as in Python), and a target with no cap (a DERIVED or IMPORTED link, a REPRODUCED card, the uncapped cross-axis refs) limits nothing. **`no_cycle`**: a level certificate rules out `depends_on` cycles. **`answered_needs_established`** and **`unbacked_irrelevant`**: a question is answered only by an ESTABLISHED answer, and ruling rivals out never changes its status. |
 | `Check.lean` | The checker `atlas-check` runs, line for line like `verify.weakest_link.analyse`. **`Check.sound`** is conditional: *if* it reports no flag, the promise above holds for every such chain in the graph it read. Today it reports 6 flags, so `Check.sound` does not yet apply to the real graph; and only 5 of 546 crosslinks have typed `depends_on`. The program also checks, on every run, that the proved `flags` list and the printed report agree edge by edge (`proved_flags_match_report`). |
 
@@ -101,7 +102,9 @@ and whether a formal statement says what the card means in words.
    `lean: [{theorem: Atlas.Derivations.D5.z_fis_ours, shows: "...", inputs: [derive.d5, rohlf1994]}]`.
    `python3 -m verify` requires each theorem to be declared and each input to be one of the link's
    sources; `test_bound_theorems_build_on_standard_axioms_only` has Lean print each theorem's axioms
-   and fails on anything beyond the standard three. Eight links are bound (d1, d2, d3, d5, d6, d7,
+   and fails on anything beyond the standard three, and `test_bound_theorems_cite_only_their_declared_inputs`
+   requires every source a theorem cites through `Cites` to be among its declared inputs (d9 so far;
+   the other derivations still take imported numbers as plain hypotheses or definitions). Eight links are bound (d1, d2, d3, d5, d6, d7,
    d9, d10). The match of a hypothesis to a source is still read by a reviewer, and the model rules
    above are still definitions, not hypotheses. A binding never raises a label or marks a link
    checked; `l.s01a.toy-arrow` (us27, a simulation) and `l.s07g.baryon-silk` (no derivation in Lean)
