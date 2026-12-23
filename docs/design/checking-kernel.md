@@ -121,6 +121,45 @@ starts only after the one before it merges.
    never as facts. Lean then shows which conclusions follow from which stated values; it never
    says which values are right.
 
+### Needs and promises: statements kept apart from proofs (applies to every step)
+
+Today a bound theorem's meaning is carried by its `shows:` line, free English that a reviewer
+compares with the Lean by eye. That is the formalization gap named below, and it should close
+before any pass counts. The fix borrows a pattern from two recent systems, as a lesson only, with
+no code or dependency taken from either:
+
+- Anthropic's Rattle (research preview, Dec 17, 2026, Apache-2.0, not maintained) gives every
+  function a contract: `requires` (what callers must provide) and `ensures` (what it promises),
+  checked by a separate proof checker, AnTT ([repo](https://github.com/anthropics/rattle)).
+- A statement-file pattern reported for a Lean release this month: the theorem to be proved sits
+  in its own file, and "proved" counts only if the proof proves exactly that statement on Lean's
+  three standard axioms.
+
+For the Atlas this means:
+
+1. **Each bound claim gets a statement, in its own file, apart from its proof.** Under
+   `lean/AtlasRules/Statements/`, one short `def ... : Prop` per claim, with the plain-English
+   sentence above it as its doc comment. *Needs* are the hypotheses (the `Cites` inputs from step 1,
+   and later the measured intervals from step 2); *promises* are the conclusion. The statement is
+   all a reviewer has to read, and it is short.
+2. **The proof must prove exactly that statement.** The theorem is declared as
+   `theorem t : Statements.X := ...`, and the Lean test checks that each bound theorem's type is
+   literally its statement constant, not something weaker that happens to typecheck, and that
+   `#print axioms` shows only the three standard axioms. A link's `lean:` entry names the statement
+   next to the theorem, and `shows:` is generated from the statement's doc comment rather than
+   written by hand.
+3. **A statement changes only by review.** Editing a statement file sends every link bound to it
+   back to Not checked yet (the "changed since checked" lane), even if the proof still builds.
+   A proof can be rewritten freely; the promise cannot drift without a reviewer seeing it.
+4. **The same shape for source checks.** A Sourced mark already records the source, where and a
+   quote. Its "promise" is the claim's own sentence; the check passes only when the quote states
+   that sentence, not a nearby one.
+
+This adds no new trust: statements are ordinary Lean definitions, and the checker stays Lean's
+kernel plus the existing audit. Build order: after step 1 lands for all eight bound derivations,
+one PR that moves their statements into `Statements/` and adds the exact-match test, then every
+later step writes its statements that way from the start.
+
 ### Where this is going: a kernel test for a new paper
 
 The owner's end goal (Dec 19, 2026): take a new paper that has not been peer reviewed, for
