@@ -1,5 +1,6 @@
 import AtlasRules.Labels
 import AtlasRules.Cites
+import AtlasRules.Interval
 import AtlasRules.WeakestLink
 import AtlasRules.Check
 import AtlasRules.Derivations.Common
@@ -12,3 +13,5 @@ import AtlasRules.Derivations.D7
 import AtlasRules.Derivations.D9
 import AtlasRules.Derivations.D10
 import AtlasRules.Derivations.D11
+import AtlasRules.Measured.Alpha
+import AtlasRules.Measured.Hydrogen
