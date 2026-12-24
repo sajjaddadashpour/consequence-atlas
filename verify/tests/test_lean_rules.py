@@ -315,3 +315,56 @@ def test_bound_theorems_cite_exactly_their_declared_inputs(tmp_path):
         missing = declared - cites[theorem]
         assert not missing, (f"{link}: {theorem} lists {sorted(missing)} as inputs but does not take "
                              f"them as Cites hypotheses")
+
+def _statement_bindings() -> list[tuple[str, str, str, str]]:
+    """(link id, theorem, statement, shows) for every `lean:` entry on an atlas link."""
+    from verify.validate import validate_root
+
+    out = []
+    for d in validate_root(ROOT).documents:
+        if d.kind == "link" and isinstance(d.document, dict):
+            for e in d.document.get("lean") or []:
+                if isinstance(e, dict):
+                    out.append((d.document["id"], e.get("theorem"), e.get("statement"), e.get("shows")))
+    return out
+
+
+def test_bound_theorems_prove_exactly_their_statements(tmp_path):
+    """Needs and promises (docs/design/checking-kernel.md): each bound theorem's statement lives in
+    lean/AtlasRules/Statements/, apart from its proof. Lean must find the theorem's type equal to
+    the statement's body (`Expr` equality, which ignores only binder names), so the proof cannot
+    prove something weaker that happens to typecheck; the statement is a `Prop` definition; and the
+    link's `shows:` is the statement's doc comment, so the plain words and the Lean say one thing."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    rows = _statement_bindings()
+    assert rows and all(t and st for _, t, st, _ in rows), rows
+    pairs = sorted({(t, st) for _, t, st, _ in rows})
+    probe = tmp_path / "Statements.lean"
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        + "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        + "  let env ← getEnv\n"
+        + f"  for (t, s) in [{', '.join(f'(`{t}, `{st})' for t, st in pairs)}] do\n"
+        + "    let some ti := env.find? t | throwError \"missing theorem {t}\"\n"
+        + "    let some si := env.find? s | throwError \"missing statement {s}\"\n"
+        + "    let some v := si.value? | throwError \"{s} is not a definition\"\n"
+        + "    let isProp := si.type == .sort .zero\n"
+        + "    let doc := ((← findDocString? env s).getD \"\").replace \"\\n\" \" \"\n"
+        + "    IO.println s!\"stmt {t} {s} {ti.type == v} {isProp}\"\n"
+        + "    IO.println s!\"doc {s} {doc}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    match, docs = {}, {}
+    for line in run.stdout.splitlines():
+        if m := re.match(r"stmt (\S+) (\S+) (true|false) (true|false)$", line):
+            match[(m.group(1), m.group(2))] = (m.group(3) == "true", m.group(4) == "true")
+        elif m := re.match(r"doc (\S+) ?(.*)$", line):
+            docs[m.group(1)] = " ".join(m.group(2).split())
+    assert set(match) == set(pairs), run.stdout
+    for (t, st), (same, is_prop) in match.items():
+        assert is_prop, f"{st} is not a Prop"
+        assert same, f"{t} does not prove exactly {st}"
+    for link, t, st, shows in rows:
+        assert docs.get(st) == " ".join(str(shows).split()), (
+            f"{link}: shows: for {t} differs from the doc comment of {st}")

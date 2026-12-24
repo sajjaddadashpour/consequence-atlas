@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D2
 import AtlasRules.Derivations.Common
 
 /-!

@@ -290,12 +290,9 @@ def _has_entry(doc: object, entry: dict) -> bool:
     return isinstance(doc, dict) and entry in (doc.get("confirmed") or [])
 
 
-def edited_after_check(root: Path, path: str, entry: dict) -> str | None:
-    """Date (YYYY-MM-DD) of the newest edit to the record, other than to its ``confirmed`` list,
-    made after the commit that added the confirmation ``entry``; None if there is none.
-
-    The commit that adds a confirmation edits the file too, and the gardener often fixes the record
-    in that same commit; both are part of the check and do not send the record back."""
+def _check_commits(root: Path, path: str, entry: dict) -> tuple[list[list[str]], list[object], int] | None:
+    """The record's commits (newest first, [sha, date]), its parsed versions, and the index of the
+    commit that added the confirmation ``entry``; None without history or without the entry."""
     try:
         log = subprocess.run(["git", "-C", str(root), "log", "--format=%H %cs", "--no-renames", "HEAD", "--", path],
                              capture_output=True, text=True, check=True).stdout.split("\n")
@@ -303,15 +300,83 @@ def edited_after_check(root: Path, path: str, entry: dict) -> str | None:
         return None
     commits = [line.split(" ") for line in log if line.strip()]
     docs = [_parse(t, path) for t in _blobs(root, [f"{sha}:{path}" for sha, _ in commits])]
+    if not docs or not _has_entry(docs[0], entry):
+        return None
     k = 0  # newest-first: commits[0..k] all carry the entry; commits[k] added it
     while k + 1 < len(docs) and _has_entry(docs[k + 1], entry):
         k += 1
-    if not docs or not _has_entry(docs[0], entry):
+    return commits, docs, k
+
+
+def edited_after_check(root: Path, path: str, entry: dict) -> str | None:
+    """Date (YYYY-MM-DD) of the newest edit to the record, other than to its ``confirmed`` list,
+    made after the commit that added the confirmation ``entry``; None if there is none.
+
+    The commit that adds a confirmation edits the file too, and the gardener often fixes the record
+    in that same commit; both are part of the check and do not send the record back."""
+    found = _check_commits(root, path, entry)
+    if found is None:
         return None
+    commits, docs, k = found
     for i in range(k):
         if _strip(docs[i]) != _strip(docs[i + 1]):
             return commits[i][1]
     return None
+
+
+STATEMENTS_DIR = "lean/AtlasRules/Statements"
+
+
+def statement_text(lean_source: str | None, name: str) -> str | None:
+    """The text of statement ``name`` (``Atlas.Statements.Dk.n``): its doc comment and ``def`` up to
+    the next blank line, from a Statements file's source; None if absent."""
+    if lean_source is None:
+        return None
+    short = name.rsplit(".", 1)[-1]
+    lines = lean_source.split("\n")
+    for i, line in enumerate(lines):
+        if re.match(rf"^def\s+{re.escape(short)}\s*:", line):
+            j = i
+            while j > 0 and lines[j - 1].strip() and not lines[j - 1].startswith(("def ", "end ")):
+                j -= 1
+            k = i
+            while k + 1 < len(lines) and lines[k + 1].strip():
+                k += 1
+            return "\n".join(lines[j:k + 1])
+    return None
+
+
+def statement_changed_after_check(root: Path, path: str, doc: dict, entry: dict) -> str | None:
+    """Date of the newest commit to a statement this link binds (``lean: - statement:``) if that
+    statement's text now differs from its text when the confirmation ``entry`` was added; None if
+    none changed. A statement that did not exist yet when the check was made is not a change: the
+    check was made against the theorem it was copied from."""
+    stmts = sorted({e["statement"] for e in doc.get("lean") or [] if isinstance(e, dict) and isinstance(e.get("statement"), str)})
+    if not stmts:
+        return None
+    found = _check_commits(root, path, entry)
+    if found is None:
+        return None
+    commits, _, k = found
+    added = commits[k][0]
+    newest = None
+    for name in stmts:
+        parts = name.split(".")
+        if len(parts) < 4:
+            continue
+        rel = f"{STATEMENTS_DIR}/{parts[2]}.lean"
+        then, now = _blobs(root, [f"{added}:{rel}", f"HEAD:{rel}"])
+        before, after = statement_text(then, name), statement_text(now, name)
+        if before is None or before == after:
+            continue
+        try:
+            date = subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%cs", f"{added}..HEAD", "--", rel],
+                                  capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        if date and (newest is None or date > newest):
+            newest = date
+    return newest
 
 
 MARKS = {"proved": "Proved", "sourced": "Sourced", "modelled": "Modelled by us"}

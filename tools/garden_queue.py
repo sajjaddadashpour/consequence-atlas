@@ -21,7 +21,8 @@ With ``--by-weight`` the queue is ranked instead by what rests on each record, w
 for each (verify/kernel.py, docs/design/checking-kernel.md):
 
 1. high and unchecked: created above CONJECTURE, or an attempt whose verdict is SURVIVED;
-2. changed since checked: edited after its newest ``confirmed`` entry;
+2. changed since checked: edited after its newest ``confirmed`` entry, or a Lean statement
+   it binds (lean/AtlasRules/Statements) edited since then;
 3. everything else not yet confirmed.
 
 Within a lane: heavier first (records resting on it, at any depth), then the higher label, then
@@ -310,10 +311,15 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
                     first = first_label.get(path)
                     if first in kernel.ABOVE_CONJECTURE:
                         lane, why = 0, f"created at {first}"
-            elif h.get("changed") and h["changed"] > checked:
-                edited = kernel.edited_after_check(root, path, kernel.latest_entry(doc))
-                if edited:
-                    lane, why = 1, f"edited {edited}, checked {checked}"
+            else:
+                if h.get("changed") and h["changed"] > checked:
+                    edited = kernel.edited_after_check(root, path, kernel.latest_entry(doc))
+                    if edited:
+                        lane, why = 1, f"edited {edited}, checked {checked}"
+                if lane is None and doc.get("lean"):
+                    changed = kernel.statement_changed_after_check(root, path, doc, kernel.latest_entry(doc))
+                    if changed:
+                        lane, why = 1, f"statement edited {changed}, checked {checked}"
         if lane is None:
             if checked is not None:
                 continue

@@ -258,3 +258,43 @@ def test_mark_reads_the_newest_confirmation():
 def test_kernel_mark_words_match_the_site():
     from verify import teams
     assert kernel.MARKS == teams.MARKS
+
+
+STMT = "/-- {doc} -/\ndef n : Prop :=\n  {body}\n"
+BOUND = ("lean:\n- theorem: Atlas.Derivations.D1.n\n  statement: Atlas.Statements.D1.n\n"
+         "  shows: \"x\"\n  inputs: [paper]\n")
+
+
+def test_a_statement_edited_after_the_check_sends_the_link_back(tmp_path):
+    if shutil.which("git") is None:
+        pytest.skip("git not installed")
+    root = tmp_path / "t"
+    root.mkdir()
+    subprocess.run(["git", "-C", str(root), "init", "-q"], check=True)
+    _atlas(root)
+    derived = LINK.format(id="l.g", frm="s30", to="s31", label="DERIVED") + BOUND
+    plain = LINK.format(id="l.h", frm="s40", to="s41", label="DERIVED") + BOUND.replace("D1", "D2")
+    _write(root, "atlas/links/g.yaml", derived)
+    _write(root, "atlas/links/h.yaml", plain)
+    _write(root, "lean/AtlasRules/Statements/D1.lean", STMT.format(doc="x", body="1 < 2"))
+    _commit(root, "add", "2026-12-10")
+    _write(root, "atlas/links/g.yaml", derived + CHECK.format(date="2026-12-11"))
+    _write(root, "atlas/links/h.yaml", plain + CHECK.format(date="2026-12-11"))
+    _commit(root, "garden", "2026-12-11")
+    # l.g's statement is weakened after its check; l.h's statement file is created only now.
+    _write(root, "lean/AtlasRules/Statements/D1.lean", STMT.format(doc="x", body="1 ≤ 2"))
+    _write(root, "lean/AtlasRules/Statements/D2.lean", STMT.format(doc="x", body="1 < 2"))
+    _commit(root, "edit statements", "2026-12-15")
+
+    result = garden_queue.by_weight(root)
+    by_id = {r["id"]: r for r in result["queue"]}
+    assert by_id["l.g"]["lane"] == "changed since checked"
+    assert by_id["l.g"]["why"] == "statement edited 2026-12-15, checked 2026-12-11"
+    assert "l.h" not in by_id  # still checked: a new statement file is not an edit of the claim
+
+
+def test_statement_text_reads_one_definition():
+    src = "namespace X\n\n" + STMT.format(doc="a", body="1 < 2") + "\n/-- b -/\ndef m : Prop :=\n  True\n"
+    assert kernel.statement_text(src, "Atlas.Statements.D1.n") == "/-- a -/\ndef n : Prop :=\n  1 < 2"
+    assert kernel.statement_text(src, "Atlas.Statements.D1.zz") is None
+    assert kernel.statement_text(None, "Atlas.Statements.D1.n") is None
