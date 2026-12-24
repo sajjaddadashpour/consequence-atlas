@@ -63,12 +63,13 @@
     "lean": {
       "type": "array",
       "minItems": 1,
-      "description": "Lean theorems that check this link's arithmetic and algebra (lean/AtlasRules). Only on DERIVED and DERIVED-UNDER-ASSUMPTION links. verify/validate.py requires each theorem to be declared and each input to be one of the link's sources; the Lean workflow requires each theorem to build on Lean's three standard axioms only. A binding says what was machine-checked, given the inputs; it never raises a label and does not by itself mark the link checked.",
+      "description": "Lean theorems that check this link's arithmetic and algebra (lean/AtlasRules). Only on DERIVED and DERIVED-UNDER-ASSUMPTION links. verify/validate.py requires each theorem and its statement to be declared and each input to be one of the link's sources; the Lean workflow requires each theorem to build on Lean's three standard axioms only. A binding says what was machine-checked, given the inputs; it never raises a label and does not by itself mark the link checked.",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "theorem",
+          "statement",
           "shows",
           "inputs"
         ],
@@ -78,10 +79,15 @@
             "pattern": "^Atlas(\\.[A-Za-z_][A-Za-z0-9_']*)+$",
             "description": "Full name, e.g. Atlas.Derivations.D1.n3_stable."
           },
+          "statement": {
+            "type": "string",
+            "pattern": "^Atlas\\.Statements(\\.[A-Za-z_][A-Za-z0-9_']*)+$",
+            "description": "The statement the theorem must prove exactly: a `def ... : Prop` in lean/AtlasRules/Statements/ whose hypotheses are what it needs and whose conclusion is what it promises. The Lean workflow requires the theorem's type to be this statement (up to binder names) and `shows` to be its doc comment."
+          },
           "shows": {
             "type": "string",
             "minLength": 1,
-            "description": "What the theorem states, in plain words, and what it leaves out."
+            "description": "What the theorem states, in plain words, and what it leaves out. Must equal the statement's doc comment (whitespace aside)."
           },
           "inputs": {
             "type": "array",

@@ -1,3 +1,4 @@
+import AtlasRules.Statements.Hydrogen
 import AtlasRules.Interval
 import AtlasRules.Derivations.D9
 
@@ -45,7 +46,7 @@ theorem limit_in_band {Q₀ E₀ dQ dE Q E : Rat} (h : Cites "borsanyi2015" (Inp
 
 /-- The card's verdict rule over the whole box, x = α/α₀: stable for every allowed Q and E when
 x < 1.482, unstable for every allowed Q and E when x > 2.731. In between, the inputs do not decide. -/
-theorem verdict {Q₀ E₀ dQ dE Q E : Rat} (h : Cites "borsanyi2015" (Inputs Q₀ E₀ dQ dE))
+theorem verdict (Q₀ E₀ dQ dE Q E : Rat) (h : Cites "borsanyi2015" (Inputs Q₀ E₀ dQ dE))
     (hQ : Q ∈ Interval.around Q₀ dQ) (hE : E ∈ Interval.around E₀ dE) (x : Rat) :
     (x < 1.482 → me < Q + E * x) ∧ (2.731 < x → ¬ me < Q + E * x) := by
   obtain ⟨-, e⟩ := in_box h hQ hE

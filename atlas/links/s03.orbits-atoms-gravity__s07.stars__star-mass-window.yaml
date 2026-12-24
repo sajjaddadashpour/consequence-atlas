@@ -13,16 +13,20 @@ sources:
 - tegmark1998
 - barnes2012
 lean:
-- theorem: Atlas.Derivations.D6.barnes
-  shows: "With beta at ours, alpha_max = sqrt(100 beta) is between 0.2333 and 0.2334 (Barnes 2012's condition beta >= alpha^2/100 is imported)."
+- theorem: Atlas.Derivations.D6.barnes_cited
+  statement: Atlas.Statements.D6.barnes_cited
+  shows: "With Barnes 2012's condition beta >= alpha^2/k, k = 100 cited, and beta at ours: alpha_max = sqrt(k beta) is between 0.2333 and 0.2334."
   inputs: [derive.d6, barnes2012]
-- theorem: Atlas.Derivations.D6.tegmark
-  shows: "alpha_max = sqrt(200 beta) is between 0.3300 and 0.3301 (Tegmark 1998's condition is imported)."
+- theorem: Atlas.Derivations.D6.tegmark_cited
+  statement: Atlas.Statements.D6.tegmark_cited
+  shows: "With Tegmark 1998's k = 200 cited: alpha_max = sqrt(k beta) is between 0.3300 and 0.3301."
   inputs: [derive.d6, tegmark1998]
-- theorem: Atlas.Derivations.D6.adams
-  shows: "alpha_max = sqrt(10^(8/3) beta) is between 0.5027 and 0.5029 (Adams 2019's condition is imported)."
+- theorem: Atlas.Derivations.D6.adams_cited
+  statement: Atlas.Statements.D6.adams_cited
+  shows: "With Adams 2019's k = 10^(8/3) cited (the positive k with k^3 = 10^8): alpha_max = sqrt(k beta) is between 0.5027 and 0.5029."
   inputs: [derive.d6, adams2019]
 - theorem: Atlas.Derivations.D6.coulomb
+  statement: Atlas.Statements.D6.coulomb
   shows: "alpha^2 beta >= 2.62e-12 needs alpha above 6.935e-5 to 6.937e-5. The constant 2.62e-12 is taken from derive.d6; the link does not name the paper it comes from."
   inputs: [derive.d6]
 status: contested

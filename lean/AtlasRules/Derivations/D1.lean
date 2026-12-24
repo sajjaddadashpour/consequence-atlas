@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D1
 import AtlasRules.Derivations.Common
 
 /-!
@@ -18,23 +19,6 @@ checked by Lean.
 -/
 
 namespace Atlas.Derivations.D1
-
-/-- `V'(r)` and `V''(r)` for each n, written out by the standard rules. -/
-def dV : Nat → Rat → Rat → Rat
-  | 1, L, r => -L^2/r^3 + 1
-  | 2, L, r => -L^2/r^3 + 1/r
-  | 3, L, r => -L^2/r^3 + 1/r^2
-  | 4, L, r => -L^2/r^3 + 2/r^3
-  | 5, L, r => -L^2/r^3 + 3/r^4
-  | _, _, _ => 0
-
-def d2V : Nat → Rat → Rat → Rat
-  | 1, L, r => 3*L^2/r^4
-  | 2, L, r => 3*L^2/r^4 - 1/r^2
-  | 3, L, r => 3*L^2/r^4 - 2/r^3
-  | 4, L, r => 3*L^2/r^4 - 6/r^4
-  | 5, L, r => 3*L^2/r^4 - 12/r^5
-  | _, _, _ => 0
 
 theorem n3_identity (L r : Rat) (hr : r ≠ 0) : dV 3 L r = (r - L^2) / r^3 := by
   simp only [dV]; grind

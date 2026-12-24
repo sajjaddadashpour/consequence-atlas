@@ -31,6 +31,7 @@ job warns but does not block a merge until the owner makes it required.
 | `Labels.lean` | The label vocabularies of `schema/label.schema.json` and `dependency_cap`. `≤` is a total order on the strength axis (`le_total`, `le_antisymm`, `le_trans`; these hold for any injective rank). **`strength_order`** pins the order itself (ANALOGY-ONLY < CONJECTURE < MAINSTREAM-HYPOTHESIS < ESTABLISHED) and **`cap_table`** pins every row of the cap table to its label string, so a re-ordering fails the build. Anything off the strength axis caps a dependent at CONJECTURE or not at all. |
 | `Cites.lean` | **`Cites src P`**: the proposition `P`, taken from source `src` (an id in `sources/sources.json`). It is `P` in a labelled wrapper (**`Cites.iff`**), so nothing new is trusted; what it adds is that a theorem using an imported number names the source in its own type. **`citesOf`** reads those source ids back out of a theorem's type, the way `#print axioms` lists axioms. The Lean workflow requires every source a bound theorem cites to be among the `inputs` its atlas link declares. First use: d9's `limit_cited`. |
 | `Interval.lean` | **Measurements as ranges.** `Interval` over rationals with add, neg, sub, mul, inv, div and pow, each proved sound (`mem_add` … `mem_pow`). `Formula.range` computes the range of a whole formula from its inputs' ranges, and **`Formula.range_sound`** proves the true value lies inside it. Dividing by a range that contains zero gives no range (`div_across_zero`), so nothing can pass on it. **`LandsIn.sound`** turns "the result lies in this band" into a check Lean computes. |
+| `Statements/*.lean` | **Needs and promises.** One `def … : Prop` per bound theorem, apart from its proof: the hypotheses are what it needs (`Cites` hypotheses name the sources), the conclusion is what it promises, and the doc comment is the link's `shows:` line. The definitions the claims are stated in (`me`, `dV`, `bound`, …) live here too, under their old names. A link's `lean:` entry names its `statement`; the Lean workflow requires the theorem's type to equal the statement exactly (Lean `Expr` equality, binder names aside) and `shows:` to equal its doc comment. Editing a statement sends every link bound to it back to the gardener queue (`changed since checked`), even if the proof still builds. |
 | `WeakestLink.lean` | **`weakest_link`**: if every edge passes the local check, a checked crosslink is no stronger than the **cap** of anything it rests on, along any chain of checked crosslinks, at any depth. A chain stops at the first record that is not a checked crosslink (a link, card, attempt, example or unlabelled record has no dependencies here, as in Python), and a target with no cap (a DERIVED or IMPORTED link, a REPRODUCED card, the uncapped cross-axis refs) limits nothing. **`no_cycle`**: a level certificate rules out `depends_on` cycles. **`answered_needs_established`** and **`unbacked_irrelevant`**: a question is answered only by an ESTABLISHED answer, and ruling rivals out never changes its status. |
 | `Check.lean` | The checker `atlas-check` runs, line for line like `verify.weakest_link.analyse`. **`Check.sound`** is conditional: *if* it reports no flag, the promise above holds for every such chain in the graph it read. Today it reports 6 flags, so `Check.sound` does not yet apply to the real graph; and only 5 of 546 crosslinks have typed `depends_on`. The program also checks, on every run, that the proved `flags` list and the printed report agree edge by edge (`proved_flags_match_report`). |
 
@@ -121,11 +122,14 @@ and whether a formal statement says what the card means in words.
    `lean: [{theorem: Atlas.Derivations.D5.z_fis_ours, shows: "...", inputs: [derive.d5, rohlf1994]}]`.
    `python3 -m verify` requires each theorem to be declared and each input to be one of the link's
    sources; `test_bound_theorems_build_on_standard_axioms_only` has Lean print each theorem's axioms
-   and fails on anything beyond the standard three, and `test_bound_theorems_cite_only_their_declared_inputs`
-   requires every source a theorem cites through `Cites` to be among its declared inputs (d9 so far;
-   the other derivations still take imported numbers as plain hypotheses or definitions). Eight links are bound (d1, d2, d3, d5, d6, d7,
-   d9, d10). The match of a hypothesis to a source is still read by a reviewer, and the model rules
-   above are still definitions, not hypotheses. A binding never raises a label or marks a link
+   and fails on anything beyond the standard three, and `test_bound_theorems_cite_exactly_their_declared_inputs`
+   requires the sources a theorem cites through `Cites` to be exactly its declared non-`derive.*`
+   inputs, in both directions. Eight links are bound (d1, d2, d3, d5, d6, d7, d9, d10); every
+   bound theorem that rests on a source (d5, d6, d7, d9, d10) now takes it as a `Cites`
+   hypothesis, and d1, d2 and d3 rest on none. So the match of a hypothesis to its source is
+   checked by machine. What a reviewer still reads is whether the cited proposition says what the
+   source says, and the values that stay definitions from derive.py (α₀, mₑ, β₀, the valley of
+   stability); the model rules above are still definitions, not hypotheses. A binding never raises a label or marks a link
    checked; `l.s01a.toy-arrow` (us27, a simulation) and `l.s07g.baryon-silk` (no derivation in Lean)
    stay unbound.
 2. **Add Mathlib** to prove the calculus hypotheses (d1, d2, d11) and the irrational bounds (ln 2, π).

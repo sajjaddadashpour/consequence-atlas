@@ -1,4 +1,6 @@
+import AtlasRules.Statements.D7
 import AtlasRules.Derivations.Common
+import AtlasRules.Cites
 
 /-!
 # d7: Landauer's bound at 300 K
@@ -11,9 +13,6 @@ lies in [0.017915, 0.017925], so it is 0.0179 eV to the digits stated.
 -/
 
 namespace Atlas.Derivations.D7
-
-def kB : Rat := 1380649 / 10^29
-def e : Rat := 1602176634 / 10^28
 
 theorem landauer_300K (ln2 : Rat) (hlo : 0.693147 < ln2) (hhi : ln2 < 0.693148) :
     0.017915 < kB * 300 * ln2 / e ∧ kB * 300 * ln2 / e < 0.017925 := by
@@ -35,5 +34,15 @@ theorem landauer_300K (ln2 : Rat) (hlo : 0.693147 < ln2) (hhi : ln2 < 0.693148) 
   have l1 : (0.017915 : Rat) ≤ 0.025851 * 0.693147 := by decide +kernel
   have l2 : (0.025853 : Rat) * 0.693148 ≤ 0.017925 := by decide +kernel
   constructor <;> grind
+
+
+/-- The same value with Landauer's bound named as the imported input: the minimum energy to erase
+one bit at temperature T is k_B T ln 2 (Landauer 1961). ln 2's rational bounds are mathematics,
+not a source, so they stay plain hypotheses. -/
+theorem landauer_cited (W : Rat → Rat) (ln2 : Rat)
+    (hW : Atlas.Cites "landauer1961" (∀ T, W T = kB * T * ln2))
+    (hlo : 0.693147 < ln2) (hhi : ln2 < 0.693148) :
+    0.017915 < W 300 / e ∧ W 300 / e < 0.017925 := by
+  rw [hW.holds]; exact landauer_300K ln2 hlo hhi
 
 end Atlas.Derivations.D7

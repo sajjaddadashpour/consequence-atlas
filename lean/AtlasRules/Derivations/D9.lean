@@ -1,3 +1,4 @@
+import AtlasRules.Statements.D9
 import AtlasRules.Derivations.Common
 import AtlasRules.Cites
 
@@ -15,8 +16,6 @@ r = (Q − mₑ)/(−E) and its band, to the digits stated, and the stability ru
 -/
 
 namespace Atlas.Derivations.D9
-
-def me : Rat := 938.272 / 1836.15267
 
 /-- Hydrogen is stable iff mₙ − mₚ > mₑ; with E < 0 that is exactly α/α₀ < (Q − mₑ)/(−E). -/
 theorem stable_iff (Q E x : Rat) (hE : E < 0) : me < Q + E * x ↔ x < (Q - me) / (-E) := by
@@ -57,9 +56,6 @@ theorem band_high (dQ dE : Rat) (hq : 0 ≤ dQ) (he : 0 ≤ dE) (hq2 : dQ * dQ =
 Q = 2.52 MeV, E = −1.00 MeV, and the errors as the positive roots of 0.17² + 0.24² and
 0.07² + 0.14². `limit_cited` takes them as one `Cites "borsanyi2015"` hypothesis, so the source
 is part of the theorem's statement; mₑ stays a definition from derive.py. -/
-
-def Inputs (Q E dQ dE : Rat) : Prop :=
-  Q = 2.52 ∧ E = -1 ∧ 0 ≤ dQ ∧ dQ * dQ = 0.17 ^ 2 + 0.24 ^ 2 ∧ 0 ≤ dE ∧ dE * dE = 0.07 ^ 2 + 0.14 ^ 2
 
 /-- The critical α/α₀ and its 1σ band, from the cited inputs: 2.01 (1.48 to 2.73) × ours. -/
 theorem limit_cited (Q E dQ dE : Rat) (h : Atlas.Cites "borsanyi2015" (Inputs Q E dQ dE)) :
