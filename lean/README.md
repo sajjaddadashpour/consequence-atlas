@@ -30,8 +30,9 @@ job warns but does not block a merge until the owner makes it required.
 |---|---|
 | `Labels.lean` | The label vocabularies of `schema/label.schema.json` and `dependency_cap`. `≤` is a total order on the strength axis (`le_total`, `le_antisymm`, `le_trans`; these hold for any injective rank). **`strength_order`** pins the order itself (ANALOGY-ONLY < CONJECTURE < MAINSTREAM-HYPOTHESIS < ESTABLISHED) and **`cap_table`** pins every row of the cap table to its label string, so a re-ordering fails the build. Anything off the strength axis caps a dependent at CONJECTURE or not at all. |
 | `Cites.lean` | **`Cites src P`**: the proposition `P`, taken from source `src` (an id in `sources/sources.json`). It is `P` in a labelled wrapper (**`Cites.iff`**), so nothing new is trusted; what it adds is that a theorem using an imported number names the source in its own type. **`citesOf`** reads those source ids back out of a theorem's type, the way `#print axioms` lists axioms. The Lean workflow requires every source a bound theorem cites to be among the `inputs` its atlas link declares. First use: d9's `limit_cited`. |
+| `Interval.lean` | **Measurements as ranges.** `Interval` over rationals with add, neg, sub, mul, inv, div and pow, each proved sound (`mem_add` … `mem_pow`). `Formula.range` computes the range of a whole formula from its inputs' ranges, and **`Formula.range_sound`** proves the true value lies inside it. Dividing by a range that contains zero gives no range (`div_across_zero`), so nothing can pass on it. **`LandsIn.sound`** turns "the result lies in this band" into a check Lean computes. |
 | `Layers.lean` | **Which layer a result rests on**: `Layer` is core, borrowed or measured, strongest first. **`layerOf`** reads it from a theorem's hypotheses (a range from `Interval` outside any `Cites` is measured, a `Cites` is borrowed, otherwise core; the conclusion is never read). **`weakest_layer`**: local checks, record by record and edge by edge, bound a record's mark by the layer of anything beneath it at any depth. A link's `lean:` entry declares `layer:`, and the Lean workflow requires it to equal `layerOf`. |
-| `Statements/D*.lean` | **Needs and promises.** One `def … : Prop` per bound theorem, apart from its proof: the hypotheses are what it needs (`Cites` hypotheses name the sources), the conclusion is what it promises, and the doc comment is the link's `shows:` line. The definitions the claims are stated in (`me`, `dV`, `bound`, …) live here too, under their old names. A link's `lean:` entry names its `statement`; the Lean workflow requires the theorem's type to equal the statement exactly (Lean `Expr` equality, binder names aside) and `shows:` to equal its doc comment. Editing a statement sends every link bound to it back to the gardener queue (`changed since checked`), even if the proof still builds. |
+| `Statements/*.lean` | **Needs and promises.** One `def … : Prop` per bound theorem, apart from its proof: the hypotheses are what it needs (`Cites` hypotheses name the sources), the conclusion is what it promises, and the doc comment is the link's `shows:` line. The definitions the claims are stated in (`me`, `dV`, `bound`, …) live here too, under their old names. A link's `lean:` entry names its `statement`; the Lean workflow requires the theorem's type to equal the statement exactly (Lean `Expr` equality, binder names aside) and `shows:` to equal its doc comment. Editing a statement sends every link bound to it back to the gardener queue (`changed since checked`), even if the proof still builds. |
 | `WeakestLink.lean` | **`weakest_link`**: if every edge passes the local check, a checked crosslink is no stronger than the **cap** of anything it rests on, along any chain of checked crosslinks, at any depth. A chain stops at the first record that is not a checked crosslink (a link, card, attempt, example or unlabelled record has no dependencies here, as in Python), and a target with no cap (a DERIVED or IMPORTED link, a REPRODUCED card, the uncapped cross-axis refs) limits nothing. **`no_cycle`**: a level certificate rules out `depends_on` cycles. **`answered_needs_established`** and **`unbacked_irrelevant`**: a question is answered only by an ESTABLISHED answer, and ruling rivals out never changes its status. |
 | `Check.lean` | The checker `atlas-check` runs, line for line like `verify.weakest_link.analyse`. **`Check.sound`** is conditional: *if* it reports no flag, the promise above holds for every such chain in the graph it read. Today it reports 6 flags, so `Check.sound` does not yet apply to the real graph; and only 5 of 546 crosslinks have typed `depends_on`. The program also checks, on every run, that the proved `flags` list and the printed report agree edge by edge (`proved_flags_match_report`). |
 
@@ -77,6 +78,24 @@ hypotheses tied to the link's sources is part of next step 1.
 | d11 Λ < 0 lifetime | 14.51, 17.53, x ≥ −7.09, x ≥ −53.9 | the Friedmann solution; π between 3.14159 and 3.14160 |
 | us27 arrow of time | not here: it is a simulation run, approved by reproduction (the gate), not by proof | |
 
+## Measured numbers
+
+`AtlasRules/Measured/` uses the ranges on real cards. A source is cited for what it reports: a value
+and a standard uncertainty. "The true value lies within k uncertainties" is more than the source
+says, so where a theorem needs it, it is a separate hypothesis with k in the statement. A formula
+being *outside* the range needs no such assumption.
+
+| | Checked by Lean | Still assumed or imported |
+|---|---|---|
+| `Hydrogen.verdict` (d9) | the card's rule over the whole 1σ box: stable for every allowed Q and E below 1.482 × our α, unstable for every one above 2.731 × | Q, E and errors (`borsanyi2015`); Q and E within 1σ; linear scaling; mₑ |
+| `Alpha.z_dirac` (d5) | ⌊1/α⌋ = 137 anywhere within a million uncertainties of CODATA 2022 | the CODATA value; that Z_Dirac is ⌊1/α⌋ |
+| `Alpha.eddington_outside`, `wyler_outside`, `pi_sum_outside` | 136 and 137, Wyler's formula, and 4π³ + π² + π miss CODATA 2022 by more than 1,000,000, 3,800 and 14,000 uncertainties | the CODATA value; π between 3.14159265 and 3.14159266; Wyler's formula as published (not cited) |
+| `Alpha.bench_band_from_sources`, `wyler_fails_bench` | the bench's `c.alpha-value` band is exactly five uncertainties around four measurements, and rejects Wyler | the four measurements; the choice of five |
+| `Alpha.cesium_rubidium_conflict` | no value is within four uncertainties of both the cesium and the rubidium result | the two measurements |
+
+`test_bench_alpha_band_is_the_one_lean_proves` fails if the bench's band and Lean's ever differ.
+`Alpha.z_dirac` is not bound to the d5 link yet: the link does not list `codata2022` as a source.
+
 Small finding: README d10's old value "125 / 2.17 ≈ 57.5" holds with the unrounded ratio
 0.685/0.315 = 2.1746; 125/2.17 itself is 57.6. The number is right; the displayed divisor is rounded.
 
@@ -116,7 +135,8 @@ and whether a formal statement says what the card means in words.
    stay unbound.
 2. **Add Mathlib** to prove the calculus hypotheses (d1, d2, d11) and the irrational bounds (ln 2, π).
 3. **Type the six legacy refs** so the weakest-link flags become enforced errors or go away.
-4. **Verified numerics** (interval arithmetic) for results like d2's eigenvalues.
+4. **Verified numerics** for results like d2's eigenvalues. Interval arithmetic for formulas is in
+   `Interval.lean`; an eigenvalue scan also needs a proved bound on the integration error.
 
 Why core Lean first: it builds in seconds with no large download, and it keeps outside facts
 visible as hypotheses or named definitions, which matches the Atlas's own IMPORTED / ASSUMED /
