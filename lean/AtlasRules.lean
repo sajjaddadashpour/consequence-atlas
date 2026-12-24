@@ -1,5 +1,6 @@
 import AtlasRules.Labels
 import AtlasRules.Cites
+import AtlasRules.Layers
 import AtlasRules.WeakestLink
 import AtlasRules.Check
 import AtlasRules.Derivations.Common

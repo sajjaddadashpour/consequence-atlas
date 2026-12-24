@@ -70,6 +70,7 @@
         "required": [
           "theorem",
           "statement",
+          "layer",
           "shows",
           "inputs"
         ],
@@ -83,6 +84,14 @@
             "type": "string",
             "pattern": "^Atlas\\.Statements(\\.[A-Za-z_][A-Za-z0-9_']*)+$",
             "description": "The statement the theorem must prove exactly: a `def ... : Prop` in lean/AtlasRules/Statements/ whose hypotheses are what it needs and whose conclusion is what it promises. The Lean workflow requires the theorem's type to be this statement (up to binder names) and `shows` to be its doc comment."
+          },
+          "layer": {
+            "enum": [
+              "core",
+              "borrowed",
+              "measured"
+            ],
+            "description": "The layer the theorem rests on, strongest first: core (nothing borrowed), borrowed (a Cites hypothesis names a source), measured (a hypothesis puts a value in a range, outside any Cites). The Lean workflow requires it to equal Atlas.layerOf of the theorem's type (lean/AtlasRules/Layers.lean)."
           },
           "shows": {
             "type": "string",

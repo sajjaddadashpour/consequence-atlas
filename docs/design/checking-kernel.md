@@ -108,6 +108,20 @@ starts only after the one before it merges.
    the core, on cited sources, or on measured intervals; the kernel's mark for a chain is the
    weakest layer anywhere beneath it (the weakest-link rule of `WeakestLink.lean`, applied to
    layers instead of labels, and proved the same way).
+
+   *Built (Dec 24):* `lean/AtlasRules/Layers.lean` defines `Layer` (core, borrowed, measured,
+   strongest first), `weakest` with its laws, and **`weakest_layer`**: if each record's mark is no
+   stronger than its own layer and no stronger than the mark of anything it rests on, then it is
+   no stronger than the layer of anything beneath it, at any depth. **`layerOf`** reads a
+   theorem's layer from its hypotheses only: measured if one puts a value in a range from
+   `Interval` outside any `Cites` (the PR 168 convention: a source reports v and u, "within k·u"
+   is our assumption), borrowed if one is a `Cites`, otherwise core. A range in the conclusion
+   assumes nothing. Each `lean:` entry declares `layer:`, and the Lean workflow requires it to
+   equal `layerOf`. The kernel's `chain_layers` gives every record with a bound theorem at or
+   beneath it the weakest layer there, plus how many records beneath have no theorem at all (no
+   layer covers those, so a chain mark is never read as "all proved"). A test checks these marks
+   against the local condition of `weakest_layer` on the real graph. The layer shows in the
+   gardener queue only, not on the site, and it never raises a label.
 4. **Defeasible reasoning.** An argument framework in Lean (arguments, an attack relation, the
    grounded extension as a least fixed point). Proved: the grounded extension exists and is
    unique; strict arguments (core, borrowed, measured) are never attacked, so withdrawing a
