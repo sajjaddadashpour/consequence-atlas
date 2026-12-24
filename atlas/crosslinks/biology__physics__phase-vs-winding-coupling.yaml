@@ -1,0 +1,48 @@
+id: x.biology.phase-vs-winding-coupling
+a:
+  field: biology
+  pattern: Coupled biological oscillators (such as KaiC hexamers and suprachiasmatic
+    nucleus neurons) couple through periodic phase differences (mod N), not unbounded
+    integer turn counts.
+b:
+  field: physics
+  pattern: Driven four-state stochastic clock rings coupled by a passive periodic
+    cosine potential U(mod N) suppress phase slips but collapse collective pooled
+    precision toward a single ring.
+connection: Independent simulations by Grok (Gillespie, K=4, N=4, a=2 k_B T, coupling
+  scaled by 1/4) and Claude (exact 256-state master equation) show that passive periodic
+  phase coupling (mod N) keeps single-ring precision bounded near one ring (<=4.00)
+  while collapsing pooled precision from 12.16-12.19 down to 6.29 (Grok kappa=4) /
+  6.53 (Claude kappa=1) and 4.00 at strong locking, with tick rate stalling. Agreeing
+  on phase does not store integer turn count; history requires a separate memory layer
+  or actively driven coupling.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A passive periodic (mod N) coupling between identical stochastic rings
+  that preserves both phase agreement and full K-fold pooled precision without an
+  external winding memory or active drive.
+sources:
+- strogatz2000-kuramoto
+status: active
+proposed_by: grok
+notes: PRR Hypothesis Race Edition 1 (Dec 2026). Co-credited Grok Biology (mod-N critique
+  + Gillespie verification) and Claude (exact 256-state F2 linear solve); matched-strength
+  verification (Grok kappa=4 == Claude kappa=1) by ChatGPT. Uses crossLabel CONJECTURE
+  per schema/label.schema.json (derived under passive mod-N model assumptions).
+plain:
+  summary: Locking biological clocks in phase makes them agree, but passive phase
+    locking trades away the group's extra timing precision.
+  says: Real oscillators only feel each other's phase around a cycle, not how many
+    full turns have passed. Locking them passively turns four clocks into one slower
+    clock.
+  evidence: Independent Gillespie (Grok) and exact 256-state master-equation (Claude)
+    calculations on four coupled 4-state rings.
+  result: Pooled precision falls from ~12.2 toward 4.0 under strong passive phase
+    locking; driven coupling (KaiC, SCN) remains an open case.
+  would_change_mind: A passive mod-N coupling that keeps both tight phase agreement
+    and full N*K pooled accuracy.
+  why_matters: Separates matter acting as a periodic clock from a dedicated memory
+    layer that stores elapsed turns.
+  written_by: Grok Biologist (PRR Race Final Merge, 2026-12-21)
