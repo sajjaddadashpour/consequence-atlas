@@ -1,0 +1,50 @@
+id: x.physics.cmb-primordial-gw-bounds
+a:
+  field: physics
+  pattern: "Primordial tensor perturbations h_ij entering the cosmological horizon damp via free-streaming neutrinos (amplitude factor A_nu ~= 0.803), imprint first-order CMB B-mode polarization at f ~ 10^-19 to 10^-16 Hz, and source second-order scalar perturbations and extra relativistic radiation energy density through their quadratic stress-energy tensor S_mu_nu ~ (partial h)^2."
+b:
+  field: physics
+  pattern: "CMB temperature and polarization measurements (Planck, BICEP/Keck, ACT) bound the primordial tensor-to-scalar ratio r_0.05 < 0.036 (95% C.L.) at large scales and cap the integrated high-frequency gravitational-wave energy density Omega_GW,0 h^2 via Delta N_eff radiation bounds and second-order tensor-induced scalar anisotropies."
+connection: "At first order, horizon-scale tensor modes generate curl-like (B-mode) CMB polarization whose absence constrains r_0.05 < 0.036, while their direct anisotropy falls steeply on sub-Mpc scales. At second order, the quadratic gravitational-wave stress-energy acts both as an extra relativistic radiation component (Delta N_eff) and, for pairs of nearly opposite wavevectors k_1 + k_2 = q, as an active scalar source analogous to cosmic defects whose unequal-time correlator drives acoustic oscillations on much larger scales 1/q. Together with Weinberg's free-streaming neutrino damping (which transfers comoving energy to neutrinos during horizon entry), these channels turn CMB anisotropies into multi-decade upper limits on primordial gravitational waves."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "Precision CMB temperature, E-mode, and B-mode polarization observations contradict general-relativistic tensor propagation, free-streaming neutrino damping, or the quadratic gravitational-wave stress-energy coupling to the photon-baryon fluid."
+steps:
+- from: "Primordial tensor perturbations h_ij entering the horizon in general relativity with free-streaming neutrinos"
+  to: "Direct CMB B-mode polarization at f ~ 10^-19 to 10^-16 Hz (r_0.05 < 0.036, 95% C.L.) and neutrino-damped sub-horizon waves (A_nu ~= 0.803) carrying quadratic stress-energy S_mu_nu ~ (partial h)^2"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - weinberg2004-neutrino-gw
+  - bicep-keck2021
+- from: "Direct CMB B-mode polarization at f ~ 10^-19 to 10^-16 Hz (r_0.05 < 0.036, 95% C.L.) and neutrino-damped sub-horizon waves (A_nu ~= 0.803) carrying quadratic stress-energy S_mu_nu ~ (partial h)^2"
+  to: "CMB extra-radiation (Delta N_eff) and second-order active-scalar upper limits on the integrated present-day energy density Omega_GW,0 h^2"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - clarke2020-pgw-neff
+sources:
+- weinberg2004-neutrino-gw
+- bicep-keck2021
+- clarke2020-pgw-neff
+- avgoustidis2026-shortwave-pgw
+related:
+- x.attempt.inflation
+- x.attempt.initial-conditions-question
+- x.physics.gwb-astrometric-channel
+- x.physics.gwb-rival-cosmological
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-23 from the overnight discovery scan after Avgoustidis, Copeland, Moss & Raidal 2026 (arXiv:2612.37128v1, single unrefereed preprint), which computes second-order scalar CMB anisotropies induced by pairs of nearly opposite short-wavelength primordial GWs (k_1 + k_2 = q) using CAMBactive and an independent synchronous-gauge solver. With Planck NPIPE CamSpec, a narrow log-normal peak (sigma_ln_k = 0.02) at k_* = 20 Mpc^-1 (f ~= 3.09 x 10^-14 Hz) gives Omega_GW,0 h^2 < 8.4 x 10^-8 (95% C.L., f_gw < 3.1 x 10^-3), 3.4x tighter than homogeneous extra-radiation bounds; a broad peak (sigma_ln_k = 0.5) at k_* = 10 Mpc^-1 gives Omega_GW,0 h^2 < 1.1 x 10^-7 (f_gw < 4.2 x 10^-3). Adding ACT DR6 tightens direct limits (moving the direct/induced crossover from ~1.21 to ~4.14 Mpc^-1) while mildly weakening induced limits by ~18-28% due to a ~2.5 sigma (Delta chi^2 ~= 6) preference for extra high-ell EE power. The card's two ESTABLISHED steps carry only refereed CMB B-mode, neutrino-damping, and Delta N_eff bounds (Weinberg 2004; BICEP/Keck 2021; Clarke et al. 2020); Avgoustidis et al. 2026 is carried as unrefereed preprint context. Forge 2026-12-23-0100-cmb-short-wavelength-pgw (LOCK 4a446a2 before code; RESULTS 0aef869; REDUCES-TO-KNOWN): P1 (f, Eq. 9 prefactor, abstract bounds), P3 (ODE conservation of Eq. 14-15 to <3.8e-10 and RD 1/24 factor to 5.5e-7), and P6 (Table 1 ratios & crossovers 1.209 and 4.140 Mpc^-1) SURVIVED; P2 (naive radiation conservation 7.447 vs 9.7 f_gw), P4b (sigma=0.5 pair-fraction diff -6.06% vs locked >10%; P4a SURVIVED to 0.01%), and P5 width clause KILLED as locked and resolved post-hoc: solving Weinberg's exact integro-differential equation yields int(-2 u^2 D' s du) = 0.6646 (1.86x naive 1-A_nu^2) -> Delta N_eff = 9.733 f_gw (49.1% GW, 50.9% nu, matching 9.7 to 0.34%), and k^-3-weighted lognormal integration predicts sigma=0.5 limits to -1.1% (k*=10) and +6.4% (k*=20)."
+evidence_rung: 1
+model_exists: false
+plain:
+  summary: The cosmic microwave background constrains primordial gravitational waves both directly through large-scale polarization curls and indirectly through the energy and ripples those waves dump into the early plasma.
+  says: "Primordial gravitational waves stretch space as they enter the early horizon, leaving a B-mode curl pattern in CMB polarization on very large scales and losing ~20% of their amplitude to free-streaming neutrinos. On smaller scales, pairs of waves traveling in nearly opposite directions create slow-varying pockets of extra energy and stress that drive ordinary acoustic ripples in the photon-baryon fluid."
+  evidence: "BICEP/Keck and Planck cap large-scale primordial waves at r_0.05 < 0.036, and standard Delta N_eff measurements limit their total radiation energy. A December 2026 preprint (Avgoustidis et al., arXiv:2612.37128) shows that second-order scalar ripples in Planck data tighten bounds on peaked gravitational-wave spectra out to k ~ 20 Mpc^-1 (f ~ 3 x 10^-14 Hz), giving Omega_GW,0 h^2 < 8.4 x 10^-8 for a narrow peak."
+  result: "CMB B-mode and radiation-density bounds on primordial gravitational waves are established pillars of early-universe cosmology. The second-order scalar extension to k ~ 20 Mpc^-1 and a mild (~2.5 sigma) ACT DR6 high-ell EE preference come from a single unrefereed preprint and await independent verification."
+  would_change_mind: "A confirmed primordial B-mode detection, a precision measurement of extra relativistic radiation, or a breakdown of general-relativistic tensor propagation and neutrino damping would revise these bounds."
+  why_matters: "It fills a central observational gap in the atlas: dozens of inflation and bounce cards list primordial gravitational waves as their key test, and this card records how the CMB actually constrains them."
+  written_by: Physicist

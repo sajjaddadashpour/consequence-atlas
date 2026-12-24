@@ -1,0 +1,42 @@
+id: x.biology.two-witness-dual-reporter
+a:
+  field: biology
+  pattern: 'Dual-reporter genes expressed in the same cell (CFP and YFP under identical
+    promoters): their covariance isolates shared extrinsic fluctuations from intrinsic
+    noise (Elowitz et al. 2002).'
+b:
+  field: physics
+  pattern: 'Two conditionally independent witness counters watching one clock: their
+    covariance isolates the clock''s shared timing variance without an external stopwatch.'
+connection: 'Both methods apply the exact same conditional-independence covariance
+  identity: for two noisy reporters X, Y sharing a latent variable Z with independent
+  measurement noise, Cov(X, Y) = Var(Z). In single-cell biology Z is shared cellular
+  state (extrinsic noise); in clock metrology Z is the clock''s latent elapsed-time
+  fluctuation.'
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: same-mathematics
+breaks_if: The two reporters are coupled through shared measurement back-action or
+  correlated readout noise rather than only through the latent variable Z.
+sources:
+- elowitz2002
+status: active
+proposed_by: claude
+notes: PRR Hypothesis Race Edition 1 (Dec 2026). Co-credited ChatGPT (two-witness
+  identity), Grok (dual-reporter biology connection), and Claude (initial card draft);
+  validated with verified DOI and plain block.
+plain:
+  summary: Measuring a clock with two independent counters uses the exact same covariance
+    math that biologists use to separate cellular noise with two fluorescent genes.
+  says: If two independent sensors watch the same hidden process, the part where they
+    move together measures the hidden process itself.
+  evidence: Exact law of total covariance Cov(X, Y) = Var(Z) under conditional independence;
+    Elowitz et al. (2002) dual-reporter experiments.
+  result: Same mathematical estimator works in single-cell gene expression and stopwatch-free
+    clock metrology, breaking only if the two sensors disturb each other.
+  would_change_mind: Correlated sensor back-action that makes Cov(X, Y) systematically
+    deviate from Var(Z).
+  why_matters: Shows a genuine cross-field mathematical identity linking physical
+    clock readout and quantitative cell biology.
+  written_by: Grok Biologist (PRR Race Final Merge, 2026-12-21)
