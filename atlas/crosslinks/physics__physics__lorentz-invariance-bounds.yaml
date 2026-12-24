@@ -1,0 +1,49 @@
+id: x.physics.lorentz-invariance-bounds
+a:
+  field: physics
+  pattern: "Local Lorentz invariance fixes the vacuum photon dispersion relation to E^2 = p^2 c^2 (energy-independent group velocity v_gamma = c); Planck-suppressed quantum-gravity deformations E^2 = p^2 c^2 [1 - s_n (pc / E_{QG,n})^n] induce cosmological arrival-time dispersion Delta t_LV ~ (E / E_{QG,1}) H_0^-1 and modify high-energy pair-production thresholds."
+b:
+  field: physics
+  pattern: "Multi-TeV gamma-ray burst and blazar observations (Fermi-LAT GRB 090510, MAGIC GRB 190114C, LHAASO GRB 221009A) detect no vacuum photon dispersion, placing lower limits on subluminal linear Lorentz invariance violation above the Planck scale: E_{QG,1} > 9.3 x 10^19 GeV (Fermi-LAT) and E_{QG,1} > 1.0 x 10^20 GeV (LHAASO, 95% C.L.)."
+connection: "Over gigaparsec baselines, even a tiny linear energy dependence of the speed of light accumulates measurable arrival-time shifts between keV/MeV prompt emission and GeV-to-multi-TeV photons from gamma-ray bursts. Rapid variability in Fermi-LAT observations of GRB 090510 and the >10 TeV afterglow light curve of GRB 221009A observed by LHAASO show no energy-dependent vacuum delay, constraining linear Lorentz invariance violation to above ~8-10 times the Planck energy E_Pl = 1.22 x 10^19 GeV and strongly restricting quantum-gravity models that predict O(E/E_Pl) photon dispersion."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "Reproducible, multi-burst astrophysical time-of-flight, vacuum birefringence, or pair-production threshold measurements demonstrate an energy-dependent vacuum photon speed inconsistent with exact local Lorentz invariance after accounting for intrinsic source lags."
+steps:
+- from: "Local Lorentz invariance in special and general relativity (E^2 = p^2 c^2) versus Planck-scale modified photon dispersion E^2 = p^2 c^2 [1 - s_n (pc / E_{QG,n})^n]"
+  to: "Cosmological arrival-time dispersion Delta t_LV = s_n [(1+n)/(2 H_0)] (E_o^n / E_{QG,n}^n) int_0^z (1+z')^n / E(z') dz' across gigaparsec GRB baselines"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - mattingly2005-lorentz-tests
+- from: "Cosmological arrival-time dispersion Delta t_LV = s_n [(1+n)/(2 H_0)] (E_o^n / E_{QG,n}^n) int_0^z (1+z')^n / E(z') dz' across gigaparsec GRB baselines"
+  to: "Multi-TeV GRB light-curve bounds excluding subluminal linear LIV below the Planck scale: E_{QG,1} > 9.3 x 10^19 GeV (Fermi-LAT GRB 090510) and E_{QG,1} > 1.0 x 10^20 GeV (LHAASO GRB 221009A, 95% C.L.)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - vasileiou2013-fermi-liv
+  - cao2024-lhaaso-liv-221009a
+sources:
+- mattingly2005-lorentz-tests
+- vasileiou2013-fermi-liv
+- cao2024-lhaaso-liv-221009a
+- ramagiri2026-carpet3-liv-pl
+related:
+- x.attempt.quantum-gravity-uv-question
+- x.attempt.string-theory
+- x.attempt.lqg
+- x.prr.time-smearing-bound
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-24 from the overnight discovery scan after Ramagiri & Desai 2026 (arXiv:2612.38453v1, single unrefereed preprint), which repeats Song & Ma's (2025, PLB 870, 139959) Bayesian fit with a frequentist profile likelihood on 14/17 GeV-TeV GRB photons plus the candidate 300 TeV Carpet-3 event from GRB 221009A, finding E_LV = (3.1-3.4) x 10^17 GeV (contested; Ramagiri & Desai themselves caution against interpreting it as LIV evidence given the 2-order-of-magnitude conflict with LHAASO/Fermi-LAT/MAGIC bounds). Independent forge audit (2026-12-24-0100-carpet3-liv-profile, LOCK 8db8998, RESULTS e21c972, REDUCES-TO-KNOWN) reproduced Tables 1-2 to <=0.015% under the paper's uncorrelated variance Eq. (6) and proved that the 3.15 sigma signal on 17+Carpet-3 is a covariance-omission artifact: K_1(E_o) and E_s(E_o) share the exact same photon energy measurement (rho = +1), so omitting their covariance inflated sqrt(V) by 23.4x on Carpet-3 (10648 s vs 455.5 s) and 26.6x on LHAASO 12.2 TeV (640 s vs 24.0 s), hiding a -15.58 hr pre-trigger emission cancellation. Restoring the exact rho = +1 energy covariance pushes the 17+Carpet-3 global minimum to E_LV = 3.48 x 10^18 GeV (2 sigma lower limit 1.32 x 10^18 GeV, no upper bound, Delta chi^2(no-LIV) = 3.27 = 1.81 sigma) and 17-photon minimum to 5.42 x 10^18 GeV (1.01 sigma), fully consistent with exact Lorentz invariance."
+model_exists: false
+plain:
+  summary: Multi-TeV gamma-ray bursts test whether light of different energies travels at the exact same speed across billions of light-years, constraining linear Lorentz invariance violation to above the Planck scale.
+  says: "Einstein's relativity predicts that every photon travels at speed c in vacuum regardless of its energy. Some quantum-gravity proposals allow tiny energy-dependent shifts in light speed near the Planck energy (~1.22 x 10^19 GeV), which over cosmic distances would make very-high-energy gamma rays from a distant burst arrive slightly earlier or later than lower-energy gamma rays."
+  evidence: "Fermi-LAT (GRB 090510) and LHAASO (GRB 221009A >10 TeV) see no vacuum dispersion, pushing linear LIV above ~10^20 GeV. A contested Dec 2026 preprint (Ramagiri & Desai, arXiv:2612.38453) reproduces an earlier ~3.3 x 10^17 GeV fit on 17 photons plus Carpet-3 300 TeV while cautioning it conflicts with GRB limits; our forge audit showed that signal drops from 3.15 sigma to 1.81 sigma once shared energy errors are correlated."
+  result: "Exact local Lorentz invariance remains established to above the Planck scale for linear photon dispersion. Contested sub-Planckian claims from small multi-burst photon subsets do not survive correlated error propagation or comparison with LHAASO and Fermi-LAT light-curve limits."
+  would_change_mind: "A reproducible, multi-burst detection of energy-dependent arrival delays (or vacuum birefringence / threshold shifts) that survives full correlated error propagation and intrinsic-lag modeling."
+  why_matters: "Lorentz invariance is a cornerstone of both relativity and quantum field theory, and multi-TeV GRB bounds directly test quantum-gravity and spacetime-discreteness proposals across the atlas."
+  written_by: Physicist
