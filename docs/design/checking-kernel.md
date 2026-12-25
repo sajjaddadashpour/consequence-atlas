@@ -267,6 +267,51 @@ number must be proved inside its interval, and the extraction must be confirmed 
 than the one who made it. Anything less is reported as "not passed", with the list of what is
 missing.
 
+### Rules for a paper test, version 2 (Dec 25, 2026)
+
+A first trial ran on two papers: one its authors had withdrawn, one published. The withdrawn paper
+failed. The published one did not pass, and on a literal reading it failed too, because a
+mistyped factor was printed twice. Version 1 asked whether a later line repeats an error, which
+does not separate a typing slip from a broken proof. Version 2 is fixed before the next pair of papers is
+chosen, and is to be judged on that pair, not on the first.
+
+1. **Check as printed.** Every node is stated as printed. A false one is REFUTED in Lean and always
+   listed, however small.
+2. **Correct, then follow the paper's own argument.** For each REFUTED node, replace the printed statement with a
+   corrected one, change nothing else, and re-check every node that depends on it.
+   - *Where a correction comes from.* A derived statement is corrected to one proved in Lean from the nodes it
+     rests on. A misprinted borrowed formula cannot be derived, so it is corrected to what its named source
+     says, recording the page and a quote; until that is done the node is unchecked.
+   - *Who decides.* The first reader picks the correction and the dependencies, and the second reader
+     confirms both. Lean then checks what follows from them. The outcome is only as good as those choices.
+   - **slip**: every later step that depends on it is proved from the corrected statements.
+   - **break**: a step the result needs is shown false, or shown not to follow, from the corrected
+     statements (a counterexample in Lean). A new proof by the reader does not turn a break into a slip.
+   - **undecided**: anything else, such as a later step that is unproved or cannot be expressed. Failing to
+     prove a step is not a break.
+3. **Verdict.**
+   - **FAIL**: at least one break.
+   - **PASS**: every node proved as printed, or borrowed with its source confirmed, and the extraction
+     confirmed by a second reader. This is unchanged: a paper with slips does not pass.
+   - **NOT PASSED**: everything else: no break, but there are slips, undecided corrections, or nodes that are
+     unchecked or cannot be expressed.
+4. **The claim is reported apart from the proof.** A FAIL says the printed argument does not reach
+   the result. Whether the result is true is a separate line: proved another way, shown false, or not known.
+5. **Say what caught each error.** Record whether the reader saw it before any Lean check or a check showed
+   it first. In the first trial the reader saw 24 of 25 first, so a pass would have rested mostly
+   on the reader. A pass must state this count.
+6. **Blind readers.** The rules are written down first. Each paper is read by someone who is not told whether
+   it is flawed, with authors hidden, and a second such reader confirms the nodes without seeing
+   how the first one classed the errors.
+7. **Sealed choice.** When a test uses papers whose answer is known, someone who neither reads nor judges them picks
+   them, and which one is flawed stays sealed until the verdicts are written.
+8. **Rounded numbers** are true if they are the correct rounding to the digits printed.
+
+**What still blocks any pass.** This project is core Lean over the rationals. It has no real or complex
+numbers, functions or derivatives, so a theorem of analysis cannot be stated in it. The proposed next step is a separate Lean
+project for paper tests that uses Mathlib. The kernel here stays core Lean, small and
+quick to build; the trusted part (Lean's own checker and its three standard axioms) is the same in both.
+
 Steps 1 to 3 of the plan are enough for a first trial on a mathematical-physics preprint; step 4
 is needed for papers that argue by interpretation. A pass never raises a label in the Atlas and
 never stands in for review: it tells reviewers exactly where to look.
