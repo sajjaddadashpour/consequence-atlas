@@ -142,7 +142,8 @@ def chain_layers(records: dict[str, tuple[str, dict]], deps: dict[str, set[str]]
 
     `layer` is the weakest layer over every record with a theorem at any depth beneath (itself
     included), the mark `Atlas.weakest_layer` bounds; `unproved` counts the records beneath with no
-    theorem, which no layer covers. Records with nothing bound at or beneath them are left out."""
+    theorem, which no layer covers; `numbers` lists the outside numbers those theorems take from
+    definitions (each entry's `numbers:`), which no layer covers either. Records with nothing bound at or beneath them are left out."""
     own = {rid: own_layer(doc) for rid, (_, doc) in records.items()}
     out: dict[str, dict] = {}
     for rid in records:
@@ -156,7 +157,10 @@ def chain_layers(records: dict[str, tuple[str, dict]], deps: dict[str, set[str]]
             todo.extend(deps.get(x, ()))
         bound = [own[x] for x in seen if own[x] is not None]
         if bound:
-            out[rid] = {"layer": weakest_layer(bound), "unproved": sum(1 for x in seen if own[x] is None)}
+            numbers = sorted({n for x in seen for e in records[x][1].get("lean") or [] if isinstance(e, dict)
+                              for n in e.get("numbers") or []})
+            out[rid] = {"layer": weakest_layer(bound), "unproved": sum(1 for x in seen if own[x] is None),
+                        "numbers": numbers}
     return out
 
 

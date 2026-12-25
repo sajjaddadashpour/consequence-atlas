@@ -332,6 +332,7 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
             "lane": LANES[lane], "why": why, "weight": total, "direct": direct,
             "route": code, "route_words": words, "mark": kernel.mark(doc),
             "layer": (chains.get(rid) or {}).get("layer"), "unproved_beneath": (chains.get(rid) or {}).get("unproved"),
+            "numbers_beneath": (chains.get(rid) or {}).get("numbers"),
             "uncited": bool(flags[rid]["uncited"]),
             "_key": (lane, -total, -kernel.LABEL_ORDER.get(label or "", -1), not flags[rid]["uncited"], rid),
         })
@@ -352,12 +353,14 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
 
 
 def _layer_cell(r: dict) -> str:
-    """The weakest layer of the proved chain under a record, and how many records beneath it have no
-    theorem (lean/AtlasRules/Layers.lean)."""
+    """The weakest layer of the proved chain under a record, how many records beneath it have no
+    theorem, and the outside numbers its theorems take from definitions (lean/AtlasRules/Layers.lean)."""
     if not r.get("layer"):
         return ""
     gap = r.get("unproved_beneath") or 0
-    return r["layer"] + (f", {gap} unproved beneath" if gap else "")
+    numbers = [n.rsplit(".", 1)[-1] for n in r.get("numbers_beneath") or []]
+    return (r["layer"] + (f", {gap} unproved beneath" if gap else "")
+            + (f", uses {', '.join(numbers)} as defined" if numbers else ""))
 
 
 def markdown_by_weight(result: dict, limit: int | None) -> str:

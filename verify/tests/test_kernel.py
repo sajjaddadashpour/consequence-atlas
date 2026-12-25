@@ -310,9 +310,9 @@ def test_chain_layer_is_the_weakest_bound_layer_beneath():
     deps = {"top": {"mid", "side"}, "mid": {"low", "bare"}, "low": set(), "side": set(), "bare": set(),
             "alone": set()}
     got = kernel.chain_layers(records, deps)
-    assert got["top"] == {"layer": "measured", "unproved": 2}
-    assert got["mid"] == {"layer": "measured", "unproved": 1}
-    assert got["side"] == {"layer": "borrowed", "unproved": 0}
+    assert got["top"] == {"layer": "measured", "unproved": 2, "numbers": []}
+    assert got["mid"] == {"layer": "measured", "unproved": 1, "numbers": []}
+    assert got["side"] == {"layer": "borrowed", "unproved": 0, "numbers": []}
     assert "alone" not in got and "bare" not in got
     assert kernel.weakest_layer([]) == "core"
 

@@ -448,3 +448,38 @@ def test_layer_of_reads_hypotheses_only(tmp_path):
     read = dict(re.findall(r"^layer (\S+) (\S+)$", run.stdout, re.M))
     assert read == {"probe_core": "core", "probe_borrowed": "borrowed", "probe_measured": "measured",
                     "probe_cited_range": "borrowed", "probe_conclusion": "core", "probe_mixed": "measured"}, read
+
+
+def test_bound_theorems_list_their_defined_numbers(tmp_path):
+    """Review of PR 177: `layerOf` reads hypotheses only, so a measured value written into a
+    definition (alpha0, beta0, m_e) does not show in the layer. `Atlas.numbersOf` finds every
+    Rat-valued definition a theorem's type reaches, at any depth, and each `lean:` entry must list
+    exactly those under `numbers:` (none: leave it out)."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    rows = []
+    from verify.validate import validate_root
+    for d in validate_root(ROOT).documents:
+        if d.kind == "link" and isinstance(d.document, dict):
+            for e in d.document.get("lean") or []:
+                if isinstance(e, dict):
+                    rows.append((d.document["id"], e.get("theorem"), sorted(e.get("numbers") or [])))
+    names = sorted({t for _, t, _ in rows})
+    probe = tmp_path / "Numbers.lean"
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        "def Atlas.probeNum : Rat := 1 / 137\n"
+        "def Atlas.probeProp (x : Rat) : Prop := x < Atlas.probeNum\n"
+        "theorem Atlas.probe_hidden : Atlas.probeProp 0 := by unfold Atlas.probeProp Atlas.probeNum; decide +kernel\n"
+        "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        f"  for n in [`Atlas.probe_hidden, {', '.join('`' + n for n in names)}] do\n"
+        "    let some ci := (← getEnv).find? n | throwError \"missing {n}\"\n"
+        "    IO.println s!\"numbers {n} {String.intercalate \",\" (Atlas.numbersOf (← getEnv) ci.type)}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    read = {n: sorted(v.split(",")) if v else [] for n, v in re.findall(r"^numbers (\S+) ?(\S*)$", run.stdout, re.M)}
+    # a number two definitions deep is still found
+    assert read.pop("Atlas.probe_hidden") == ["Atlas.probeNum"], run.stdout
+    assert set(read) == set(names), run.stdout
+    for link, theorem, numbers in rows:
+        assert read[theorem] == numbers, f"{link}: {theorem} uses {read[theorem]}, the entry lists {numbers}"

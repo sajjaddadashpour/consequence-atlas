@@ -1,4 +1,5 @@
 import AtlasRules.Cites
+import Lean.Environment
 
 /-!
 # Which layer a result rests on
@@ -15,6 +16,15 @@ three layers, from strongest to weakest:
 `layerOf` reads the layer from a theorem's type, the way `citesOf` reads its sources: it looks only
 at the hypotheses (the binders of the `∀`), never at the conclusion, since a conclusion about a
 range ("Wyler's value is outside it") assumes nothing.
+
+**What the layer does not see.** A number written into a definition (`α₀ = 1/137.035999`, `β₀`,
+`me`, d7's `kB`) is not a hypothesis, so it does not lower the layer: `D9.stable_iff` reads core
+although it is stated with d9's `me`. Such numbers are flagged separately: **`numbersOf`** finds
+every `Rat`-valued definition under `Atlas` that a theorem's type reaches, at any depth, and each
+`lean:` entry lists them under `numbers:`, checked by the Lean workflow. A layer says what the
+hypotheses borrow or assume; `numbers:` says what the statement takes from definitions. Turning a
+defined number into a cited hypothesis (as `Measured.Alpha.z_dirac` does for α) is how it moves
+into a layer.
 
 **`weakest_layer`** is the weakest-link rule of `WeakestLink.lean`, applied to layers: if every
 record's mark is no stronger than its own layer and no stronger than the mark of anything it rests
@@ -154,6 +164,29 @@ def layerOf : Expr → Layer
   | .forallE _ t b _ => Layer.weaker (hypothesisLayer t) (layerOf b)
   | .mdata _ e => layerOf e
   | _ => .core
+
+open Lean in
+/-- The definitions under `Atlas` reached from an expression (`numbersOf` keeps the `Rat`-valued
+ones: the outside numbers a statement uses), following definitions to any depth (`fuel` bounds the depth).
+`layerOf` reads hypotheses only, so a measured value written into a definition (`α₀`, `β₀`, `me`)
+would otherwise pass unseen; each `lean:` entry lists these under `numbers:`, and the Lean workflow
+requires the list to equal what this finds. -/
+def definedNumbers (env : Environment) : Nat → Expr → NameSet → NameSet
+  | 0, _, seen => seen
+  | fuel + 1, e, seen =>
+    e.getUsedConstants.foldl (init := seen) fun acc c =>
+      if acc.contains c || !((`Atlas).isPrefixOf c) then acc
+      else match env.find? c with
+        | some (.defnInfo d) => definedNumbers env fuel d.value (acc.insert c)
+        | _ => acc
+
+open Lean in
+/-- The outside numbers of a theorem's type, sorted. -/
+def numbersOf (env : Environment) (e : Expr) : List String :=
+  ((definedNumbers env 64 e {}).toList.filter fun c =>
+    match env.find? c with
+    | some (.defnInfo d) => d.type == mkConst ``Rat
+    | _ => false).map toString |>.mergeSort (· ≤ ·)
 
 def Layer.name : Layer → String
   | .core => "core"

@@ -125,6 +125,16 @@ starts only after the one before it merges.
    layer covers those, so a chain mark is never read as "all proved"). A test checks these marks
    against the local condition of `weakest_layer` on the real graph. The layer shows in the
    gardener queue only, not on the site, and it never raises a label.
+
+   *Review fixes (Dec 25):* the layer reads hypotheses only, so a measured number written into a
+   definition passed unseen: d5's `z_dirac` (α written in as 1/137.035999) and d6's `coulomb`
+   (2.62e-12, no source named) both read core. table-length now binds `Measured.Alpha.z_dirac`,
+   which cites CODATA 2022 and reads measured, and lists codata2022 among its sources;
+   star-mass-window binds `D6.coulomb_cited`, which cites Adams 2019 eq. (24), the source the
+   coulomb-barrier link already checked. Numbers that stay definitions (`α₀`, `β₀`, `me`, `kB`, `e`)
+   are flagged instead of hidden: `numbersOf` finds every `Rat`-valued definition a theorem's
+   type reaches, each `lean:` entry lists them under `numbers:` (checked by the Lean workflow), and
+   the queue's layer column says "uses α₀ as defined". Today 10 of 27 entries list one.
 4. **Defeasible reasoning.** An argument framework in Lean (arguments, an attack relation, the
    grounded extension as a least fixed point). Proved: the grounded extension exists and is
    unique; strict arguments (core, borrowed, measured) are never attacked, so withdrawing a

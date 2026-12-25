@@ -15,4 +15,5 @@ import AtlasRules.Derivations.D9
 import AtlasRules.Derivations.D10
 import AtlasRules.Derivations.D11
 import AtlasRules.Measured.Alpha
+import AtlasRules.Statements.Alpha
 import AtlasRules.Measured.Hydrogen

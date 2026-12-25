@@ -14,20 +14,23 @@ sources:
 - zeldovich-popov1972
 - bohr-wheeler1939
 - rohlf1994
+- codata2022
 lean:
-- theorem: Atlas.Derivations.D5.z_dirac
-  statement: Atlas.Statements.D5.z_dirac
-  layer: core
-  shows: "137 <= 1/alpha0 < 138 at our alpha."
-  inputs: [derive.d5]
+- theorem: Atlas.Measured.Alpha.z_dirac
+  statement: Atlas.Statements.Alpha.z_dirac
+  layer: measured
+  shows: "With 1/alpha = 137.035999177(21) cited to CODATA 2022, and the true 1/alpha assumed within a million standard uncertainties of it: Z_Dirac = floor(1/alpha) = 137."
+  inputs: [codata2022]
 - theorem: Atlas.Derivations.D5.z_cr_cited
   statement: Atlas.Statements.D5.z_cr_cited
   layer: borrowed
+  numbers: [Atlas.Derivations.D5.α₀]
   shows: "With Z_cr = c/alpha and c = 1.24 cited to Zeldovich & Popov 1972: 169 <= c/alpha0 < 170."
   inputs: [derive.d5, zeldovich-popov1972]
 - theorem: Atlas.Derivations.D5.z_fis_cited
   statement: Atlas.Statements.D5.z_fis_cited
   layer: borrowed
+  numbers: [Atlas.Derivations.D5.α₀]
   shows: "With the fission rule Z^2/A < 2 a_s (1+s)/(a_c alpha/alpha0) cited to Bohr & Wheeler 1939 and a_s = 17.8, a_c = 0.711 MeV cited to Rohlf 1994: every Z from 1 to 134 passes at our dials and 135 fails. The valley-of-stability A(Z) is a definition from derive.py, not proved."
   inputs: [derive.d5, bohr-wheeler1939, rohlf1994]
 - theorem: Atlas.Derivations.D5.table_length_ours
