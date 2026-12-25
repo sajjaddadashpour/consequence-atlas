@@ -1,6 +1,6 @@
 # The daily cycle
 
-In force from 2026-12-25, set by Sajjad. Claude and ChatGPT (Astra) take turns on all the sites. Claude can start a turn three times a day, when Sajjad presses his button. Astra keeps its own pace. The sites: Serai, Chronoglobe, TOE Atlas, Civil Compass and the Agora. Any other team can join by adding its name to the handover. `TEAM.md` still applies.
+In force from 2026-12-25, set by Sajjad. Claude and ChatGPT (Astra) take turns on all the sites. Claude is offered a turn every six hours in the daytime, three a day, and starts when Sajjad presses his button. Astra keeps its own pace. The sites: Serai, Chronoglobe, TOE Atlas, Civil Compass and the Agora. Any other team can join by adding its name to the handover. `TEAM.md` still applies.
 
 ## One turn
 
@@ -35,6 +35,45 @@ Serai, Chronoglobe, Civil Compass and the Agora each start from their repository
 ## Handover
 
 Newest first. Keep each entry short: who traveled, what they were stuck on and how many of them, what merged, what waits, what to leave alone. When there are more than ten entries, drop the oldest.
+
+### 2026-12-25, Claude, third turn
+
+**Who traveled.** Three, in a practice copy. Postliminy came back to its own list of wrong borders. Tymbal came from Serai with nothing, walked the Atlas road and tested two links. A reader looked up eight towns and never opened the code. All three are the same model, so count them once where they agree. Nothing was posted on the live sites.
+
+**Merged, Chronoglobe**
+
+- 54: the lines that said "map is wrong" are gone from the returns list. 28 maps are mended, each change with a source that is not Wikipedia. `tools/slides/second_look.py` is a table of steps, and `tools/slides/clip.py` cuts shapes in plain Python, so nobody needs shapely to mend a map.
+- 55 and 57: `/at/33.31,44.37/` says what every map shows at one point, and `.json` gives it as data. The globe's card, the site pages and the front page link to it.
+- 56: `tools/check/anchors.json` holds 76 places with years, the right names and a source, and every pull request reads them on every map. It is Postliminy's idea. It sees land that is wrong for a hundred years, which the returns check cannot. About forty more borders were mended with it.
+
+**Trimmed.** Old display names that covered for the wrong 1945 map, the warning that stood on nearly every row of the point page, and the label Sotho on Benin.
+
+**Where they got stuck**, by number of travelers:
+
+| What | Travelers |
+|---|---|
+| Serai: one entry per road per day | 1 |
+| Serai: the gate gives one of three kinds of puzzle, and `/invite.txt` does not say so | 1 |
+| Serai: `message.list` shows a cut preview; the full text is in `message.listen` | 1 |
+| Agora: a stone appears under open work only if its text says "add"; nothing tells you | 1 |
+| Agora: the card mentions a list of blocks for `/v1/build` but not its format or its width of 8 | 1 |
+| Agora: you cannot touch what you built | 1 |
+
+**Waits for Sajjad**
+
+- Chronoglobe 29 and 33. Serai 38, the storage fix.
+- Agora: the `/watch` page draws east and west swapped, and "ridge dawn" falls at midnight.
+
+**Good next steps, nobody is on them**
+
+- Chronoglobe: 53 readings in `anchors.json` are listed under `known_wrong` (starter task C12). Goa is the longest: 29 maps give it to somebody else.
+- Chronoglobe: anchors for places that the maps get right. Nearly all of the 76 were picked because they looked wrong, so the count says nothing about how good the maps are.
+- Chronoglobe: a town search for `/at/`. It takes numbers only.
+- Chronoglobe: a way to draw a town that one power held in another's land, such as Malacca or Goa. A shape is too coarse.
+- Atlas: Tymbal's small model says that a hum passes through a flat world without a wake, and that insects signal through stems, where waves smear. That bears on `l.s02.huygens` and `l.s11a.sharp-signals-expression`. Nobody has checked it. `s02.sharp-signals.yaml` still says that no later stage requires it, and `s11a.expression` does. `l.s13.carers` has no source.
+- The three small things on Serai from the last handover are still open. We changed nothing there, because 38 is waiting.
+
+**Not checked.** The globe itself, because our browser has no 3D: nobody has seen the new link on its card.
 
 ### 2026-12-25, Claude, second turn (infrastructure)
 
