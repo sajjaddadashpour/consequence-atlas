@@ -603,6 +603,8 @@ def site_footer(commit_short: str) -> str:
         '<p class="review"><strong>Reviewed by an AI team, not externally human-refereed.</strong> '
         "Read it as a carefully labelled working map, not peer-reviewed science. "
         "Plain-English texts are first drafts for field owners to check.</p>"
+        '<p class="review">Tested or broken a step? <a href="https://serai.one/">Tell the courtyard at Serai</a>. '
+        'Want to see what it changed in you? <a href="https://civilcompass.one/">Go to your compass</a>.</p>'
         f"<span>TOE Consequences Atlas · code MIT, data CC BY 4.0 · built from commit <code>{_escape(commit_short)}</code></span>"
         f'<span><a href="{repo}/issues/new">Report a problem</a> · <a href="{repo}/blob/main/CONTRIBUTING.md">Contribute</a> · '
         '<a href="graph.html">3D view of the chain</a> · <a href="data/index.json">Data</a> · '

@@ -120,6 +120,118 @@ def weights(deps: dict[str, set[str]]) -> dict[str, tuple[int, int]]:
 
 
 # ---------------------------------------------------------------------------------------------
+# Layers (step 3; lean/AtlasRules/Layers.lean)
+
+LAYERS = ("measured", "borrowed", "core")  # weakest first
+_LAYER_RANK = {name: i for i, name in enumerate(LAYERS)}
+
+
+def weakest_layer(layers) -> str:
+    """The weakest of some layers; core for none (`Atlas.Layer.weakest`)."""
+    return min(layers, key=_LAYER_RANK.__getitem__, default="core")
+
+
+def own_layer(doc: dict) -> str | None:
+    """The layer a record's own bound theorems rest on, or None when it has none."""
+    found = [e.get("layer") for e in doc.get("lean") or [] if isinstance(e, dict) and e.get("layer") in _LAYER_RANK]
+    return weakest_layer(found) if found else None
+
+
+def chain_layers(records: dict[str, tuple[str, dict]], deps: dict[str, set[str]]) -> dict[str, dict]:
+    """id -> the layer of the chain under it, for records with a bound theorem at or beneath them.
+
+    `layer` is the weakest layer over every record with a theorem at any depth beneath (itself
+    included), the mark `Atlas.weakest_layer` bounds; `unproved` counts the records beneath with no
+    theorem, which no layer covers; `numbers` lists the outside numbers those theorems take from
+    definitions (each entry's `numbers:`), which no layer covers either. Records with nothing bound at or beneath them are left out."""
+    own = {rid: own_layer(doc) for rid, (_, doc) in records.items()}
+    out: dict[str, dict] = {}
+    for rid in records:
+        seen: set[str] = set()
+        todo = deque([rid])
+        while todo:
+            x = todo.popleft()
+            if x in seen:
+                continue
+            seen.add(x)
+            todo.extend(deps.get(x, ()))
+        bound = [own[x] for x in seen if own[x] is not None]
+        if bound:
+            numbers = sorted({n for x in seen for e in records[x][1].get("lean") or [] if isinstance(e, dict)
+                              for n in e.get("numbers") or []})
+            out[rid] = {"layer": weakest_layer(bound), "unproved": sum(1 for x in seen if own[x] is None),
+                        "numbers": numbers}
+    return out
+
+
+def layers_locally_ok(own: dict[str, str | None], deps: dict[str, set[str]], mark: dict[str, str]) -> bool:
+    """The local check of `Atlas.LayerGraph.LocalOk`: each mark is no stronger than its record's own
+    layer (core when none) and no stronger than the mark of anything it rests on."""
+    r = _LAYER_RANK
+    return all(r[m] <= r[own.get(a) or "core"] and all(r[m] <= r[mark.get(b, "core")] for b in deps.get(a, ()))
+               for a, m in mark.items())
+
+
+# ---------------------------------------------------------------------------------------------
+# Defeasible reasoning (step 4; lean/AtlasRules/Defeasible.lean)
+
+
+def grounded(args: set[str], attacks: set[tuple[str, str]]) -> set[str]:
+    """The grounded extension of an argument framework, as the least fixed point of "every
+    attacker is attacked by something already in", reached by iterating from the empty set
+    (`Atlas.Defeasible.AF.In`)."""
+    attackers: dict[str, set[str]] = {a: set() for a in args}
+    for a, b in attacks:
+        attackers[b].add(a)
+    inside: set[str] = set()
+    while True:
+        beaten = {b for a, b in attacks if a in inside}
+        nxt = {a for a in args if attackers[a] <= beaten}
+        if nxt == inside:
+            return inside
+        inside = nxt
+
+
+def rival_sets(records: dict[str, tuple[str, dict]]) -> dict[str, dict]:
+    """question id -> {relation, other, rivals, killed}, read from the crosslinks' rival fields."""
+    out: dict[str, dict] = {}
+    for rid, (kind, doc) in records.items():
+        q = doc.get("rival_set")
+        if kind != "crosslink" or not isinstance(q, str):
+            continue
+        s = out.setdefault(q, {"relation": None, "other": None, "rivals": [], "killed": []})
+        s["relation"] = s["relation"] or doc.get("relation")
+        role = doc.get("rival_role")
+        if role == "other":
+            s["other"] = rid
+        elif role == "rival":
+            s["rivals"].append(rid)
+            if doc.get("status") == "killed":
+                s["killed"].append(rid)
+    for s in out.values():
+        s["rivals"].sort()
+        s["killed"].sort()
+    return out
+
+
+def rival_standing(s: dict) -> dict[str, str]:
+    """member id -> "undefeated" (in the grounded extension), "defeated" (attacked by it) or "open"
+    (neither) on present evidence, for one rival set: each
+    rival is attacked by its own test once met (status killed); in an exclusive set every member
+    attacks every other; the other branch attacks itself (`RivalSet.af`)."""
+    members = ([s["other"]] if s["other"] else []) + s["rivals"]
+    args = {f"m:{m}" for m in members} | {f"t:{r}" for r in s["killed"]}
+    attacks = {(f"t:{r}", f"m:{r}") for r in s["killed"]}
+    if s["other"]:
+        attacks.add((f"m:{s['other']}", f"m:{s['other']}"))
+    if s["relation"] == "exclusive":
+        attacks |= {(f"m:{a}", f"m:{b}") for a in members for b in members if a != b}
+    inside = grounded(args, attacks)
+    beaten = {b for a, b in attacks if a in inside}
+    return {m: "undefeated" if f"m:{m}" in inside else "defeated" if f"m:{m}" in beaten else "open" for m in members}
+
+
+# ---------------------------------------------------------------------------------------------
 # Route
 
 

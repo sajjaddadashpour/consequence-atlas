@@ -40,4 +40,8 @@ def adams_cited : Prop :=
 def coulomb : Prop :=
   ∀ (x : Rat) (hx : 0 ≤ x) (h : x * x = 2.62e-12 / β₀), 6.935e-5 < x ∧ x < 6.937e-5
 
+/-- alpha^2 beta >= b, with b = 2.62e-12 cited to Adams 2019 eq. (24), needs alpha above 6.935e-5 to 6.937e-5. -/
+def coulomb_cited : Prop :=
+  ∀ (b x : Rat) (hb : Atlas.Cites "adams2019" (b = 2.62e-12)) (hx : 0 ≤ x) (h : x * x = b / β₀), 6.935e-5 < x ∧ x < 6.937e-5
+
 end Atlas.Statements.D6
