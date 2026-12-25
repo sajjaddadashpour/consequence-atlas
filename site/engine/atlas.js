@@ -316,7 +316,7 @@ function linksOf(d) {
     a < 0.2 ? "PASS" : a < 1 / 3 ? "CONTESTED" : "FAIL",
     a < 0.2 ? "PASS alpha < 0.2: ground-state electron speed v/c = alpha."
       : a < 1 / 3 ? "CONTESTED 0.2 <= alpha < 1/3: between Barrow & Tipler (via Barnes 2012) and Adams 2019."
-        : "FAIL alpha >= 1/3: relativistic electrons, unstable to pair creation.");
+        : "FAIL alpha >= 1/3: outside the bound Adams 2019 adopts; relativistic electrons, chemistry very different from ours.");
 
   add("l.s07.coulomb-barrier", "s03.orbits-atoms-gravity", "s07.stars", "IMPORTED", ["adams2019", "adams2008"],
     a * a * b >= BARRIER ? "PASS" : "FAIL",

@@ -26,9 +26,9 @@ namespace Atlas.Statements.D10
 
 open Atlas.Derivations.D10
 
-/-- From the bound's form (500/729) delta^3 (1+z)^3 and delta = 1.686, cited to MSW 1998, and z = 4, cited to Weinberg 1987: the bound is between 410.5 and 411.5 times rho_m0. -/
+/-- From the bound's form (500/729) delta^3 (1+z)^3 and z = 4, cited to MSW 1998, and delta = 1.686, cited to Tegmark et al. 2006: the bound is between 410.5 and 411.5 times rho_m0. -/
 def bound_cited : Prop :=
-  ∀ (B : Rat → Rat → Rat) (δ z : Rat) (hB : Atlas.Cites "msw1998" ((∀ d w, B d w = 500 / 729 * d^3 * (1 + w)^3) ∧ δ = 1.686)) (hz : Atlas.Cites "weinberg1987" (z = 4)), 410.5 < B δ z ∧ B δ z < 411.5
+  ∀ (B : Rat → Rat → Rat) (δ z : Rat) (hB : Atlas.Cites "msw1998" ((∀ d w, B d w = 500 / 729 * d^3 * (1 + w)^3) ∧ z = 4)) (hδ : Atlas.Cites "tarw2006" (δ = 1.686)), 410.5 < B δ z ∧ B δ z < 411.5
 
 /-- From Omega_m = 0.315 and Omega_Lambda = 0.685, cited to Planck 2018: our rho_Lambda / rho_m0 is between 2.165 and 2.175. -/
 def ours_cited : Prop :=
@@ -36,6 +36,6 @@ def ours_cited : Prop :=
 
 /-- From the same three cited inputs: the bound in units of our cosmological constant is between 188.5 and 189.5. -/
 def dial_cited : Prop :=
-  ∀ (B : Rat → Rat → Rat) (δ z Ωm ΩΛ : Rat) (hB : Atlas.Cites "msw1998" ((∀ d w, B d w = 500 / 729 * d^3 * (1 + w)^3) ∧ δ = 1.686)) (hz : Atlas.Cites "weinberg1987" (z = 4)) (hΩ : Atlas.Cites "planck2018" (Ωm = 0.315 ∧ ΩΛ = 0.685)), 188.5 < B δ z / (ΩΛ / Ωm) ∧ B δ z / (ΩΛ / Ωm) < 189.5
+  ∀ (B : Rat → Rat → Rat) (δ z Ωm ΩΛ : Rat) (hB : Atlas.Cites "msw1998" ((∀ d w, B d w = 500 / 729 * d^3 * (1 + w)^3) ∧ z = 4)) (hδ : Atlas.Cites "tarw2006" (δ = 1.686)) (hΩ : Atlas.Cites "planck2018" (Ωm = 0.315 ∧ ΩΛ = 0.685)), 188.5 < B δ z / (ΩΛ / Ωm) ∧ B δ z / (ΩΛ / Ωm) < 189.5
 
 end Atlas.Statements.D10

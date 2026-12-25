@@ -26,6 +26,21 @@ lean:
   layer: core
   shows: "n = 4: a one-line ring identity, A t^2 - B t^2 = (A - B) t^2 (kinetic and potential scale alike)."
   inputs: [derive.d2]
+- theorem: Atlas.Derivations.D2.n3_floor
+  statement: Atlas.Statements.D2.n3_floor
+  layer: core
+  shows: "n = 3: the energy density u'^2 - u^2/r + u^2/4 is at least the derivative of u^2/r - u^2/2, for every u. Integrated for any state whose edge terms vanish, no energy lies below -1/4. The derivative rules enter as hypotheses; the integration step is standard and not in Lean."
+  inputs: [derive.d2]
+- theorem: Atlas.Derivations.D2.n4_floor
+  statement: Atlas.Statements.D2.n4_floor
+  layer: core
+  shows: "n = 4, pull g/r^2 with g at most 1 (the critical value in test units): the energy density u'^2 + (3/4) u^2/r^2 - g u^2/r^2 is at least the derivative of u^2/(2r), for every u. Integrated for any state whose edge terms vanish, no energy is negative, so nothing is bound. The derivative rule enters as a hypothesis; the integration step is standard and not in Lean."
+  inputs: [derive.d2]
+- theorem: Atlas.Derivations.D2.n4_no_ground
+  statement: Atlas.Statements.D2.n4_no_ground
+  layer: core
+  shows: "n = 4: for any trial state, squeezing it either never gives a negative energy or gives energies below every bound, so no lowest negative level exists at any strength of the pull. The integral scalings behind A and B are assumed."
+  inputs: [derive.d2]
 status: active
 notes: 'PASS n = 3: numeric E = -0.2500 test units (exact -1/4). FAIL n = 4 (1/r^2 at the collapse threshold) and n = 5 (energy falls without bound as the core shrinks). WEAK n <= 2: everything binds; chemistry unrecognisable (no source; flagged). PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n >= 4, where l.s03.gravity-orbits FAILs in the same stage.'
 plain:
@@ -36,3 +51,12 @@ plain:
   would_change_mind: An error in the calculation, or a stabilising effect missing from the simple model.
   why_matters: It is a check we computed ourselves on a step the atlas also takes from the literature.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [numbers, text]
+  note: "Lean now also proves the floor under the energies: at n = 3 no state lies below -1/4 (n3_floor) and u = r e^(-r/2) reaches it, at n = 4 nothing is bound at or under the critical pull and no lowest negative level exists at any pull (n4_floor, n4_no_ground), at n = 5 the energy has no floor. Not in Lean: the derivative rules, the integral scalings, and integrating the inequality with edge terms that vanish. derive.py d2 was rerun and gives the same numbers. The n <= 2 remark has no source and was not checked. Label left as is."
+  how: proved
+  evidence:
+    theorems: [Atlas.Derivations.D2.n3_eigenfunction, Atlas.Derivations.D2.n3_floor, Atlas.Derivations.D2.n4_floor, Atlas.Derivations.D2.n4_no_ground, Atlas.Derivations.D2.n5_collapse]
