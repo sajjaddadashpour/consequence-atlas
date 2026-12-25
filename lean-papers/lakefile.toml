@@ -1,0 +1,19 @@
+name = "papertests"
+version = "0.1.0"
+defaultTargets = ["PaperTests"]
+
+# Mathlib supplies real and complex numbers, analysis and calculus. It is kept out of `lean/`, which stays
+# core Lean and is the required check. Both use the same Lean version, the same trusted checker and the same three axioms.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[require]]
+name = "atlasrules"
+path = "../lean"
+
+[[lean_lib]]
+name = "PaperTests"
+# Any warning fails the build, so a `sorry` can never pass.
+leanOptions = { warningAsError = true }
