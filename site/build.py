@@ -621,12 +621,14 @@ def render_html(template: str, index: dict) -> str:
     commit = index.get("source_commit") or ""
     short = commit[:7] if commit else "local"
     axis_prov, axis_strength = render_axes(counts)
-    failed_kept = sum(counts["card_labels"].get(k, 0) for k in ("FAILED", "DEAD-END", "INERT-BY-CONSTRUCTION"))
+    card_labels = counts["card_labels"]
     replacements = {
         "{{STAGE_CHAIN}}": render_stage_chain(index.get("stages") or []),
         "{{AXIS_PROVENANCE}}": axis_prov,
         "{{AXIS_STRENGTH}}": axis_strength,
-        "{{N_FAILED_KEPT}}": str(failed_kept),
+        "{{N_FAILED}}": str(card_labels.get("FAILED", 0)),
+        "{{N_ABANDONED}}": str(card_labels.get("DEAD-END", 0)),
+        "{{N_INERT}}": str(card_labels.get("INERT-BY-CONSTRUCTION", 0)),
         "{{GENERATED_AT}}": _escape(index["generated_at"]),
         "{{SOURCE_COMMIT}}": _escape(commit),
         "{{SOURCE_COMMIT_SHORT}}": _escape(short),
@@ -638,7 +640,7 @@ def render_html(template: str, index: dict) -> str:
         "{{N_LINKS}}": str(counts["links"]),
         "{{N_CROSSLINKS}}": str(counts["crosslinks"]),
         "{{N_LEGACY}}": str(counts["legacy"]),
-        "{{N_GATES}}": str(counts["with_gate"]),
+        "{{N_GATE_RECORDS}}": str(counts["with_gate"]),
         "{{N_CONJECTURE}}": str(counts["card_labels"].get("CONJECTURE", 0)),
         "{{N_REPRODUCED}}": str(counts["card_labels"].get("REPRODUCED", 0)),
         "{{CARD_LABEL_PILLS}}": render_count_pills(counts["card_labels"], card_order),
@@ -720,7 +722,7 @@ def copy_llms(root: Path, out: Path) -> None:
         "> Source repository: https://github.com/sajjaddadashpour/consequence-atlas\n\n"
         "The index lists every real card, atlas link, and dial, excluding examples/. "
         "The repository files are the source of record. Do not treat local verdicts "
-        "in card notes as gate-signed promotions. A DIFFERS or other result from the local gate prototype is an unsigned prototype check, not a label. The label is the one stored in the card file. The 98 gate-prototype cards, including both single-factor cards of 011, stay CONJECTURE until a real signature is on the card.\n\n"
+        "in card notes as gate-signed promotions. A DIFFERS or other result from the local gate prototype is an unsigned prototype check, not a label. The label is the one stored in the card file. A prototype note cannot establish a promotion. See the generated registry and index for the current labels and gate-record count.\n\n"
         "The front page is an atlas. It calls the modules in site/engine/. "
         "data/preview.json is a build-time cache of that engine at the locked dials. "
         "It is not a source of record and it does not promote a card. "
