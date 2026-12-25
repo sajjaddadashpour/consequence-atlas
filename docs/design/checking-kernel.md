@@ -111,11 +111,57 @@ starts only after the one before it merges.
    the core, on cited sources, or on measured intervals; the kernel's mark for a chain is the
    weakest layer anywhere beneath it (the weakest-link rule of `WeakestLink.lean`, applied to
    layers instead of labels, and proved the same way).
+
+   *Built (Dec 24):* `lean/AtlasRules/Layers.lean` defines `Layer` (core, borrowed, measured,
+   strongest first), `weakest` with its laws, and **`weakest_layer`**: if each record's mark is no
+   stronger than its own layer and no stronger than the mark of anything it rests on, then it is
+   no stronger than the layer of anything beneath it, at any depth. **`layerOf`** reads a
+   theorem's layer from its hypotheses only: measured if one puts a value in a range from
+   `Interval` outside any `Cites` (the PR 168 convention: a source reports v and u, "within k·u"
+   is our assumption), borrowed if one is a `Cites`, otherwise core. A range in the conclusion
+   assumes nothing. Each `lean:` entry declares `layer:`, and the Lean workflow requires it to
+   equal `layerOf`. The kernel's `chain_layers` gives every record with a bound theorem at or
+   beneath it the weakest layer there, plus how many records beneath have no theorem at all (no
+   layer covers those, so a chain mark is never read as "all proved"). A test checks these marks
+   against the local condition of `weakest_layer` on the real graph. The layer shows in the
+   gardener queue only, not on the site, and it never raises a label.
+
+   *Review fixes (Dec 25):* the layer reads hypotheses only, so a measured number written into a
+   definition passed unseen: d5's `z_dirac` (α written in as 1/137.035999) and d6's `coulomb`
+   (2.62e-12, no source named) both read core. table-length now binds `Measured.Alpha.z_dirac`,
+   which cites CODATA 2022 and reads measured, and lists codata2022 among its sources;
+   star-mass-window binds `D6.coulomb_cited`, which cites Adams 2019 eq. (24), the source the
+   coulomb-barrier link already checked. Numbers that stay definitions (`α₀`, `β₀`, `me`, `kB`, `e`)
+   are flagged instead of hidden: `numbersOf` finds every `Rat`-valued definition a theorem's
+   type reaches, each `lean:` entry lists them under `numbers:` (checked by the Lean workflow), and
+   the queue's layer column says "uses α₀ as defined". Today 10 of 27 entries list one.
 4. **Defeasible reasoning.** An argument framework in Lean (arguments, an attack relation, the
    grounded extension as a least fixed point). Proved: the grounded extension exists and is
    unique; strict arguments (core, borrowed, measured) are never attacked, so withdrawing a
    defeasible conclusion leaves everything strict in place. Start with one rival set whose
    `breaks_if` fields name the defeaters, from history or philosophy.
+
+   *Built (Dec 25):* `lean/AtlasRules/Defeasible.lean` defines an argument framework and its
+   grounded extension (`AF.In`, an inductive predicate, so it exists by construction), and proves
+   it is the least fixed point and the only one (`in_iff_defended`, `in_least`, `in_unique`). An
+   unattacked argument always stands (`unattacked_in`): proved, borrowed and measured results
+   enter that way, and nothing in a rival set attacks them. A rival set becomes a framework
+   (`RivalSet.af`): a rival is attacked by its own `breaks_if` test once the test is met (status
+   `killed`), every member of an exclusive set attacks every other, and the other branch attacks
+   itself (it is never a conclusion, only a standing objection). Proved for every rival set: in an
+   exclusive set no member ever stands, whatever tests are met, so ruling rivals out never
+   confirms a survivor by elimination; a met test defeats its rival; an exclusive rival whose test
+   is not met is open; in a combinable set a rival is undefeated exactly while its test is not
+   met, so meeting a test withdraws a conclusion that stood (`combinable_withdrawn`); the other
+   branch never stands. The first set, `Defeasible/Tiwanaku.lean` (why Tiwanaku collapsed;
+   exclusive), copies the records word for word, and a Lean test checks the copy against the
+   atlas. Lean then derives the `contested` status the cards carry (`today`: every member open),
+   and shows that if the no-drought reading's test were met, the drought reading still would not
+   stand (`if_redated`). The kernel's `rival_standing` computes the same grounded extension for
+   all 65 rival sets, and a test checks it against these theorems on the whole atlas. The
+   standing ("undefeated", "defeated", "open") appears in the gardener queue's JSON only. It is
+   not a label and never raises one: "undefeated" means no recorded test is met and nothing it
+   competes with stands against it.
 5. **Ethics, last and smallest.** Only after step 4 has run on history: moral claims as defeasible
    arguments whose premises are tagged as values (borrowed from a named tradition or person),
    never as facts. Lean then shows which conclusions follow from which stated values; it never

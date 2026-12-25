@@ -391,3 +391,145 @@ def test_bound_theorems_prove_exactly_their_statements(tmp_path):
     for link, t, st, shows in rows:
         assert docs.get(st) == " ".join(str(shows).split()), (
             f"{link}: shows: for {t} differs from the doc comment of {st}")
+
+
+def test_rival_sets_in_lean_match_the_atlas(tmp_path):
+    """Step 4 (lean/AtlasRules/Defeasible.lean): every `RivalSet` written in
+    lean/AtlasRules/Defeasible/ is a copy of an atlas rival set: its question, relation, other
+    branch, named rivals, each rival's `breaks_if` word for word, and the rivals the atlas records
+    as killed. Editing the cards without the copy, or the copy without the cards, fails here."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    from verify import kernel
+    from verify.validate import validate_root
+    names = []
+    for f in sorted((ROOT / "lean" / "AtlasRules" / "Defeasible").glob("*.lean")):
+        ns = re.search(r"^namespace (\S+)", f.read_text(encoding="utf-8"), re.M).group(1)
+        names += [f"{ns}.{n}" for n in re.findall(r"^def (\w+) : RivalSet", f.read_text(encoding="utf-8"), re.M)]
+    assert names
+    probe = tmp_path / "Rivals.lean"
+    probe.write_text(
+        "import AtlasRules\nopen Atlas.Defeasible\n"
+        + "def rel : Relation → String\n  | .exclusive => \"exclusive\"\n  | .combinable => \"combinable\"\n"
+        + "".join(
+            f"#eval do\n  let s := {n}\n"
+            "  IO.println s!\"set\\t{s.question}\\t{rel s.relation}\\t{s.other}\"\n"
+            "  for r in s.rivals do IO.println s!\"rival\\t{s.question}\\t{r}\"\n"
+            "  for r in s.killed do IO.println s!\"killed\\t{s.question}\\t{r}\"\n"
+            "  for (r, t) in s.breaksIf do IO.println s!\"breaks\\t{s.question}\\t{r}\\t{t}\"\n"
+            for n in names),
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    lean: dict[str, dict] = {}
+    for line in run.stdout.splitlines():
+        kind, q, *rest = line.split("\t")
+        s = lean.setdefault(q, {"rivals": [], "killed": [], "breaks": {}})
+        if kind == "set":
+            s["relation"], s["other"] = rest
+        elif kind == "breaks":
+            s["breaks"][rest[0]] = rest[1]
+        else:
+            s[{"rival": "rivals", "killed": "killed"}[kind]].append(rest[0])
+    assert len(lean) == len(names), run.stdout
+    records = {d.document["id"]: (d.kind, d.document) for d in validate_root(ROOT).documents
+               if isinstance(d.document, dict) and isinstance(d.document.get("id"), str)}
+    atlas = kernel.rival_sets(records)
+    for q, s in lean.items():
+        assert q in atlas, f"{q}: no such rival set in the atlas"
+        a = atlas[q]
+        assert (s["relation"], s["other"]) == (a["relation"], a["other"]), q
+        assert sorted(s["rivals"]) == a["rivals"], q
+        assert sorted(s["killed"]) == a["killed"], f"{q}: the atlas records {a['killed']} as killed"
+        assert set(s["breaks"]) == set(a["rivals"]), q
+        for r, text in s["breaks"].items():
+            assert text == records[r][1]["breaks_if"], f"{q}: {r}'s breaks_if differs from the atlas"
+def test_bound_theorems_rest_on_their_declared_layer(tmp_path):
+    """Step 3 (lean/AtlasRules/Layers.lean): each `lean:` entry names the layer its theorem rests
+    on, and Lean reads it from the theorem's type with `Atlas.layerOf`: core when no hypothesis is
+    borrowed, borrowed when one is a `Cites`, measured when one puts a value in a range outside any
+    `Cites`. The declared layer must be what Lean reads."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    rows = []
+    from verify.validate import validate_root
+    for d in validate_root(ROOT).documents:
+        if d.kind == "link" and isinstance(d.document, dict):
+            for e in d.document.get("lean") or []:
+                if isinstance(e, dict):
+                    rows.append((d.document["id"], e.get("theorem"), e.get("layer")))
+    assert rows
+    names = sorted({t for _, t, _ in rows})
+    probe = tmp_path / "Layers.lean"
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        + "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        + f"  for n in [{', '.join('`' + n for n in names)}] do\n"
+        + "    let some ci := (← getEnv).find? n | throwError \"missing {n}\"\n"
+        + "    IO.println s!\"layer {n} {(Atlas.layerOf ci.type).name}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    read = dict(re.findall(r"^layer (\S+) (\S+)$", run.stdout, re.M))
+    assert set(read) == set(names), run.stdout
+    for link, theorem, layer in rows:
+        assert read[theorem] == layer, f"{link}: {theorem} is declared {layer!r}, Lean reads {read[theorem]!r}"
+
+
+def test_layer_of_reads_hypotheses_only(tmp_path):
+    """`layerOf` on small theorems: a range hypothesis outside `Cites` is measured; the same range
+    inside a `Cites` is borrowed; a range only in the conclusion assumes nothing (core)."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    probe = tmp_path / "LayerCases.lean"
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        "def Atlas.Interval.probeIn (x : Rat) : Prop := 0 ≤ x\n"
+        "theorem probe_core (x : Rat) (h : 0 ≤ x) : 0 ≤ x := h\n"
+        "theorem probe_borrowed (x : Rat) (h : Atlas.Cites \"s\" (0 ≤ x)) : 0 ≤ x := h.holds\n"
+        "theorem probe_measured (x : Rat) (h : Atlas.Interval.probeIn x) : 0 ≤ x := h\n"
+        "theorem probe_cited_range (x : Rat) (h : Atlas.Cites \"s\" (Atlas.Interval.probeIn x)) : 0 ≤ x := h.holds\n"
+        "theorem probe_conclusion (x : Rat) (h : 0 ≤ x) : Atlas.Interval.probeIn x := h\n"
+        "theorem probe_mixed (x : Rat) (h : Atlas.Cites \"s\" (0 ≤ x)) (k : Atlas.Interval.probeIn x) : 0 ≤ x := k\n"
+        "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        "  for n in [`probe_core, `probe_borrowed, `probe_measured, `probe_cited_range, `probe_conclusion, `probe_mixed] do\n"
+        "    let some ci := (← getEnv).find? n | throwError \"missing\"\n"
+        "    IO.println s!\"layer {n} {(Atlas.layerOf ci.type).name}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    read = dict(re.findall(r"^layer (\S+) (\S+)$", run.stdout, re.M))
+    assert read == {"probe_core": "core", "probe_borrowed": "borrowed", "probe_measured": "measured",
+                    "probe_cited_range": "borrowed", "probe_conclusion": "core", "probe_mixed": "measured"}, read
+
+
+def test_bound_theorems_list_their_defined_numbers(tmp_path):
+    """Review of PR 177: `layerOf` reads hypotheses only, so a measured value written into a
+    definition (alpha0, beta0, m_e) does not show in the layer. `Atlas.numbersOf` finds every
+    Rat-valued definition a theorem's type reaches, at any depth, and each `lean:` entry must list
+    exactly those under `numbers:` (none: leave it out)."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    rows = []
+    from verify.validate import validate_root
+    for d in validate_root(ROOT).documents:
+        if d.kind == "link" and isinstance(d.document, dict):
+            for e in d.document.get("lean") or []:
+                if isinstance(e, dict):
+                    rows.append((d.document["id"], e.get("theorem"), sorted(e.get("numbers") or [])))
+    names = sorted({t for _, t, _ in rows})
+    probe = tmp_path / "Numbers.lean"
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        "def Atlas.probeNum : Rat := 1 / 137\n"
+        "def Atlas.probeProp (x : Rat) : Prop := x < Atlas.probeNum\n"
+        "theorem Atlas.probe_hidden : Atlas.probeProp 0 := by unfold Atlas.probeProp Atlas.probeNum; decide +kernel\n"
+        "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        f"  for n in [`Atlas.probe_hidden, {', '.join('`' + n for n in names)}] do\n"
+        "    let some ci := (← getEnv).find? n | throwError \"missing {n}\"\n"
+        "    IO.println s!\"numbers {n} {String.intercalate \",\" (Atlas.numbersOf (← getEnv) ci.type)}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    read = {n: sorted(v.split(",")) if v else [] for n, v in re.findall(r"^numbers (\S+) ?(\S*)$", run.stdout, re.M)}
+    # a number two definitions deep is still found
+    assert read.pop("Atlas.probe_hidden") == ["Atlas.probeNum"], run.stdout
+    assert set(read) == set(names), run.stdout
+    for link, theorem, numbers in rows:
+        assert read[theorem] == numbers, f"{link}: {theorem} uses {read[theorem]}, the entry lists {numbers}"

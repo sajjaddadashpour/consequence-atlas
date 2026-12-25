@@ -15,20 +15,28 @@ sources:
 lean:
 - theorem: Atlas.Derivations.D6.barnes_cited
   statement: Atlas.Statements.D6.barnes_cited
+  layer: borrowed
+  numbers: [Atlas.Derivations.D6.β₀]
   shows: "With Barnes 2012's condition beta >= alpha^2/k, k = 100 cited, and beta at ours: alpha_max = sqrt(k beta) is between 0.2333 and 0.2334."
   inputs: [derive.d6, barnes2012]
 - theorem: Atlas.Derivations.D6.tegmark_cited
   statement: Atlas.Statements.D6.tegmark_cited
+  layer: borrowed
+  numbers: [Atlas.Derivations.D6.β₀]
   shows: "With Tegmark 1998's k = 200 cited: alpha_max = sqrt(k beta) is between 0.3300 and 0.3301."
   inputs: [derive.d6, tegmark1998]
 - theorem: Atlas.Derivations.D6.adams_cited
   statement: Atlas.Statements.D6.adams_cited
+  layer: borrowed
+  numbers: [Atlas.Derivations.D6.β₀]
   shows: "With Adams 2019's k = 10^(8/3) cited (the positive k with k^3 = 10^8): alpha_max = sqrt(k beta) is between 0.5027 and 0.5029."
   inputs: [derive.d6, adams2019]
-- theorem: Atlas.Derivations.D6.coulomb
-  statement: Atlas.Statements.D6.coulomb
-  shows: "alpha^2 beta >= 2.62e-12 needs alpha above 6.935e-5 to 6.937e-5. The constant 2.62e-12 is taken from derive.d6; the link does not name the paper it comes from."
-  inputs: [derive.d6]
+- theorem: Atlas.Derivations.D6.coulomb_cited
+  statement: Atlas.Statements.D6.coulomb_cited
+  layer: borrowed
+  numbers: [Atlas.Derivations.D6.β₀]
+  shows: "alpha^2 beta >= b, with b = 2.62e-12 cited to Adams 2019 eq. (24), needs alpha above 6.935e-5 to 6.937e-5."
+  inputs: [derive.d6, adams2019]
 status: contested
 notes: 'PASS beta/alpha^2 >= 1/100 (above all three published limits: 1/464 Adams 2019, 1/200 Tegmark 1998, 1/100 Barnes 2012). CONTESTED between 10^(-8/3) ~ 1/464 and 1/100. FAIL below 10^(-8/3): the smallest hydrogen-burning star would outweigh the largest stable one. The scaling with beta/alpha^2 is derived (derive.d6); the three thresholds are imported from the cited papers. At our beta: alpha must stay below 0.233 (Barnes), 0.330 (Tegmark) or 0.503 (Adams). SOURCE CHECK (2026-11-16, papers re-read): the single-combination form beta >~ 10^(-8/3) alpha^2 is Adams 2019 eq. (23), p.26 (from eqs. A.4-A.5): VERIFIED. Adams 2008 (eqs. 41-45) does not reduce the mass-window closure to beta/alpha^2 alone (it depends on kT_nuc/m_e c^2, with T_nuc from eq. 42 involving G, C and m_e^3 kappa0), so the beta/alpha^2 scaling is Adams 2019''s simplified form, not a result of Adams 2008. At our beta the FAIL edge (alpha = 0.503 = 69 alpha0) is consistent with Adams 2008 Fig. 5 (about 10^2 alpha0 at G0, read by eye).'
 plain:
