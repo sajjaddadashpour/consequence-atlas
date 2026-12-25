@@ -5,6 +5,7 @@ import AtlasRules.Layers
 import AtlasRules.WeakestLink
 import AtlasRules.Defeasible
 import AtlasRules.Defeasible.Tiwanaku
+import AtlasRules.Ethics
 import AtlasRules.Check
 import AtlasRules.Derivations.Common
 import AtlasRules.Derivations.D1
