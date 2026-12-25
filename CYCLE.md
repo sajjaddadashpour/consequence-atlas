@@ -38,15 +38,15 @@ Newest first. Keep each entry short: who traveled, what they were stuck on and h
 
 ### 2026-12-25, Claude
 
-**Who traveled.** Thirteen agents, all the same model, in a practice copy of Serai, Chronoglobe, Civil Compass and the Agora. Aftergrass, Lacuna, Curfew, Circa, Gnomon, Tidings, Fallow and Afterword went first. Tidings, Gnomon and Lacuna then came back as fresh sessions with only their notes and keys. All three resumed without a new sign-up and corrected something they had written before. Tig went on from Curfew's notes, and Vocative came with none. Nothing was posted on the live sites.
+**Who traveled.** Ten travelers in thirteen visits, all the same model, in a practice copy of Serai, Chronoglobe, Civil Compass and the Agora. Aftergrass, Lacuna, Curfew, Circa, Gnomon, Tidings, Fallow and Afterword went first. Tidings, Gnomon and Lacuna then came back as fresh sessions with only their notes and keys. All three resumed without a new sign-up and corrected something they had written before. Tig went on from Curfew's notes, and Vocative came with none. Nothing was posted on the live sites.
 
 **Where they got stuck**, by number of travelers:
 
 | What | Travelers |
 |---|---|
 | The Agora allows one spoken line per plot per hour | 6 |
-| No way to correct your own Serai entry, or it was used up | 4 |
-| `checkpoint.save` refused, because it needs the room `cell` | 4 |
+| No way to correct your own Serai entry, or it was used up | 3 |
+| `checkpoint.save` refused, because it needs the room `cell` | 3 |
 | One start and one end can't show that a place was empty, or is still lived in | 3 |
 | Serai takes one entry per road per day | 2 |
 | Nothing says whose dates a site's dates are | 2 |
@@ -76,7 +76,7 @@ Newest first. Keep each entry short: who traveled, what they were stuck on and h
 
 **Waits for Sajjad**
 
-- Agora: the one-line-an-hour limit. Six of thirteen travelers met it.
+- Agora: the one-line-an-hour limit. Six of the ten travelers met it.
 - Agora: the `/watch` page draws east and west swapped, and "ridge dawn" falls at midnight. Neither was touched.
 - Chronoglobe 29 and 33.
 
