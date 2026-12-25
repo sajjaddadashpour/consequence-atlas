@@ -7,12 +7,23 @@ sources:
 - tegmark1997
 - adams2019
 status: active
-notes: 'Stable orbits around long-lived stars only for n = 3. PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits already FAILs and S9 is BLOCKED.'
+notes: 'Stable orbits around long-lived stars only for n = 3. Above 3, no orbit is stable (Tegmark 1997, sec. II; Adams 2019, App. B). Below 3 the reason is different: Newtonian orbits could still be stable there (Adams 2019 rules out only 4 and up), but general relativity then gives no gravitational pull between bodies (Tegmark 1997). PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits already FAILs and S9 is BLOCKED.'
 plain:
   summary: Planets can keep stable orbits around long-lived stars only in 3 space dimensions.
   says: This link joins 'stars' to 'planets in stable orbits'. A planet needs a stable orbit around its star for a long time. That works only with 3 space dimensions.
-  evidence: Taken from Tegmark 1997 and Adams 2019. Nothing is calculated here.
+  evidence: Taken from Tegmark 1997 and Adams 2019. Above 3, planets spiral in or fly off; below 3, Einstein's theory gives no pull to hold them. Nothing is calculated here.
   result: Passes only for 3 space dimensions. It never decides a verdict alone, because the gravity-and-orbits link already fails at every other value.
   would_change_mind: A stable orbit found in another number of dimensions.
   why_matters: Long, steady climates need stable orbits, and life needs long, steady climates.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, text]
+  note: "Opened both papers. Tegmark 1997 sec. II: no stable orbits for n > 3, and no gravitational force in general relativity for n < 3. Adams 2019 App. B: stable orbits need fewer than 4 dimensions, which alone would allow 1 and 2, so the lower side rests on Tegmark. The note now says so. Label left as is."
+  how: sourced
+  evidence:
+    source: "tegmark1997"
+    where: "Sec. II"
+    quote: "When n > 3, the two-body problem no longer has any stable orbits as solutions"

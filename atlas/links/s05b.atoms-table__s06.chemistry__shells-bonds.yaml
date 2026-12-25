@@ -6,13 +6,25 @@ condition: "true"
 sources:
 - pauli1925-exclusion
 - pyykko2012-relativistic-chemistry
+- openstax-chemistry
 status: active
-notes: 'Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Bonds form when atoms share or trade their outer electrons to fill shells; carbon with four outer electrons makes four bonds, oxygen two, hydrogen one. That is how the shell pattern of s05b.atoms-table becomes the chemistry of water and carbon. DIAL TIES: alpha and beta, through the existing chemistry links.'
+notes: 'Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Bonds form when atoms share or trade their outer electrons to fill shells; carbon with four outer electrons makes four bonds, oxygen two, hydrogen one (OpenStax Chemistry, sec. 7.3; this counting rule holds often, not always). That is how the shell pattern of s05b.atoms-table becomes the chemistry of water and carbon. DIAL TIES: alpha and beta, through the existing chemistry links.'
 plain:
   summary: Atoms bond by sharing or trading their outermost electrons, so the shell pattern of the periodic table sets which molecules can form.
   says: An atom with a part-filled outer shell can fill it by sharing electrons with a neighbour. That shared pair is a chemical bond. Carbon has room for four bonds, oxygen two and hydrogen one, which is why water is H2O and why carbon can build long chains and rings.
-  evidence: Follows from the shell rule (Pauli 1925) and the review by Pyykko (2012) on how relativity adjusts it for heavy elements. Nothing is calculated here.
+  evidence: Taken from a standard chemistry textbook (OpenStax), which counts bonds from the electrons missing in the outer shell. It builds on the shell rule (Pauli 1925) and the review by Pyykko (2012) on how relativity adjusts it for heavy elements. Nothing is calculated here.
   result: This link always passes in the map; whether chemistry works under other dials is tested by the other links into this step.
   would_change_mind: Stable chemistry that does not follow from electron shells.
   why_matters: It is the step from atoms to molecules, and so to everything chemistry builds.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, text]
+  note: "The two papers cited before are about shells and relativity, not about how many bonds an atom makes, so a textbook source was added and opened: four bonds for carbon's group, two for oxygen's, and hydrogen needs two electrons to fill its shell. The textbook says the count works often, which the note now says. Pauli 1925 and Pyykko 2012 were not opened in full. Label left as is."
+  how: sourced
+  evidence:
+    source: "openstax-chemistry"
+    where: "Sec. 7.3, Lewis Symbols and Structures"
+    quote: "Oxygen and other atoms in group 16 obtain an octet by forming two covalent bonds."

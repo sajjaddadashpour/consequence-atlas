@@ -417,7 +417,7 @@ function linksOf(d) {
         : L >= LAMBDA_LIFE_LOOSE ? "CONTESTED: fails the 13.787 Gyr benchmark but passes the 5 Gyr benchmark (x >= -53.9) stated in the same notes."
           : "FAIL: lifetime shorter than both stated benchmarks (13.787 Gyr and 5 Gyr).");
 
-  add("l.s10.landauer", "s01.predictable-laws", "s10.records", "DERIVED", ["landauer1961", "derive.d7"], "PASS",
+  add("l.s10.landauer", "s01.predictable-laws", "s10.records", "DERIVED", ["landauer1961", "berut2015-landauer", "derive.d7"], "PASS",
     "Each erased record bit costs at least k_B T ln 2 = 0.018 eV at 300 K. Always PASS; a cost, not a gate.");
 
   add("l.s01a.past-traces", "s01.predictable-laws", "s01a.arrow", "IMPORTED", ["rovelli2020", "wolpert1992", "landauer1961"],
@@ -445,13 +445,13 @@ function linksOf(d) {
   add("l.s05.nuclear-force", "s03n.nucleons", "s05.hydrogen-table", "IMPORTED", ["epelbaum-hammer-meissner2009"], "PASS",
     "Residual strong force binds nucleons. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
 
-  add("l.s05a.bbn", "s05.hydrogen-table", "s05a.first-elements", "IMPORTED", ["fields2020-bbn", "planck2018", "macdonald-mullan2009", "harnik-kribs-perez2006", "hall-pinner-ruderman2014"], "OPEN",
+  add("l.s05a.bbn", "s05.hydrogen-table", "s05a.first-elements", "IMPORTED", ["fields2020-bbn", "pdg2024-bbn-review", "planck2018", "macdonald-mullan2009", "harnik-kribs-perez2006", "hall-pinner-ruderman2014"], "OPEN",
     "First minutes: about 75% hydrogen, 25% helium by mass. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
 
-  add("l.s05b.recombination", "s05a.first-elements", "s05b.atoms-table", "IMPORTED", ["peebles1968-recombination", "planck2018"], "OPEN",
+  add("l.s05b.recombination", "s05a.first-elements", "s05b.atoms-table", "IMPORTED", ["peebles1968-recombination", "switzer-hirata2008-helium", "planck2018"], "OPEN",
     "First neutral atoms after about 380,000 years. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
 
-  add("l.s05b.shells", "s04.stable-atoms", "s05b.atoms-table", "IMPORTED", ["pauli1925-exclusion", "pauli1940-spin-statistics", "pyykko2012-relativistic-chemistry"], "OPEN",
+  add("l.s05b.shells", "s04.stable-atoms", "s05b.atoms-table", "IMPORTED", ["pauli1925-exclusion", "pauli1940-spin-statistics", "straumann2004-exclusion", "openstax-university-physics3", "pyykko2012-relativistic-chemistry"], "OPEN",
     "Pauli exclusion stacks electrons in shells: the periodic table. OPEN: happened in our universe; how it changes with the dials is not modelled yet. Never decides a verdict.");
 
   add("l.s08a.s-process", "s08.fusion-hoyle", "s08a.heavy-elements", "IMPORTED", ["kappeler2011-s-process", "burbidge1957-b2fh"], "OPEN",
@@ -463,7 +463,7 @@ function linksOf(d) {
   add("l.s06.stardust", "s08.fusion-hoyle", "s06.chemistry", "IMPORTED", ["mcguire2022-molecule-census", "zinner1998-presolar"], "PASS",
     "Star-made C, N, O form molecules in space. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
 
-  add("l.s06.shells-bonds", "s05b.atoms-table", "s06.chemistry", "IMPORTED", ["pauli1925-exclusion", "pyykko2012-relativistic-chemistry"], "PASS",
+  add("l.s06.shells-bonds", "s05b.atoms-table", "s06.chemistry", "IMPORTED", ["pauli1925-exclusion", "pyykko2012-relativistic-chemistry", "openstax-chemistry"], "PASS",
     "Bonds fill outer shells. Mechanism, not a gate: always PASS; the windows for this stage are its other links.");
 
   add("l.s09.radiogenic-heat", "s08a.heavy-elements", "s09.planets", "IMPORTED", ["kamland2011-geoneutrinos"], "PASS",

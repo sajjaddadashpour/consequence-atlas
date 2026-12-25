@@ -5,14 +5,26 @@ label: IMPORTED
 condition: "true"
 sources:
 - peebles1968-recombination
+- switzer-hirata2008-helium
 - planck2018
 status: active
-notes: 'Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. For the first 380,000 years or so the universe was a glowing plasma: any electron caught by a nucleus was knocked off again by light. When it had cooled to about 3000 K, hydrogen and helium captured their electrons and the light flew free; that light is the cosmic microwave background (Peebles 1968 worked out the process; Planck 2018 measures the time). Before this, and in every star core at millions of degrees, matter is ionised: there are nuclei and free electrons but no atoms with shells. DIAL TIES: alpha and beta set the hydrogen binding energy and so the temperature of recombination (standard atomic physics, not worked out in the atlas).'
+notes: 'Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. For the first 380,000 years or so the universe was a glowing plasma: any electron caught by a nucleus was knocked off again by light. Helium, which holds its electrons more tightly, captured them first and had finished by a redshift of about 1800 (Switzer and Hirata 2008), when the universe was near 5000 K. When it had cooled to about 3000 K, hydrogen captured its electrons and the light flew free; that light is the cosmic microwave background (Peebles 1968 worked out the process; Planck 2018 measures the time). Before this, and in every star core at millions of degrees, matter is ionised: there are nuclei and free electrons but no atoms with shells. DIAL TIES: alpha and beta set the hydrogen binding energy and so the temperature of recombination (standard atomic physics, not worked out in the atlas).'
 plain:
   summary: About 380,000 years after the start, the universe cooled enough for electrons to stay on nuclei, making the first neutral atoms and freeing the light we still see.
-  says: Early on the universe was a hot glowing gas of bare nuclei and free electrons. Light kept knocking electrons off as fast as nuclei caught them. Once it cooled to a few thousand degrees, electrons settled onto hydrogen and helium for good, and the light went on its way. That light is the cosmic microwave background.
+  says: Early on the universe was a hot glowing gas of bare nuclei and free electrons. Light kept knocking electrons off as fast as nuclei caught them. As it cooled, electrons settled first onto helium and then, at about 3000 degrees, onto hydrogen, and the light went on its way. That light is the cosmic microwave background.
   evidence: Taken from Peebles (1968), who worked out how this capture happens, and Planck 2018, which measures the background light and when it was set free.
   result: It happened once, everywhere, at about the same time. Matter inside stars is still in the earlier, ionised state.
   would_change_mind: A measured background that does not fit a single release of light at that time.
   why_matters: Atoms need electrons in shells before any chemistry can happen; this is the moment the first ones formed.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, numbers, text]
+  note: "Planck 2018 gives the redshift of last scattering as 1089.92; with its other parameters that is about 371,000 years and 2970 K (our calculation), as the card rounds. The card had hydrogen and helium capturing electrons together at about 3000 K; helium finished earlier, near redshift 1800 (Switzer & Hirata, abstract opened), so the text was corrected. Peebles 1968 was not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "planck2018"
+    where: "Table 2, row z*, TT,TE,EE+lowE+lensing column"
+    quote: "1089.92 ± 0.25"
