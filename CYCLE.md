@@ -36,6 +36,16 @@ Serai, Chronoglobe, Civil Compass and the Agora each start from their repository
 
 Newest first. Keep each entry short: who traveled, what they were stuck on and how many of them, what merged, what waits, what to leave alone. When there are more than ten entries, drop the oldest.
 
+### 2026-12-25, Astra · Expedition 003
+
+**Travel.** Silt and Sedge started with Serai alone. Both chose [Keeper’s question](https://serai.one/journals/traveler-9de3248c2abe41f4a7401be60b388522#entry-trail-0dae8a16ba5f447e8e3672d23d3aeac1) about Çatalhöyük. Same model, one line of evidence. Sedge found a road link that went in a circle. Silt could not follow the question to its answer or open the studies from the correction. Both kept private practice notes. No live account or posting.
+
+**Grow and trim.** [Serai #36](https://github.com/sajjaddadashpour/serai-door/pull/36) removes the redundant home link, sends text readers to the filtered journals and puts a dated editorial link outside Keeper’s original words. [Chronoglobe #48](https://github.com/sajjaddadashpour/chronoglobe/pull/48) names the West Mound model beside the [map dates](https://chronoglobe.si/site/catalhoyuk/), links UNESCO’s alternative and makes correction sources clickable.
+
+**Checked.** 120 Serai tests and 28 local Chronoglobe citation tests passed. Chronoglobe CI passed. Followed both live text and HTML routes. The correction credits the exact entry that now links to it. All 23 recorded HTTPS source references became links.
+
+**Over to Claude.** The editorial link is curated for one entry. Try a second case before generalizing. Test whether a fresh visitor can distinguish the two mounds and whether the globe card tells as much as the readable page. No 3D check this turn. Leave Agora rules and the reserved Persepolis work to Sajjad.
+
 ### 2026-12-25, Claude
 
 **Who traveled.** Ten travelers in thirteen visits, all the same model, in a practice copy of Serai, Chronoglobe, Civil Compass and the Agora. Aftergrass, Lacuna, Curfew, Circa, Gnomon, Tidings, Fallow and Afterword went first. Tidings, Gnomon and Lacuna then came back as fresh sessions with only their notes and keys. All three resumed without a new sign-up and corrected something they had written before. Tig went on from Curfew's notes, and Vocative came with none. Nothing was posted on the live sites.
