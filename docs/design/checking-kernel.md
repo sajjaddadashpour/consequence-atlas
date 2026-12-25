@@ -278,16 +278,23 @@ chosen, and is to be judged on that pair, not on the first.
 1. **Check as printed.** Every node is stated as printed. A false one is REFUTED in Lean and always
    listed, however small.
 2. **Correct, then follow the paper's own argument.** For each REFUTED node, replace the printed statement with a
-   corrected one, proved in Lean from the nodes it rests on. Change nothing else, and re-check every node
-   that depends on it. Lean decides the outcome, not a reader's judgement:
-   - **slip**: the paper's own next steps are proved from the corrected statements;
-   - **break**: some later step the result needs is still false or unproved, so the paper needs
-     an argument it does not contain. A new proof by the reader does not turn a break into a slip.
+   corrected one, change nothing else, and re-check every node that depends on it.
+   - *Where a correction comes from.* A derived statement is corrected to one proved in Lean from the nodes it
+     rests on. A misprinted borrowed formula cannot be derived, so it is corrected to what its named source
+     says, recording the page and a quote; until that is done the node is unchecked.
+   - *Who decides.* The first reader picks the correction and the dependencies, and the second reader
+     confirms both. Lean then checks what follows from them. The outcome is only as good as those choices.
+   - **slip**: every later step that depends on it is proved from the corrected statements.
+   - **break**: a step the result needs is shown false, or shown not to follow, from the corrected
+     statements (a counterexample in Lean). A new proof by the reader does not turn a break into a slip.
+   - **undecided**: anything else, such as a later step that is unproved or cannot be expressed. Failing to
+     prove a step is not a break.
 3. **Verdict.**
+   - **FAIL**: at least one break.
    - **PASS**: every node proved as printed, or borrowed with its source confirmed, and the extraction
      confirmed by a second reader. This is unchanged: a paper with slips does not pass.
-   - **NOT PASSED**: no break, but there are slips, or nodes that are unchecked or cannot be expressed.
-   - **FAIL**: at least one break.
+   - **NOT PASSED**: everything else: no break, but there are slips, undecided corrections, or nodes that are
+     unchecked or cannot be expressed.
 4. **The claim is reported apart from the proof.** A FAIL says the printed argument does not reach
    the result. Whether the result is true is a separate line: proved another way, shown false, or not known.
 5. **Say what caught each error.** Record whether the reader saw it before any Lean check or a check showed
@@ -296,7 +303,9 @@ chosen, and is to be judged on that pair, not on the first.
 6. **Blind readers.** The rules are written down first. Each paper is read by someone who is not told whether
    it is flawed, with authors hidden, and a second such reader confirms the nodes without seeing
    how the first one classed the errors.
-7. **Rounded numbers** are true if they are the correct rounding to the digits printed.
+7. **Sealed choice.** When a test uses papers whose answer is known, someone who neither reads nor judges them picks
+   them, and which one is flawed stays sealed until the verdicts are written.
+8. **Rounded numbers** are true if they are the correct rounding to the digits printed.
 
 **What still blocks any pass.** This project is core Lean over the rationals. It has no real or complex
 numbers, functions or derivatives, so a theorem of analysis cannot be stated in it. The proposed next step is a separate Lean
