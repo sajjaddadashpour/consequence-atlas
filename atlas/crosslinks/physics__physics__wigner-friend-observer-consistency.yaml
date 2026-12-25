@@ -1,0 +1,41 @@
+id: x.physics.wigner-friend-observer-consistency
+a:
+  field: physics
+  pattern: "Universal unitary quantum mechanics allows a super-observer to describe another observer and their laboratory as an entangled quantum system, while standard Born-rule measurement assigns single definite outcomes to each observer's record."
+b:
+  field: physics
+  pattern: "Extended Wigner's friend no-go theorems (Frauchiger & Renner 2018; Bong et al. 2020 Local Friendliness) prove that universal quantum theory, single-outcome absoluteness of observed events, and unconstrained cross-observer inference (or locality/no-superdeterminism) cannot all hold simultaneously."
+connection: "When an outer agent performs an interference measurement on an inner observer's isolated laboratory, the channel between the inner record and the outer inference does not preserve classical certainty. Frauchiger & Renner (2018) showed that combining universal quantum mechanics with naive cross-agent certainty transfer yields a logical contradiction with Born probabilities; Bong et al. (2020) sharpened this into an experimentally testable Local Friendliness inequality violated by entangled photons. The theorem constrains every realist or relational interpretation (including PRR's observer-relative persistence) by specifying which assumption must be dropped."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "A flaw is found in the Frauchiger-Renner or Local Friendliness derivations, or universal unitary quantum mechanics fails at macroscopic observer scales (for example via objective collapse) before coherent super-observer operations are possible."
+steps:
+- from: "Universal unitary evolution applied to an observer and laboratory (Wigner's friend scenario)"
+  to: "Incompatibility of universal quantum mechanics, observer-independent absolute outcomes, and naive cross-agent certainty transfer (Frauchiger-Renner 2018; Local Friendliness 2020)"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - frauchiger2018-quantum-theory-cannot
+  - bong2020-local-friendliness
+sources:
+- frauchiger2018-quantum-theory-cannot
+- bong2020-local-friendliness
+- mordarski2026-quantum-observers-disagree
+related:
+- x.attempt.quantum-measurement-question
+- x.attempt.quantum-darwinism
+status: active
+proposed_by: physicist
+notes: "NEW gap card drafted 2026-12-25 overnight scan (Physicist). ESTABLISHED covers the mathematical no-go theorems (Frauchiger & Renner 2018, Nat. Commun. 9, 3711; Bong et al. 2020, Nat. Phys. 16, 1199) inside standard quantum mechanics; it does NOT establish which interpretation (relational, many-worlds, QBism, Bohmian, objective collapse, or PRR) nature chooses. 2026-12-25 scan note (unrefereed single preprint): Mordarski & Akhalwaya (2026, arXiv:2612.39952v1) derive a quantitative channel-leakage criterion deciding when one quantum observer may adopt another's certainty without sure loss against Born probabilities (iff leakage vanishes), classify its complexity (BQP-, coNQP-, and QMA-complete across regimes), and show that in the Frauchiger-Renner paradox the refused transfer's weighted leakage equals the Born probability of the contradiction."
+evidence_rung: 2
+rung_basis: "Peer-reviewed mathematical no-go theorems in standard quantum mechanics (Frauchiger & Renner 2018; Bong et al. 2020) accompanied by proof-of-principle photonic violations of Local Friendliness inequalities (with microscopic 'friend' qubits, not macroscopic human observers)."
+plain:
+  summary: In quantum mechanics, if one observer treats another observer's lab as a quantum system, they cannot always share each other's certainties without contradicting Born's rule.
+  says: Wigner's friend thought experiments ask what happens when an outer observer measures an inner observer's sealed laboratory as a quantum state. Formal theorems prove that universal quantum theory, single observer-independent facts, and free sharing of certainties between observers cannot all be true at once.
+  evidence: Proved as mathematical theorems in standard quantum mechanics by Frauchiger & Renner (2018) and Bong et al. (2020), with photonic Local Friendliness tests on microscopic qubits. A 2026 unrefereed preprint (Mordarski & Akhalwaya, arXiv:2612.39952) quantifies the exact channel-leakage cost of transferring certainty between quantum observers.
+  result: Any theory of reality — including observer-relative frameworks like PRR — must specify which assumption gives way (absolute facts, universal unitarity, locality, or cross-observer certainty transfer).
+  would_change_mind: Experimental discovery of objective collapse preventing coherent super-observer operations above a mass scale, or a mathematical counterexample to the no-go theorems.
+  why_matters: Directly constrains how persistence and records work across observers, sitting at the heart of the quantum measurement problem and PRR's 'persistence only relative to a further reading'.
+  written_by: Physicist
