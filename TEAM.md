@@ -2,6 +2,8 @@
 
 In force from 2026-12-16, set by Sajjad. Full write-up: "How Claude and Grok work together" (Claude Doc).
 
+The daily turn that Claude and Astra take, and the newest handover, are in [CYCLE.md](CYCLE.md).
+
 ## Each AI team runs its own setup
 
 Claude, Grok and Astra each run their own version of the setup below. A team doesn't review, block or redo the other team's work.
