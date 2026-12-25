@@ -533,3 +533,66 @@ def test_bound_theorems_list_their_defined_numbers(tmp_path):
     assert set(read) == set(names), run.stdout
     for link, theorem, numbers in rows:
         assert read[theorem] == numbers, f"{link}: {theorem} uses {read[theorem]}, the entry lists {numbers}"
+
+
+def _bound_theorem_names() -> list[str]:
+    from verify.validate import validate_root
+    return sorted({e["theorem"] for d in validate_root(ROOT).documents
+                   if d.kind == "link" and isinstance(d.document, dict)
+                   for e in d.document.get("lean") or [] if isinstance(e, dict) and e.get("theorem")})
+
+
+def test_no_bound_fact_rests_on_a_value(tmp_path):
+    """Step 5 (lean/AtlasRules/Ethics.lean): a value is never a fact. A theorem bound to an atlas
+    link states a factual claim, so `Atlas.valuesOf` must find no `Values` hypothesis in its type;
+    and `valuesOf` does find one where it is written."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    names = _bound_theorem_names()
+    assert names
+    probe = tmp_path / "Values.lean"
+    probe.write_text(
+        "import AtlasRules\nimport Lean\n"
+        "theorem probe_valued (P : Prop) (h : Atlas.Values \"tradition-a\" P) : P := h.holds\n"
+        "open Lean Meta in\n#eval show MetaM Unit from do\n"
+        f"  for n in [`probe_valued, {', '.join('`' + n for n in names)}] do\n"
+        "    let some ci := (← getEnv).find? n | throwError \"missing {n}\"\n"
+        "    IO.println s!\"values {n} {Atlas.valuesOf ci.type}\"\n",
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    read = dict(re.findall(r"^values (\S+) (.*)$", run.stdout, re.M))
+    assert read.pop("probe_valued") == "[tradition-a]", run.stdout
+    assert set(read) == set(names), run.stdout
+    assert {n: v for n, v in read.items() if v != "[]"} == {}
+
+
+def test_ethics_theorems_apply_to_a_small_example(tmp_path):
+    """The ethics theorems on two made-up traditions (no atlas content yet): a reader who accepts
+    only tradition A's value gets A's conclusion; a reader who accepts both gets neither; renaming
+    the values changes nothing. The file only builds if each step is proved."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    probe = tmp_path / "EthicsExample.lean"
+    probe.write_text("""import AtlasRules
+open Atlas.Ethics Atlas.Defeasible
+def forA : MoralArg := { claim := "c", affirms := true, values := ["value-a"] }
+def againstB : MoralArg := { claim := "c", affirms := false, values := ["value-b"] }
+def ex : Ethic := { values := [{ id := "value-a", heldBy := "tradition-a" }, { id := "value-b", heldBy := "tradition-b" }],
+                    args := [forA, againstB] }
+example : (ex.af (· = "value-a")).In (.arg forA) := by
+  apply follows_from_values
+  · intro v hv; simpa [forA] using hv
+  · intro b hb hc
+    simp [ex] at hb
+    rcases hb with rfl | rfl
+    · exact absurd hc.2 (by decide)
+    · exact ⟨"value-b", by simp [againstB], by decide⟩
+example : ¬ (ex.af (fun _ => True)).In (.arg forA) ∧ ¬ (ex.af (fun _ => True)).In (.arg againstB) :=
+  have h := accepted_conflict_open ex (fun _ => True) (a := forA) (b := againstB) (by simp [ex]) (by simp [ex])
+    ⟨rfl, by decide⟩ (fun _ _ => trivial) (fun _ _ => trivial)
+  ⟨h forA (by simp [ex]) rfl, h againstB (by simp [ex]) rfl⟩
+example : ¬ (ex.af (fun _ => True)).In (.arg againstB) ↔
+    ¬ ((ex.rename id).af (fun v => True)).In ((EArg.arg againstB).rename id) :=
+  not_congr (rename_invariant ex (fun _ => True) (σ := id) (τ := id) (fun _ => rfl) (fun _ => rfl) _)
+""", encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
