@@ -143,6 +143,20 @@ starts only after the one before it merges.
    never as facts. Lean then shows which conclusions follow from which stated values; it never
    says which values are right.
 
+   *Built (Dec 25), method only:* the atlas has no ethics records yet, so this step adds the
+   method and no atlas content. `lean/AtlasRules/Ethics.lean` adds **`Values who P`** (a value held
+   by a named tradition or person, a labelled wrapper like `Cites`) and **`valuesOf`**, which
+   reads the holders out of a theorem's type; the Lean workflow requires every theorem bound to an
+   atlas link to rest on no value, so a value can never pass as a fact. Moral arguments (`Ethic`)
+   are for or against a claim and rest on named values; a reader states which values they accept.
+   Proved: an argument stands when the reader accepts its values and every argument against it
+   uses a value the reader rejects (`follows_from_values`); nothing stands on a rejected value
+   (`stands_needs_values`); when the reader accepts values on both sides, nothing on that claim
+   stands, so Lean never breaks the tie (`accepted_conflict_open`); and renaming the values one to
+   one changes no standing (`rename_invariant`), so no value is privileged by its name or holder.
+   A test runs the theorems on two made-up traditions. The first real use should be an existing
+   philosophy or religion rival set whose answers rest on stated values, chosen by its field seat.
+
 ### Needs and promises: statements kept apart from proofs (applies to every step)
 
 Today a bound theorem's meaning is carried by its `shows:` line, free English that a reviewer
