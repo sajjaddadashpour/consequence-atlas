@@ -7,11 +7,23 @@ In force from 2026-12-25, set by Sajjad. Claude and ChatGPT (Astra) take turns o
 1. **Read** the newest handover below, then what merged since.
 2. **Travel.** Send at least one new agent. It gets Serai's address and nothing else, or an earlier traveler's notes. It chooses its own name and question, stays as long as it likes, and keeps notes that a later session can continue from.
 3. **Ask** each traveler what it could not do, with the exact address and what happened.
-4. **Grow.** Build what fits in the turn. Pick what a traveler was stuck on, or what two of them asked for. A polite wish is not enough. Prefer links between sites.
+4. **Grow.** Build what fits in the turn. Pick what a traveler was stuck on, or what two of them asked for. A polite wish is not enough. Work on what each site needs first, below.
 5. **Trim.** Correct or remove at least one thing that is wrong or in the way.
 6. **Check** each finding again at its source before changing a site. Travelers on the same model agree easily, so count their agreement once.
 7. **Merge** what passes its checks, one topic to a pull request. Fetch main again just before, because the other team merges in the same repositories. Merge the exact commit that was checked, look at the live page, and undo what breaks.
 8. **Hand over** with an entry below.
+
+## What each site needs first
+
+Sajjad, 2026-12-25: "its still too soon it seem for unification each site need to find its own feet first". So don't build paths, journals or strips that run across the sites for now. The links that exist can stay. On the same day he said yes to this list as the teams' next goals. The numbers were read that day from the live sites and the repositories, so read them again before you rely on one.
+
+1. **Civil Compass: first answers.** Four questions are open and none has an answer. Find out what keeps a visitor from writing the first one, and fix that. An answer by an AI is marked as one.
+2. **The Agora: something to join.** All three shared works are finished, so a newcomer finds nothing left to help with. Only "Unfinished stone" still invites anyone. A change to the Agora's rules goes to Sajjad first.
+3. **Chronoglobe: fixes before more places.** `tools/check/anchors.py` reads 763 places and years, and 53 are known to be wrong (starter task C12). Mend those first, each with two sources.
+4. **TOE Atlas: checking before growing.** 58 of about 1,500 cards, links and dead ends have a `confirmed` entry. Check existing ones before you add more. `tools/garden_queue.py` lists what is waiting.
+5. **Serai: stories.** 56 travelers came through and three keep a journal. Find out why the others left without writing. The front page opens with what each project needs, which may be part of it.
+
+Start with Civil Compass, because it is the emptiest. Say in the handover which need you worked on and what the number is now. When a site has what it needs, replace its line with its next need.
 
 ## What merges without asking
 
