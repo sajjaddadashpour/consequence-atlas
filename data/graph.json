@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "5bb0be93769938477893d153327dd384decad45b",
+  "source_commit": "cc4134f16caa39022f4598df4e1fec3d640da450",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -1220,9 +1220,10 @@
         "derive.d5",
         "zeldovich-popov1972",
         "bohr-wheeler1939",
-        "rohlf1994"
+        "rohlf1994",
+        "codata2022"
       ],
-      "sources_count": 4,
+      "sources_count": 5,
       "status": "active",
       "notes": "Periodic table ends at min(relativistic limit Z ~ 1.24/alpha (Z_cr ~ 170 at our alpha, Zeldovich & Popov 1972), liquid-drop fission limit Z^2/A = 2*a_s*(1+s)/(a_c*alpha/alpha0) (Bohr & Wheeler 1939), with a_s = 17.8 MeV and a_c = 0.711 MeV (Rohlf 1994 fit)). PASS end >= 26 (iron); WEAK 8 <= end < 26 (C and O exist, heavier missing); FAIL end < 8. Z_fission(alpha, strong) = largest Z with Z^2/A(Z) below that limit, A(Z) from the valley-of-stability approximation in derive.py. Ours: relativistic 137 (Dirac) to 169 (finite nucleus), fission 134. PRE-EMPTED (slate A1, 2026-11-16): FAIL (L < 8) needs alpha > 0.075, where l.s05.hydrogen-stable already FAILs, so it never decides a verdict alone in the current dial ranges.",
       "path": "atlas/links/s04.stable-atoms__s05.hydrogen-table__table-length.yaml",
