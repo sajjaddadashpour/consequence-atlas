@@ -391,3 +391,55 @@ def test_bound_theorems_prove_exactly_their_statements(tmp_path):
     for link, t, st, shows in rows:
         assert docs.get(st) == " ".join(str(shows).split()), (
             f"{link}: shows: for {t} differs from the doc comment of {st}")
+
+
+def test_rival_sets_in_lean_match_the_atlas(tmp_path):
+    """Step 4 (lean/AtlasRules/Defeasible.lean): every `RivalSet` written in
+    lean/AtlasRules/Defeasible/ is a copy of an atlas rival set: its question, relation, other
+    branch, named rivals, each rival's `breaks_if` word for word, and the rivals the atlas records
+    as killed. Editing the cards without the copy, or the copy without the cards, fails here."""
+    _need(shutil.which("lake") is not None, "lake not on PATH")
+    from verify import kernel
+    from verify.validate import validate_root
+    names = []
+    for f in sorted((ROOT / "lean" / "AtlasRules" / "Defeasible").glob("*.lean")):
+        ns = re.search(r"^namespace (\S+)", f.read_text(encoding="utf-8"), re.M).group(1)
+        names += [f"{ns}.{n}" for n in re.findall(r"^def (\w+) : RivalSet", f.read_text(encoding="utf-8"), re.M)]
+    assert names
+    probe = tmp_path / "Rivals.lean"
+    probe.write_text(
+        "import AtlasRules\nopen Atlas.Defeasible\n"
+        + "def rel : Relation → String\n  | .exclusive => \"exclusive\"\n  | .combinable => \"combinable\"\n"
+        + "".join(
+            f"#eval do\n  let s := {n}\n"
+            "  IO.println s!\"set\\t{s.question}\\t{rel s.relation}\\t{s.other}\"\n"
+            "  for r in s.rivals do IO.println s!\"rival\\t{s.question}\\t{r}\"\n"
+            "  for r in s.killed do IO.println s!\"killed\\t{s.question}\\t{r}\"\n"
+            "  for (r, t) in s.breaksIf do IO.println s!\"breaks\\t{s.question}\\t{r}\\t{t}\"\n"
+            for n in names),
+        encoding="utf-8")
+    run = subprocess.run(["lake", "env", "lean", str(probe)], cwd=ROOT / "lean", capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout + run.stderr
+    lean: dict[str, dict] = {}
+    for line in run.stdout.splitlines():
+        kind, q, *rest = line.split("\t")
+        s = lean.setdefault(q, {"rivals": [], "killed": [], "breaks": {}})
+        if kind == "set":
+            s["relation"], s["other"] = rest
+        elif kind == "breaks":
+            s["breaks"][rest[0]] = rest[1]
+        else:
+            s[{"rival": "rivals", "killed": "killed"}[kind]].append(rest[0])
+    assert len(lean) == len(names), run.stdout
+    records = {d.document["id"]: (d.kind, d.document) for d in validate_root(ROOT).documents
+               if isinstance(d.document, dict) and isinstance(d.document.get("id"), str)}
+    atlas = kernel.rival_sets(records)
+    for q, s in lean.items():
+        assert q in atlas, f"{q}: no such rival set in the atlas"
+        a = atlas[q]
+        assert (s["relation"], s["other"]) == (a["relation"], a["other"]), q
+        assert sorted(s["rivals"]) == a["rivals"], q
+        assert sorted(s["killed"]) == a["killed"], f"{q}: the atlas records {a['killed']} as killed"
+        assert set(s["breaks"]) == set(a["rivals"]), q
+        for r, text in s["breaks"].items():
+            assert text == records[r][1]["breaks_if"], f"{q}: {r}'s breaks_if differs from the atlas"

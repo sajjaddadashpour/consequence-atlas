@@ -283,6 +283,7 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
     flags = {r["id"]: r for r in rows}
     records = {rid: (kind, doc) for rid, (kind, _, doc) in docs.items()}
     weight = kernel.weights(kernel.dependency_graph(records))
+    standing = {m: v for rs in kernel.rival_sets(records).values() for m, v in kernel.rival_standing(rs).items()}
     sources = _sources(root)
     lean = kernel.lean_files(root)
     hist = kernel.history(root, {path for _, path, _ in docs.values()}) if use_history else None
@@ -328,7 +329,8 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
         out.append({
             "id": rid, "kind": kind, "path": path, "label": label,
             "lane": LANES[lane], "why": why, "weight": total, "direct": direct,
-            "route": code, "route_words": words, "mark": kernel.mark(doc), "uncited": bool(flags[rid]["uncited"]),
+            "route": code, "route_words": words, "mark": kernel.mark(doc),
+            "standing": standing.get(rid), "uncited": bool(flags[rid]["uncited"]),
             "_key": (lane, -total, -kernel.LABEL_ORDER.get(label or "", -1), not flags[rid]["uncited"], rid),
         })
     out.sort(key=lambda r: r["_key"])
