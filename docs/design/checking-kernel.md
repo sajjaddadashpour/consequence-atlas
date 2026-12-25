@@ -140,6 +140,28 @@ starts only after the one before it merges.
    unique; strict arguments (core, borrowed, measured) are never attacked, so withdrawing a
    defeasible conclusion leaves everything strict in place. Start with one rival set whose
    `breaks_if` fields name the defeaters, from history or philosophy.
+
+   *Built (Dec 25):* `lean/AtlasRules/Defeasible.lean` defines an argument framework and its
+   grounded extension (`AF.In`, an inductive predicate, so it exists by construction), and proves
+   it is the least fixed point and the only one (`in_iff_defended`, `in_least`, `in_unique`). An
+   unattacked argument always stands (`unattacked_in`): proved, borrowed and measured results
+   enter that way, and nothing in a rival set attacks them. A rival set becomes a framework
+   (`RivalSet.af`): a rival is attacked by its own `breaks_if` test once the test is met (status
+   `killed`), every member of an exclusive set attacks every other, and the other branch attacks
+   itself (it is never a conclusion, only a standing objection). Proved for every rival set: in an
+   exclusive set no member ever stands, whatever tests are met, so ruling rivals out never
+   confirms a survivor by elimination; a met test defeats its rival; an exclusive rival whose test
+   is not met is open; in a combinable set a rival is undefeated exactly while its test is not
+   met, so meeting a test withdraws a conclusion that stood (`combinable_withdrawn`); the other
+   branch never stands. The first set, `Defeasible/Tiwanaku.lean` (why Tiwanaku collapsed;
+   exclusive), copies the records word for word, and a Lean test checks the copy against the
+   atlas. Lean then derives the `contested` status the cards carry (`today`: every member open),
+   and shows that if the no-drought reading's test were met, the drought reading still would not
+   stand (`if_redated`). The kernel's `rival_standing` computes the same grounded extension for
+   all 65 rival sets, and a test checks it against these theorems on the whole atlas. The
+   standing ("undefeated", "defeated", "open") appears in the gardener queue's JSON only. It is
+   not a label and never raises one: "undefeated" means no recorded test is met and nothing it
+   competes with stands against it.
 5. **Ethics, last and smallest.** Only after step 4 has run on history: moral claims as defeasible
    arguments whose premises are tagged as values (borrowed from a named tradition or person),
    never as facts. Lean then shows which conclusions follow from which stated values; it never

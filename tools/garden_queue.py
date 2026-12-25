@@ -285,6 +285,7 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
     deps = kernel.dependency_graph(records)
     weight = kernel.weights(deps)
     chains = kernel.chain_layers(records, deps)
+    standing = {m: v for rs in kernel.rival_sets(records).values() for m, v in kernel.rival_standing(rs).items()}
     sources = _sources(root)
     lean = kernel.lean_files(root)
     hist = kernel.history(root, {path for _, path, _ in docs.values()}) if use_history else None
@@ -331,6 +332,7 @@ def by_weight(root: Path, use_history: bool = True) -> dict:
             "id": rid, "kind": kind, "path": path, "label": label,
             "lane": LANES[lane], "why": why, "weight": total, "direct": direct,
             "route": code, "route_words": words, "mark": kernel.mark(doc),
+            "standing": standing.get(rid),
             "layer": (chains.get(rid) or {}).get("layer"), "unproved_beneath": (chains.get(rid) or {}).get("unproved"),
             "numbers_beneath": (chains.get(rid) or {}).get("numbers"),
             "uncited": bool(flags[rid]["uncited"]),

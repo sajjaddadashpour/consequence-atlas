@@ -173,6 +173,65 @@ def layers_locally_ok(own: dict[str, str | None], deps: dict[str, set[str]], mar
 
 
 # ---------------------------------------------------------------------------------------------
+# Defeasible reasoning (step 4; lean/AtlasRules/Defeasible.lean)
+
+
+def grounded(args: set[str], attacks: set[tuple[str, str]]) -> set[str]:
+    """The grounded extension of an argument framework, as the least fixed point of "every
+    attacker is attacked by something already in", reached by iterating from the empty set
+    (`Atlas.Defeasible.AF.In`)."""
+    attackers: dict[str, set[str]] = {a: set() for a in args}
+    for a, b in attacks:
+        attackers[b].add(a)
+    inside: set[str] = set()
+    while True:
+        beaten = {b for a, b in attacks if a in inside}
+        nxt = {a for a in args if attackers[a] <= beaten}
+        if nxt == inside:
+            return inside
+        inside = nxt
+
+
+def rival_sets(records: dict[str, tuple[str, dict]]) -> dict[str, dict]:
+    """question id -> {relation, other, rivals, killed}, read from the crosslinks' rival fields."""
+    out: dict[str, dict] = {}
+    for rid, (kind, doc) in records.items():
+        q = doc.get("rival_set")
+        if kind != "crosslink" or not isinstance(q, str):
+            continue
+        s = out.setdefault(q, {"relation": None, "other": None, "rivals": [], "killed": []})
+        s["relation"] = s["relation"] or doc.get("relation")
+        role = doc.get("rival_role")
+        if role == "other":
+            s["other"] = rid
+        elif role == "rival":
+            s["rivals"].append(rid)
+            if doc.get("status") == "killed":
+                s["killed"].append(rid)
+    for s in out.values():
+        s["rivals"].sort()
+        s["killed"].sort()
+    return out
+
+
+def rival_standing(s: dict) -> dict[str, str]:
+    """member id -> "undefeated" (in the grounded extension), "defeated" (attacked by it) or "open"
+    (neither) on present evidence, for one rival set: each
+    rival is attacked by its own test once met (status killed); in an exclusive set every member
+    attacks every other; the other branch attacks itself (`RivalSet.af`)."""
+    members = ([s["other"]] if s["other"] else []) + s["rivals"]
+    args = {f"m:{m}" for m in members} | {f"t:{r}" for r in s["killed"]}
+    attacks = {(f"t:{r}", f"m:{r}") for r in s["killed"]}
+    if s["other"]:
+        attacks.add((f"m:{s['other']}", f"m:{s['other']}"))
+    if s["relation"] == "exclusive":
+        attacks |= {(f"m:{a}", f"m:{b}") for a in members for b in members if a != b}
+    inside = grounded(args, attacks)
+    beaten = {b for a, b in attacks if a in inside}
+    return {m: "undefeated" if f"m:{m}" in inside else "defeated" if f"m:{m}" in beaten else "open" for m in members}
+
+
+# ---------------------------------------------------------------------------------------------
 # Route
 
 
