@@ -120,6 +120,59 @@ def weights(deps: dict[str, set[str]]) -> dict[str, tuple[int, int]]:
 
 
 # ---------------------------------------------------------------------------------------------
+# Layers (step 3; lean/AtlasRules/Layers.lean)
+
+LAYERS = ("measured", "borrowed", "core")  # weakest first
+_LAYER_RANK = {name: i for i, name in enumerate(LAYERS)}
+
+
+def weakest_layer(layers) -> str:
+    """The weakest of some layers; core for none (`Atlas.Layer.weakest`)."""
+    return min(layers, key=_LAYER_RANK.__getitem__, default="core")
+
+
+def own_layer(doc: dict) -> str | None:
+    """The layer a record's own bound theorems rest on, or None when it has none."""
+    found = [e.get("layer") for e in doc.get("lean") or [] if isinstance(e, dict) and e.get("layer") in _LAYER_RANK]
+    return weakest_layer(found) if found else None
+
+
+def chain_layers(records: dict[str, tuple[str, dict]], deps: dict[str, set[str]]) -> dict[str, dict]:
+    """id -> the layer of the chain under it, for records with a bound theorem at or beneath them.
+
+    `layer` is the weakest layer over every record with a theorem at any depth beneath (itself
+    included), the mark `Atlas.weakest_layer` bounds; `unproved` counts the records beneath with no
+    theorem, which no layer covers; `numbers` lists the outside numbers those theorems take from
+    definitions (each entry's `numbers:`), which no layer covers either. Records with nothing bound at or beneath them are left out."""
+    own = {rid: own_layer(doc) for rid, (_, doc) in records.items()}
+    out: dict[str, dict] = {}
+    for rid in records:
+        seen: set[str] = set()
+        todo = deque([rid])
+        while todo:
+            x = todo.popleft()
+            if x in seen:
+                continue
+            seen.add(x)
+            todo.extend(deps.get(x, ()))
+        bound = [own[x] for x in seen if own[x] is not None]
+        if bound:
+            numbers = sorted({n for x in seen for e in records[x][1].get("lean") or [] if isinstance(e, dict)
+                              for n in e.get("numbers") or []})
+            out[rid] = {"layer": weakest_layer(bound), "unproved": sum(1 for x in seen if own[x] is None),
+                        "numbers": numbers}
+    return out
+
+
+def layers_locally_ok(own: dict[str, str | None], deps: dict[str, set[str]], mark: dict[str, str]) -> bool:
+    """The local check of `Atlas.LayerGraph.LocalOk`: each mark is no stronger than its record's own
+    layer (core when none) and no stronger than the mark of anything it rests on."""
+    r = _LAYER_RANK
+    return all(r[m] <= r[own.get(a) or "core"] and all(r[m] <= r[mark.get(b, "core")] for b in deps.get(a, ()))
+               for a, m in mark.items())
+
+
+# ---------------------------------------------------------------------------------------------
 # Defeasible reasoning (step 4; lean/AtlasRules/Defeasible.lean)
 
 

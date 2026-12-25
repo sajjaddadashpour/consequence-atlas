@@ -8,18 +8,22 @@ sources:
 lean:
 - theorem: Atlas.Derivations.D2.n3_eigenfunction
   statement: Atlas.Statements.D2.n3_eigenfunction
+  layer: core
   shows: "n = 3: given e' = -e/2 and e'' = e/4, u = r e solves the radial equation pointwise with energy -1/4. An ODE identity only: not that u(0) = 0, that u is normalizable, or that -1/4 is the lowest energy."
   inputs: [derive.d2]
 - theorem: Atlas.Derivations.D2.n3_bounded
   statement: Atlas.Statements.D2.n3_bounded
+  layer: core
   shows: "n = 3: the scaled energy A t^2 - B t is bounded below (A > 0)."
   inputs: [derive.d2]
 - theorem: Atlas.Derivations.D2.n5_collapse
   statement: Atlas.Statements.D2.n5_collapse
+  layer: core
   shows: "n = 5: the scaled energy A t^2 - B t^3 has no lower bound, so there is no ground state. The integral scalings behind it are assumed, and the numerical eigenvalues in derived.json are not checked."
   inputs: [derive.d2]
 - theorem: Atlas.Derivations.D2.n4_critical
   statement: Atlas.Statements.D2.n4_critical
+  layer: core
   shows: "n = 4: a one-line ring identity, A t^2 - B t^2 = (A - B) t^2 (kinetic and potential scale alike)."
   inputs: [derive.d2]
 status: active

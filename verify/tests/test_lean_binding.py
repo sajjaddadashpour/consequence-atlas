@@ -9,6 +9,8 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+import pytest
+
 from verify.lean_index import declared_theorems
 from verify.validate import repo_root, validate_root
 
@@ -25,6 +27,7 @@ sources:
 lean:
   - theorem: {theorem}
     statement: {statement}
+    layer: core
     shows: "what it states"
     inputs: [{inputs}]
 """
@@ -94,3 +97,15 @@ def test_a_binding_without_a_statement_fails_the_schema(tmp_path):
     (root / "atlas" / "links" / "l.bound.yaml").write_text(text.replace("    statement: x\n", ""), encoding="utf-8")
     out = "\n".join(str(i) for i in validate_root(root).issues)
     assert "statement" in out
+
+
+@pytest.mark.parametrize("layer", [None, "proved"])
+def test_a_binding_needs_a_known_layer(tmp_path, layer):
+    root = tmp_path / "t"
+    shutil.copytree(MINI, root)
+    text = LINK.format(label="DERIVED", theorem="Atlas.Derivations.D1.n3_stable",
+                       statement="Atlas.Statements.D1.n3_stable", inputs="src.fixture")
+    text = text.replace("    layer: core\n", "" if layer is None else f"    layer: {layer}\n")
+    (root / "atlas" / "links" / "l.bound.yaml").write_text(text, encoding="utf-8")
+    out = "\n".join(str(i) for i in validate_root(root).issues)
+    assert "layer" in out

@@ -74,4 +74,9 @@ theorem adams_cited (k x : Rat) (hk : Atlas.Cites "adams2019" (0 ≤ k ∧ k^3 =
     (h : x * x = β₀ * k) : 0.5027 < x ∧ x < 0.5029 :=
   adams k x hk.holds.1 hk.holds.2 hx h
 
+/-- The Coulomb-barrier floor α²β ≥ b, with b = 2.62e-12 cited to Adams 2019 eq. (24). -/
+theorem coulomb_cited (b x : Rat) (hb : Atlas.Cites "adams2019" (b = 2.62e-12)) (hx : 0 ≤ x)
+    (h : x * x = b / β₀) : 6.935e-5 < x ∧ x < 6.937e-5 := by
+  rw [hb.holds] at h; exact coulomb x hx h
+
 end Atlas.Derivations.D6

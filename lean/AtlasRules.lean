@@ -1,6 +1,7 @@
 import AtlasRules.Labels
 import AtlasRules.Cites
 import AtlasRules.Interval
+import AtlasRules.Layers
 import AtlasRules.WeakestLink
 import AtlasRules.Defeasible
 import AtlasRules.Defeasible.Tiwanaku
@@ -17,4 +18,5 @@ import AtlasRules.Derivations.D9
 import AtlasRules.Derivations.D10
 import AtlasRules.Derivations.D11
 import AtlasRules.Measured.Alpha
+import AtlasRules.Statements.Alpha
 import AtlasRules.Measured.Hydrogen
