@@ -298,3 +298,38 @@ def test_statement_text_reads_one_definition():
     assert kernel.statement_text(src, "Atlas.Statements.D1.n") == "/-- a -/\ndef n : Prop :=\n  1 < 2"
     assert kernel.statement_text(src, "Atlas.Statements.D1.zz") is None
     assert kernel.statement_text(None, "Atlas.Statements.D1.n") is None
+
+
+def test_chain_layer_is_the_weakest_bound_layer_beneath():
+    """Step 3: a chain's layer is the weakest layer over every bound theorem at any depth beneath it;
+    records beneath with no theorem are counted, not covered."""
+    def link(*layers):
+        return ("link", {"lean": [{"theorem": "t", "layer": x} for x in layers]})
+    records = {"top": ("link", {}), "mid": link("core"), "low": link("measured", "core"),
+               "side": link("borrowed"), "bare": ("link", {}), "alone": ("link", {})}
+    deps = {"top": {"mid", "side"}, "mid": {"low", "bare"}, "low": set(), "side": set(), "bare": set(),
+            "alone": set()}
+    got = kernel.chain_layers(records, deps)
+    assert got["top"] == {"layer": "measured", "unproved": 2, "numbers": []}
+    assert got["mid"] == {"layer": "measured", "unproved": 1, "numbers": []}
+    assert got["side"] == {"layer": "borrowed", "unproved": 0, "numbers": []}
+    assert "alone" not in got and "bare" not in got
+    assert kernel.weakest_layer([]) == "core"
+
+
+def test_chain_layers_pass_the_local_check_on_the_atlas():
+    """`Atlas.weakest_layer` turns the local check into the promise for any depth; the kernel's
+    chain layers on the real graph must pass that local check."""
+    from verify.validate import validate_root
+    records = {d.document["id"]: (d.kind, d.document) for d in validate_root(REPO).documents
+               if isinstance(d.document, dict) and isinstance(d.document.get("id"), str)}
+    deps = kernel.dependency_graph(records)
+    chains = kernel.chain_layers(records, deps)
+    assert chains
+    own = {rid: kernel.own_layer(doc) for rid, (_, doc) in records.items()}
+    mark = {rid: c["layer"] for rid, c in chains.items()}
+    assert kernel.layers_locally_ok(own, deps, mark)
+    bad = dict(mark)
+    above = next(a for a, ds in deps.items() if any(mark.get(b, "core") != "core" for b in ds))
+    bad[above] = "core"
+    assert not kernel.layers_locally_ok(own, deps, bad)

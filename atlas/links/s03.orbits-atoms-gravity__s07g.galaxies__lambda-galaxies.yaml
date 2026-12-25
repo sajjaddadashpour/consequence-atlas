@@ -20,14 +20,17 @@ sources:
 lean:
 - theorem: Atlas.Derivations.D10.bound_cited
   statement: Atlas.Statements.D10.bound_cited
+  layer: borrowed
   shows: "From the bound's form (500/729) delta^3 (1+z)^3 and delta = 1.686, cited to MSW 1998, and z = 4, cited to Weinberg 1987: the bound is between 410.5 and 411.5 times rho_m0."
   inputs: [derive.d10, msw1998, weinberg1987]
 - theorem: Atlas.Derivations.D10.ours_cited
   statement: Atlas.Statements.D10.ours_cited
+  layer: borrowed
   shows: "From Omega_m = 0.315 and Omega_Lambda = 0.685, cited to Planck 2018: our rho_Lambda / rho_m0 is between 2.165 and 2.175."
   inputs: [derive.d10, planck2018]
 - theorem: Atlas.Derivations.D10.dial_cited
   statement: Atlas.Statements.D10.dial_cited
+  layer: borrowed
   shows: "From the same three cited inputs: the bound in units of our cosmological constant is between 188.5 and 189.5."
   inputs: [derive.d10, msw1998, planck2018, weinberg1987]
 status: active

@@ -8,22 +8,27 @@ sources:
 lean:
 - theorem: Atlas.Derivations.D1.n3_stable
   statement: Atlas.Statements.D1.n3_stable
+  layer: core
   shows: "n = 3: for every L != 0, the only point where V' = 0 is r = L^2, and V'' > 0 there (a stable circular orbit)."
   inputs: [derive.d1]
 - theorem: Atlas.Derivations.D1.n4_no_extremum
   statement: Atlas.Statements.D1.n4_no_extremum
+  layer: core
   shows: "n = 4: for every L with L^2 != 2, V' is never zero, so there is no circular orbit."
   inputs: [derive.d1]
 - theorem: Atlas.Derivations.D1.n5_only_maximum
   statement: Atlas.Statements.D1.n5_only_maximum
+  layer: core
   shows: "n = 5: for every L != 0, the only point where V' = 0 is r = 3/L^2, and V'' < 0 there (a maximum, so unstable)."
   inputs: [derive.d1]
 - theorem: Atlas.Derivations.D1.n2_stable
   statement: Atlas.Statements.D1.n2_stable
+  layer: core
   shows: "n = 2: for L > 0, V' = 0 at r = L and V'' = 2/L^2 > 0 there."
   inputs: [derive.d1]
 - theorem: Atlas.Derivations.D1.n1_stable
   statement: Atlas.Statements.D1.n1_stable
+  layer: core
   shows: "n = 1, at L = 1 only: V' = 0 at r = 1 and V'' = 3 there."
   inputs: [derive.d1]
 status: active

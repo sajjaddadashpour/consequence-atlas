@@ -8,14 +8,17 @@ sources:
 lean:
 - theorem: Atlas.Derivations.D3.size_scaling
   statement: Atlas.Statements.D3.size_scaling
+  layer: core
   shows: "Bohr radius ratio a0(alpha, beta) / a0(alpha0, beta0) = (alpha0 beta0) / (alpha beta), for every value of the constants. The Bohr formula itself is a definition, not proved."
   inputs: [derive.d3]
 - theorem: Atlas.Derivations.D3.rydberg_scaling
   statement: Atlas.Statements.D3.rydberg_scaling
+  layer: core
   shows: "Rydberg ratio = (alpha^2 beta) / (alpha0^2 beta0), for every value of the constants (Bohr formula as a definition)."
   inputs: [derive.d3]
 - theorem: Atlas.Derivations.D3.speed
   statement: Atlas.Statements.D3.speed
+  layer: core
   shows: "Ground-state speed hbar / (m_e a0) = alpha c."
   inputs: [derive.d3]
 status: active
