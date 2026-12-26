@@ -29,7 +29,9 @@ confirmed:
   by: checking kernel
   date: '2026-12-25'
   checked: [sources, numbers, text]
-  note: "Lean proves the number: 0.0179 eV at 300 K, once the bound is granted. The bound itself was checked against Berut, Petrosyan & Ciliberto 2015: the heat they measured approaches k_B T ln 2 for slow erasures. The card left out the conditions (an average, for an evenly likely bit, erased completely); they are now stated. Landauer 1961 was not opened. Label left as is."
-  how: proved
+  note: "Lean proves only the number, 0.0179 eV at 300 K, once the bound is granted. The bound itself was checked against Berut, Petrosyan & Ciliberto 2015: the heat they measured approaches k_B T ln 2 for slow erasures. The card left out the conditions (an average, for an evenly likely bit, erased completely); they are now stated. Landauer 1961 was not opened. Label left as is."
+  how: sourced
   evidence:
-    theorems: [Atlas.Derivations.D7.landauer_cited]
+    source: "berut2015-landauer"
+    where: "Sec. 3.2, Results"
+    quote: "approaches the Landauer’s bound kB T ln 2 for long times"
