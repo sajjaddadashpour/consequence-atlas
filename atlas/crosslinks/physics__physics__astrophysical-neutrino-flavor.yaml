@@ -1,0 +1,51 @@
+id: x.physics.astrophysical-neutrino-flavor
+a:
+  field: physics
+  pattern: "Three-flavor PMNS neutrino mixing over cosmological baselines (L >> L_osc) averages out interference terms into the incoherent transfer matrix P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2. Under PDG 2024 Normal Ordering parameters, canonical astrophysical pion-decay sources (1:2:0)_S map to (0.309:0.350:0.341)_Earth, muon-damped (0:1:0)_S to (0.188:0.431:0.381)_Earth, and neutron-decay (1:0:0)_S to (0.550:0.188:0.262)_Earth."
+b:
+  field: physics
+  pattern: "IceCube observes a diffuse TeV-to-PeV astrophysical neutrino flux (discovered 2013-2014) across tracks (nu_mu), single cascades (nu_e / NC / unresolved nu_tau), and double-cascade nu_tau topologies (L_tau approx 49 m * (E_tau / 1 PeV)). Global flavor fits and IceCube's 2024 astrophysical nu_tau observation (7 candidates, 5 sigma rejection of zero nu_tau) are consistent with democratic (1:1:1)_Earth arrival ratios expected from standard 3-flavor cosmological-baseline mixing."
+connection: "Over gigaparsec baselines, quantum oscillations decohere into an energy-independent flavor-mixing matrix fixed solely by the PMNS matrix elements |U_{alpha i}|^2. Because charged-current nu_tau interactions at hundreds of TeV to PeV produce a spatially separable second cascade (L_tau approx 49 m * (E_tau / 1 PeV), ~83% visible branching fraction), IceCube separates nu_tau from nu_e cascades and nu_mu tracks, directly testing standard 3-flavor unitarity over cosmological distances and bounding BSM neutrino decay, pseudo-Dirac splittings, and Lorentz/CPT violation."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "High-statistics multi-flavor astrophysical neutrino measurements (IceCube-Gen2, KM3NeT) establish an Earth flavor ratio outside the standard 3-flavor PMNS-allowed simplex (for example, f_tau = 0 or large |f_tau - f_mu| beyond oscillation parameter uncertainties) after accounting for detector and spectral systematics."
+steps:
+- from: "Astrophysical hadronic/photohadronic accelerators producing high-energy neutrinos (pion decay (1:2:0)_S, muon-damped (0:1:0)_S, or neutron decay (1:0:0)_S)"
+  to: "Cosmological-baseline decoherent 3-flavor PMNS mixing P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2 mapping pion-decay sources to ~(0.31:0.35:0.34)_Earth"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - kashti2005-flavor
+  - pdg2024-review-of-particle-physics
+- from: "Cosmological-baseline decoherent 3-flavor PMNS mixing P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2 mapping pion-decay sources to ~(0.31:0.35:0.34)_Earth"
+  to: "IceCube detection of the diffuse TeV-PeV astrophysical neutrino flux and astrophysical nu_tau double-cascade candidates consistent with (1:1:1)_Earth"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - icecube2013-science
+  - icecube2024-tau-prl
+sources:
+- kashti2005-flavor
+- pdg2024-review-of-particle-physics
+- icecube2013-science
+- icecube2024-tau-prl
+- chen2026-icecube-13yr-nutau
+related:
+- x.physics.solar-neutrino-msw
+- x.attempt.sterile-nu-ev
+- x.attempt.sme
+status: active
+proposed_by: physicist
+notes: "NEW gap card drafted 2026-12-25 overnight scan (Physicist). ESTABLISHED covers the diffuse astrophysical neutrino flux (IceCube 2013), cosmological-baseline 3-flavor PMNS decoherent mixing (Kashti & Waxman 2005; PDG 2024), and IceCube's published astrophysical nu_tau observation (PRL 132, 151001, 2024). 2026-12-25 scan note (preliminary, unrefereed ISVHECRI 2026 proceedings): Chen, Zhang & Kiryluk for IceCube (arXiv:2612.41336v1) analyze 13 years of IceCube double-cascade data (90% expected nu_tau purity, 2 m decay-length resolution) combined with 8.2 yr tracks and 10.5 yr single cascades, identifying 6 nu_tau candidates (~3.9 sigma fixed-parameter Poisson check against non-nu_tau background; highest-energy unique candidate E1=31.0 TeV, E2=758.2 TeV, L_tau=41 m) and reporting a preliminary SPL flavor best fit (0.23:0.35:0.41)_Earth, consistent with previous IceCube contours. Independent forge audit (2026-12-25-0100-icecube-13yr-nutau-flavor, LOCK f8b98cf, RESULTS 90a99de; REDUCES-TO-KNOWN, 5/7 SURVIVED) verifies tau kinematics, Table 1 bookkeeping, 3D DOM-distance geometry of the 789 TeV candidate (<=0.042 m residual), shows Z=3.9 sigma implies a nearly spectrum-independent ~0.62-event atmospheric background across SPL/BPL, and measures the SPL best fit 0.0657 outside the PDG 2024 NO PMNS triangle (well inside 68% statistical errors)."
+evidence_rung: 2
+rung_basis: "Replicated astrophysical observation across multiple IceCube topologies (tracks, single cascades, double cascades) matching standard 3-flavor PMNS mixing parameters independently measured in terrestrial reactor, accelerator, and solar neutrino experiments."
+plain:
+  summary: High-energy neutrinos from distant cosmic sources scramble their three flavors en route to Earth, arriving in roughly equal shares of electron, muon, and tau neutrinos.
+  says: Cosmic accelerators mostly make electron and muon neutrinos, not tau neutrinos. Over billions of light-years, quantum flavor mixing averages out so that all three flavors should arrive at Earth in nearly equal numbers. IceCube sees all three, including tau neutrinos that leave two separated flashes of light in Antarctic ice.
+  evidence: IceCube discovered the diffuse high-energy astrophysical neutrino flux (2013) and confirmed astrophysical tau neutrinos (2024, PRL 132, 151001). A preliminary 2026 proceedings (arXiv:2612.41336, not yet peer-reviewed) finds 6 double-cascade tau candidates in 13 years of data and a preliminary flavor ratio (0.23:0.35:0.41), consistent within uncertainties with standard three-flavor mixing.
+  result: Standard three-flavor PMNS mixing turns pion-decay sources (1:2:0) into about (0.31:0.35:0.34) at Earth. No beyond-Standard-Model flavor violation is required.
+  would_change_mind: Future high-statistics neutrino telescopes measuring an Earth flavor ratio decisively outside the standard three-flavor PMNS-allowed triangle.
+  why_matters: Cosmological-baseline neutrino flavor ratios test quantum mixing and Standard Model unitarity over gigaparsec distances unattainable in terrestrial laboratories.
+  written_by: Physicist

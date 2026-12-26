@@ -1,0 +1,39 @@
+id: x.physics.generalized-entropy-quantum-focusing
+a:
+  field: physics
+  pattern: "Generalized entropy S_gen = A/(4 G hbar) + S_out combines the Bekenstein-Hawking horizon area term with the von Neumann entropy of quantum matter outside a codimension-2 surface, defining a quantum expansion Theta along orthogonal null congruences."
+b:
+  field: physics
+  pattern: "The Quantum Focusing Conjecture (QFC; Bousso, Fisher, Leichenauer & Wall 2016) posits that the quantum expansion Theta is non-increasing along any null congruence, unifying classical Raychaudhuri focusing with the Quantum Bousso Bound and the Quantum Null Energy Condition (QNEC)."
+connection: "In semiclassical gravity, quantum matter can violate the classical null energy condition and defeat classical Raychaudhuri focusing. Bousso et al. (2016) conjectured that replacing area with generalized entropy restores monotonicity (dTheta/dlambda <= 0), yielding QNEC in the flat-space limit. However, Shahbazi-Moghaddam & Tran (2026, unrefereed preprint arXiv:2612.39793) argue that QFC fails in the Minkowski vacuum of brane-world gravity for spheres of any size within local EFT, tracing the violation to state-dependent terms in generalized entropy that couple entangling-surface geometry to the shape dependence of von Neumann entropy."
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+link_type: constrains
+breaks_if: "State-dependent terms in generalized entropy generically violate dTheta/dlambda <= 0 for null deformations within local semiclassical effective field theory, as argued for brane-world gravity by Shahbazi-Moghaddam & Tran (2026), requiring a restricted or revised formulation of quantum focusing."
+steps:
+- from: "Generalized entropy S_gen = A/(4 G hbar) + S_out and its null functional derivative (quantum expansion Theta)"
+  to: "Conjectured monotonicity dTheta/dlambda <= 0 (Quantum Focusing Conjecture), implying QNEC and the Quantum Bousso Bound"
+  label: MAINSTREAM-HYPOTHESIS
+  support: mechanism
+  sources:
+  - bousso2016-quantum-focussing-conjecture
+sources:
+- bousso2016-quantum-focussing-conjecture
+- shahbazi-moghaddam2026-qfc-violation
+related:
+- x.attempt.semiclassical-gravity
+- x.attempt.quantum-gravity-uv-question
+status: active
+proposed_by: physicist
+notes: "NEW gap card drafted 2026-12-25 daytime scan (Physicist). MAINSTREAM-HYPOTHESIS covers the Quantum Focusing Conjecture (Bousso, Fisher, Leichenauer & Wall 2016, Phys. Rev. D 93, 064044; arXiv:1506.02669), a central semiclassical-gravity conjecture (the flat-space QNEC limit is proven in QFT, whereas the full gravitational QFC remains a conjecture). 2026-12-25 scan note (unrefereed single preprint): Shahbazi-Moghaddam & Tran (2026, arXiv:2612.39793v1) show that QFC fails in the Minkowski vacuum of brane-world gravity for spheres of any size within local EFT because state-dependent terms in generalized entropy couple surface geometry to the shape dependence of von Neumann entropy, invalidating the standard strong-subadditivity argument for focusing at undeformed points."
+evidence_rung: 1
+rung_basis: "Peer-reviewed theoretical conjecture in semiclassical gravity (Bousso et al. 2016, PRD 93, 064044) with QFT-proven flat-space QNEC limit, now challenged in brane-world gravity by an unrefereed 2026 preprint (Shahbazi-Moghaddam & Tran, arXiv:2612.39793v1)."
+plain:
+  summary: The Quantum Focusing Conjecture proposes that gravitational area plus quantum matter entropy never stops focusing light rays, even when quantum effects break classical energy rules.
+  says: In general relativity, gravity focuses bundles of light rays, but quantum fields can briefly carry negative energy and defocus them. The Quantum Focusing Conjecture proposes that if you combine surface area with the entanglement entropy of quantum fields outside it (generalized entropy), the combined 'quantum expansion' still never increases along light rays.
+  evidence: Formulated by Bousso, Fisher, Leichenauer & Wall (2016) with its flat-space limit (QNEC) derived in quantum field theory. However, a 2026 unrefereed preprint by Shahbazi-Moghaddam & Tran (arXiv:2612.39793) shows the conjecture fails in the vacuum of brane-world gravity for spheres of any size because of previously overlooked state-dependent terms in generalized entropy.
+  result: If state-dependent terms generically break quantum focusing in semiclassical effective field theory, singularity theorems and holographic entropy bounds that rely on QFC will need a narrower or modified statement.
+  would_change_mind: Either a derivation showing that the brane-world violation does not occur in standard 4D Einstein gravity coupled to quantum fields, or confirmation that state-dependent generalized-entropy terms violate QFC in 4D EFT too.
+  why_matters: Generalized entropy and quantum focusing are the main bridge between quantum information and spacetime geometry in modern quantum gravity.
+  written_by: Physicist

@@ -1,0 +1,28 @@
+name: Lean paper tests
+
+# Not a required check. Runs only when the paper tests or the core project they import change.
+on:
+  pull_request:
+    paths: ["lean-papers/**", "lean/**", ".github/workflows/lean-papers.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  lean-papers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Same Lean version as the core project
+        run: diff lean/lean-toolchain lean-papers/lean-toolchain
+      - name: Build with ready-built Mathlib
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee  # v1
+        with:
+          lake-package-directory: lean-papers
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+      - name: Axiom audit
+        working-directory: lean-papers
+        run: lake env lean Audit.lean
