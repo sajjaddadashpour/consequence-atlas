@@ -1,0 +1,54 @@
+name: Theory inbox
+
+# Copies the review queue of "Check my theory" from the atlas's intake service (Railway) to the
+# theory-inbox branch, one file per theory still waiting, so Claude and Grok can read and review
+# them from the repository. Emails never leave the intake: its open queue does not carry them.
+# Theories with a published verdict in theory-checks/verdicts/ drop out of the inbox. This never
+# touches main or the site; verdicts reach the site only through pull requests to main.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: theory-inbox
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: atlas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -r atlas/requirements.txt
+      - name: Open the theory-inbox branch
+        run: |
+          if git -C atlas ls-remote --exit-code --heads origin theory-inbox >/dev/null; then
+            git clone --quiet --single-branch --branch theory-inbox \
+              "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" inbox
+          else
+            mkdir inbox && git -C inbox init --quiet -b theory-inbox
+            git -C inbox remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+          cp atlas/theory-checks/INBOX.md inbox/README.md
+      - name: Copy the review queue
+        working-directory: atlas
+        run: python3 -m verify.theory_checks pull --out ../inbox/theories --limit 500
+      - name: Commit and push
+        working-directory: inbox
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "inbox unchanged"; exit 0; fi
+          git -c user.name="theory-inbox[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "inbox: $(ls theories 2>/dev/null | wc -l | tr -d ' ') theories waiting ($(date -u +%FT%RZ))"
+          git push --quiet origin theory-inbox
