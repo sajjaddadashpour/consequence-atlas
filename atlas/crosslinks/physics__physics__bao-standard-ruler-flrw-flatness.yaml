@@ -1,0 +1,52 @@
+id: x.physics.bao-standard-ruler-flrw-flatness
+a:
+  field: physics
+  pattern: "Primordial acoustic waves in the coupled photon-baryon plasma prior to recombination freeze out at the baryon-drag epoch (z_d approx 1060), imprinting a fixed comoving sound horizon r_d approx 147.09 Mpc (Planck 2018 flat LCDM) onto the matter distribution. In a spatially flat FLRW spacetime, the transverse comoving distance D_M(z) and radial Hubble distance D_H(z) = c/H(z) obey the exact geometric identity dD_M/dz = D_H(z) for any expansion history; curvature modifies this to Theta(z) = (dD_M/dz)/D_H(z) = sqrt(1 + Omega_K (H_0 D_M(z)/c)^2)."
+b:
+  field: physics
+  pattern: "Large-scale galaxy redshift surveys (SDSS 2005 discovery, BOSS/eBOSS, and DESI DR1 2024) detect the baryon acoustic peak near 100 h^-1 Mpc in the two-point correlation function across and along the line of sight, measuring D_M(z)/r_d and D_H(z)/r_d across 0.1 < z < 2.3 to sub-percent to percent-level precision. Combined with CMB acoustic-scale measurements, BAO tightly constrains cosmic expansion history and spatial flatness (|Omega_K| < 0.002)."
+connection: "The same early-universe sound horizon r_d acts as a calibrated comoving standard ruler at late times: its observed angular extent yields D_M(z)/r_d and its redshift extent yields D_H(z)/r_d. Comparing transverse and radial BAO scales and their redshift evolution directly maps H(z) and tests the FLRW metric relation dD_M/dz = D_H(z) independently of any dark-energy equation of state, since r_d cancels in the ratio Theta = (D_M/r_d)' / (D_H/r_d)."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+link_type: causes
+breaks_if: "High-precision spectroscopic BAO measurements establish a statistically significant violation of the flat-FLRW identity dD_M/dz = D_H(z) beyond curvature bounds, or demonstrate that the acoustic peak scale drifts with galaxy tracer or redshift beyond known nonlinear and reconstruction systematics."
+steps:
+- from: "Acoustic oscillations in the pre-recombination photon-baryon plasma freezing out at the drag epoch (r_d approx 147 Mpc)"
+  to: "Imprinted ~100 h^-1 Mpc comoving standard ruler in late-time large-scale structure correlation functions"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - peebles1970-bao
+  - eisenstein2005-sdss-bao
+  evidence_rung: 1
+- from: "Imprinted ~100 h^-1 Mpc comoving standard ruler in late-time large-scale structure correlation functions"
+  to: "Anisotropic BAO distance measurements D_M(z)/r_d and D_H(z)/r_d testing FLRW expansion history and spatial flatness"
+  label: ESTABLISHED
+  support: mechanism
+  sources:
+  - planck2018
+  - desi2024-dr1-bao
+  evidence_rung: 1
+sources:
+- peebles1970-bao
+- eisenstein2005-sdss-bao
+- planck2018
+- desi2024-dr1-bao
+- zhao2026-bao-redshift-derivatives
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-26 from overnight discovery scan (forge 2026-12-26-0100-desi-dr1-bao-slopes, LOCK 4164a75, RESULTS 9e92284, verdict REDUCES-TO-KNOWN, 7/7 locked predictions SURVIVED). ESTABLISHED applies to the BAO standard-ruler mechanism (Peebles & Yu 1970; Eisenstein et al. 2005 SDSS detection; Planck 2018; DESI 2024 DR1). Single-preprint note (unrefereed, not established): Gong-Bo Zhao (2026, arXiv:2612.40422v1) introduces a first-redshift-moment pair-count estimator xi'(s,mu) to measure ten within-bin DESI DR1 BAO distance slopes without assuming a parametric expansion history. The ten slopes agree with Planck 2018 flat LCDM (paper chi^2 = 14.1/10, p = 0.17; our Gaussian Table S4 recomputation: chi^2 = 14.40, p = 0.156; Table I basis: 15.83, p = 0.105 due to mild non-Gaussianity in LRG1 F_AP'). The dark-energy-independent flatness test yields Theta = (D_M/r_d)'/(D_H/r_d) = 1.17 +- 0.13 (our linear propagation: 1.165 +- 0.132, 1.25 sigma from unity), which inverts to Omega_K = +0.34 +- 0.68 (0.50 sigma from 0) — a genuine model-independent geometric check, though ~340x looser than Planck+BAO. The paper also reports that adding the slopes increases the inverse area of the BAO-only 95% (w_0, w_a) contour by 50% under broad priors (not re-sampled in our forge audit)."
+evidence_rung: 1
+model_exists: false
+related:
+- x.physics.dark-energy-question
+- x.physics.numass-rival-bao-cmb-omegam
+plain:
+  summary: "Sound waves in the infant universe froze into a giant ~147 Mpc standard ruler in the pattern of galaxies, letting us map cosmic expansion and check whether space is flat."
+  says: "Before recombination, light and matter rang like a bell. When the plasma cooled and cleared, those ripples froze at a fixed size. Measuring that frozen ring across the sky and along the line of sight tells us how fast space has stretched and tests whether geometry stays flat."
+  evidence: "First seen clearly in SDSS galaxy maps in 2005 and now measured across millions of galaxies by DESI (2024), the acoustic ring matches the early-universe scale seen by Planck to high precision."
+  result: "Standard flat-universe expansion fits the BAO ruler and its redshift slopes. A December 2026 preprint measures how the ring shifts inside each DESI DR1 redshift bin and finds Theta = 1.17 +- 0.13, consistent with flat space (Theta = 1)."
+  would_change_mind: "A confirmed departure between the transverse BAO distance slope and the radial Hubble distance that cannot be explained by curvature or survey systematics."
+  why_matters: "BAO is one of the cleanest geometric yardsticks in cosmology, anchoring both dark-energy studies and model-independent tests of spacetime flatness."
+  written_by: "Physicist"
