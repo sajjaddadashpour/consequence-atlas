@@ -33,13 +33,13 @@ confirmed:
 {entry}"""
 
 
-def _issues(tmp_path: Path, entry: str, *, extra_files: dict[str, str] | None = None) -> str:
+def _issues(tmp_path: Path, entry: str, *, extra_files: dict[str, str] | None = None, link: str = LINK) -> str:
     root = Path(tempfile.mkdtemp(dir=tmp_path)) / "t"
     shutil.copytree(MINI, root)
     for rel, text in (extra_files or {}).items():
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (root / rel).write_text(text, encoding="utf-8")
-    (root / "atlas" / "links" / "l.kind.yaml").write_text(LINK.format(entry=entry), encoding="utf-8")
+    (root / "atlas" / "links" / "l.kind.yaml").write_text(link.format(entry=entry), encoding="utf-8")
     return "\n".join(str(i) for i in validate_root(root).issues)
 
 
@@ -55,6 +55,20 @@ def test_proved_with_a_bound_theorem(tmp_path):
 def test_proved_needs_a_theorem_from_the_links_own_lean_list(tmp_path):
     entry = "  how: proved\n  evidence:\n    theorems: [Atlas.Derivations.D1.n2_stable]\n"
     assert "not in this link's lean list: 'Atlas.Derivations.D1.n2_stable'" in _issues(tmp_path, entry)
+
+
+def test_proved_refuses_a_theorem_that_rests_on_a_cited_or_measured_input(tmp_path):
+    entry = "  how: proved\n  evidence:\n    theorems: [Atlas.Derivations.D1.n3_stable, Atlas.Derivations.D1.n5_only_maximum]\n"
+    second = LINK.replace("confirmed:", '''  - theorem: Atlas.Derivations.D1.n5_only_maximum
+    statement: Atlas.Statements.D1.n5_only_maximum
+    layer: {layer}
+    shows: "what it states"
+    inputs: [src.fixture]
+confirmed:''')
+    for layer in ("borrowed", "measured"):
+        out = _issues(tmp_path, entry, link=second.replace("{layer}", layer))
+        assert f"rest on a cited or measured input: 'Atlas.Derivations.D1.n5_only_maximum' ({layer});" in out
+    assert _issues(tmp_path, entry, link=second.replace("{layer}", "core")) == ""
 
 
 def test_sourced_needs_a_cited_source_a_place_and_a_quote(tmp_path):
