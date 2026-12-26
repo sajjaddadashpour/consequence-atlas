@@ -62,7 +62,7 @@ Rules enforced here, on top of JSON Schema:
   crosslinks, attempts, questions and cards. Every ``confirmed[].team`` must be a team id in
   TEAMS.yaml. A record without the list is valid ("not yet confirmed"). An entry's optional
   ``how`` (proved, sourced, modelled) needs evidence the record can back: proved names theorems
-  from the link's own ``lean`` list, sourced a source the record cites, modelled a script in this
+  from the link's own ``lean`` list, none in the borrowed or measured layer, sourced a source the record cites, modelled a script in this
   repository. Confirming never
   changes a label.
 - Crosslink ``steps`` must chain (steps[i].to == steps[i+1].from). Under
@@ -252,7 +252,8 @@ def _check_kind_rules(root: Path, doc: LoadedDocument, i: int, entry: dict) -> l
     """confirmed[].how needs evidence that this record can back (the schema checks the shape).
 
     proved: only on a link, with theorems from its own ``lean`` list (which the link rules check
-    are declared, and the Lean workflow checks build on standard axioms). sourced: a source id
+    are declared, and the Lean workflow checks build on standard axioms), all in the core layer:
+    a borrowed or measured theorem proves only the step from its input. sourced: a source id
     the record cites. modelled: a script that exists in this repository."""
     how, ev = entry.get("how"), entry.get("evidence")
     if how is None or not isinstance(ev, dict):
@@ -270,6 +271,13 @@ def _check_kind_rules(root: Path, doc: LoadedDocument, i: int, entry: dict) -> l
             if stray:
                 issues.append(Issue(doc.path, f"{where}: how=proved names theorems that are not in this link's "
                                               f"lean list: {', '.join(repr(t) for t in stray)}"))
+            layers = {e.get("theorem"): e.get("layer") for e in data.get("lean") or [] if isinstance(e, dict)}
+            resting = [t for t in ev.get("theorems") or [] if layers.get(t) in ("borrowed", "measured")]
+            if resting:
+                listed = ", ".join(f"{t!r} ({layers[t]})" for t in resting)
+                issues.append(Issue(doc.path, f"{where}: how=proved names theorems that rest on a cited or "
+                                              f"measured input: {listed}; Lean proves only the step from it, "
+                                              "so say how the input was checked (sourced or modelled)"))
     elif how == "sourced":
         cited = {s for s in data.get("sources") or [] if isinstance(s, str)}
         if isinstance(ev.get("source"), str) and ev["source"] not in cited:

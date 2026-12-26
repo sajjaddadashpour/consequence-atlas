@@ -70,7 +70,7 @@ hypotheses tied to the link's sources is part of next step 1.
 | | Checked by Lean | Still assumed or imported |
 |---|---|---|
 | d1 orbits | where V′ = 0, how many such points, and the sign of V″ there: n = 3 and n = 5 (r = 3/L², a maximum) for every L ≠ 0; n = 2 for L > 0; n = 4 for L² ≠ 2 (at L² = 2, V is identically 0); n = 1 at L = 1 only | the derivative tables `dV`, `d2V` (definitions) and the second-derivative test |
-| d2 ground states | the n = 3 radial equation holds pointwise for u = r·e^(−r/2) with energy −1/4 (an ODE identity, not the eigenvalue condition); scaling: n = 3 bounded below, n = 5 has no ground state; n = 4 is a one-line ring identity | e′ = −e/2, e″ = e/4, the integral scalings; **not checked**: u(0) = 0 and that u is normalizable, the numerical eigenvalues in `derived.json`, and that −1/4 is the lowest |
+| d2 ground states | the n = 3 radial equation holds pointwise for u = r·e^(−r/2) with energy −1/4 (an ODE identity, not the eigenvalue condition); scaling: n = 3 bounded below, n = 5 has no ground state; n = 4 is a one-line ring identity, and no lowest negative level exists at any pull; the floor under the energies, pointwise in r: −1/4 for n = 3, 0 for n = 4 at or under critical pull | e′ = −e/2, e″ = e/4, the integral scalings; **not checked**: u(0) = 0 and that u is normalizable, the numerical eigenvalues in `derived.json`, and integrating the floor inequality (edge terms vanish), which is what makes −1/4 the lowest |
 | d3 atomic scales | the αβ scalings for every value of the constants; three `derived.json` rows to 1e-12 | the Bohr formulas |
 | d5 table end | 137 ≤ 1/α < 138 and the Z_cr bound; the fission test decided for Z = 1…135 in its right-hand form, and that form is exact for an A with f(A) = Z | the Z_cr rule and liquid-drop coefficients (definitions); **not in Lean**: that such an A exists for every Z (true, f is strictly increasing from 0, but not stated), and `table_length_ours` is `min 169 134` on literals, not chained to the other two, so "L = 134" is not one chained proof |
 | d6 star window | 0.233, 0.330, 0.503 and 6.94e-5 | each paper's condition and constant |
@@ -127,14 +127,13 @@ and whether a formal statement says what the card means in words.
    sources; `test_bound_theorems_build_on_standard_axioms_only` has Lean print each theorem's axioms
    and fails on anything beyond the standard three, and `test_bound_theorems_cite_exactly_their_declared_inputs`
    requires the sources a theorem cites through `Cites` to be exactly its declared non-`derive.*`
-   inputs, in both directions. Eight links are bound (d1, d2, d3, d5, d6, d7, d9, d10); every
+   inputs, in both directions. Nine links are bound (d1, d2, d3, d5, d6, d7, d9, d10, and Silk damping); every
    bound theorem that rests on a source (d5, d6, d7, d9, d10) now takes it as a `Cites`
    hypothesis, and d1, d2 and d3 rest on none. So the match of a hypothesis to its source is
    checked by machine. What a reviewer still reads is whether the cited proposition says what the
    source says, and the values that stay definitions from derive.py (α₀, mₑ, β₀, the valley of
    stability); the model rules above are still definitions, not hypotheses. A binding never raises a label or marks a link
-   checked; `l.s01a.toy-arrow` (us27, a simulation) and `l.s07g.baryon-silk` (no derivation in Lean)
-   stay unbound.
+   checked; `l.s01a.toy-arrow` (us27, a simulation) stays unbound.
 2. **Add Mathlib** to prove the calculus hypotheses (d1, d2, d11) and the irrational bounds (ln 2, π).
 3. **Type the six legacy refs** so the weakest-link flags become enforced errors or go away.
 4. **Verified numerics** for results like d2's eigenvalues. Interval arithmetic for formulas is in

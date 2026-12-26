@@ -13,6 +13,12 @@ window:
 sources:
 - tarw2006
 - planck2018
+lean:
+- theorem: Atlas.Derivations.Silk.dial_cited
+  statement: Atlas.Statements.Silk.dial_cited
+  layer: borrowed
+  shows: "With the cut f_b < 1/2 cited to Tegmark et al. 2006 (f_b = baryons over all matter) and Omega_b h^2 = 0.0224, Omega_c h^2 = 0.120 cited to Planck 2018: scaling the baryons by x > 0 with dark matter held fixed passes exactly when x is below a limit L between 5.35 and 5.36. That x is the dial, and that dark matter stays fixed, are our assumptions."
+  inputs: [planck2018, tarw2006]
 status: active
 notes: Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md); CONTESTED rather than FAIL past the cut since atlas@locked-2026-12-16b (docs/locks/LOCKED_DIAL_LIMITS_2C.md), because TARW 2006 Fig. 6 says only that it may suppress galaxy formation; TARW 2006 Table 4 re-read on 2026-12-16 (f_b below about 1/2). The conversion to dial units is ours (one division) and assumes the dark-matter density is not tied to the baryon excess; in asymmetric dark matter models it would be, and the cut would change.
 plain:

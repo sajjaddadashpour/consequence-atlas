@@ -6,12 +6,23 @@ condition: "true"
 sources:
 - kamland2011-geoneutrinos
 status: active
-notes: 'Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer; the planet windows are l.s09.planet-orbits and the stage requirements. Unstable nuclei decay on their own (alpha decay sheds a helium-4 nucleus; beta decay turns a neutron into a proton or back; gamma decay sheds a photon). For any one nucleus the moment is random; a large sample halves at a fixed rate (the half-life). The long-lived ones made in stars and mergers, uranium-238, thorium-232 and potassium-40, still heat the Earth today. KamLAND measured the antineutrinos these decays give off and found that uranium-238 and thorium-232 decay supply 20.0 TW (+8.8/-8.6), potassium-40 a further 4 TW, out of a total heat flow of 44.2 +/- 1.0 TW: about half (KamLAND 2011, abstract read via the Duke scholars record). Potassium is made by fusion in massive stars, not by neutron capture, so this link only partly runs through s08a. DIAL TIES: alpha decay half-lives are extremely sensitive to the electric force and nuclear energies (guess: Gamow tunnelling, standard but not worked out here). Whether a planet needs radioactive heat (for plate tectonics or a magnetic field) is not settled and is not claimed.'
+notes: 'Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer; the planet windows are l.s09.planet-orbits and the stage requirements. Unstable nuclei decay on their own (alpha decay sheds a helium-4 nucleus; beta decay turns a neutron into a proton or back; gamma decay sheds a photon). For any one nucleus the moment is random; a large sample halves at a fixed rate (the half-life). The long-lived ones made in stars and mergers, uranium-238, thorium-232 and potassium-40, still heat the Earth today. KamLAND measured the antineutrinos these decays give off and found that uranium-238 and thorium-232 decay supply 20.0 TW (+8.8/-8.6). Potassium-40 adds about 4 TW, a figure taken from other work because its antineutrinos are below KamLAND''s detection threshold. Together that is 24 TW out of a total heat flow of 44.2 +/- 1.0 TW: about half (KamLAND 2011, abstract read via the Duke scholars record). Potassium is made by fusion in massive stars, not by neutron capture, so this link only partly runs through s08a. DIAL TIES: alpha decay half-lives are extremely sensitive to the electric force and nuclear energies (guess: Gamow tunnelling, standard but not worked out here). Whether a planet needs radioactive heat (for plate tectonics or a magnetic field) is not settled and is not claimed.'
 plain:
   summary: Radioactive elements made in stars and neutron-star mergers still decay inside the Earth today, supplying roughly half of the heat that flows out of it.
   says: Many nuclei made in stars are unstable and decay into others, giving off energy. A few, like uranium, thorium and a kind of potassium, decay so slowly that plenty is left after billions of years. Inside the Earth their decay is still a major source of heat.
-  evidence: Taken from the KamLAND experiment (2011), which caught the ghostly particles these decays give off from inside the Earth and measured the heat they stand for.
+  evidence: Taken from the KamLAND experiment (2011), which caught the ghostly particles these decays give off from inside the Earth and worked out the heat they stand for. It measured uranium and thorium; the smaller potassium share is an estimate from other work.
   result: Decay supplies about half of the heat flowing out of the Earth, so it is a large part of the Earth's inner heat. Whether a planet needs it, for moving plates or a magnetic field, is an open question and is not claimed here.
   would_change_mind: A corrected measurement putting the decay share far from half.
   why_matters: It ties the heaviest elements to the inner life of planets.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, numbers, text]
+  note: "KamLAND 2011 read as an abstract (Caltech record): 20.0 TW from uranium-238 and thorium-232, total 44.2 TW; with 4 TW for potassium-40 the share is 54%, about half, with an uncertainty of about 20 percentage points. The card said KamLAND found the potassium figure; the paper takes it as known, so the text was corrected. Label left as is."
+  how: sourced
+  evidence:
+    source: "kamland2011-geoneutrinos"
+    where: "Abstract"
+    quote: "about half of Earth's total heat flux"
