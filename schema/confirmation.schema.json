@@ -38,7 +38,7 @@
       },
       "how": {
         "enum": ["proved", "sourced", "modelled"],
-        "description": "The kind of check. proved: Lean checked it (theorems this link names in its lean list). sourced: the checker opened the source and found the claim there (where, plus a short quote). modelled: our own script reran to the stated result from a clean start; this says nothing about the real world. The kind never raises a label."
+        "description": "The kind of check. proved: Lean checked it (theorems this link names in its lean list, all in the core layer; one in the borrowed or measured layer proves only the step from its input, so the check is sourced or modelled). sourced: the checker opened the source and found the claim there (where, plus a short quote). modelled: our own script reran to the stated result from a clean start; this says nothing about the real world. The kind never raises a label."
       },
       "evidence": {
         "type": "object",

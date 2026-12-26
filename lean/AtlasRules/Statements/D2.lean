@@ -37,4 +37,16 @@ def n5_collapse : Prop :=
 def n4_critical : Prop :=
   ∀ (A B t : Rat), A * t^2 - B * t^2 = (A - B) * t^2
 
+/-- n = 3: the energy density u'^2 - u^2/r + u^2/4 is at least the derivative of u^2/r - u^2/2, for every u. Integrated for any state whose edge terms vanish, no energy lies below -1/4. The derivative rules enter as hypotheses; the integration step is standard and not in Lean. -/
+def n3_floor : Prop :=
+  ∀ (r u u' p q : Rat) (hr : r ≠ 0) (hp : p = 2 * u * u' / r - u^2 / r^2) (hq : q = 2 * u * u'), p - q / 2 ≤ u'^2 - u^2 / r + u^2 / 4
+
+/-- n = 4, pull g/r^2 with g at most 1 (the critical value in test units): the energy density u'^2 + (3/4) u^2/r^2 - g u^2/r^2 is at least the derivative of u^2/(2r), for every u. Integrated for any state whose edge terms vanish, no energy is negative, so nothing is bound. The derivative rule enters as a hypothesis; the integration step is standard and not in Lean. -/
+def n4_floor : Prop :=
+  ∀ (g r u u' p : Rat) (hr : r ≠ 0) (hg : g ≤ 1) (hp : p = u * u' / r - u^2 / (2 * r^2)), p ≤ u'^2 + (3/4) * u^2 / r^2 - g * u^2 / r^2
+
+/-- n = 4: for any trial state, squeezing it either never gives a negative energy or gives energies below every bound, so no lowest negative level exists at any strength of the pull. The integral scalings behind A and B are assumed. -/
+def n4_no_ground : Prop :=
+  ∀ (A B : Rat), (∀ t : Rat, 0 ≤ A * t^2 - B * t^2) ∨ (∀ M : Rat, ∃ t, 0 < t ∧ A * t^2 - B * t^2 < -M)
+
 end Atlas.Statements.D2
