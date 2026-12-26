@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "5a06a5768f576c0165a4c8f94305510d650bf819",
+  "source_commit": "1decf13797c140956e1707419bc11646916bc0dd",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -856,11 +856,12 @@
         "aubert1974-j",
         "herb1977-upsilon",
         "cdf1995-top",
-        "d0-1995-top"
+        "d0-1995-top",
+        "cms2025-toponium"
       ],
-      "sources_count": 7,
+      "sources_count": 8,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine: it happened in our universe, and how it would change with the dials is not modelled. Never decides a verdict. QUARK STATUS (masses and charges from the PDG 2024 quark summary table; u, d, s are MS-bar masses at 2 GeV, c and b at their own mass, t from direct measurement): up, charge +2/3, 2.16 MeV, seen inside the proton in electron scattering (Breidenbach et al. 1969). Down, -1/3, 4.70 MeV, same experiments. Strange, -1/3, 93.5 MeV, first seen in kaons in cosmic rays (Rochester and Butler 1947). Charm, +2/3, 1.2730 GeV, J/psi (Aubert et al. 1974). Bottom, -1/3, 4.183 GeV, Upsilon (Herb et al. 1977). Top, +2/3, 172.57 GeV, seen at the Tevatron (CDF and D0 1995); it decays before it can join any hadron. All six are observed; none has ever been seen alone (confinement, l.s03n.confinement). Ordinary matter uses only up and down. OPEN QUESTIONS (not settled by this link): why three generations, and why the masses span five orders of magnitude. DIAL TIES: the up and down masses come from the Higgs field, so they scale with the weak-scale dial (cited: Agrawal et al. 1998; Hall, Pinner and Ruderman 2014 find catastrophic edges when up, down or the weak scale alone are raised by factors of about 1.4, 1.3 and 5). The atlas has no separate quark-mass dial.",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine: it happened in our universe, and how it would change with the dials is not modelled. Never decides a verdict. QUARK STATUS (masses and charges from the PDG 2024 quark summary table; u, d, s are MS-bar masses at 2 GeV, c and b at their own mass, t from direct measurement): up, charge +2/3, 2.16 MeV, seen inside the proton in electron scattering (Breidenbach et al. 1969). Down, -1/3, 4.70 MeV, same experiments. Strange, -1/3, 93.5 MeV, first seen in kaons in cosmic rays (Rochester and Butler 1947). Charm, +2/3, 1.2730 GeV, J/psi (Aubert et al. 1974). Bottom, -1/3, 4.183 GeV, Upsilon (Herb et al. 1977). Top, +2/3, 172.57 GeV, seen at the Tevatron (CDF and D0 1995); it decays before it can join any hadron, though CMS 2025 sees an excess at the top-pair threshold consistent with a fleeting quasi-bound top-antitop state (other explanations are not excluded). All six are observed; none has ever been seen alone (confinement, l.s03n.confinement). Ordinary matter uses only up and down. OPEN QUESTIONS (not settled by this link): why three generations, and why the masses span five orders of magnitude. DIAL TIES: the up and down masses come from the Higgs field, so they scale with the weak-scale dial (cited: Agrawal et al. 1998; Hall, Pinner and Ruderman 2014 find catastrophic edges when up, down or the weak scale alone are raised by factors of about 1.4, 1.3 and 5). The atlas has no separate quark-mass dial.",
       "path": "atlas/links/s01.predictable-laws__s03q.quarks__six-quarks.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s03q.quarks__six-quarks.yaml"
     },
@@ -879,11 +880,12 @@
       "window": null,
       "sources": [
         "greenberg1964-color",
-        "pdg2024-quark-summary"
+        "pdg2024-qcd-review",
+        "bar-wiese2001-colors"
       ],
-      "sources_count": 2,
+      "sources_count": 3,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. Colour is a charge of the strong force with three values (named red, green and blue, nothing to do with real colour). Greenberg 1964 introduced the extra label so that three identical quarks can sit in one particle (the Delta++, three up quarks with aligned spins) without breaking the Pauli rule. Independent checks that the number is three, as summarised by the PDG: the rate of electron-positron collisions into hadrons (the R ratio is about three times the one-colour value), the neutral pion decay rate into two photons, W boson decay fractions, and the cancellation of quantum anomalies in the Standard Model, which needs quark and lepton charges to balance with three colours. DIAL TIES: none in the atlas; the number of colours is fixed in the Standard Model, and theories with another number do not match these measurements.",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. Colour is a charge of the strong force with three values (named red, green and blue, nothing to do with real colour). Greenberg 1964 introduced the extra label so that three identical quarks can sit in one particle (the Delta++, three up quarks with aligned spins) without breaking the Pauli rule. Measurements that count the colours: the rate of electron-positron collisions into hadrons at high energy (the R ratio is three times the one-colour value; PDG 2024 QCD review, sec. 9.2.1) and the strength of gluon and quark radiation in those collisions, which gives colour factors C_A = 2.89 and C_F = 1.30 against 3 and 4/3 for three colours (same review, sec. 9.3.2.1). Consistency: the quantum anomalies of the Standard Model cancel only if the quark charges fit the number of colours. The neutral pion decay into two photons is often listed as a further count, but Bar and Wiese 2001 show that once the charges are set by that cancellation the decay rate does not depend on the number of colours, so it is not used here. Corrected 2026-12-25: this note used to count the pion decay, and credited the list to the PDG quark table, which does not discuss colours. DIAL TIES: none in the atlas; the number of colours is fixed in the Standard Model, and theories with another number do not match these measurements.",
       "path": "atlas/links/s01.predictable-laws__s03q.quarks__three-colours.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s03q.quarks__three-colours.yaml"
     },
@@ -902,11 +904,12 @@
       "window": null,
       "sources": [
         "landauer1961",
+        "berut2015-landauer",
         "derive.d7"
       ],
-      "sources_count": 2,
+      "sources_count": 3,
       "status": "active",
-      "notes": "Each erased record bit costs at least k_B T ln 2 = 0.018 eV at 300 K. Always PASS; a cost, not a gate.",
+      "notes": "Each erased record bit costs, on average, at least k_B T ln 2 = 0.018 eV at 300 K, when the bit is equally likely to hold 0 or 1 and is erased completely. An erasure that sometimes fails has a lower bound (Berut et al. 2015, eq. 1). Always PASS; a cost, not a gate.",
       "path": "atlas/links/s01.predictable-laws__s10.records__landauer.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s10.records__landauer.yaml"
     },
@@ -977,7 +980,7 @@
       ],
       "sources_count": 2,
       "status": "active",
-      "notes": "PASS alpha < 0.2: ground-state electron speed v/c = alpha. CONTESTED 0.2 <= alpha < 1/3: between Barrow & Tipler (via Barnes 2012) and Adams 2019. FAIL alpha >= 1/3: relativistic electrons, unstable to pair creation.",
+      "notes": "PASS alpha < 0.2: ground-state electron speed v/c = alpha. CONTESTED 0.2 <= alpha < 1/3: between Barrow & Tipler (via Barnes 2012) and Adams 2019. FAIL alpha >= 1/3: outside the bound Adams 2019 adopts (sec. 2.3), a round working limit that stands for several arguments that alpha must be well below 1. The sources disagree about why: Barnes 2012 (sec. 4.8 list, item 6, citing Barrow & Tipler) says electrons in atoms become unstable to pair creation unless alpha is well below 1, and draws the line at 0.2; Adams 2019 (sec. 10) says atoms with relativistic electrons can remain in existence, \"contrary to many previous claims\", with markedly different chemistry. Corrected 2026-12-25: this note used to give pair creation as the reason for the 1/3 cut, which Adams 2019 does not say.",
       "path": "atlas/links/s03.orbits-atoms-gravity__s04.stable-atoms__nonrelativistic-atoms.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s03.orbits-atoms-gravity__s04.stable-atoms__nonrelativistic-atoms.yaml"
     },
@@ -1078,7 +1081,7 @@
         "Earliest galaxies at redshift z ~ 4, as used by Martel, Shapiro & Weinberg 1998.",
         "Primordial fluctuation amplitude Q and dark-matter-to-photon ratio held at our values (Tegmark et al. 2006 show the bound scales with Q^3).",
         "Our density ratio Omega_Lambda/Omega_m = 0.685/0.315 (Planck 2018).",
-        "Spherical top-hat collapse with the linear growing mode (MSW 1998 eq. 4 and eq. 57); collapse at z = 4 means linear overdensity 1.686 (Einstein-de Sitter value, IMPORTED); Lambda negligible before z = 4.",
+        "Spherical top-hat collapse with the linear growing mode (MSW 1998 eq. 4 and eq. 57); collapse at z = 4 means linear overdensity 1.686 (Einstein-de Sitter value, IMPORTED from Tegmark et al. 2006, sec. III, 1.68647; MSW 1998 do not state it); Lambda negligible before z = 4.",
         "Applies to positive Lambda. For negative Lambda, structure forms readily in the recollapsing phase (Peacock 2007), so this link PASSes; the negative-Lambda limit is the lifetime link l.s11.lambda-lifetime."
       ],
       "window": {
@@ -1088,10 +1091,11 @@
       "sources": [
         "weinberg1987",
         "msw1998",
+        "tarw2006",
         "planck2018",
         "derive.d10"
       ],
-      "sources_count": 4,
+      "sources_count": 5,
       "status": "active",
       "notes": "Weinberg 1987 and MSW 1998 eq. (4), p.6: a spherical fluctuation recollapses iff rho_V <= (500/729) delta^3 rhobar, with delta the linear growing-mode overdensity at recombination (MSW use the growing-mode sigma, eq. 57). A galaxy at z ~ 4 has linear overdensity 1.686 at z = 4, and delta^3 rhobar is invariant under linear growth, so rho_V <= (500/729) 1.686^3 (1+z)^3 rho_m0 = 411 rho_m0. With Omega_m = 0.315 (Planck 2018) and Omega_Lambda = 0.685, rho_Lambda,ours = 2.17 rho_m0, so the bound is 189 in dial units. Until atlas@locked-2026-11-16a this link used 57.5 = 125/2.17, treating (1+z)^3 rho_m0 = 125 rho_m0 as the bound; MSW p.3 and Weinberg 1996 p.3 state 125 rho_m0 only as a value the bound cannot be much less than (docs/locks/LOCKED_LAMBDA_GALAXY_189.md). MSW also find the observed-typical value is much smaller than this bound. FAIL above the bound; PASS below. REDSHIFT NOTE (science check, 2026-12-16): the z ~ 4 to 4.5 choice comes from the most distant galaxies known when Weinberg wrote in 1987 (Vilenkin 2004, arXiv:astro-ph/0407586, sec. 2). JWST now confirms galaxies at z = 14.32 (Carniani et al. 2024, Nature, arXiv:2405.18485) and z = 14.44 (Naidu et al. 2025, arXiv:2505.11263, preprint). Since the bound scales with (1+z)^3, using z = 14.44 would loosen it about 29-fold (to roughly 5,600 in dial units). Whether the bound should use the earliest galaxy or typical galaxies is itself debated, so the value stays 189 and this assumption is stated here, not changed.",
       "path": "atlas/links/s03.orbits-atoms-gravity__s07g.galaxies__lambda-galaxies.yaml",
@@ -1274,11 +1278,13 @@
       "sources": [
         "pauli1925-exclusion",
         "pauli1940-spin-statistics",
+        "straumann2004-exclusion",
+        "openstax-university-physics3",
         "pyykko2012-relativistic-chemistry"
       ],
-      "sources_count": 3,
+      "sources_count": 5,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. No two electrons can be in the same quantum state (Pauli 1925; tied to electron spin by Pauli 1940), so the electrons of a heavier atom cannot all drop into the lowest shell; they stack into shells and subshells. The outer shell decides how an element bonds, and because shells fill in a repeating pattern, so does chemistry: that is the periodic table. For heavy elements, inner electrons move fast enough for relativity to matter, which shifts the pattern (Pyykko 2012: why gold is yellow and mercury is liquid). DIAL TIES: alpha (the size of relativistic effects grows with alpha times the nuclear charge; the end of the table at large alpha is already gated by l.s05.table-length); dimensions (shell structure as we know it needs 3 space dimensions; gated by l.s03.hydrogen-ground-state). The x.physics.pauli-shell-capacity card holds the shell counting.",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. No two electrons can be in the same quantum state (Pauli 1925; tied to electron spin by Pauli 1940), so the electrons of a heavier atom cannot all drop into the lowest shell; they stack into shells and subshells. The outer shell decides how an element bonds, and because shells fill in a repeating pattern, so does chemistry: that is the periodic table. For heavy elements, inner electrons move fast enough for relativity to matter, which shifts the pattern (Pyykko 2012; the gold and mercury cases are on x.chemistry.relativistic-gold-mercury-lead). DIAL TIES: alpha (the size of relativistic effects grows with alpha times the nuclear charge; the end of the table at large alpha is already gated by l.s05.table-length); dimensions (shell structure as we know it needs 3 space dimensions; gated by l.s03.hydrogen-ground-state). The x.physics.pauli-shell-capacity card holds the shell counting.",
       "path": "atlas/links/s04.stable-atoms__s05b.atoms-table__shells.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05b.atoms-table__shells.yaml"
     },
@@ -1297,14 +1303,15 @@
       "window": null,
       "sources": [
         "fields2020-bbn",
+        "pdg2024-bbn-review",
         "planck2018",
         "macdonald-mullan2009",
         "harnik-kribs-perez2006",
         "hall-pinner-ruderman2014"
       ],
-      "sources_count": 5,
+      "sources_count": 6,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine: it happened in our universe (the light-element amounts are measured), and how it changes with the dials is not modelled here. Never decides a verdict. Standard picture (Fields, Olive, Yeh and Young 2020): at about one second the weak reactions that swap neutrons and protons froze out at about 1 neutron per 6, falling to about 1 per 7 by the time deuterium could survive; within a few minutes almost every neutron was in helium-4, giving about 75 percent hydrogen and 25 percent helium by mass, traces of deuterium, helium-3 and lithium-7, and essentially no carbon. The baryon density that fits the deuterium agrees with the one read from the cosmic microwave background (Planck 2018); lithium-7 does not: old stars show about three times less than predicted (Fields et al. 2020: 4.72e-10 predicted against 1.6e-10 observed), or about 3.8 times less on the newer numbers in x.physics.lithium-problem-rivals. DIAL TIES: baryon-asymmetry sets the deuterium and helium amounts (cited: Fields et al. 2020); no paper read gives a cut where the chain breaks, so no window is drafted. strong: the old worry that a slightly stronger strong force would bind two protons and burn all hydrogen in the first minutes is not borne out; substantial hydrogen survives for coupling increases up to about 50 percent (cited: MacDonald and Mullan 2009), which is beyond the dial range in the atlas's own units (s = G^2 - 1 = 1.25 > 0.6). weak-scale: a universe with no weak force at all still makes light elements and stars (cited: Harnik, Kribs and Perez 2006); raising the weak scale alone by about 5 times pushes the universe towards all-helium or unstable nuclei (cited: Hall, Pinner and Ruderman 2014, abstract only), which matches the live cut l.s05.weak-scale-nuclei (weak-scale < 5) and so adds no new window.",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine: it happened in our universe (the light-element amounts are measured), and how it changes with the dials is not modelled here. Never decides a verdict. Standard picture (PDG 2024 review by Fields, Molaro and Sarkar, sec. 24.2, for the neutron counts and the gap at 5 and 8 particles; Fields, Olive, Yeh and Young 2020 for the measured amounts): at about one second the weak reactions that swap neutrons and protons froze out at about 1 neutron per 6, falling to about 1 per 7 by the time deuterium could survive; within a few minutes almost every neutron was in helium-4, giving about 75 percent hydrogen and 25 percent helium by mass, traces of deuterium, helium-3 and lithium-7, and essentially no carbon. The baryon density that fits the deuterium agrees with the one read from the cosmic microwave background (Planck 2018); lithium-7 does not: old stars show about three times less than predicted (Fields et al. 2020: 4.72e-10 predicted against 1.6e-10 observed), or about 3.8 times less on the newer numbers in x.physics.lithium-problem-rivals. DIAL TIES: baryon-asymmetry sets the deuterium and helium amounts (cited: Fields et al. 2020); no paper read gives a cut where the chain breaks, so no window is drafted. strong: the old worry that a slightly stronger strong force would bind two protons and burn all hydrogen in the first minutes is not borne out; substantial hydrogen survives for coupling increases up to about 50 percent (cited: MacDonald and Mullan 2009), which is beyond the dial range in the atlas's own units (s = G^2 - 1 = 1.25 > 0.6). weak-scale: a universe with no weak force at all still makes light elements and stars (cited: Harnik, Kribs and Perez 2006); raising the weak scale alone by about 5 times pushes the universe towards all-helium or unstable nuclei (cited: Hall, Pinner and Ruderman 2014, abstract only), which matches the live cut l.s05.weak-scale-nuclei (weak-scale < 5) and so adds no new window.",
       "path": "atlas/links/s05.hydrogen-table__s05a.first-elements__bbn.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05.hydrogen-table__s05a.first-elements__bbn.yaml"
     },
@@ -1372,11 +1379,12 @@
       "window": null,
       "sources": [
         "peebles1968-recombination",
+        "switzer-hirata2008-helium",
         "planck2018"
       ],
-      "sources_count": 2,
+      "sources_count": 3,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. For the first 380,000 years or so the universe was a glowing plasma: any electron caught by a nucleus was knocked off again by light. When it had cooled to about 3000 K, hydrogen and helium captured their electrons and the light flew free; that light is the cosmic microwave background (Peebles 1968 worked out the process; Planck 2018 measures the time). Before this, and in every star core at millions of degrees, matter is ionised: there are nuclei and free electrons but no atoms with shells. DIAL TIES: alpha and beta set the hydrogen binding energy and so the temperature of recombination (standard atomic physics, not worked out in the atlas).",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Records the step; carries no dial window. OPEN in the engine; never decides a verdict. For the first 380,000 years or so the universe was a glowing plasma: any electron caught by a nucleus was knocked off again by light. Helium, which holds its electrons more tightly, captured them first and had finished by a redshift of about 1800 (Switzer and Hirata 2008), when the universe was near 5000 K. When it had cooled to about 3000 K, hydrogen captured its electrons and the light flew free; that light is the cosmic microwave background (Peebles 1968 worked out the process; Planck 2018 measures the time). Before this, and in every star core at millions of degrees, matter is ionised: there are nuclei and free electrons but no atoms with shells. DIAL TIES: alpha and beta set the hydrogen binding energy and so the temperature of recombination (standard atomic physics, not worked out in the atlas).",
       "path": "atlas/links/s05a.first-elements__s05b.atoms-table__recombination.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05a.first-elements__s05b.atoms-table__recombination.yaml"
     },
@@ -1395,11 +1403,12 @@
       "window": null,
       "sources": [
         "pauli1925-exclusion",
-        "pyykko2012-relativistic-chemistry"
+        "pyykko2012-relativistic-chemistry",
+        "openstax-chemistry"
       ],
-      "sources_count": 2,
+      "sources_count": 3,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Bonds form when atoms share or trade their outer electrons to fill shells; carbon with four outer electrons makes four bonds, oxygen two, hydrogen one. That is how the shell pattern of s05b.atoms-table becomes the chemistry of water and carbon. DIAL TIES: alpha and beta, through the existing chemistry links.",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer. The dial windows for chemistry are l.s06.nuclei-still and l.s06.water. Bonds form when atoms share or trade their outer electrons to fill shells; carbon with four outer electrons makes four bonds, oxygen two, hydrogen one (OpenStax Chemistry, sec. 7.3; this counting rule holds often, not always). That is how the shell pattern of s05b.atoms-table becomes the chemistry of water and carbon. DIAL TIES: alpha and beta, through the existing chemistry links.",
       "path": "atlas/links/s05b.atoms-table__s06.chemistry__shells-bonds.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s05b.atoms-table__s06.chemistry__shells-bonds.yaml"
     },
@@ -1461,12 +1470,13 @@
       "sources": [
         "oberhummer2000",
         "epelbaum2013",
+        "lahde2020-triple-alpha",
         "adams2019",
         "kragh2010"
       ],
-      "sources_count": 4,
+      "sources_count": 5,
       "status": "contested",
-      "notes": "PASS inside strong +/-0.5% (Oberhummer, Csoto & Schlattl 2000) and alpha +/-2% (Epelbaum et al. 2013, PRL 110, 112502). CONTESTED alpha 2-4% (outside Epelbaum 2013, inside Oberhummer 2000's Coulomb window) or outside the window altogether: models predict C or O output drops by orders of magnitude; Adams 2019 argues viable universes remain. Kragh 2010 on the history of the Hoyle story. Lock C1b (Chemist).",
+      "notes": "PASS inside strong +/-0.5% (Oberhummer, Csoto & Schlattl 2000) and alpha +/-2% (Epelbaum et al. 2013, PRL 110, 112502). CONTESTED alpha 2-4% (outside Epelbaum 2013, inside Oberhummer 2000's Coulomb window) or outside the window altogether: models predict C or O output drops by orders of magnitude; Adams 2019 argues viable universes remain. Kragh 2010 on the history of the Hoyle story. Lock C1b (Chemist). UPDATE NOTE (source check, 2026-12-25): an update by three of the Epelbaum 2013 authors (Lahde, Meissner & Epelbaum 2020, sec. 4) gives a tolerance of about 2.5% in alpha for a 100 keV shift of the Hoyle state and about 7.5% for the 300 keV shift that oxygen production in very metal-poor stars allows. The windows here are not changed; the 2% edge is the older, stricter value.",
       "path": "atlas/links/s07.stars__s08.fusion-hoyle__hoyle-window.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s08.fusion-hoyle__hoyle-window.yaml"
     },
@@ -1545,7 +1555,7 @@
       ],
       "sources_count": 2,
       "status": "active",
-      "notes": "Stable orbits around long-lived stars only for n = 3. PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits already FAILs and S9 is BLOCKED.",
+      "notes": "Stable orbits around long-lived stars only for n = 3. Above 3, no orbit is stable (Tegmark 1997, sec. II; Adams 2019, App. B). Below 3 the reason is different: Newtonian orbits could still be stable there (Adams 2019 rules out only 4 and up), but general relativity then gives no gravitational pull between bodies (Tegmark 1997). PRE-EMPTED (slate A1, 2026-11-16): FAILs only when n != 3, where l.s03.gravity-orbits already FAILs and S9 is BLOCKED.",
       "path": "atlas/links/s07.stars__s09.planets__planet-orbits.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s09.planets__planet-orbits.yaml"
     },
@@ -1717,7 +1727,7 @@
       ],
       "sources_count": 1,
       "status": "active",
-      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer; the planet windows are l.s09.planet-orbits and the stage requirements. Unstable nuclei decay on their own (alpha decay sheds a helium-4 nucleus; beta decay turns a neutron into a proton or back; gamma decay sheds a photon). For any one nucleus the moment is random; a large sample halves at a fixed rate (the half-life). The long-lived ones made in stars and mergers, uranium-238, thorium-232 and potassium-40, still heat the Earth today. KamLAND measured the antineutrinos these decays give off and found that uranium-238 and thorium-232 decay supply 20.0 TW (+8.8/-8.6), potassium-40 a further 4 TW, out of a total heat flow of 44.2 +/- 1.0 TW: about half (KamLAND 2011, abstract read via the Duke scholars record). Potassium is made by fusion in massive stars, not by neutron capture, so this link only partly runs through s08a. DIAL TIES: alpha decay half-lives are extremely sensitive to the electric force and nuclear energies (guess: Gamow tunnelling, standard but not worked out here). Whether a planet needs radioactive heat (for plate tectonics or a magnetic field) is not settled and is not claimed.",
+      "notes": "Added 2026-12-16 (elements and chemistry pass). Mechanism, not a gate: always PASS in the engine, like l.s10.landauer; the planet windows are l.s09.planet-orbits and the stage requirements. Unstable nuclei decay on their own (alpha decay sheds a helium-4 nucleus; beta decay turns a neutron into a proton or back; gamma decay sheds a photon). For any one nucleus the moment is random; a large sample halves at a fixed rate (the half-life). The long-lived ones made in stars and mergers, uranium-238, thorium-232 and potassium-40, still heat the Earth today. KamLAND measured the antineutrinos these decays give off and found that uranium-238 and thorium-232 decay supply 20.0 TW (+8.8/-8.6). Potassium-40 adds about 4 TW, a figure taken from other work because its antineutrinos are below KamLAND's detection threshold. Together that is 24 TW out of a total heat flow of 44.2 +/- 1.0 TW: about half (KamLAND 2011, abstract read via the Duke scholars record). Potassium is made by fusion in massive stars, not by neutron capture, so this link only partly runs through s08a. DIAL TIES: alpha decay half-lives are extremely sensitive to the electric force and nuclear energies (guess: Gamow tunnelling, standard but not worked out here). Whether a planet needs radioactive heat (for plate tectonics or a magnetic field) is not settled and is not claimed.",
       "path": "atlas/links/s08a.heavy-elements__s09.planets__radiogenic-heat.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s08a.heavy-elements__s09.planets__radiogenic-heat.yaml"
     },
