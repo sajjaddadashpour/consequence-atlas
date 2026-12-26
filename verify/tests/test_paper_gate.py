@@ -179,3 +179,62 @@ def test_only_a_record_on_the_base_branch_counts_as_let_in(tmp_path):
     assert not gate.on_base(tmp_path, "HEAD", new)
     with pytest.raises(subprocess.CalledProcessError):
         gate.on_base(tmp_path, "no-such-branch", old)
+
+
+def _measured(good, **claim):
+    rec, card = good
+    rec["claims"][0].pop("theorems")
+    rec["claims"][0].update({"needs": ["Premise: a star.", "Not checked: the data."], **claim})
+    card["connection"] = rec["claims"][0]["says"]
+    card["notes"] = "Premise: a star. Not checked: the data."
+    return rec, card
+
+
+SCRIPT = {"s.py": ("print('cost 13.7')", "cost 13.7\n")}
+
+
+def _measured_problems(rec, card, scripts=SCRIPT):
+    claim = rec["claims"][0]
+    claim["read"] = {"by": "reader", "seal": gate.seal(claim, LEAN, scripts.get("s.py", ("", ""))[0])}
+    rec["card_read"] = {"by": "reader", "seal": gate.card_seal(card, rec.get("rejected"))}
+    return gate.check(rec, card, SOURCES, LEAN, TEXT, scripts=scripts)
+
+
+def test_a_sourced_claim_holds_only_the_quotes_numbers(good):
+    rec, card = _measured(good, how="sourced")
+    assert _measured_problems(rec, card) == []
+    rec["claims"][0]["says"] = card["connection"] = "The cost is at least 13.66, plus or minus 2."
+    assert any("the quote does not have: 2" in b for b in _measured_problems(rec, card))
+
+
+def test_a_sourced_claim_says_what_was_not_checked(good):
+    rec, card = _measured(good, how="sourced", needs=["Premise: a star."])
+    assert any("what was not checked" in b for b in _measured_problems(rec, card))
+
+
+def test_a_modelled_claim_is_rerun(good):
+    rec, card = _measured(good, how="modelled", rerun="s.py", result=["cost 13.7"], says="The cost is 13.7, not 13.66.")
+    assert _measured_problems(rec, card) == []
+    assert any("does not print" in b for b in _measured_problems(rec, card, {"s.py": ("x", "cost 13.8\n")}))
+    assert any("script fails" in b for b in _measured_problems(rec, card, {}))
+    rec["claims"][0]["says"] = card["connection"] = "The cost is 13.9, not 13.66."
+    assert any("neither the quote nor the script has: 13.9" in b for b in _measured_problems(rec, card))
+
+
+def test_a_changed_script_asks_for_a_new_reading(good):
+    rec, card = _measured(good, how="modelled", rerun="s.py", result=["cost 13.7"], says="The cost is 13.7, not 13.66.")
+    assert _measured_problems(rec, card) == []
+    edited = {"s.py": ("print('cost 13.7')  # typed in", "cost 13.7\n")}
+    assert any("changed since" in b for b in gate.check(rec, card, SOURCES, LEAN, TEXT, scripts=edited))
+
+
+def test_only_a_plain_script_in_the_checks_folder_runs(tmp_path):
+    folder = tmp_path / gate.CHECKS
+    folder.mkdir(parents=True)
+    (folder / "ok.py").write_text("print('cost 1')", encoding="utf-8")
+    (folder / "bad.py").write_text("print('cost 1'); raise SystemExit(1)", encoding="utf-8")
+    (tmp_path / "out.py").write_text("print('cost 1')", encoding="utf-8")
+    assert gate.rerun(tmp_path, "ok.py")[1].strip() == "cost 1"
+    assert gate.rerun(tmp_path, "bad.py")[1] == ""
+    assert gate.rerun(tmp_path, "../../out.py") == ("", "")
+    assert gate.rerun(tmp_path, None) == ("", "")
