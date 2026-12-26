@@ -318,3 +318,21 @@ never stands in for review: it tells reviewers exactly where to look.
 
 What stays out of every layer: no new axioms; no layer raises a label; and the queue of what is
 weak or unchecked stays off the public site.
+
+## Growing the Atlas from outside papers (Dec 26, 2026)
+
+The owner asked for outside papers to feed the Atlas, with the kernel as the gate and each batch as training for a
+better one. The gate works on **claims, not papers**: a card may take the part of a paper that was checked and leave the
+rest. That is not a pass for the paper, which keeps the strict rules above.
+
+1. Pick the paper from title and abstract, by a rule written down beforehand.
+2. Write each claim in one plain sentence with every premise it needs, the paper's own words, and a Lean statement
+   built from the paper's definitions. Prove it.
+3. Blind readers, who did not write the claims, compare sentence, premises, quote and Lean statement, then the whole
+   card. Some of what they get has errors planted in it, so each batch also measures the reading.
+4. `tools/paper_gate.py` lets the card in only if it says exactly what was proved, prints every premise, cites the paper,
+   enters at CONJECTURE, and has not changed since it was read.
+
+Two rules came from running the first batch: each claim lists all its own premises (a later claim must not lean on an
+earlier one's), and the whole card is read and sealed, not only its technical sentence. The gate is for entry. It does
+not run on later edits, and a card's label moves only by the Atlas's usual review.

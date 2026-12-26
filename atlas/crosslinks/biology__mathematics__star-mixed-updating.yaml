@@ -1,0 +1,58 @@
+id: x.biology.star-mixed-updating
+a:
+  field: biology
+  pattern: 'Evolution of cooperation: whether natural selection favours an individual that pays a cost to help its
+    neighbours depends on who neighbours whom and on how the dead are replaced.'
+b:
+  field: mathematics
+  pattern: 'Markov chains on a star graph: one hub joined to n leaves, with the chance of takeover solved from first-step
+    equations.'
+connection: On a star, weak selection never favours a single randomly placed cooperator when every step is 
+  death-Birth, nor when every step is Birth-death. Mixing the two rules can favour a single randomly placed 
+  cooperator under weak selection, but only in populations of at least 7. With t Birth-death steps expected in
+  every n steps on a star with n leaves, weak selection on a large enough star favours a single randomly 
+  placed cooperator when benefit over cost is above 2t + 8 + 4/t and disfavours it when the ratio is below; 
+  the lowest such threshold is 8 + 4√2, about 13.66, at t = √2.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: An exact calculation on a star, from the same update rules, in which weak selection favours a 
+  random cooperator under a pure rule or in a population of 6 or fewer; or an error in how the Lean rules copy
+  the paper's.
+sources:
+- brewster2026-star-mixed-updating
+status: active
+proposed_by: claude
+notes: "Premise: the donation game with cost c > 0 and benefit b > 0, payoffs summed over neighbours, on a star
+  with at least two leaves. Premise: weak selection, meaning the first-order effect of selection strength at zero.
+  Premise: takeover chances obey the first-step equations and are differentiable at zero selection; the paper assumes
+  the same two facts. Premise: t is held fixed while the star grows. How it was checked: the connection's sentences
+  are proved in Lean with Mathlib (lean-papers/PaperTests/Outside/Star.lean) from these premises; the record is
+  lean-papers/intake/star-mixed-updating.yaml. The exact calculation is lean-papers/checks/star_slopes.py: 660 of
+  660 comparisons agree, for 2 to 12 leaves. A proof shows that the claim follows from the premises, not that the
+  premises describe nature. One unrefereed preprint; this card enters at CONJECTURE. Only the claims above were
+  taken from the paper; the rest of it was not checked."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- brewster2026-star-mixed-updating
+related:
+- x.biology.evolutionary-game-theory
+plain:
+  summary: In a hub-and-spoke population, mixing two ways of replacing the dead can favour cooperation when 
+    neither way does alone.
+  says: Picture one hub with many neighbours who only know the hub. If replacement always follows one rule, 
+    selection works against a lone helper. A small dose of the second rule can tip the balance, if helping is 
+    worth enough.
+  evidence: One new preprint that has not been peer reviewed. A computer checked the core statements step by 
+    step (in Lean), starting from the update rules, and an exact calculation of our own agreed with its 
+    formulas.
+  result: When selection is weak, a lone helper placed at random can be favoured only in groups of 7 or more. 
+    In very large groups, where the second rule takes an ever smaller share of the steps, the lowest threshold
+    is a benefit about 13.66 times the cost.
+  would_change_mind: An exact calculation from the same rules that disagrees, or a mistake in how the rules 
+    were copied for the check.
+  why_matters: It shows that small details of how a population turns over can decide whether cooperation can 
+    start.
+  written_by: Claude (first draft, 2026-12-26; field owner to check)

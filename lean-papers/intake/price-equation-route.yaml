@@ -1,0 +1,62 @@
+paper:
+  arxiv: '2612.38182'
+  version: 1
+  title: 'Proofs and refutations: Notes on the selectional Price equation'
+  first_author: Pradeep Pillai
+  year: 2026
+  source: pillai2026-price-notes
+extracted_by: claude (project thread)
+lean: PaperTests/Outside/Price.lean
+card: x.biology.price-equation-route
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-26'
+  seal: 3d3c2b5710fea46f
+claims:
+- id: c1
+  says: For any start and end state, mean fitness times the change in the mean trait equals the covariance of 
+    fitness with the starting trait plus the mean of fitness times trait change; this classic form of the 
+    Price equation is exact algebra.
+  quote: \overline{w} \left( \overline{ w_{_\mathrm{rel}} \, \varphi'} - \overline{\varphi_0} \right) \; &= \;
+    \mathrm{Cov}\left[ W ,\, \Phi_0 \right] \; +\; \mathbb{E} \left[ W \cdot \Delta \Phi \right]
+  where: Introduction, eq. (4)
+  how: proved
+  theorems:
+  - classic_identity
+  needs:
+  - 'Premise: mean fitness is not zero (someone is left at the end).'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 9edaae9f944ed63e
+- id: c2
+  says: 'When selection and transmission are instead added up along the way, as growth and trait change happen together,
+    their sum depends on the route: no function of the start and end states alone gives it.'
+  quote: there exists no possible state function $F$ for the property, such that $P=\Delta F = 
+    \int_{F_1}^{F_2}dF$ will hold
+  where: Box 2, Proposition (non-measurability of the selectional Price equation)
+  how: proved
+  theorems:
+  - total_depends_on_route
+  needs:
+  - "Premise: selection and transmission along a route are defined by the paper's integrals, with averages taken
+    over the starting population."
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: a97dc1913b25420e
+- id: c3
+  says: 'One piece does not depend on the route: selection plus the covariance part of transmission always equals
+    the covariance of final fitness with the final trait.'
+  quote: regardless of the path of system change. Furthermore, this maximum possible selection effect will 
+    also be equivalent to the sum of the covariance subcomponents of both $\overline{V}$ and $\overline{T}$.
+  where: Box 1, Proposition (path-independency of maximum selection effect)
+  how: proved
+  theorems:
+  - covariance_part_route_free
+  needs:
+  - 'Premise: sizes and traits change smoothly in time, and starting shares add to one.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: d2eb16a4daa8a25a

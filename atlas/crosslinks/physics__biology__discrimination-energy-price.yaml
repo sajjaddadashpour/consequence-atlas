@@ -1,0 +1,52 @@
+id: x.biology.discrimination-energy-price
+a:
+  field: physics
+  pattern: 'Entropy production: a steady process that runs in one direction must dissipate free energy, step pair
+    by step pair.'
+b:
+  field: biology
+  pattern: 'Molecular discrimination: an enzyme-like network picks the correct substrate over a wrong one that differs
+    only by falling off faster.'
+connection: In a steady network where the wrong substrate differs from the correct one only by unbinding a 
+  times faster, pushing the error below 1/a costs at least E + E²/(2(a − 1)) of entropy production per correct
+  product, where E = ln((1/a)/error). When the error is at or below 1/a, the binding and unbinding steps of 
+  the correct substrate alone already cost at least E + E²/(2(a − 1)) per correct product, where E = 
+  ln((1/a)/error), whatever the number of intermediate states and however they are connected.
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: constrains
+breaks_if: A steady network that meets the premises, has error below 1/a, and produces less entropy per 
+  correct product than the bound; or an error in how the Lean network copies the paper's class.
+sources:
+- ravi2026-discrimination-cost
+status: active
+proposed_by: claude
+notes: "Premise: binding rates, internal rates and the product-release rate are the same for both substrates, and
+  every unbinding rate is larger by one common factor a > 1. Premise: the network is in a steady state and every
+  step can run both ways; product release is counted as part of the unbinding step, as in the paper. How it was
+  checked: the connection's sentences are proved in Lean with Mathlib (lean-papers/PaperTests/Outside/Proofreading.lean)
+  from these premises; the record is lean-papers/intake/discrimination-energy-price.yaml. A proof shows that the
+  claim follows from the premises, not that the premises describe nature. One unrefereed preprint; this card enters
+  at CONJECTURE. Only the claims above were taken from the paper; the rest of it was not checked."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- ravi2026-discrimination-cost
+related:
+- x.computing.landauer-erasure-heat
+plain:
+  summary: Telling right molecules from wrong ones better than their binding allows has a minimum energy 
+    price, set by a simple formula.
+  says: Some molecular machines sort a correct molecule from a near copy that just falls off faster. Being 
+    more accurate than that difference allows takes energy. For one idealised family of networks, there is a 
+    floor on the cost that grows as the error shrinks.
+  evidence: One new preprint that has not been peer reviewed. A computer checked its main inequality step by 
+    step (in Lean), for networks of any size and wiring in the family.
+  result: The floor holds for every network in the family. Real enzymes usually break the family's 
+    assumptions, so this is not yet a statement about them.
+  would_change_mind: A network that meets the stated assumptions and pays less than the floor, or a mistake in
+    how the family was copied for the check.
+  why_matters: "It ties the accuracy of life's copying and sorting to physics: precision beyond a point has to be
+    paid for."
+  written_by: Claude (first draft, 2026-12-26; field owner to check)

@@ -1,0 +1,77 @@
+paper:
+  arxiv: '2612.17061'
+  version: 1
+  title: Mixed updating unlocks cooperation on star graphs
+  first_author: David A. Brewster
+  year: 2026
+  source: brewster2026-star-mixed-updating
+extracted_by: claude (project thread)
+lean: PaperTests/Outside/Star.lean
+card: x.biology.star-mixed-updating
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-26'
+  seal: b420907fec626dfa
+claims:
+- id: c1
+  says: On a star, weak selection never favours a single randomly placed cooperator when every step is 
+    death-Birth, nor when every step is Birth-death.
+  quote: Pure dB updating and pure Bd updating do not favor cooperation
+  where: Corollary 1 and Theorem 2, uniform initialization; Results
+  how: proved
+  theorems:
+  - slope_from_rule
+  - pure_deathBirth
+  - pure_birthDeath
+  needs:
+  - 'Premise: the donation game with cost c > 0 and benefit b > 0, payoffs summed over neighbours, on a star with
+    at least two leaves.'
+  - 'Premise: weak selection, meaning the first-order effect of selection strength at zero.'
+  - 'Premise: takeover chances obey the first-step equations and are differentiable at zero selection; the paper
+    assumes the same two facts.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 4edb1dc7418243d7
+- id: c2
+  says: Mixing the two rules can favour a single randomly placed cooperator under weak selection, but only in 
+    populations of at least 7.
+  quote: No star with $N \leq 6$ therefore favors a cooperator at any $\delta$ and any benefit
+  where: Results, Mixing opens a cooperation window; SI Corollary (smallest star)
+  how: proved
+  theorems:
+  - slope_from_rule
+  - at_least_seven
+  - large_star
+  needs:
+  - 'Premise: the donation game with cost c > 0 and benefit b > 0, payoffs summed over neighbours, on a star with
+    at least two leaves.'
+  - 'Premise: weak selection, meaning the first-order effect of selection strength at zero.'
+  - 'Premise: takeover chances obey the first-step equations and are differentiable at zero selection; the paper
+    assumes the same two facts.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 63df146cda6a2013
+- id: c3
+  says: With t Birth-death steps expected in every n steps on a star with n leaves, weak selection on a large 
+    enough star favours a single randomly placed cooperator when benefit over cost is above 2t + 8 + 4/t and 
+    disfavours it when the ratio is below; the lowest such threshold is 8 + 4√2, about 13.66, at t = √2.
+  quote: The minimum of $2t + 8 + 4/t$ over $t > 0$ equals $8 + 4\sqrt{2}$, at $t = \sqrt{2}$.
+  where: Corollary (leading-order rule under uniform initialization)
+  how: proved
+  theorems:
+  - slope_from_rule
+  - large_star
+  - lowest_threshold
+  needs:
+  - 'Premise: the donation game with cost c > 0 and benefit b > 0, payoffs summed over neighbours, on a star with
+    at least two leaves.'
+  - 'Premise: weak selection, meaning the first-order effect of selection strength at zero.'
+  - 'Premise: takeover chances obey the first-step equations and are differentiable at zero selection; the paper
+    assumes the same two facts.'
+  - 'Premise: t is held fixed while the star grows.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 6b8c0edf7f60e414

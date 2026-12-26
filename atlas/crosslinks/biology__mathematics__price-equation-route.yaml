@@ -1,0 +1,54 @@
+id: x.biology.price-equation-route
+a:
+  field: biology
+  pattern: "The Price equation: the change in a population's average trait, split into selection (fitter groups
+    grow) and transmission (the trait itself changes within groups)."
+b:
+  field: mathematics
+  pattern: 'State functions and path functions: some totals are fixed by the start and end states alone, others
+    depend on the route taken between them.'
+connection: 'For any start and end state, mean fitness times the change in the mean trait equals the covariance
+  of fitness with the starting trait plus the mean of fitness times trait change; this classic form of the Price
+  equation is exact algebra. When selection and transmission are instead added up along the way, as growth and trait
+  change happen together, their sum depends on the route: no function of the start and end states alone gives it.
+  One piece does not depend on the route: selection plus the covariance part of transmission always equals the covariance
+  of final fitness with the final trait.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: A smooth population history in which selection plus transmission, computed by the paper's 
+  integrals, matches one fixed function of the start and end states for every route; or an error in how the 
+  Lean statements copy the paper's definitions.
+sources:
+- pillai2026-price-notes
+status: active
+proposed_by: claude
+notes: "Premise: mean fitness is not zero (someone is left at the end). Premise: selection and transmission along
+  a route are defined by the paper's integrals, with averages taken over the starting population. Premise: sizes
+  and traits change smoothly in time, and starting shares add to one. How it was checked: the connection's sentences
+  are proved in Lean with Mathlib (lean-papers/PaperTests/Outside/Price.lean) from these premises; the record is
+  lean-papers/intake/price-equation-route.yaml. A proof shows that the claim follows from the premises, not that
+  the premises describe nature. One unrefereed preprint; this card enters at CONJECTURE. Only the claims above were
+  taken from the paper; the rest of it was not checked."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- pillai2026-price-notes
+related:
+- x.biology.evolutionary-game-theory
+plain:
+  summary: Added up as it happens, evolutionary change depends on the order of events, not just on where a 
+    population starts and ends.
+  says: The Price equation splits a change in a population's average trait into selection and change within 
+    groups. From before-and-after snapshots the split always adds up. If the two are added up as they happen, 
+    the total depends on the route the population took.
+  evidence: One new preprint that has not been peer reviewed. A computer checked its three core statements 
+    step by step (in Lean), using the paper's definitions.
+  result: The snapshot version is exact algebra. The step-by-step version cannot be worked out from snapshots 
+    alone, though one part of it can.
+  would_change_mind: A mistake in how the paper's definitions were copied for the check, or a good reason to 
+    define selection over time in another way.
+  why_matters: The Price equation is used widely in evolution and ecology. This marks what snapshots can tell 
+    us and what needs the full history.
+  written_by: Claude (first draft, 2026-12-26; field owner to check)

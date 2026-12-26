@@ -1,0 +1,52 @@
+paper:
+  arxiv: '2612.11104'
+  version: 1
+  title: The Energetic Cost of Kinetic Discrimination
+  first_author: Rohit Ravi
+  year: 2026
+  source: ravi2026-discrimination-cost
+extracted_by: claude (project thread)
+lean: PaperTests/Outside/Proofreading.lean
+card: x.biology.discrimination-energy-price
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-26'
+  seal: 58d89203a3bd3f24
+claims:
+- id: c1
+  says: In a steady network where the wrong substrate differs from the correct one only by unbinding a times 
+    faster, pushing the error below 1/a costs at least E + E²/(2(a − 1)) of entropy production per correct 
+    product, where E = ln((1/a)/error).
+  quote: \frac{P}{\sigma}\ \ge\ \frac{\Pex}{J}\ \ge\ E+\frac{E^2}{2(a-1)}\ >\ E=\ln\frac{\eps_0}{\eps}.
+  where: Corollary (WAG inequality), Section 3
+  how: proved
+  theorems:
+  - price_of_accuracy
+  needs:
+  - 'Premise: binding rates, internal rates and the product-release rate are the same for both substrates, and every
+    unbinding rate is larger by one common factor a > 1.'
+  - 'Premise: the network is in a steady state and every step can run both ways; product release is counted as part
+    of the unbinding step, as in the paper.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 827da392e62921b3
+- id: c2
+  says: When the error is at or below 1/a, the binding and unbinding steps of the correct substrate alone 
+    already cost at least E + E²/(2(a − 1)) per correct product, where E = ln((1/a)/error), whatever the 
+    number of intermediate states and however they are connected.
+  quote: The bound charges only the entropy production of the correct substrate's binding and unbinding 
+    transitions.
+  where: Abstract; Theorem L, Section 3
+  how: proved
+  theorems:
+  - exchange_bound
+  needs:
+  - 'Premise: binding rates, internal rates and the product-release rate are the same for both substrates, and every
+    unbinding rate is larger by one common factor a > 1.'
+  - 'Premise: the network is in a steady state and every step can run both ways; product release is counted as part
+    of the unbinding step, as in the paper.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 6f87a66c47cde88f
