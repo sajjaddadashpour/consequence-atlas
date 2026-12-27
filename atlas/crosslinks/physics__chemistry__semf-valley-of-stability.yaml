@@ -15,6 +15,7 @@ sources:
 - weizsacker1935-kernmassen
 - bethe-bacher1936
 - rohlf1994
+- mumpower2026-fission
 - mayer1949-closed-shells
 - haxel-jensen-suess1949-magic
 status: active
@@ -36,3 +37,14 @@ plain:
   would_change_mind: "A spontaneous decay that makes the products heavier than the parent, or the formula with the coefficients on this card putting the stable valley more than two protons from the real one across ordinary nuclei."
   why_matters: "It is the missing nuclear half of the link between physics and chemistry: it explains why heavy nuclei carry extra neutrons and why radioactivity changes one element into another. The atlas already uses the same formula's fission limit to end the periodic table."
   written_by: Physicist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, numbers, text]
+  note: "Reran the five-nucleus check and the two energies at lead-208: same numbers. Also ran the card's own breaking test against a table of measured atomic masses, 241 mass numbers from 10 to 250: the formula's best proton count is never more than 2 away (exact 126 times, off by 1 for 110, by 2 for 5). Mumpower 2026 opened for the formula. The 1935 and 1936 papers were not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "mumpower2026-fission"
+    where: "Sec. 3.1, eq. 1 and the text below it"
+    quote: "penalizes imbalances between proton and neutron numbers"

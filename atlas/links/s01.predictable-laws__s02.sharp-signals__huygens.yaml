@@ -5,6 +5,7 @@ label: IMPORTED
 condition: dimensions == 3 or dimensions == 5
 sources:
 - courant-hilbert
+- bizon2008-huygens
 - barrow1983
 status: active
 notes: 'PASS: odd n >= 3, Huygens'' principle holds (sharp signals). WEAK: n = 1 (no spreading, no inverse-square law) or even n (signals leave a tail inside the light cone).'
@@ -16,3 +17,14 @@ plain:
   would_change_mind: A demonstration that clean signalling works just as well with tails, which would make this step matter less.
   why_matters: Clear signals help any being read its surroundings. It is one of several links that pick out 3 space dimensions.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, text]
+  note: "Opened Bizon 2008, a short review: the ordinary wave equation leaves no tail exactly when the number of space dimensions is odd and at least 3. Bender et al. 2016 (arXiv:1612.08718) says the same for 1 and 2 dimensions failing. Courant & Hilbert and Barrow 1983 were not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "bizon2008-huygens"
+    where: "Sec. I, second paragraph"
+    quote: "A prototype equation satisfying Huygens’ principle is the ordinary wave equation in d + 1 dimensional Minkowski spacetime for odd d ≥ 3."

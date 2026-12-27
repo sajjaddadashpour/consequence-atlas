@@ -14,6 +14,7 @@ sources:
 - zeldovich-popov1972
 - bohr-wheeler1939
 - rohlf1994
+- mumpower2026-fission
 - codata2022
 lean:
 - theorem: Atlas.Measured.Alpha.z_dirac
@@ -44,7 +45,18 @@ plain:
   summary: The periodic table must reach at least iron; it ends early if the electric force is too strong or the strong force too weak.
   says: This link checks how long the table of elements is. It ends where heavy nuclei split on their own, or where inner electrons fall into the nucleus. A stronger electric force or a weaker strong force makes it end sooner.
   evidence: Our own calculation (derive.d5), using the liquid-drop model of nuclei (Bohr and Wheeler 1939, one fit from Rohlf 1994) and the limit from Zeldovich and Popov 1972. It ignores shell effects and islands of stability.
-  result: Passes if the table reaches iron (26), weak if it reaches only carbon and oxygen, fails below that. It never decides a verdict alone in the current dial ranges.
+  result: Passes if the table reaches iron (26), weak if it reaches only carbon and oxygen, fails below that. With our own constants this simple calculation ends the table at element 134; a 2026 review by Mumpower says the simple model ends it near element 104. Either is far beyond the 26 needed. It never decides a verdict alone in the current dial ranges.
   would_change_mind: A better nuclear model, or shell effects that keep heavier nuclei alive longer than the simple model allows.
   why_matters: Life as we know it uses iron and other metals, and planets need a range of elements.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, numbers]
+  note: "Lean proves only the arithmetic, once the cited rules are granted. The rules were checked: the critical charge near 170 is in the abstract of Zeldovich & Popov 1972; the fission limit in Bohr & Wheeler's form, with a critical Z^2/A of 47 to 51 against 50.1 here, is in Mumpower 2026; the coefficients 17.8 and 0.711 MeV are listed under Rohlf in a secondary table. That review puts the simple model's end of the table near Z = 104, not 134 as here; either is far above the 26 this link needs. Bohr & Wheeler 1939 and Rohlf 1994 were not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "mumpower2026-fission"
+    where: "Sec. 3.1, below eq. 6"
+    quote: "the critical value (Z 2 /A)crit ≈ 47–51 depending on the parameterization of the surface and Coulomb energies"

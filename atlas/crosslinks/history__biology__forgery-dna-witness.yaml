@@ -5,7 +5,7 @@ a:
 b:
   field: biology
   pattern: "Genotyping parents and offspring at independent marker loci excludes a claimed parent when alleles cannot be inherited (Mendelian exclusion), or ranks candidates by likelihood ratio when genotyping error is modelled (Jones & Ardren 2003)."
-connection: "DNA is a witness independent of the text and of the material: it checks biological parentage directly. Limits stated: (1) it tests biological, not legal, parentage, so it also flags genuine extra-pair paternity (about 1% per generation in historical Western Europe, Larmuseau et al. 2019) and a mismatch is not by itself evidence of forgery; (2) close relatives of the true parent (a husband's brother) are excluded less often at few markers; (3) it needs genotyped remains or descendants, which most historical cases lack. The room's quantitative floor for these limits is the separate CONJECTURE card x.biology.dna-witness-floor. Rival relation: combinable."
+connection: "DNA is a witness independent of the text and of the material: it checks biological parentage directly. Limits stated: (1) it tests biological, not legal, parentage, so it also flags genuine extra-pair paternity (low overall, but from 0.4% to 5.9% among married couples depending on class and place, in the Low Countries over about 500 years; Larmuseau et al. 2019) and a mismatch is not by itself evidence of forgery; (2) close relatives of the true parent (a husband's brother) are excluded less often at few markers; (3) it needs genotyped remains or descendants, which most historical cases lack. The room's quantitative floor for these limits is the separate CONJECTURE card x.biology.dna-witness-floor. Rival relation: combinable."
 label: ESTABLISHED
 support: mechanism
 claim: pattern
@@ -40,3 +40,14 @@ plain:
     studies.
   why_matters: It is one of several combinable ways to detect forged family histories.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-25'
+  checked: [sources, numbers, text]
+  note: "Read both abstracts through PubMed. Jones & Ardren 2003 reviews the parentage methods; the exclusion rule itself is in the paper, which was not opened. Larmuseau et al. 2019 gives 0.4% to 5.9% for the Low Countries; the card gave one figure, about 1%, for all of Western Europe, so it was corrected. Label left as is."
+  how: sourced
+  evidence:
+    source: "larmuseau2019"
+    where: "Abstract"
+    quote: "we observe that estimated EPP rates among married couples varied by more than an order of magnitude, from 0.4% to 5.9%"
