@@ -1,7 +1,7 @@
 id: a.prog.starobinsky
 kind: program
 title: Starobinsky R² inflation
-statement: R + R² gravity inflates; predicts n_s ≈ 0.965, r ≈ 0.004; best fit to Planck.
+statement: R + R² gravity inflates; predicts n_s ≈ 0.965, r ≈ 0.004; among the best fits to Planck 2018, about 2σ from the newer ACT + DESI value of n_s.
 field: physics
 area: cosmology
 origin:
@@ -19,10 +19,24 @@ explains:
   how: Quantum ripples stretched during inflation become the small density differences that later grow into galaxies.
   basis: guess
 - target: fluctuation-amplitude
-  how: Quantum jitter during inflation sets the size of the early ripples; this model matches the measured pattern best.
+  how: Quantum jitter during inflation sets the size of the early ripples; this model matches the Planck pattern well.
   basis: guess
 sources:
 - reg.starobinsky
+- planck2018-inflation
+- act-dr6-2025-spectra
+- starobinsky-act-2025
 changes_if: Tensor-to-scalar ratio r and n_s (BICEP/Keck, LiteBIRD, CMB-S4); non-Gaussianity f_NL; blue vs red tensor tilt; bounce-specific features.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Starobinsky 1980; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers, text]
+  note: "Opened Planck 2018 X. Its lowest-order formulas, n_s = 1 - 2/N and r = 12/N^2, give 0.963 and 0.0041 at N = 54 and 0.965 and 0.0037 at N = 57, as stated. The model agrees well with Planck, but in Table 5 two D-brane models fit better (by 2.0 and 3.5 in chi-squared) and one has slightly higher evidence, so 'best fit' was corrected. ACT DR6 with Planck and DESI gives n_s = 0.974 +/- 0.003, and arXiv:2511.06640 puts the model about 2 sigma away. Starobinsky 1980 was not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: starobinsky-act-2025
+    where: "Abstract"
+    quote: "which appears to exclude the pure Starobinsky model at approximately the 2σ level"

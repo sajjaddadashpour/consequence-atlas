@@ -1,7 +1,7 @@
 id: a.prog.copenhagen
 kind: program
 title: Copenhagen interpretation
-statement: The wavefunction encodes outcome probabilities; measurement is a primitive classical event.
+statement: The wavefunction encodes outcome probabilities; measuring instruments are described in classical terms, and the measurement interaction is not analysed further.
 field: physics
 area: quantum-foundations
 origin:
@@ -24,3 +24,14 @@ explains:
 - target: s01b.outcomes
   how: Asks how a measurement ends in one definite result, the question this step names.
   basis: in-record
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Read Bohr 1935 in an online scan. Bohr insists on classical concepts for the measuring apparatus and says the interaction with it cannot be analysed more closely. Bohr does not call measurement a primitive event and never mentions collapse, so the statement was reworded to what the paper says. The probability reading of the wavefunction is Born's, which Bohr accepted (Stanford Encyclopedia, Copenhagen entry). Label left as is."
+  how: sourced
+  evidence:
+    source: reg.copenhagen
+    where: "p. 697 (read in a scanned copy)"
+    quote: "The impossibility of a closer analysis of the reactions between the particle and the measuring instrument"

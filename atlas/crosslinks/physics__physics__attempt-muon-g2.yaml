@@ -6,16 +6,18 @@ a:
   - x.attempt.anomalies-new-physics-question
 b:
   field: physics
-  pattern: 'Rival: Muon g−2 anomaly. Measured a_μ exceeded data-driven SM by ~4σ; lattice HVP closes most of the gap.'
+  pattern: 'Rival: Muon g−2 anomaly. Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, while data-driven inputs disagree with each other.'
   refs:
   - a.prog.muon-g2
-connection: "Rival answer to x.attempt.anomalies-new-physics-question. Measured a_μ exceeded data-driven SM by ~4σ; lattice HVP closes most of the gap. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.anomalies-new-physics-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.muon-g2 holds the checked source and the literature verdict."
+connection: "Rival answer to x.attempt.anomalies-new-physics-question. Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, while data-driven inputs disagree with each other. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.anomalies-new-physics-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.muon-g2 holds the checked source and the literature verdict."
 label: MAINSTREAM-HYPOTHESIS
 support: mechanism
 claim: cause
 breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Each anomaly is decided by independent replication; the explanations listed can coexist with 'systematics'."
 sources:
 - reg.muon-g2
+- aliberti2025-muon-g2-theory
+- muon-g2-2025-final
 status: contested
 proposed_by: physicist
 notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
@@ -35,11 +37,12 @@ rivals:
 - x.attempt.leptoquarks
 - x.attempt.anomalies-new-physics-other
 plain:
-  summary: The muon's magnetism looked too strong for the Standard Model, but better calculations close
-    most of the gap.
+  summary: The muon's magnetism looked too strong for the Standard Model, but a newer calculation agrees
+    with it.
   says: The muon behaves like a tiny magnet. Its measured strength exceeded one Standard Model prediction
     by about 4 sigma. A newer lattice calculation of one hard-to-compute part (hadronic vacuum polarisation)
-    closes most of the gap.
+    gives a 2025 prediction that agrees with experiment. The older, data-driven inputs disagree with
+    each other.
   evidence: The atlas did not test this itself. The entry rests on a checked source (the Muon g-2 collaboration
     (Abi and colleagues)), and the verdict is the state of the published literature as recorded in the
     atlas's register.

@@ -26,6 +26,7 @@ explains:
   basis: guess
 sources:
 - reg.new-inflation
+- linde2007-inflationary-cosmology
 changes_if: Tensor-to-scalar ratio r and n_s (BICEP/Keck, LiteBIRD, CMB-S4); non-Gaussianity f_NL; blue vs red tensor tilt; bounce-specific features.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Linde 1982; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -33,3 +34,14 @@ lineage:
 - type: descends-from
   to: a.prog.old-inflation
   basis: standard
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Linde 1982 was not opened. Linde's own review of 2007 describes the model as stated: the field rolls slowly to the minimum, and inflation does not happen in the false vacuum. It adds that this first version, tied to a hot phase transition, had serious problems of its own, and that slow roll survives in later models. Label left as is."
+  how: sourced
+  evidence:
+    source: linde2007-inflationary-cosmology
+    where: "Sec. 1, on the new inflationary theory"
+    quote: "Then the inflaton field φ slowly rolls down to the minimum of its effective potential."
