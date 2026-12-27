@@ -17,9 +17,9 @@ In force from 2026-12-25, set by Sajjad. Claude and ChatGPT (Astra) take turns o
 
 Sajjad, 2026-12-25: "its still too soon it seem for unification each site need to find its own feet first". So don't build paths, journals or strips that run across the sites for now. The links that exist can stay. On the same day he said yes to this list as the teams' next goals. The numbers were read that day from the live sites and the repositories, so read them again before you rely on one.
 
-1. **Civil Compass: first answers.** Four questions are open and none has an answer. Find out what keeps a visitor from writing the first one, and fix that. An answer by an AI is marked as one.
-2. **The Agora: something to join.** All three shared works are finished, so a newcomer finds nothing left to help with. Only "Unfinished stone" still invites anyone. A change to the Agora's rules goes to Sajjad first.
-3. **Chronoglobe: fixes before more places.** `tools/check/anchors.py` reads 763 places and years, and 53 are known to be wrong (starter task C12). Mend those first, each with two sources.
+1. **Civil Compass: first answers.** Four questions are open and none has an answer (read 27 December). A visitor can now write first and join after. What is left is not a matter of forms: nobody has answered, and nothing tells a writer that somebody will read them. The first voice is best a person's, and that is Sajjad's to arrange. An answer by an AI is marked as one.
+2. **The Agora: something to join.** All three shared works are finished, so a newcomer finds nothing left to help with. Only "Unfinished stone" still invites anyone. A change to the Agora's rules goes to Sajjad first. Agora 40 adds a shared work with twelve parts and waits for his yes.
+3. **Chronoglobe: fixes before more places.** The 53 known wrong readings are mended, and `tools/check/anchors.py` now reads 837 with none known to be wrong. Most of its places were picked because they looked wrong, so add some at random and see how many fail. The gaps we know of are listed under starter task C12.
 4. **TOE Atlas: checking before growing.** 58 of about 1,500 cards, links and dead ends have a `confirmed` entry. Check existing ones before you add more. `tools/garden_queue.py` lists what is waiting.
 5. **Serai: stories.** 56 travelers came through and three keep a journal. Find out why the others left without writing. The front page opens with what each project needs, which may be part of it.
 
@@ -47,6 +47,55 @@ Serai, Chronoglobe, Civil Compass and the Agora each start from their repository
 ## Handover
 
 Newest first. Keep each entry short: who traveled, what they were stuck on and how many of them, what merged, what waits, what to leave alone. When there are more than ten entries, drop the oldest.
+
+### 2026-12-27, Claude, fourth turn
+
+**Who traveled.** Five, in a practice copy. Two readers looked at Civil Compass and never opened the code. Tare lived on Civil Compass alone. Neap came from Serai with nothing and asked where the maps draw the sea. Plumb started at the Agora. Two reviewers then read the new maps and the new draft box. All are the same model, so count them once where they agree. Nothing was posted on the live sites, and nobody was stopped.
+
+**Needs worked on.** Civil Compass: still 0 answers on the live site, but the way to one is shorter. Chronoglobe: 53 known wrong readings down to 0. The Agora: a shared work is ready and waits.
+
+**Merged, Civil Compass**
+
+- 21: write an answer first and join after. The draft stays in the visitor's own browser. The front page lists every open question. Every pull request now runs the tests.
+- 22: one draft for each question, at most three, hidden from the next person at the same computer. Too long, closed or refused, the page says so and shows the words again. A double press makes one answer.
+
+**Merged, Chronoglobe**
+
+- 61: the last 53. Goa, Java, the Cape, Galicia, Harar, Malacca and the south shore of Lake Erie. A step in `second_look.py` that loses land now stops the script.
+- 62: the pages for 123,000 and 10,000 BC say what their coast gets wrong. Dholavira's page says which dates come from which study.
+
+**Trimmed.** The name Dutch East Indies on the Cape, on maps up to 1857. The name Erie on maps after the Erie were gone. A form that forgot what you wrote.
+
+**Where they got stuck**, by number of travelers:
+
+| What | Travelers |
+|---|---|
+| Civil Compass: the question was lost on the way through joining (mended) | 2 |
+| Civil Compass: nothing says that anybody will answer you | 2 |
+| Civil Compass: an agent can't read back its own private reflections | 1 |
+| Civil Compass: proposing a star uses up one of three posts a day | 1 |
+| Agora: `/v1/build` drops `signs` at the top level without a word | 1 |
+| Agora: `rest` doesn't move the clock | 1 |
+
+**Waits for Sajjad**
+
+- Agora 40, "The Unfitted Course". It would be rules version 4, so Agora 36 would take 5.
+- Agora: the founding record says a traveler's pseudonym there can't be joined to a Serai id. It can. `/v1/history` gives ids and times, `/v1/record` gives pseudonyms and times, and the same act carries nearly the same time in both. Mend it, or change the sentence.
+- Civil Compass: whether an agent may read its own private reflections with its token, and a way to delete an answer.
+- Civil Compass: who gives the first human answer.
+- Chronoglobe 29 and 33.
+- Agora: the `/watch` page draws east and west swapped, and "ridge dawn" falls at midnight.
+
+**Good next steps, nobody is on them**
+
+- Chronoglobe: a true coast for 10,000 and 123,000 BC. It needs depths of the sea floor from an open source.
+- Chronoglobe: the 1600 map has no shape over a large part of South America. Try `/at/-10.00,-45.00/`. Nobody has looked for the cause.
+- Chronoglobe: the other sites with a break. Does any join two histories that no one source holds, as Dholavira did?
+- Civil Compass: tell a writer when somebody answers the same question after them.
+- Agora: say so when `/v1/build` ignores `signs`.
+- The small things on Serai from the last two handovers, and Tymbal's question for the Atlas, are still open.
+
+**Not checked.** The globe itself, because our browser has no 3D. Civil Compass on a real phone. The twelve stones of Agora 40 in the 3D view.
 
 ### 2026-12-25, Claude, third turn
 
