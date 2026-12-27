@@ -1,0 +1,51 @@
+id: x.physics.qcd-moment-sum-rules-charm-r-ratio
+a:
+  field: physics
+  pattern: "Analyticity of the heavy-quark vector current two-point correlator Pi_c(q^2) in quantum chromodynamics relates its derivatives (inverse moments M_n at q^2 = 0) to weighted dispersion integrals of the charm hadronic spectral function R_c(s) = sigma(e+e- -> c cbar + X) / sigma_pt(s) along the physical branch cut s >= s_th."
+b:
+  field: physics
+  pattern: "Relativistic QCD moment sum rules equate perturbative QCD (four-loop O(alpha_s^3) expansions) and nonperturbative lattice-QCD current-current correlator moments to experimental e+e- -> hadrons R-ratio integrals (J/psi, psi(2S), and open-charm continuum), providing one of the most precise determinations of the charm quark mass m_c(m_c) approx 1.27 GeV and a global consistency test of the hadronic charm spectral function."
+connection: "By Cauchy's theorem, a single physical charm spectral function R_c(s) must simultaneously reproduce every moment M_n, each weighting different energy ranges differently. Comparing perturbative QCD, lattice QCD, and e+e- data across multiple moment orders constrains both the total charm spectral strength and its energy distribution."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: "High-precision direct charm-tagged e+e- R_c(s) measurements and lattice/perturbative QCD moments disagree persistently across moment orders after accounting for QED, radiative, and light-quark subtraction systematics, violating analyticity or indicating missing charm-sector physics."
+steps:
+- from: "Analyticity of the QCD charm vector-current correlator Pi_c(q^2) in the complex q^2 plane"
+  to: "Dispersion-relation moment sum rules equating low-q^2 derivatives M_n to s^{-(n+1)}-weighted integrals of R_c(s)"
+  label: ESTABLISHED
+  support: mathematics
+  sources:
+  - svz1979-qcd-sum-rules
+  evidence_rung: 1
+- from: "Dispersion-relation moment sum rules equating low-q^2 derivatives M_n to s^{-(n+1)}-weighted integrals of R_c(s)"
+  to: "Precision charm quark mass determination and cross-check between perturbative QCD, lattice QCD, and e+e- R-ratio data"
+  label: ESTABLISHED
+  support: mathematics
+  sources:
+  - chetyrkin2009-charm-mass-sum-rules
+  - mcneile2010-lattice-charm-mass
+  - hatton2020-hpqcd-charmonium
+  evidence_rung: 1
+sources:
+- svz1979-qcd-sum-rules
+- chetyrkin2009-charm-mass-sum-rules
+- mcneile2010-lattice-charm-mass
+- hatton2020-hpqcd-charmonium
+- beltran2026-charm-spectral-sum-rules
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-27 from overnight discovery scan shortlist item #2 (arXiv:2612.41295v1). ESTABLISHED applies to the relativistic QCD dispersion/moment sum-rule framework (Shifman-Vainshtein-Zakharov 1979; Chetyrkin et al. 2009 four-loop charm mass extraction; McNeile et al. 2010 and HPQCD 2020 lattice-QCD current-current correlator moments). Single-preprint / open-tension note (not established): Beltran, Masjuan & Rivera (2026, arXiv:2612.41295v1, hep-ph) compare perturbative QCD, lattice QCD, and e+e- R-ratio data across generalized moment sum rules (including the zeroth moment, which has no lattice counterpart). They find that perturbative and lattice QCD moments agree, whereas moments derived from e+e- data lie lower. In their Table 1 the gap is 3.0 sigma for M0 against perturbative QCD (M0 has no lattice value) and 3.2 sigma for M1 against lattice QCD, shrinking to 2.0, 1.8 and 1.5 sigma for M2 to M4 against lattice QCD. Against perturbative QCD alone, M1 is about 2.2 sigma away if the quoted errors are independent. The pattern points to the open-charm range below 4.8 GeV, where recent charm-tagged BESIII data agree with the earlier data within 1%. The authors call the tension inconclusive with present data."
+evidence_rung: 1
+model_exists: false
+related:
+- x.attempt.technicolor-qcd-like
+plain:
+  summary: "Analyticity of the strong force links theoretical QCD calculations of charm quarks directly to e+e- collider measurements of charm-hadron production across all energies."
+  says: "Because the charm vacuum polarization function is analytic away from particle-production thresholds, every derivative at zero momentum equals a differently weighted integral of the measured e+e- -> charm cross section. One spectral curve must fit all moments at once."
+  evidence: "Four-loop perturbative QCD (Chetyrkin et al. 2009) and lattice QCD (McNeile et al. 2010; HPQCD 2020) correlator moments agree closely and pin down the charm quark mass near 1.27 GeV."
+  result: "The sum-rule framework is established QCD. A December 2026 preprint (arXiv:2612.41295) reports that e+e- data moments fall about 3 sigma below perturbative QCD for the zeroth moment and about 3 sigma below lattice QCD for the first, with smaller gaps at higher orders. Recent charm-tagged BESIII data agree with the earlier data in the open-charm range in question, and the authors call the tension inconclusive."
+  would_change_mind: "A persistent disagreement across moment orders between high-precision charm-tagged e+e- measurements and the lattice or perturbative QCD moments, after all experimental and theoretical systematics are controlled."
+  why_matters: "Closes a missing Standard Model / strong-interaction gap in the atlas: dispersion sum rules are the workhorse linking perturbative QCD, lattice QCD, and collider data."
+  written_by: "Physicist"
