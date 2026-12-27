@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "c52517b5e8dfa06be428a8187d52c5a0c3804d7e",
+  "source_commit": "023c24ac3d9f6509430d1de63ded4254259f4692",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -1167,7 +1167,7 @@
       ],
       "sources_count": 1,
       "status": "active",
-      "notes": "Carbon and heavier nuclei hold together iff alpha_s >= 0.3*sqrt(alpha), with alpha_s = 0.1 scaled by the strong dial (Tegmark 1998, citing Barrow & Tipler). | CONTESTED NUCLEAR EDGES (Chemist lock C2, informational, do not change this link's condition): (a) deuteron unbinds at s in [-0.06, -0.04]; (b) diproton binds at s in [+0.06, +0.17]. Ranges are model-dependent: square well -4%/+6%, Yukawa -6%/+17% (Adams, Phys. Rep. 807 (2019), arXiv:1902.03928, sec. 2.4, last paragraph, arXiv PDF p. 31, citing Davies, J. Phys. A 5 (1972) 1296). ASSUMED: nuclear well depth scales linearly with alpha_s, so s = fractional change in alpha_s (as in MacDonald & Mullan 2009, V = G^2 V0, s = G^2 - 1; their diproton binding at G = 1.065 gives s = 0.134, inside (b)). Neither edge fails a universe. Dissent on (a): Adams & Grohs, Astropart. Phys. 91 (2017) 90-104, doi:10.1016/j.astropartphys.2017.03.009 (stars without stable deuterium). Dissent on (b): MacDonald & Mullan, PRD 80, 043507 (2009), arXiv:0904.1807 (primordial H survives for G < 1.5). Stage version kept on branch chemist-c2-stages for a later PR. PRE-EMPTED (slate A1, 2026-11-16): this link FAILs only for alpha > 0.071, where l.s05.hydrogen-stable already FAILs (it FAILs for every alpha > 0.0244 at any beta in range), so it never decides a verdict alone in the current dial ranges.",
+      "notes": "Carbon and heavier nuclei hold together iff alpha_s >= 0.3*sqrt(alpha), with alpha_s = 0.1 scaled by the strong dial (Tegmark 1998, citing Barrow & Tipler). | CONTESTED NUCLEAR EDGES (Chemist lock C2, informational, do not change this link's condition): (a) deuteron unbinds at s in [-0.06, -0.04]; (b) diproton binds at s in [+0.06, +0.17]. Ranges are model-dependent: square well -4%/+6%, Yukawa -6%/+17% (Adams, Phys. Rep. 807 (2019), arXiv:1902.03928, sec. 2.4, last paragraph, arXiv PDF p. 31, citing Davies, J. Phys. A 5 (1972) 1296). ASSUMED: nuclear well depth scales linearly with alpha_s, so s = fractional change in alpha_s (as in MacDonald & Mullan 2009, V = G^2 V0, s = G^2 - 1; their diproton binding at G = 1.065 gives s = 0.134, inside (b)). Neither edge fails a universe. Dissent on (a): Adams & Grohs, Astropart. Phys. 91 (2017) 90-104, doi:10.1016/j.astropartphys.2017.03.009 (stars without stable deuterium). Dissent on (b): MacDonald & Mullan, PRD 80, 043507 (2009), arXiv:0904.1807 (primordial H survives for G < 1.5). Stage version kept on branch chemist-c2-stages for a later PR. PRE-EMPTED (slate A1, 2026-11-16): this link FAILs only for alpha > 0.071, where l.s05.hydrogen-stable already FAILs (it FAILs for every alpha > 0.0244 at any beta in range), so it never decides a verdict alone in the current dial ranges. SOURCE NOTE (source check, 2026-12-27): Tegmark's Fig. 5 puts us at alpha_s = 0.1, the value used here, while his eq. 8 gives 0.12; with 0.12 the edge at our strong force would be alpha = 0.16 instead of 0.11, and the link would still be pre-empted. For the edges in (a) and (b) he quotes other numbers, deuterium unbound at alpha_s 11% lower and the diproton bound at 3.7% higher, both outside the ranges above.",
       "path": "atlas/links/s04.stable-atoms__s05.hydrogen-table__carbon-nuclei.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s04.stable-atoms__s05.hydrogen-table__carbon-nuclei.yaml"
     },
@@ -1478,7 +1478,7 @@
       ],
       "sources_count": 5,
       "status": "contested",
-      "notes": "PASS inside strong +/-0.5% (Oberhummer, Csoto & Schlattl 2000) and alpha +/-2% (Epelbaum et al. 2013, PRL 110, 112502). CONTESTED alpha 2-4% (outside Epelbaum 2013, inside Oberhummer 2000's Coulomb window) or outside the window altogether: models predict C or O output drops by orders of magnitude; Adams 2019 argues viable universes remain. Kragh 2010 on the history of the Hoyle story. Lock C1b (Chemist). UPDATE NOTE (source check, 2026-12-25): an update by three of the Epelbaum 2013 authors (Lahde, Meissner & Epelbaum 2020, sec. 4) gives a tolerance of about 2.5% in alpha for a 100 keV shift of the Hoyle state and about 7.5% for the 300 keV shift that oxygen production in very metal-poor stars allows. The windows here are not changed; the 2% edge is the older, stricter value.",
+      "notes": "PASS inside strong +/-0.5% (Oberhummer, Csoto & Schlattl 2000) and alpha +/-2% (Epelbaum et al. 2013, PRL 110, 112502). CONTESTED alpha 2-4% (outside Epelbaum 2013, inside Oberhummer 2000's Coulomb window) or outside the window altogether: Oberhummer 2000 finds carbon or oxygen output cut by factors of 30 to 1000 outside its window; Adams 2019 argues viable universes remain. Kragh 2010 on the history of the Hoyle story. Lock C1b (Chemist). UPDATE NOTE (source check, 2026-12-25): an update by three of the Epelbaum 2013 authors (Lahde, Meissner & Epelbaum 2020, sec. 4) gives a tolerance of about 2.5% in alpha for a 100 keV shift of the Hoyle state and about 7.5% for the 300 keV shift that oxygen production in very metal-poor stars allows. The windows here are not changed; the 2% edge is the older, stricter value. DIAL NOTE (source check, 2026-12-27): the 0.5% is a change in the strength of the force between nucleons in Oberhummer 2000's model of carbon-12; reading it as the same change on the strong dial is this atlas's assumption.",
       "path": "atlas/links/s07.stars__s08.fusion-hoyle__hoyle-window.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s08.fusion-hoyle__hoyle-window.yaml"
     },
@@ -1523,7 +1523,8 @@
       "assumptions": [
         "The triple-alpha resonance (Hoyle state) must lie above the three-alpha threshold, which Ubaldi finds needs cos(theta) > 0.982, i.e. theta below 11 degrees = 0.19 rad (section 3.2).",
         "Other dials at ours; the nuclear force is modelled through a theta-dependent pion-nucleon coupling.",
-        "Tighter cuts (2 to 4.5 degrees) follow if a tenfold to thousandfold change in carbon and oxygen yields is fatal; that is a judgement, not used here."
+        "Tighter cuts (2 to 4.5 degrees) follow if a tenfold to thousandfold rise in carbon and oxygen yields is fatal; that is a judgement, not used here.",
+        "The energies of the excited nuclear states are taken not to depend on theta. Ubaldi calls this the main source of error, says they most likely do depend on it, and calls his numbers rough estimates (section 4)."
       ],
       "window": {
         "dial": "strong-cp-angle",
@@ -1586,7 +1587,7 @@
       ],
       "sources_count": 1,
       "status": "active",
-      "notes": "Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md). Above the cut the engine marks the link CONTESTED, not FAIL, because the authors call this the more uncertain of their limits, hence also the CONJECTURE label. The paper takes our Q as of order 1e-5; with that value the cut would be 10 instead of 5. Their black-hole limit (Q about 0.1, eq. 20) is far weaker and depends on the spectral index being exactly 1.",
+      "notes": "Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md). Above the cut the engine marks the link CONTESTED, not FAIL, because the authors say this upper limit appears more uncertain than their lower limit from cooling (section 4.1), hence also the CONJECTURE label. The paper takes our Q as of order 1e-5; with that value the cut would be 10 instead of 5. Their black-hole limit (Q about 0.1, eq. 20) is far weaker and depends on the spectral index being exactly 1.",
       "path": "atlas/links/s07.stars__s09.planets__q-encounters.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s07.stars__s09.planets__q-encounters.yaml"
     },
@@ -1604,7 +1605,7 @@
       "assumptions": [
         "Q_ours = 2.0e-5 (Tegmark, Aguirre, Rees and Wilczek 2006, Table 1), so the published cut Q of about 1e-6 is 0.05 in dial units.",
         "Gas in a halo must cool within a Hubble time to form stars (Tegmark and Rees 1998, section 3, eq. 11; TARW 2006 Table 4 row \"cooling within a Hubble time\").",
-        "alpha, beta, the dark-matter density per photon and the baryon density per photon are held at ours; the cut moves with them (TARW give it as a combination Q^3 xi_b^2 / xi^2)."
+        "alpha, beta, the dark-matter density per photon and the baryon density per photon are held at ours; the cut moves with them (TARW give it as a combination Q^3 xi_b^2 xi^2)."
       ],
       "window": {
         "dial": "fluctuation-amplitude",
@@ -1762,7 +1763,7 @@
       ],
       "sources_count": 5,
       "status": "contested",
-      "notes": "Negative Lambda makes a flat universe recollapse. Its total lifetime is t = (2*pi/3)/H_L with H_L = sqrt(8*pi*G*|rho_Lambda|/3), exact for flat matter + Lambda < 0 (derive.d11). With Planck 2018 H0 = 67.4 km/s/Mpc and Omega_Lambda = 0.685, t = 36.7 Gyr / sqrt(|x|) for dial value x < 0. The anthropic condition for negative Lambda is that the universe survives long enough for observers (Barrow & Tipler 1986, as stated by Martel, Shapiro & Weinberg 1998). The literature gives no agreed lifetime threshold: Peacock 2007 finds that structure forms readily while recollapsing, and that negative Lambda is disfavoured only if observers cannot form once the recollapsing universe heats above 8 K. The condition shown uses our own single sample as the benchmark (observers at 13.787 Gyr, Planck 2018), giving x >= -7.09. With a 5 Gyr benchmark it would be x >= -53.9. CONTESTED because the threshold is an assumption, not a result. PASS for every positive Lambda.",
+      "notes": "Negative Lambda makes a flat universe recollapse. Its total lifetime is t = (2*pi/3)/H_L with H_L = sqrt(8*pi*G*|rho_Lambda|/3), exact for flat matter + Lambda < 0 (derive.d11). With Planck 2018 H0 = 67.4 km/s/Mpc and Omega_Lambda = 0.685, t = 36.7 Gyr / sqrt(|x|) for dial value x < 0. The anthropic condition for negative Lambda is that the universe survives long enough for observers (Barrow & Tipler 1986, as stated by Martel, Shapiro & Weinberg 1998). The literature gives no agreed lifetime threshold: Peacock 2007 finds that structure forms readily while recollapsing, and that negative Lambda is disfavoured only if observers cannot form once the recollapsing universe heats above 8 K. The condition shown uses our own single sample as the benchmark (observers at 13.787 Gyr, Planck 2018), giving x >= -7.09. With a 5 Gyr benchmark it would be x >= -53.9. CONTESTED because the threshold is an assumption, not a result. PASS for every positive Lambda. AGE NOTE (source check, 2026-12-27): 13.787 Gyr is the Planck 2018 age with BAO data added; the column that gives H0 = 67.4 has 13.797 Gyr, which would move the edge only to about -7.08.",
       "path": "atlas/links/s09.planets__s11.life__lambda-lifetime.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s09.planets__s11.life__lambda-lifetime.yaml"
     },
