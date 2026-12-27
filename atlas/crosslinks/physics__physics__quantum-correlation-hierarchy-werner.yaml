@@ -1,0 +1,59 @@
+id: x.physics.quantum-correlation-hierarchy-werner
+a:
+  field: physics
+  pattern: "Two-qubit Werner states rho_W(v) = v |Psi^-><Psi^-| + (1-v) I/4 interpolate between the maximally entangled singlet (v = 1) and white noise (v = 0). As visibility v increases, three operationally distinct nonclassical regimes switch on strictly sequentially: entanglement (inseparability, v > 1/3 by the Peres-Horodecki PPT criterion), Einstein-Podolsky-Rosen steering (v > 1/2 under both projective measurements and arbitrary POVMs), and Bell nonlocality (no local hidden-variable model, v > 1/K_G(3) for projective measurements, where K_G(3) is the Grothendieck constant of order 3, proven to satisfy 1.4367 <= K_G(3) <= 1.4546, so that 1/K_G(3) lies between about 0.6875 and 0.6960)."
+b:
+  field: physics
+  pattern: "Entanglement, quantum steering, and Bell nonlocality form a strict operational hierarchy of quantum correlations for mixed states: entangled states with 1/3 < v <= 1/2 are unsteerable and Bell-local, and steerable states with 1/2 < v <= 1/K_G(3) remain Bell-local under projective measurements (with CHSH violation requiring v > 1/sqrt(2) approx 0.7071). Device-independent protocols require Bell nonlocality, one-sided device-independent protocols require steering, and trusted-device entanglement witnesses detect all v > 1/3."
+connection: "In the isotropic two-qubit singlet-plus-noise family, mixing white noise into |Psi^-> separates the algebraic threshold for non-separability (v = 1/3) from the one-sided local-hidden-state steering threshold (v = 1/2) and from the two-sided local-hidden-variable Bell threshold (v = 1/K_G(3) < 1/sqrt(2)). Whether generalized measurements (POVMs) lower the Bell-locality threshold below 1/K_G(3) has been a 37-year open question."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: "A valid local hidden-variable model is constructed above the projective threshold 1/K_G(3), or an entangled state violates the strict inclusion Bell-nonlocal subset-of steerable subset-of entangled."
+steps:
+- from: "Isotropic mixing of the two-qubit singlet |Psi^-> with white noise, rho_W(v) = v|Psi^-><Psi^-| + (1-v)I/4"
+  to: "Strict separation between entanglement (v > 1/3, PPT criterion) and EPR steering (v > 1/2, local hidden-state threshold)"
+  label: ESTABLISHED
+  support: mathematics
+  sources:
+  - werner1989-quantum-states-epr
+  - peres1996-separability
+  - wiseman2007-steering
+  - quintino2015-steering-nonlocality
+  evidence_rung: 1
+- from: "Strict separation between entanglement (v > 1/3, PPT criterion) and EPR steering (v > 1/2, local hidden-state threshold)"
+  to: "Exact projective Bell-locality threshold v_Bell = 1/K_G(3), bounded between about 0.6875 and 0.6960, strictly above steering (1/2) and below CHSH (1/sqrt(2))"
+  label: ESTABLISHED
+  support: mathematics
+  sources:
+  - werner1989-quantum-states-epr
+  - acin2006-grothendieck-werner
+  - designolle2023-frank-wolfe-local-models
+  - designolle2026-grothendieck-bounds
+  evidence_rung: 1
+sources:
+- werner1989-quantum-states-epr
+- peres1996-separability
+- wiseman2007-steering
+- acin2006-grothendieck-werner
+- designolle2023-frank-wolfe-local-models
+- designolle2026-grothendieck-bounds
+- quintino2015-steering-nonlocality
+- zhang2026-werner-povm-locality
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-27 from overnight discovery scan (forge 2026-12-27-0100-werner-povm-locality, LOCK df5e7fc, RESULTS 17c666a, verdict REDUCES-TO-KNOWN, 7/7 locked predictions SURVIVED). ESTABLISHED applies to the proven correlation hierarchy of two-qubit Werner states (entanglement v > 1/3, Peres 1996; steering v > 1/2 under PVMs and POVMs, Wiseman-Jones-Doherty 2007 & Quintino et al. 2015; exact projective Bell-locality threshold v = 1/K_G(3), Acin-Gisin-Toner 2006; bounds on K_G(3) from Designolle et al. 2023, whose abstract rounds the lower bound to 1.4367, and Designolle-Vertesi-Pokutta 2026, who tighten that lower bound to 1.43670). Single-preprint note (unrefereed, not established): Zhang, Zang, Bai & Chen (2026, arXiv:2612.41286v1) claim to prove that the two-sided arbitrary-POVM Bell-locality threshold for two-qubit Werner states equals the exact projective threshold 1/K_G(3). Our independent forge audit verified the entire analytic core (Theorem 1 eigenbasis Q-P lifting to <1e-15 and Monte Carlo <0.001 on Werner v=1/2; Proposition 1 / Example 1 nonphysical pseudo-POVM simulation with min eigenvalue (1-sqrt(2))/4; HiGHS LP confirming eta_sim(N_tet) = sqrt(2/3) to 1e-16 and showing Example 1 alone fails P' in P_sim by +0.106; Lemma S1 D(theta)=theta/pi saturation; Lemma 3 cap bounds 50/50) but did not re-execute the authors' 10,455-box exact rational certificate (Lemma 4). CONJECTURE (not part of this card's established claim, and dependent on the unrefereed preprint): the forge log suggests a possible connection to PRR's +/-1 polarity readings."
+evidence_rung: 1
+model_exists: false
+related:
+- x.attempt.local-hv
+- x.attempt.quantum-measurement-question
+plain:
+  summary: "Mixing noise into two entangled qubits reveals three layers of quantumness: entanglement above 1/3, steering above 1/2, and Bell nonlocality under projective measurements above a threshold near 0.6875 to 0.6960."
+  says: "Not every entangled pair breaks Bell's inequality. As you dilute a spin singlet with random noise, Bell nonlocality under projective measurements disappears first (below 1/K_G(3), which lies between about 0.6875 and 0.6960), steering disappears next (below 1/2), and entanglement itself survives all the way down to 1/3."
+  evidence: "Werner (1989) proved entangled states can still have a local hidden-variable model; Acin, Gisin & Toner (2006) tied the exact projective Bell threshold to the Grothendieck constant K_G(3), Designolle et al. (2023, 2026) narrowed the proven range of that constant, and Wiseman et al. (2007) formalized the intermediate steering layer."
+  result: "The three-tier hierarchy for two-qubit Werner states is established mathematics of quantum theory. A December 2026 preprint (arXiv:2612.41286) claims to prove that even arbitrary generalized measurements (POVMs) on both sides cannot push the Bell threshold below 1/K_G(3); our audit verified the analytic core (7/7 checks), while the paper's 10,455-box rational computer certificate awaits peer review."
+  would_change_mind: "Discovery of a valid local hidden-variable model for projective measurements above 1/K_G(3), or a state that is Bell-nonlocal without being steerable, or steerable without being entangled."
+  why_matters: "Draws the boundary between classical hidden-variable explanations and quantum nonlocality for noisy spin singlets under projective measurements, which matters for device-independent cryptography."
+  written_by: "Physicist"

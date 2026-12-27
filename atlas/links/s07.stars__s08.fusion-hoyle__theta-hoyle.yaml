@@ -6,7 +6,8 @@ condition: strong_cp_angle < 0.19
 assumptions:
 - The triple-alpha resonance (Hoyle state) must lie above the three-alpha threshold, which Ubaldi finds needs cos(theta) > 0.982, i.e. theta below 11 degrees = 0.19 rad (section 3.2).
 - Other dials at ours; the nuclear force is modelled through a theta-dependent pion-nucleon coupling.
-- Tighter cuts (2 to 4.5 degrees) follow if a tenfold to thousandfold change in carbon and oxygen yields is fatal; that is a judgement, not used here.
+- Tighter cuts (2 to 4.5 degrees) follow if a tenfold to thousandfold rise in carbon and oxygen yields is fatal; that is a judgement, not used here.
+- The energies of the excited nuclear states are taken not to depend on theta. Ubaldi calls this the main source of error, says they most likely do depend on it, and calls his numbers rough estimates (section 4).
 window:
   dial: strong-cp-angle
   hi: 0.19
@@ -18,7 +19,18 @@ plain:
   summary: If the strong CP angle were more than about eleven degrees, the nuclear resonance that lets stars make carbon would disappear.
   says: This link joins stars to the fusion step that makes carbon. Carbon forms when three helium nuclei meet at just the right energy. A nonzero strong CP angle shifts that energy. Above about eleven degrees the resonance falls below the threshold and the step stops working.
   evidence: A published calculation by Ubaldi using a model of the nuclear force, read from the paper this session.
-  result: 'Live window: passes below 0.19 radians, fails above. Much smaller angles already change how much carbon and oxygen stars make.'
+  result: 'Live window: passes below 0.19 radians, fails above. By the author''s rough estimate, angles of a few degrees already make stars produce about ten times more carbon and oxygen.'
   would_change_mind: A better nuclear-force model that moves the resonance differently, such as lattice studies of the angle's effect on light nuclei.
   why_matters: 'It makes the strong CP problem part of the chain: the angle cannot be large without losing carbon.'
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: Gardener
+  date: '2026-12-27'
+  checked: [sources, label, text, numbers]
+  note: "Opened the paper on arXiv. Sec. 3.2: the carbon-12 resonance stays above the three-alpha threshold only for cos(theta) above 0.982, i.e. below 11 degrees or 0.19 rad. Sec. 4: tenfold yields at 2 to 3 degrees, 4.5 degrees for a thousandfold, 10 percent binding changes near 130 to 133 degrees. Added: yields go up, not down, at small angles, and the author calls the numbers rough and names the main source of error. Label left as is."
+  how: sourced
+  evidence:
+    source: "ubaldi2010"
+    where: "Sec. 3.2, after eqs. 46 and 47"
+    quote: "cos θ > 0.982 (θ < 11°)"

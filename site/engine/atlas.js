@@ -282,7 +282,7 @@ function linksOf(d) {
   add("l.s01.hyperbolic-laws", "s00.rules", "s01.predictable-laws", "IMPORTED", ["tegmark1997"], "PASS",
     "One time dimension (fixed in v0): field equations are hyperbolic, so the present predicts the future. PASS always in v0.");
 
-  add("l.s02.huygens", "s01.predictable-laws", "s02.sharp-signals", "IMPORTED", ["courant-hilbert", "barrow1983"],
+  add("l.s02.huygens", "s01.predictable-laws", "s02.sharp-signals", "IMPORTED", ["courant-hilbert", "bizon2008-huygens", "barrow1983"],
     (n === 3 || n === 5) ? "PASS" : "WEAK",
     (n === 3 || n === 5) ? "Odd n >= 3, Huygens' principle holds (sharp signals)."
       : n === 1 ? "n = 1 (no spreading, no inverse-square law)."
@@ -360,7 +360,7 @@ function linksOf(d) {
         : `CONTESTED: gap ${box.lo}–${box.hi} MeV straddles m_e = ${box.me} MeV.`);
 
   add("l.s05.table-length", "s04.stable-atoms", "s05.hydrogen-table", "DERIVED-UNDER-ASSUMPTION",
-    ["derive.d5", "zeldovich-popov1972", "bohr-wheeler1939", "rohlf1994"],
+    ["derive.d5", "zeldovich-popov1972", "bohr-wheeler1939", "rohlf1994", "mumpower2026-fission"],
     Ltab >= 26 ? "PASS" : Ltab >= 8 ? "WEAK" : "FAIL",
     `Periodic table ends at L = ${Ltab} (Z_cr = ${tab.Z_cr}, Z_fis = ${tab.Z_fis}). ` +
       (Ltab >= 26 ? "PASS end >= 26 (iron)." : Ltab >= 8 ? "WEAK 8 <= end < 26 (C and O exist, heavier missing)." : "FAIL end < 8."));

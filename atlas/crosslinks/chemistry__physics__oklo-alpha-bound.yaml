@@ -5,7 +5,7 @@ a:
 b:
   field: physics
   pattern: "Time variation of the fine-structure constant α. The 149Sm neutron-capture resonance lies at very low neutron energy, so a small shift in it, for example through a change in α acting on the nuclear Coulomb energy, would change how much 149Sm was burned (Shlyakhter 1976 calls the system 'sharply tuned'; Damour and Dyson 1996 relate the shift to α using isotope-shift data)."
-connection: "Isotope geochemistry turns the reactor into a fossil detector for α. Shlyakhter 1976 (Nature, first paragraph opened) pointed out that the resonance properties of the 'heavy nucleus plus slow neutron' system make it 'a sensitive receiver, sharply tuned to the current values of nuclear constants'. Damour and Dyson 1996 (arXiv:hep-ph/9606486 abstract opened) reanalysed published Oklo rare-earth data, took into account the very large uncertainty of the reactor temperature, and used isotope-shift measurements to convert the bound on a shift of thermal neutron-capture resonances into a bound on α. Their final 95% C.L. result: −0.9 × 10⁻⁷ < (α_Oklo − α_now)/α < 1.2 × 10⁻⁷, and −6.7 × 10⁻¹⁷ yr⁻¹ < α̇/α < 5.0 × 10⁻¹⁷ yr⁻¹ averaged over the interval. This is a NULL result stated as a bound. ESTABLISHED covers the published bound under its authors' stated method. The conversion from resonance shift to α needs a model of how the resonance energy depends on α; if other constants (for example quark masses) changed at the same time, the conversion changes (Chemist's caveat, not quoted from the abstract). Direction: chemistry → physics, as a constraint, not a cause."
+connection: "Isotope geochemistry turns the reactor into a fossil detector for α. Shlyakhter 1976 (Nature, first paragraph opened) pointed out that the resonance properties of the 'heavy nucleus plus slow neutron' system make it 'a sensitive receiver, sharply tuned to the current values of nuclear constants'. Damour and Dyson 1996 (arXiv:hep-ph/9606486 abstract opened) reanalysed published Oklo rare-earth data, took into account the very large uncertainty of the reactor temperature, and used isotope-shift measurements to convert the bound on a shift of thermal neutron-capture resonances into a bound on α. Their final 95% C.L. result: −0.9 × 10⁻⁷ < (α_Oklo − α_now)/α < 1.2 × 10⁻⁷, and −6.7 × 10⁻¹⁷ yr⁻¹ < α̇/α < 5.0 × 10⁻¹⁷ yr⁻¹ averaged over the interval. This is a NULL result stated as a bound. ESTABLISHED covers the published bound under its authors' stated method. The conversion from resonance shift to α needs a model of how the resonance energy depends on α; if other constants (for example quark masses) changed at the same time, the conversion changes (Chemist's caveat; the paper holds the nuclear part of the energy fixed while α varies). Direction: chemistry → physics, as a constraint, not a cause."
 label: ESTABLISHED
 support: mechanism
 claim: pattern
@@ -35,3 +35,14 @@ plain:
   would_change_mind: A reanalysis of the ore data that changes the bound greatly, or evidence that the reactor conditions or the nuclear model used for the conversion are badly wrong.
   why_matters: It is one of the tightest limits on a changing constant over geological time, and it comes from chemistry of rocks rather than from a physics lab.
   written_by: Chemist
+confirmed:
+- team: claude
+  by: Gardener
+  date: '2026-12-27'
+  checked: [sources, label, text, numbers]
+  note: "Opened Damour and Dyson 1996 on arXiv (hep-ph/9606486): both bounds match to the digit, at 95% C.L.; samarium-149 resonance at 0.0973 eV; reactor about two billion years ago. Opened a scan of Shlyakhter 1976 on an MIT personal page: the quoted words are there; its table is unreadable in the scan and is not used. Added that the 1996 paper holds the nuclear part fixed. Label left as is."
+  how: sourced
+  evidence:
+    source: "damour-dyson1996-oklo"
+    where: "Abstract"
+    quote: "Our final (95% C.L.) results are: -0.9 x 10^{-7} <(alpha^{Oklo} - alpha^{now})/alpha <1.2 x 10^{-7}"

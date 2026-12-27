@@ -1,0 +1,45 @@
+id: x.physics.information-causality-quantum-correlations
+a:
+  field: physics
+  pattern: "Information Causality (Pawlowski et al. 2009) is a physical principle for generalized probabilistic theories: when Alice sends m classical bits to Bob, the sum of mutual informations Bob can gain about independent random bits held by Alice, summed over all possible queries, cannot exceed m — regardless of any pre-shared no-signaling correlations."
+b:
+  field: physics
+  pattern: "Information Causality is satisfied by classical and quantum mechanics, is violated by super-quantum Popescu-Rohrlich (PR) boxes, and reproduces the exact Tsirelson bound (CHSH <= 2 sqrt(2)) on bipartite correlations without assuming Hilbert spaces. It does not single out quantum theory: the principle recovers only part of the boundary between quantum and non-quantum correlations (Allcock et al. 2009), and numerical evidence suggests that the larger set of almost-quantum correlations satisfies it too (Navascues et al. 2015)."
+connection: "Requiring that pre-shared correlations cannot amplify classical communication capacity beyond the number of transmitted bits carves out a sharp boundary inside the no-signaling polytope that matches quantum mechanics on bipartite CHSH correlations and constrains operational reconstructions of quantum theory from observable statistics alone, while leaving other parts of the quantum boundary unrecovered."
+label: ESTABLISHED
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: "A physically realized no-signaling system violates the Information Causality bound (gaining more than m bits of summed mutual information from m transmitted bits), or quantum mechanics itself is shown to violate Information Causality."
+steps:
+- from: "No-signaling generalized probabilistic theories equipped with Information Causality (summed accessible mutual information <= m transmitted bits)"
+  to: "Exact derivation of the Tsirelson bound CHSH <= 2 sqrt(2) and exclusion of PR-box super-quantum correlations, while only part of the quantum boundary is recovered and numerical evidence suggests the larger almost-quantum set satisfies the principle too"
+  label: ESTABLISHED
+  support: mathematics
+  sources:
+  - pawlowski2009-information-causality
+  - allcock2009-information-causality-boundary
+  - navascues2015-almost-quantum
+  evidence_rung: 1
+sources:
+- pawlowski2009-information-causality
+- allcock2009-information-causality-boundary
+- navascues2015-almost-quantum
+- streltsov2026-quantum-from-correlations
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-27 from overnight discovery scan shortlist item #3 (arXiv:2612.41279v1). ESTABLISHED applies to the Information Causality principle and its exact derivation of the Tsirelson bound 2*sqrt(2) (Pawlowski et al. 2009, Nature 461, 1101), together with its known limits: only part of the quantum boundary is recovered (Allcock et al. 2009), and there is numerical evidence, but no proof, that almost-quantum correlations satisfy Information Causality (Navascues et al. 2015). Single-preprint note (unrefereed, not established): Alexander Streltsov (2026, arXiv:2612.41279v1, quant-ph) claims that in any finite-dimensional operational theory obeying Information Causality and closure under arbitrary-accuracy approximation of deterministic operations, exact reproduction of quantum predictions for a single network experiment with 7 laboratories and 8 independent sources device-independently certifies that the theory contains full finite-dimensional quantum mechanics (qubits, measurements, transformations, and all finite-dimensional quantum correlations)."
+evidence_rung: 1
+model_exists: false
+related:
+- x.prr.complex-amplitudes-required
+- x.prr.information-geometry-uniqueness
+- x.attempt.quantum-measurement-question
+plain:
+  summary: "Information Causality, the rule that sending m bits cannot unlock more than m bits of summed information, holds in quantum theory and yields the Tsirelson bound, but does not single out quantum theory."
+  says: "No-signaling alone allows correlations stronger than quantum mechanics (PR boxes). Adding one simple information-theoretic rule — that pre-shared correlations cannot multiply the total information carried by a classical message — cuts them off right at the quantum limit 2 sqrt(2) in the simplest Bell test. In other tests the rule recovers only part of the quantum boundary, and some slightly stronger-than-quantum correlations appear to obey it too."
+  evidence: "Pawlowski et al. (2009) proved Information Causality holds in quantum mechanics and yields the exact Tsirelson bound on CHSH correlations. Allcock et al. (2009) showed it recovers only part of the quantum boundary, and Navascues et al. (2015) gave numerical evidence that almost-quantum correlations satisfy it as well."
+  result: "Information Causality is an established operational principle in quantum foundations. A December 2026 preprint (arXiv:2612.41279) goes further, claiming that Information Causality plus exact quantum statistics in one 7-lab, 8-source network experiment forces any finite-dimensional theory to contain full quantum mechanics (unrefereed)."
+  would_change_mind: "A demonstration that quantum mechanics itself violates Information Causality, or an error in the derivation of the Tsirelson bound from that principle."
+  why_matters: "Connects directly to operational reconstructions of quantum mechanics from readings and correlations alone — a core theme of Sajjad's PRR worldmodel."
+  written_by: "Physicist"

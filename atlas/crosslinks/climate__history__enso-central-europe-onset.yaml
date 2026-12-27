@@ -20,7 +20,10 @@ connection: 'Esmaili et al. 2026 (Nature Food, published 23 November 2026; DOI 1
   are removed. A +1 °C NINO3.4 anomaly is associated with a 6.9-percentage-point increase
   (95% CI 1.7, 12.0) in the probability of a famine onset in central Europe that year (from
   7% in neutral conditions to 13.9%). In teleconnected regions, rye and wheat harvests declined
-  by 6.2% (95% CI 1.4%, 11.1%) after a +1 °C shock. The authors report that the ENSO effects
+  by 6.2% (95% CI 1.4%, 11.1%) after a +1 °C shock. The figure of more than 40% comes from
+  a separate machine-learning model: 9 of the 22 recorded onsets in central Europe, falling
+  to between 5 and 9 (23-41%) with other choices of predictors. The linear model behind the 6.9 points
+  predicts only one of the 22. The authors report that the ENSO effects
   on famine onset and prices remain after controlling for volcanic forcing (Extended Data
   Fig. 4; Sigl et al. 2015 reconstruction) and after partialling out the North Atlantic Oscillation
   and jet-stream latitude (Extended Data Fig. 1). This is a separate hypothesis from the volcano-to-famine
@@ -68,8 +71,7 @@ steps:
   - esmaili2026-enso-famine
 notes: 'Candidate gap card, drafted 2026-12-01 (America/Regina) by Historian. Paper opened
   at https://www.nature.com/articles/s43016-026-01460-8; title, authors, journal, date and
-  DOI checked against the article page and Crossref (issued 2026-11-23; no volume, issue or
-  pages assigned yet). Open access. Ten authors (complete list from Crossref and the Authors
+  DOI checked against the article page and Crossref (issued 2026-11-23; Nature Food 7(12), 1291-1305). Open access. Ten authors (complete list from Crossref and the Authors
   and Affiliations block; corresponding authors Esmaili, Puma, Ludlow). Date range of the
   claim: circa 1500–1800. Label is MAINSTREAM-HYPOTHESIS, not ESTABLISHED: this is one new
   paper. Warfare and other social causes are acknowledged by the authors as able to explain
@@ -97,8 +99,8 @@ plain:
   summary: El Niño years may have set off many famines in central Europe from about 1500 to 1800, by bringing
     wet springs and early summers.
   says: Esmaili and colleagues found that central Europe was the European region most linked to El Niño.
-    More than 40% of famine starts there came with El Niño events, in a dataset of 160 European famine
-    episodes. A 1 °C warmer tropical Pacific went with a famine-start chance rising from 7% to 13.9% that
+    By their estimate El Niño helped set off 9 of the 22 famines recorded there, just over 40%; other versions
+    of their model gave 5 to 9. Their dataset holds 160 European famine episodes. A 1 °C warmer tropical Pacific went with a famine-start chance rising from 7% to 13.9% that
     year, and rye and wheat harvests fell by 6.2%.
   evidence: A statistical study in Nature Food (Esmaili and colleagues, 2026) using a tree-ring reconstruction
     of Pacific temperatures and a famine chronology. The effect survives controls for volcanic eruptions.
@@ -107,3 +109,14 @@ plain:
     or controls for volcanoes, the North Atlantic Oscillation or the jet stream absorbing it.
   why_matters: It is one named climate cause of early modern famine. The causes can act together.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: Gardener
+  date: '2026-12-27'
+  checked: [sources, text, numbers]
+  note: "Read the full text in PubMed Central (PMC13893595). 6.9 points (1.7, 12.0), 7% to 13.9%, 6.2% (1.4, 11.1), 160 episodes and the controls all match. Added what the card left out: the 40% figure is 9 of 22 onsets from a machine-learning model, 5 to 9 with other predictor sets, and the linear model predicts one of the 22. Journal pages filled in. Not checked: which volcanic reconstruction ref. 85 is. Label not judged."
+  how: sourced
+  evidence:
+    source: "esmaili2026-enso-famine"
+    where: "Results"
+    quote: "increasing from 7% in neutral conditions to 13.9% with a 1 °C anomaly"

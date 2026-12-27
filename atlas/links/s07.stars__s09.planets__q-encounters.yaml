@@ -13,12 +13,23 @@ window:
 sources:
 - tegmark-rees1998
 status: active
-notes: Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md). Above the cut the engine marks the link CONTESTED, not FAIL, because the authors call this the more uncertain of their limits, hence also the CONJECTURE label. The paper takes our Q as of order 1e-5; with that value the cut would be 10 instead of 5. Their black-hole limit (Q about 0.1, eq. 20) is far weaker and depends on the spectral index being exactly 1.
+notes: Live since atlas@locked-2026-12-16a (docs/locks/LOCKED_DIAL_LIMITS_2B.md). Above the cut the engine marks the link CONTESTED, not FAIL, because the authors say this upper limit appears more uncertain than their lower limit from cooling (section 4.1), hence also the CONJECTURE label. The paper takes our Q as of order 1e-5; with that value the cut would be 10 instead of 5. Their black-hole limit (Q about 0.1, eq. 20) is far weaker and depends on the spectral index being exactly 1.
 plain:
   summary: If the early ripples were more than about five times ours, galaxies would be so dense that passing stars would keep knocking planets out of their orbits.
   says: This link joins stars to planets. Bigger early ripples make galaxies more crowded. In a crowded galaxy, other stars pass close to a solar system often enough to throw its planets off course before life has time to develop.
-  evidence: A published estimate by Tegmark and Rees, read from the paper this session; they say this limit is the most uncertain one they give.
+  evidence: A published estimate by Tegmark and Rees, read from the paper this session; they say this limit looks more uncertain than their lower limit, the one from cooling.
   result: "Passes below about five times our ripple size. Above that the step is marked disputed rather than broken, because the authors themselves call this limit uncertain."
   would_change_mind: Simulations of dense galaxies showing that stable planetary systems survive far more crowding.
   why_matters: It gives the ripple-size dial an upper limit, so both ends of its range would be on the map.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: Gardener
+  date: '2026-12-27'
+  checked: [sources, label, text, numbers]
+  note: "Opened the paper on arXiv. Sec. 4.1 and eq. 19: close encounters disrupt planets for Q above about 1e-4, which is 5 with Q_ours = 2.0e-5; eq. 20: black holes near 0.1, dependent on an exactly scale-invariant spectrum. Corrected: the card said the authors call this their most uncertain limit; they compare it only with the lower limit from cooling. Label left as is."
+  how: sourced
+  evidence:
+    source: "tegmark-rees1998"
+    where: "Sec. 4.1"
+    quote: "This upper limit appears more uncertain than the lower limit from cooling."
