@@ -6,7 +6,7 @@ condition: fluctuation_amplitude > 0.05
 assumptions:
 - Q_ours = 2.0e-5 (Tegmark, Aguirre, Rees and Wilczek 2006, Table 1), so the published cut Q of about 1e-6 is 0.05 in dial units.
 - Gas in a halo must cool within a Hubble time to form stars (Tegmark and Rees 1998, section 3, eq. 11; TARW 2006 Table 4 row "cooling within a Hubble time").
-- alpha, beta, the dark-matter density per photon and the baryon density per photon are held at ours; the cut moves with them (TARW give it as a combination Q^3 xi_b^2 / xi^2).
+- alpha, beta, the dark-matter density per photon and the baryon density per photon are held at ours; the cut moves with them (TARW give it as a combination Q^3 xi_b^2 xi^2).
 window:
   dial: fluctuation-amplitude
   lo: 0.05
@@ -23,3 +23,14 @@ plain:
   would_change_mind: A cooling route that works in much smoother universes, or a detailed simulation that moves the cut by a large factor.
   why_matters: It is the first place the ripple-size dial limits the chain, and it fills the galaxies-to-stars gap noted in links batch 1.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: Gardener
+  date: '2026-12-27'
+  checked: [sources, label, text, numbers]
+  note: "Opened both papers. Tegmark and Rees 1998 eq. 11: cooling is efficient only for Q above about 1e-6. Tegmark et al. 2006: Q = (2.0 +- 0.2)e-5 in Table 1 and the same cut in Table 4, so 0.05 in dial units; line cooling needs Q above about 1e-8. Corrected: the 2006 paper constrains the product Q^3 xi_b^2 xi^2; the card had written a ratio. Label left as is."
+  how: sourced
+  evidence:
+    source: "tegmark-rees1998"
+    where: "Abstract; the number is eq. 11 in Sec. 3"
+    quote: "the cosmological objects that form would have so low virial temperatures that they may be unable to cool and form stars"
