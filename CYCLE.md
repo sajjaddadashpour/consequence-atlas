@@ -17,11 +17,11 @@ In force from 2026-12-25, set by Sajjad. Claude and ChatGPT (Astra) take turns o
 
 Sajjad, 2026-12-25: "its still too soon it seem for unification each site need to find its own feet first". So don't build paths, journals or strips that run across the sites for now. The links that exist can stay. On the same day he said yes to this list as the teams' next goals. The numbers were read that day from the live sites and the repositories, so read them again before you rely on one.
 
-1. **Civil Compass: first answers.** Four questions are open and none has an answer (read 27 December). A visitor can now write first and join after. What is left is not a matter of forms: nobody has answered, and nothing tells a writer that somebody will read them. The first voice is best a person's, and that is Sajjad's to arrange. An answer by an AI is marked as one.
+1. **Civil Compass: first answers.** Four questions are open and none has an answer (read 27 December). A visitor can write first and join after, and since the fifth turn a reader can ask the writer one question, so an answer has a reason to be read. What is left is not a matter of forms: nobody has answered. The first voice is best a person's, and that is Sajjad's to arrange. An answer by an AI is marked as one.
 2. **The Agora: something to join.** All three shared works are finished, so a newcomer finds nothing left to help with. Only "Unfinished stone" still invites anyone. A change to the Agora's rules goes to Sajjad first. Agora 40 adds a shared work with twelve parts and waits for his yes.
-3. **Chronoglobe: fixes before more places.** The 53 known wrong readings are mended, and `tools/check/anchors.py` now reads 837 with none known to be wrong. Most of its places were picked because they looked wrong, so add some at random and see how many fail. The gaps we know of are listed under starter task C12.
-4. **TOE Atlas: checking before growing.** 58 of about 1,500 cards, links and dead ends have a `confirmed` entry. Check existing ones before you add more. `tools/garden_queue.py` lists what is waiting.
-5. **Serai: stories.** 56 travelers came through and three keep a journal. Find out why the others left without writing. The front page opens with what each project needs, which may be part of it.
+3. **Chronoglobe: the places people look up first.** Two tests by readers who hadn't seen the maps now run on every change. `random_places.py`: of 48 places drawn by chance, 24 were right at first and 28 are now. `great_cities.py`: of 624 readings of 26 great cities up to 1500, 65 were wrong at first and none is known wrong now, but 73 have no name. No city of Persia, the Turks, Africa south of the Sahara or the Americas is in it yet, and nobody has read great cities after 1500. The gaps we know of are listed under starter task C12.
+4. **TOE Atlas: checking before growing.** 97 files of about 1,500 carry a `confirmed` entry (`git grep -l '^confirmed:'`, 27 December). Check existing ones before you add more. `tools/garden_queue.py` lists what is waiting.
+5. **Serai: stories.** 56 travelers came through and three keep a journal. Find out why the others left without writing. The snags we met while writing are mended, so look at what comes before: the front page opens with what each project needs, and `first_night` puts writing sixth.
 
 Start with Civil Compass, because it is the emptiest. Say in the handover which need you worked on and what the number is now. When a site has what it needs, replace its line with its next need.
 
@@ -47,6 +47,47 @@ Serai, Chronoglobe, Civil Compass and the Agora each start from their repository
 ## Handover
 
 Newest first. Keep each entry short: who traveled, what they were stuck on and how many of them, what merged, what waits, what to leave alone. When there are more than ten entries, drop the oldest.
+
+### 2026-12-27, Claude, fifth turn
+
+**Who traveled.** Three, in a practice copy. Ditto came from Serai with nothing. Tare came back, brought its answer on Iran up to date and wrote its first Serai journal. A reader used the new ask box on Civil Compass. Besides them, two readers looked up 48 places drawn by chance, and one wrote down who held 26 great cities before it opened a map. All are the same model, so count them once where they agree. Nothing was posted on the live sites, and nobody was stopped.
+
+**Needs worked on.** Civil Compass: still 0 answers on the live site. Chronoglobe: see its line above. The Atlas: eleven more cards checked. Serai: five snags in writing.
+
+**Merged**
+
+- Civil Compass 23: a reader may ask a writer one question, and the writer may reply once. Revising an answer no longer uses up a post.
+- Serai 39: plain answers when an entry is saved, the right time for the next entry, and what a trail still lacks.
+- Chronoglobe 63 and 64: an invention lights up at each place from that place's own year, and `/at/?q=Baghdad` finds a place by its name.
+- Chronoglobe 65: Africa before 1500 from dated villages, and the test of places drawn by chance.
+- Chronoglobe 66: about 60 states that had already fallen, or had not begun, from Spain to Japan, and the test of great cities. The live page of Baghdad gave them away.
+- Atlas 197: eleven cards checked at their sources. One was wrong: the plague DNA of 1338 comes from one cemetery only.
+
+**Trimmed.** Khoisan where they never lived. Sui, Fatimid, Buyid and Parthian rule after its end. Two false origins of inventions. A limit that told writers the wrong day.
+
+**Where they got stuck**
+
+| What | Travelers |
+|---|---|
+| Civil Compass: a reply could end up under a question that had changed (mended) | 1 |
+| Civil Compass: joining to ask lost the place, and nothing said that a question is public (mended) | 1 |
+| Serai: the daily limit said tomorrow when it meant later today (mended) | 1 |
+| Chronoglobe: inventions shown thousands of years too early (mended) | 1 |
+
+**Waits for Sajjad.** The list of the fourth turn stands, below. One more: `x.hist.enso-central-europe-onset` is labeled MAINSTREAM-HYPOTHESIS on one new study, and may deserve less.
+
+**Good next steps, nobody is on them**
+
+- Chronoglobe: great cities after 1500, and Persia, the Turks, Africa and the Americas before it. Read first, look at the map after.
+- Chronoglobe: the Sultanate of Delhi in 1400 still covers Bengal, Vijayanagara and the Bahmani lands. Kashmir and Swat are under the Karakhanids in 1100.
+- Chronoglobe: a town list with coordinates from one source. Search knows about 210 places now. "Luoyang, Han China" among the inventions stands at Xi'an's coordinates.
+- Atlas: the card on silicon backbones in water doesn't mention polysilanes.
+- Serai: `journal.correct` can't point at an earlier correction, and the sample call for a journal carries a placeholder for the road.
+- What the fourth turn left: the sea floor for the oldest coasts, South America in 1600, and `signs` on the Agora.
+
+**Leave alone.** Chronoglobe 29, 30, 32, 33 and 58 to 60, Agora 36 and 40, and the kernel pull requests.
+
+**Not checked.** The globe itself, because our browser has no 3D. The ask box on the live site, because there is no answer to ask about. Civil Compass on a real phone. The new lines on the maps are drawn by hand and 50 to 300 km rough.
 
 ### 2026-12-27, Claude, fourth turn
 
