@@ -54,20 +54,20 @@ relation=combinable means the deciding test measures how much each member contri
 
 | verdict | n |
 |---|---|
-| OPEN | 206 |
+| OPEN | 205 |
 | KILLED | 51 |
 | NOT-TESTABLE-YET | 41 |
 | SURVIVED | 8 |
-| REDUCES-TO-KNOWN | 4 |
+| REDUCES-TO-KNOWN | 5 |
 
 | label | n |
 |---|---|
-| CONJECTURE | 265 |
-| MAINSTREAM-HYPOTHESIS | 29 |
+| CONJECTURE | 266 |
+| MAINSTREAM-HYPOTHESIS | 28 |
 | ESTABLISHED | 15 |
 | ANALOGY-ONLY | 1 |
 
-Fringe rows: 14. Contested (status) rows: 10.
+Fringe rows: 14. Contested (status) rows: 9.
 
 ## Rows (most cited first)
 
@@ -157,7 +157,7 @@ name,field,one_line,status_label,checked_source,in_atlas,card_id,rivals_relation
 | Wheeler–Feynman absorber theory | physics/quantum-foundations | Radiation reaction from half-advanced, half-retarded fields absorbed by the future universe. | CONJECTURE | OPEN | doi:10.1103/RevModPhys.17.157 | 1132 | NO | a.prog.absorber-theory |  | rival | exclusive (q.physics.classical-gravity-unification; evidence/constraint, not a member) |
 | String landscape + anthropic selection | physics/cosmology | ~10^500 vacua; observed Λ is anthropically selected. | CONJECTURE | NOT-TESTABLE-YET | arxiv:hep-th/0302219 | 1131 | NO | a.prog.landscape |  | rival | exclusive (q.physics.fine-tuning; member x.attempt.landscape) |
 | Fuzzballs | physics/black-holes | BH microstates are horizonless string geometries. | CONJECTURE | OPEN | arxiv:hep-th/0502050 | 1113 | NO | a.prog.fuzzball |  | rival | exclusive (q.physics.bh-information; member x.attempt.fuzzball) |
-| Muon g−2 anomaly | physics/bsm | Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, while data-driven inputs disagree with each other. | MAINSTREAM-HYPOTHESIS · contested | OPEN | arxiv:2104.03281 | 1109 | NO | a.prog.muon-g2 |  | rival | combinable (q.physics.anomalies-new-physics; member x.attempt.muon-g2) |
+| Muon g−2 anomaly | physics/bsm | Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, and a 2026 hybrid calculation agrees within 0.5σ. Data-driven inputs still disagree with each other. | CONJECTURE | REDUCES-TO-KNOWN | arxiv:2104.03281 | 1109 | NO | a.prog.muon-g2 |  | rival | combinable (q.physics.anomalies-new-physics; member x.attempt.muon-g2) |
 | Doubly special relativity | physics/quantum-gravity | An observer-independent energy scale (E_P) alongside c. | CONJECTURE | OPEN | arxiv:gr-qc/0012051 | 1105 | NO | a.prog.dsr |  | rival | combinable (q.physics.qg-fingerprint; member x.attempt.dsr) |
 | Islands / replica wormholes | physics/black-holes | Quantum extremal surfaces reproduce the Page curve in semiclassical gravity. | MAINSTREAM-HYPOTHESIS | OPEN | arxiv:1905.08255 | 1093 | NO | a.prog.islands |  | rival | exclusive (q.physics.bh-information; member x.attempt.islands) |
 | Black-hole complementarity | physics/black-holes | Outside and infalling descriptions are both valid but never compared. | CONJECTURE | OPEN | arxiv:hep-th/9306069 | 1091 | NO | a.prog.complementarity |  | rival | exclusive (q.physics.bh-information; member x.attempt.complementarity) |

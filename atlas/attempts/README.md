@@ -403,7 +403,7 @@ Regenerate (from /workspace/physics/swarm/upgrades-pending/2026-12-01-attempts/t
 | a.prog.mssm | Weak-scale supersymmetry (MSSM) | CONJECTURE | active | OPEN |
 | a.prog.muh | Mathematical universe hypothesis | CONJECTURE | active | NOT-TESTABLE-YET |
 | a.prog.multifractional | Multifractional spacetimes (Calcagni) | CONJECTURE | active | OPEN |
-| a.prog.muon-g2 | Muon g−2 anomaly | MAINSTREAM-HYPOTHESIS | contested | OPEN |
+| a.prog.muon-g2 | Muon g−2 anomaly | CONJECTURE | active | REDUCES-TO-KNOWN |
 | a.prog.natural-inflation | Natural inflation | CONJECTURE | active | OPEN |
 | a.prog.ncg-sm | Noncommutative geometry / spectral action | CONJECTURE | active | OPEN |
 | a.prog.nelson-barr | Nelson–Barr spontaneous CP violation | CONJECTURE | active | OPEN |
