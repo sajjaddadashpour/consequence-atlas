@@ -14,7 +14,7 @@ functions with a member, the critical-point rule, and carrying a bound from rati
 It does not contain any paper.
 
 `PaperTests/Outside/` holds the claims taken from outside papers into the Atlas, one file per paper, and `intake/` the
-record of each: the claim in plain words, the paper's own words, the premises, the theorems and who read it. Cards made
+record of each: the claim in plain words, the paper's own words, the premises, the theorems and who read it, plus any claim of the paper that was refused or disagrees with the card. Cards made
 this way pass the gate first:
 
     python3 tools/paper_gate.py --paper-text DIR    # DIR/<arxiv id>/ holds the paper's LaTeX, for the quotes

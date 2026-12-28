@@ -17,7 +17,7 @@ namespace PaperTests.Outside.Proofreading
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Entropy production of one pair of opposite steps with fluxes `x` and `y`. -/
+/-- Entropy production of one pair of opposite steps with fluxes `x` and `y`, in units of Boltzmann's constant. -/
 noncomputable def pairCost (x y : ℝ) : ℝ := (y - x) * Real.log (y / x)
 
 /-- A steady network of the class. `r i` is the binding flux into state `i` (the same for both copies), `l i` the

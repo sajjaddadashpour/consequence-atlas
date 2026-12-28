@@ -10,8 +10,8 @@ lean: PaperTests/Outside/Price.lean
 card: x.biology.price-equation-route
 card_read:
   by: second reader (Claude, separate session)
-  date: '2026-12-26'
-  seal: 3d3c2b5710fea46f
+  date: '2026-12-28'
+  seal: 30fd3208bf5cb38a
 claims:
 - id: c1
   says: For any start and end state, mean fitness times the change in the mean trait equals the covariance of 
@@ -56,7 +56,37 @@ claims:
   - covariance_part_route_free
   needs:
   - 'Premise: sizes and traits change smoothly in time, and starting shares add to one.'
+  - "Premise: selection and the covariance part of transmission are defined by the paper's integrals, with each
+    group's size measured relative to its start."
   read:
     by: second reader (Claude, separate session)
     date: '2026-12-26'
-    seal: d2eb16a4daa8a25a
+    seal: 5a96853c2b26df24
+rejected:
+- id: r1
+  says: 'The paper disagrees with the first claim: it concludes that the classic form "is not, properly speaking,
+    an identity". Its reason is that the change a population really goes through, added up along the way, depends
+    on the route and in general is not what the classic form measures.'
+  quote: we claim that the standard form of the Price equation used in the current literature is not, properly
+    speaking, an identity, and cannot be used to  measure or partition total evolutionary change.
+  where: Abstract; repeated in the Introduction and in Notes 4 and 5
+  contradicts:
+  - c1
+  plain: 'For before-and-after snapshots, the two sides of the classic equation always match, and that is all we
+    claim for it. The paper itself concludes otherwise: that this equation "is not, properly speaking, an identity",
+    because it does not in general measure the change added up along the way.'
+- id: r2
+  says: The paper also calls the classic form "a conditional equality that only holds under particular 
+    circumstances". Taken as a statement about its two sides for given start and end states, that conflicts 
+    with the first claim, which is proved and which the paper itself obtains by algebra. The special 
+    circumstances the paper describes (all growth first, then all trait change) are those in which the classic
+    terms equal the selection and transmission added up along the way. This card does not say that they do so 
+    in general.
+  quote: These facts render the classic form of the selectional Price expression, $P^*= S^* + \overline{T^*}$,  
+    a mathematical \emph{non}-identity -- a simple equation that establishes a conditional equality that only 
+    holds under particular circumstances.
+  where: Discussion and Conclusions, last paragraph; also its first paragraph and the end of Note 5
+  contradicts:
+  - c1
+  plain: It also says that the equality "only holds under particular circumstances". Those are the cases where
+    the snapshot terms equal the change added up along the way; the snapshot sums themselves always match.

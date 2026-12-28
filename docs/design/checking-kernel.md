@@ -334,5 +334,11 @@ rest. That is not a pass for the paper, which keeps the strict rules above.
    enters at CONJECTURE, and has not changed since it was read.
 
 Two rules came from running the first batch: each claim lists all its own premises (a later claim must not lean on an
-earlier one's), and the whole card is read and sealed, not only its technical sentence. The gate is for entry. It does
-not run on later edits, and a card's label moves only by the Atlas's usual review.
+earlier one's), and the whole card is read and sealed, not only its technical sentence. The gate is for entry. A
+card's label moves only by the Atlas's usual review.
+
+**Disagreements are shown.** Each record lists the claims of the paper that were tried and refused, or that disagree
+with the card, in the paper's own words. The card must print each one in its notes, and in its plain text if it
+contradicts what the card says. An empty list is a statement that the reader looked and found none. The gate runs on
+every pull request (`paper-gate` in the Validate workflow). For a card already let in, it skips only the entry label
+and the whole-card seal, so a later edit still cannot drop a disagreement.

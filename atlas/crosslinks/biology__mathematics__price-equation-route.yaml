@@ -17,20 +17,28 @@ label: CONJECTURE
 support: mathematics
 claim: pattern
 link_type: entails
-breaks_if: A smooth population history in which selection plus transmission, computed by the paper's 
-  integrals, matches one fixed function of the start and end states for every route; or an error in how the 
-  Lean statements copy the paper's definitions.
+breaks_if: A fixed function of the start and end states that equals selection plus transmission, computed by 
+  the paper's integrals, on every smooth route; or an error in how the Lean statements copy the paper's 
+  definitions.
 sources:
 - pillai2026-price-notes
 status: active
 proposed_by: claude
 notes: "Premise: mean fitness is not zero (someone is left at the end). Premise: selection and transmission along
   a route are defined by the paper's integrals, with averages taken over the starting population. Premise: sizes
-  and traits change smoothly in time, and starting shares add to one. How it was checked: the connection's sentences
-  are proved in Lean with Mathlib (lean-papers/PaperTests/Outside/Price.lean) from these premises; the record is
-  lean-papers/intake/price-equation-route.yaml. A proof shows that the claim follows from the premises, not that
-  the premises describe nature. One unrefereed preprint; this card enters at CONJECTURE. Only the claims above were
-  taken from the paper; the rest of it was not checked."
+  and traits change smoothly in time, and starting shares add to one. Premise: selection and the covariance part
+  of transmission are defined by the paper's integrals, with each group's size measured relative to its start. The
+  paper disagrees with the first claim: it concludes that the classic form \"is not, properly speaking, an identity\"\
+  . Its reason is that the change a population really goes through, added up along the way, depends on the route
+  and in general is not what the classic form measures. The paper also calls the classic form \"a conditional equality
+  that only holds under particular circumstances\". Taken as a statement about its two sides for given start and
+  end states, that conflicts with the first claim, which is proved and which the paper itself obtains by algebra.
+  The special circumstances the paper describes (all growth first, then all trait change) are those in which the
+  classic terms equal the selection and transmission added up along the way. This card does not say that they do
+  so in general. How it was checked: the connection's sentences are proved in Lean with Mathlib (lean-papers/PaperTests/Outside/Price.lean)
+  from these premises; the record is lean-papers/intake/price-equation-route.yaml. A proof shows that the claim
+  follows from the premises, not that the premises describe nature. One unrefereed preprint; this card enters at
+  CONJECTURE. Only the claims above were taken from the paper; the rest of it was not checked."
 evidence_rung: 0
 model_exists: true
 model_refs:
@@ -38,15 +46,20 @@ model_refs:
 related:
 - x.biology.evolutionary-game-theory
 plain:
-  summary: Added up as it happens, evolutionary change depends on the order of events, not just on where a 
-    population starts and ends.
+  summary: Added up as they happen, using one paper's definitions, selection and trait change within groups 
+    give a total that depends on the route, not just on where a population starts and ends.
   says: The Price equation splits a change in a population's average trait into selection and change within 
-    groups. From before-and-after snapshots the split always adds up. If the two are added up as they happen, 
-    the total depends on the route the population took.
-  evidence: One new preprint that has not been peer reviewed. A computer checked its three core statements 
-    step by step (in Lean), using the paper's definitions.
-  result: The snapshot version is exact algebra. The step-by-step version cannot be worked out from snapshots 
-    alone, though one part of it can.
+    groups. From before-and-after snapshots the split always adds up. If the two are instead added up as they 
+    happen, using the paper's definitions, their total depends on the route the population took. That total is
+    not, in general, the same as the change in the average trait, which depends only on the start and the end.
+  evidence: One new preprint that has not been peer reviewed. A computer checked the three statements used 
+    here step by step (in Lean), using the paper's definitions.
+  result: 'For before-and-after snapshots, the two sides of the classic equation always match, and that is all we
+    claim for it. The paper itself concludes otherwise: that this equation "is not, properly speaking, an identity",
+    because it does not in general measure the change added up along the way. It also says that the equality "only
+    holds under particular circumstances". Those are the cases where the snapshot terms equal the change added up
+    along the way; the snapshot sums themselves always match. The step-by-step version cannot be worked out from
+    snapshots alone, though one part of it can.'
   would_change_mind: A mistake in how the paper's definitions were copied for the check, or a good reason to 
     define selection over time in another way.
   why_matters: The Price equation is used widely in evolution and ecology. This marks what snapshots can tell 

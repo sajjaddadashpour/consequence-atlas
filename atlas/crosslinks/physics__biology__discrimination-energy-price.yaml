@@ -9,9 +9,10 @@ b:
     only by falling off faster.'
 connection: In a steady network where the wrong substrate differs from the correct one only by unbinding a 
   times faster, pushing the error below 1/a costs at least E + E²/(2(a − 1)) of entropy production per correct
-  product, where E = ln((1/a)/error). When the error is at or below 1/a, the binding and unbinding steps of 
-  the correct substrate alone already cost at least E + E²/(2(a − 1)) per correct product, where E = 
-  ln((1/a)/error), whatever the number of intermediate states and however they are connected.
+  product, where E = ln((1/a)/error) and entropy is in units of Boltzmann's constant. When the error is at or 
+  below 1/a, the binding and unbinding steps of the correct substrate alone already cost at least E + E²/(2(a 
+  − 1)) of entropy production per correct product, where E = ln((1/a)/error) and entropy is in units of 
+  Boltzmann's constant, whatever the number of intermediate states and however they are connected.
 label: CONJECTURE
 support: mathematics
 claim: pattern
@@ -40,7 +41,8 @@ plain:
     price, set by a simple formula.
   says: Some molecular machines sort a correct molecule from a near copy that just falls off faster. Being 
     more accurate than that difference allows takes energy. For one idealised family of networks, there is a 
-    floor on the cost that grows as the error shrinks.
+    floor on the cost that grows as the error shrinks. The cost is counted as entropy, in units of Boltzmann's
+    constant.
   evidence: One new preprint that has not been peer reviewed. A computer checked its main inequality step by 
     step (in Lean), for networks of any size and wiring in the family.
   result: The floor holds for every network in the family. Real enzymes usually break the family's 

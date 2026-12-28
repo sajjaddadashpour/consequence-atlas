@@ -10,13 +10,13 @@ lean: PaperTests/Outside/Proofreading.lean
 card: x.biology.discrimination-energy-price
 card_read:
   by: second reader (Claude, separate session)
-  date: '2026-12-26'
-  seal: 58d89203a3bd3f24
+  date: '2026-12-28'
+  seal: 83189b1307eba71a
 claims:
 - id: c1
   says: In a steady network where the wrong substrate differs from the correct one only by unbinding a times 
     faster, pushing the error below 1/a costs at least E + E²/(2(a − 1)) of entropy production per correct 
-    product, where E = ln((1/a)/error).
+    product, where E = ln((1/a)/error) and entropy is in units of Boltzmann's constant.
   quote: \frac{P}{\sigma}\ \ge\ \frac{\Pex}{J}\ \ge\ E+\frac{E^2}{2(a-1)}\ >\ E=\ln\frac{\eps_0}{\eps}.
   where: Corollary (WAG inequality), Section 3
   how: proved
@@ -29,12 +29,13 @@ claims:
     of the unbinding step, as in the paper.'
   read:
     by: second reader (Claude, separate session)
-    date: '2026-12-26'
-    seal: 827da392e62921b3
+    date: '2026-12-28'
+    seal: 82bea936e1cbae92
 - id: c2
   says: When the error is at or below 1/a, the binding and unbinding steps of the correct substrate alone 
-    already cost at least E + E²/(2(a − 1)) per correct product, where E = ln((1/a)/error), whatever the 
-    number of intermediate states and however they are connected.
+    already cost at least E + E²/(2(a − 1)) of entropy production per correct product, where E = 
+    ln((1/a)/error) and entropy is in units of Boltzmann's constant, whatever the number of intermediate 
+    states and however they are connected.
   quote: The bound charges only the entropy production of the correct substrate's binding and unbinding 
     transitions.
   where: Abstract; Theorem L, Section 3
@@ -48,5 +49,6 @@ claims:
     of the unbinding step, as in the paper.'
   read:
     by: second reader (Claude, separate session)
-    date: '2026-12-26'
-    seal: 6f87a66c47cde88f
+    date: '2026-12-28'
+    seal: 4986e12a51dbcc93
+rejected: []
