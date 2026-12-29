@@ -22,6 +22,7 @@ explains:
   basis: in-record
 sources:
 - korn2006
+- fields2011-lithium
 changes_if: Each anomaly is decided by independent replication; the explanations listed can coexist with 'systematics'.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Korn et al. 2006; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -33,3 +34,14 @@ plain:
   would_change_mind: Each anomaly of this kind is decided by independent repeat measurements, and the listed explanations can coexist with plain measurement problems.
   why_matters: It is one of the claimed anomalies the atlas tracks to see whether any of them needs physics beyond the standard theories.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, numbers, text]
+  note: "Opened both papers. Korn 2006 gives a gap of a factor of two to three and argues that stars destroyed the missing lithium. The later review by Fields gives a factor of 3 to 4, at 4 to 5 sigma, and lists the same three kinds of answer. About three times is a fair summary. Label left as is."
+  how: sourced
+  evidence:
+    source: fields2011-lithium
+    where: "Abstract"
+    quote: "7Li observations lie a factor 3-4 below the BBN+WMAP prediction"

@@ -1,7 +1,7 @@
 id: a.prog.proton-radius
 kind: program
 title: Proton radius puzzle
-statement: Muonic H radius 4% smaller than e-H; new e-H measurements agree with muonic value.
+statement: "Muonic H gave a radius 4% smaller than older e-H and e-p data; PRad scattering and the most precise e-H measurements, from 2026, agree with the muonic value. Why some earlier e-H results came out high is not explained."
 field: physics
 area: atomic
 origin:
@@ -15,9 +15,16 @@ related:
 - x.attempt.anomalies-new-physics-question
 sources:
 - reg.proton-radius
+- bezginov2019-lamb-shift
+- fleurbaey2018-1s3s
+- brandt2022-2s8d
+- maisenbacher2026-2s6p
+- bullis2026-2s-ns
+- miller2026-proton-radius
+- codata2022
 changes_if: A replicated result contradicting the evidence named in the statement would reopen it.
 proposed_by: Physicist (attempts register 2026-12-01)
-notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Xiong et al. 2019; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-29, not a locked atlas test. Checked source = Xiong et al. 2019; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
 lineage:
 - type: killed-by
   basis: cited
@@ -29,7 +36,7 @@ plain:
   summary: The proton looked smaller when measured with muons than with electrons, until new electron measurements agreed with the smaller size.
   says: Hydrogen made with a muon (a heavier cousin of the electron) gave a proton radius 4% smaller than ordinary hydrogen did.
   evidence: The atlas did not test this itself. The entry rests on a checked source (Xiong and colleagues, 2019), and the verdict is the state of the published literature as recorded in the atlas's register.
-  result: Turned out to be known physics. New electron measurements, including PRad electron-proton scattering in 2019, agree with the muon value.
+  result: "Settled in favour of known physics: the proton is small. PRad electron-proton scattering (2019) and two precise hydrogen measurements from 2026 agree with the muon value. The CODATA 2022 tables, made before those two, still found a mismatch, and why some earlier hydrogen measurements came out high is not explained."
   would_change_mind: A repeated, independently checked result contradicting the new electron measurements would reopen it.
   why_matters: It is one of the claimed anomalies the atlas tracks to see whether any of them needs physics beyond the standard theories. This one did not.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
@@ -37,3 +44,14 @@ explains:
 - target: s04.stable-atoms
   how: A disagreement over the size of the proton, measured with hydrogen atoms; newer measurements agree.
   basis: in-record
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, numbers, text]
+  note: "Opened both 2026 hydrogen papers, Miller's 2026 review and CODATA 2022; read the other abstracts through PubMed and arXiv. The cited paper, PRad, is electron-proton scattering, not hydrogen: 0.831 fm. Hydrogen gives 0.8335 (2017), 0.833 (2019), 0.8406(15) and 0.8433(31) (both 2026), near the muonic 0.84060(66), but 0.877(13) in 2018 and 0.8584(51) in 2022. CODATA 2022 found the hydrogen-only average, 0.8529(43), 2.8 sigma high and called the puzzle not yet over; it predates the 2026 papers. Miller calls it solved. The group behind the 2022 value says it found no likely cause for its 2.5 sigma gap from its own 2026 value. The statement said all new hydrogen results agree, so it was corrected. Label and verdict left as is."
+  how: sourced
+  evidence:
+    source: maisenbacher2026-2s6p
+    where: "Abstract"
+    quote: "at least 2.5-fold more precise than from other atomic hydrogen determinations and in excellent agreement with the muonic value"

@@ -20,6 +20,7 @@ explains:
   basis: in-record
 sources:
 - reg.sakharov
+- riotto-trodden1999-baryogenesis
 changes_if: A replicated result contradicting the evidence named in the statement would reopen it.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: evidence/constraint); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Sakharov 1991; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -31,3 +32,14 @@ plain:
   would_change_mind: The card gives only the general rule that a repeated, independently checked result contradicting it would reopen it.
   why_matters: It lists the three conditions any explanation of the matter excess must meet.
   written_by: 'Claude (first draft, 2026-12-16; field owner to check; thin source: the card gives only a generic test)'
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, text]
+  note: "Sakharov's own paper could not be opened from here. The review by Riotto and Trodden states the same three conditions and calls them necessary. Its proof of the third one uses CPT symmetry, so that condition is needed only if CPT holds. Label left as is."
+  how: sourced
+  evidence:
+    source: riotto-trodden1999-baryogenesis
+    where: "Sec. II"
+    quote: "three necessary conditions are satisfied: i) baryon number (B) violation; ii) violation of C (charge conjugation symmetry) and CP"
