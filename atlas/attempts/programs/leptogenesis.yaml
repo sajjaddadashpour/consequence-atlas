@@ -23,6 +23,7 @@ explains:
   basis: guess
 sources:
 - reg.leptogenesis
+- davidson2008-leptogenesis
 changes_if: "Combinable: the asymmetry can be a sum. EDMs, 0νββ, first-order EW phase transition (LISA GWs), proton decay and leptonic CP phase measure each channel's share."
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Fukugita et al. 1986; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -33,3 +34,14 @@ lineage:
 - type: descends-from
   to: a.prog.sakharov
   basis: standard
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Read the abstract and introduction of Fukugita & Yanagida 1986 in a scan (lepton excess from Majorana mass terms, turned into baryons by electroweak processes) and the 2008 review, which names the sphaleron step. Both agree with the statement. Label left as is."
+  how: sourced
+  evidence:
+    source: davidson2008-leptogenesis
+    where: "Sec. 1.2"
+    quote: "the Standard Model sphaleron processes still play a crucial role in partially converting the lepton asymmetry into a baryon asymmetry"

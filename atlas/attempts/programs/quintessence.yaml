@@ -20,6 +20,7 @@ explains:
   basis: guess
 sources:
 - reg.quintessence
+- li2026-desi-dark-energy-review
 changes_if: w(z) and growth-rate fσ8(z) from DESI/Euclid/LSST; GW speed c_T=c (GW170817); screening tests in the lab and solar system. Result cards owned by the 2026-12-01-backfill job.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Ratra et al. 1988; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -32,3 +33,14 @@ lineage:
   to: a.prog.swampland
   basis: standard
   prediction: Evolving dark energy with w > -1 (no stable de Sitter)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Read the opening of the abstract of Ratra & Peebles 1988, which studies exactly such a field, and a 2026 review for w > -1. The review adds that DESI fits prefer a crossing of w = -1, which a simple field of this kind cannot do; the card does not claim otherwise. Label left as is."
+  how: sourced
+  evidence:
+    source: li2026-desi-dark-energy-review
+    where: "Introduction"
+    quote: "The simplest realization is canonical quintessence"

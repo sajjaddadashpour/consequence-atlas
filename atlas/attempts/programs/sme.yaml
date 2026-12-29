@@ -1,7 +1,7 @@
 id: a.prog.sme
 kind: program
 title: Standard-Model Extension (Lorentz/CPT violation)
-statement: EFT framework of all Lorentz- and CPT-violating operators; all coefficients so far consistent with zero.
+statement: EFT framework of all Lorentz- and CPT-violating operators; no confirmed nonzero coefficient so far.
 field: physics
 area: quantum-gravity
 origin:
@@ -16,6 +16,7 @@ related:
 - x.attempt.sme
 sources:
 - reg.sme
+- kostelecky-russell-data-tables
 changes_if: GRB time-of-flight dispersion, UHE cosmic-ray thresholds, vacuum birefringence, interferometer holographic noise.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Colladay et al. 1998; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -28,3 +29,14 @@ explains:
 - target: s02.sharp-signals
   how: A framework for every possible small breaking of the symmetry behind a fixed signal speed, used to set limits.
   basis: guess
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Opened both. Colladay & Kostelecky 1998 builds the part of the framework with operators of dimension four or less; the wider framework in the data tables goes beyond that. The tables say there is no confirmed evidence for Lorentz violation, but that a few measurements suggest nonzero coefficients at weak confidence. The statement said all coefficients are consistent with zero, which is a little too strong, so it was corrected. Label left as is."
+  how: sourced
+  evidence:
+    source: kostelecky-russell-data-tables
+    where: "Sec. II, Summary tables"
+    quote: "A few measurements suggest nonzero coefficients at weak confidence levels."

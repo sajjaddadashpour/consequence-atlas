@@ -24,6 +24,7 @@ explains:
   basis: in-record
 sources:
 - reg.axion-dm
+- kim-carosi2008-axions
 - "dunne2026-comap-axion-decay"
 changes_if: "Combinable: several components can coexist. The test measures each one's share of Ω_dm: direct detection rates, haloscope signals, Lyman-α small-scale power, microlensing PBH fraction, halo-core shapes."
 proposed_by: Physicist (attempts register 2026-12-01)
@@ -32,3 +33,14 @@ lineage:
 - type: descends-from
   to: a.prog.pq-axion
   basis: standard
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers, text]
+  note: "Preskill, Wise & Wilczek 1983 was not opened. The 2008 review by Kim & Carosi credits it and explains why axions made this way behave as cold dark matter, and why the amount depends on the starting angle. The COMAP limits in the notes (rate 3.8e-29 per second, coupling 9.0e-8 per GeV, 0.8 to 0.9 meV) match that paper's abstract. Label left as is."
+  how: sourced
+  evidence:
+    source: kim-carosi2008-axions
+    where: "Abstract"
+    quote: "axions may constitute a significant fraction of dark matter of the universe"

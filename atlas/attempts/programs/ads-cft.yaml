@@ -1,7 +1,7 @@
 id: a.prog.ads-cft
 kind: program
 title: AdS/CFT holographic duality
-statement: Quantum gravity in AdS_{d+1} is exactly equivalent to a conformal field theory on its boundary.
+statement: 'Conjecture: quantum gravity in AdS_{d+1} is exactly equivalent to a conformal field theory on its boundary.'
 field: physics
 area: quantum-gravity
 origin:
@@ -30,3 +30,14 @@ lineage:
 - type: descends-from
   to: a.prog.holographic-principle
   basis: standard
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Opened Maldacena 1997. The paper puts the duality forward as a conjecture for particular string and M-theory backgrounds, with checks at large N; it does not prove an exact equivalence. The statement gave it as a fact, so 'Conjecture:' was added, here and on the rival card. Label left as is."
+  how: sourced
+  evidence:
+    source: reg.ads-cft
+    where: "Introduction"
+    quote: "We will conjecture that the full quantum M/string-theory on AdS space, plus suitable boundary conditions is dual to the corresponding brane theory."
