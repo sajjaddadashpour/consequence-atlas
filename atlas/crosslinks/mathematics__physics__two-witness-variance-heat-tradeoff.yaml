@@ -10,11 +10,7 @@ a:
   - s10.records
 b:
   field: physics
-  pattern: 'Cross-calibrating a noisy physical clock with two independent witnesses
-    trades sampling variance against detector dissipation: symmetric equal-rate witnesses
-    halve total experiment heat relative to asymmetric splits, whereas bursty witness
-    noise (F >> 1, e.g., geometric bursts F = 19) inflates variance by ~132x and total
-    heat by 2.9x-3.6x.'
+  pattern: "Cross-calibrating a noisy physical clock with two independent witnesses trades sampling variance against detector dissipation: symmetric equal-rate witnesses halve total experiment heat relative to an 8 to 1 split (rates 0.5 and 4), with a smaller gain for milder splits, whereas bursty witness noise (F >> 1, e.g., geometric bursts F = 19) inflates variance by ~132x at those same rates (the factor depends on the rates) and total heat by 2.9x-3.6x."
   refs:
   - s01a.arrow
   - s10.records
@@ -55,3 +51,13 @@ plain:
   why_matters: Gives a concrete, falsifiable design rule for reading noisy physical
     and biological clocks without wasting energy.
   written_by: Mathematician
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [text]
+  note: "The variance formula was derived again by hand from the moments of the gamma turns and agrees exactly; a simulation agrees within its error. Equal rates are best. The halving and the factor 132 hold for rates 0.5 and 4, the case in docs/prr5/evidence/witness.csv; a 2 to 1 split costs only 9% more. The card stated both without those rates, so they were added. The heat factors 2.9 to 3.6 could not be reproduced, because the cost model behind them is not in the repository. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_links.py"
+    result: "tradeoff: 2.06 for rates 0.5 and 4 against 2.25 each; bursts of F = 19 give 132 there and 43 to 265 at other rates"

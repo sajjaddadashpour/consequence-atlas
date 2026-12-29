@@ -28,11 +28,21 @@ plain:
   says: If a quantity grows by random percentage steps (Gibrat's law) and is kept above a minimum, its
     long-run spread follows a power law. For cities this gives Zipf's law when the floor is small compared
     with the average size. Without the floor there is no steady state at all.
-  evidence: Gabaix (1999), Proposition 1, and Simon (1955) for the discrete version. A numerical check
-    by the Mathematician seat matched the theory closely.
+  evidence: "Gabaix (1999), Proposition 1, and Simon (1955) for the discrete version. A numerical check by the Mathematician seat came close: 1.40 against 1.43 and 1.03 against 1.11. A third run had not settled and was not counted."
   result: A proven theorem about the model. It says nothing about whether real cities follow the model.
   would_change_mind: An error in the proof, meaning such a process settling with a different tail exponent
     from the formula.
   why_matters: It is the mathematics behind the Gibrat-Zipf card; whether real cities follow it is tested
     there.
   written_by: Claude (first draft, 2026-12-15; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, numbers, text]
+  note: "Opened Gabaix 1999: Proposition 1 and footnote 30 are as stated. The exponent also follows in one line, since a Pareto law with floor S_min has mean S_min zeta/(zeta - 1). The repository's numerical check was rerun and gives 1.398, 1.029 and 0.832, as on the card. The plain text said it matched closely and left out the run that had not settled, so it was corrected. Simon 1955 was not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "gabaix1999"
+    where: "Footnote 30"
+    quote: "is not suitable for empirical purposes"

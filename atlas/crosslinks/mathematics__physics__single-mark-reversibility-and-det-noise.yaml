@@ -52,3 +52,13 @@ plain:
   why_matters: Prevents experimental and modeling pipelines from mistaking channel
     alignment bugs for a physical arrow of time.
   written_by: Mathematician
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [numbers, text]
+  note: "All three statements were checked in exact fractions on examples: a four-state chain seen through one state, a closed three-state walk with label errors, and the one-frame shift, 1/9. The first two also follow in general, from independent return gaps and from the algebra of the determinant. The measured counts match docs/prr5/evidence; the raw traces were not processed again. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_links.py"
+    result: "marks: film probabilities equal in both directions, reported count equals det(C) times the original, shifted noise 1/9"

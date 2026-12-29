@@ -1,5 +1,5 @@
 """Recompute the numbers behind a few links, from constants the cards or their sources give.
-Usage: python tools/recheck_links.py [scalings|nuclear|witness ...]"""
+Usage: python tools/recheck_links.py [scalings|nuclear|witness|tradeoff|marks|copies ...]"""
 import itertools, math, sys
 from fractions import Fraction as F
 
@@ -29,6 +29,52 @@ def witness():
         return m(lambda p: p[0]*p[1])-m(lambda p: p[0])*m(lambda p: p[1]), m(lambda p: p[2]**2)-m(lambda p: p[2])**2
     return {f'gains {a} and {b}': 'Cov %s, Var(Z) %s' % cov(a, b) for a, b in ((1, 1), (2, 3))}
 
+def tradeoff(n=16, v=1/3):
+    # x.mathematics.two-witness-variance-heat-tradeoff: the card's formula, at the rates in docs/prr5/evidence/witness.csv
+    var = lambda b, c, f=1: (1+v/n)*(2*v*v+v*(f/b+f/c)+f*f/(b*c))
+    grid = [i/100 for i in range(1, 450)]
+    return dict(uneven_over_even=round(var(.5, 4)/var(2.25, 2.25), 2), bursts_19=round(var(.5, 4, 19)/var(.5, 4)),
+                best_b_of_4_5=min(grid, key=lambda b: var(b, 4.5-b)),
+                split={f'{r}:1': round(var(4.5*r/(r+1), 4.5/(r+1))/var(2.25, 2.25), 2) for r in (2, 4, 8, 19)},
+                bursts_19_by_rate={t: round(var(t/2, t/2, 19)/var(t/2, t/2)) for t in (1, 4, 10)})
+
+def marks():
+    # x.mathematics.single-mark-reversibility-and-det-noise: the three statements, in exact fractions
+    P = [[F(1, 2), F(1, 3), F(1, 6), F(0)], [F(1, 5), F(1, 5), F(1, 5), F(2, 5)], [F(0), F(1, 4), F(1, 4), F(1, 2)], [F(3, 4), F(0), F(1, 8), F(1, 8)]]
+    # stationary law by the matrix-tree formula
+    def tree(r):
+        out = F(0)
+        for t in itertools.product(range(4), repeat=4):
+            if t[r] != r or any(t[i] == i for i in range(4) if i != r): continue
+            ok = True
+            for i in range(4):
+                j, k = i, 0
+                while j != r and k < 5: j, k = t[j], k+1
+                ok &= j == r
+            if ok: out += math.prod((P[i][t[i]] for i in range(4) if i != r), start=F(1))
+        return out
+    w = [tree(r) for r in range(4)]; pi = [x/sum(w) for x in w]
+    def film(bits):
+        a = [pi[i] if (i == 0) == bool(bits[0]) else F(0) for i in range(4)]
+        for b in bits[1:]: a = [sum(a[i]*P[i][j] for i in range(4)) if (j == 0) == bool(b) else F(0) for j in range(4)]
+        return sum(a)
+    films = all(film(b) == film(b[::-1]) for b in itertools.product((0, 1), repeat=7))
+    C = [[F(9, 10), F(1, 20), F(1, 20)], [F(1, 10), F(7, 10), F(1, 5)], [F(1, 4), F(1, 8), F(5, 8)]]
+    det = sum(C[0][i]*(C[1][(i+1) % 3]*C[2][(i+2) % 3]-C[1][(i+2) % 3]*C[2][(i+1) % 3]) for i in range(3))
+    path = [0, 1, 2, 0, 1, 0, 1, 2, 2, 0, 2, 0, 1, 2, 0]   # closed walk
+    sgn = lambda i, j: {1: 1, 2: -1}.get((j-i) % 3, 0)
+    W = sum(sgn(a, b) for a, b in zip(path, path[1:]))
+    R = sum(C[a][i]*C[b][j]*sgn(i, j) for a, b in zip(path, path[1:]) for i in range(3) for j in range(3))
+    # uniform independent frames; second indicator read one frame late, so the reverse term needs two states at once
+    shift = sum(F(1, 27)*((x[0] == 0 and x[2] == 1)-(x[1] == 1 and x[1] == 0)) for x in itertools.product(range(3), repeat=3))
+    return dict(films_reversible=films, reported_equals_det_times_original=R == det*W, shifted_noise=str(shift))
+
+def copies():
+    # x.philosophy.independent-witnesses: Bayes factor of "both say yes"; each witness is right 4 times in 5
+    p = F(4, 5); q = 1-p
+    return dict(one=str(p/q), independent=str(p*p/(q*q)), copy=str(p/q),
+                never_wrong_together='infinite: P(both yes | false) = 0')
+
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness']:
+    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness', 'tradeoff', 'marks', 'copies']:
         print(name, globals()[name]())
