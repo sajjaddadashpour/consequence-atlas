@@ -1,21 +1,22 @@
 id: x.landauer-erasure
 a:
   field: physics
-  pattern: "Logically irreversible erasure of one bit in a system at temperature T dissipates at least k_B T ln 2 of heat (0.018 eV at 300 K)."
+  pattern: "Logically irreversible erasure of one bit in a system at temperature T dissipates, on average, at least k_B T ln 2 of heat (0.018 eV at 300 K), when the bit is equally likely to hold 0 or 1, its two states are physically alike (for example two equal wells) and it is erased completely."
   refs:
   - l.s10.landauer
 b:
   field: biology
-  pattern: "A cell that resets a stored internal state (for example a receptor that forgets its last reading so it can sense again) must dissipate at least that bound per bit erased."
-connection: "Same physical process in both systems: the second law applied to a many-to-one map on a memory register. Landauer derived the bound; Berut et al. measured it with a colloidal bit; Mehta and Schwab apply the same thermodynamics to a cellular sensing network."
+  pattern: "A cell that erases a stored bit under those conditions must dissipate, on average, at least that bound per bit erased. The store meant here is a record such as the activated (phosphorylated) form of a protein downstream of a receptor, erased by dephosphorylation. A receptor that only binds and releases its ligand at equilibrium is not an example."
+connection: "Same physical process in both systems: the second law applied to a many-to-one map on a memory register. Landauer derived the bound; Berut et al. measured it with a colloidal bit; Mehta and Schwab apply the same principle, in a model and without a cost per bit, to a cellular sensing network: the memory is the number of activated downstream proteins, and the receptors are assumed to be in thermal equilibrium."
 label: ESTABLISHED
 support: mechanism
 claim: cause
-breaks_if: "A measured erasure, in any carrier, dissipating reliably less than k_B T ln 2 per bit with the full environment accounted for."
+breaks_if: "A measured full cycle of writing and completely erasing an evenly likely bit, in any carrier, dissipating on average reliably less than k_B T ln 2 per bit, with the full environment accounted for and no work drawn from the stored bit. One erasure step below the bound is not enough: a bit with unequal wells already gave that (Gavrilov & Bechhoefer 2016)."
 sources:
 - landauer1961
 - berut2012
 - mehta-schwab2012
+- gavrilov-bechhoefer2016
 status: active
 proposed_by: philosopher
 steps:
@@ -36,14 +37,14 @@ steps:
   label: ESTABLISHED
   support: mechanism
   evidence_rung: 3
-  rung_basis: "The bound is a universal inequality, predicted by Landauer in 1961 and confirmed by Berut et al. 2012, so it applies to cells as a lower bound. That does not require a separate cellular measurement."
+  rung_basis: "The bound is a universal inequality, predicted by Landauer in 1961 and confirmed by Berut et al. 2012, so it applies to cells as a lower bound wherever a cell erases a bit under the conditions stated in a. That does not require a separate cellular measurement."
   locked_prediction:
     predicted_by: landauer1961
     confirmed_by: berut2012
   sources:
   - landauer1961
   - berut2012
-notes: "ESTABLISHED as a lower bound: erasure causes at least this heat. Cell-side split: (a) 'Cell computation is bounded below by kT ln2 per bit erased' is evidence_rung 3 (a universal inequality, Landauer 1961, confirmed experimentally by Berut et al. 2012, so it applies to cells as a bound) and is the second chain step. (b) 'Cells operate near that bound' / 'cells work near the bound' is evidence_rung 0, with model_exists true and model_refs Mehta & Schwab 2012, and with no measured case. (b) is not claimed and is therefore not a chain step: putting it in the chain would force the overall evidence_rung to 0 and the overall label off ESTABLISHED, understating the bound that is the actual claim. Neural signalling dissipates ≥10^5× kT ln2 per bit transmitted (Laughlin 1998). This is not an erasure measurement, so it does not bear on whether cells work near Landauer's bound. Atlas link l.s10.landauer carries the physics side."
+notes: "ESTABLISHED as a lower bound: erasure causes at least this heat. Cell-side split: (a) 'Cell computation is bounded below by kT ln2 per bit erased' is evidence_rung 3 (a universal inequality, Landauer 1961, confirmed experimentally by Berut et al. 2012, so it applies to cells as a bound) and is the second chain step. (b) 'Cells operate near that bound' / 'cells work near the bound' is evidence_rung 0, with model_exists true and model_refs Mehta & Schwab 2012, and with no measured case. (b) is not claimed and is therefore not a chain step: putting it in the chain would force the overall evidence_rung to 0 and the overall label off ESTABLISHED, understating the bound that is the actual claim. Neural signalling dissipates ≥10^5× kT ln2 per bit transmitted (Laughlin 1998). This is not an erasure measurement, so it does not bear on whether cells work near Landauer's bound. Atlas link l.s10.landauer carries the physics side. Corrected 2026-12-29: the example used to be a receptor that forgets its last reading. Mehta & Schwab 2012 derive their energy cost with the receptors in thermal equilibrium (detailed balance); their memory is the activated downstream protein and its erasure is dephosphorylation. They note that a better estimator needs receptors out of equilibrium, at an extra cost they do not calculate. The conditions on the bound were also missing. Gavrilov & Bechhoefer 2016 erased an evenly likely bit completely, from unequal wells into the larger one, for 0.25 ± 0.07 k_B T of average work, below ln 2 = 0.69; they say other degrees of freedom compensate, and that the bound should still hold over the entire cycle of measurement and erasure. Landauer 1961 was not re-opened for this correction, and only the abstract of Berut et al. 2012 was."
 evidence_rung: 3
 rung_basis: "Landauer (1961) predicted the k_B T ln 2 bound; Berut et al. (2012) confirmed it experimentally, and the same universal inequality applies to cells as a lower bound."
 locked_prediction:
@@ -53,15 +54,18 @@ model_exists: true
 model_refs:
 - mehta-schwab2012
 plain:
-  summary: Erasing one bit of memory always releases at least a tiny minimum of heat, in machines and
-    in living cells alike.
-  says: Wiping one bit of information at temperature T must give off at least k_B T ln 2 of heat, about
-    0.018 eV at room temperature. The same rule applies to a cell that resets a stored state, such as
-    a receptor that forgets its last reading so it can sense again.
+  summary: Fully erasing one evenly likely bit of memory costs, on average, at least a tiny minimum of heat,
+    in machines and in living cells alike.
+  says: Fully wiping one bit that could equally well be 0 or 1, stored in two states that are alike, must give
+    off on average at least k_B T ln 2 of heat, about 0.018 eV at room temperature. The same rule applies when
+    a cell wipes a stored record, such as a protein that was switched on by a receptor and is switched off
+    again. A receptor that just binds and releases its target need not pay it.
   evidence: Landauer derived the bound (1961); Bérut and colleagues measured it with a tiny bead used
-    as a bit (2012); Mehta and Schwab applied it to cellular sensing (2012).
+    as a bit (2012); Mehta and Schwab applied the idea to cellular sensing in a model (2012). Nobody cited here
+    measured it in a cell.
   result: Well supported in physics and experiment.
-  would_change_mind: A measured erasure, in any system, reliably giving off less than this minimum per
-    bit with the full surroundings accounted for.
+  would_change_mind: A measured full cycle of writing and wiping a bit, in any system, reliably giving off
+    less than this minimum on average with the full surroundings accounted for. One cheap wiping step is not
+    enough, because the cost can be paid elsewhere in the cycle.
   why_matters: It ties information to energy and sets a physical floor on what thinking and sensing cost.
   written_by: Claude (first draft, 2026-12-15; field owner to check)

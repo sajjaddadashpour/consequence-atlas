@@ -1,16 +1,16 @@
 id: a.prog.muon-g2
 kind: program
 title: Muon g−2 anomaly
-statement: Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, while data-driven inputs disagree with each other.
+statement: Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, and a 2026 hybrid calculation agrees within 0.5σ. Data-driven inputs still disagree with each other.
 field: physics
 area: bsm
 origin:
   type: outside-program
   by: Abi et al. 2021
   ref: arxiv:2104.03281
-label: MAINSTREAM-HYPOTHESIS
-status: contested
-verdict: OPEN
+label: CONJECTURE
+status: active
+verdict: REDUCES-TO-KNOWN
 related:
 - x.attempt.anomalies-new-physics-question
 - x.attempt.muon-g2
@@ -18,9 +18,10 @@ sources:
 - reg.muon-g2
 - aliberti2025-muon-g2-theory
 - muon-g2-2025-final
-changes_if: Each anomaly is decided by independent replication; the explanations listed can coexist with 'systematics'.
+- boccaletti2026-muon-g2-hybrid
+changes_if: Settled electron-positron data, or an independent lattice calculation, that put the Standard Model value clearly away from experiment again would reopen it.
 proposed_by: Physicist (attempts register 2026-12-01)
-notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Abi et al. 2021; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
+notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-28, not a locked atlas test. Checked source = Abi et al. 2021; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
 explains:
 - target: s00.rules
   how: A measured magnetic strength of the muon that once disagreed with theory, which new forces or particles could have explained.
@@ -28,11 +29,11 @@ explains:
 confirmed:
 - team: claude
   by: checking kernel
-  date: '2026-12-27'
+  date: '2026-12-28'
   checked: [sources, numbers, text]
-  note: "Read the abstracts of all three papers and the 2025 theory summary. The 2021 average was 4.2 sigma above the data-driven prediction. The 2025 Theory Initiative value uses lattice results and gives 116592033(62)e-11; the final Fermilab average is 116592071.5(14.5)e-11, a gap of 38 against an uncertainty of about 64 (recomputed). So lattice closes the whole gap within errors, not most of it; the statement was corrected. The data-driven inputs still conflict and cannot be combined, so the verdict was left as is. Label left as is."
+  note: "Read the abstracts of the 2021, 2025 theory and 2025 final measurement papers, and the text of the 2026 hybrid calculation (arXiv:2407.10913v2; Nature 653, 373). The 2021 average was 4.2 sigma above the data-driven prediction. The 2025 theory value, with lattice results, is 116592033(62)e-11 against a final Fermilab average of 116592071.5(14.5)e-11, a gap of 38 with an uncertainty of about 64 (recomputed). The hybrid value is 11659205.2(3.6)e-10, 0.5 sigma from experiment; it takes a small long-distance part from data. Electron-positron inputs still conflict: against that paper's lattice result for one distance window KLOE is off by 6.2 sigma, BaBar 3.5 and CMD-3 1.3. On this evidence the verdict went from OPEN to REDUCES-TO-KNOWN and the label was lowered to CONJECTURE, as for the B anomalies."
   how: sourced
   evidence:
-    source: aliberti2025-muon-g2-theory
+    source: boccaletti2026-muon-g2-hybrid
     where: "Abstract"
-    quote: "there is no tension between the SM and experiment at the current level of precision"
+    quote: "leads to a prediction that differs from the recent measurement of $a_\\mu$ by only 0.5 standard deviations"

@@ -1,7 +1,7 @@
 id: a.test.f-zollman
 kind: test-record
 title: Zollman network epistemology rerun + anomaly weight
-statement: Sparser networks are slower but more reliable (cycle > wheel > complete); an anomaly-weight variant helps.
+statement: Sparser networks are slower but more reliable (cycle > wheel > complete); giving anomalies double weight helps only the complete network.
 field: philosophy
 area: social-learning
 origin:
@@ -21,3 +21,13 @@ test:
 changes_if: A rerun at other w where the anomaly weight fails.
 proposed_by: Physicist (attempts backfill 2026-12-01)
 notes: "Inventory presence before this draft: PROSE-ONLY: docs/forge or docs/missing-experiments.md (no structured entry). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [numbers, text]
+  note: "The original run folder is not in this repository, so the numbers were rebuilt from the record. New simulation with fresh random numbers, 1,000 runs of 10,000 rounds at each of five sizes: cycle 0.839, wheel 0.754, complete 0.587, against 0.842, 0.754 and 0.604 in docs/forge/results-2026-11-19.md. Speeds 643, 387 and 20 rounds against 656, 381 and 22. The order holds. The anomaly-weight part was not rerun; that results file says double weight helps the complete network and hurts the cycle and the wheel, so the statement was narrowed to match. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "zollman: reliability cycle 0.839, wheel 0.754, complete 0.587; same order as the record"

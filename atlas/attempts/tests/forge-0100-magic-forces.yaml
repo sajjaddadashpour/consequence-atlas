@@ -20,5 +20,17 @@ changes_if: A beyond-Born calculation where zero magic at sin²θW=1/4 survives 
 date: '2026-11-24'
 related:
 - x.attempt.gauge-unification-question
+sources:
+- chen-li2026-magic
 proposed_by: Physicist (attempts backfill 2026-12-01)
 notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers]
+  note: "The original run folder is not in this repository, so the numbers were rebuilt from the record. All 60 two-qubit stabilizer states were tried. Coupling ratios -2 and -5 at sin^2 = 1/4 and zero magic for electron-muon there; 0.118 at the Z pole and 0.045 at low energy (record: 0.117, 0.046); 0.056 for exp(0.1i ZZ). The quark to lepton ratio is 4.9 (record: 4.88), under the locked 5. The 12.1% figure was not recomputed. Abstract and method section of arXiv:2611.29717 opened. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "magic: e-mu 6e-16 at 1/4, 0.1176 at 0.2312, 0.0454 at 0.2387; exp(0.1i ZZ) 0.0558"

@@ -1,0 +1,74 @@
+paper:
+  arxiv: '2612.24220'
+  version: 1
+  title: The outbreak size in SIR-type models scales as $1-1/R_0^2$
+  first_author: Benjamin F. Maier
+  year: 2026
+  source: maier2026-outbreak-size
+extracted_by: claude (project thread)
+lean: PaperTests/Outside/Outbreak.lean
+card: x.biology.outbreak-size-floor
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-29'
+  seal: 4dae2e13fd4b5d0b
+claims:
+- id: c1
+  says: In the standard well-mixed epidemic model, an outbreak with a basic reproduction number R0 above 1 
+    always reaches more than 1 - 1/R0² of the people; this follows from the geometric mean being smaller than 
+    the logarithmic mean.
+  quote: which means that $\sqrt{\hat s}\leq 1/R_0$ and therefore $\Omega\geq1-1/R_0^2$
+  where: Results, Outbreak Size, after the equation for the logarithmic mean
+  how: proved
+  theorems:
+  - geometric_lt_logarithmic
+  - outbreak_exists
+  - outbreak_floor
+  needs:
+  - 'Premise: a well-mixed population, where anyone can infect anyone, with nobody immune and almost nobody infected
+    at the start, no reinfection, no change in behaviour and no chance effects (a real outbreak can die out early),
+    so that the final-size equation holds.'
+  - 'Premise: the outbreak reaches some people but not all; the proof shows that such a solution exists whenever
+    R0 is above 1.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-29'
+    seal: 521e7b2126d8d53a
+- id: c2
+  says: In the same model, the floor 1 - 1/R0² is never more than about 6% below the exact outbreak size, as a
+    share of that size; this relative shortfall is largest near R0 = 2.25.
+  quote: The relative error of $\Omega_2$ with regard to the exact result is upper bounded by 6\% (the 
+    absolute error by 0.053, which is attained at $R_0\approx2.6$), decreasing again for larger values of 
+    $R_0$ (with a peak at $R_0\approx2.25$)
+  where: Results, Outbreak Size
+  how: modelled
+  rerun: outbreak_size.py
+  result:
+  - the floor 1 - 1/R^2 falls short by at most 6.0 per cent of the exact size, at R = 2.25
+  needs:
+  - 'Premise: a well-mixed population, where anyone can infect anyone, with nobody immune and almost nobody infected
+    at the start, no reinfection, no change in behaviour and no chance effects (a real outbreak can die out early),
+    so that the final-size equation holds.'
+  - 'Premise: the 6% is the result of a fine numerical scan over R0, not a proof.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-29'
+    seal: affa0cad21b58638
+- id: c3
+  says: 'In a model with age groups and surveyed contact patterns, the floor of the well-mixed model no longer holds:
+    at R0 = 2 it overestimates the outbreak size, by a median of 7% over eight countries.'
+  quote: In the age-structured model that was calibrated with empirical contact matrices from eight countries,
+    the exact result of the homogeneous model overestimates the outbreak size by a median of 14\% at $R_0=2$. 
+    Here, $\Omega_2$ is not a lower bound, i.e., it overestimates the outbreak size by a median of 7\% at 
+    $R_0=2$
+  where: Discussion, on population structure; also Results, Outbreak Size
+  how: sourced
+  needs:
+  - "Not checked: the age-structured model and its contact data; the paper's numbers are taken as printed."
+  - 'Premise: the error was as high as 17% for one country, Italy, and it grows closer to the epidemic threshold;
+    for larger R0 the formula becomes too low again.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-29'
+    seal: ae93c25a3d83c5c8
+rejected: []
