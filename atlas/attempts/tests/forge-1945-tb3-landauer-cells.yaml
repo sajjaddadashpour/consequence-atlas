@@ -20,5 +20,18 @@ changes_if: Any measured cell process dissipating within 10× of kT ln2 per bit 
 related:
 - x.landauer-erasure
 date: '2026-11-19'
+sources:
+- laughlin1998-neural-cost
 proposed_by: Physicist (attempts backfill 2026-12-01)
-notes: "Inventory presence before this draft: PARTIAL: related card x.landauer-erasure (no test-record). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+notes: "Inventory presence before this draft: PARTIAL: related card x.landauer-erasure (no test-record). Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded. Scope (docs/forge/results-2026-11-19.md, Amendment 2): the scored numbers are energy per bit transmitted, not per bit erased, so this verdict does not bear on erasure near the Landauer bound."
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers]
+  note: "Abstract read through PubMed: 10^4 ATP per bit at a chemical synapse and 10^6 to 10^7 for the cells, several orders of magnitude above the thermodynamic minimum. The three ratios were recomputed at 25 kT per ATP from the record's per-bit values, and match. Those finer per-bit values are in the full paper, which was not opened. The numbers are per bit sent, not per bit erased, as the added note says. Label left as is."
+  how: sourced
+  evidence:
+    source: "laughlin1998-neural-cost"
+    where: "Abstract"
+    quote: "Energy consumption is several orders of magnitude greater than the thermodynamic minimum."

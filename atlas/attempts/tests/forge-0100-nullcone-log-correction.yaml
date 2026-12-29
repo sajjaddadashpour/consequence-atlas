@@ -18,7 +18,20 @@ test:
   by: Physicist
 changes_if: A null-cone derivation that fixes the ensemble coefficient without importing Sen's (e.g. derives x²=257/347).
 date: '2026-11-30'
+sources:
+- chandrasekaran2026
+- sen2012-schwarzschild-log
 proposed_by: Physicist (attempts backfill 2026-12-01)
 notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
 related:
 - x.prr.bh-log-correction-benchmark
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers]
+  note: "The original run folder is not in this repository, so the numbers were rebuilt from the record. Exact fractions: 212/180 times the curvature integral 64 pi^2 gives 212/45, half is 106/45, and q = 257/302 gives 257/90 - 1/2 = 106/45 and x^2 = 257/347. Both papers opened: Sen 2012 gives C_local = 212/45, and arXiv:2611.34924 eq. 5.107 gives q = 257/302. The heat-kernel number 212 itself was taken from the papers, not derived again. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "heat: 212/45, 106/45, 257/90, 106/45, 257/347, all equal to the record"

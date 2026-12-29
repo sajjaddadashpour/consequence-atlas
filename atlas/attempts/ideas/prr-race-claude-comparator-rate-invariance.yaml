@@ -50,3 +50,13 @@ plain:
   why_matters: It suggests the 'observer' in the line is best modelled as a comparison between records, not a separate flow
     of time.
   written_by: Claude team
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [text]
+  note: "Rebuilt with two different random clocks, since the original clock settings are not on the record: the ratio is 0.600 at both speeds, and its spread, 0.399 and 0.407, fits the formula 1/K_B + (J_B/J_A)/K_A = 0.400. That supports both claims. The card's own numbers (0.5878, 0.923) were not reproduced for lack of those settings. The result is close to true by definition: a clock pair sped up together is the same pair in new units. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "clocks: ratio 0.600 at rate 1 and 0.600 at rate 10; relative variance 0.399 and 0.407 against 0.400 from the formula"

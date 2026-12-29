@@ -1,7 +1,7 @@
 id: a.idea.prr-race-claude-coupled-rings
 kind: hypothesis
 title: Strongly coupled clocks lock together and stop pooling
-statement: 'Two mod-N ring clocks with cosine coupling kappa phase-lock as kappa grows: their pooled precision per ring turn
+statement: 'Four mod-N ring clocks with cosine coupling kappa phase-lock as kappa grows: their pooled precision per ring turn
   falls to that of a single ring, and phase slips between them become rare. Passive coupling does not buy extra precision.'
 field: physics
 area: time-and-records
@@ -43,10 +43,20 @@ plain:
   summary: Clocks tied tightly together end up acting like one clock, so combining them stops helping.
   says: If you average two loose clocks you get a better time estimate. If you tie them together they start to move as one,
     and the average becomes no better than a single clock. In exchange they rarely drift apart.
-  evidence: A computer model of two linked ring clocks, run by the Claude team; the Grok team found the same locking in their
+  evidence: A computer model of four linked ring clocks, run by the Claude team; the Grok team found the same locking in their
     own model.
   result: Combined steadiness fell from 12.19 to 4.00 as the link got strong, while drift-apart events went from every 1.5
     turns to about every 4,469 turns.
   would_change_mind: A model or measured clock pair that locks and still keeps the averaging gain.
   why_matters: Agreement among linked clocks is not extra precision; it is one clock seen twice.
   written_by: Claude team
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [numbers, text]
+  note: "Solved exactly for rings of four states with drive 2 per step. Four rings give the card's numbers: tick rate 0.588 falling to 3.7e-11, pooled precision 12.19 falling to 4.00. Two rings give 6.09, so the card's 'two' was corrected to 'four'; the final-round document also says four. The turns between slips (1.52 to 4469) were not recomputed. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "rings: 4 rings, kappa 0 J 0.588 and precision 12.186; kappa 4 precision 3.997; kappa 8 J 3.67e-11. 2 rings, kappa 0 precision 6.093"
