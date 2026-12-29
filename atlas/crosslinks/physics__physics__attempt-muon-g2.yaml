@@ -6,11 +6,11 @@ a:
   - x.attempt.anomalies-new-physics-question
 b:
   field: physics
-  pattern: 'Rival: Muon g−2 anomaly. Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, while data-driven inputs disagree with each other.'
+  pattern: 'Rival: Muon g−2 anomaly. Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, and a 2026 hybrid calculation agrees within 0.5σ. Data-driven inputs still disagree with each other.'
   refs:
   - a.prog.muon-g2
-connection: "Rival answer to x.attempt.anomalies-new-physics-question. Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, while data-driven inputs disagree with each other. Open: no decisive test yet. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.anomalies-new-physics-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.muon-g2 holds the checked source and the literature verdict."
-label: MAINSTREAM-HYPOTHESIS
+connection: "Rival answer to x.attempt.anomalies-new-physics-question. Measured a_μ exceeded the data-driven SM by 4.2σ in 2021; with lattice HVP the 2025 SM value agrees with experiment within 1σ, and a 2026 hybrid calculation agrees within 0.5σ. Data-driven inputs still disagree with each other. Reduces to known physics on present evidence. Rival relation: combinable. Members can act together or each be partly right; the deciding test measures how much each contributes, not which one wins. Catch-all: x.attempt.anomalies-new-physics-other is the 'other / not yet proposed' branch of this set (Stanford 2006, Exceeding Our Grasp), so killing named rivals never makes a survivor ESTABLISHED by elimination. The attempt entry a.prog.muon-g2 holds the checked source and the literature verdict."
+label: CONJECTURE
 support: mechanism
 claim: cause
 breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Each anomaly is decided by independent replication; the explanations listed can coexist with 'systematics'."
@@ -18,9 +18,10 @@ sources:
 - reg.muon-g2
 - aliberti2025-muon-g2-theory
 - muon-g2-2025-final
+- boccaletti2026-muon-g2-hybrid
 status: contested
 proposed_by: physicist
-notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: REDUCES-TO-KNOWN (2026-12-28).'
 relation: combinable
 rival_set: q.physics.anomalies-new-physics
 rival_role: rival
@@ -37,19 +38,18 @@ rivals:
 - x.attempt.leptoquarks
 - x.attempt.anomalies-new-physics-other
 plain:
-  summary: The muon's magnetism looked too strong for the Standard Model, but a newer calculation agrees
-    with it.
+  summary: The muon's magnetism looked too strong for the Standard Model, but newer calculations agree
+    with the measurement.
   says: The muon behaves like a tiny magnet. Its measured strength exceeded one Standard Model prediction
     by about 4 sigma. A newer lattice calculation of one hard-to-compute part (hadronic vacuum polarisation)
-    gives a 2025 prediction that agrees with experiment. The older, data-driven inputs disagree with
-    each other.
+    gives a 2025 prediction that agrees with experiment, and a 2026 calculation agrees more closely still.
+    The older, data-driven inputs disagree with each other.
   evidence: The atlas did not test this itself. The entry rests on a checked source (the Muon g-2 collaboration
     (Abi and colleagues)), and the verdict is the state of the published literature as recorded in the
     atlas's register.
-  result: Open, and leaning toward no new physics as the theory side improves.
-  would_change_mind: Each anomaly is decided by independent repeats of the measurement. A careful repeat
-    that finds no effect, or traces it to a measurement error, would weaken it; a repeat that finds it
-    again would strengthen it.
-  why_matters: It is one of the open experimental puzzles that might point past today's standard theories.
+  result: Explained by known physics on present evidence. The older data still conflict with each other.
+  would_change_mind: An independent calculation, or electron-positron data that agree with each other, that put the prediction
+    clearly away from the measurement again would reopen it.
+  why_matters: It was one of the main experimental puzzles that might have pointed past today's standard theories.
     Many such puzzles have faded before, so each needs independent checks.
   written_by: Claude (first draft, 2026-12-15; field owner to check)

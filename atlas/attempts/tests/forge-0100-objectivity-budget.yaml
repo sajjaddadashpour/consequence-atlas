@@ -20,5 +20,17 @@ changes_if: A measured maintenance power for redundant records below the Horowit
 related:
 - prr.d3-relative-persistence
 date: '2026-11-26'
+sources:
+- chung2026-objectivity-budget
 proposed_by: Physicist (attempts backfill 2026-12-01)
 notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers]
+  note: "The original run folder is not in this repository, so the numbers were rebuilt from the record. The four drift-filter numbers come out as stated: 1.3434 K per tesla, speed ratio 1153, 33.4 ns, and 129 ns for the 99% time, against about 140 ns in the paper, which was opened. The maintenance-power formula, its simulation and the limits on g were not rerun. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "drift: 1.3434 K/T, 1153, 33.36 ns, 129.4 ns"

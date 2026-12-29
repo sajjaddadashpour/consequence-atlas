@@ -18,7 +18,19 @@ test:
   by: Physicist
 changes_if: A readout-error model above 6.5e-3/bit that still explains 0.9830 (would make the result readout-limited).
 date: '2026-11-21'
+sources:
+- google2025-contextuality
 proposed_by: Physicist (attempts backfill 2026-12-01)
 notes: "Inventory presence before this draft: MISSING. Label = evidence grade of the attempt's own claim; verdict_as_locked is copied, never reworded."
 related:
 - a.prog.noncontextual-hv
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, numbers]
+  note: "The original run folder is not in this repository, so the numbers were rebuilt from the record. Every classical strategy was tried: the best wins 8/9 of the games, and the inequality tops out at 4, against 6 for quantum. The paper, opened, gives 0.9830 +/- 0.0001 over 9 games of 100,000 plays, which is 284 standard errors above 8/9. A readout error of 0.007 per bit caps the win rate at 0.9816, as stated. The second significance, 324, was not recomputed. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_tests.py"
+    result: "willow: classical 8/9 and 4, quantum 6, z 284.1, ceiling 0.9816"
