@@ -8,19 +8,15 @@ b:
   field: physics
   pattern: 'Two conditionally independent witness counters watching one clock: their
     covariance isolates the clock''s shared timing variance without an external stopwatch.'
-connection: 'Both methods apply the exact same conditional-independence covariance
-  identity: for two noisy reporters X, Y sharing a latent variable Z with independent
-  measurement noise, Cov(X, Y) = Var(Z). In single-cell biology Z is shared cellular
-  state (extrinsic noise); in clock metrology Z is the clock''s latent elapsed-time
-  fluctuation.'
+connection: "Both methods apply the exact same conditional-independence covariance identity: for two noisy reporters X, Y sharing a latent variable Z with independent measurement noise, Cov(X, Y) = Var(Z), provided each reporter equals Z on average at every value of Z. Without that condition the covariance is Cov(E[X|Z], E[Y|Z]), so unequal or uncalibrated gains rescale it. In single-cell biology Z is shared cellular state (extrinsic noise); in clock metrology Z is the clock's latent elapsed-time fluctuation."
 label: ESTABLISHED
 support: mathematics
 claim: pattern
 link_type: same-mathematics
-breaks_if: The two reporters are coupled through shared measurement back-action or
-  correlated readout noise rather than only through the latent variable Z.
+breaks_if: "The two reporters are coupled through shared measurement back-action or correlated readout noise rather than only through the latent variable Z, or their average responses to Z differ from Z itself and are not calibrated."
 sources:
 - elowitz2002
+- fu-pachter2016-dual-reporter
 status: active
 proposed_by: claude
 notes: PRR Hypothesis Race Edition 1 (Dec 2026). Co-credited ChatGPT (two-witness
@@ -31,12 +27,21 @@ plain:
     math that biologists use to separate cellular noise with two fluorescent genes.
   says: If two independent sensors watch the same hidden process, the part where they
     move together measures the hidden process itself.
-  evidence: Exact law of total covariance Cov(X, Y) = Var(Z) under conditional independence;
-    Elowitz et al. (2002) dual-reporter experiments.
-  result: Same mathematical estimator works in single-cell gene expression and stopwatch-free
-    clock metrology, breaking only if the two sensors disturb each other.
+  evidence: "Exact law of total covariance Cov(X, Y) = Var(Z) under conditional independence, when each reporter tracks Z without bias (derived in Fu and Pachter 2016); Elowitz et al. (2002) dual-reporter experiments."
+  result: "Same mathematical estimator works in single-cell gene expression and stopwatch-free clock metrology, breaking if the two sensors disturb each other or respond with unknown, different strengths."
   would_change_mind: Correlated sensor back-action that makes Cov(X, Y) systematically
     deviate from Var(Z).
   why_matters: Shows a genuine cross-field mathematical identity linking physical
     clock readout and quantitative cell biology.
   written_by: Grok Biologist (PRR Race Final Merge, 2026-12-21)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, text]
+  note: "Opened Fu and Pachter 2016, which derives the identity for the Elowitz experiment, and read the Elowitz abstract through PubMed. The derivation assumes both reporters have the same mean in each cell; the card left that out, so it was added. An exact finite example (tools/recheck_links.py witness) gives Cov = Var(Z) = 14/9 with equal gains, but 28/3 with gains 2 and 3. Label left as is."
+  how: sourced
+  evidence:
+    source: "fu-pachter2016-dual-reporter"
+    where: "Sec. 4, eq. 12"
+    quote: "This connection between the extrinsic noise, the law of total variance and the covariance of Ci and Yi"

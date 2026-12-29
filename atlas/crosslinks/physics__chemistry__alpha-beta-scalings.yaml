@@ -63,3 +63,13 @@ plain:
     and chemistry. Every rival answer to the fine-tuning question has to accept them as inputs. Limits
     on how far the constants can change live on other cards.
   written_by: Physicist (prototype), checked by Chemist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, numbers, text]
+  note: "NIST's table read: 4401.213 and 60.853 per cm for H2. Recomputed: 5122 and 119.5, ratios 0.86 and 0.51, speed 0.58 and gamma 1.232 for mercury, and the (Z alpha)^2 list. A 2024 study of the 1927 paper, arXiv:2411.01942, confirms vibration at second order and rotation at fourth order. The 1979 paper was not opened. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_links.py"
+    result: "scalings: vibration 5122 (ratio 0.86), rotation 119.5 (0.51), Hg speed 0.58, gamma 1.232"

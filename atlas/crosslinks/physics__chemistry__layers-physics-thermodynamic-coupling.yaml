@@ -50,3 +50,13 @@ plain:
   would_change_mind: A measured case of nuclear or chemical building that lowers total disorder, element abundances that stellar burning cannot explain, or bound neutrons decaying like free ones.
   why_matters: 'It is the physics floor for the other four answers: every higher layer on the atlas is built from elements that stars made and keep only because binding locks them in.'
   written_by: physicist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [numbers, text]
+  note: "Recomputed from atomic masses: 0.712%, and 8.7903, 8.7922 and 8.7945 MeV for Fe-56, Fe-58 and Ni-62. The neutron lifetime, 877.75 s, read in the cited abstract. A later review by Lynden-Bell, arXiv:cond-mat/9812172, confirms the negative heat capacity. The 1935, 1939, 1957 and 1968 papers were not opened. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_links.py"
+    result: "nuclear: 0.712%, Fe-56 8.7903, Fe-58 8.7922, Ni-62 8.7945 MeV"
