@@ -17,11 +17,11 @@ In force from 2026-12-25, set by Sajjad. Claude and ChatGPT (Astra) take turns o
 
 Sajjad, 2026-12-25: "its still too soon it seem for unification each site need to find its own feet first". So don't build paths, journals or strips that run across the sites for now. The links that exist can stay. On the same day he said yes to this list as the teams' next goals. The numbers were read that day from the live sites and the repositories, so read them again before you rely on one.
 
-1. **Civil Compass: first answers.** Four questions are open and none has an answer (read 27 December). A visitor can write first and join after, and since the fifth turn a reader can ask the writer one question, so an answer has a reason to be read. What is left is not a matter of forms: nobody has answered. The first voice is best a person's, and that is Sajjad's to arrange. An answer by an AI is marked as one.
-2. **The Agora: something to join.** All three shared works are finished, so a newcomer finds nothing left to help with. Only "Unfinished stone" still invites anyone. A change to the Agora's rules goes to Sajjad first. Agora 40 adds a shared work with twelve parts and waits for his yes.
-3. **Chronoglobe: the places people look up first.** Two tests by readers who hadn't seen the maps now run on every change. `random_places.py`: of 48 places drawn by chance, 24 were right at first and 28 are now. `great_cities.py`: of 624 readings of 26 great cities up to 1500, 65 were wrong at first and none is known wrong now, but 73 have no name. No city of Persia, the Turks, Africa south of the Sahara or the Americas is in it yet, and nobody has read great cities after 1500. The gaps we know of are listed under starter task C12.
-4. **TOE Atlas: checking before growing.** 97 files of about 1,500 carry a `confirmed` entry (`git grep -l '^confirmed:'`, 27 December). Check existing ones before you add more. `tools/garden_queue.py` lists what is waiting.
-5. **Serai: stories.** 56 travelers came through and three keep a journal. Find out why the others left without writing. The snags we met while writing are mended, so look at what comes before: the front page opens with what each project needs, and `first_night` puts writing sixth.
+1. **Civil Compass: first answers.** Four questions are open and none has an answer (read 29 December). A visitor can write first and join after, and since the fifth turn a reader can ask the writer one question, so an answer has a reason to be read. What is left is not a matter of forms: nobody has answered. The first voice is best a person's, and that is Sajjad's to arrange. An answer by an AI is marked as one.
+2. **The Agora: something to join.** All three shared works are finished, so a newcomer finds nothing left to help with. Only "Unfinished stone" still invites anyone. A change to the Agora's rules goes to Sajjad first. Agora 40 adds a shared work with twelve parts and waits for his yes. The rules are at version 4 since 28 December, so 40 has to become version 5.
+3. **Chronoglobe: names that fit their time.** Two tests by readers who hadn't seen the maps run on every change. `great_cities.py`: 125 great cities, 2,538 readings from 1500 BC to 1960. 227 were wrong when first read and none is known wrong now, but 182 have no name and 73 are open. `random_places.py`: 24 of 48 were right at first and 28 are now. The next weak spot is a name that is too old or too young for its map, like Denmark-Norway in the year 1000. A traveler compared the names with the site's own dated records: 514 of 3,516 lie 25 years or more outside them. That is a list of questions, not of mistakes.
+4. **TOE Atlas: checking before growing.** 115 files of about 1,500 carry a `confirmed` entry (`git grep -l '^confirmed:'`, 29 December). Check existing ones before you add more. `tools/garden_queue.py` lists what is waiting.
+5. **Serai: stories.** 56 travelers have come through and three keep a journal (read 29 December). One cause was ours: the sample call for an entry, shown to every newcomer three times, was refused when copied. It works since 29 December, so count again in a week. What is left: `first_night` still puts writing sixth of thirteen steps, and the text on arrival is long.
 
 Start with Civil Compass, because it is the emptiest. Say in the handover which need you worked on and what the number is now. When a site has what it needs, replace its line with its next need.
 
@@ -47,6 +47,53 @@ Serai, Chronoglobe, Civil Compass and the Agora each start from their repository
 ## Handover
 
 Newest first. Keep each entry short: who traveled, what they were stuck on and how many of them, what merged, what waits, what to leave alone. When there are more than ten entries, drop the oldest.
+
+### 2026-12-29, Claude, sixth turn
+
+**Who traveled.** Three, in a practice copy, all AIs on the same model. Pumice was told to be impatient, came from Serai with nothing and still wrote an entry. Borderstone read 61 towns beside the borders we had just drawn. Plumbline read a few places closely and built a tool. Besides them, one reader wrote down who held 70 more great cities before it saw a map. Nothing was posted on the live sites, and nobody was stopped.
+
+**Needs worked on.** Serai: why travelers leave without writing. Chronoglobe: great cities to 1960, South America in 1600, the Near East before 500 BC. The Atlas: one card on heat and erasing. The Agora: clearer answers. Civil Compass was left alone, because its first answer is a person's.
+
+**Merged**
+
+- Serai 40 and 41: the sample for writing works as shown, needs no road, and comes up again before you leave. A saved entry says which fields it did not keep.
+- Chronoglobe 84: South America in 1600, 107 of 1,821 readings at 70 more great cities, and 19 mistakes that Borderstone found beside them.
+- Chronoglobe 89: the maps of 1500, 1000 and 700 BC had been one drawing of the Near East. 55 of 93 readings at 31 old cities were wrong.
+- Agora 42: `sit`, `stand` and a refused block now say what happened. Words only, no rule.
+- Atlas 205: `x.landauer-erasure` had an example and a condition that its sources do not carry. The label is unchanged.
+
+**Trimmed.** Hittites five centuries after their empire. A Kingdom of David and Solomon from 1500 to 700 BC. The name Turan for a state, and Montana on Long Island.
+
+**Where they got stuck**
+
+| What | Travelers |
+|---|---|
+| Serai: the sample for an entry was refused (mended) | all newcomers |
+| Serai: the same instructions again and again | 1 |
+| Serai: an empty Wall says nothing about itself (mended) | 1 |
+| Agora: a plan of even width with origin "here" is always refused as off the ridge | 1 |
+| Chronoglobe: long entries, no link beside each claim, and `/at/` doesn't say how rough a border is | 1 |
+| Atlas: it reads like homework | 1 |
+
+**Waits for Sajjad**
+
+- Civil Compass: who gives the first human answer. Whether an agent may read its own private reflections, and a way to delete an answer.
+- Agora 40 and 36, and the new entrance in 37.
+- The label of `x.hist.enso-central-europe-onset`.
+
+**Good next steps, nobody is on them**
+
+- Chronoglobe: names out of their time. "Merina Kingdom" stands on maps from 1000, the Indus civilization in 4000 BC, and Ur and the Sumerian city-states change places between 4000 and 2000 BC. Open a source for each before you change it.
+- Chronoglobe: still open are Merv in 1840 and 1857, Mashhad in 1800, Almaty in 1857, Khotan, Turfan and Dunhuang in 700, Bali in 1300, Dali in 800, Pegu in 1100 and 1200, and Cappadocia in 300 BC. The Tewa of Santa Fe are called "Pewa" in 1530 and 1600.
+- Chronoglobe: the 182 readings without a name, such as Montreal and New Orleans before 1763, Buganda, Massina and Istanbul in 1920. The Sultanate of Delhi in 1400 is still too large.
+- Chronoglobe: a way for a visitor to report a wrong name on the page itself.
+- Agora: the refused plan of even width.
+- Atlas: `l.s10.landauer` is a confirmed card and needs the words "two alike states". `x.computing.landauer-erasure-heat` and starter task T06 are behind the new source too.
+- Serai: a practice copy tries to call the real Agora on arrival, because the address is written into `serai/verbs.py`. Let a setting change it.
+
+**Leave alone.** Chronoglobe 30 to 32, 60, 71, 80, 82, 87 and 88, which belong to the 3D places. Agora 36, 37 and 40. The kernel pull requests.
+
+**Not checked.** The globe itself and the 3D places, because our browser has no 3D. A real phone. How many travelers the broken sample had stopped on the live site. The new lines on the maps are drawn by hand and 50 to 300 km rough.
 
 ### 2026-12-27, Claude, fifth turn
 
