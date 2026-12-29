@@ -1,0 +1,31 @@
+P1 chirp identity (tol 10%)
+  Extreme Low Mass         Mc(m1,m2)=  5.876 tab=   5.84 dev=+0.0061
+  Low Mass Bridge          Mc(m1,m2)=  6.968 tab=   6.94 dev=+0.0040
+  Low Mass                 Mc(m1,m2)=  8.441 tab=   8.40 dev=+0.0049
+  Low q, High chi_eff      Mc(m1,m2)=  9.145 tab=   9.09 dev=+0.0061
+  Low Mass, Low chi_eff    Mc(m1,m2)=  9.896 tab=   9.86 dev=+0.0036
+  Intermediate Mass        Mc(m1,m2)= 15.725 tab=  15.20 dev=+0.0346
+  High Mass                Mc(m1,m2)= 31.856 tab=  31.00 dev=+0.0276
+  Extreme High Mass        Mc(m1,m2)=105.778 tab= 106.00 dev=-0.0021
+P2 q identity (tol 25% N>=4, 15% single)
+  Extreme Low Mass         m2/m1=0.609 q=0.60 dev=+0.0153 tol=0.25 ok
+  Low Mass Bridge          m2/m1=0.760 q=0.76 dev=-0.0003 tol=0.15 ok
+  Low Mass                 m2/m1=0.574 q=0.58 dev=-0.0110 tol=0.25 ok
+  Low q, High chi_eff      m2/m1=0.310 q=0.31 dev=-0.0008 tol=0.15 ok
+  Low Mass, Low chi_eff    m2/m1=0.605 q=0.61 dev=-0.0075 tol=0.15 ok
+  Intermediate Mass        m2/m1=0.557 q=0.61 dev=-0.0863 tol=0.25 ok
+  High Mass                m2/m1=0.667 q=0.68 dev=-0.0196 tol=0.25 ok
+  Extreme High Mass        m2/m1=0.848 q=0.86 dev=-0.0134 tol=0.15 ok
+P3 sum N = 259
+P4 component-peak mapping
+  m1(8,q=0.58)=12.16 vs tab 12.9 dev=-0.058; m1(30,q=0.68)=41.94 vs tab 45 dev=-0.068
+  equal-mass: 8/0.8706=9.19 vs 10 dev=-0.081; 30/0.8706=34.46 vs 35 dev=-0.015  (0.8706 check: 0.8706)
+P5 selection scaling
+  Low Mass             Mc=8.4 z=0.15
+  Intermediate Mass    Mc=15.2 z=0.21
+  High Mass            Mc=31 z=0.39
+  monotone=True; z ratio obs=2.600 pred (Mc ratio)^(5/6)=2.969; obs/pred=0.876
+  (info) IM/LM: obs=1.400 pred=1.639; HM/IM: obs=1.857 pred=1.811
+P6 Table 2 consistency
+  R25 descending=True; implied top-5 local ranks=[1, 2, 4, 3, 5] stated=[1, 2, 4, 3, 5]; GW190521 rank10 & GW240925 rank21 ordering ok=True
+SUMMARY {'P1': True, 'P2': True, 'P3': True, 'P4': True, 'P5': True, 'P6': True}
