@@ -20,6 +20,7 @@ explains:
   basis: in-record
 sources:
 - reg.seesaw-1
+- davidson2008-leptogenesis
 changes_if: 'Combinable: several mechanisms can contribute. 0νββ decay (Majorana vs Dirac), Σm_ν from cosmology vs KATRIN m_β, charged-lepton-flavour violation and collider seesaw partners measure each contribution.'
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Minkowski 1977; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -28,3 +29,14 @@ lineage:
   to: a.prog.0nubb
   basis: standard
   prediction: Majorana neutrinos, so neutrinoless double beta decay
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Minkowski 1977 was not opened. The 2008 review credits it and gives the light-neutrino mass matrix as coupling squared times the Higgs value squared over the heavy mass (eq. 2.5), which is m_D^2/M. The statement matches. Label left as is."
+  how: sourced
+  evidence:
+    source: davidson2008-leptogenesis
+    where: "Sec. 2.1"
+    quote: "They are assumed to have large Majorana masses."

@@ -21,6 +21,7 @@ explains:
   basis: in-record
 sources:
 - reg.lambda
+- weinberg2000-cc-talk
 changes_if: w(z) and growth-rate fσ8(z) from DESI/Euclid/LSST; GW speed c_T=c (GW170817); screening tests in the lab and solar system. Result cards owned by the 2026-12-01-backfill job.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Weinberg 1989; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -32,3 +33,14 @@ plain:
   would_change_mind: How dark energy's behaviour and the growth of cosmic structure change over time, measured by DESI, Euclid and LSST. The card also lists the speed of gravitational waves matching the speed of light (GW170817) and lab and solar-system tests of screening (ways some rival theories hide extra forces).
   why_matters: It is the standard answer to what dark energy is. It takes the constant as given and does not explain its value.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Weinberg 1989 was not opened; the same author's talk of 2000 states the problem in the same terms. That a cosmological constant means w = -1 exactly is standard, and is stated in arXiv:2608.21405, which also reports that DESI DR2 with other data prefers evolving dark energy at 2.8 to 4.2 sigma, depending on the supernova set. That does not settle it, so OPEN still fits. Label left as is."
+  how: sourced
+  evidence:
+    source: weinberg2000-cc-talk
+    where: "Abstract"
+    quote: "The old cosmological constant problem is to understand why the vacuum energy is so small"

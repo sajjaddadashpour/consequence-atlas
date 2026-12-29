@@ -16,6 +16,7 @@ related:
 - x.attempt.consistent-histories
 sources:
 - reg.consistent-histories
+- schlosshauer2003-decoherence
 changes_if: "Most interpretations are empirically equivalent; only collapse models (and some superdeterministic models) make different predictions: spontaneous-heating / X-ray emission bounds, large-mass interferometry, Wigner's-friend-type experiments."
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: rival); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Griffiths 1984; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
@@ -28,3 +29,14 @@ explains:
 - target: s01b.outcomes
   how: Asks how a measurement ends in one definite result, the question this step names.
   basis: in-record
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Checked in Schlosshauer 2003, sec. IV.G, and in the Stanford Encyclopedia entry, which credits Griffiths 1984 and says measurements play no special role. Probabilities are given only to families of histories that meet the consistency condition, as stated. Griffiths 1984 itself was not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: schlosshauer2003-decoherence
+    where: "Sec. IV.G"
+    quote: "eliminate the fundamental role of measurements in quantum mechanics"

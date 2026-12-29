@@ -20,6 +20,7 @@ explains:
   basis: guess
 sources:
 - reg.wimp
+- cirelli2024-dark-matter
 - "foster2026-fermi-20gev-excess"
 - "noether2026-gc-resonant-annihilation"
 changes_if: "Combinable: several components can coexist. The test measures each one's share of Ω_dm: direct detection rates, haloscope signals, Lyman-α small-scale power, microlensing PBH fraction, halo-core shapes."
@@ -34,3 +35,14 @@ lineage:
   to: a.prog.kk-dm
   basis: standard
   prediction: 'Weak-scale thermal relic: direct-detection recoils and annihilation signals'
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-27'
+  checked: [sources, text]
+  note: "Read the abstract of Jungman et al. 1995 and the 2024 review by Cirelli, Strumia & Zupan. The review confirms that a particle with weak-force couplings freezes out with roughly the right abundance, and adds that this points to a mass near 1 TeV rather than 100 GeV. The gamma-ray numbers in the notes that appear in the two papers' abstracts match; the 4.5 sigma and core-size figures are not in the abstracts and were not checked. Label left as is."
+  how: sourced
+  evidence:
+    source: cirelli2024-dark-matter
+    where: "Sec. 4.1, thermal freeze-out"
+    quote: "are produced by the thermal freeze-out mechanism in roughly the right amount to explain the observed relic abundance"
