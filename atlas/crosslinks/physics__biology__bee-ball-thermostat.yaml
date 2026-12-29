@@ -1,0 +1,75 @@
+id: x.biology.bee-ball-thermostat
+a:
+  field: physics
+  pattern: 'Heat balance with feedback: a warm body settles where heat made equals heat lost, and a thermostat makes
+    less heat as it nears its target.'
+b:
+  field: biology
+  pattern: 'Honeybee defence: hundreds of workers wrap a hornet in a ball and heat it to a deadly temperature that
+    they themselves survive.'
+connection: In a simple heat-balance model, the fastest warming of two recorded bee balls means that each bee 
+  gives off about 61 to 68 mW or more in the western honeybee's ball and 47 to 54 mW or more in the Asian 
+  honeybee's, while holding the plateau takes only about 6.3 and 7.2 mW per bee if all the bees share the 
+  work. If the bees kept heating at their fastest rate, the model ball would settle some 200 to 221 degrees 
+  above the air for western honeybees and 130 to 150 for Asian honeybees, so in this model the bees must cut 
+  their heat once the ball is hot. A thermostat whose target drifts slowly downward reproduces both records, 
+  including the slow cooling after the peak.
+label: CONJECTURE
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: Measurements inside bee balls showing that the bees give off as much heat on the plateau as while 
+  warming up, or a heat loss ten or more times larger than the model assumes, for example through evaporation 
+  or air flowing through the ball.
+sources:
+- vian2026-bee-ball-thermostat
+status: active
+proposed_by: claude
+notes: "Premise: the ball is treated as one lump at one temperature, losing heat to the air in proportion to its
+  excess temperature, with the paper's values for its size, heat loss and heat capacity. Not checked: the two temperature
+  records themselves, which the authors read off published graphs, and the fits; the paper's numbers are taken as
+  printed. Premise: the paper does not print how warm the ball was when it warmed fastest, so our ranges cover every
+  temperature from that of the air to that of the plateau. Premise: every bee is taken to weigh 0.1 g, a value for
+  western honeybees; Asian honeybees are lighter, which lowers their power per bee in proportion. The ball sizes
+  were assumed, not measured. Premise: heat carried off by evaporation or by air flowing through the ball is left
+  out; the paper finds that a constant output could fit the plateau only if the ball lost heat about 15 to 24 times
+  faster than estimated. Premise: no bees join or leave the ball. The paper estimates that replacing 10% of the
+  bees per minute with cool ones would cost up to about 11 mW per bee, more than holding the plateau does, and that
+  about 40 to 50% per minute would remove the cut; nobody is known to have measured this exchange. Premise: the
+  downward drift was put in to describe the records, and the paper offers no tested cause for it; a good fit does
+  not show that bees work this way. Premise: each ball had one sensor, so the records cannot show where in the ball
+  the heat is made or how cool its surface is. The first claim's low figures for the plateau hold only if all the
+  bees share the work. The paper adds that if only the bees around the hornet produced heat, \"those bees would
+  cut their output only about\" 3-fold, and that the records \"fit that scheme at least as well\". The paper calls
+  this a limiting case and, from an approximate reading of published heat images, says that \"heating by the core
+  alone is unlikely\". So the size of the cut is not known. The third claim holds within the fitted part of the
+  records and only roughly at the end of the Asian honeybees' record. The paper says that this record \"falls faster
+  near its end than a linear drift\" fitted to its first part predicts, and that a constant rate of drift \"is therefore
+  only an approximation\". After the fitted part, the western honeybees' record rises once more, from about 38 to
+  41 degrees, before its final fall; the paper says that \"the model does not describe this\". How it was checked:
+  the first two sentences were recomputed by lean-papers/checks/bee_ball.py from the paper's printed inputs; the
+  third was read in the paper. The record is lean-papers/intake/bee-ball-thermostat.yaml. A recomputation shows
+  that the numbers follow from the model, not that the model is right. One unrefereed preprint; this card enters
+  at CONJECTURE. Only the claims above were taken from the paper; the rest of it was not checked."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- vian2026-bee-ball-thermostat
+plain:
+  summary: Bees that cook a hornet to death seem to turn their heating down once the ball is hot enough.
+  says: Honeybees can kill a hornet by crowding round it and heating it. The ball warms fast, then stays near 
+    one temperature. Is that the bees' limit, or do they ease off? A simple heat model says that the bees 
+    which warm the ball so fast would overshoot by far if they never eased off.
+  evidence: One new preprint that has not been peer reviewed, using two older temperature records. We 
+    recomputed its heat figures from the inputs it prints. We did not check the records or the curve fits.
+  result: In the model, if all bees share the work, each gives off several times more heat while warming the 
+    ball than it needs to once the ball is hot. If only the bees nearest the hornet make the heat, they ease 
+    off only about 3-fold, and the records fit that just as well; the paper thinks it unlikely that only those
+    bees heat. A thermostat with a slowly falling target fits both records, but that does not show how the 
+    bees do it. The Asian bees' ball cooled faster near the end than a steady drift predicts, so the drift is 
+    only an approximation.
+  would_change_mind: Direct measurements showing that the bees heat just as hard on the plateau, or that the 
+    ball loses far more heat than assumed, for example through evaporation or moving air.
+  why_matters: It would mean that hundreds of insects together hold a temperature that kills the hornet but 
+    not themselves.
+  written_by: Claude (first draft, 2026-12-29; field owner to check)

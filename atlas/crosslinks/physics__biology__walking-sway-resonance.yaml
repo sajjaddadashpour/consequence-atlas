@@ -1,0 +1,74 @@
+id: x.biology.walking-sway-resonance
+a:
+  field: physics
+  pattern: 'Parametric resonance: a swing whose stiffness changes in a steady rhythm can build up, typically swinging
+    once for every two beats of the rhythm.'
+b:
+  field: biology
+  pattern: "Upright walking: the push of the ground on the legs points roughly at one spot above the body's centre
+    of mass, which helps to keep the trunk upright."
+connection: "In a model walker whose ground forces all point at one spot on the trunk, the walk is unstable when
+  the spot is 0.1 m below the centre of mass, stable when it is 0.2 m above, and unstable again at 0.5 m above,
+  where the trunk's sway flips side with every step and grows, as in parametric resonance. In the same model walker,
+  the unstable heights form a band, not everything above a ceiling: with the spot 1.0 m above the centre of mass,
+  a walk at the same speed and leg angle is stable again. In eleven people walking at one fixed speed, the measured
+  spot was lower when steps took longer over most of the tested range, and rose slightly again at the longest step
+  times."
+label: CONJECTURE
+support: mechanism
+claim: pattern
+link_type: constrains
+breaks_if: An independent rebuild of the model, for walks at 1.16 m/s with legs landing at 69 degrees, in 
+  which the walk stays stable at every height of the spot above the centre of mass, or stays unstable at every
+  height above the first limit.
+sources:
+- iba2026-roly-poly-walking
+status: active
+proposed_by: claude
+notes: "Premise: the paper's model walker: a stiff trunk on two springy legs without weight, moving in one plane,
+  whose push from the ground always points at one spot on the trunk's axis. Premise: one kind of steady walk was
+  recomputed, at 1.16 m/s with the leg landing at 69 degrees, and at four heights of the spot; leg stiffness was
+  readjusted at each height to keep the speed; stable means that a small nudge does not grow. Premise: the paper's
+  text describes the return of stability only for legs landing at less than 66 degrees; its Fig. S3A also shows
+  stable walks near 69 degrees with the spot at 2.4 m, without comment. Stability at 1.0 m and 69 degrees is our
+  own result. Not checked: the walking measurements and their statistics; the paper's results are taken as printed.
+  Premise: the paper reads this fall as agreeing with its model, where longer steps lower the upper edge of the
+  stable range; the measurements do not show that resonance is the cause. They come from healthy young men on a
+  treadmill, stepping to a metronome. The paper also states its result without the second claim's limit: it says
+  that \"there is an upper limit to the VPP height at which posture can be stabilized during walking, beyond which
+  posture becomes unstable\" (VPP is its name for the spot). It also says that \"all periodic solutions analysed
+  were unstable\" above 0.6 m, but the map it shows stops just above that height. In the model the instability holds
+  only up to a point: higher still, the walk becomes stable again, as the paper's own discussion and supplement
+  report for walks with legs landing at less than 66 degrees. The paper's main text sums up the measurements as
+  an overall fall: \"as the step period increased, the VPP tended to be formed at lower positions with reduced variability\"\
+  . Its main figure shows a slight rise at the longest step times, but only the supplement states it in words; the
+  third claim includes it. How it was checked: the first two sentences were recomputed by lean-papers/checks/walking_resonance.py,
+  which rebuilds the model from the paper's printed equations; the third was read in the paper. The record is lean-papers/intake/walking-sway-resonance.yaml.
+  A recomputation shows how the model behaves, not how people walk. One unrefereed preprint; this card enters at
+  CONJECTURE. Only the claims above were taken from the paper; the rest of it was not checked."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- iba2026-roly-poly-walking
+plain:
+  summary: In a simple model of walking, a trick that keeps the trunk upright can also make it sway more and 
+    more, at some settings.
+  says: When people walk, the push of the ground points roughly at one spot above the body's centre. That 
+    works a little like a roly-poly toy that rights itself. In a simple model, a spot moderately above the 
+    centre keeps the trunk upright. Put it higher and each step feeds the sway, as when a child pumps a swing,
+    until the model falls. Put it much higher still and the model is steady again.
+  evidence: One new preprint that has not been peer reviewed. We rebuilt the model from its equations and 
+    tested one kind of walk at four heights of the spot. The measurements on eleven people were read in the 
+    paper, not checked.
+  result: "The rebuilt model behaves as the paper says up to the unstable band. The paper's main text speaks of
+    an upper limit \"beyond which posture becomes unstable\". In our recomputation that is not the whole story:
+    put the spot much higher still and the model walks steadily again. The paper says this itself for some other
+    walks. In people, the spot was mostly lower when steps took longer, which fits the model but does not prove
+    it. The paper's main text describes an overall fall; its supplement says in words that the spot rose slightly
+    again at the longest step times."
+  would_change_mind: A rebuilt model without the unstable band, or one that stays unstable however high the 
+    spot is put. People who walk steadily with the spot inside the band would show that the model leaves out 
+    something that matters.
+  why_matters: It could help to explain how walkers, and two-legged robots, stay upright, and why more 
+    correction is not always better.
+  written_by: Claude (first draft, 2026-12-29; field owner to check)
