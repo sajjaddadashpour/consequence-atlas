@@ -4,7 +4,7 @@ a:
   pattern: "Dynastic registers record legal parentage. In the forgery v1/v2 model a careful forger who fits every record within one step escapes all internal rules: rules-only careful catch is 0 at r >= 1, DERIVED inside the model because our rules reach only one step (not a fact about real archives). Dispensations (F7): KILLED by the locked rule; positive lift +0.030, CI [0.004, 0.066] overlaps 0.05."
 b:
   field: biology
-  pattern: "DNA is an independent witness of biological parentage. Historical Western European extra-pair paternity is about 1% per generation (Larmuseau et al. 2019). Parentage exclusion with genotyping error needs likelihood models with an explicit error term (Jones & Ardren 2003)."
+  pattern: "DNA is an independent witness of biological parentage. In the Low Countries over about 500 years extra-pair paternity was low overall, but ran from 0.4% to 5.9% among married couples depending on class and place (Larmuseau et al. 2019); the 1% per generation used here is an assumption of the model. Parentage exclusion with genotyping error needs likelihood models with an explicit error term (Jones & Ardren 2003)."
 connection: "In forgery v2 (lock 5a55419, results 5ee7320), with markers on everyone and genotyping error 0 (both ASSUMED), the trio detector caught 95-100% of altered parentage from 16 markers up (0.950 at 16, 0.973 at 20, 0.993 at 32), but a husband's brother as father escaped 22.2% at 16 markers and 16.1% at 20 (catch 0.778 / 0.839). Per-marker exclusion probabilities are 3/16 unrelated and 3/32 brother for outbred trios; empirical in the Habsburg pedigree 0.200 and 0.089. An unforged 46-child register disagrees with DNA in 0.385 of trees per 46-child tree at 1% non-paternity (theory 0.370; F9 SURVIVED), a background channel-disagreement floor, not a false-alarm rate: a DNA mismatch shows channel disagreement, not deliberate forgery. Detector trade-off at 16 markers: a 1-mismatch rule catches the brother 0.778 with 18.6% per-child false flags; a 2-mismatch rule catches 0.446 measured (0.423 binomial, independent markers ASSUMED) with 1.65% false flags. Catch rates are from the error-0 arm, false-flag rates from the error-0.01 arm, kept separate as in RESULTS."
 label: CONJECTURE
 support: mathematics
@@ -22,8 +22,8 @@ plain:
     as father often slips through.
   says: Inside forgery simulations, DNA tests caught 95 to 100% of altered parentage from 16 markers up.
     But when the real father was the husband's brother, 22.2% escaped at 16 markers and 16.1% at 20. Even
-    honest records disagree with DNA sometimes, because about 1% of children per generation have a different
-    biological father.
+    honest records disagree with DNA sometimes, because some children have a different biological
+    father; the model takes 1% per generation.
   evidence: Simulation (forgery version 2) with assumed perfect genotyping and markers on everyone, plus
     published figures on historical non-paternity (Larmuseau and colleagues, 2019) and parentage methods
     (Jones and Ardren, 2003).

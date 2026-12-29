@@ -28,7 +28,10 @@ def _sealed(rec: dict, card: dict, lean: str = LEAN) -> None:
 @pytest.fixture
 def good() -> tuple[dict, dict]:
     claim = {"id": "c1", "says": "The cost is at least 13.66.", "quote": "the cost is at least 13.66", "where": "p. 1",
-             "how": "proved", "theorems": ["bound"], "needs": ["Premise: a star."]}
+             "how": "proved", "theorems": ["bound"], "needs": ["Premise: a star."],
+             "reach": {"measured": {"claim": "cost", "source": "cost"}, "limits": [],
+                       "none": ["where", "who", "when", "condition", "certainty"],
+                       "strength": {"claim": "describes", "source": "describes", "claim_by": "r1", "source_by": "r2"}}}
     rec = {"paper": {"arxiv": "2612.00001", "title": "T", "first_author": "A. One", "year": 2026, "source": "s"},
            "extracted_by": "me", "lean": "X.lean", "card": "x.a.b", "claims": [claim], "rejected": []}
     card = {"id": "x.a.b", "connection": "The cost is at least 13.66.", "label": "CONJECTURE", "sources": ["s"],
@@ -238,3 +241,18 @@ def test_only_a_plain_script_in_the_checks_folder_runs(tmp_path):
     assert gate.rerun(tmp_path, "bad.py")[1] == ""
     assert gate.rerun(tmp_path, "../../out.py") == ("", "")
     assert gate.rerun(tmp_path, None) == ("", "")
+
+
+def test_a_new_claim_needs_its_reach_form_and_an_old_one_keeps_its_seal(good):
+    rec, card = good
+    claim = rec["claims"][0]
+    before = gate.seal(claim, LEAN)
+    form = claim.pop("reach")
+    assert gate.seal(claim, LEAN) != before
+    _sealed(rec, card)
+    assert any("c1: reach: missing" in b for b in _run(rec, card))
+    assert gate.check(rec, card, SOURCES, LEAN, TEXT, entry=False) == []
+    claim["reach"] = {**form, "strength": {**form["strength"], "claim": "causes"}}
+    _sealed(rec, card)
+    for entry in (True, False):
+        assert any("the source only 'describes'" in b for b in gate.check(rec, card, SOURCES, LEAN, TEXT, entry=entry))

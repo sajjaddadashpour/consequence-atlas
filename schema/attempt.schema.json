@@ -259,6 +259,31 @@
         "$ref": "#/$defs/id"
       }
     },
+    "measures": {
+      "type": "object",
+      "required": [
+        "claim",
+        "test"
+      ],
+      "additionalProperties": false,
+      "description": "What the statement is about and what the test measured. When the two differ, the verdict cannot be SURVIVED or KILLED unless bridge says why the measured quantity decides the claim (verify/reach.py).",
+      "properties": {
+        "claim": {
+          "type": "string",
+          "minLength": 3,
+          "description": "The quantity the statement is about, in words taken from the statement."
+        },
+        "test": {
+          "type": "string",
+          "minLength": 3,
+          "description": "The quantity the test measured."
+        },
+        "bridge": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
     "related_pending": {
       "type": "array",
       "items": {
