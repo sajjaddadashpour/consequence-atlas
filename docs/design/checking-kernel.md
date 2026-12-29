@@ -342,3 +342,12 @@ with the card, in the paper's own words. The card must print each one in its not
 contradicts what the card says. An empty list is a statement that the reader looked and found none. The gate runs on
 every pull request (`paper-gate` in the Validate workflow). For a card already let in, it skips only the entry label
 and the whole-card seal, so a later edit still cannot drop a disagreement.
+
+**Measured numbers (second batch).** Proof does not reach a measurement, so the gate has two more routes. A *sourced*
+claim may use only numbers that stand in the quoted sentence, and must say what was not checked, such as the raw data.
+A *modelled* claim is recomputed by a script in `lean-papers/checks/` from what the paper prints or from standard
+constants; the gate reruns it every time. Neither shows that the measurement is right, and the card says so.
+
+The readers were also tested on errors that nobody planted: formulas and numbers that authors published and later
+corrected themselves. Each passage goes to one reader as first published and to another as corrected, so the test
+measures false alarms as well as misses.

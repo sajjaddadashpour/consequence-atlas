@@ -1,10 +1,13 @@
 """The gate for outside papers: nothing from a paper enters the Atlas unless it traces to a checked claim.
 
 One record per paper in ``lean-papers/intake/``. It lists the claims taken from the paper, how each was checked, the
-claims that were rejected or that disagree with the card, and the card itself. It is a gate at entry: with ``--base``,
-as in CI, a record already on the base branch skips the two rules that only make sense on the way in (the CONJECTURE
-label and the seal of the whole card), because later edits and label changes follow the Atlas's own review. The gate reads the record, the card, the source list and the Lean files, and answers *pass* or
-says what is wrong. It never writes anything and never raises a label.
+claims that were rejected or that disagree with the card, and the card itself. The gate reads the record, the card, the
+source list and the Lean files, reruns the check scripts, and answers *pass* or says what is wrong. It never writes
+anything and never raises a label.
+
+It is a gate at entry: with ``--base``, as in CI, a record already on the base branch skips the two rules that only make
+sense on the way in (the CONJECTURE label and the seal of the whole card), because later edits and label changes follow
+the Atlas's own review.
 
     python3 tools/paper_gate.py                         # check every record
     python3 tools/paper_gate.py --paper-text DIR        # also find each quote in the paper's own LaTeX (DIR/<arxiv id>/)
@@ -32,6 +35,10 @@ What it checks, and why each rule is there:
    and stands word for word in the card's notes. One that contradicts a claim on the card must also stand in its plain
    text. The list is part of what the reader of the whole card signs, after looking through the paper for more. A
    program cannot notice a disagreement that nobody wrote down; that part rests on the reader.
+10. **Measured numbers.** A ``sourced`` claim may hold only numbers that stand in its quote, and must carry a premise that
+    starts "Not checked:" and says what was taken on trust, such as the raw data. A ``modelled`` claim names a script in
+    ``lean-papers/checks/``; the gate reruns it, and every number in the claim must stand in the quote or in a line the
+    script printed. Neither shows that a measurement is right.
 """
 
 from __future__ import annotations
@@ -49,6 +56,7 @@ from ruamel.yaml import YAML
 ROOT = Path(__file__).resolve().parents[1]
 INTAKE = "lean-papers/intake"
 LEAN = "lean-papers"
+CHECKS = "lean-papers/checks"
 KINDS = ("proved", "sourced", "modelled")
 ENTRY_LABEL = "CONJECTURE"
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
@@ -63,9 +71,12 @@ def squash(text: object) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
 
 
-def seal(claim: dict, lean_text: str) -> str:
-    """What the second reader signs: the sentence, the quote and its place, the premises, the theorems, the Lean file."""
+def seal(claim: dict, lean_text: str, script_text: str = "") -> str:
+    """What the second reader signs: the sentence, quote, place, premises and theorems, and the Lean file or script."""
     body = {k: claim.get(k) for k in ("id", "says", "quote", "where", "how", "theorems", "needs")}
+    if claim.get("how") == "modelled":
+        body |= {"rerun": claim.get("rerun"), "result": claim.get("result")}
+        body["script"] = hashlib.sha256(script_text.encode()).hexdigest()
     raw = json.dumps(body, sort_keys=True, ensure_ascii=False) + hashlib.sha256(lean_text.encode()).hexdigest()
     return hashlib.sha256(raw.encode()).hexdigest()[:16]
 
@@ -81,6 +92,21 @@ def numbers(text: str) -> set[str]:
     return {n for n in _NUMBER.findall(text) if float(n) > 10 or "." in n}
 
 
+def all_numbers(text: object) -> set[float]:
+    """Every number in the text, small ones too, but not a digit that is part of a name such as M2."""
+    return {float(n) for n in re.findall(r"(?<![A-Za-z\d.])\d+(?:\.\d+)?", str(text or ""))}
+
+
+def rerun(root: Path, name: object) -> tuple[str, str]:
+    """The script's text and what it prints; both empty if it is not a plain file in the checks folder or it fails."""
+    folder = (root / CHECKS).resolve()
+    path = (folder / str(name or "")).resolve()
+    if path.parent != folder or path.suffix != ".py" or not path.is_file():
+        return "", ""
+    out = subprocess.run([sys.executable, "-I", str(path)], capture_output=True, text=True, timeout=120, check=False)
+    return path.read_text(encoding="utf-8"), out.stdout if out.returncode == 0 else ""
+
+
 def find_card(root: Path, card_id: str) -> dict | None:
     for path in sorted((root / "atlas" / "crosslinks").glob("*.yaml")):
         if re.search(rf"^id:\s*['\"]?{re.escape(card_id)}['\"]?\s*$", path.read_text(encoding="utf-8"), re.MULTILINE):
@@ -89,8 +115,8 @@ def find_card(root: Path, card_id: str) -> dict | None:
 
 
 def paper_text(folder: Path, arxiv: str) -> str:
-    """The paper's LaTeX, comments removed, whitespace squashed."""
-    files = sorted((folder / arxiv).rglob("*.tex"))
+    """The paper's LaTeX, comments removed, whitespace squashed; ``.txt`` files hold text taken from its figures."""
+    files = sorted(f for f in (folder / arxiv).rglob("*") if f.suffix in (".tex", ".txt"))
     return squash("\n".join(re.sub(r"(?<!\\)%.*", "", f.read_text(encoding="utf-8", errors="replace")) for f in files))
 
 
@@ -129,8 +155,11 @@ def check_rejected(rec: dict, card: dict, told: str, text: str | None) -> list[s
 
 
 def check(rec: dict, card: dict | None, sources: dict[str, dict], lean_text: str, text: str | None = None,
-          entry: bool = True) -> list[str]:
-    """Every problem with one intake record; an empty list is a pass. ``entry`` is off for a record already let in."""
+          entry: bool = True, scripts: dict[str, tuple[str, str]] | None = None) -> list[str]:
+    """Every problem with one intake record; an empty list is a pass.
+
+    ``entry`` is off for a record already let in. ``scripts`` maps a script to its text and what it printed.
+    """
     bad: list[str] = []
     paper, claims = rec.get("paper") or {}, rec.get("claims") or []
     if not claims:
@@ -146,6 +175,20 @@ def check(rec: dict, card: dict | None, sources: dict[str, dict], lean_text: str
             for t in c.get("theorems") or []:
                 if t not in theorems:
                     bad.append(f"{cid}: no public theorem {t!r} in {rec.get('lean')}")
+        script_text, printed = (scripts or {}).get(str(c.get("rerun")), ("", ""))
+        if c.get("how") == "sourced":
+            loose = all_numbers(c.get("says")) - all_numbers(c.get("quote"))
+            bad += [f"{cid}: a number the quote does not have: {n:g}" for n in sorted(loose)]
+            if not any(squash(n).startswith("Not checked:") for n in c.get("needs") or []):
+                bad.append(f"{cid}: sourced, but no premise says what was not checked")
+        if c.get("how") == "modelled":
+            result = [squash(line) for line in c.get("result") or []]
+            lines = [squash(line) for line in printed.splitlines()]
+            if not result or not printed:
+                bad.append(f"{cid}: modelled, but its script or result is missing, or the script fails")
+            bad += [f"{cid}: the script does not print: {line!r}" for line in result if line not in lines]
+            loose = all_numbers(c.get("says")) - all_numbers(c.get("quote")) - all_numbers(" ".join(result))
+            bad += [f"{cid}: a number neither the quote nor the script has: {n:g}" for n in sorted(loose)]
         for field in ("says", "quote", "where"):
             if not squash(c.get(field)):
                 bad.append(f"{cid}: {field} is empty")
@@ -156,7 +199,7 @@ def check(rec: dict, card: dict | None, sources: dict[str, dict], lean_text: str
         read = c.get("read") or {}
         if not read.get("by") or read.get("by") == rec.get("extracted_by"):
             bad.append(f"{cid}: needs a second reader, not the extractor")
-        elif read.get("seal") != seal(c, lean_text):
+        elif read.get("seal") != seal(c, lean_text, script_text):
             bad.append(f"{cid}: changed since the second reader read it")
 
     src = sources.get(paper.get("source"))
@@ -213,9 +256,10 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         rec = load(path)
         lean = root / LEAN / str(rec.get("lean") or "")
         lean_text = lean.read_text(encoding="utf-8") if lean.is_file() else ""
+        scripts = {str(c["rerun"]): rerun(root, c["rerun"]) for c in rec.get("claims") or [] if c.get("rerun")}
         if args.seals:
             for c in rec.get("claims") or []:
-                print(path.stem, c.get("id"), seal(c, lean_text))
+                print(path.stem, c.get("id"), seal(c, lean_text, scripts.get(str(c.get("rerun")), ("", ""))[0]))
             card = find_card(root, str(rec.get("card")))
             if card is not None:
                 print(path.stem, "card", card_seal(card, rec.get("rejected")))
@@ -223,7 +267,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         arxiv = str((rec.get("paper") or {}).get("arxiv"))
         text = paper_text(args.paper_text, arxiv) if args.paper_text else None
         bad = check(rec, find_card(root, str(rec.get("card"))), sources, lean_text, text,
-                    entry=not (args.base and on_base(root, args.base, path)))
+                    entry=not (args.base and on_base(root, args.base, path)), scripts=scripts)
         failed += bool(bad)
         print(f"{path.stem}: {'pass' if not bad else 'STOP'} ({len(rec.get('claims') or [])} claims)")
         for b in bad:
