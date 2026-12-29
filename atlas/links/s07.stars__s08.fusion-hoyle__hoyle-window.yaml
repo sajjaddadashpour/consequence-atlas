@@ -10,7 +10,7 @@ sources:
 - adams2019
 - kragh2010
 status: contested
-notes: 'PASS inside strong +/-0.5% (Oberhummer, Csoto & Schlattl 2000) and alpha +/-2% (Epelbaum et al. 2013, PRL 110, 112502). CONTESTED alpha 2-4% (outside Epelbaum 2013, inside Oberhummer 2000''s Coulomb window) or outside the window altogether: models predict C or O output drops by orders of magnitude; Adams 2019 argues viable universes remain. Kragh 2010 on the history of the Hoyle story. Lock C1b (Chemist). UPDATE NOTE (source check, 2026-12-25): an update by three of the Epelbaum 2013 authors (Lahde, Meissner & Epelbaum 2020, sec. 4) gives a tolerance of about 2.5% in alpha for a 100 keV shift of the Hoyle state and about 7.5% for the 300 keV shift that oxygen production in very metal-poor stars allows. The windows here are not changed; the 2% edge is the older, stricter value.'
+notes: 'PASS inside strong +/-0.5% (Oberhummer, Csoto & Schlattl 2000) and alpha +/-2% (Epelbaum et al. 2013, PRL 110, 112502). CONTESTED alpha 2-4% (outside Epelbaum 2013, inside Oberhummer 2000''s Coulomb window) or outside the window altogether: Oberhummer 2000 finds carbon or oxygen output cut by factors of 30 to 1000 outside its window; Adams 2019 argues viable universes remain. Kragh 2010 on the history of the Hoyle story. Lock C1b (Chemist). UPDATE NOTE (source check, 2026-12-25): an update by three of the Epelbaum 2013 authors (Lahde, Meissner & Epelbaum 2020, sec. 4) gives a tolerance of about 2.5% in alpha for a 100 keV shift of the Hoyle state and about 7.5% for the 300 keV shift that oxygen production in very metal-poor stars allows. The windows here are not changed; the 2% edge is the older, stricter value. DIAL NOTE (source check, 2026-12-27): the 0.5% is a change in the strength of the force between nucleons in Oberhummer 2000''s model of carbon-12; reading it as the same change on the strong dial is this atlas''s assumption.'
 plain:
   summary: "Stars make carbon and oxygen only while the strong force and the fine-structure constant stay within windows around their real values, taken from more than one study and not a single agreed range."
   says: This link joins 'stars' to 'the fusion chain that makes carbon and oxygen'. It says the step
@@ -23,10 +23,21 @@ plain:
     covers the history of the Hoyle story. A 2020 update by three of the 2013 authors
     finds that some stars could tolerate up to about 7.5% in the fine-structure constant.'
   result: Inside both windows the step passes. In the 2 to 4% band it is contested. Outside the window
-    altogether, the models predict that carbon or oxygen output drops by orders of magnitude, although
+    altogether, Oberhummer and colleagues find carbon or oxygen output cut by factors of 30 to 1000, although
     Adams argues viable universes remain.
   would_change_mind: "A better calculation of how carbon and oxygen yields depend on these constants would move the windows. The windows come from different studies of different quantities; see the Hoyle-state fine-tuning card."
   why_matters: It is the point where the atlas's stage map decides whether a universe with different
     constants can still make carbon and oxygen, so it changes how the map looks when you move the
     dials.
   written_by: Physicist (prototype; field owner to check)
+confirmed:
+- team: claude
+  by: Gardener
+  date: '2026-12-27'
+  checked: [sources, label, text, numbers]
+  note: "Opened Oberhummer 2000, Epelbaum 2013 and Lahde 2020 on arXiv: 0.5% strong, 4% Coulomb, about 2% in alpha, and 2.5% or 7.5% for 100 or 300 keV all match. Adams 2019 (his section on the triple-alpha reaction was out of reach) and Kragh 2010 were read as abstracts only; both support what they are cited for. Changed: orders of magnitude became the factors of 30 to 1000 the paper gives, and the note now says the strong dial is our reading of its 0.5%. Window and label left as they are."
+  how: sourced
+  evidence:
+    source: "oberhummer2000"
+    where: "Abstract"
+    quote: "outside a narrow window of 0.5 and 4% of the values of the strong and Coulomb forces, respectively, the stellar production of carbon or oxygen is reduced by factors of 30 to 1000"

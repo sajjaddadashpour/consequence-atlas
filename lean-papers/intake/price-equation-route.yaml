@@ -1,0 +1,92 @@
+paper:
+  arxiv: '2612.38182'
+  version: 1
+  title: 'Proofs and refutations: Notes on the selectional Price equation'
+  first_author: Pradeep Pillai
+  year: 2026
+  source: pillai2026-price-notes
+extracted_by: claude (project thread)
+lean: PaperTests/Outside/Price.lean
+card: x.biology.price-equation-route
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-28'
+  seal: 30fd3208bf5cb38a
+claims:
+- id: c1
+  says: For any start and end state, mean fitness times the change in the mean trait equals the covariance of 
+    fitness with the starting trait plus the mean of fitness times trait change; this classic form of the 
+    Price equation is exact algebra.
+  quote: \overline{w} \left( \overline{ w_{_\mathrm{rel}} \, \varphi'} - \overline{\varphi_0} \right) \; &= \;
+    \mathrm{Cov}\left[ W ,\, \Phi_0 \right] \; +\; \mathbb{E} \left[ W \cdot \Delta \Phi \right]
+  where: Introduction, eq. (4)
+  how: proved
+  theorems:
+  - classic_identity
+  needs:
+  - 'Premise: mean fitness is not zero (someone is left at the end).'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 9edaae9f944ed63e
+- id: c2
+  says: 'When selection and transmission are instead added up along the way, as growth and trait change happen together,
+    their sum depends on the route: no function of the start and end states alone gives it.'
+  quote: there exists no possible state function $F$ for the property, such that $P=\Delta F = 
+    \int_{F_1}^{F_2}dF$ will hold
+  where: Box 2, Proposition (non-measurability of the selectional Price equation)
+  how: proved
+  theorems:
+  - total_depends_on_route
+  needs:
+  - "Premise: selection and transmission along a route are defined by the paper's integrals, with averages taken
+    over the starting population."
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: a97dc1913b25420e
+- id: c3
+  says: 'One piece does not depend on the route: selection plus the covariance part of transmission always equals
+    the covariance of final fitness with the final trait.'
+  quote: regardless of the path of system change. Furthermore, this maximum possible selection effect will 
+    also be equivalent to the sum of the covariance subcomponents of both $\overline{V}$ and $\overline{T}$.
+  where: Box 1, Proposition (path-independency of maximum selection effect)
+  how: proved
+  theorems:
+  - covariance_part_route_free
+  needs:
+  - 'Premise: sizes and traits change smoothly in time, and starting shares add to one.'
+  - "Premise: selection and the covariance part of transmission are defined by the paper's integrals, with each
+    group's size measured relative to its start."
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 5a96853c2b26df24
+rejected:
+- id: r1
+  says: 'The paper disagrees with the first claim: it concludes that the classic form "is not, properly speaking,
+    an identity". Its reason is that the change a population really goes through, added up along the way, depends
+    on the route and in general is not what the classic form measures.'
+  quote: we claim that the standard form of the Price equation used in the current literature is not, properly
+    speaking, an identity, and cannot be used to  measure or partition total evolutionary change.
+  where: Abstract; repeated in the Introduction and in Notes 4 and 5
+  contradicts:
+  - c1
+  plain: 'For before-and-after snapshots, the two sides of the classic equation always match, and that is all we
+    claim for it. The paper itself concludes otherwise: that this equation "is not, properly speaking, an identity",
+    because it does not in general measure the change added up along the way.'
+- id: r2
+  says: The paper also calls the classic form "a conditional equality that only holds under particular 
+    circumstances". Taken as a statement about its two sides for given start and end states, that conflicts 
+    with the first claim, which is proved and which the paper itself obtains by algebra. The special 
+    circumstances the paper describes (all growth first, then all trait change) are those in which the classic
+    terms equal the selection and transmission added up along the way. This card does not say that they do so 
+    in general.
+  quote: These facts render the classic form of the selectional Price expression, $P^*= S^* + \overline{T^*}$,  
+    a mathematical \emph{non}-identity -- a simple equation that establishes a conditional equality that only 
+    holds under particular circumstances.
+  where: Discussion and Conclusions, last paragraph; also its first paragraph and the end of Note 5
+  contradicts:
+  - c1
+  plain: It also says that the equality "only holds under particular circumstances". Those are the cases where
+    the snapshot terms equal the change added up along the way; the snapshot sums themselves always match.

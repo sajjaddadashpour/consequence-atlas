@@ -1,0 +1,74 @@
+paper:
+  arxiv: '2611.14293'
+  version: 2
+  title: Tidal potential measured with distant optical clocks
+  first_author: Lei Hou
+  year: 2026
+  source: hou2026-clock-tide
+extracted_by: claude (project thread)
+card: x.physics.clocks-feel-tides
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-28'
+  seal: 97e6f24078563efc
+claims:
+- id: c1
+  says: Over 353 days, the frequency ratio of two optical clocks 692 km apart changed with the predicted 
+    solid-Earth and ocean-loading tide, with a fitted strength of 0.95 ± 0.11, where one would be full 
+    agreement.
+  quote: Using strontium and ytterbium clocks 692 km apart, we measure over 353 days a response of 0.95 ± 0.11
+    to the combined solid-Earth and ocean-loading tide
+  where: Abstract; main text, Fig. 3a (the response A, where A = 1 is agreement)
+  how: sourced
+  needs:
+  - "Not checked: the clocks' raw data, the fits and the error estimates; the paper's numbers are taken as printed."
+  - 'Premise: 545.9 hours of data were kept, from five campaigns spread over the 353 days, not one unbroken run.'
+  - 'Premise: a constant offset was fitted to each of 54 stretches of data, so only changes in time are tested,
+    not the fixed difference between the clocks.'
+  - 'Premise: 0.11 is one standard error and the test is of the two tides together; the paper does not resolve ocean
+    loading alone.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 22cbedf5800b57ff
+- id: c2
+  says: Fitted with its size and timing left free, the main lunar half-day (M2) tidal wave in the frequency 
+    ratio of two optical clocks in Shanghai and Wuhan has an amplitude of about 4.50 parts in a billion 
+    billion; the predicted 4.77 lies about 0.4 standard errors away.
+  quote: combine to a fractional-frequency amplitude of \(4.77\times10^{-18}\)
+  where: Main text (prediction); Table S2b (fit coefficients); Table 1 (signal-to-error ratio 7.02)
+  how: modelled
+  rerun: clock_tide.py
+  result:
+  - free lunar amplitude 4.50
+  - gap to prediction in standard errors 0.4
+  needs:
+  - "Not checked: the clocks' raw data, the fits and the error estimates; the paper's numbers are taken as printed."
+  - "Premise: the amplitude is worked out from the paper's two printed coefficients, and its standard error from
+    the printed signal-to-error ratio; this compares size only, not timing."
+  - 'Premise: 4.77 is taken as printed, with no correction of ours for the slow 18.6-year change in the lunar tide.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: 1bda3caa8222570d
+- id: c3
+  says: The solid-Earth part of the predicted main lunar half-day (M2) tidal wave in the frequency ratio of 
+    the optical clocks in Shanghai and Wuhan, 3.41 parts in a billion billion, comes out the same when 
+    recomputed from the clocks' positions and standard tidal constants.
+  quote: Solid Earth tide, 3.41
+  where: Fig. 1c
+  how: modelled
+  rerun: clock_tide.py
+  result:
+  - solid Earth difference recomputed 3.41
+  - solid Earth plus loading 4.77
+  needs:
+  - "Premise: an Earth that responds at once to the main lunar half-day pull, with the tidal constants of the IERS
+    Conventions (2010) and the paper's value 0.29801 for how the Earth's own bulge adds to the pull."
+  - "Not checked: the ocean-loading part, 1.42 parts in a billion billion, which needs an ocean-tide model; only
+    the paper's sum of the two parts was checked."
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-26'
+    seal: f9c57beba3d114ac
+rejected: []
