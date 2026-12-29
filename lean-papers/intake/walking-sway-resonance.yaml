@@ -1,0 +1,105 @@
+paper:
+  arxiv: '2612.34084'
+  version: 1
+  title: The limits of roly-poly-like stabilization in bipedal walking
+  first_author: Ryo Iba
+  year: 2026
+  source: iba2026-roly-poly-walking
+extracted_by: claude (project thread)
+card: x.biology.walking-sway-resonance
+card_read:
+  by: second reader (Claude, separate session)
+  date: '2026-12-29'
+  seal: cd37c97e574eba97
+claims:
+- id: c1
+  says: In a model walker whose ground forces all point at one spot on the trunk, the walk is unstable when 
+    the spot is 0.1 m below the centre of mass, stable when it is 0.2 m above, and unstable again at 0.5 m 
+    above, where the trunk's sway flips side with every step and grows, as in parametric resonance.
+  quote: when the VPP exceeded the upper limit, the posture angle oscillated with a period approximately twice
+    the step period (i.e., approximately equal to the gait period), while its amplitude progressively 
+    increased until the model eventually fell
+  where: Results, stability with respect to VPP height (Fig. 2D-F)
+  how: modelled
+  rerun: walking_resonance.py
+  result:
+  - 'pivot -0.1 m: unstable, tips to one side, growth per step 5.65'
+  - 'pivot +0.2 m: stable, growth per step 0.97'
+  - 'pivot +0.5 m: unstable, sway flips side each step, growth per step 1.51'
+  needs:
+  - "Premise: the paper's model walker: a stiff trunk on two springy legs without weight, moving in one plane, whose
+    push from the ground always points at one spot on the trunk's axis."
+  - 'Premise: one kind of steady walk was recomputed, at 1.16 m/s with the leg landing at 69 degrees, and at four
+    heights of the spot; leg stiffness was readjusted at each height to keep the speed; stable means that a small
+    nudge does not grow.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-29'
+    seal: faa0b2edcc0cd57a
+- id: c2
+  says: 'In the same model walker, the unstable heights form a band, not everything above a ceiling: with the spot
+    1.0 m above the centre of mass, a walk at the same speed and leg angle is stable again.'
+  quote: when the VPP height was increased further beyond this upper limit, stable periodic solutions 
+    reappeared at approximately $\eta=0.32$~m
+  where: Supplementary Information S2 (touchdown angles below 66 degrees)
+  how: modelled
+  rerun: walking_resonance.py
+  result:
+  - 'pivot +1.0 m: stable, growth per step 0.96'
+  needs:
+  - "Premise: the paper's model walker: a stiff trunk on two springy legs without weight, moving in one plane, whose
+    push from the ground always points at one spot on the trunk's axis."
+  - 'Premise: one kind of steady walk was recomputed, at 1.16 m/s with the leg landing at 69 degrees, and at four
+    heights of the spot; leg stiffness was readjusted at each height to keep the speed; stable means that a small
+    nudge does not grow.'
+  - "Premise: the paper's text describes the return of stability only for legs landing at less than 66 degrees;
+    its Fig. S3A also shows stable walks near 69 degrees with the spot at 2.4 m, without comment. Stability at 1.0
+    m and 69 degrees is our own result."
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-29'
+    seal: bb207888e2a167cd
+- id: c3
+  says: In eleven people walking at one fixed speed, the measured spot was lower when steps took longer over 
+    most of the tested range, and rose slightly again at the longest step times.
+  quote: over most of the range of step periods examined in the experiment, VPP height decreased with 
+    increasing step period, with the rate of decrease becoming progressively smaller as step period increased.
+    However, at longer step periods, VPP height began to increase slightly.
+  where: Supplementary Information S4
+  how: sourced
+  needs:
+  - "Not checked: the walking measurements and their statistics; the paper's results are taken as printed."
+  - 'Premise: the paper reads this fall as agreeing with its model, where longer steps lower the upper edge of the
+    stable range; the measurements do not show that resonance is the cause. They come from healthy young men on
+    a treadmill, stepping to a metronome.'
+  read:
+    by: second reader (Claude, separate session)
+    date: '2026-12-29'
+    seal: c46235cadd2704db
+rejected:
+- id: r1
+  says: "The paper also states its result without the second claim's limit: it says that \"there is an upper limit
+    to the VPP height at which posture can be stabilized during walking, beyond which posture becomes unstable\"\
+    \ (VPP is its name for the spot). It also says that \"all periodic solutions analysed were unstable\" above
+    0.6 m, but the map it shows stops just above that height. In the model the instability holds only up to a point:
+    higher still, the walk becomes stable again, as the paper's own discussion and supplement report for walks with
+    legs landing at less than 66 degrees."
+  quote: there is an upper limit to the VPP height at which posture can be stabilized during walking, beyond 
+    which posture becomes unstable through parametric resonance
+  where: Results, start of the section on the hypothesis; the Abstract has similar wording; the 0.6 m sentence
+    is in the Results on stability
+  contradicts:
+  - c2
+  plain: "The paper's main text speaks of an upper limit \"beyond which posture becomes unstable\". In our recomputation
+    that is not the whole story: put the spot much higher still and the model walks steadily again. The paper says
+    this itself for some other walks."
+- id: r2
+  says: "The paper's main text sums up the measurements as an overall fall: \"as the step period increased, the
+    VPP tended to be formed at lower positions with reduced variability\". Its main figure shows a slight rise at
+    the longest step times, but only the supplement states it in words; the third claim includes it."
+  quote: as the step period increased, the VPP tended to be formed at lower positions with reduced variability
+  where: Results, experimental test; the Abstract has similar wording
+  contradicts:
+  - c3
+  plain: The paper's main text describes an overall fall; its supplement says in words that the spot rose 
+    slightly again at the longest step times.
