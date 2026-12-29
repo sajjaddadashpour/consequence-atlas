@@ -351,3 +351,10 @@ constants; the gate reruns it every time. Neither shows that the measurement is 
 The readers were also tested on errors that nobody planted: formulas and numbers that authors published and later
 corrected themselves. Each passage goes to one reader as first published and to another as corrected, so the test
 measures false alarms as well as misses.
+
+**A referee first (third batch).** Before any claim is taken, a reader who has seen no draft reads the whole paper as a
+referee: which results hold, which are overstated, and where the paper disagrees with itself. The claims are chosen
+after that. In the third batch this kept two overstated conclusions off the cards. The second readers then judged a list
+of sentences before they saw the card, some of them wrong on purpose, and only then read the card. They are asked for
+two things that no program can check: every statement of the paper that disagrees with the card, and whether each
+sentence can be understood alone.

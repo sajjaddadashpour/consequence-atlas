@@ -1,0 +1,58 @@
+id: x.biology.outbreak-size-floor
+a:
+  field: mathematics
+  pattern: 'Inequalities between means: the geometric mean of two different positive numbers is always below their
+    logarithmic mean.'
+b:
+  field: biology
+  pattern: 'The final size of an epidemic: how many people an outbreak reaches before it dies out, given how many
+    each case infects at the start (the basic reproduction number R0).'
+connection: 'In the standard well-mixed epidemic model, an outbreak with a basic reproduction number R0 above 1
+  always reaches more than 1 - 1/R0² of the people; this follows from the geometric mean being smaller than the
+  logarithmic mean. In the same model, the floor 1 - 1/R0² is never more than about 6% below the exact outbreak
+  size, as a share of that size; this relative shortfall is largest near R0 = 2.25. In a model with age groups and
+  surveyed contact patterns, the floor of the well-mixed model no longer holds: at R0 = 2 it overestimates the outbreak
+  size, by a median of 7% over eight countries.'
+label: CONJECTURE
+support: mathematics
+claim: pattern
+link_type: entails
+breaks_if: An error in how the Lean statement copies the final-size equation, or a value of R0 above 1 where 
+  the exact solution lies below the formula, or the formula falls short by more than about 6% of the exact 
+  size; or a rerun of the model with age groups in which the formula stays a floor at R0 = 2.
+sources:
+- maier2026-outbreak-size
+status: active
+proposed_by: claude
+notes: "Premise: a well-mixed population, where anyone can infect anyone, with nobody immune and almost nobody infected
+  at the start, no reinfection, no change in behaviour and no chance effects (a real outbreak can die out early),
+  so that the final-size equation holds. Premise: the outbreak reaches some people but not all; the proof shows
+  that such a solution exists whenever R0 is above 1. Premise: the 6% is the result of a fine numerical scan over
+  R0, not a proof. Not checked: the age-structured model and its contact data; the paper's numbers are taken as
+  printed. Premise: the error was as high as 17% for one country, Italy, and it grows closer to the epidemic threshold;
+  for larger R0 the formula becomes too low again. How it was checked: the first sentence is proved in Lean with
+  Mathlib (lean-papers/PaperTests/Outside/Outbreak.lean) from these premises; the second was recomputed by lean-papers/checks/outbreak_size.py;
+  the third was read in the paper. The record is lean-papers/intake/outbreak-size-floor.yaml. A proof shows that
+  the claim follows from the premises, not that real epidemics meet them. The floor is a poor guide to who escapes:
+  the share never infected falls much faster than 1/R0² when R0 is large. One unrefereed preprint; this card enters
+  at CONJECTURE. Only the claims above were taken from the paper; the rest of it was not checked."
+evidence_rung: 0
+model_exists: true
+model_refs:
+- maier2026-outbreak-size
+plain:
+  summary: A very short formula gives a guaranteed minimum for how many people a simple epidemic model says 
+    will be infected.
+  says: 'If each case infects R0 others at the start, simple epidemic models say what share of people will have
+    been infected in the end, but the exact answer has no simple formula. The formula 1 - 1/R0² gives a floor: the
+    outbreak in the model always reaches more people than that. The reason is an old fact about two kinds of average.'
+  evidence: One new preprint that has not been peer reviewed. A computer checked the reasoning behind the 
+    floor step by step (in Lean), and we recomputed how far off it can be. The test with age groups was read 
+    in the paper, not repeated.
+  result: In the simple model the formula is never more than about 6% too low. Once people of different ages 
+    meet each other unevenly, it can be too high instead, so there it is only an estimate.
+  would_change_mind: A mistake in how the epidemic equation was copied for the check, or a rerun of the model 
+    with age groups that gives a different picture.
+  why_matters: 'It lets anyone see quickly how a change in spread changes the size of an outbreak. It is not a forecast:
+    real people change their behaviour, may already be immune or be infected again, and do not mix evenly.'
+  written_by: Claude (first draft, 2026-12-29; field owner to check)
