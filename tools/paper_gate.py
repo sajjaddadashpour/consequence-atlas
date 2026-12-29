@@ -5,11 +5,11 @@ claims that were rejected or that disagree with the card, and the card itself. T
 source list and the Lean files, reruns the check scripts, and answers *pass* or says what is wrong. It never writes
 anything and never raises a label.
 
-It is a gate at entry: with ``--base``, as in CI, a record already on the base branch skips the two rules that only make
-sense on the way in (the CONJECTURE label and the seal of the whole card), because later edits and label changes follow
-the Atlas's own review.
+It is a gate at entry: with ``--base``, as in CI, a record already on the base branch skips the rules that only make
+sense on the way in (the CONJECTURE label, the seal of the whole card, and rule 11 for records from before it), because
+later edits and label changes follow the Atlas's own review.
 
-    python3 tools/paper_gate.py                         # check every record
+    python3 tools/paper_gate.py                         # check every record as if it were new
     python3 tools/paper_gate.py --paper-text DIR        # also find each quote in the paper's own LaTeX (DIR/<arxiv id>/)
     python3 tools/paper_gate.py --base origin/main      # as CI runs it on a pull request
     python3 tools/paper_gate.py --seals                 # print the seal each claim should carry after a reading
@@ -39,6 +39,10 @@ What it checks, and why each rule is there:
     starts "Not checked:" and says what was taken on trust, such as the raw data. A ``modelled`` claim names a script in
     ``lean-papers/checks/``; the gate reruns it, and every number in the claim must stand in the quote or in a line the
     script printed. Neither shows that a measurement is right.
+11. **Reach.** Each new claim carries a ``reach`` form (``verify/reach.py``): what the claim is about beside what the
+    source measured, every limit the source states (where, who, when, condition, certainty) and how strong a tie each
+    text states, read by two readers who each saw one text. Different words need a premise, printed on the card, that
+    says why the step is fair. The form catches a reader who is careless, not one who is wrong.
 """
 
 from __future__ import annotations
@@ -54,6 +58,10 @@ from pathlib import Path
 from ruamel.yaml import YAML
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from verify import reach  # noqa: E402
+
 INTAKE = "lean-papers/intake"
 LEAN = "lean-papers"
 CHECKS = "lean-papers/checks"
@@ -74,6 +82,8 @@ def squash(text: object) -> str:
 def seal(claim: dict, lean_text: str, script_text: str = "") -> str:
     """What the second reader signs: the sentence, quote, place, premises and theorems, and the Lean file or script."""
     body = {k: claim.get(k) for k in ("id", "says", "quote", "where", "how", "theorems", "needs")}
+    if "reach" in claim:  # records from before rule 11 keep their seals
+        body["reach"] = claim["reach"]
     if claim.get("how") == "modelled":
         body |= {"rerun": claim.get("rerun"), "result": claim.get("result")}
         body["script"] = hashlib.sha256(script_text.encode()).hexdigest()
@@ -196,6 +206,8 @@ def check(rec: dict, card: dict | None, sources: dict[str, dict], lean_text: str
             bad.append(f"{cid}: lists no premise; each claim must stand on its own")
         if text is not None and squash(c.get("quote")) not in text:
             bad.append(f"{cid}: the quote is not in the paper")
+        if entry or "reach" in c:
+            bad += [f"{cid}: {b}" for b in reach.form_problems(c, None if text is None else lambda q: q in text)]
         read = c.get("read") or {}
         if not read.get("by") or read.get("by") == rec.get("extracted_by"):
             bad.append(f"{cid}: needs a second reader, not the extractor")
@@ -259,6 +271,8 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         scripts = {str(c["rerun"]): rerun(root, c["rerun"]) for c in rec.get("claims") or [] if c.get("rerun")}
         if args.seals:
             for c in rec.get("claims") or []:
+                for flag in reach.wording(c.get("says"), c.get("quote")):
+                    print(path.stem, c.get("id"), "look again:", flag)
                 print(path.stem, c.get("id"), seal(c, lean_text, scripts.get(str(c.get("rerun")), ("", ""))[0]))
             card = find_card(root, str(rec.get("card")))
             if card is not None:

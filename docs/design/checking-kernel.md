@@ -358,3 +358,36 @@ after that. In the third batch this kept two overstated conclusions off the card
 of sentences before they saw the card, some of them wrong on purpose, and only then read the card. They are asked for
 two things that no program can check: every statement of the paper that disagrees with the card, and whether each
 sentence can be understood alone.
+
+## Claims that outrun their sources (Dec 29, 2026)
+
+The owner asked for four checks suggested by the checks of the heaviest claims, where every error sat between a proof
+and the world: in a source, a condition or the wording. They extend the paper gate and the validator
+(`verify/reach.py`); there is no second kernel.
+
+1. **What was measured.** A claim from a paper names what it is about and what the source measured. A test record may do
+   the same (`measures`); if the two differ and no bridge is given, its verdict cannot be SURVIVED or KILLED.
+2. **Scope.** Each limit the source states (where, who, when, condition, certainty) must be carried by the claim or by a
+   printed premise. "None" is refused when the quote itself says "if", "may" or "mice".
+3. **Wording.** Two readers each see one text, the claim or the quote, and say how strong a tie it states: describes,
+   no link, linked, may cause, causes. The claim may not be stronger. `python3 -m verify.reach` also lists records whose
+   words disagree with their own recorded result; it is a work list and stops nothing.
+4. **Known errors stay caught.** `verify/tests/fixtures/reach_bugs.yaml` holds real corrected errors, before and after.
+
+**What they are worth.** The known errors shaped the checks, so passing them says little. Two outside sets were scored:
+
+| Set, labelled by its own authors | Errors flagged | Fair ones flagged |
+|---|---|---|
+| Press releases that overstate the paper, words only (122 and 345) | 34% | 10% |
+| The same set, a sample read text by text, then compared (30 and 30) | 21 | 2 |
+| Claims an abstract contradicts or supports, SciFact, words only (265 and 508) | 31% | 19% |
+
+The press releases are the test set of Wright and Augenstein 2021 (arXiv:2108.13493), built on Sumner et al. 2014 and
+Bratton et al. 2019. A first word screen that also looked for hedges, sample words, absolutes and place names flagged 41%
+of the overstated and 41% of the fair ones: chance. Those signals were dropped, and the strength ladder was written on
+that set's 100 training pairs before the test pairs were scored.
+
+Limits: the hand-read sample had one reader (Claude), who saw claims and sources shuffled together, not two readers.
+"Describes" was placed below the other steps after scoring; leaving such pairs out gives 18 and 1. Only strength was
+tested on unseen errors; the rules for scope and measured quantity were not, because no labelled set was found. No
+program here knows that a region is wider than a country, or that a quote is the wrong passage. Readers still find that.

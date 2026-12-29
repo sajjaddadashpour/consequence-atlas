@@ -88,7 +88,7 @@ from ruamel.yaml.error import YAMLError as RuamelYAMLError
 from yaml.scanner import ScannerError
 from yaml.tokens import ScalarToken
 
-from verify import sources_resolve, teams
+from verify import reach, sources_resolve, teams
 from verify.gate import attest
 
 # Words YAML 1.1 treats as booleans and YAML 1.2 leaves as strings.
@@ -842,6 +842,7 @@ def _attempt_rules(
       rivals / relation, checked by _rival_set_rules). An attempt with status=contested
       must be pointed at (a.refs or b.refs) by a crosslink that sits in a rival_set;
     - a test-record needs test.lock and verdict_as_locked (the locked wording, never relabelled);
+    - a record that says what its test measured (measures) decides only a claim about that quantity;
     - fringe entries cannot be graded above CONJECTURE;
     - related ids that are not in this tree are warnings (they may live on another branch);
     - each explains.target must be a stage, dial or atlas link id (the causal spine), named once.
@@ -865,6 +866,7 @@ def _attempt_rules(
             issues.append(Issue(doc.path, f"test-record {who!r} needs test.lock"))
         if not data.get("verdict_as_locked"):
             issues.append(Issue(doc.path, f"test-record {who!r} needs verdict_as_locked"))
+    issues += [Issue(doc.path, f"attempt {who!r}: {problem}") for problem in reach.measured_problems(data)]
     if data.get("fringe") is True and label in {"ESTABLISHED", "MAINSTREAM-HYPOTHESIS"}:
         issues.append(Issue(doc.path, f"attempt {who!r} is fringe, so it cannot be {label}"))
     if data.get("verdict") == "OPEN" and data.get("kind") in {"test-record", "hypothesis"}:

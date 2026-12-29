@@ -1,0 +1,43 @@
+# Real errors found and corrected in the Atlas in December 2026, kept so that no change to verify/reach.py can lose them.
+# Each has the claim as it stood (before), as corrected (after), and the source's words. `form` is what a reader who has
+# read both writes down; `none` is filled in by the test. A known error proves only that the check still catches it.
+- id: paternity-region
+  before: Extra-pair paternity was about 1% per generation in historical Western Europe.
+  after: Extra-pair paternity among married couples ran from 0.4% to 5.9% in the Low Countries.
+  quote: Using patrilineal genealogies from the Low Countries, estimated EPP rates among married couples varied from 0.4% to 5.9%
+  measured: {before: Extra-pair paternity, after: Extra-pair paternity, source: EPP rates, bridge: "Premise: EPP stands for extra-pair paternity."}
+  limits:
+  - {kind: where, before: historical Western Europe, after: the Low Countries, source: the Low Countries}
+  - {kind: who, before: "", after: married couples, source: married couples}
+  - {kind: certainty, before: "", after: "", source: estimated, premise: "Premise: the rates are estimated."}
+  screen: range
+- id: holography-conjecture
+  before: Quantum gravity in AdS space is exactly equivalent to a conformal field theory on its boundary.
+  after: "Conjecture: quantum gravity in AdS space is exactly equivalent to a conformal field theory on its boundary."
+  quote: We will conjecture that the full quantum M/string-theory on AdS space is dual to the corresponding brane theory.
+  measured: {before: quantum gravity in AdS space, after: quantum gravity in AdS space, source: quantum M/string-theory on AdS space, bridge: "Premise: the string theory is the quantum gravity meant."}
+  limits:
+  - {kind: certainty, before: "", after: Conjecture, source: conjecture}
+- id: halos-dark-matter-only
+  before: CDM simulations over-predict central densities.
+  after: Dark-matter-only CDM simulations over-predict central densities.
+  quote: Dark-matter-only halos are too dense and too cuspy in their centers compared to many observed galaxies.
+  measured: {before: central densities, after: central densities, source: dense, bridge: "Premise: too dense in the centre is a central density too high."}
+  limits:
+  - {kind: condition, before: "", after: Dark-matter-only, source: Dark-matter-only}
+  - {kind: who, before: CDM simulations, after: CDM simulations, source: halos, bridge: "Premise: the halos are those of the simulations."}
+- id: erasure-average
+  before: Each erased record bit costs at least 0.018 eV at 300 K.
+  after: Each erased record bit costs, on average, at least 0.018 eV at 300 K.
+  quote: the mean dissipated heat per erased bit saturates at the Landauer bound
+  measured: {before: erased record bit costs, after: erased record bit costs, source: dissipated heat per erased bit, bridge: "Premise: the cost is the heat given off."}
+  limits:
+  - {kind: condition, before: "", after: on average, source: mean, bridge: "Premise: the mean is the average over many erasures."}
+- id: bits-sent-not-erased
+  before: Cells spend far more than the limit per bit erased.
+  after: Cells spend far more than the limit per bit sent.
+  quote: the energy cost per bit sent in the blowfly eye is several orders of magnitude above the thermodynamic minimum
+  measured: {before: per bit erased, after: per bit sent, source: per bit sent}
+  limits:
+  - {kind: who, before: Cells, after: Cells, source: blowfly eye, bridge: "Premise: only the blowfly eye was measured."}
+  screen: quantity
