@@ -5,7 +5,7 @@ a:
 b:
   field: physics
   pattern: "Stellar nucleosynthesis and stellar evolution models: hydrogen and helium burning in red-giant and asymptotic giant branch (AGB) stars, and explosive nucleosynthesis and mixing in supernovae."
-connection: "The grains are direct samples of individual stars, so their isotope ratios test nucleosynthesis models star by star. Zinner 1998 (review, abstract opened) states that most silicon carbide and corundum grains come from red giant and AGB stars and 'carry the isotopic signatures of H burning in the core and later of H and He burning in thin shells'; that diamond carries a supernova signature in its xenon; and that low-density graphite, silicon nitride and a subgroup of silicon carbide show a supernova origin through extinct 44Ti and large 28Si excesses. The review says the grains give new information on stellar evolution, nucleosynthesis, mixing in supernovae, galactic evolution and the age of the galaxy. Direction: chemistry (isotope measurement of minerals) → physics (stellar models), as a constraint; nothing in the grains causes the stellar physics. ESTABLISHED covers the stellar origin of the grain classes named and the fact that their isotopic patterns match H-, He-burning and supernova signatures. How tightly any one grain population pins a given model parameter is not claimed here."
+connection: "The grains are direct samples of individual stars, so their isotope ratios test nucleosynthesis models star by star. Zinner 1998 (review, abstract opened) states that most silicon carbide and corundum grains come from red giant and AGB stars and 'carry the isotopic signatures of H burning in the core and later of H and He burning in thin shells'; that diamond carries a supernova signature in its xenon (a later review, Lodders and Amari 2005, finds from carbon and nitrogen that the supernova share of the diamonds is probably not very large); and that low-density graphite, silicon nitride and a subgroup of silicon carbide show a supernova origin through extinct 44Ti and large 28Si excesses. The review says the grains give new information on stellar evolution, nucleosynthesis, mixing in supernovae, galactic evolution and the age of the galaxy. Direction: chemistry (isotope measurement of minerals) → physics (stellar models), as a constraint; nothing in the grains causes the stellar physics. ESTABLISHED covers the stellar origin of the grain classes named and the fact that their isotopic patterns match H-, He-burning and supernova signatures. How tightly any one grain population pins a given model parameter is not claimed here."
 label: ESTABLISHED
 support: mechanism
 claim: pattern
@@ -13,9 +13,10 @@ link_type: constrains
 breaks_if: "A major grain population whose isotopic pattern no stellar nucleosynthesis model can reproduce, or evidence that the anomalous isotope ratios arise from processes inside the early solar system (for example irradiation or mass-dependent fractionation) rather than in the parent stars."
 sources:
 - zinner1998-presolar
+- lodders-amari2005-presolar
 status: active
 proposed_by: chemist
-notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 10, grains half). Source check: Zinner 1998 DOI Crossref-verified and its abstract read; no later review was opened, so newer grain data are not cited and the card relies on one 1998 review. The second card proposed in that row, x.chemistry.solar-abundance-problem (Asplund 2009 and 2021, Basu and Antia 2008, MAINSTREAM-HYPOTHESIS, contested), is left for a separate commit because its sources have not been opened yet. Links to the existing nuclear-astrophysics cards: x.chemistry.hoyle-state-level (C and O production in red giants) and x.chemistry.al26-planetesimal-dehydration (another short-lived radionuclide, 26Al, read from meteorites)."
+notes: "Drafted 2026-12-04 (America/Regina) by Chemist (MAP.md row 10, grains half). Source check: Zinner 1998 DOI Crossref-verified and its abstract read; a later review, Lodders and Amari 2005, was opened on 2026-12-29. The second card proposed in that row, x.chemistry.solar-abundance-problem (Asplund 2009 and 2021, Basu and Antia 2008, MAINSTREAM-HYPOTHESIS, contested), is left for a separate commit because its sources have not been opened yet. Links to the existing nuclear-astrophysics cards: x.chemistry.hoyle-state-level (C and O production in red giants) and x.chemistry.al26-planetesimal-dehydration (another short-lived radionuclide, 26Al, read from meteorites)."
 evidence_rung: 1
 related:
 - x.chemistry.hoyle-state-level
@@ -25,7 +26,18 @@ plain:
   summary: Grains of stardust found in meteorites carry isotope fingerprints of the stars they came from, which tests how stars make elements.
   says: Some meteorites contain dust grains older than the Sun. Their isotope ratios are unlike anything formed in the solar system and match what models say red giant stars and supernovae produce. Measuring them in the lab is a direct check on those models.
   evidence: Laboratory isotope measurements on individual grains, summarised in a review by Zinner (1998).
-  result: Most silicon carbide and corundum grains come from red giant and late-stage (AGB) stars and show hydrogen- and helium-burning signatures. Some graphite, silicon nitride and silicon carbide grains, and diamond, show supernova signatures such as extinct titanium-44.
+  result: "Most silicon carbide and corundum grains come from red giant and late-stage (AGB) stars and show hydrogen- and helium-burning signatures. Some graphite, silicon nitride and silicon carbide grains show supernova signatures such as extinct titanium-44. The xenon in the tiny diamonds also points to supernovae, but probably only a small part of the diamonds came from them."
   would_change_mind: A large group of grains no stellar model can explain, or proof that the odd isotope ratios were made inside the early solar system instead of in other stars.
   why_matters: It ties the chemistry of meteorites to the physics of how stars build elements, the source of almost every atom heavier than helium.
   written_by: Chemist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, text]
+  note: "Opened the 2005 review by Lodders and Amari. It gives the same stellar sources: red giant and AGB stars for silicon carbide and corundum, supernovae for low-density graphite and silicon nitride. For diamond it says only a small share is probably from supernovae, and the plain text credited diamond with titanium-44, so both were corrected. The 1998 review's own abstract was not re-read. Label left as is."
+  how: sourced
+  evidence:
+    source: "lodders-amari2005-presolar"
+    where: "Section on presolar diamond"
+    quote: "not all presolar diamonds originate from supernovae and that the supernova contribution to the diamonds is probably not very large"
