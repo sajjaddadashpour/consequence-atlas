@@ -5,7 +5,7 @@ a:
 b:
   field: physics
   pattern: "All-sky radio and mid-infrared/optical quasar surveys (NVSS, CatWISE2020, Quaia) measure the matter number-count dipole amplitude and direction to test cosmic isotropy (the Cosmological Principle) directly against the Planck CMB kinematic velocity v_0 = 369.825 +/- 0.070 km/s toward (l, b) = (264.021 deg, 48.253 deg)."
-connection: "Special-relativistic aberration and Doppler shift (Ellis & Baldwin 1984) strictly tie the dipole in distant matter counts to the CMB kinematic dipole if the large-scale Universe is statistically isotropic and the CMB dipole is purely kinematic. Comparing measured quasar and radio dipoles against D_exp therefore tests whether an intrinsic super-horizon anisotropy exists or whether elevated amplitudes stem from survey selection functions, foregrounds (such as zodiacal light and Galactic dust), and mask covariance."
+connection: "Special-relativistic aberration and Doppler shift (Ellis & Baldwin 1984) strictly tie the dipole in distant matter counts to the CMB kinematic dipole if the large-scale Universe is statistically isotropic and the CMB dipole is purely kinematic. Refereed analyses report a dipole larger than this: 5.1 sigma for radio galaxies and quasars together (Secrest et al. 2022) and 5.4 sigma in three radio surveys, 3.67 +/- 0.49 times the expected size (Boehme et al. 2025). Whether the cause is cosmic or in the surveys is open. Comparing measured quasar and radio dipoles against D_exp therefore tests whether an intrinsic super-horizon anisotropy exists or whether elevated amplitudes stem from survey selection functions, foregrounds (such as zodiacal light and Galactic dust), and mask covariance."
 label: ESTABLISHED
 support: mechanism
 claim: cause
@@ -31,6 +31,8 @@ sources:
 - planck2018
 - secrest2021-catwise-dipole
 - williams2026-quaia-dipole
+- secrest2022-joint-dipole
+- bohme2025-radio-dipole
 related:
 - x.physics.dark-energy-question
 status: active
@@ -41,8 +43,19 @@ model_exists: false
 plain:
   summary: Our motion through the cosmos should make distant quasars and radio galaxies look slightly denser in the direction of the CMB dipole, giving a direct test of whether the Universe is the same in every direction.
   says: "Because the Solar System moves at about 370 km/s relative to the cosmic microwave background, special relativity predicts that distant galaxies and quasars should appear slightly brighter and more numerous ahead of us than behind us by a calculable amount (the Ellis-Baldwin formula). Measuring that excess across the whole sky checks whether the CMB dipole is purely from our motion and whether the Universe is truly isotropic on the largest scales."
-  evidence: "Earlier CatWISE quasar analyses (Secrest et al. 2021) found a dipole roughly twice as large as expected (~4.9 sigma). A December 2026 preprint (Williams, Storey-Fisher & Hogg, arXiv:2612.35505) reanalyzed Quaia and CatWISE with both maximum-likelihood and Bayesian forward modeling, finding tensions fall to ~1-3 sigma (free direction) and ~1-2 sigma (CMB direction) and depend strongly on zodiacal-light and selection-function modeling."
-  result: "The Ellis-Baldwin kinematic prediction is established physics; whether real quasar catalogs show an anomalous excess remains sensitive to survey systematics, with the 2026 Quaia/CatWISE reanalysis finding no decisive violation of cosmic isotropy."
+  evidence: "Earlier CatWISE quasar analyses (Secrest et al. 2021) found a dipole roughly twice as large as expected (~4.9 sigma), a joint radio and quasar study reached 5.1 sigma (Secrest et al. 2022), and a 2025 study of three radio surveys found 3.67 times the expected size (5.4 sigma). A December 2026 preprint (Williams, Storey-Fisher & Hogg, arXiv:2612.35505) reanalyzed Quaia and CatWISE with both maximum-likelihood and Bayesian forward modeling, finding tensions fall to ~1-3 sigma (free direction) and ~1-2 sigma (CMB direction) and depend strongly on zodiacal-light and selection-function modeling."
+  result: "The Ellis-Baldwin kinematic prediction is established physics; whether the excess seen in real catalogs is cosmic is open. Radio surveys show it at more than 5 sigma, while the 2026 Quaia/CatWISE reanalysis finds a weaker excess that depends on survey modeling."
   would_change_mind: "Independent all-sky surveys with tightly controlled selection functions confirming a >5 sigma dipole excess or misalignment would challenge the standard isotropic cosmological model."
   why_matters: "It fills a major observational gap in the atlas for direct, model-independent tests of the Cosmological Principle."
   written_by: Physicist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-30'
+  checked: [sources, numbers, text]
+  note: "Abstracts read for Secrest 2021 and Williams 2026, which are as stated. Two refereed results above 5 sigma were missing, Secrest 2022 and Boehme 2025, so the plain result read as more settled than it is; both were added after reading their abstracts. The label covers the kinematic prediction and the test, not its outcome. Ellis and Baldwin 1984 was not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "bohme2025-radio-dipole"
+    where: "Abstract"
+    quote: "we find that the source count dipole exceeds its expected value as the kinematic dipole amplitude from standard cosmology by a factor of $3.67 \\pm 0.49$"

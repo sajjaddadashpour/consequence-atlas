@@ -4,8 +4,8 @@ a:
   pattern: "Primordial tensor perturbations h_ij entering the cosmological horizon damp via free-streaming neutrinos (amplitude factor A_nu ~= 0.803), imprint first-order CMB B-mode polarization at f ~ 10^-19 to 10^-16 Hz, and source second-order scalar perturbations and extra relativistic radiation energy density through their quadratic stress-energy tensor S_mu_nu ~ (partial h)^2."
 b:
   field: physics
-  pattern: "CMB temperature and polarization measurements (Planck, BICEP/Keck, ACT) bound the primordial tensor-to-scalar ratio r_0.05 < 0.036 (95% C.L.) at large scales and cap the integrated high-frequency gravitational-wave energy density Omega_GW,0 h^2 via Delta N_eff radiation bounds and second-order tensor-induced scalar anisotropies."
-connection: "At first order, horizon-scale tensor modes generate curl-like (B-mode) CMB polarization whose absence constrains r_0.05 < 0.036, while their direct anisotropy falls steeply on sub-Mpc scales. At second order, the quadratic gravitational-wave stress-energy acts both as an extra relativistic radiation component (Delta N_eff) and, for pairs of nearly opposite wavevectors k_1 + k_2 = q, as an active scalar source analogous to cosmic defects whose unequal-time correlator drives acoustic oscillations on much larger scales 1/q. Together with Weinberg's free-streaming neutrino damping (which transfers comoving energy to neutrinos during horizon entry), these channels turn CMB anisotropies into multi-decade upper limits on primordial gravitational waves."
+  pattern: "CMB temperature and polarization measurements (Planck, BICEP/Keck, ACT) bound the primordial tensor-to-scalar ratio r_0.05 < 0.036 (95% C.L.) at large scales and cap the integrated high-frequency gravitational-wave energy density Omega_GW,0 h^2 via Delta N_eff radiation bounds and the mean second-order back-reaction of the waves on the expansion. Limits from second-order tensor-induced scalar anisotropies come from one unrefereed preprint (see notes)."
+connection: "At first order, horizon-scale tensor modes generate curl-like (B-mode) CMB polarization whose absence constrains r_0.05 < 0.036, while their direct anisotropy falls steeply on sub-Mpc scales. At second order, the quadratic gravitational-wave stress-energy acts as an extra relativistic radiation component (Delta N_eff). A December 2026 preprint adds a further channel, not yet refereed: pairs of nearly opposite wavevectors k_1 + k_2 = q act as an active scalar source, analogous to cosmic defects, that drives acoustic oscillations on much larger scales 1/q. Together with Weinberg's free-streaming neutrino damping (which transfers comoving energy to neutrinos during horizon entry), the established channels turn CMB anisotropies into multi-decade upper limits on primordial gravitational waves."
 label: ESTABLISHED
 support: mechanism
 claim: cause
@@ -20,7 +20,7 @@ steps:
   - weinberg2004-neutrino-gw
   - bicep-keck2021
 - from: "Direct CMB B-mode polarization at f ~ 10^-19 to 10^-16 Hz (r_0.05 < 0.036, 95% C.L.) and neutrino-damped sub-horizon waves (A_nu ~= 0.803) carrying quadratic stress-energy S_mu_nu ~ (partial h)^2"
-  to: "CMB extra-radiation (Delta N_eff) and second-order active-scalar upper limits on the integrated present-day energy density Omega_GW,0 h^2"
+  to: "CMB extra-radiation (Delta N_eff) and mean second-order back-reaction upper limits on the integrated present-day energy density Omega_GW,0 h^2"
   label: ESTABLISHED
   support: mechanism
   sources:
@@ -48,3 +48,14 @@ plain:
   would_change_mind: "A confirmed primordial B-mode detection, a precision measurement of extra relativistic radiation, or a breakdown of general-relativistic tensor propagation and neutrino damping would revise these bounds."
   why_matters: "It fills a central observational gap in the atlas: dozens of inflation and bounce cards list primordial gravitational waves as their key test, and this card records how the CMB actually constrains them."
   written_by: Physicist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-30'
+  checked: [sources, numbers, text]
+  note: "Abstracts read for Weinberg 2004, BICEP/Keck 2021 and Clarke 2020, and the preprint of Avgoustidis 2026 opened. The bound 0.036 is as stated, and a 35.6% loss of squared amplitude is the factor 0.803. The card put the effect of wave pairs on acoustic oscillations under its established label, but only the unrefereed preprint has it; Clarke 2020 uses the back-reaction averaged over space. That part is now marked as preprint. Label left as is."
+  how: sourced
+  evidence:
+    source: "bicep-keck2021"
+    where: "Abstract"
+    quote: "The likelihood analysis yields the constraint $r_{0.05}<0.036$ at 95% confidence."

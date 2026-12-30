@@ -5,7 +5,7 @@ a:
 b:
   field: physics
   pattern: "High-cadence photometric monitoring of millions of background stars in the Magellanic Clouds, M31, and the Galactic bulge bounds the halo compact-object dark matter fraction f(M) via Poisson event counts and finite-source suppression, excluding a full halo of compact objects across roughly 10^-10 M_sun to 10^3 M_sun."
-connection: "General relativity predicts that any compact mass passing near a stellar sightline creates a symmetric, achromatic magnification whose peak and duration encode lens mass, distance, and transverse speed. For sub-lunar masses (M ~ 10^-10 to 10^-7 M_sun), the Einstein angle shrinks below the stellar angular radius (rho > 1), suppressing peak magnification to sqrt(1 + 4/rho^2) and setting a finite-source floor below which optical/near-IR microlensing loses sensitivity. Null or low-count surveys therefore turn stellar light curves into direct, model-quantified upper limits on f_PBH(M)."
+connection: "General relativity predicts that any compact mass passing near a stellar sightline creates a symmetric, achromatic magnification whose peak and duration encode lens mass, distance, and transverse speed. For masses from a few Moons down (M ~ 10^-7 to 10^-10 M_sun), the Einstein angle shrinks below the stellar angular radius (rho > 1), suppressing peak magnification to sqrt(1 + 4/rho^2) and setting a finite-source floor below which optical/near-IR microlensing loses sensitivity. Null or low-count surveys therefore turn stellar light curves into direct, model-quantified upper limits on f_PBH(M)."
 label: ESTABLISHED
 support: mechanism
 claim: cause
@@ -30,6 +30,7 @@ sources:
 - witt1994-finite-source
 - mroz2024-ogle-lmc-pbh
 - rubin2026-roman-lmc-pbh
+- niikura2019-hsc-m31
 related:
 - x.attempt.pbh-dm
 - x.attempt.macho
@@ -47,3 +48,14 @@ plain:
   would_change_mind: "A clean, confirmed population of achromatic microlensing events matching halo kinematics and finite-source predictions—or a breakdown of general-relativistic light deflection—would revise the compact dark matter share."
   why_matters: "It fills a core observational gap in the atlas for how dark matter candidates made of compact objects are tested and squeezed."
   written_by: Physicist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-30'
+  checked: [sources, numbers, text]
+  note: "Opened Mroz 2024 and Niikura 2019. OGLE holds compact objects from 1.3e-5 to 860 solar masses below 10% of dark matter, and Subaru covers 1e-11 to 1e-6. The low end on the card had no source, so Niikura 2019 was added, and sub-lunar was corrected, since 1e-7 solar masses is about three Moons. The magnification formula at the disk centre is the standard one. Paczynski 1986 and Witt and Mao 1994 were not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "mroz2024-ogle-lmc-pbh"
+    where: "Abstract"
+    quote: "those in the mass range from $1.3 \\times 10^{-5}$ to $860\\,M_{\\odot}$ cannot make up more than 10% of dark matter"

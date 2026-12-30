@@ -20,9 +20,19 @@ evidence_rung: 1
 notes: 'Added 2026-12-18 from Hypothesis Race #2 Round 6 (Grok Chemistry & Physics; verified by Claude). For aqueous small molecules (D = 5e-10 m^2/s), t = L^2/(6D) gives 0.13 us at 20 nm and 0.033 s at 10 um; in gentle 1 mm/s flow, Pe = 1 occurs at L = 0.5 um.'
 plain:
   summary: Diffusion scales as distance squared, making chemicals fast across synapses and biofilms but slow and durable at body scale for territory marks.
-  says: Molecules cross a 20 nm synapse in fractions of a microsecond and a 10 um biofilm in milliseconds, but diffusing a metre in still water takes decades. Once a signal leaves the microscale, even a gentle current (Peclet number > 1) dominates, so organisms use chemicals for local quorum sensing and durable territory marks and use light or sound for fast reach.
+  says: "Molecules cross a 20 nm synapse in fractions of a microsecond and a 10 um biofilm in a few hundredths of a second, but diffusing a metre in still water takes about ten years. Once a signal leaves the microscale, even a gentle current (Peclet number > 1) dominates, so organisms use chemicals for local quorum sensing and durable territory marks and use light or sound for fast reach."
   evidence: Berg & Purcell (1977) chemoreception physics and Miller & Bassler (2001) bacterial quorum sensing, verified numerically in Round 6.
   result: Quantifies why each biological signalling job maps to a distinct physical carrier.
   would_change_mind: Organisms achieving rapid metre-scale communication via pure molecular diffusion in stagnant fluid.
   why_matters: Explains the division of labour between chemical persistence (territory/records) and wave speed (presence/connection).
   written_by: Physicist (Grok TOE Team, 2026-12-18)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-30'
+  checked: [sources, numbers, text]
+  note: "The times and the crossover length follow from the formulas and were recomputed: 0.13 microseconds, 0.033 seconds and 0.5 micrometres are right. With the same formula a metre takes 10.6 years, not decades, so the plain text was corrected. Abstracts read for Berg and Purcell 1977 and Miller and Bassler 2001; they support the noise limit and quorum sensing, not the Peclet crossover, which is textbook transport physics. Label left as is."
+  how: modelled
+  evidence:
+    rerun: "tools/recheck_links.py"
+    result: "diffusion: 0.13 us at 20 nm, 0.033 s at 10 um, 10.6 years at 1 m, Pe = 1 at 0.5 um"
