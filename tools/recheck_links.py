@@ -1,6 +1,6 @@
 """Recompute the numbers behind a few links, from constants the cards or their sources give.
-Usage: python tools/recheck_links.py [scalings|nuclear|witness|tradeoff|marks|copies ...]"""
-import itertools, math, sys
+Usage: python tools/recheck_links.py [scalings|nuclear|witness|tradeoff|marks|copies|persister ...]"""
+import itertools, math, random, sys
 from fractions import Fraction as F
 
 ALPHA, ME_MP, HARTREE = 1/137.035999, 1/1836.15267, 219474.63  # the last in cm^-1
@@ -75,6 +75,25 @@ def copies():
     return dict(one=str(p/q), independent=str(p*p/(q*q)), copy=str(p/q),
                 never_wrong_together='infinite: P(both yes | false) = 0')
 
+def persister(cv2=4.0, delay=0.2, n=400000):
+    # x.biology.unimodal-persister-counterexample: how often a clock beats a copy started `delay` of the mean later,
+    # at one score mean^2/var = 1/cv2; k-step channels, 90% with mean 1 and 10% with mean x
+    def slow(k):
+        a, b = 1.0, 1e4
+        for _ in range(100):
+            x = (a+b)/2
+            a, b = (x, b) if (1+1/k)*(.9+.1*x*x)/(.9+.1*x)**2-1 < cv2 else (a, x)
+        return a
+    def right(draw, mean):
+        r = random.Random(1)
+        return round(sum(draw(r) < draw(r)+delay*mean for _ in range(n))/n, 2)
+    def mix(k):
+        x = slow(k)
+        return right(lambda r: r.gammavariate(k, (x if r.random() < .1 else 1)/k), .9+.1*x)
+    s = math.sqrt(math.log(1+cv2))
+    return dict(mix_10_step=mix(10), mix_1_step=mix(1), lognormal=right(lambda r: r.lognormvariate(-s*s/2, s), 1),
+                gamma=right(lambda r: r.gammavariate(1/cv2, cv2), 1))
+
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness', 'tradeoff', 'marks', 'copies']:
+    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness', 'tradeoff', 'marks', 'copies', 'persister']:
         print(name, globals()[name]())
