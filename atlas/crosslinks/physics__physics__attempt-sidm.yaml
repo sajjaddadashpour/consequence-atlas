@@ -16,9 +16,11 @@ claim: cause
 breaks_if: "Breaks, or loses its share in a combinable set, if the deciding observation for this question goes against it: Combinable: several components can coexist. The test measures each one's share of Ω_dm: direct detection rates, haloscope signals, Lyman-α small-scale power, microlensing PBH fraction, halo-core shapes."
 sources:
 - reg.sidm
+- alonso-alvarez2024-sidm-final-parsec
+- jeong2026-sidm-final-parsec
 status: contested
 proposed_by: physicist
-notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN.'
+notes: 'Rival card of the attempts register (Physicist, 2026-12-01 v2). Literature verdict: OPEN. Update 2026-12-30 (overnight forge sidm-final-parsec-v1, docs/forge/sidm-final-parsec-v1/, LOCK before code, 6/7 SURVIVED, REDUCES-TO-KNOWN): a side claim, that SIDM spikes (sigma/m ~ 1 cm2/g) carry supermassive-black-hole binaries through the final parsec (Alonso-Alvarez, Cline and Dewar 2024), is CONTESTED by Jeong et al. 2026 (arXiv:2612.45733, single unrefereed preprint): the benchmark spike holds 6e-4 of the binary mass and refills about 10^3 times too slowly; direct core supply does the hardening and a circular 6e9 Msun binary still sits at ~2.4 pc after 14 Gyr. Our forge reproduced its formulas and its core-only evolution (a(3 Gyr)=5.84 vs 5.91 pc, a(14 Gyr)=2.40 vs 2.44 pc) with an ASSUMED core density 0.12 Msun/pc3. SIDM as a dark-matter rival is not affected; see x.physics.final-parsec-problem.'
 relation: combinable
 rival_set: q.physics.dark-matter-composition
 rival_role: rival
@@ -49,7 +51,7 @@ plain:
     the dense centres predicted for dwarf-galaxy halos into cores.
   evidence: The atlas did not test this itself. The entry rests on a checked source (Spergel and Steinhardt),
     and the verdict is the state of the published literature as recorded in the atlas's register.
-  result: Open. Cluster and galaxy data limit how strong the scattering can be.
+  result: Open. Cluster and galaxy data limit how strong the scattering can be. A 2024 claim that it also helps giant black-hole pairs merge is disputed by a 2026 preprint (Jeong and colleagues).
   would_change_mind: 'Several kinds of dark matter can exist together, so tests measure each one''s share:
     direct-detection experiments, axion searches, how much small-scale clumping the Lyman-alpha forest
     shows, microlensing limits on black holes, and the shapes of galaxy cores.'

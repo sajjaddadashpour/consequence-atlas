@@ -1,0 +1,39 @@
+id: x.physics.final-parsec-problem
+a:
+  field: physics
+  pattern: "Two supermassive black holes from merging galaxies sink to about a parsec, then must lose orbital energy by flinging stars (or dark matter) away before gravitational waves can finish the merger."
+  refs:
+  - x.physics.gwb-rival-smbh-binaries
+b:
+  field: physics
+  pattern: "In a spherical galaxy, two-body relaxation refills the binary's loss cone too slowly; hardening stalls near ~1 pc, while gravitational waves alone merge a circular equal-mass pair within a Hubble time only below ~0.05 pc (1e8 Msun) to ~1 pc (6e9 Msun)."
+  refs:
+  - x.physics.nanohertz-gwb-question
+connection: "Established dynamical result (Begelman, Blandford and Rees 1980; Quinlan 1996 hardening rate H ~ 14-16; Milosavljevic and Merritt 2003): a hard binary shrinks by slingshot ejection, each e-fold needing ejected mass of order the binary mass, and in spherical models the loss cone empties and the binary stalls. How nature crosses the gap is open and combinable: non-spherical (triaxial, rotating) galaxies refilling the loss cone, gas, eccentricity, triple black holes, and dark-matter spikes have all been proposed."
+label: ESTABLISHED
+support: mechanism
+claim: cause
+breaks_if: "The stalling result is a consequence of standard Newtonian three-body dynamics in spherical potentials; it would break only if slingshot energy transfer or relaxation rates were badly wrong."
+sources:
+- begelman1980-massive-bh-binaries
+- quinlan1996-hardening
+- milosavljevic2003-final-parsec
+- peters1964-gw-inspiral
+- alonso-alvarez2024-sidm-final-parsec
+- jeong2026-sidm-final-parsec
+status: active
+proposed_by: physicist
+notes: "Gap card drafted 2026-12-30 by the overnight scan (forge sidm-final-parsec-v1, docs/forge/sidm-final-parsec-v1/). ESTABLISHED covers the stalling mechanism in spherical models and the GW threshold; every proposed resolution is a separate, contested claim. The SIDM-spike resolution (ACD 2024, MAINSTREAM-HYPOTHESIS at most) is challenged by Jeong et al. 2026 (single unrefereed preprint, CONTESTED): the spike is ~1e3 times too light and slow to refill; core supply alone leaves a circular 6e9 Msun binary at ~2.4 pc after 14 Gyr. Atlas forge sidm-final-parsec-v1 (2026-12-30, LOCK before code) reproduced the Peters thresholds (0.049 and 1.06 pc) and a full-loss-cone core-supply evolution matching Jeong et al. 2026 to <2%. How the problem would be resolved (not a test of the ESTABLISHED stalling result): simulations or observations showing a generic loss-cone refilling channel (triaxial galaxies are already known to refill it, more slowly than a full loss cone). Inference, not part of the established mechanism: the pulsar-timing background (x.physics.gwb-rival-smbh-binaries) suggests many binaries do cross."
+related:
+- x.physics.gwb-rival-smbh-binaries
+- x.physics.nanohertz-gwb-question
+- x.attempt.sidm
+- x.physics.bbh-mergers-gw
+plain:
+  summary: Giant black-hole pairs can get stuck near a parsec apart, too far for gravitational waves to finish the job.
+  says: When galaxies merge, their central black holes sink together and then shrink their orbit by throwing nearby stars away. In a round galaxy the supply of stars on the right orbits runs out, and the pair stalls near a parsec. Gravitational waves only take over once the pair is much closer.
+  evidence: Classic calculations and simulations (Begelman, Blandford and Rees 1980; Quinlan 1996; Milosavljevic and Merritt 2003). The atlas re-derived the gravitational-wave thresholds and one 2026 paper's core-supply evolution.
+  result: Established as a feature of simple galaxy models. Which effect lets real pairs get through is still open.
+  would_change_mind: Evidence that the slingshot energy transfer or the star-resupply rates in round galaxies are badly wrong.
+  why_matters: It decides whether giant black holes actually merge, which sets the slow gravitational-wave hum that pulsar timing detects.
+  written_by: Physicist (overnight scan draft, 2026-12-30; field owner to check)
