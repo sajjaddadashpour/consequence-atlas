@@ -1,9 +1,7 @@
 id: x.biology.unimodal-persister-counterexample
 a:
   field: biology
-  pattern: 'Bacterial persistence creates bimodal waiting-time distributions: ~90%
-    of cells resume growth rapidly while ~10% remain dormant as slow-waking persisters
-    (Balaban et al. 2004).'
+  pattern: "Bacterial persistence: slow-growing persister cells exist alongside normally growing cells in the same population (Balaban et al. 2004). As an example, this card assumes a mix in which 90% of cells resume growth quickly and 10% wake slowly; that split is the card's own choice, not a measurement."
 b:
   field: physics
   pattern: "A two-channel clock (90% fast, 10% slow) can have very low classical timing accuracy, N_acc = mean^2/var, and still finish in the right order most of the time in a race between two copies (reliability R), if each channel is sharp. The card first gave N_acc = 0.2484 and R = 0.8215, but not the waiting-time distributions, the definition of R or the delay between the two clocks, so those two values cannot be recomputed."
