@@ -6,8 +6,9 @@ source list and the Lean files, reruns the check scripts, and answers *pass* or 
 anything and never raises a label.
 
 It is a gate at entry: with ``--base``, as in CI, a record already on the base branch skips the rules that only make
-sense on the way in (the CONJECTURE label, the seal of the whole card, and rule 11 for records from before it), because
-later edits and label changes follow the Atlas's own review.
+sense on the way in, the CONJECTURE label and the seal of the whole card, because later edits and label changes follow the
+Atlas's own review. Rule 11 is skipped only for claims whose id is already in that record on the base branch; a claim
+added later needs its form.
 
     python3 tools/paper_gate.py                         # check every record as if it were new
     python3 tools/paper_gate.py --paper-text DIR        # also find each quote in the paper's own LaTeX (DIR/<arxiv id>/)
@@ -130,6 +131,15 @@ def paper_text(folder: Path, arxiv: str) -> str:
     return squash("\n".join(re.sub(r"(?<!\\)%.*", "", f.read_text(encoding="utf-8", errors="replace")) for f in files))
 
 
+def base_claims(root: Path, base: str, path: Path) -> set | None:
+    """The ids of the record's claims on the base branch, or None if the record is new there."""
+    if not on_base(root, base, path):
+        return None
+    shown = subprocess.run(["git", "-C", str(root), "show", f"{base}:{path.relative_to(root).as_posix()}"],
+                           check=True, capture_output=True, text=True, encoding="utf-8")
+    return {c.get("id") for c in (YAML(typ="safe").load(shown.stdout) or {}).get("claims") or []}
+
+
 def on_base(root: Path, base: str, path: Path) -> bool:
     """Whether the record is already on the base branch. An unknown base is an error, not a pass."""
     git = ["git", "-C", str(root)]
@@ -165,12 +175,13 @@ def check_rejected(rec: dict, card: dict, told: str, text: str | None) -> list[s
 
 
 def check(rec: dict, card: dict | None, sources: dict[str, dict], lean_text: str, text: str | None = None,
-          entry: bool = True, scripts: dict[str, tuple[str, str]] | None = None) -> list[str]:
+          known: set | None = None, scripts: dict[str, tuple[str, str]] | None = None) -> list[str]:
     """Every problem with one intake record; an empty list is a pass.
 
-    ``entry`` is off for a record already let in. ``scripts`` maps a script to its text and what it printed.
+    ``known`` holds the ids of the claims already let in; None means the whole record is new. ``scripts`` maps a script to its text and what it printed.
     """
     bad: list[str] = []
+    entry = known is None
     paper, claims = rec.get("paper") or {}, rec.get("claims") or []
     if not claims:
         bad.append("no claims")
@@ -206,7 +217,7 @@ def check(rec: dict, card: dict | None, sources: dict[str, dict], lean_text: str
             bad.append(f"{cid}: lists no premise; each claim must stand on its own")
         if text is not None and squash(c.get("quote")) not in text:
             bad.append(f"{cid}: the quote is not in the paper")
-        if entry or "reach" in c:
+        if entry or c.get("id") not in known or "reach" in c:
             bad += [f"{cid}: {b}" for b in reach.form_problems(c, None if text is None else lambda q: q in text)]
         read = c.get("read") or {}
         if not read.get("by") or read.get("by") == rec.get("extracted_by"):
@@ -281,7 +292,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         arxiv = str((rec.get("paper") or {}).get("arxiv"))
         text = paper_text(args.paper_text, arxiv) if args.paper_text else None
         bad = check(rec, find_card(root, str(rec.get("card"))), sources, lean_text, text,
-                    entry=not (args.base and on_base(root, args.base, path)), scripts=scripts)
+                    known=base_claims(root, args.base, path) if args.base else None, scripts=scripts)
         failed += bool(bad)
         print(f"{path.stem}: {'pass' if not bad else 'STOP'} ({len(rec.get('claims') or [])} claims)")
         for b in bad:
