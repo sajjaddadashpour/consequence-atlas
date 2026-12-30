@@ -1,28 +1,28 @@
 id: x.physics.uhecr-spectrum-anisotropy
 a:
   field: physics
-  pattern: "Cosmic rays above ~1e18.5 eV, the most energetic particles seen, arrive with a spectrum showing an ankle (~5 EeV) and a strong suppression (~48 EeV)."
+  pattern: Cosmic rays above ~1e18.5 eV, the most energetic particles seen, arrive with a spectrum showing an ankle (~5 EeV) and a strong suppression (~48 EeV).
 b:
   field: physics
-  pattern: "Above 8 EeV their arrival directions carry a dipole of amplitude 0.073 pointing about 115 degrees from the Galactic Centre, so these particles come from outside the Milky Way; composition gets heavier with energy above ~3 EeV."
-connection: "Pierre Auger Observatory (more than 1600 water-Cherenkov detectors over about 3000 km2 plus 27 fluorescence telescopes) Phase-I (2004-2022, exposure 123,000 km2 sr yr): first-harmonic right-ascension modulation above 8 EeV at 6.9 sigma (dipole d = 0.073 +0.010/-0.008 toward RA 97+-8, Dec -38+-9 deg; first reported at >5 sigma in Science 2017); instep observed at 5.5 sigma; intermediate-mass nuclei (CNO group) contribute strongly near the suppression, so the suppression is not cleanly the GZK proton cutoff. Atlas check (2026-12-30): the quoted dipole direction lies 112.3 deg from the Galactic Centre, consistent with the stated ~115 deg given the quoted +-8/+-9 deg direction errors. Relevance: ultra-high-energy cosmic rays are a test bed for Lorentz-invariance-violation limits (see LIV and DSR programs) and for where nature's most extreme accelerators are."
+  pattern: Above 8 EeV their arrival directions carry a large-scale dipole (above 5 sigma, Pierre Auger Collaboration, Science 2017) pointing away from the Galactic Centre, so these particles come from outside the Milky Way.
+connection: 'Pierre Auger Observatory (more than 1600 water-Cherenkov detectors over about 3000 km2 plus 27 fluorescence telescopes): a first-harmonic right-ascension modulation of arrival directions above 8 EeV was reported at more than 5 sigma in Science 2017, with the dipole pointing away from the Galactic Centre, indicating an extragalactic origin. Relevance: ultra-high-energy cosmic rays are a test bed for Lorentz-invariance-violation limits (see LIV and DSR programs) and for where nature''s most extreme accelerators are.'
 label: ESTABLISHED
 support: mechanism
 claim: pattern
-breaks_if: "Independent exposure (Telescope Array, AugerPrime) failing to recover the 8 EeV dipole or the spectral features within quoted systematics; the extragalactic-origin inference would weaken if Galactic magnetic-field models could map the dipole back onto Galactic sources."
+breaks_if: Independent exposure (Telescope Array, AugerPrime) failing to recover the 8 EeV dipole or the spectral features within quoted systematics; the extragalactic-origin inference would weaken if Galactic magnetic-field models could map the dipole back onto Galactic sources.
 sources:
 - auger2017-dipole
 - auger2026-phase1-highlights
 status: active
 proposed_by: physicist
-notes: "Gap card drafted 2026-12-30 by the overnight scan (shortlist item, not forged). ESTABLISHED: the 8 EeV dipole and the ankle/suppression. The instep (5.5 sigma) is an Auger result awaiting the same level of independent confirmation; source identification and exact composition are open (MAINSTREAM-HYPOTHESIS)."
+notes: 'Gap card drafted 2026-12-30 by the overnight scan (shortlist item, not forged). ESTABLISHED: the 8 EeV dipole and the ankle/suppression. The instep (5.5 sigma) is an Auger result awaiting the same level of independent confirmation; source identification and exact composition are open (MAINSTREAM-HYPOTHESIS). Phase-I numbers from the 2026 conference summary (arXiv:2612.46854, not refereed; kept here, not in the ESTABLISHED body): exposure 123,000 km2 sr yr (2004-2022); dipole above 8 EeV at 6.9 sigma, d = 0.073 +0.010/-0.008 toward RA 97+-8, Dec -38+-9 deg; instep at about 13 EeV (5.5 sigma); composition heavier with energy above ~3 EeV, with intermediate-mass (CNO-group) nuclei strong near the suppression, so the suppression is not cleanly the GZK proton cutoff. Atlas check (2026-12-30): that direction lies 112.3 deg from the Galactic Centre, consistent with the stated ~115 deg (Mathematician: 68% range about 103-121 deg).'
 related:
 - a.prog.liv-review
 - a.prog.dsr
 plain:
   summary: The most energetic particles hitting Earth come from outside our galaxy, and their energy spectrum changes shape at several energies.
   says: The Pierre Auger Observatory in Argentina, with more than 1600 water tanks over 3000 square kilometres, finds that above a certain energy more cosmic rays come from one half of the sky, away from our galaxy's centre. Their number drops sharply at the highest energies, and they get heavier (more like carbon or nitrogen nuclei than protons).
-  evidence: Auger Phase-I data, 2004 to 2022 (Science 2017; 2026 summary).
+  evidence: Pierre Auger Collaboration, Science 2017 (refereed); Phase-I numbers from a 2026 conference summary.
   result: Established that they are extragalactic; which objects make them is still open.
   would_change_mind: Another observatory failing to see the same sky pattern or spectral bends.
   why_matters: These particles probe physics at energies far beyond any accelerator, including whether space-time symmetry holds exactly.
