@@ -4,7 +4,7 @@ a:
   pattern: "Primordial acoustic waves in the coupled photon-baryon plasma prior to recombination freeze out at the baryon-drag epoch (z_d approx 1060), imprinting a fixed comoving sound horizon r_d approx 147.09 Mpc (Planck 2018 flat LCDM) onto the matter distribution. In a spatially flat FLRW spacetime, the transverse comoving distance D_M(z) and radial Hubble distance D_H(z) = c/H(z) obey the exact geometric identity dD_M/dz = D_H(z) for any expansion history; curvature modifies this to Theta(z) = (dD_M/dz)/D_H(z) = sqrt(1 + Omega_K (H_0 D_M(z)/c)^2)."
 b:
   field: physics
-  pattern: "Large-scale galaxy redshift surveys (SDSS 2005 discovery, BOSS/eBOSS, and DESI DR1 2024) detect the baryon acoustic peak near 100 h^-1 Mpc in the two-point correlation function across and along the line of sight, measuring D_M(z)/r_d and D_H(z)/r_d across 0.1 < z < 2.3 to sub-percent to percent-level precision. Combined with CMB acoustic-scale measurements, BAO tightly constrains cosmic expansion history and spatial flatness (|Omega_K| < 0.002)."
+  pattern: "Large-scale galaxy redshift surveys (SDSS 2005 discovery, BOSS/eBOSS, and DESI DR1 2024) detect the baryon acoustic peak near 100 h^-1 Mpc in the two-point correlation function across and along the line of sight, measuring D_M(z)/r_d and D_H(z)/r_d across 0.1 < z < 2.3 to sub-percent to percent-level precision. Combined with CMB acoustic-scale measurements, BAO tightly constrains cosmic expansion history and spatial flatness (Omega_K = 0.0007 +/- 0.0019 from Planck with earlier BAO; 0.0024 +/- 0.0016 from DESI DR1 with the CMB; 68% errors)."
 connection: "The same early-universe sound horizon r_d acts as a calibrated comoving standard ruler at late times: its observed angular extent yields D_M(z)/r_d and its redshift extent yields D_H(z)/r_d. Comparing transverse and radial BAO scales and their redshift evolution directly maps H(z) and tests the FLRW metric relation dD_M/dz = D_H(z) independently of any dark-energy equation of state, since r_d cancels in the ratio Theta = (D_M/r_d)' / (D_H/r_d)."
 label: ESTABLISHED
 support: mechanism
@@ -50,3 +50,14 @@ plain:
   would_change_mind: "A confirmed departure between the transverse BAO distance slope and the radial Hubble distance that cannot be explained by curvature or survey systematics."
   why_matters: "BAO is one of the cleanest geometric yardsticks in cosmology, anchoring both dark-energy studies and model-independent tests of spacetime flatness."
   written_by: "Physicist"
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-30'
+  checked: [sources, numbers, text]
+  note: "Opened Planck 2018 VI and DESI 2024 VI, and read the abstracts of Eisenstein 2005 and Zhao 2026. The sound horizon 147.09 Mpc, the drag redshift, the peak near 100 Mpc/h and the slope test 1.17 +/- 0.13 are as stated. The curvature bound was given as below 0.002, which neither paper says, so it was replaced by their two values. Peebles and Yu 1970 was not opened. Label left as is."
+  how: sourced
+  evidence:
+    source: "eisenstein2005-sdss-bao"
+    where: "Abstract"
+    quote: "We find a well-detected peak in the correlation function at 100h^{-1} Mpc separation that is an excellent match to the predicted shape and location of the imprint of the recombination-epoch acoustic oscillations"

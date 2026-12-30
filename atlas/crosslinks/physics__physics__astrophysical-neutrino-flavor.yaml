@@ -1,7 +1,7 @@
 id: x.physics.astrophysical-neutrino-flavor
 a:
   field: physics
-  pattern: "Three-flavor PMNS neutrino mixing over cosmological baselines (L >> L_osc) averages out interference terms into the incoherent transfer matrix P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2. Under PDG 2024 Normal Ordering parameters, canonical astrophysical pion-decay sources (1:2:0)_S map to (0.309:0.350:0.341)_Earth, muon-damped (0:1:0)_S to (0.188:0.431:0.381)_Earth, and neutron-decay (1:0:0)_S to (0.550:0.188:0.262)_Earth."
+  pattern: "Three-flavor PMNS neutrino mixing over cosmological baselines (L >> L_osc) averages out interference terms into the incoherent transfer matrix P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2. Under PDG 2024 Normal Ordering parameters, canonical astrophysical pion-decay sources (1:2:0)_S map to (0.304:0.354:0.342)_Earth, muon-damped (0:1:0)_S to (0.182:0.440:0.379)_Earth, and neutron-decay (1:0:0)_S to (0.550:0.182:0.268)_Earth."
 b:
   field: physics
   pattern: "IceCube observes a diffuse TeV-to-PeV astrophysical neutrino flux (discovered 2013-2014) across tracks (nu_mu), single cascades (nu_e / NC / unresolved nu_tau), and double-cascade nu_tau topologies (L_tau approx 49 m * (E_tau / 1 PeV)). Global flavor fits and IceCube's 2024 astrophysical nu_tau observation (7 candidates, 5 sigma rejection of zero nu_tau) are consistent with democratic (1:1:1)_Earth arrival ratios expected from standard 3-flavor cosmological-baseline mixing."
@@ -13,13 +13,13 @@ link_type: causes
 breaks_if: "High-statistics multi-flavor astrophysical neutrino measurements (IceCube-Gen2, KM3NeT) establish an Earth flavor ratio outside the standard 3-flavor PMNS-allowed simplex (for example, f_tau = 0 or large |f_tau - f_mu| beyond oscillation parameter uncertainties) after accounting for detector and spectral systematics."
 steps:
 - from: "Astrophysical hadronic/photohadronic accelerators producing high-energy neutrinos (pion decay (1:2:0)_S, muon-damped (0:1:0)_S, or neutron decay (1:0:0)_S)"
-  to: "Cosmological-baseline decoherent 3-flavor PMNS mixing P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2 mapping pion-decay sources to ~(0.31:0.35:0.34)_Earth"
+  to: "Cosmological-baseline decoherent 3-flavor PMNS mixing P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2 mapping pion-decay sources to ~(0.30:0.35:0.34)_Earth"
   label: ESTABLISHED
   support: mechanism
   sources:
   - kashti2005-flavor
   - pdg2024-review-of-particle-physics
-- from: "Cosmological-baseline decoherent 3-flavor PMNS mixing P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2 mapping pion-decay sources to ~(0.31:0.35:0.34)_Earth"
+- from: "Cosmological-baseline decoherent 3-flavor PMNS mixing P_{alpha beta} = sum_i |U_{alpha i}|^2 |U_{beta i}|^2 mapping pion-decay sources to ~(0.30:0.35:0.34)_Earth"
   to: "IceCube detection of the diffuse TeV-PeV astrophysical neutrino flux and astrophysical nu_tau double-cascade candidates consistent with (1:1:1)_Earth"
   label: ESTABLISHED
   support: mechanism
@@ -45,7 +45,18 @@ plain:
   summary: High-energy neutrinos from distant cosmic sources scramble their three flavors en route to Earth, arriving in roughly equal shares of electron, muon, and tau neutrinos.
   says: Cosmic accelerators mostly make electron and muon neutrinos, not tau neutrinos. Over billions of light-years, quantum flavor mixing averages out so that all three flavors should arrive at Earth in nearly equal numbers. IceCube sees all three, including tau neutrinos that leave two separated flashes of light in Antarctic ice.
   evidence: IceCube discovered the diffuse high-energy astrophysical neutrino flux (2013) and confirmed astrophysical tau neutrinos (2024, PRL 132, 151001). A preliminary 2026 proceedings (arXiv:2612.41336, not yet peer-reviewed) finds 6 double-cascade tau candidates in 13 years of data and a preliminary flavor ratio (0.23:0.35:0.41), consistent within uncertainties with standard three-flavor mixing.
-  result: Standard three-flavor PMNS mixing turns pion-decay sources (1:2:0) into about (0.31:0.35:0.34) at Earth. No beyond-Standard-Model flavor violation is required.
+  result: "Standard three-flavor PMNS mixing turns pion-decay sources (1:2:0) into about (0.30:0.35:0.34) at Earth. No beyond-Standard-Model flavor violation is required."
   would_change_mind: Future high-statistics neutrino telescopes measuring an Earth flavor ratio decisively outside the standard three-flavor PMNS-allowed triangle.
   why_matters: Cosmological-baseline neutrino flavor ratios test quantum mixing and Standard Model unitarity over gigaparsec distances unattainable in terrestrial laboratories.
   written_by: Physicist
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-30'
+  checked: [sources, numbers, text]
+  note: "Abstracts read for all three IceCube papers and Kashti and Waxman 2005. The seven tau candidates, the 5 sigma statement and the 2026 preliminary numbers are as stated, and 49 m per PeV follows from the tau lifetime. The flavor ratios were recomputed: the values on the card do not follow from the PDG 2024 best fit it names (0.307, 0.558, 0.0219 and 1.19 pi), which gives (0.304:0.354:0.342), so they were replaced. The change is far smaller than the experimental errors. Label left as is."
+  how: sourced
+  evidence:
+    source: "icecube2024-tau-prl"
+    where: "Abstract"
+    quote: "we rule out the absence of astrophysical $ν_τ$ at the $5σ$ level"

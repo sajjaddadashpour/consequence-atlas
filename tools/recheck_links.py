@@ -1,5 +1,5 @@
 """Recompute the numbers behind a few links, from constants the cards or their sources give.
-Usage: python tools/recheck_links.py [scalings|nuclear|witness|tradeoff|marks|copies|persister ...]"""
+Usage: python tools/recheck_links.py [scalings|nuclear|witness|tradeoff|marks|copies|persister|flavor|weakcharge|diffusion ...]"""
 import itertools, math, random, sys
 from fractions import Fraction as F
 
@@ -94,6 +94,28 @@ def persister(cv2=4.0, delay=0.2, n=400000):
     return dict(mix_10_step=mix(10), mix_1_step=mix(1), lognormal=right(lambda r: r.lognormvariate(-s*s/2, s), 1),
                 gamma=right(lambda r: r.gammavariate(1/cv2, cv2), 1))
 
+def flavor(s12=.307, s23=.558, s13=.0219, delta=1.19*math.pi):
+    # x.physics.astrophysical-neutrino-flavor: averaged mixing with the PDG 2024 best fit, normal ordering
+    c, r, e = (lambda s: math.sqrt(1-s)), math.sqrt, complex(math.cos(delta), math.sin(delta))
+    U = [[(1-s12)*(1-s13), s12*(1-s13), s13],
+         [abs(r(s12)*c(s23)+c(s12)*r(s23)*r(s13)*e)**2, abs(c(s12)*c(s23)-r(s12)*r(s23)*r(s13)*e)**2, s23*(1-s13)]]
+    U.append([1-a-b for a, b in zip(*U)])
+    P = [[sum(x*y for x, y in zip(a, b)) for b in U] for a in U]
+    earth = lambda S: [round(sum(S[a]*P[a][b] for a in range(3))/sum(S), 3) for b in range(3)]
+    return dict(pion=earth((1, 2, 0)), muon_damped=earth((0, 1, 0)), neutron=earth((1, 0, 0)), tau_m_per_PeV=round(87.03/1.77693, 1))
+
+def weakcharge(s0=.23873):
+    # x.physics.atomic-parity-violation-samarium: PDG 2024 couplings g_eu = -0.1886, g_ed = 0.3418, against lowest order
+    sm, tree = (2*-.1886+.3418, -.1886+2*.3418), (-.5+2*s0, .5)
+    q = lambda g, Z, N: -2*(Z*(g[0]+.00005)+N*(g[1]+.00006))*(1-ALPHA/2/math.pi)
+    return {k: dict(Cs=round(q(g, 55, 78), 2), R_154_144=round(q(g, 62, 92)/q(g, 62, 82), 5),
+                    proton_over_neutron=round(abs(g[1]/g[0]), 1)) for k, g in (('standard_model', sm), ('lowest_order', tree))}
+
+def diffusion(D=5e-10, v=1e-3):
+    # x.physics.diffusion-peclet-chemical-signalling: t = L^2/6D, and the length where vL/D = 1
+    t = lambda L: L*L/6/D
+    return dict(us_20nm=round(t(20e-9)*1e6, 2), s_10um=round(t(1e-5), 3), years_1m=round(t(1)/3.156e7, 1), um_pe1=round(D/v*1e6, 2))
+
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness', 'tradeoff', 'marks', 'copies', 'persister']:
+    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness', 'tradeoff', 'marks', 'copies', 'persister', 'flavor', 'weakcharge', 'diffusion']:
         print(name, globals()[name]())
