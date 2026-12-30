@@ -125,7 +125,7 @@ def test_a_card_may_not_hide_a_contradicting_claim(good):
     shown["plain"]["result"] = "It holds."
     _sealed(rec, shown)
     assert any("plain text hides it" in b for b in _run(rec, shown))
-    assert any("plain text hides it" in b for b in gate.check(rec, shown, SOURCES, LEAN, TEXT, entry=False))
+    assert any("plain text hides it" in b for b in gate.check(rec, shown, SOURCES, LEAN, TEXT, known={"c1"}))
 
 
 def test_a_refused_claim_that_contradicts_nothing_still_stands_in_the_notes(good):
@@ -162,7 +162,7 @@ def test_dropping_a_refused_claim_after_the_reading_asks_for_a_new_one(good):
 def test_a_card_already_let_in_may_change_label_but_not_its_claims(good):
     rec, card = good
     card["label"] = "SUPPORTED"
-    later = lambda: gate.check(rec, card, SOURCES, LEAN, TEXT, entry=False)
+    later = lambda: gate.check(rec, card, SOURCES, LEAN, TEXT, known={"c1"})
     assert later() == []
     card["connection"] = "The cost is at least 14."
     assert any("not exactly the claims" in b for b in later())
@@ -251,8 +251,26 @@ def test_a_new_claim_needs_its_reach_form_and_an_old_one_keeps_its_seal(good):
     assert gate.seal(claim, LEAN) != before
     _sealed(rec, card)
     assert any("c1: reach: missing" in b for b in _run(rec, card))
-    assert gate.check(rec, card, SOURCES, LEAN, TEXT, entry=False) == []
+    assert gate.check(rec, card, SOURCES, LEAN, TEXT, known={"c1"}) == []
     claim["reach"] = {**form, "strength": {**form["strength"], "claim": "causes"}}
     _sealed(rec, card)
-    for entry in (True, False):
-        assert any("the source only 'describes'" in b for b in gate.check(rec, card, SOURCES, LEAN, TEXT, entry=entry))
+    for known in (None, {"c1"}):
+        assert any("the source only 'describes'" in b for b in gate.check(rec, card, SOURCES, LEAN, TEXT, known=known))
+
+
+def test_a_claim_added_to_a_record_already_let_in_needs_its_form(good, tmp_path):
+    rec, card = good
+    old = rec["claims"][0]
+    old.pop("reach")
+    path = tmp_path / "r.yaml"
+    path.write_text("claims:\n- id: c1\n", encoding="utf-8")
+    for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "base"]):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True)
+    known = gate.base_claims(tmp_path, "HEAD", path)
+    assert known == {"c1"}
+    assert gate.base_claims(tmp_path, "HEAD", tmp_path / "new.yaml") is None
+    rec["claims"].append({**copy.deepcopy(old), "id": "c2"})
+    card["connection"] = " ".join([card["connection"]] * 2)
+    _sealed(rec, card)
+    assert [b for b in gate.check(rec, card, SOURCES, LEAN, TEXT, known=known) if "reach" in b] == [
+        "c2: reach: missing; say what was measured and which limits the source states"]
