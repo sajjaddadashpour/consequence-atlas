@@ -1,7 +1,7 @@
 id: a.prog.encyclopaedia-inflationaris
 kind: program
 title: Inflation model survey (Encyclopaedia Inflationaris)
-statement: Survey of ~200 single-field models, scored against Planck; used as the register's inflation checklist.
+statement: "Survey of single-field slow-roll inflation models (118 in the 2024 edition). Companion papers score them against Planck data. Used as the register's inflation checklist."
 field: physics
 area: cosmology
 origin:
@@ -19,14 +19,27 @@ explains:
   basis: guess
 sources:
 - reg.encyclopaedia-inflationaris
+- martin2014-best-inflation
+- martin2024-inflation-crossroads
 changes_if: Tensor-to-scalar ratio r and n_s (BICEP/Keck, LiteBIRD, CMB-S4); non-Gaussianity f_NL; blue vs red tensor tilt; bounce-specific features.
 proposed_by: Physicist (attempts register 2026-12-01)
 notes: 'Register row (role: survey); verdict is the state in the literature as of 2026-12-01, not a locked atlas test. Checked source = Martin et al. 2013; where the statement names a later killing or confirming result that is not this source, that result needs its own source entry before any promotion.'
 plain:
-  summary: A survey of about 200 simple inflation models scored against Planck data, used as the atlas's inflation checklist.
-  says: Martin and colleagues survey about 200 single-field models of inflation (a very fast expansion at the start of the universe) and score each against Planck satellite data. The atlas uses the survey as its checklist of inflation models.
+  summary: "A survey of simple inflation models, used as the atlas's inflation checklist. Sister papers score them against Planck data."
+  says: "Martin and colleagues survey 118 single-field models of inflation (a very fast expansion at the start of the universe) in the 2024 edition. Sister papers by the same group score such models, with their variants, against Planck satellite data. The atlas uses the survey as its checklist of inflation models."
   evidence: The atlas did not test this itself. This is a survey the atlas uses as a checklist, not a theory. It rests on a checked source (Martin and colleagues, 2013), and the verdict is the state of the published literature as recorded in the atlas's register.
   result: Still open. Nothing recorded on the card decides it yet.
   would_change_mind: The survey is not itself a theory to rule out. The tests that sort its models are the strength of primordial gravitational waves compared with the density ripples and how the ripples change with scale, measured by BICEP/Keck, LiteBIRD and CMB-S4; departures from simple bell-curve statistics in the ripples (non-Gaussianity); the tilt of the gravitational-wave spectrum; and features a bounce would leave.
   why_matters: Inflation's stretched quantum ripples become the small density differences that later grow into galaxies, so this list bears on what set the starting conditions of the hot big bang.
   written_by: Claude (first draft, 2026-12-16; field owner to check)
+confirmed:
+- team: claude
+  by: checking kernel
+  date: '2026-12-29'
+  checked: [sources, numbers, text]
+  note: "Opened version 5 (December 2024). It covers 118 models and says the scoring is presented in a separate publication. The two scoring papers use 193 models (2014, read in full text) and 283 (2024, abstract). The statement put about 200 models and the scoring in the survey itself, so it was corrected. Label left as is."
+  how: sourced
+  evidence:
+    source: reg.encyclopaedia-inflationaris
+    where: "Introduction"
+    quote: "The Bayesian evidence of all models has been re-assessed with the latest data sets, and the results are presented in a separate publication"
