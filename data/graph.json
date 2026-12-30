@@ -2,7 +2,7 @@
   "format": "consequence-atlas-graph",
   "format_version": "0.1.0",
   "generated_from": "locked registry (atlas/stages, atlas/links, dials/*.yaml)",
-  "source_commit": "dd79f7460fcddd2ec7b2890452c7638cebee453e",
+  "source_commit": "744869279bd930ba3d624b97a646ad0fc3a28a4b",
   "note": "This is a view of locked atlas links. Sparse regions show missing or weak connections. Live runs do not add or promote links.",
   "consecutive_rule": "A gap is a pair of stages that are adjacent in the locked stage order and have no atlas link from the earlier stage to the later stage. Gaps are not links.",
   "counts": {
@@ -695,11 +695,12 @@
       "sources": [
         "rovelli2020",
         "wolpert1992",
-        "landauer1961"
+        "landauer1961",
+        "wolpert-kipper2024-memory-arrow"
       ],
-      "sources_count": 3,
+      "sources_count": 4,
       "status": "active",
-      "notes": "arrow = 1: low-entropy past + separated systems + slow thermalisation leave traces of the past (Rovelli 2020). arrow = 0: no entropy gradient, no traces. arrow = 2: records form, but the past cannot be recovered even in principle. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.toy-arrow (ids were l.s10.past-traces and l.s10.toy-arrow before the 2026-12-16 split) (arrow >= 1); either one alone never decides a verdict, the pair does.",
+      "notes": "arrow = 1: low-entropy past + separated systems + slow thermalisation leave traces of the past (Rovelli 2020). arrow = 0: no entropy gradient, so no traces of this kind; Rovelli shows the three conditions are enough, and that no other route to traces works at arrow = 0 is an assumption of this link. Wolpert and Kipper 2024 agree that records like footprints rest on the second law, but describe other memories, such as a computer's, that do not. arrow = 2: records form, but the past cannot be recovered even in principle. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.toy-arrow (ids were l.s10.past-traces and l.s10.toy-arrow before the 2026-12-16 split) (arrow >= 1); either one alone never decides a verdict, the pair does.",
       "path": "atlas/links/s01.predictable-laws__s01a.arrow__past-traces.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s01a.arrow__past-traces.yaml"
     },
@@ -721,7 +722,7 @@
       ],
       "sources_count": 1,
       "status": "active",
-      "notes": "Toy-model mechanism demonstration, not a prediction (lattice gas, 5 seeds): low-entropy start S 0.84 -> 3.26 of max 3.74 with an exact backward echo; equilibrium start stays at 1.965 (its maximum); with 2% noise S reaches 3.74 and the echo misses 21.6% of sites. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.past-traces (arrow >= 1); either one alone never decides a verdict, the pair does.",
+      "notes": "Toy-model mechanism demonstration, not a prediction (lattice gas, 5 seeds): low-entropy start S 0.84 -> 3.26 of max 3.74 with an exact backward echo; equilibrium start stays at 1.965 (its maximum); with 2% noise S reaches 3.74 and the echo misses 21.6% of sites. Without noise the entropy keeps swinging and does not settle at the maximum: on the same 96 x 96 grid it reads 3.40 after 500 steps, 2.65 after 1,000 and 3.26 after 2,000. REDUNDANT PAIR (slate A1, 2026-11-16): same condition as l.s01a.past-traces (arrow >= 1); either one alone never decides a verdict, the pair does.",
       "path": "atlas/links/s01.predictable-laws__s01a.arrow__toy-arrow.yaml",
       "github": "https://github.com/sajjaddadashpour/consequence-atlas/blob/main/atlas/links/s01.predictable-laws__s01a.arrow__toy-arrow.yaml"
     },
