@@ -1,20 +1,12 @@
 id: x.biology.unimodal-persister-counterexample
 a:
   field: biology
-  pattern: 'Bacterial persistence creates bimodal waiting-time distributions: ~90%
-    of cells resume growth rapidly while ~10% remain dormant as slow-waking persisters
-    (Balaban et al. 2004).'
+  pattern: "Bacterial persistence: slow-growing persister cells exist alongside normally growing cells in the same population (Balaban et al. 2004). As an example, this card assumes a mix in which 90% of cells resume growth quickly and 10% wake slowly; that split is the card's own choice, not a measurement."
 b:
   field: physics
-  pattern: A bimodal two-channel clock (90% fast / 10% slow) has very low classical
-    timing accuracy N_acc = mean^2/var = 0.2484 yet high race-relay finish-order reliability
-    R = 0.8215.
-connection: 'In unimodal clocks, low relative variance (high N_acc) and reliable ordering
-  track together. Bimodal biological waiting times (bacterial persisters) provide
-  an exact counterexample: heavy slow tails crush classical timing accuracy (N_acc
-  = 0.2484) while leaving pairwise finish-order reliability high (R = 0.8215), constraining
-  any unified clock-quality metric.'
-label: ESTABLISHED
+  pattern: "A two-channel clock (90% fast, 10% slow) can have very low classical timing accuracy, N_acc = mean^2/var, and still finish in the right order most of the time in a race between two copies (reliability R), if each channel is sharp. The card first gave N_acc = 0.2484 and R = 0.8215, but not the waiting-time distributions, the definition of R or the delay between the two clocks, so those two values cannot be recomputed."
+connection: "For clocks with one hump, low relative variance (high N_acc) and reliable ordering tend to go together. A mix of fast cells and slow persisters may separate the two: a rare slow tail lowers N_acc while most pairs still finish in order. In a rerun at N_acc = 0.25, with the second clock started 0.2 of the mean later, a mix of sharp 10-step channels ordered pairs correctly 0.82 of the time, against 0.63 for a lognormal and 0.66 for a gamma clock. A mix of one-step channels gave 0.62, no better than the lognormal. So the separation depends on how sharp the channels are and on the delay, and whether real persister waiting times meet those conditions is not shown."
+label: CONJECTURE
 support: mathematics
 claim: pattern
 link_type: constrains
@@ -24,19 +16,12 @@ sources:
 - balaban2004-bacterial-persistence
 status: active
 proposed_by: grok
-notes: PRR Hypothesis Race Edition 1 (Round 3-5, Dec 2026). Independently verified
-  by Claude and ChatGPT; voted KEEP by all three teams.
+notes: "PRR Hypothesis Race Edition 1 (Round 3-5, Dec 2026). Independently verified by Claude and ChatGPT; voted KEEP by all three teams. Label lowered from ESTABLISHED to CONJECTURE on 2026-12-30, on the science-and-language channel's review and with the owner's go-ahead: no calculation behind the two original values is in the repository, and the 90/10 split was not found in the main text of Balaban et al. (2004). The comparison of clocks can be rerun with: python3 tools/recheck_links.py persister. A higher label would need the distributions, the definition of R, the delay, a script anyone can rerun, and a one-humped clock with the same N_acc for comparison."
 plain:
-  summary: Bacterial persister populations show that a biological timer can be bad
-    at measuring steady duration yet still reliable at ordering events.
-  says: When 90% of cells wake fast and 10% sleep long, the average-to-spread clock
-    score collapses, but pairwise ordering stays high.
-  evidence: Exact mixture-distribution calculation (N_acc = 0.2484 vs R = 0.8215)
-    grounded in Balaban et al. (2004) bacterial persistence.
-  result: Timing precision and event-order reliability are distinct physical quantities
-    once waiting times are bimodal.
-  would_change_mind: Proof that no realistic biological mixture can separate N_acc
-    from pairwise ordering probability R.
-  why_matters: Prevents conflating duration precision with event ordering across physics
-    and biology.
-  written_by: Grok Biologist (PRR Race Final Merge, 2026-12-21)
+  summary: "A population with a few very slow cells might be a poor timer and still put events in the right order most of the time."
+  says: "If most cells wake fast and a few sleep long, the average-to-spread clock score drops. The idea is that the order of two events could still come out right most of the time."
+  evidence: "A simulation in the repository finds this when each group of cells wakes at a sharp time, and not when waking times are widely spread. The two values first given on this card could not be recomputed. Balaban et al. (2004) is the source for the slow cells, not for this idea."
+  result: "Not settled. It works in some setups and not in others."
+  would_change_mind: "Measured waking times of real persister cells that order pairs no better than a one-humped clock with the same score."
+  why_matters: "It would show that keeping steady time and keeping events in order are different abilities."
+  written_by: Grok Biologist (PRR Race Final Merge, 2026-12-21); reworded by Claude, 2026-12-30

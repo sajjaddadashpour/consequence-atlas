@@ -1,6 +1,6 @@
 """Recompute the numbers behind a few links, from constants the cards or their sources give.
-Usage: python tools/recheck_links.py [scalings|nuclear|witness ...]"""
-import itertools, math, sys
+Usage: python tools/recheck_links.py [scalings|nuclear|witness|tradeoff|marks|copies|persister ...]"""
+import itertools, math, random, sys
 from fractions import Fraction as F
 
 ALPHA, ME_MP, HARTREE = 1/137.035999, 1/1836.15267, 219474.63  # the last in cm^-1
@@ -29,6 +29,71 @@ def witness():
         return m(lambda p: p[0]*p[1])-m(lambda p: p[0])*m(lambda p: p[1]), m(lambda p: p[2]**2)-m(lambda p: p[2])**2
     return {f'gains {a} and {b}': 'Cov %s, Var(Z) %s' % cov(a, b) for a, b in ((1, 1), (2, 3))}
 
+def tradeoff(n=16, v=1/3):
+    # x.mathematics.two-witness-variance-heat-tradeoff: the card's formula, at the rates in docs/prr5/evidence/witness.csv
+    var = lambda b, c, f=1: (1+v/n)*(2*v*v+v*(f/b+f/c)+f*f/(b*c))
+    grid = [i/100 for i in range(1, 450)]
+    return dict(uneven_over_even=round(var(.5, 4)/var(2.25, 2.25), 2), bursts_19=round(var(.5, 4, 19)/var(.5, 4)),
+                best_b_of_4_5=min(grid, key=lambda b: var(b, 4.5-b)),
+                split={f'{r}:1': round(var(4.5*r/(r+1), 4.5/(r+1))/var(2.25, 2.25), 2) for r in (2, 4, 8, 19)},
+                bursts_19_by_rate={t: round(var(t/2, t/2, 19)/var(t/2, t/2)) for t in (1, 4, 10)})
+
+def marks():
+    # x.mathematics.single-mark-reversibility-and-det-noise: the three statements, in exact fractions
+    P = [[F(1, 2), F(1, 3), F(1, 6), F(0)], [F(1, 5), F(1, 5), F(1, 5), F(2, 5)], [F(0), F(1, 4), F(1, 4), F(1, 2)], [F(3, 4), F(0), F(1, 8), F(1, 8)]]
+    # stationary law by the matrix-tree formula
+    def tree(r):
+        out = F(0)
+        for t in itertools.product(range(4), repeat=4):
+            if t[r] != r or any(t[i] == i for i in range(4) if i != r): continue
+            ok = True
+            for i in range(4):
+                j, k = i, 0
+                while j != r and k < 5: j, k = t[j], k+1
+                ok &= j == r
+            if ok: out += math.prod((P[i][t[i]] for i in range(4) if i != r), start=F(1))
+        return out
+    w = [tree(r) for r in range(4)]; pi = [x/sum(w) for x in w]
+    def film(bits):
+        a = [pi[i] if (i == 0) == bool(bits[0]) else F(0) for i in range(4)]
+        for b in bits[1:]: a = [sum(a[i]*P[i][j] for i in range(4)) if (j == 0) == bool(b) else F(0) for j in range(4)]
+        return sum(a)
+    films = all(film(b) == film(b[::-1]) for b in itertools.product((0, 1), repeat=7))
+    C = [[F(9, 10), F(1, 20), F(1, 20)], [F(1, 10), F(7, 10), F(1, 5)], [F(1, 4), F(1, 8), F(5, 8)]]
+    det = sum(C[0][i]*(C[1][(i+1) % 3]*C[2][(i+2) % 3]-C[1][(i+2) % 3]*C[2][(i+1) % 3]) for i in range(3))
+    path = [0, 1, 2, 0, 1, 0, 1, 2, 2, 0, 2, 0, 1, 2, 0]   # closed walk
+    sgn = lambda i, j: {1: 1, 2: -1}.get((j-i) % 3, 0)
+    W = sum(sgn(a, b) for a, b in zip(path, path[1:]))
+    R = sum(C[a][i]*C[b][j]*sgn(i, j) for a, b in zip(path, path[1:]) for i in range(3) for j in range(3))
+    # uniform independent frames; second indicator read one frame late, so the reverse term needs two states at once
+    shift = sum(F(1, 27)*((x[0] == 0 and x[2] == 1)-(x[1] == 1 and x[1] == 0)) for x in itertools.product(range(3), repeat=3))
+    return dict(films_reversible=films, reported_equals_det_times_original=R == det*W, shifted_noise=str(shift))
+
+def copies():
+    # x.philosophy.independent-witnesses: Bayes factor of "both say yes"; each witness is right 4 times in 5
+    p = F(4, 5); q = 1-p
+    return dict(one=str(p/q), independent=str(p*p/(q*q)), copy=str(p/q),
+                never_wrong_together='infinite: P(both yes | false) = 0')
+
+def persister(cv2=4.0, delay=0.2, n=400000):
+    # x.biology.unimodal-persister-counterexample: how often a clock beats a copy started `delay` of the mean later,
+    # at one score mean^2/var = 1/cv2; k-step channels, 90% with mean 1 and 10% with mean x
+    def slow(k):
+        a, b = 1.0, 1e4
+        for _ in range(100):
+            x = (a+b)/2
+            a, b = (x, b) if (1+1/k)*(.9+.1*x*x)/(.9+.1*x)**2-1 < cv2 else (a, x)
+        return a
+    def right(draw, mean):
+        r = random.Random(1)
+        return round(sum(draw(r) < draw(r)+delay*mean for _ in range(n))/n, 2)
+    def mix(k):
+        x = slow(k)
+        return right(lambda r: r.gammavariate(k, (x if r.random() < .1 else 1)/k), .9+.1*x)
+    s = math.sqrt(math.log(1+cv2))
+    return dict(mix_10_step=mix(10), mix_1_step=mix(1), lognormal=right(lambda r: r.lognormvariate(-s*s/2, s), 1),
+                gamma=right(lambda r: r.gammavariate(1/cv2, cv2), 1))
+
 if __name__ == '__main__':
-    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness']:
+    for name in sys.argv[1:] or ['scalings', 'nuclear', 'witness', 'tradeoff', 'marks', 'copies', 'persister']:
         print(name, globals()[name]())
