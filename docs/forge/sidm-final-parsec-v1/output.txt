@@ -1,0 +1,18 @@
+P1 a_h [pc]: got 10.71 vs 11 -> PASS (dev 2.6%)
+P2 r_sp [pc]: got 171.4 vs 172 -> PASS (dev 0.3%)
+P3 H: got 15.04 vs 15 -> PASS (dev 0.3%)
+P4 thresholds: 0.0494 pc (1e8), 1.064 pc (6e9)
+P4 PASS
+P5a Eq2 t_h [Myr]: got 2.5e+04 vs 2.5e+04 -> PASS (dev 0.0%)
+P5b replenish per e-fold (833.3333333333334, 1666.6666666666667) PASS
+P5c req lo: got 0.1502 vs 0.15 -> PASS (dev 0.1%)
+P5c req hi: got 0.3003 vs 0.3 -> PASS (dev 0.1%)
+P5d rsp/rc lo: got 0.1898 vs 0.14 -> FAIL (dev 35.6%)
+P5d rsp/rc hi: got 0.2685 vs 0.27 -> PASS (dev 0.6%)
+ASSUMED r_c=14285 pc, rho0=0.1229 Msun/pc^3
+core-only integration a(0.1,3,14 Gyr): {0.1: 9.76, 3: 5.844, 14: 2.398}
+P6 a3: got 5.844 vs 5.91 -> PASS (dev 1.1%)
+P6 a14: got 2.398 vs 2.44 -> PASS (dev 1.7%)
+P7 a14>1pc PASS
+DIAGNOSTIC rho0 that gives a3=5.91: 0.1194 (ratio to assumed 0.972); a14 then 2.449
+SUMMARY {'P1': True, 'P2': True, 'P3': True, 'P4': True, 'P5': False, 'P6': True, 'P7': True}
