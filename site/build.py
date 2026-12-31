@@ -18,7 +18,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from ruamel.yaml import YAML
@@ -571,6 +571,7 @@ SITE_NAV = (
     ("lab", "lab.html", "Build a universe"),
     ("fullmap", "fullmap.html", "Map of fields"),
     ("registry", "registry.html", "All cards"),
+    ("checks", "checks.html", "Check my theory"),
 )
 FAMILY = (
     ("https://toeatlas.si/", "TOE Atlas"),
@@ -777,6 +778,42 @@ def copy_engine(out: Path) -> None:
     shutil.copytree(src, dest)
 
 
+# Fields of a published theory check that the site may show. Anything else in a record stays out.
+CHECK_FIELDS = (
+    "id", "title", "name_to_show", "submitted", "reviewed", "statement", "falsifier", "areas", "pieces",
+    "predictions", "ai_helped", "link", "verdict", "bench", "reviewers", "similar", "joined_atlas", "receipt",
+)
+
+
+def checks_json(root: Path) -> str:
+    """data/checks.json for checks.html: published verdicts, newest reviewed first, and the intake state."""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from verify.theory_checks import load_published
+
+    def plain(value):
+        if isinstance(value, (datetime, date)):
+            return value.isoformat().replace("+00:00", "Z")
+        if isinstance(value, dict):
+            return {k: plain(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [plain(v) for v in value]
+        return value
+
+    records = [{k: plain(r[k]) for k in CHECK_FIELDS if k in r} for r in load_published(root / "theory-checks" / "verdicts")]
+    intake_path = root / "theory-checks" / "intake.yaml"
+    intake = _yaml().load(intake_path.read_text(encoding="utf-8")) if intake_path.is_file() else {}
+    endpoint = (intake or {}).get("endpoint")
+    good = isinstance(endpoint, str) and endpoint.startswith("https://") and " " not in endpoint
+    payload = {
+        "intake": {"open": bool((intake or {}).get("open")) and good,
+                   "endpoint": endpoint.rstrip("/") if good else None},
+        "repository": GITHUB_REPO,
+        "verdicts": records,
+    }
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
 def write_site(root: Path, out: Path, cname: str | None) -> dict:
     index = build_index(root)
     preview = build_preview()
@@ -797,7 +834,10 @@ def write_site(root: Path, out: Path, cname: str | None) -> dict:
     (out / "graph.html").write_text(render_html(graph_page, index), encoding="utf-8")
     fullmap_page = (SITE_DIR / "templates" / "fullmap.html").read_text(encoding="utf-8")
     (out / "fullmap.html").write_text(render_html(fullmap_page, index), encoding="utf-8")
-    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css", "cards.css", "builder.js", "builder-path.js", "builder.css"):
+    checks_page = (SITE_DIR / "templates" / "checks.html").read_text(encoding="utf-8")
+    (out / "checks.html").write_text(render_html(checks_page, index), encoding="utf-8")
+    (out / "data" / "checks.json").write_text(checks_json(root), encoding="utf-8")
+    for name in ("styles.css", "app.js", "playground.js", "views.js", "engine-views.js", "atlas-shell.js", "run-record.js", "storage.js", "favicon.svg", "graph.js", "graph.css", "fullmap.js", "fullmap.css", "home.css", "site.css", "cards.css", "builder.js", "builder-path.js", "builder.css", "checks.js", "checks.css"):
         src = SITE_DIR / "static" / name
         (out / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     (out / "marks.js").write_text(marks_js(), encoding="utf-8")
