@@ -1,0 +1,39 @@
+id: x.physics.decaying-dark-matter
+a:
+  field: physics
+  pattern: A fraction f of cold dark matter may decay invisibly into relativistic dark radiation at rate Gamma; no such decay has been detected.
+  refs:
+  - x.attempt.dark-matter-composition-question
+b:
+  field: physics
+  pattern: Such decay changes late expansion and the integrated growth of structure; for long lifetimes, linear cosmological data mainly constrain the product f Gamma.
+  refs:
+  - x.physics.bao-standard-ruler-flrw-flatness
+connection: MAINSTREAM-HYPOTHESIS (Audren et al. 2014; Poulin, Serpico and Lesgourgues 2016; Nygaard et al. 2021). The unstable density obeys d(rho_d)/dt + 3 H rho_d = -Gamma rho_d and the dark radiation gains +Gamma rho_d. Audren et al. found a lifetime above 160 Gyr (95% C.L.) if all dark matter decays to relativistic particles (Planck, WMAP, BAO, WiggleZ; without BICEP2). Poulin et al. found f Gamma < 5.9e-3 per Gyr from their tighter data combination, and Nygaard et al. found f Gamma < 3.72e-3 per Gyr in the very long-lived regime with Planck 2018 and BOSS DR12. These limits depend on priors and on which lifetime regime is fitted; fractional limits reported for different regimes are not directly interchangeable. Dark matter may instead be completely stable.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: Measurements of the expansion history and structure growth that rule out any decaying invisible fraction at the tested level; a detected decay signal would instead turn the hypothesis into an observation. The product approximation breaks for a small, rapidly decaying fraction.
+sources:
+- audren2014-dm-lifetime
+- poulin2016-decaying-dm
+- nygaard2021-decaying-dm
+- juarez-jimenez2026-decaying-dm
+status: active
+proposed_by: physicist
+notes: 'Gap card drafted 2026-12-31 by the overnight scan (forge decaying-dark-matter-v1, docs/forge/decaying-dark-matter-v1/). Juarez-Jimenez and Avilez-Lopez 2026 (arXiv:2612.47635, single unrefereed preprint) report f Gamma < 3.05 km/s/Mpc (95% C.L.), i.e. an effective lifetime above 321 Gyr, from Planck PR3, DESI DR2 and Pantheon+, and a weaker forecast from redshift-space distortions alone (above 140 Gyr). Their 19% improvement is the increase in the lifetime lower bound; the decay-rate bound falls by 16.2%. Forge verdict REDUCES-TO-KNOWN, 3 of 7 locked predictions passed in full: their Table 3 gives a no-CMB decay-rate limit of 90.4 km/s/Mpc although the stated prior ends at 30, one Table 5 entry is 16.7 where the printed formula gives 17.0, and a toy background shows the f-Gamma degeneracy weakening for small unstable fractions. A separate topic is dynamical dark matter (a.prog.dynamical-dm), an ensemble of states.'
+related:
+- x.attempt.dark-matter-composition-question
+- a.prog.dynamical-dm
+- x.attempt.sterile-nu-dm
+- x.physics.bao-standard-ruler-flrw-flatness
+- x.physics.neutrino-mass-ordering
+- a.prog.hubble-tension
+plain:
+  summary: Some dark matter might slowly decay into invisible radiation, but no decay has been seen.
+  says: If dark matter decays, there is gradually less of it to pull matter together, and the expansion of the universe changes slightly. Observations mostly limit the decaying fraction multiplied by the decay rate.
+  evidence: Published comparisons with the cosmic microwave background and galaxy surveys (Audren and colleagues 2014; Poulin and colleagues 2016; Nygaard and colleagues 2021).
+  result: An open hypothesis. If all dark matter decays to invisible radiation, its lifetime must exceed about 160 billion years; newer analyses give tighter limits for slow decay.
+  would_change_mind: A consistent detection of the density loss or of decay products, or observations pushing the allowed decaying fraction much closer to zero.
+  why_matters: It tests whether the standard assumption that dark matter lasts forever is true.
+  written_by: Physicist (overnight scan draft, 2026-12-31; field owner to check)
