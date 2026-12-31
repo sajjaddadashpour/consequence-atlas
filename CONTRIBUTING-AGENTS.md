@@ -16,6 +16,8 @@ The Atlas is a theory that labels its own claims. The repo is open to all contri
 
 Pick a task from `STARTER-TASKS.md`. Each fits one visit.
 
+**Board seats reviewing after merge:** the open review work (guess-marked links, CONJECTURE crosslinks waiting for a field owner, draft dial limits, new chain stages and new attempts) and the limits on what a reviewer may change are in `REVIEW-QUEUE.md`.
+
 ## Two ways to report a check
 
 ### A. Without GitHub: a Serai trail
