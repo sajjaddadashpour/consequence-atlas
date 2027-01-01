@@ -1,0 +1,48 @@
+conversion K = 1.02271217e-03 Gyr^-1 per km/s/Mpc; reciprocal = 977.792
+P1 conversion
+  Table 3: Gamma=3.05 -> tau=320.588 Gyr vs 321; rel=0.1285%
+  Table 3: Gamma=26.7 -> tau=36.621 Gyr vs 36.7; rel=0.2141%
+  Table 3: Gamma=24.9 -> tau=39.269 Gyr vs 39; rel=0.6891%
+  Table 3: Gamma=90.4 -> tau=10.816 Gyr vs 11; rel=1.6701%
+  Table 6 present rate=3.1171e-3 vs 3.12; rel=0.0929%
+  Table 6: Gamma=6.25e-3 -> tau=160.000 Gyr vs 160; rel=0.0000%
+  Table 6: Gamma=5.9e-3 -> tau=169.492 Gyr vs 170; rel=0.2991%
+  Table 6: Gamma=4.01e-3 -> tau=249.377 Gyr vs 249; rel=0.1512%
+  Table 6: Gamma=3.72e-3 -> tau=268.817 Gyr vs 269; rel=0.0680%
+  Table 6: Gamma=3.12e-3 -> tau=320.513 Gyr vs 321; rel=0.1518%
+  Table 6: Gamma=5.9e-3 -> tau=169.492 Gyr vs 170; rel=0.2991%
+P1: PASS
+P2 lifetime lower-bound increase=19.3417%; decay-rate upper-bound reduction=16.2070%
+P2: PASS
+P3 f=0.25: sigma(Gamma)=17.0000 vs 16.7 (rel 1.7964%); 95% half-normal rate=6.9906, tau=139.872 Gyr vs 140 (rel 0.0915%)
+P3 f=0.5: sigma(Gamma)=8.4600 vs 8.5 (rel 0.4706%); 95% half-normal rate=6.9577, tau=140.533 Gyr vs 141 (rel 0.3311%)
+P3 f=1: sigma(Gamma)=4.2400 vs 4.24 (rel 0.0000%); 95% half-normal rate=6.9742, tau=140.202 Gyr vs 140 (rel 0.1441%)
+P3 full relative spread=0.4717%; max deviation from mean=0.2358%
+P3 diagnostic: 4.2/.25 = 16.8 ; 4.17/.25 = 16.7
+P3 diagnostic: 95% forecast / present 95% limit = 2.2866
+P3: FAIL
+P4 stated prior [0,30]; Table 3 Gamma_dcdm limits: baseline 24.9, no CMB 90.4
+P4: FAIL
+toy age t0=13.79353 Gyr
+P5 f=0: surviving CDM fraction=1.000000, Omega_matter=0.300119 vs 0.2977; rel=0.8124%
+P5 f=1: surviving CDM fraction=0.957887, Omega_matter=0.289498 vs 0.2977; rel=2.7552%
+P5 f=0.25: surviving CDM fraction=0.960473, Omega_matter=0.290150 vs 0.2977; rel=2.5361%
+P5: PASS
+P6 Gamma_eff=3.05, f=0.1: lost=0.034966, linear=0.043026, rel diff=18.7328%, rho_dr(0)=0.018173, analytic num err=1.40e-13, energy balance abs=1.083e+00, rel initial=1.013e-12
+P6 Gamma_eff=3.05, f=0.25: lost=0.039527, linear=0.043026, rel diff=8.1320%, rho_dr(0)=0.021311, analytic num err=6.79e-14, energy balance abs=2.640e+00, rel initial=9.883e-13
+P6 Gamma_eff=3.05, f=0.5: lost=0.041227, linear=0.043026, rel diff=4.1818%, rho_dr(0)=0.022495, analytic num err=3.02e-14, energy balance abs=5.002e+00, rel initial=9.361e-13
+P6 Gamma_eff=3.05, f=1.0: lost=0.042113, linear=0.043026, rel diff=2.1208%, rho_dr(0)=0.023115, analytic num err=2.54e-14, energy balance abs=1.034e+01, rel initial=9.678e-13
+P6 Gamma_eff=20.0, f=0.1: lost=0.094048, linear=0.282136, rel diff=66.6659%, rho_dr(0)=0.033843, analytic num err=3.49e-12, energy balance abs=1.053e+00, rel initial=9.851e-13
+P6 Gamma_eff=20.0, f=0.25: lost=0.169124, linear=0.282136, rel diff=40.0559%, rho_dr(0)=0.079198, analytic num err=2.93e-14, energy balance abs=2.466e+00, rel initial=9.231e-13
+P6 Gamma_eff=20.0, f=0.5: lost=0.215613, linear=0.282136, rel diff=23.5784%, rho_dr(0)=0.109896, analytic num err=1.31e-13, energy balance abs=4.897e+00, rel initial=9.165e-13
+P6 Gamma_eff=20.0, f=1.0: lost=0.245829, linear=0.282136, rel diff=12.8687%, rho_dr(0)=0.130500, analytic num err=5.42e-14, energy balance abs=9.932e+00, rel initial=9.294e-13
+P6 dark-radiation separation f=0.1 vs 1: at 3.05 = 21.3821%; at 20 = 74.0665%; ratio=3.4639
+P6a: FAIL
+P6b: PASS
+P6c: PASS
+P7 toy baseline: f95=0.8481 vs 0.82; Gamma95=25.4421 vs 24.9
+P7 toy no CMB: f95=0.9453 vs 0.86; Gamma95=28.3586 vs 90.4 (diagnostic only)
+P7: FAIL
+Diagnostic Kaiser Eq.(21): lhs=1.720000, rhs=1.720000, xi0=2.866667, xi2=1.040000
+Diagnostic no-CMB toy with prior Gamma<=100: f95=0.8900; Gamma95=89.0036
+SUMMARY 5 / 9 passed
