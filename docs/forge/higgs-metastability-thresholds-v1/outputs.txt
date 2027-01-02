@@ -1,0 +1,20 @@
+== P1: Eq35+37 vs direct numerics (random spectra)
+  spec0 lam=+0.0731 nsp=3 h_max exact=0.862575 paper=0.862575 (rel 2.1e-09) m2crit exact=0.226093 F_max=0.226093 rel=1.23e-16
+  spec1 lam=+0.0649 nsp=3 h_max exact=0.566527 paper=0.566527 (rel 7.4e-11) m2crit exact=0.224457 F_max=0.224457 rel=6.18e-16
+  spec2 lam=+0.0086 nsp=3 h_max exact=0.709787 paper=0.709787 (rel 2.3e-09) m2crit exact=0.147342 F_max=0.147342 rel=1.88e-16
+  spec3 lam=+0.0144 nsp=4 h_max exact=1.05951 paper=1.05951 (rel 2.7e-10) m2crit exact=0.120226 F_max=0.120226 rel=3.46e-16
+  spec4 lam=-0.0423 nsp=4 h_max exact=0.551596 paper=0.551596 (rel 3.0e-09) m2crit exact=0.122962 F_max=0.122962 rel=1.13e-16
+  spec5 lam=-0.0340 nsp=4 h_max exact=0.504129 paper=0.504129 (rel 4.4e-09) m2crit exact=0.139752 F_max=0.139752 rel=1.99e-16
+  P1 worst rel = 6.18e-16 -> PASS
+== P2: conventional limit M->0
+  h_max/h_I=0.47236655 vs e^-3/4=0.47236655 rel 3.4e-10; m2crit=0.049056974 vs conv 0.049056974 rel 4.2e-16 -> PASS
+== P3: C~1 approximations Eq46/47
+  C=0.9868; h_max^2 exact=0.157235 Eq46=0.156191 rel 0.007 (tol .05); F exact=0.035758 Eq47=0.0344687 rel 0.036 (tol .10) -> PASS
+  (info) Eq44 fixed point h_max^2=0.157235 rel 8.7e-09
+== P4: monotonic decrease with fermion M
+  m2crit from 0.10309 (M=0) to 0.00025006 (M=0.99 Msat); ratio m_crit 0.049; increases=0; nan=0 -> PASS
+== P5: benchmark M=9.2 TeV, y=2.9 (frozen couplings at mu_I)
+  y=2.8: mu_I=11.889 TeV, conv check=5.0000 TeV, M^2/(e^-1.5 gamma mu_I^2)=0.685, refined m_crit=1.298 TeV
+  y=2.9: mu_I=11.096 TeV, conv check=5.0000 TeV, M^2/(e^-1.5 gamma mu_I^2)=0.733, refined m_crit=1.103 TeV
+  y=3.0: mu_I=10.379 TeV, conv check=5.0000 TeV, M^2/(e^-1.5 gamma mu_I^2)=0.783, refined m_crit=0.908 TeV
+  P5 (y=2.9) refined=1.103 TeV in [0.5,2.0]? -> PASS
