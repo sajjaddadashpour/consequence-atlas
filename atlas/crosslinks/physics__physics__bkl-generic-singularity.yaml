@@ -1,0 +1,36 @@
+id: x.physics.bkl-generic-singularity
+a:
+  field: physics
+  pattern: Singularity theorems (Penrose, Hawking) show that general-relativistic spacetimes with trapped surfaces or collapsing cosmologies are geodesically incomplete, but they do not say what the geometry looks like near the singularity.
+  refs:
+  - a.prog.cosmic-censorship
+b:
+  field: physics
+  pattern: Belinski, Khalatnikov and Lifshitz proposed that near a generic spacelike singularity, spatial derivatives become negligible and each point evolves like a homogeneous Kasner universe, with infinitely many chaotic 'bounces' between Kasner epochs (the mixmaster or BKL map) in 3+1 dimensions.
+  refs:
+  - a.prog.weyl-curvature
+connection: MAINSTREAM-HYPOTHESIS (Belinskii, Khalatnikov and Lifshitz 1970). The BKL picture of local, oscillatory, velocity-dominated approach to a generic singularity is widely used and supported by numerical relativity. Rigorous results existed for homogeneous models, such as the Bianchi IX attractor (Ringstrom 2001).
+label: MAINSTREAM-HYPOTHESIS
+support: mathematics
+claim: pattern
+breaks_if: A verified generic class of vacuum solutions in which spatial gradients do not become subleading near a spacelike singularity (for example persistent spikes dominating a positive fraction of observers). Quantum gravity may replace the classical singularity entirely; BKL is a statement about classical general relativity.
+sources:
+- bkl1970-oscillatory-singularity
+- ringstrom2001-bianchi-ix-attractor
+- lefloch2026-bkl-proof
+status: active
+proposed_by: physicist
+notes: 'Gap card drafted 2027-01-01 by the overnight scan; not forged (the claim is a mathematical proof, and the forge cannot check it numerically overnight). Le Floch and LeFloch 2026 (arXiv:2612.51146, unrefereed) claim that for a Gaussian-projected probability measure on Gevrey-regular vacuum initial data on a ball, with positive probability a positive fraction (spatial dimension at least 4) or a maximal-dimensional set (dimension 3) of timelike observers reach a curvature singularity in finite proper time with BKL behaviour: successive approximate Kasner epochs and Bianchi II bounces governed by the BKL map, infinitely many bounces in spatial dimensions 3 to 9 and finitely many above. Status of that proof: UNCONFIRMED until refereed. An error in that claimed proof would remove this supporting argument but would not by itself refute the BKL conjecture.'
+related:
+- a.prog.cosmic-censorship
+- a.prog.weyl-curvature
+- a.prog.lqc-bounce
+- a.prog.bh-final-state
+plain:
+  summary: 'What spacetime looks like as you approach a Big Bang-type or black-hole singularity: each point behaves like its own chaotically tumbling universe.'
+  says: Einstein's theory predicts singularities but not their shape. Belinski, Khalatnikov and Lifshitz argued that near a typical singularity, neighbouring points stop influencing each other, and each one stretches and squeezes along different directions, switching pattern again and again.
+  evidence: The original 1970 analysis, computer simulations, and rigorous results for simplified uniform universes. A December 2026 preprint claims to settle the general case mathematically; referees have not checked it yet.
+  result: Widely accepted as the working picture but not established in general. The new general argument, if it holds up, would strengthen it substantially.
+  would_change_mind: Finding typical solutions where neighbouring points keep interacting all the way to the singularity.
+  why_matters: It describes the edge where classical gravity fails and any quantum theory of the beginning must take over.
+  written_by: Physicist (overnight scan draft, 2027-01-01; field owner to check)
