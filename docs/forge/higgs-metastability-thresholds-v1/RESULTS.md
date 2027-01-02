@@ -18,3 +18,7 @@ P6 not scored (ANALOGY-ONLY).
 - The 9.2 TeV / y=2.9 benchmark (5 TeV -> 1 TeV) is reproduced to ~10% with frozen couplings; the bound (1.1 TeV) sits below the fermion mass (9.2 TeV), which matches the paper's "bound below the mass of the fermion responsible" claim.
 - What this does NOT show: that the metastability-bound explanation of the hierarchy problem (Khoury & Steingasser 2022) is right. That remains CONJECTURE. The physical Higgs (125 GeV) still needs the instability scale pulled down from the SM value by new heavy fermions, which must also keep the vacuum lifetime long — that tension is the falsifiable part (collider searches for vector-like leptons with large Yukawas), not tested here.
 - PRR: no PRR-specific prediction. "Minimum and maximum merging" as a mirror picture is ANALOGY-ONLY.
+
+## Review addendum (2027-01-02, after Mathematician review; locked test unchanged)
+- Equation numbers above follow the arXiv HTML version. HTML Eqs. (35) and (37) are Eqs. (3.9) and (3.11) in the PDF.
+- The ~20x reduction in P4 depends on the chosen scan endpoint (0.99 of saturation) and is not a general result. The paper's claim is "more than an order of magnitude" at one loop.
