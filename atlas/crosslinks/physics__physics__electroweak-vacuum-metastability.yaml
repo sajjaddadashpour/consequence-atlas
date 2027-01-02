@@ -1,0 +1,37 @@
+id: x.physics.electroweak-vacuum-metastability
+a:
+  field: physics
+  pattern: With the measured Higgs and top-quark masses, running the Standard Model couplings to high energy drives the effective Higgs quartic coupling negative at a large instability scale, so the electroweak vacuum is not the lowest state of the potential but a long-lived (metastable) one.
+  refs:
+  - a.prog.mpp
+b:
+  field: physics
+  pattern: Requiring that a metastable electroweak minimum exists at all gives an upper bound on the Higgs mass parameter in terms of the instability scale, m_h^2 < e^(-3/2) |beta_lambda| mu_I^2 at one loop; heavy new particles near that scale change the bound.
+  refs:
+  - x.attempt.fine-tuning-question
+connection: MAINSTREAM-HYPOTHESIS. The Standard Model calculation at NNLO (Buttazzo et al. 2013) finds that the measured Higgs mass "roughly corresponds to the minimum values of the Higgs quartic and top Yukawa and the maximum value of the gauge couplings allowed by vacuum metastability"; this is a calculation within the Standard Model and assumes no new physics up to very high energies, and its exact position relative to the stability boundary depends on the top-quark mass. The idea that the same metastability also explains the small Higgs mass (Khoury and Steingasser 2022) is a CONJECTURE.
+label: MAINSTREAM-HYPOTHESIS
+support: mechanism
+claim: cause
+breaks_if: New physics below the Standard Model instability scale that changes the running of the Higgs quartic (which would make the Standard Model extrapolation irrelevant), a top-quark mass measurement that moves the Standard Model into the absolutely stable region, or an error in the higher-order running.
+sources:
+- buttazzo2013-higgs-near-criticality
+- khoury-steingasser2022-hierarchy-metastability
+- fitzpatrick-steingasser2026-metastability-thresholds
+status: active
+proposed_by: physicist
+notes: 'Gap card drafted 2027-01-02 by the overnight scan (no card covered electroweak vacuum metastability; a.prog.mpp mentions it only as a test). Forge higgs-metastability-thresholds-v1 (LOCK 16932f3, before code): REDUCES-TO-KNOWN. Eqs. (3.9) and (3.11) of arXiv:2612.51115 (PDF numbering; Eqs. 35 and 37 in the HTML version used by the forge files) match direct numerics of the one-loop potential to 6e-16 over 6 random spectra; conventional limit h_max = e^(-3/4) mu_I reproduced; a field-independent Dirac fermion mass lowers the critical Higgs mass monotonically at one loop (the size of the drop in the toy scan depends on where the scan stops; the paper reports that fermion threshold effects can lower it by more than an order of magnitude at one loop); the paper''s benchmark (M_Psi 9.2 TeV, y 2.9: 5 TeV -> 1 TeV) reproduced as 1.10 TeV with frozen couplings (ASSUMED, no RG running). The paper itself says the strongest reductions are sensitive to higher orders; not tested. Status of the threshold refinement: single unrefereed preprint. Test was not blind, because the paper was read before locking. For the separate hierarchy-problem conjecture (Khoury and Steingasser 2022), collider exclusion of the heavy strongly-coupled fermions needed to pull the instability scale down near the weak scale would rule out that particular version, without by itself ruling out metastability.'
+related:
+- a.prog.mpp
+- x.attempt.mpp
+- a.prog.nnaturalness
+- a.prog.relaxion
+- a.prog.higgs-inflation
+plain:
+  summary: 'Our universe''s Higgs field may sit in a valley that is not the deepest one: stable for far longer than the universe''s age, but not forever.'
+  says: If the Standard Model holds to very high energies, the measured Higgs and top-quark masses make the Higgs potential turn down at large field values. The vacuum we live in is then a long-lived, not absolute, minimum. Some physicists suggest the same fact might explain why the Higgs is so light, because a light Higgs is needed for the valley to exist at all.
+  evidence: Precision calculations using measured particle masses (2013) place the Higgs near the edge between stable and metastable. A December 2026 preprint refines the bound on the Higgs mass when heavy new particles sit near the instability; the atlas checked its formulas numerically and they hold at one loop.
+  result: The metastability itself is a widely accepted Standard Model calculation that depends on the top-quark mass and on there being no new physics. Using it to explain the light Higgs is an open idea.
+  would_change_mind: New particles found below the instability scale, or a shift in the top-quark mass that makes the Standard Model vacuum absolutely stable.
+  why_matters: It ties the smallness of the Higgs mass, one of the deepest puzzles in particle physics, to the long-term fate of the vacuum itself.
+  written_by: Physicist (overnight scan draft, 2027-01-02; field owner to check)
