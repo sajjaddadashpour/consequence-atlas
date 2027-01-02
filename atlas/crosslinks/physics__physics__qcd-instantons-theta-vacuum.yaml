@@ -1,0 +1,36 @@
+id: x.physics.qcd-instantons-theta-vacuum
+a:
+  field: physics
+  pattern: The QCD vacuum is not unique. Gauge-field configurations fall into topologically distinct sectors labelled by an integer winding number, and instantons (Belavin, Polyakov, Schwartz and Tyupkin 1975) are the tunnelling solutions that connect them.
+  refs:
+  - a.prog.pq-axion
+b:
+  field: physics
+  pattern: Tunnelling between these sectors violates the axial U(1) symmetry through the anomaly ('t Hooft 1976), which explains why the eta-prime meson is much heavier than the pions, and it introduces the theta parameter whose observed smallness is the strong CP problem.
+  refs:
+  - a.prog.massless-up
+connection: ESTABLISHED for the theory and its indirect consequences (the anomaly-driven eta-prime mass and the topological structure of the QCD vacuum are standard QCD). Direct collider observation of individual instanton-induced events is NOT established. ATLAS (arXiv:2611.22092, first LHC search, 1.6 nb^-1 of low-luminosity 13 TeV data) reports an excess of low-mass isotropic events with observed significance 3.5 sigma; that is evidence-level, from one experiment, and depends on the modelling of the minimum-bias background.
+label: ESTABLISHED
+support: mechanism
+claim: cause
+breaks_if: For the established part, a failure of the anomaly account of the eta-prime mass or of the lattice topological structure of QCD. For the new collider claim, the 3.5 sigma excess fading with more data or better background modelling, or failing to appear in an independent experiment (for example CMS or ALICE low-pileup data).
+sources:
+- bpst1975-pseudoparticle-solutions
+- thooft1976-bell-jackiw-anomalies
+- atlas2026-qcd-instanton-search
+status: active
+proposed_by: physicist
+notes: 'Gap card drafted 2027-01-02 by the overnight scan (no atlas card covered instantons or the theta vacuum; the strong-CP attempt programs assume them). Prompted by wide X coverage on 2027-01-01 of the ATLAS search (arXiv:2611.22092, v2). Not forged overnight. The two classic sources are cited from standard references and marked verified: false until someone checks the DOIs. Tunnelling between vacua also links this card to x.physics.electroweak-vacuum-metastability (a different, much slower tunnelling).'
+related:
+- a.prog.pq-axion
+- a.prog.massless-up
+- a.prog.axion-dm
+- x.physics.electroweak-vacuum-metastability
+plain:
+  summary: 'Empty space in the theory of the strong force has many distinct ''shapes'', and the field can tunnel between them.'
+  says: The strong force's field has many lowest-energy arrangements that cannot be smoothly turned into one another. Quantum tunnelling between them, described by 'instantons', has measurable effects, such as making one particle, the eta-prime meson, unusually heavy.
+  evidence: The theory dates from 1975 and 1976, and its indirect effects are well measured. In late 2026 the ATLAS experiment at CERN reported the first direct search for single tunnelling events in proton collisions and saw an excess at 3.5 sigma.
+  result: The theory is established. The direct sighting is suggestive, not confirmed; 3.5 sigma from one experiment is below the usual discovery standard.
+  would_change_mind: The excess disappearing with more data or better modelling, or another experiment seeing the same pattern.
+  why_matters: It shows that the vacuum has structure, and it sits at the root of the strong CP problem and the axion idea for dark matter.
+  written_by: Physicist (overnight scan draft, 2027-01-02; field owner to check)
